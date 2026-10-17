@@ -15,7 +15,8 @@ import {
   ChevronDown,
   Settings as SettingsIcon,
   LogOut,
-  Building2
+  Download,
+  Sliders
 } from 'lucide-react';
 import { SidebarToggleButton } from './SidebarToggleButton';
 
@@ -35,6 +36,9 @@ interface SidebarProps {
   isMobile?: boolean;
   user?: { name: string; email: string; role?: string } | null;
   onSignOut?: () => void;
+  onOpenExport?: () => void;
+  onOpenPrompt?: () => void;
+  onOpenUtilities?: () => void;
 }
 
 interface NavItem {
@@ -65,7 +69,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
   totalCount = 0,
   isMobile = false,
   user,
-  onSignOut
+  onSignOut,
+  onOpenExport,
+  onOpenPrompt,
+  onOpenUtilities
 }) => {
   const pendingCount = Math.max(totalCount - completedCount, 0);
   const [showUserMenu, setShowUserMenu] = useState(false);
@@ -266,23 +273,68 @@ export const Sidebar: React.FC<SidebarProps> = ({
               {/* User Bio Header */}
               <div className="p-2.5 flex items-center gap-2.5 border-b border-slate-200 dark:border-[#1E293B]">
                 <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center font-bold text-xs shadow-inner shrink-0">
-                  {user?.name ? user.name.slice(0, 2).toUpperCase() : 'PR'}
+                  {user?.name ? user.name.slice(0, 2).toUpperCase() : 'PS'}
                 </div>
                 <div className="text-left overflow-hidden min-w-0">
                   <p className="text-xs font-bold text-slate-900 dark:text-white leading-tight mb-0.5 truncate">
                     {user?.name || 'Prasad Sangale'}
                   </p>
                   <p className="text-[10px] font-medium text-slate-500 dark:text-slate-400 mb-1 truncate">
-                    {user?.email || 'prasad@aisankalp.app'}
+                    {user?.email || 'prasad@lifeos.internal'}
                   </p>
                   <span className="inline-flex items-center gap-1 text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 uppercase tracking-wider">
-                    <Building2 className="w-2.5 h-2.5 text-blue-500/70" /> LIFE OS PRO
+                    ID: LIFEOS-EXECUTIVE
                   </span>
                 </div>
               </div>
 
               {/* Menu Actions */}
               <div className="p-1 space-y-0.5">
+                {onOpenExport && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onOpenExport();
+                      setShowUserMenu(false);
+                      if (isMobile && onClose) onClose();
+                    }}
+                    className="w-full text-left px-2.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors flex items-center gap-2.5 group cursor-pointer"
+                  >
+                    <Download className="w-4 h-4 text-blue-500 group-hover:scale-110 transition-transform" />
+                    <span>Export & Data Backup</span>
+                  </button>
+                )}
+
+                {onOpenPrompt && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onOpenPrompt();
+                      setShowUserMenu(false);
+                      if (isMobile && onClose) onClose();
+                    }}
+                    className="w-full text-left px-2.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors flex items-center gap-2.5 group cursor-pointer"
+                  >
+                    <Sparkles className="w-4 h-4 text-orange-500 group-hover:scale-110 transition-transform" />
+                    <span>Prompt-Wise AI Decomposition</span>
+                  </button>
+                )}
+
+                {onOpenUtilities && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onOpenUtilities();
+                      setShowUserMenu(false);
+                      if (isMobile && onClose) onClose();
+                    }}
+                    className="w-full text-left px-2.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors flex items-center gap-2.5 group cursor-pointer"
+                  >
+                    <Sliders className="w-4 h-4 text-purple-500 group-hover:scale-110 transition-transform" />
+                    <span>Utilities & Preferences</span>
+                  </button>
+                )}
+
                 <button
                   type="button"
                   onClick={() => {
@@ -293,7 +345,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   className="w-full text-left px-2.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors flex items-center gap-2.5 group cursor-pointer"
                 >
                   <SettingsIcon className="w-4 h-4 text-slate-400 group-hover:text-orange-500 transition-colors" />
-                  <span>Settings & Preferences</span>
+                  <span>System Settings</span>
                 </button>
 
                 <button
@@ -321,7 +373,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   className="w-full text-left px-3 py-2 text-xs font-semibold text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-xl transition-colors flex items-center gap-2.5 group cursor-pointer"
                 >
                   <LogOut className="w-4 h-4 text-red-500/70 group-hover:text-red-500 transition-colors" />
-                  <span>Reset / Clear Session</span>
+                  <span>Secure Sign Out</span>
                 </button>
               </div>
             </div>
@@ -338,7 +390,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             }`}
           >
             <div className="w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-600/30 text-blue-700 dark:text-blue-400 border border-blue-200 dark:border-blue-500/40 flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
-              {user?.name ? user.name.slice(0, 2).toUpperCase() : 'PR'}
+              {user?.name ? user.name.slice(0, 2).toUpperCase() : 'PS'}
             </div>
             <div className="flex-1 min-w-0">
               <span className="text-xs font-bold text-slate-800 dark:text-slate-200 block leading-tight truncate group-hover:text-slate-900 dark:group-hover:text-white">
@@ -348,7 +400,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 {user?.role || 'Executive & Knowledge Lead'}
               </span>
             </div>
-            <ChevronDown className="w-4 h-4 text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300 shrink-0 transition-colors" />
+            <ChevronDown className={`w-4 h-4 text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300 shrink-0 transition-transform duration-200 ${showUserMenu ? 'rotate-180' : ''}`} />
           </button>
         </div>
       </aside>

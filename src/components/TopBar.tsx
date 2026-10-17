@@ -95,19 +95,9 @@ export const TopBar: React.FC<TopBarProps> = ({
   isPinned,
   isMobile: _isMobile,
   onLogoClick,
-  user,
+  user: _user,
   children
 }) => {
-  const getInitials = (name?: string) => {
-    if (!name) return 'PR';
-    const trimmed = name.trim();
-    const parts = trimmed.split(/\s+/);
-    if (parts.length >= 2) {
-      return (parts[0][0] + parts[1][0]).toUpperCase();
-    }
-    return trimmed.slice(0, 2).toUpperCase() || 'PR';
-  };
-  const initials = getInitials(user?.name);
   const glassTheme = getPillarGlassGlow(activePillar);
 
   return (
@@ -245,21 +235,12 @@ export const TopBar: React.FC<TopBarProps> = ({
           </span>
         </div>
 
-        {/* Organization / Profile Badge - Hidden on mobile so right controls don't crowd center title */}
-        <div className="hidden sm:flex items-center">
-          {children ? (
-            children
-          ) : (
-            <div className="flex items-center gap-2 pl-1">
-              <span className="px-2.5 py-1 rounded-xl bg-slate-50 dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] text-[10px] font-black uppercase tracking-wider text-slate-800 dark:text-slate-200 font-mono shadow-xs">
-                SANKALP WORKSPACE
-              </span>
-              <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-orange-500 to-amber-500 text-white flex items-center justify-center font-bold text-xs shadow-xs font-mono">
-                {initials}
-              </div>
-            </div>
-          )}
-        </div>
+        {/* Optional Right Action Slot */}
+        {children && (
+          <div className="hidden sm:flex items-center">
+            {children}
+          </div>
+        )}
       </div>
     </header>
   );

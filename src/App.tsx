@@ -16,7 +16,6 @@ import { WeeklyReview } from './components/WeeklyReview';
 import { LoginScreen } from './components/LoginScreen';
 import { ExportModal } from './components/ExportModal';
 import { PromptWiseModal } from './components/PromptWiseModal';
-import { UserProfileMenu } from './components/UserProfileMenu';
 import { TopBar } from './components/TopBar';
 import { Sidebar } from './components/Sidebar';
 import { DimensionFilter } from './components/DimensionFilter';
@@ -395,6 +394,9 @@ export default function App() {
         totalCount={pt.length}
         user={user}
         onSignOut={() => setUser(null)}
+        onOpenExport={() => setShowExportModal(true)}
+        onOpenPrompt={() => setShowPromptModal(true)}
+        onOpenUtilities={() => setShowUtilitiesModal(true)}
       />
 
       {/* Main Content Area with Dynamic Offset */}
@@ -456,16 +458,7 @@ export default function App() {
             isMobile={isMobile}
             onLogoClick={() => setActiveSection('tasks')}
             user={user}
-          >
-            <UserProfileMenu
-              user={user}
-              onSignOut={() => setUser(null)}
-              onOpenSettings={() => setActiveSection('settings')}
-              onOpenExport={() => setShowExportModal(true)}
-              onOpenPrompt={() => setShowPromptModal(true)}
-              onOpenUtilities={() => setShowUtilitiesModal(true)}
-            />
-          </TopBar>
+          />
 
           {/* Content Body */}
           <div style={{ 
