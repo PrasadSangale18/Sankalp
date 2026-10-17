@@ -139,14 +139,14 @@ export const WeeklyReview = () => {
                 onClick={() => setStep(s.num)}
                 className={`flex items-center gap-2 px-3 py-2.5 rounded-xl border transition-all cursor-pointer text-left shrink-0 min-w-[130px] sm:min-w-0 ${
                   isActive
-                    ? 'bg-slate-100 dark:bg-[#161D27] border-orange-500/30 text-slate-900 dark:text-white shadow-xs'
+                    ? 'bg-slate-100 dark:bg-[#161D27] border-indigo-500/40 text-slate-900 dark:text-white shadow-xs'
                     : 'bg-white dark:bg-[#11161D] border-slate-200 dark:border-[#1E293B] text-slate-500 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 <div 
                   className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 font-mono ${
                     isActive 
-                      ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-white' 
+                      ? 'bg-gradient-to-r from-indigo-500 to-blue-600 text-white' 
                       : (isCompleted ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-500')
                   }`}
                 >

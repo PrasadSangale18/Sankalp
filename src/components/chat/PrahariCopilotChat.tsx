@@ -279,7 +279,7 @@ export const PrahariCopilotChat: React.FC<PrahariCopilotChatProps> = ({
       {/* 1. Header Bar (Matching Antigravity / Prahari Executive Aesthetic) */}
       <div className="h-16 px-4 md:px-5 border-b border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between shrink-0 bg-white/90 dark:bg-[#0c1017]/90 backdrop-blur-md">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-xl bg-linear-to-br from-[#FF5A1F] to-[#EA580C] flex items-center justify-center shadow-[0_2px_12px_rgba(255,90,31,0.35)] shrink-0">
+          <div className="w-8 h-8 rounded-xl bg-linear-to-br from-indigo-500 to-blue-600 flex items-center justify-center shadow-[0_2px_12px_rgba(99,102,241,0.35)] shrink-0">
             <Sparkles className="w-4 h-4 text-white" />
           </div>
           <div>
@@ -324,7 +324,7 @@ export const PrahariCopilotChat: React.FC<PrahariCopilotChatProps> = ({
                     }}
                     className={`text-left px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                       selectedModel === m 
-                        ? 'bg-[#FF5A1F]/10 text-[#FF5A1F] font-bold' 
+                        ? 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-bold' 
                         : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.05]'
                     }`}
                   >
@@ -391,7 +391,7 @@ export const PrahariCopilotChat: React.FC<PrahariCopilotChatProps> = ({
               <div 
                 className={`rounded-2xl p-4 max-w-[92%] transition-all ${
                   isUser 
-                    ? 'bg-gradient-to-r from-[#FF5A1F] to-[#EA580C] text-white shadow-md rounded-tr-xs' 
+                    ? 'bg-gradient-to-r from-indigo-500 to-blue-600 text-white shadow-md rounded-tr-xs' 
                     : 'bg-slate-50 dark:bg-[#131924] border border-slate-200/90 dark:border-white/[0.08] text-slate-900 dark:text-slate-100 shadow-xs rounded-tl-xs'
                 }`}
               >
@@ -416,7 +416,7 @@ export const PrahariCopilotChat: React.FC<PrahariCopilotChatProps> = ({
                       <div className="mt-2.5 p-2.5 rounded-xl bg-white dark:bg-[#0c1017] border border-slate-200 dark:border-white/[0.06] space-y-1.5 text-[11px] font-mono text-slate-600 dark:text-slate-300">
                         {msg.knowledgeSources.map((src, idx) => (
                           <div key={idx} className="flex items-start gap-1.5">
-                            <span className="text-[#FF5A1F]">•</span>
+                            <span className="text-indigo-500 font-bold">•</span>
                             <span className="leading-snug">{src}</span>
                           </div>
                         ))}
@@ -426,7 +426,7 @@ export const PrahariCopilotChat: React.FC<PrahariCopilotChatProps> = ({
                 )}
 
                 {/* Formatted Markdown Content */}
-                <div className="text-xs md:text-[13px] leading-relaxed space-y-2 whitespace-pre-wrap selection:bg-[#FF5A1F]/30">
+                <div className="text-xs md:text-[13px] leading-relaxed space-y-2 whitespace-pre-wrap selection:bg-indigo-500/30">
                   {msg.text}
                 </div>
 
@@ -478,7 +478,7 @@ export const PrahariCopilotChat: React.FC<PrahariCopilotChatProps> = ({
                     <button
                       type="button"
                       onClick={() => handleSaveToNotes(msg)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10.5px] font-semibold bg-[#FF5A1F]/10 hover:bg-[#FF5A1F]/20 text-[#FF5A1F] border border-[#FF5A1F]/30 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10.5px] font-semibold bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 transition-colors cursor-pointer"
                     >
                       <Bookmark size={11} />
                       <span>Save as Note</span>
@@ -504,7 +504,7 @@ export const PrahariCopilotChat: React.FC<PrahariCopilotChatProps> = ({
         {/* Processing Indicator */}
         {isProcessing && (
           <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-slate-50 dark:bg-[#131924] border border-slate-200 dark:border-white/[0.08] w-fit">
-            <Sparkles className="w-4 h-4 text-[#FF5A1F] animate-spin" />
+            <Sparkles className="w-4 h-4 text-indigo-500 animate-spin" />
             <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
               Correlating telemetry & synthesizing AI guidance...
             </span>
@@ -526,7 +526,7 @@ export const PrahariCopilotChat: React.FC<PrahariCopilotChatProps> = ({
             key={idx}
             type="button"
             onClick={() => handleSendPrompt(chip.text)}
-            className="whitespace-nowrap px-2.5 py-1 rounded-full text-[10px] font-bold bg-white dark:bg-white/[0.06] hover:bg-orange-500/10 hover:text-[#FF5A1F] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/[0.08] transition-all cursor-pointer shadow-2xs"
+            className="whitespace-nowrap px-2.5 py-1 rounded-full text-[10px] font-bold bg-white dark:bg-white/[0.06] hover:bg-indigo-500/10 hover:text-indigo-600 dark:hover:text-indigo-400 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/[0.08] transition-all cursor-pointer shadow-2xs"
           >
             {chip.label}
           </button>
@@ -542,7 +542,7 @@ export const PrahariCopilotChat: React.FC<PrahariCopilotChatProps> = ({
           }}
           className="flex flex-col gap-2"
         >
-          <div className="relative rounded-2xl bg-slate-100 dark:bg-[#131924] border border-slate-200 dark:border-white/[0.1] focus-within:border-[#FF5A1F] dark:focus-within:border-[#FF5A1F] transition-all p-2 flex flex-col justify-between">
+          <div className="relative rounded-2xl bg-slate-100 dark:bg-[#131924] border border-slate-200 dark:border-white/[0.1] focus-within:border-indigo-500 dark:focus-within:border-indigo-500 transition-all p-2 flex flex-col justify-between">
             <textarea
               value={input}
               onChange={(e) => setInput(e.target.value)}
@@ -583,7 +583,7 @@ export const PrahariCopilotChat: React.FC<PrahariCopilotChatProps> = ({
               <button
                 type="submit"
                 disabled={!input.trim() || isProcessing}
-                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#FF5A1F] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] disabled:opacity-40 text-white text-xs font-bold shadow-[0_2px_10px_rgba(255,90,31,0.3)] transition-all cursor-pointer active:scale-95"
+                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-indigo-500 to-blue-600 hover:from-indigo-600 hover:to-blue-700 disabled:opacity-40 text-white text-xs font-bold shadow-[0_2px_10px_rgba(99,102,241,0.3)] transition-all cursor-pointer active:scale-95"
               >
                 <span>Send</span>
                 <Send size={12} />

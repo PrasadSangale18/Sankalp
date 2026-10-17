@@ -144,12 +144,12 @@ export const DecisionDuelModal: React.FC<DecisionDuelModalProps> = ({
         className="w-full max-w-2xl bg-[#0D1117] border border-white/[0.12] rounded-3xl p-5 sm:p-7 shadow-2xl relative overflow-hidden flex flex-col gap-6"
       >
         {/* Subtle Ambient Glow */}
-        <div className="absolute top-0 right-1/4 w-80 h-32 bg-[#FF5A1F]/10 blur-3xl pointer-events-none rounded-full" />
+        <div className="absolute top-0 right-1/4 w-80 h-32 bg-indigo-500/10 blur-3xl pointer-events-none rounded-full" />
 
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-white/[0.08] relative z-10">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#FF5A1F]/20 text-[#FF5A1F] border border-[#FF5A1F]/30 flex items-center justify-center shadow-lg shadow-[#FF5A1F]/20">
+            <div className="w-10 h-10 rounded-2xl bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 flex items-center justify-center shadow-lg shadow-indigo-500/20">
               <Swords className="w-5 h-5" />
             </div>
             <div>
@@ -189,21 +189,21 @@ export const DecisionDuelModal: React.FC<DecisionDuelModalProps> = ({
               {/* Option Left */}
               <button
                 onClick={() => handleChoose(currentLeft)}
-                className="group p-5 rounded-2xl bg-white/[0.02] hover:bg-[#FF5A1F]/10 border border-white/[0.08] hover:border-[#FF5A1F]/50 text-left transition-all duration-200 flex flex-col justify-between gap-4 cursor-pointer relative"
+                className="group p-5 rounded-2xl bg-white/[0.02] hover:bg-indigo-500/10 border border-white/[0.08] hover:border-indigo-500/50 text-left transition-all duration-200 flex flex-col justify-between gap-4 cursor-pointer relative"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.06] text-slate-300">
                     Key: [ 1 ] or [ ← ]
                   </span>
                   {currentLeft.pillar && (
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF5A1F]">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-400">
                       {currentLeft.pillar}
                     </span>
                   )}
                 </div>
 
                 <div>
-                  <h4 className="text-sm sm:text-base font-bold text-white group-hover:text-[#FF5A1F] transition-colors leading-snug">
+                  <h4 className="text-sm sm:text-base font-bold text-white group-hover:text-indigo-400 transition-colors leading-snug">
                     {currentLeft.title}
                   </h4>
                   {currentLeft.body && (
@@ -264,12 +264,12 @@ export const DecisionDuelModal: React.FC<DecisionDuelModalProps> = ({
         ) : champion ? (
           /* Champion Showcase Podium */
           <div className="flex flex-col items-center text-center gap-5 py-4 relative z-10 animate-fade-in">
-            <div className="w-16 h-16 rounded-3xl bg-gradient-to-tr from-[#FF5A1F] to-amber-400 text-slate-950 flex items-center justify-center shadow-xl shadow-[#FF5A1F]/30 animate-bounce">
+            <div className="w-16 h-16 rounded-3xl bg-gradient-to-tr from-indigo-500 to-blue-500 text-white flex items-center justify-center shadow-xl shadow-indigo-500/30 animate-bounce">
               <Trophy className="w-8 h-8" />
             </div>
 
             <div>
-              <span className="text-xs font-mono font-bold text-[#FF5A1F] uppercase tracking-widest">
+              <span className="text-xs font-mono font-bold text-indigo-400 uppercase tracking-widest">
                 Tournament Winner • True North
               </span>
               <h3 className="text-lg sm:text-2xl font-black text-white mt-1 max-w-lg leading-tight">
@@ -288,7 +288,7 @@ export const DecisionDuelModal: React.FC<DecisionDuelModalProps> = ({
                     onClose();
                     onStartFocus(champion);
                   }}
-                  className="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#FF5A1F] to-amber-500 text-white font-bold text-sm shadow-xl shadow-[#FF5A1F]/30 hover:opacity-95 transition-all flex items-center gap-2"
+                  className="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-500 to-blue-600 text-white font-bold text-sm shadow-xl shadow-indigo-500/30 hover:opacity-95 transition-all flex items-center gap-2 cursor-pointer"
                 >
                   <Radio className="w-4 h-4" />
                   <span>Launch Deep Work Cockpit</span>
@@ -301,9 +301,9 @@ export const DecisionDuelModal: React.FC<DecisionDuelModalProps> = ({
                     onClose();
                     onBustResistance(champion);
                   }}
-                  className="px-4 py-2.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.1] text-slate-200 text-xs font-semibold transition-all flex items-center gap-2"
+                  className="px-4 py-2.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.1] text-slate-200 text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer"
                 >
-                  <Flame className="w-4 h-4 text-[#FF5A1F]" />
+                  <Flame className="w-4 h-4 text-amber-400" />
                   <span>Bust Resistance</span>
                 </button>
               )}

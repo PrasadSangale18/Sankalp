@@ -179,10 +179,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
           <button
             onClick={() => setShowDecisionDuel(true)}
-            className="px-3.5 py-1.5 rounded-xl bg-white/[0.04] hover:bg-[#FF5A1F]/15 border border-[#FF5A1F]/30 text-white text-xs font-semibold flex items-center gap-2 transition-all shadow-sm group"
+            className="px-3.5 py-1.5 rounded-xl bg-white/[0.04] hover:bg-indigo-500/15 border border-indigo-500/30 text-white text-xs font-semibold flex items-center gap-2 transition-all shadow-sm group cursor-pointer"
             title="When paralyzed by choices, use tournament choice to find your #1 priority"
           >
-            <Swords className="w-3.5 h-3.5 text-[#FF5A1F] group-hover:scale-110 transition-transform" />
+            <Swords className="w-3.5 h-3.5 text-indigo-400 group-hover:scale-110 transition-transform" />
             <span>Decide For Me (Duel)</span>
           </button>
         </div>

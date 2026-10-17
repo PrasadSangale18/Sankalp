@@ -282,7 +282,7 @@ export const CognitiveLoadBalancer: React.FC<CognitiveLoadBalancerProps> = ({
             }}
             title="When stuck or overwhelmed, let pairwise choice find your #1 task"
           >
-            <Swords size={13} color="#FF5A1F" />
+            <Swords size={13} color="#6366F1" />
             <span>Decide For Me</span>
           </button>
 
@@ -356,7 +356,7 @@ export const CognitiveLoadBalancer: React.FC<CognitiveLoadBalancerProps> = ({
               background: isOverloaded 
                 ? "linear-gradient(90deg, #f59e0b, #ef4444)" 
                 : loadPercent >= 80 
-                ? "linear-gradient(90deg, #FF5A1F, #f59e0b)" 
+                ? "linear-gradient(90deg, #f59e0b, #eab308)" 
                 : "linear-gradient(90deg, #10b981, #06b6d4)",
               boxShadow: isOverloaded ? "0 0 10px rgba(239, 68, 68, 0.35)" : "none"
             }}

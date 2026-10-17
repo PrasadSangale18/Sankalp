@@ -216,7 +216,7 @@ export const UserProfileMenu = ({
               e.currentTarget.style.color = "var(--text-secondary)";
             }}
           >
-            <Sparkles size={14} color="#ea580c" />
+            <Sparkles size={14} color="#6366f1" />
             <span>Prompt-Wise AI Decomposition</span>
           </button>
 

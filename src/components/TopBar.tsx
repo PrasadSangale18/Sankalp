@@ -39,9 +39,9 @@ const getPillarGlassGlow = (pillar?: string) => {
   switch (pillar) {
     case 'physical':
       return {
-        glow: 'from-amber-500/25 via-orange-400/20 to-amber-500/20 dark:from-amber-500/30 dark:via-orange-500/15 dark:to-amber-500/10',
-        sheen: 'bg-gradient-to-b from-amber-500/10 via-orange-400/4 to-transparent dark:from-amber-500/14 dark:via-transparent dark:to-transparent',
-        line: 'via-amber-400/50 dark:via-amber-400/35'
+        glow: 'from-emerald-500/25 via-teal-400/20 to-emerald-500/20 dark:from-emerald-500/30 dark:via-teal-500/15 dark:to-emerald-500/10',
+        sheen: 'bg-gradient-to-b from-emerald-500/10 via-teal-400/4 to-transparent dark:from-emerald-500/14 dark:via-transparent dark:to-transparent',
+        line: 'via-emerald-400/50 dark:via-emerald-400/35'
       };
     case 'mental':
       return {
@@ -63,16 +63,16 @@ const getPillarGlassGlow = (pillar?: string) => {
       };
     case 'financial':
       return {
-        glow: 'from-emerald-500/25 via-teal-400/20 to-emerald-500/20 dark:from-emerald-500/30 dark:via-teal-500/15 dark:to-emerald-500/10',
-        sheen: 'bg-gradient-to-b from-emerald-500/10 via-teal-400/4 to-transparent dark:from-emerald-500/14 dark:via-transparent dark:to-transparent',
-        line: 'via-emerald-400/50 dark:via-emerald-400/35'
+        glow: 'from-amber-500/25 via-yellow-400/20 to-amber-500/20 dark:from-amber-500/30 dark:via-yellow-500/15 dark:to-amber-500/10',
+        sheen: 'bg-gradient-to-b from-amber-500/10 via-yellow-400/4 to-transparent dark:from-amber-500/14 dark:via-transparent dark:to-transparent',
+        line: 'via-amber-400/50 dark:via-amber-400/35'
       };
     default:
-      // Prahari / Sankalp signature luminous orange liquid glass spread
+      // Sankalp signature luminous electric indigo & azure liquid glass spread
       return {
-        glow: 'from-orange-500/25 via-amber-400/25 to-orange-500/20 dark:from-orange-500/30 dark:via-amber-500/15 dark:to-orange-500/10',
-        sheen: 'bg-gradient-to-b from-orange-500/10 via-amber-400/4 to-transparent dark:from-orange-500/14 dark:via-transparent dark:to-transparent',
-        line: 'via-orange-400/50 dark:via-orange-400/35'
+        glow: 'from-indigo-500/20 via-blue-400/20 to-indigo-500/15 dark:from-indigo-500/25 dark:via-blue-500/15 dark:to-indigo-500/10',
+        sheen: 'bg-gradient-to-b from-indigo-500/10 via-blue-400/4 to-transparent dark:from-indigo-500/14 dark:via-transparent dark:to-transparent',
+        line: 'via-indigo-400/50 dark:via-indigo-400/35'
       };
   }
 };
@@ -178,7 +178,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                   {tab.badge !== undefined && tab.badge > 0 && (
                     <span className={`ml-1 px-1.5 py-0.2 rounded-full text-[10px] font-mono ${
                       isActive 
-                        ? 'bg-orange-500/10 text-orange-600 dark:text-orange-400 font-bold'
+                        ? 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-bold'
                         : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
                     }`}>
                       {tab.badge}
@@ -196,7 +196,7 @@ export const TopBar: React.FC<TopBarProps> = ({
         <button
           type="button"
           onClick={onLogoClick}
-          className="text-base sm:text-xl md:text-2xl font-black tracking-[0.18em] sm:tracking-[0.25em] text-slate-900 dark:text-white uppercase font-mono select-none hover:text-orange-500 dark:hover:text-orange-400 transition-colors drop-shadow-sm whitespace-nowrap cursor-pointer"
+          className="text-base sm:text-xl md:text-2xl font-black tracking-[0.18em] sm:tracking-[0.25em] text-slate-900 dark:text-white uppercase font-mono select-none hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors drop-shadow-sm whitespace-nowrap cursor-pointer"
         >
           SANKALP
         </button>

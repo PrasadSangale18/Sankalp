@@ -161,11 +161,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
               className="flex items-center gap-3 group text-left cursor-pointer transition-transform"
             >
               <div className="relative flex items-center justify-center">
-                <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" className="transform group-hover:scale-105 transition-transform duration-300 drop-shadow-md group-hover:drop-shadow-[0_0_12px_rgba(249,115,22,0.6)] shrink-0">
+                <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" className="transform group-hover:scale-105 transition-transform duration-300 drop-shadow-md group-hover:drop-shadow-[0_0_12px_rgba(99,102,241,0.6)] shrink-0">
                   <defs>
                     <linearGradient id="sankalpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#FF5A1F" />
-                      <stop offset="100%" stopColor="#EA580C" />
+                      <stop offset="0%" stopColor="#6366F1" />
+                      <stop offset="100%" stopColor="#3B82F6" />
                     </linearGradient>
                   </defs>
                   {/* Outer Shield / Emblem */}
@@ -180,10 +180,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 </svg>
               </div>
               <div>
-                <span className="text-sm font-extrabold tracking-wider text-slate-900 dark:text-white font-mono block leading-tight uppercase group-hover:text-orange-500 dark:group-hover:text-orange-400 transition-colors">
+                <span className="text-sm font-extrabold tracking-wider text-slate-900 dark:text-white font-mono block leading-tight uppercase group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                   SANKALP
                 </span>
-                <span className="text-[10px] text-orange-500 dark:text-orange-400 font-medium tracking-tight block uppercase">
+                <span className="text-[10px] text-indigo-600 dark:text-indigo-400 font-medium tracking-tight block uppercase">
                   Autonomous Life OS
                 </span>
               </div>
@@ -238,12 +238,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         }}
                         className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all group cursor-pointer ${
                           isActive
-                            ? 'bg-orange-500/15 text-orange-600 dark:text-orange-400 border border-orange-500/30 shadow-[0_0_15px_rgba(249,115,22,0.1)]'
+                            ? 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 shadow-[0_0_15px_rgba(99,102,241,0.12)]'
                             : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/60 border border-transparent'
                         }`}
                       >
                         <Icon className={`w-4 h-4 transition-colors shrink-0 ${
-                          isActive ? 'text-orange-500 dark:text-orange-400' : 'text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-300'
+                          isActive ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-300'
                         }`} />
                         <span className="flex-1 text-left truncate">{item.name}</span>
                         {item.count !== undefined && (
@@ -315,7 +315,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     }}
                     className="w-full text-left px-2.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors flex items-center gap-2.5 group cursor-pointer"
                   >
-                    <Sparkles className="w-4 h-4 text-orange-500 group-hover:scale-110 transition-transform" />
+                    <Sparkles className="w-4 h-4 text-indigo-500 group-hover:scale-110 transition-transform" />
                     <span>Prompt-Wise AI Decomposition</span>
                   </button>
                 )}
@@ -344,7 +344,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   }}
                   className="w-full text-left px-2.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors flex items-center gap-2.5 group cursor-pointer"
                 >
-                  <SettingsIcon className="w-4 h-4 text-slate-400 group-hover:text-orange-500 transition-colors" />
+                  <SettingsIcon className="w-4 h-4 text-slate-400 group-hover:text-indigo-500 transition-colors" />
                   <span>System Settings</span>
                 </button>
 
@@ -357,7 +357,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   }}
                   className="w-full text-left px-2.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors flex items-center gap-2.5 group cursor-pointer"
                 >
-                  <BarChart3 className="w-4 h-4 text-slate-400 group-hover:text-orange-500 transition-colors" />
+                  <BarChart3 className="w-4 h-4 text-slate-400 group-hover:text-indigo-500 transition-colors" />
                   <span>Productivity Analytics</span>
                 </button>
 

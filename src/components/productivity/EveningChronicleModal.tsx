@@ -230,7 +230,7 @@ export const EveningChronicleModal: React.FC<EveningChronicleModalProps> = ({
           </div>
           <div className="p-3 rounded-2xl bg-white/[0.02] border border-white/[0.06] flex flex-col gap-1">
             <span className="text-[10px] font-mono text-slate-500 uppercase">Habits Maintained</span>
-            <span className="text-base font-bold text-[#FF5A1F] font-mono flex items-center gap-1.5">
+            <span className="text-base font-bold text-amber-400 font-mono flex items-center gap-1.5">
               <Flame className="w-4 h-4" /> {habitsDoneToday.length}
             </span>
           </div>
@@ -252,7 +252,7 @@ export const EveningChronicleModal: React.FC<EveningChronicleModalProps> = ({
         <div className="flex flex-col gap-2 relative z-10">
           <label className="text-xs font-mono text-slate-400 flex items-center justify-between">
             <span className="flex items-center gap-1.5 text-white font-bold">
-              <Sparkles className="w-3.5 h-3.5 text-[#FF5A1F]" /> Synthesized Chronicle
+              <Sparkles className="w-3.5 h-3.5 text-indigo-400" /> Synthesized Chronicle
             </span>
             <span className="text-[11px] text-slate-500">You can edit or annotate before saving</span>
           </label>
@@ -260,7 +260,7 @@ export const EveningChronicleModal: React.FC<EveningChronicleModalProps> = ({
             value={chronicleText}
             onChange={e => setChronicleText(e.target.value)}
             rows={8}
-            className="w-full bg-white/[0.02] border border-white/[0.08] focus:border-[#FF5A1F]/50 rounded-2xl p-4 text-xs sm:text-sm text-slate-200 leading-relaxed outline-none resize-none font-sans transition-all"
+            className="w-full bg-white/[0.02] border border-white/[0.08] focus:border-indigo-500/50 rounded-2xl p-4 text-xs sm:text-sm text-slate-200 leading-relaxed outline-none resize-none font-sans transition-all"
             placeholder="Synthesizing daily chronicle..."
           />
         </div>

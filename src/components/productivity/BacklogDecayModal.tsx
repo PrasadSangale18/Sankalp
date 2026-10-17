@@ -189,9 +189,9 @@ export const BacklogDecayModal: React.FC<BacklogDecayModalProps> = ({
                           onClose();
                           onBustResistance(t);
                         }}
-                        className="px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-[#FF5A1F]/10 hover:border-[#FF5A1F]/30 hover:text-[#FF5A1F] border border-white/[0.08] text-slate-300 text-xs font-medium transition-all flex items-center gap-1.5"
+                        className="px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-amber-500/10 hover:border-amber-500/30 hover:text-amber-400 border border-white/[0.08] text-slate-300 text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer"
                       >
-                        <Flame className="w-3.5 h-3.5 text-[#FF5A1F]" />
+                        <Flame className="w-3.5 h-3.5 text-amber-400" />
                         <span>Bust Resistance</span>
                       </button>
                     )}

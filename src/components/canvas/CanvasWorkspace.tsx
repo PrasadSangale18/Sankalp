@@ -83,11 +83,11 @@ export interface CanvasWorkspaceProps {
 }
 
 const PILLAR_COLORS: Record<string, { bg: string; text: string; border: string; accent: string }> = {
-  physical: { bg: 'rgba(255, 90, 31, 0.12)', text: '#FF7A45', border: 'rgba(255, 90, 31, 0.35)', accent: '#FF5A1F' },
+  physical: { bg: 'rgba(0, 217, 126, 0.12)', text: '#00d97e', border: 'rgba(0, 217, 126, 0.35)', accent: '#00d97e' },
   mental: { bg: 'rgba(56, 189, 248, 0.12)', text: '#38BDF8', border: 'rgba(56, 189, 248, 0.35)', accent: '#38BDF8' },
   relational: { bg: 'rgba(236, 72, 153, 0.12)', text: '#F472B6', border: 'rgba(236, 72, 153, 0.35)', accent: '#EC4899' },
   spiritual: { bg: 'rgba(168, 85, 247, 0.12)', text: '#C084FC', border: 'rgba(168, 85, 247, 0.35)', accent: '#A855F7' },
-  financial: { bg: 'rgba(16, 185, 129, 0.12)', text: '#34D399', border: 'rgba(16, 185, 129, 0.35)', accent: '#10B981' },
+  financial: { bg: 'rgba(251, 191, 36, 0.12)', text: '#fbbf24', border: 'rgba(251, 191, 36, 0.35)', accent: '#fbbf24' },
 };
 
 const STORAGE_KEY = 'lifeos_canvas_boards_v3';
@@ -1471,7 +1471,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                       <div className="flex items-center justify-between mb-2 pl-1.5">
                         <div className="flex items-center gap-1.5">
                           {node.type === 'task' ? (
-                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-orange-500/15 text-orange-300 border border-orange-500/30">
+                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
                               <CheckSquare size={10} />
                               <span>Task</span>
                             </span>
@@ -1838,7 +1838,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                     <div className="min-w-0 pr-2">
                       <div className="flex items-center gap-2">
                         <span className={`text-[10px] font-bold uppercase px-1.5 py-0.5 rounded ${
-                          item.type === 'task' ? 'bg-orange-500/20 text-orange-300' : 'bg-blue-500/20 text-blue-300'
+                          item.type === 'task' ? 'bg-indigo-500/20 text-indigo-300' : 'bg-blue-500/20 text-blue-300'
                         }`}>
                           {item.type}
                         </span>

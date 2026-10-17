@@ -355,9 +355,9 @@ export default function App() {
       <div className="fixed inset-0 pointer-events-none z-0">
         {/* Cyber Grid */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
-        {/* Subtle Ambient Peripheral Glows (Matching Prahari) */}
-        <div className="absolute top-0 left-[-10%] w-[40rem] h-[40rem] bg-orange-500/12 dark:bg-orange-500/8 rounded-full blur-[100px] animate-pulse pointer-events-none" style={{ animationDuration: '8s' }} />
-        <div className="absolute bottom-[-10%] right-[-5%] w-[35rem] h-[35rem] bg-indigo-500/10 dark:bg-indigo-500/6 rounded-full blur-[100px] animate-pulse pointer-events-none" style={{ animationDuration: '12s', animationDelay: '2s' }} />
+        {/* Subtle Ambient Peripheral Glows */}
+        <div className="absolute top-0 left-[-10%] w-[40rem] h-[40rem] bg-indigo-500/10 dark:bg-indigo-500/6 rounded-full blur-[100px] animate-pulse pointer-events-none" style={{ animationDuration: '8s' }} />
+        <div className="absolute bottom-[-10%] right-[-5%] w-[35rem] h-[35rem] bg-blue-500/10 dark:bg-blue-500/6 rounded-full blur-[100px] animate-pulse pointer-events-none" style={{ animationDuration: '12s', animationDelay: '2s' }} />
       </div>
 
       {/* Left Edge Hover Trigger (Claude-style hover zone when unpinned) */}
@@ -614,7 +614,7 @@ export default function App() {
                     setCaptureTarget('quadrant');
                     setShowTaskModal(true);
                   }}
-                  className="px-3.5 py-1.5 rounded-xl bg-linear-to-r from-[#FF5A1F] to-[#EA580C] text-white text-xs font-bold shadow-xs cursor-pointer hover:opacity-90"
+                  className="px-3.5 py-1.5 rounded-xl bg-linear-to-r from-indigo-500 to-blue-600 text-white text-xs font-bold shadow-xs cursor-pointer hover:opacity-90"
                 >
                   + Schedule Task
                 </button>
@@ -637,7 +637,7 @@ export default function App() {
           {activeSection === "focus" && (
             <div className="max-w-3xl mx-auto w-full py-6">
               <div className="rounded-3xl p-8 bg-white dark:bg-[#111622] border border-slate-200 dark:border-white/[0.08] shadow-lg text-center space-y-5">
-                <div className="w-14 h-14 rounded-2xl bg-orange-500/10 text-[#FF5A1F] flex items-center justify-center mx-auto shadow-inner">
+                <div className="w-14 h-14 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto shadow-inner">
                   <Clock size={28} />
                 </div>
                 <div>
@@ -650,7 +650,7 @@ export default function App() {
                 <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#0c1017] border border-slate-200 dark:border-white/[0.06] max-w-md mx-auto text-left space-y-2 text-xs">
                   <div className="flex items-center justify-between text-slate-700 dark:text-slate-300 font-bold">
                     <span>Active Focus Candidate:</span>
-                    <span className="font-mono text-[#FF5A1F]">{pt[0]?.title || 'Operational Briefing'}</span>
+                    <span className="font-mono text-indigo-600 dark:text-indigo-400">{pt[0]?.title || 'Operational Briefing'}</span>
                   </div>
                   <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
                     <span>Estimated Duration:</span>
@@ -664,7 +664,7 @@ export default function App() {
                     setFlowFocusTask(pt[0] || null);
                     setShowFlowModal(true);
                   }}
-                  className="px-8 py-3.5 rounded-2xl bg-linear-to-r from-[#FF5A1F] to-[#EA580C] hover:from-[#EA580C] hover:to-[#C2410C] text-white font-black text-sm shadow-[0_4px_20px_rgba(255,90,31,0.35)] cursor-pointer active:scale-95 transition-all"
+                  className="px-8 py-3.5 rounded-2xl bg-linear-to-r from-indigo-500 to-blue-600 hover:from-indigo-600 hover:to-blue-700 text-white font-black text-sm shadow-[0_4px_20px_rgba(99,102,241,0.35)] cursor-pointer active:scale-95 transition-all"
                 >
                   Launch Flow Session Now
                 </button>
@@ -684,7 +684,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setShowJournalModal(true)}
-                    className="px-4 py-2 rounded-xl bg-linear-to-r from-[#FF5A1F] to-[#EA580C] text-white text-xs font-bold cursor-pointer shadow-xs hover:opacity-90 active:scale-95 transition-all"
+                    className="px-4 py-2 rounded-xl bg-linear-to-r from-indigo-500 to-blue-600 text-white text-xs font-bold cursor-pointer shadow-xs hover:opacity-90 active:scale-95 transition-all"
                   >
                     Open Evening Chronicle
                   </button>
@@ -703,7 +703,7 @@ export default function App() {
                   </div>
                   <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#0c1017] border border-slate-200 dark:border-white/[0.06]">
                     <span className="text-[10px] font-mono font-bold uppercase text-slate-400 block">Focus Momentum</span>
-                    <span className="text-2xl font-black text-[#FF5A1F] font-mono mt-1 block">94%</span>
+                    <span className="text-2xl font-black text-indigo-600 dark:text-indigo-400 font-mono mt-1 block">94%</span>
                     <span className="text-[11px] text-slate-500">Cognitive clarity</span>
                   </div>
                 </div>
@@ -752,7 +752,7 @@ export default function App() {
               onClick={() => setActiveSection("tasks")}
               className={`flex flex-col items-center gap-1 bg-transparent border-0 cursor-pointer p-1.5 min-w-[52px] transition-colors ${
                 activeSection === "tasks" 
-                  ? "text-orange-500 dark:text-orange-400 font-bold" 
+                  ? "text-indigo-600 dark:text-indigo-400 font-bold" 
                   : "text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-medium"
               }`}
             >
@@ -766,7 +766,7 @@ export default function App() {
               onClick={() => setActiveSection("notes")}
               className={`flex flex-col items-center gap-1 bg-transparent border-0 cursor-pointer p-1.5 min-w-[52px] transition-colors ${
                 activeSection === "notes" 
-                  ? "text-orange-500 dark:text-orange-400 font-bold" 
+                  ? "text-indigo-600 dark:text-indigo-400 font-bold" 
                   : "text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-medium"
               }`}
             >
@@ -784,7 +784,7 @@ export default function App() {
                 setShowTaskModal(true); 
               }}
               aria-label="Quick Capture"
-              className="w-12 h-12 rounded-full -translate-y-3 bg-linear-to-r from-orange-500 to-amber-500 text-white flex items-center justify-center shadow-lg shadow-orange-500/35 hover:scale-105 active:scale-95 transition-all cursor-pointer border-2 border-white dark:border-[#05080C] shrink-0"
+              className="w-12 h-12 rounded-full -translate-y-3 bg-linear-to-r from-indigo-500 to-blue-600 text-white flex items-center justify-center shadow-lg shadow-indigo-500/35 hover:scale-105 active:scale-95 transition-all cursor-pointer border-2 border-white dark:border-[#05080C] shrink-0"
             >
               <Plus size={22} strokeWidth={2.8} />
             </button>
@@ -795,7 +795,7 @@ export default function App() {
               onClick={() => setActiveSection("mindmap")}
               className={`flex flex-col items-center gap-1 bg-transparent border-0 cursor-pointer p-1.5 min-w-[52px] transition-colors ${
                 activeSection === "mindmap" 
-                  ? "text-orange-500 dark:text-orange-400 font-bold" 
+                  ? "text-indigo-600 dark:text-indigo-400 font-bold" 
                   : "text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-medium"
               }`}
             >
@@ -809,7 +809,7 @@ export default function App() {
               onClick={() => setActiveSection("organizer")}
               className={`flex flex-col items-center gap-1 bg-transparent border-0 cursor-pointer p-1.5 min-w-[52px] transition-colors ${
                 activeSection === "organizer" 
-                  ? "text-orange-500 dark:text-orange-400 font-bold" 
+                  ? "text-indigo-600 dark:text-indigo-400 font-bold" 
                   : "text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-medium"
               }`}
             >
@@ -922,7 +922,7 @@ export default function App() {
           >
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <div style={{ width: 32, height: 32, borderRadius: 8, background: "rgba(234,88,12,0.12)", display: "flex", alignItems: "center", justifyContent: "center", color: "#ea580c" }}>
+                <div style={{ width: 32, height: 32, borderRadius: 8, background: "rgba(99,102,241,0.12)", display: "flex", alignItems: "center", justifyContent: "center", color: "#6366f1" }}>
                   <Settings size={18} />
                 </div>
                 <div>
@@ -1017,7 +1017,7 @@ export default function App() {
                   cursor: "pointer"
                 }}
               >
-                <Sparkles size={18} color="#ea580c" />
+                <Sparkles size={18} color="#6366f1" />
                 <div>
                   <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-primary)" }}>AI Prompt Engine</div>
                   <div style={{ fontSize: 11, color: "var(--text-tertiary)" }}>Format tasks for external AI</div>
@@ -1079,7 +1079,7 @@ export default function App() {
           setCopilotPrompt(undefined);
           setShowCopilot(prev => !prev);
         }}
-        className="fixed bottom-[74px] sm:bottom-6 right-4 sm:right-6 z-40 flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full bg-linear-to-r from-orange-500 to-amber-500 text-white text-xs font-black shadow-[0_4px_20px_rgba(249,115,22,0.4)] hover:shadow-[0_6px_28px_rgba(249,115,22,0.55)] active:scale-95 transition-all cursor-pointer border border-white/20 select-none"
+        className="fixed bottom-[74px] sm:bottom-6 right-4 sm:right-6 z-40 flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full bg-linear-to-r from-indigo-500 to-blue-600 text-white text-xs font-black shadow-[0_4px_20px_rgba(99,102,241,0.4)] hover:shadow-[0_6px_28px_rgba(99,102,241,0.55)] active:scale-95 transition-all cursor-pointer border border-white/20 select-none"
         title="Toggle SANKALP AI Copilot"
       >
         <Sparkles size={15} />

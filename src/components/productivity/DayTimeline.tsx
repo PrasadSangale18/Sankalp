@@ -256,8 +256,8 @@ export const DayTimeline: React.FC<DayTimelineProps> = ({
                   alignItems: "center" 
                 }}
               >
-                <div style={{ width: 8, height: 8, borderRadius: "50%", background: "#FF5A1F", boxShadow: "0 0 8px #FF5A1F" }} />
-                <div style={{ width: 1.5, height: "100%", background: "#FF5A1F", opacity: 0.75, boxShadow: "0 0 6px #FF5A1F" }} />
+                <div style={{ width: 8, height: 8, borderRadius: "50%", background: "#6366F1", boxShadow: "0 0 8px #6366F1" }} />
+                <div style={{ width: 1.5, height: "100%", background: "#6366F1", opacity: 0.75, boxShadow: "0 0 6px #6366F1" }} />
               </div>
             )}
 
@@ -292,7 +292,7 @@ export const DayTimeline: React.FC<DayTimelineProps> = ({
                         style={{ width: 8, height: 8, borderRadius: "50%", flexShrink: 0, backgroundColor: pillarColor }}
                       />
                       <div style={{ display: "flex", flexDirection: "column", maxWidth: 140 }}>
-                        <span style={{ fontSize: 10, fontFamily: "var(--font-mono)", color: "#FF5A1F", fontWeight: 700 }}>
+                        <span style={{ fontSize: 10, fontFamily: "var(--font-mono)", color: "#6366F1", fontWeight: 700 }}>
                           {t.scheduledStart} ({t.estMinutes || 25}m)
                         </span>
                         <span style={{ fontSize: 12, color: "var(--text-primary)", fontWeight: 550, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
@@ -310,8 +310,8 @@ export const DayTimeline: React.FC<DayTimelineProps> = ({
                           width: 24, 
                           height: 24, 
                           borderRadius: 6, 
-                          background: "rgba(255, 90, 31, 0.15)", 
-                          color: "#FF5A1F", 
+                          background: "rgba(99, 102, 241, 0.15)", 
+                          color: "#6366F1", 
                           display: "flex", 
                           alignItems: "center", 
                           justifyContent: "center", 

@@ -495,14 +495,14 @@ export const TaskModal = ({
                       padding: "6px 10px",
                       fontSize: 12,
                       fontWeight: 500,
-                      color: "#ea580c",
-                      borderColor: "rgba(234, 88, 12, 0.25)",
-                      background: "rgba(234, 88, 12, 0.08)",
+                      color: "#6366f1",
+                      borderColor: "rgba(99, 102, 241, 0.25)",
+                      background: "rgba(99, 102, 241, 0.08)",
                       borderRadius: 7
                     }}
                     title="Export structured prompt for ChatGPT / Claude / Gemini"
                   >
-                    <Sparkles size={13} color="#ea580c" />
+                    <Sparkles size={13} color="#6366f1" />
                     <span>Prompt-Wise</span>
                   </button>
                 </div>

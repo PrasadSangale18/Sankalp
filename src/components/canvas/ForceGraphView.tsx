@@ -191,7 +191,7 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
     // Node main circle
     node.append('circle')
       .attr('r', (d: any) => d.isRoot ? 18 : d.isPillar ? 13 : 7)
-      .attr('fill', (d: any) => d.isRoot ? '#FF5A1F' : d.color || '#38BDF8')
+      .attr('fill', (d: any) => d.isRoot ? '#6366F1' : d.color || '#38BDF8')
       .attr('stroke', '#05080C')
       .attr('stroke-width', 2);
 
@@ -309,7 +309,7 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
       {/* Floating Mini-Legend Bar (Bottom Left) */}
       <div className="absolute bottom-3 left-4 z-20 flex items-center gap-3 px-3 py-1.5 rounded-xl bg-[#11161D]/90 border border-white/[0.08] backdrop-blur-md text-[11px] text-slate-400 shadow-xl pointer-events-auto">
         <div className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-[#FF5A1F]" />
+          <span className="w-2 h-2 rounded-full bg-[#6366F1]" />
           <span className="text-slate-300 font-medium">SANKALP Core</span>
         </div>
         <div className="flex items-center gap-1.5">

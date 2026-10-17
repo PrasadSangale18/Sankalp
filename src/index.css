@@ -4,11 +4,11 @@
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
 @theme {
-  --color-prahari-orange: #FF5A1F;
-  --color-prahari-orangeHover: #EA580C;
-  --color-prahari-peach: #FFF4EC;
-  --color-prahari-peachBorder: #FFD8BF;
-  --color-prahari-peachText: #E04F16;
+  --color-prahari-orange: #6366f1;
+  --color-prahari-orangeHover: #4f46e5;
+  --color-prahari-peach: #eef2ff;
+  --color-prahari-peachBorder: #c7d2fe;
+  --color-prahari-peachText: #4338ca;
 
   --color-dark-canvas: #05080C;
   --color-dark-sidebar: #080C14;
@@ -18,7 +18,7 @@
 
   --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.04);
   --shadow-cardDark: 0 8px 32px rgba(0, 0, 0, 0.35);
-  --shadow-glowOrange: 0 0 20px rgba(255, 90, 31, 0.25);
+  --shadow-glowOrange: 0 0 20px rgba(99, 102, 241, 0.25);
 }
 
 :root,
@@ -41,7 +41,7 @@
   --border-subtle: #f1f5f9;
   --border-default: #e2e8f0;
   --border-strong: #cbd5e1;
-  --border-focus: #ff5a1f;
+  --border-focus: #6366f1;
 
   /* Text Colors */
   --text-primary: #0f172a;
@@ -49,11 +49,11 @@
   --text-tertiary: #64748b;
   --text-muted: #94a3b8;
 
-  /* Accents (PRAHARI Signature Vivid Orange & Soft Peach Pill Active) */
-  --accent-primary: #ff5a1f;
-  --accent-hover: #e04f16;
-  --accent-bg: #fff4ec;
-  --accent-border: #ffd8bf;
+  /* Accents (Sankalp Linear Electric Indigo & Calm Pill Active) */
+  --accent-primary: #6366f1;
+  --accent-hover: #4f46e5;
+  --accent-bg: #eef2ff;
+  --accent-border: #c7d2fe;
   --accent-warm: #f59e0b;
 
   /* Signature Highlights from Mockup */
@@ -99,7 +99,7 @@
   --border-subtle: #161f2e;
   --border-default: #1e293b;
   --border-strong: #334155;
-  --border-focus: #ff5a1f;
+  --border-focus: #6366f1;
 
   /* Text Colors */
   --text-primary: #f8fafc;
@@ -107,11 +107,11 @@
   --text-tertiary: #64748b;
   --text-muted: #475569;
 
-  /* Accents (PRAHARI Signature Orange) */
-  --accent-primary: #ff5a1f;
-  --accent-hover: #e04f16;
-  --accent-bg: rgba(255, 90, 31, 0.12);
-  --accent-border: rgba(255, 90, 31, 0.28);
+  /* Accents (Sankalp Linear Electric Indigo & Calm Tint) */
+  --accent-primary: #6366f1;
+  --accent-hover: #4f46e5;
+  --accent-bg: rgba(99, 102, 241, 0.14);
+  --accent-border: rgba(99, 102, 241, 0.3);
   --accent-warm: #f59e0b;
 
   /* Signature Highlights from Mockup */
