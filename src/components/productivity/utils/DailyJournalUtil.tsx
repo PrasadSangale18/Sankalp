@@ -1,279 +1,656 @@
 import React, { useState, useMemo } from 'react';
-import { BookOpen, Search, Download, Upload, Plus, Eye, Edit3, Trash2 } from 'lucide-react';
+import ReactMarkdown from 'react-markdown';
+import { 
+  Plus, 
+  Download, 
+  Upload, 
+  Search, 
+  X, 
+  ArrowUpDown, 
+  Columns2, 
+  Maximize2, 
+  Minimize2, 
+  Bookmark, 
+  Star, 
+  Calendar as CalendarIcon, 
+  Eye, 
+  Edit3, 
+  Trash2, 
+  Info, 
+  Code2, 
+  Check 
+} from 'lucide-react';
 
-interface JournalEntry {
+export interface JournalEntry {
   id: string;
   date: string; // YYYY-MM-DD
-  title: string;
   content: string;
-  mood: 'peak' | 'calm' | 'thoughtful' | 'challenging';
+  title?: string;
   createdAt: number;
+  updatedAt: number;
 }
 
-const DEFAULT_ENTRIES: JournalEntry[] = [
-  {
-    id: 'j1',
-    date: new Date().toISOString().slice(0, 10),
-    title: 'Cognitive Velocity & System Polish Day',
-    content: `## Daily Win Reflections
-- Replaced the legacy orange theme with high-contrast Linear Electric Indigo.
-- Architecture feels clean, calm, and trustworthy.
-
-## Key Insights
-True productivity is not about running faster on a treadmill; it is about reducing friction until intentional execution becomes the path of least resistance.
-
-## Tomorrow's Priority Horizon
-Ship the complete 24 Productivity Utilities Suite to production on Vercel.`,
-    mood: 'peak',
-    createdAt: Date.now()
-  }
-];
-
 export const DailyJournalUtil: React.FC = () => {
+  // Persistence with backward compatibility
   const [entries, setEntries] = useState<JournalEntry[]>(() => {
     try {
-      const saved = localStorage.getItem('sankalp_util_journal_entries');
-      return saved ? JSON.parse(saved) : DEFAULT_ENTRIES;
+      const saved = localStorage.getItem('sankalp_util_daily_journal') || 
+                    localStorage.getItem('sankalp_util_journal_entries');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          return parsed.map((item: any) => ({
+            id: item.id || Date.now().toString(),
+            date: item.date || new Date().toISOString().slice(0, 10),
+            content: item.content || '',
+            title: item.title,
+            createdAt: item.createdAt || Date.now(),
+            updatedAt: item.updatedAt || Date.now()
+          }));
+        }
+      }
+      return [];
     } catch {
-      return DEFAULT_ENTRIES;
+      return [];
     }
   });
 
-  const [activeId, setActiveId] = useState<string>(() => entries[0]?.id || 'j1');
+  const [activeId, setActiveId] = useState<string | null>(() => {
+    return entries.length > 0 ? entries[0].id : null;
+  });
+
   const [search, setSearch] = useState('');
-  const [isPreview, setIsPreview] = useState(false);
+  const [activeTab, setActiveTab] = useState<'write' | 'preview'>('write');
+  const [sortDesc, setSortDesc] = useState(true);
+  const [saveStatus, setSaveStatus] = useState<string>('✓ Saved');
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [viewMode, setViewMode] = useState<'stacked' | 'split'>('stacked');
+  const [isBookmarked, setIsBookmarked] = useState(false);
+  const [isStarred, setIsStarred] = useState(false);
+  const [copiedSnippet, setCopiedSnippet] = useState(false);
 
-  const activeEntry = entries.find(e => e.id === activeId) || entries[0] || DEFAULT_ENTRIES[0];
-
-  const saveEntries = (updated: JournalEntry[]) => {
+  // Sync to localStorage
+  const saveAllEntries = (updated: JournalEntry[]) => {
     setEntries(updated);
-    localStorage.setItem('sankalp_util_journal_entries', JSON.stringify(updated));
+    try {
+      localStorage.setItem('sankalp_util_daily_journal', JSON.stringify(updated));
+      localStorage.setItem('sankalp_util_journal_entries', JSON.stringify(updated));
+      setSaveStatus('✓ Saved');
+    } catch (e) {
+      console.error('Failed to save journal to localStorage', e);
+    }
   };
 
-  const handleUpdateActive = (fields: Partial<JournalEntry>) => {
-    const updated = entries.map(e => e.id === activeEntry.id ? { ...e, ...fields } : e);
-    saveEntries(updated);
-  };
+  const activeEntry = useMemo(() => {
+    return entries.find(e => e.id === activeId) || null;
+  }, [entries, activeId]);
 
+  // Handle New Entry (Dated today; if today exists, continue where left off)
   const handleNewEntry = () => {
     const todayStr = new Date().toISOString().slice(0, 10);
+    const existing = entries.find(e => e.date === todayStr);
+
+    if (existing) {
+      setActiveId(existing.id);
+      setActiveTab('write');
+      return;
+    }
+
     const newEntry: JournalEntry = {
       id: Date.now().toString(),
       date: todayStr,
-      title: 'Daily Reflection & Synthesis',
-      content: '## Daily Reflection\n\nWhat worked well today?\n\nWhat did I learn?',
-      mood: 'calm',
-      createdAt: Date.now()
+      content: '',
+      createdAt: Date.now(),
+      updatedAt: Date.now()
     };
-    saveEntries([newEntry, ...entries]);
+
+    const nextEntries = [newEntry, ...entries];
+    saveAllEntries(nextEntries);
     setActiveId(newEntry.id);
+    setActiveTab('write');
   };
 
-  const handleDeleteEntry = (id: string) => {
-    if (entries.length <= 1) return;
+  // Update content of active entry
+  const handleContentChange = (content: string) => {
+    if (!activeEntry) return;
+    setSaveStatus('Saving...');
+    const now = Date.now();
+    const updated = entries.map(e => 
+      e.id === activeEntry.id ? { ...e, content, updatedAt: now } : e
+    );
+    saveAllEntries(updated);
+  };
+
+  // Change date for active entry (One entry per date rule)
+  const handleDateChange = (newDate: string) => {
+    if (!activeEntry || !newDate || newDate === activeEntry.date) return;
+
+    // Check if another entry already has this date
+    const existingAtDate = entries.find(e => e.date === newDate && e.id !== activeEntry.id);
+    if (existingAtDate) {
+      // Switch to existing entry for that date to preserve "Each date holds one entry"
+      setActiveId(existingAtDate.id);
+      return;
+    }
+
+    const updated = entries.map(e => 
+      e.id === activeEntry.id ? { ...e, date: newDate, updatedAt: Date.now() } : e
+    );
+    saveAllEntries(updated);
+  };
+
+  // Delete active or specified entry
+  const handleDelete = (id: string) => {
     const updated = entries.filter(e => e.id !== id);
-    saveEntries(updated);
-    setActiveId(updated[0].id);
+    saveAllEntries(updated);
+    if (activeId === id) {
+      setActiveId(updated.length > 0 ? updated[0].id : null);
+    }
   };
 
+  // Export all entries as JSON file
   const handleExportJSON = () => {
     const jsonStr = JSON.stringify(entries, null, 2);
     const blob = new Blob([jsonStr], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `sankalp_journal_backup_${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `daily-journal-export-${new Date().toISOString().slice(0, 10)}.json`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
+    URL.revokeObjectURL(url);
   };
 
+  // Import JSON file with validation & merge
   const handleImportJSON = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+
     const reader = new FileReader();
     reader.onload = (event) => {
       try {
-        const parsed = JSON.parse(event.target?.result as string);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          saveEntries(parsed);
-          setActiveId(parsed[0].id);
+        const raw = event.target?.result as string;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          // Merge by date
+          const entryMap = new Map<string, JournalEntry>();
+          entries.forEach(item => entryMap.set(item.date, item));
+          parsed.forEach((item: any) => {
+            if (item && item.date) {
+              const prev = entryMap.get(item.date);
+              entryMap.set(item.date, {
+                id: item.id || prev?.id || Date.now().toString() + Math.random(),
+                date: item.date,
+                content: item.content || prev?.content || '',
+                title: item.title || prev?.title,
+                createdAt: item.createdAt || prev?.createdAt || Date.now(),
+                updatedAt: item.updatedAt || prev?.updatedAt || Date.now()
+              });
+            }
+          });
+          const merged = Array.from(entryMap.values()).sort((a, b) => b.date.localeCompare(a.date));
+          saveAllEntries(merged);
+          if (merged.length > 0) {
+            setActiveId(merged[0].id);
+          }
         }
-      } catch {
-        alert('Invalid JSON file format.');
+      } catch (err) {
+        alert('Invalid JSON file format. Please check the file and try again.');
       }
     };
     reader.readAsText(file);
+    e.target.value = '';
   };
 
-  const filteredEntries = useMemo(() => {
-    if (!search.trim()) return entries;
-    const q = search.toLowerCase();
-    return entries.filter(e => 
-      e.title.toLowerCase().includes(q) || e.content.toLowerCase().includes(q) || e.date.includes(q)
-    );
-  }, [entries, search]);
+  // Download individual active entry as Markdown .md file
+  const handleDownloadSingleMd = () => {
+    if (!activeEntry) return;
+    const blob = new Blob([activeEntry.content || ''], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${activeEntry.date}-journal.md`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
 
-  const wordCount = (activeEntry.content.trim().match(/\S+/g) || []).length;
+  // Copy embed snippet
+  const handleCopySnippet = () => {
+    const snippet = `<iframe src="https://daily-journal.utils.com?embed=1" style="width:100%; height:640px; border:1px solid #ccc; border-radius:8px" title="Daily Journal"></iframe>`;
+    navigator.clipboard.writeText(snippet);
+    setCopiedSnippet(true);
+    setTimeout(() => setCopiedSnippet(false), 2500);
+  };
+
+  // Filter & sort entries
+  const filteredEntries = useMemo(() => {
+    let result = [...entries];
+    if (search.trim()) {
+      const q = search.toLowerCase();
+      result = result.filter(e => 
+        e.date.includes(q) || e.content.toLowerCase().includes(q)
+      );
+    }
+    result.sort((a, b) => {
+      return sortDesc 
+        ? b.date.localeCompare(a.date) 
+        : a.date.localeCompare(b.date);
+    });
+    return result;
+  }, [entries, search, sortDesc]);
+
+  // Statistics for active entry
+  const wordCount = useMemo(() => {
+    if (!activeEntry?.content) return 0;
+    return (activeEntry.content.trim().match(/\S+/g) || []).length;
+  }, [activeEntry?.content]);
+
+  const charCount = activeEntry?.content ? activeEntry.content.length : 0;
+
+  // Format date readable
+  const formatReadableDate = (dateStr: string) => {
+    try {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+    } catch {
+      return dateStr;
+    }
+  };
 
   return (
-    <div className="w-full max-w-5xl mx-auto space-y-6">
-      {/* Top Bar */}
-      <div className="p-5 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <BookOpen className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
-            <span>Daily Journal & Long-Term Memory</span>
-          </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400">Dated entries, Markdown rendering, full-text search, and JSON export/import</p>
+    <div className={`w-full max-w-5xl mx-auto space-y-6 text-slate-100 transition-all ${isFullscreen ? 'fixed inset-0 z-50 p-6 bg-[#0E1318] overflow-y-auto max-w-none' : ''}`}>
+      
+      {/* HEADER SECTION */}
+      <div className="space-y-3">
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex items-center gap-3">
+            {/* Spiral Notebook Icon */}
+            <div className="w-10 h-10 rounded-xl bg-slate-800/80 border border-slate-700/60 flex items-center justify-center shrink-0 shadow-sm">
+              <svg className="w-6 h-6 text-slate-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="4" y="3" width="16" height="18" rx="2" />
+                <line x1="2" y1="7" x2="6" y2="7" />
+                <line x1="2" y1="12" x2="6" y2="12" />
+                <line x1="2" y1="17" x2="6" y2="17" />
+                <line x1="9" y1="8" x2="16" y2="8" />
+                <line x1="9" y1="12" x2="16" y2="12" />
+                <line x1="9" y1="16" x2="14" y2="16" />
+              </svg>
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+              Daily Journal
+            </h1>
+          </div>
+
+          {/* Quick Action Utility Icons */}
+          <div className="flex items-center gap-3 text-slate-400">
+            <button 
+              type="button" 
+              onClick={() => setViewMode(v => v === 'split' ? 'stacked' : 'split')} 
+              className={`p-1.5 rounded-lg hover:bg-slate-800 hover:text-slate-200 transition-colors ${viewMode === 'split' ? 'text-indigo-400 bg-slate-800/60' : ''}`}
+              title="Toggle split/side view"
+            >
+              <Columns2 size={18} />
+            </button>
+            <button 
+              type="button" 
+              onClick={() => setIsFullscreen(f => !f)} 
+              className="p-1.5 rounded-lg hover:bg-slate-800 hover:text-slate-200 transition-colors"
+              title="Toggle fullscreen"
+            >
+              {isFullscreen ? <Minimize2 size={18} /> : <Maximize2 size={18} />}
+            </button>
+            <button 
+              type="button" 
+              onClick={() => setIsBookmarked(b => !b)} 
+              className="p-1.5 rounded-lg hover:bg-slate-800 hover:text-slate-200 transition-colors"
+              title="Bookmark tool"
+            >
+              <Bookmark size={18} className={isBookmarked ? 'fill-indigo-500 text-indigo-500' : ''} />
+            </button>
+            <button 
+              type="button" 
+              onClick={() => setIsStarred(s => !s)} 
+              className="p-1.5 rounded-lg hover:bg-slate-800 hover:text-slate-200 transition-colors"
+              title="Star tool"
+            >
+              <Star size={18} className={isStarred ? 'fill-amber-400 text-amber-400' : ''} />
+            </button>
+          </div>
         </div>
 
+        {/* Subtitle */}
+        <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-4xl">
+          A private, dated journal that lives entirely in your browser. Write entries in Markdown, search across everything you've written, and export or import your whole journal as a file. Nothing is ever sent to a server.
+        </p>
+      </div>
+
+      {/* TOP CONTROLS BAR */}
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
         <div className="flex items-center gap-2">
+          {/* New Entry Button */}
           <button
             type="button"
             onClick={handleNewEntry}
-            className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
+            className="px-3.5 py-1.5 rounded-lg bg-[#323D4D] hover:bg-[#3D4B5D] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm active:scale-95"
           >
-            <Plus size={14} />
+            <Plus size={15} />
             <span>New Entry</span>
           </button>
 
+          {/* Export Button */}
           <button
             type="button"
             onClick={handleExportJSON}
-            className="p-2 rounded-xl bg-slate-100 dark:bg-[#0B0F15] hover:bg-slate-200 text-slate-600 dark:text-slate-300 cursor-pointer"
-            title="Export JSON backup"
+            className="px-3 py-1.5 rounded-lg border border-[#2D3748] hover:bg-[#1E2631] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+            title="Download full JSON backup"
           >
-            <Download size={15} />
+            <Download size={14} />
+            <span>Export</span>
           </button>
 
-          <label className="p-2 rounded-xl bg-slate-100 dark:bg-[#0B0F15] hover:bg-slate-200 text-slate-600 dark:text-slate-300 cursor-pointer" title="Import JSON backup">
-            <Upload size={15} />
+          {/* Import Button */}
+          <label 
+            className="px-3 py-1.5 rounded-lg border border-[#2D3748] hover:bg-[#1E2631] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+            title="Import JSON backup"
+          >
+            <Upload size={14} />
+            <span>Import</span>
             <input type="file" accept=".json" onChange={handleImportJSON} className="hidden" />
           </label>
+
+          {/* Sort Order Toggle */}
+          <button
+            type="button"
+            onClick={() => setSortDesc(s => !s)}
+            className="p-1.5 rounded-lg border border-[#2D3748] hover:bg-[#1E2631] text-slate-300 transition-colors cursor-pointer"
+            title={sortDesc ? 'Sorted by Newest First' : 'Sorted by Oldest First'}
+          >
+            <ArrowUpDown size={14} />
+          </button>
+        </div>
+
+        {/* Right Status */}
+        <div className="flex items-center gap-3 text-xs text-slate-400 font-sans">
+          <span className="flex items-center gap-1 text-emerald-400 font-medium">
+            <Check size={13} className="stroke-[2.5]" />
+            <span>{saveStatus.replace('✓ ', '')}</span>
+          </span>
+          <span className="text-slate-400 font-mono">
+            {entries.length} {entries.length === 1 ? 'entry' : 'entries'}
+          </span>
         </div>
       </div>
 
-      {/* 2-Pane Editor Layout */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
-        {/* Left Sidebar: Entries List & Search */}
-        <div className="md:col-span-4 p-4 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-3 flex flex-col max-h-[600px]">
-          {/* Search Bar */}
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08]">
-            <Search size={14} className="text-slate-400" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search past reflections..."
-              className="w-full bg-transparent border-0 outline-none text-xs text-slate-900 dark:text-white"
-            />
-          </div>
+      {/* SEARCH BAR */}
+      <div className="relative w-full">
+        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 w-4 h-4 pointer-events-none" />
+        <input
+          type="text"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Search entries by date or content.."
+          className="w-full bg-[#141A22] border border-[#232B36] rounded-lg pl-9 pr-9 py-2 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-slate-500 transition-colors font-sans"
+        />
+        {search && (
+          <button
+            type="button"
+            onClick={() => setSearch('')}
+            className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white transition-colors cursor-pointer"
+            title="Clear search"
+          >
+            <X size={14} />
+          </button>
+        )}
+      </div>
 
-          {/* Entries list */}
-          <div className="space-y-1.5 flex-1 overflow-y-auto pr-1">
-            {filteredEntries.map(entry => (
+      {/* ENTRIES LIST OR EMPTY BANNER */}
+      {filteredEntries.length === 0 ? (
+        <div className="w-full py-3 px-4 rounded-lg bg-[#141A22]/70 border border-[#232B36] text-center text-xs sm:text-sm text-slate-400 font-sans">
+          {search ? 'No matching entries found for this search.' : 'No entries yet. Click "New Entry" to begin.'}
+        </div>
+      ) : (
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 pt-0.5 scrollbar-thin">
+          {filteredEntries.map(entry => {
+            const isSelected = entry.id === activeId;
+            return (
               <button
                 key={entry.id}
                 type="button"
-                onClick={() => setActiveId(entry.id)}
-                className={`w-full text-left p-3 rounded-xl transition-all cursor-pointer ${
-                  entry.id === activeEntry.id
-                    ? 'bg-indigo-500/10 dark:bg-indigo-500/15 border border-indigo-500/30'
-                    : 'hover:bg-slate-50 dark:hover:bg-white/[0.02] border border-transparent'
+                onClick={() => {
+                  setActiveId(entry.id);
+                  setActiveTab('write');
+                }}
+                className={`group px-3 py-1.5 rounded-lg text-xs font-mono shrink-0 transition-all cursor-pointer flex items-center gap-2 border ${
+                  isSelected
+                    ? 'bg-[#1E2632] border-indigo-500/50 text-white shadow-sm'
+                    : 'bg-[#141A22] border-[#232B36] text-slate-400 hover:text-slate-200 hover:border-slate-600'
                 }`}
               >
-                <div className="flex items-center justify-between text-[10px] text-slate-400 font-mono mb-1">
-                  <span>{entry.date}</span>
-                  <span className="capitalize">{entry.mood}</span>
-                </div>
-                <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
-                  {entry.title || 'Untitled Entry'}
-                </div>
-                <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
-                  {entry.content.replace(/[#*`_]/g, '')}
-                </div>
+                <CalendarIcon size={12} className={isSelected ? 'text-indigo-400' : 'text-slate-500'} />
+                <span>{entry.date}</span>
+                {isSelected && (
+                  <span
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleDelete(entry.id);
+                    }}
+                    className="opacity-0 group-hover:opacity-100 hover:text-rose-400 ml-0.5 transition-opacity"
+                    title="Delete entry"
+                  >
+                    <X size={12} />
+                  </span>
+                )}
               </button>
-            ))}
-          </div>
+            );
+          })}
         </div>
+      )}
 
-        {/* Right Pane: Active Journal Document */}
-        <div className="md:col-span-8 p-6 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm flex flex-col space-y-4 min-h-[500px]">
-          {/* Entry Header */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-white/[0.06]">
-            <div className="flex-1 min-w-0">
-              <input
-                type="text"
-                value={activeEntry.title}
-                onChange={(e) => handleUpdateActive({ title: e.target.value })}
-                placeholder="Entry Title..."
-                className="w-full text-base font-extrabold text-slate-900 dark:text-white bg-transparent border-0 outline-none"
-              />
-              <div className="flex items-center gap-3 mt-1 text-xs text-slate-400 font-mono">
+      {/* MAIN WRITING / EDITOR CARD */}
+      {!activeEntry ? (
+        <div className="w-full min-h-[340px] rounded-xl bg-[#141A22]/50 border border-[#232B36] flex flex-col items-center justify-center p-8 text-center space-y-3">
+          <div className="w-12 h-12 rounded-2xl bg-slate-800/40 border border-slate-700/50 flex items-center justify-center text-slate-500">
+            <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="12" y1="12" x2="12" y2="18" />
+              <line x1="9" y1="15" x2="15" y2="15" />
+            </svg>
+          </div>
+          <p className="text-xs sm:text-sm text-slate-400 font-sans">
+            Select an entry or create a new one to start writing.
+          </p>
+          <button
+            type="button"
+            onClick={handleNewEntry}
+            className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm"
+          >
+            <Plus size={14} />
+            <span>Create Today's Entry</span>
+          </button>
+        </div>
+      ) : (
+        <div className="w-full rounded-xl bg-[#141A22]/50 border border-[#232B36] overflow-hidden flex flex-col shadow-sm">
+          {/* Editor Header Toolbar */}
+          <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 border-b border-[#232B36] bg-[#11161D]">
+            {/* Left: Date Selector */}
+            <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#182029] border border-[#2D3748] text-xs font-mono text-slate-200">
+                <CalendarIcon size={13} className="text-slate-400" />
                 <input
                   type="date"
                   value={activeEntry.date}
-                  onChange={(e) => handleUpdateActive({ date: e.target.value })}
-                  className="bg-transparent border-0 outline-none text-slate-500 cursor-pointer"
+                  onChange={(e) => handleDateChange(e.target.value)}
+                  className="bg-transparent border-0 outline-none text-slate-200 cursor-pointer font-mono"
+                  title="Change date of this entry"
                 />
-                <span>•</span>
-                <span>{wordCount} words</span>
               </div>
+              <span className="text-xs text-slate-400 font-sans hidden sm:inline">
+                {formatReadableDate(activeEntry.date)}
+              </span>
             </div>
 
+            {/* Right: Write / Preview Tabs & Download */}
             <div className="flex items-center gap-2">
-              <select
-                value={activeEntry.mood}
-                onChange={(e) => handleUpdateActive({ mood: e.target.value as any })}
-                className="px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08] text-xs font-semibold text-slate-700 dark:text-slate-300 outline-none"
-              >
-                <option value="peak">⚡ Peak Focus</option>
-                <option value="calm">🌊 Calm Momentum</option>
-                <option value="thoughtful">💡 Thoughtful</option>
-                <option value="challenging">🔥 High Challenge</option>
-              </select>
-
-              <button
-                type="button"
-                onClick={() => setIsPreview(!isPreview)}
-                className={`p-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
-                  isPreview
-                    ? 'bg-indigo-600 text-white border-indigo-600'
-                    : 'bg-slate-100 dark:bg-[#0B0F15] border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-300'
-                }`}
-                title="Toggle Markdown Preview"
-              >
-                {isPreview ? <Edit3 size={15} /> : <Eye size={15} />}
-              </button>
-
-              {entries.length > 1 && (
+              <div className="flex items-center p-0.5 rounded-lg bg-[#182029] border border-[#2D3748]">
                 <button
                   type="button"
-                  onClick={() => handleDeleteEntry(activeEntry.id)}
-                  className="p-2 rounded-xl text-slate-400 hover:text-rose-500 cursor-pointer"
-                  title="Delete entry"
+                  onClick={() => setActiveTab('write')}
+                  className={`px-3 py-1 rounded-md text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${
+                    activeTab === 'write'
+                      ? 'bg-indigo-600 text-white shadow-sm'
+                      : 'text-slate-400 hover:text-slate-200'
+                  }`}
                 >
-                  <Trash2 size={15} />
+                  <Edit3 size={13} />
+                  <span>Write</span>
                 </button>
-              )}
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('preview')}
+                  className={`px-3 py-1 rounded-md text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${
+                    activeTab === 'preview'
+                      ? 'bg-indigo-600 text-white shadow-sm'
+                      : 'text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  <Eye size={13} />
+                  <span>Preview</span>
+                </button>
+              </div>
+
+              {/* Download Individual Markdown */}
+              <button
+                type="button"
+                onClick={handleDownloadSingleMd}
+                className="px-2.5 py-1 rounded-md border border-[#2D3748] hover:bg-[#1E2631] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+                title="Download this entry as a .md file"
+              >
+                <Download size={13} />
+                <span className="hidden sm:inline">Download .md</span>
+              </button>
+
+              {/* Delete Entry */}
+              <button
+                type="button"
+                onClick={() => handleDelete(activeEntry.id)}
+                className="p-1.5 rounded-md hover:bg-rose-500/10 text-slate-400 hover:text-rose-400 transition-colors cursor-pointer"
+                title="Delete this entry"
+              >
+                <Trash2 size={14} />
+              </button>
             </div>
           </div>
 
-          {/* Content Area */}
-          <div className="flex-1 min-h-[350px]">
-            {isPreview ? (
-              <div className="prose dark:prose-invert max-w-none text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed whitespace-pre-wrap">
-                {activeEntry.content}
-              </div>
-            ) : (
+          {/* Editor Body */}
+          <div className="p-4 sm:p-6 min-h-[340px]">
+            {activeTab === 'write' ? (
               <textarea
                 value={activeEntry.content}
-                onChange={(e) => handleUpdateActive({ content: e.target.value })}
-                placeholder="Write your stream of consciousness, mental models, daily insights in Markdown..."
-                className="w-full h-full min-h-[350px] bg-transparent border-0 outline-none resize-none text-xs sm:text-sm font-mono leading-relaxed text-slate-900 dark:text-slate-100"
+                onChange={(e) => handleContentChange(e.target.value)}
+                placeholder="Write your entry in Markdown... (# headings, **bold**, *italic*, `code`, > quotes, - lists)"
+                className="w-full min-h-[320px] bg-transparent border-0 outline-none resize-y text-xs sm:text-sm font-mono leading-relaxed text-slate-200 placeholder-slate-600 font-normal"
+                autoFocus
               />
+            ) : (
+              <div className="min-h-[320px] prose dark:prose-invert max-w-none text-xs sm:text-sm leading-relaxed text-slate-200 space-y-3">
+                {activeEntry.content.trim() ? (
+                  <ReactMarkdown>{activeEntry.content}</ReactMarkdown>
+                ) : (
+                  <div className="text-slate-500 italic py-10 text-center">
+                    Nothing written yet for this entry. Switch to Write tab to begin.
+                  </div>
+                )}
+              </div>
             )}
+          </div>
+
+          {/* Editor Footer Status */}
+          <div className="flex items-center justify-between px-4 py-2.5 border-t border-[#232B36] bg-[#11161D] text-[11px] text-slate-400 font-mono">
+            <div>
+              <span>{wordCount} words</span>
+              <span className="mx-2">•</span>
+              <span>{charCount} characters</span>
+            </div>
+            <div className="flex items-center gap-1.5 text-emerald-400">
+              <Check size={12} className="stroke-[2.5]" />
+              <span>Saved locally</span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* DOCUMENTATION SECTION (HOW IT WORKS) */}
+      <div className="pt-8 border-t border-[#232B36] space-y-6">
+        <div className="flex items-center gap-2 text-base font-semibold text-slate-100">
+          <Info className="w-5 h-5 text-slate-400" />
+          <span>How It Works</span>
+        </div>
+
+        <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          Daily Journal stores every entry in your browser's <strong className="text-slate-200">localStorage</strong>, so your writing stays private and works offline. No data leaves your machine and no account is required. entries persist even after you close the tab.
+        </p>
+
+        <div className="space-y-1.5">
+          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Writing Entries</h3>
+          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Click <strong className="text-slate-200">New Entry</strong> to start a journal entry dated today; you can change the date with the date picker. Each date holds one entry, so opening today's date again continues where you left off. Text saves automatically as you type.
+          </p>
+        </div>
+
+        <div className="space-y-1.5">
+          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Markdown Support</h3>
+          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Write in Markdown and switch to the Preview tab to see it formatted. Supported syntax includes # headings, <strong>bold</strong>, <em>italic</em>, <code className="px-1 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">code</code>, fenced code blocks, &gt; quotes, - bullet lists, numbered lists, links, and horizontal rules.
+          </p>
+        </div>
+
+        <div className="space-y-1.5">
+          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Search</h3>
+          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Type in the search box to filter your entries instantly. Search matches both the entry date and the full text of every entry, so you can quickly find a memory or note from any day.
+          </p>
+        </div>
+
+        <div className="space-y-1.5">
+          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Export, Import & Download</h3>
+          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Use <strong className="text-slate-200">Export</strong> to download all entries as a single JSON file for backup or transfer to another device, and <strong className="text-slate-200">Import</strong> to merge an exported file back in. You can also download any individual entry as a .md Markdown file using the download button in the editor.
+          </p>
+        </div>
+
+        {/* Embed This Util */}
+        <div className="space-y-2.5 pt-2">
+          <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-200">
+            <Code2 className="w-4 h-4 text-slate-400" />
+            <span>Embed This Util</span>
+          </div>
+          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            You can embed this util on your own site as a widget. Adding <code className="px-1.5 py-0.5 rounded bg-slate-800 text-indigo-400 font-mono text-xs">?embed=1</code> to the URL loads a compact version with just the tool itself; no header, menu, or documentation. Paste this snippet into your HTML:
+          </p>
+          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#232B36] text-xs font-mono text-slate-300 overflow-x-auto select-all">
+            &lt;iframe src="https://daily-journal.utils.com?embed=1" style="width:100%; height:640px; border:1px solid #ccc; border-radius:8px" title="Daily Journal"&gt;&lt;/iframe&gt;
+          </div>
+          <div className="flex items-center gap-3 pt-1">
+            <button
+              type="button"
+              onClick={handleCopySnippet}
+              className="text-xs font-semibold text-indigo-400 hover:text-indigo-300 transition-colors cursor-pointer flex items-center gap-1"
+            >
+              {copiedSnippet ? (
+                <>
+                  <Check size={13} className="text-emerald-400" />
+                  <span className="text-emerald-400">Copied snippet</span>
+                </>
+              ) : (
+                <span>Copy snippet</span>
+              )}
+            </button>
+            <span className="text-xs text-slate-500">Adjust the height to taste.</span>
           </div>
         </div>
       </div>
