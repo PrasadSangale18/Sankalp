@@ -16,6 +16,7 @@ interface TopBarProps {
   inboxCount?: number;
   isDarkMode: boolean;
   onToggleDarkMode: () => void;
+  activePillar?: string;
   onQuickCapture?: () => void;
   onOpenPromptWise?: () => void;
   onOpenCopilot?: () => void;
@@ -34,6 +35,48 @@ interface TopBarProps {
   children?: React.ReactNode;
 }
 
+const getPillarGlassGlow = (pillar?: string) => {
+  switch (pillar) {
+    case 'physical':
+      return {
+        glow: 'from-amber-500/25 via-orange-400/20 to-amber-500/20 dark:from-amber-500/30 dark:via-orange-500/15 dark:to-amber-500/10',
+        sheen: 'bg-gradient-to-b from-amber-500/10 via-orange-400/4 to-transparent dark:from-amber-500/14 dark:via-transparent dark:to-transparent',
+        line: 'via-amber-400/50 dark:via-amber-400/35'
+      };
+    case 'mental':
+      return {
+        glow: 'from-sky-500/25 via-blue-400/20 to-sky-500/20 dark:from-sky-500/30 dark:via-blue-500/15 dark:to-sky-500/10',
+        sheen: 'bg-gradient-to-b from-sky-500/10 via-blue-400/4 to-transparent dark:from-sky-500/14 dark:via-transparent dark:to-transparent',
+        line: 'via-sky-400/50 dark:via-sky-400/35'
+      };
+    case 'relational':
+      return {
+        glow: 'from-rose-500/25 via-pink-400/20 to-rose-500/20 dark:from-rose-500/30 dark:via-pink-500/15 dark:to-rose-500/10',
+        sheen: 'bg-gradient-to-b from-rose-500/10 via-pink-400/4 to-transparent dark:from-rose-500/14 dark:via-transparent dark:to-transparent',
+        line: 'via-rose-400/50 dark:via-rose-400/35'
+      };
+    case 'spiritual':
+      return {
+        glow: 'from-purple-500/25 via-violet-400/20 to-purple-500/20 dark:from-purple-500/30 dark:via-violet-500/15 dark:to-purple-500/10',
+        sheen: 'bg-gradient-to-b from-purple-500/10 via-violet-400/4 to-transparent dark:from-purple-500/14 dark:via-transparent dark:to-transparent',
+        line: 'via-purple-400/50 dark:via-purple-400/35'
+      };
+    case 'financial':
+      return {
+        glow: 'from-emerald-500/25 via-teal-400/20 to-emerald-500/20 dark:from-emerald-500/30 dark:via-teal-500/15 dark:to-emerald-500/10',
+        sheen: 'bg-gradient-to-b from-emerald-500/10 via-teal-400/4 to-transparent dark:from-emerald-500/14 dark:via-transparent dark:to-transparent',
+        line: 'via-emerald-400/50 dark:via-emerald-400/35'
+      };
+    default:
+      // Prahari / Sankalp signature luminous orange liquid glass spread
+      return {
+        glow: 'from-orange-500/25 via-amber-400/25 to-orange-500/20 dark:from-orange-500/30 dark:via-amber-500/15 dark:to-orange-500/10',
+        sheen: 'bg-gradient-to-b from-orange-500/10 via-amber-400/4 to-transparent dark:from-orange-500/14 dark:via-transparent dark:to-transparent',
+        line: 'via-orange-400/50 dark:via-orange-400/35'
+      };
+  }
+};
+
 export const TopBar: React.FC<TopBarProps> = ({
   currentView,
   onViewChange,
@@ -41,6 +84,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   inboxCount = 0,
   isDarkMode,
   onToggleDarkMode,
+  activePillar,
   pageTitle = "Shift Radar",
   onToggleSidebar,
   onMenuToggle,
@@ -64,11 +108,28 @@ export const TopBar: React.FC<TopBarProps> = ({
     return trimmed.slice(0, 2).toUpperCase() || 'PR';
   };
   const initials = getInitials(user?.name);
+  const glassTheme = getPillarGlassGlow(activePillar);
 
   return (
-    <header className="sticky top-0 z-30 h-16 bg-white dark:bg-[#05080C] border-b border-slate-200 dark:border-[#1E293B] px-3 sm:px-4 md:px-8 flex items-center justify-between transition-colors shadow-xs">
+    <header className="relative sticky top-0 z-30 h-16 bg-white/75 dark:bg-[#05080C]/75 backdrop-blur-xl backdrop-saturate-180 border-b border-slate-200/80 dark:border-[#1E293B]/80 px-3 sm:px-4 md:px-8 flex items-center justify-between transition-colors shadow-xs overflow-hidden select-none">
+      {/* Liquid Glass Ambient Color Spreading Sheen (Prahari / Apple iOS Liquid Glass) */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
+        {/* Ambient radial color spreading orb diffusing into the top glass */}
+        <div 
+          className={`absolute -top-10 left-1/2 -translate-x-1/2 w-4/5 max-w-3xl h-24 bg-gradient-to-r ${glassTheme.glow} blur-2xl rounded-full transition-all duration-700 ease-out`} 
+        />
+        {/* Subtle vertical frosted glass tint */}
+        <div 
+          className={`absolute inset-0 ${glassTheme.sheen} transition-all duration-700 ease-out`} 
+        />
+        {/* Specular glass highlight line at the very top edge (Apple iOS specular reflection) */}
+        <div className={`absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent ${glassTheme.line} to-transparent transition-all duration-700`} />
+        {/* Fine bottom glass highlight */}
+        <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/40 dark:via-white/5 to-transparent" />
+      </div>
+
       {/* Left: Sidebar Toggle + Page Title & View Selector */}
-      <div className="flex items-center gap-2 sm:gap-3">
+      <div className="relative z-10 flex items-center gap-2 sm:gap-3">
         {/* Mobile Toggle Button (Clean 3 horizontal lines, borderless matching Prahari) */}
         {(onMenuToggle || onToggleSidebar) && (
           <div className="lg:hidden">
@@ -141,7 +202,7 @@ export const TopBar: React.FC<TopBarProps> = ({
       </div>
 
       {/* Center: Big Capital SANKALP Brand Title (Exact PRAHARI Styling & Hover) */}
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center pointer-events-auto">
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center pointer-events-auto z-10">
         <button
           type="button"
           onClick={onLogoClick}
@@ -152,7 +213,7 @@ export const TopBar: React.FC<TopBarProps> = ({
       </div>
 
       {/* Right Controls: Exact PRAHARI 3-item layout (Theme toggle, Bell badge, Profile pill) */}
-      <div className="flex items-center gap-2 sm:gap-3">
+      <div className="relative z-10 flex items-center gap-2 sm:gap-3">
         {/* Theme Toggle Button */}
         <button
           type="button"

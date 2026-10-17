@@ -356,9 +356,9 @@ export default function App() {
       <div className="fixed inset-0 pointer-events-none z-0">
         {/* Cyber Grid */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
-        {/* Subtle Ambient Peripheral Glows (Matching Prahari - zero center color bleeding) */}
-        <div className="absolute top-0 left-[-10%] w-[40rem] h-[40rem] bg-orange-500/5 dark:bg-orange-500/5 rounded-full blur-[100px] animate-pulse pointer-events-none" style={{ animationDuration: '8s' }} />
-        <div className="absolute bottom-[-10%] right-[-5%] w-[35rem] h-[35rem] bg-indigo-500/5 dark:bg-indigo-500/5 rounded-full blur-[100px] animate-pulse pointer-events-none" style={{ animationDuration: '12s', animationDelay: '2s' }} />
+        {/* Subtle Ambient Peripheral Glows (Matching Prahari) */}
+        <div className="absolute top-0 left-[-10%] w-[40rem] h-[40rem] bg-orange-500/12 dark:bg-orange-500/8 rounded-full blur-[100px] animate-pulse pointer-events-none" style={{ animationDuration: '8s' }} />
+        <div className="absolute bottom-[-10%] right-[-5%] w-[35rem] h-[35rem] bg-indigo-500/10 dark:bg-indigo-500/6 rounded-full blur-[100px] animate-pulse pointer-events-none" style={{ animationDuration: '12s', animationDelay: '2s' }} />
       </div>
 
       {/* Left Edge Hover Trigger (Claude-style hover zone when unpinned) */}
@@ -403,73 +403,79 @@ export default function App() {
           isPinned ? 'lg:pl-64' : 'lg:pl-0'
         }`}
       >
-        {/* Prahari Top Command Bar */}
-        <TopBar
-          currentView={taskViewMode}
-          onViewChange={(view) => setTaskViewMode(view)}
-          showViewSwitcher={activeSection === 'tasks'}
-          inboxCount={inboxCount}
-          isDarkMode={theme === 'dark'}
-          onToggleDarkMode={toggleTheme}
-          onOpenPromptWise={() => setShowPromptModal(true)}
-          onOpenCopilot={() => {
-            setCopilotPrompt(undefined);
-            setShowCopilot(true);
-          }}
-          onQuickCapture={() => {
-            setEditingTask(undefined);
-            setCaptureTarget('inbox');
-            setNewTaskQuadrant('do');
-            setShowTaskModal(true);
-          }}
-          pageTitle={
-            activeSection === "tasks" ? "Tasks & Matrix" :
-            activeSection === "calendar" ? "Calendar & Schedule" :
-            activeSection === "focus" ? "Flow Cockpit" :
-            activeSection === "habits" ? "Habits & Routines" :
-            activeSection === "notes" ? "My Notes" :
-            activeSection === "projects" || activeSection === "goals" ? "Projects & Goals" :
-            activeSection === "organizer" ? "Smart AI Organizer" :
-            activeSection === "mindmap" ? "Mind Map" :
-            activeSection === "journal" ? "Daily Journal" :
-            activeSection === "analytics" ? "Productivity Analytics" :
-            activeSection === "import" ? "CSV Bulk Import" :
-            activeSection === "review" ? "Weekly Review" :
-            activeSection === "settings" ? "Settings" :
-            activeSection === "today" ? "Executive Daily Briefing" :
-            "Tasks & Matrix"
-          }
-          onSearchClick={() => setShowCommandPalette(true)}
-          onMenuToggle={() => setSidebarOpen(!sidebarOpen)}
-          onDesktopMenuToggle={togglePin}
-          onDesktopMouseEnter={handleMouseEnter}
-          onDesktopMouseLeave={handleMouseLeave}
-          isDesktopOpen={isDesktopVisible}
-          isPinned={isPinned}
-          isMobile={isMobile}
-          onLogoClick={() => setActiveSection('tasks')}
-          user={user}
+        {/* Scrollable Viewport with Sticky Liquid Glass TopBar */}
+        <div 
+          className={`flex-1 flex flex-col min-h-0 ${
+            activeSection === 'mindmap' ? 'overflow-hidden' : 'overflow-y-auto overflow-x-hidden'
+          }`}
         >
-          <UserProfileMenu
+          {/* Prahari Top Command Bar with Liquid Glass Color Spread */}
+          <TopBar
+            currentView={taskViewMode}
+            onViewChange={(view) => setTaskViewMode(view)}
+            showViewSwitcher={activeSection === 'tasks'}
+            inboxCount={inboxCount}
+            isDarkMode={theme === 'dark'}
+            onToggleDarkMode={toggleTheme}
+            activePillar={activeSection === 'tasks' ? activePillar : undefined}
+            onOpenPromptWise={() => setShowPromptModal(true)}
+            onOpenCopilot={() => {
+              setCopilotPrompt(undefined);
+              setShowCopilot(true);
+            }}
+            onQuickCapture={() => {
+              setEditingTask(undefined);
+              setCaptureTarget('inbox');
+              setNewTaskQuadrant('do');
+              setShowTaskModal(true);
+            }}
+            pageTitle={
+              activeSection === "tasks" ? "Tasks & Matrix" :
+              activeSection === "calendar" ? "Calendar & Schedule" :
+              activeSection === "focus" ? "Flow Cockpit" :
+              activeSection === "habits" ? "Habits & Routines" :
+              activeSection === "notes" ? "My Notes" :
+              activeSection === "projects" || activeSection === "goals" ? "Projects & Goals" :
+              activeSection === "organizer" ? "Smart AI Organizer" :
+              activeSection === "mindmap" ? "Mind Map" :
+              activeSection === "journal" ? "Daily Journal" :
+              activeSection === "analytics" ? "Productivity Analytics" :
+              activeSection === "import" ? "CSV Bulk Import" :
+              activeSection === "review" ? "Weekly Review" :
+              activeSection === "settings" ? "Settings" :
+              activeSection === "today" ? "Executive Daily Briefing" :
+              "Tasks & Matrix"
+            }
+            onSearchClick={() => setShowCommandPalette(true)}
+            onMenuToggle={() => setSidebarOpen(!sidebarOpen)}
+            onDesktopMenuToggle={togglePin}
+            onDesktopMouseEnter={handleMouseEnter}
+            onDesktopMouseLeave={handleMouseLeave}
+            isDesktopOpen={isDesktopVisible}
+            isPinned={isPinned}
+            isMobile={isMobile}
+            onLogoClick={() => setActiveSection('tasks')}
             user={user}
-            onSignOut={() => setUser(null)}
-            onOpenSettings={() => setActiveSection('settings')}
-            onOpenExport={() => setShowExportModal(true)}
-            onOpenPrompt={() => setShowPromptModal(true)}
-            onOpenUtilities={() => setShowUtilitiesModal(true)}
-          />
-        </TopBar>
+          >
+            <UserProfileMenu
+              user={user}
+              onSignOut={() => setUser(null)}
+              onOpenSettings={() => setActiveSection('settings')}
+              onOpenExport={() => setShowExportModal(true)}
+              onOpenPrompt={() => setShowPromptModal(true)}
+              onOpenUtilities={() => setShowUtilitiesModal(true)}
+            />
+          </TopBar>
 
-        {/* Content Body */}
-        <div style={{ 
-          flex: 1, 
-          overflowY: activeSection === 'mindmap' ? 'hidden' : 'auto', 
-          padding: isMobile ? 14 : (activeSection === 'mindmap' ? 0 : 24), 
-          paddingBottom: isMobile ? (activeSection === 'mindmap' ? 50 : 100) : (activeSection === 'mindmap' ? 0 : 80),
-          display: 'flex',
-          flexDirection: 'column',
-          minHeight: 0
-        }}>
+          {/* Content Body */}
+          <div style={{ 
+            flex: 1, 
+            padding: isMobile ? 14 : (activeSection === 'mindmap' ? 0 : 24), 
+            paddingBottom: isMobile ? (activeSection === 'mindmap' ? 50 : 100) : (activeSection === 'mindmap' ? 0 : 80),
+            display: 'flex',
+            flexDirection: 'column',
+            minHeight: 0
+          }}>
           {/* 1. NOTES FOR TASK WORKSPACE */}
           {activeSection === "tasks" && (
             <AnimatePresence mode="wait">
@@ -740,11 +746,12 @@ export default function App() {
           {(activeSection === "analytics" || activeSection === "review") && <WeeklyReview />}
           {activeSection === "trash" && <TrashView />}
         </div>
+        </div>
         
         {/* Mobile Fixed Bottom Navigation Bar - Exactly 4 Core Workspaces + Central Capture */}
         {isMobile && (
           <nav 
-            className="fixed bottom-0 left-0 right-0 h-16 bg-white dark:bg-[#05080C] border-t border-slate-200 dark:border-[#1E293B] flex items-center justify-around z-35 px-2 pb-[env(safe-area-inset-bottom,0px)] shadow-lg"
+            className="fixed bottom-0 left-0 right-0 h-16 bg-white/85 dark:bg-[#05080C]/85 backdrop-blur-xl border-t border-slate-200/80 dark:border-[#1E293B]/80 flex items-center justify-around z-35 px-2 pb-[env(safe-area-inset-bottom,0px)] shadow-lg"
           >
             {/* 1. To-do list */}
             <button
