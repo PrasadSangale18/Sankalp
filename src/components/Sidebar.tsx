@@ -16,7 +16,8 @@ import {
   Settings as SettingsIcon,
   LogOut,
   Download,
-  Sliders
+  Sliders,
+  Wrench
 } from 'lucide-react';
 import { SidebarToggleButton } from './SidebarToggleButton';
 
@@ -103,7 +104,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
       items: [
         { id: 'tasks', name: 'Tasks & Matrix', icon: CheckSquare, count: pendingCount > 0 ? pendingCount : undefined },
         { id: 'calendar', name: 'Calendar & Schedule', icon: Calendar },
-        { id: 'focus', name: 'Focus Timer', icon: Clock }
+        { id: 'focus', name: 'Focus Timer', icon: Clock },
+        { id: 'utils', name: 'Productivity Utils', icon: Wrench, badge: '24' }
       ]
     },
     {

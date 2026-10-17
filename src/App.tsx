@@ -24,6 +24,7 @@ import { PrahariCopilotChat } from './components/chat/PrahariCopilotChat';
 import { DayTimeline } from './components/productivity/DayTimeline';
 import { FlowCockpitModal } from './components/focus/FlowCockpitModal';
 import { EveningChronicleModal } from './components/productivity/EveningChronicleModal';
+import { ProductivityUtilsView } from './components/productivity/ProductivityUtilsView';
 
 const MindMap = lazy(() => import('./components/MindMap').then(m => ({ default: m.MindMap })));
 import { FONT_URL } from './theme/tokens';
@@ -42,7 +43,8 @@ import {
   Download,
   Trash2,
   Lock,
-  Clock
+  Clock,
+  Wrench
 } from 'lucide-react';
 import './App.css';
 
@@ -68,6 +70,8 @@ const PATH_TO_SECTION: Record<string, string> = {
   '/review': 'review',
   '/settings': 'settings',
   '/trash': 'trash',
+  '/utils': 'utils',
+  '/productivity': 'utils',
 };
 
 const SECTION_TO_PATH: Record<string, string> = {
@@ -88,6 +92,7 @@ const SECTION_TO_PATH: Record<string, string> = {
   review: '/review',
   settings: '/settings',
   trash: '/trash',
+  utils: '/utils',
 };
 
 const SECTION_TITLES: Record<string, string> = {
@@ -107,7 +112,8 @@ const SECTION_TITLES: Record<string, string> = {
   import: 'CSV Bulk Import',
   review: 'Weekly Operating Review',
   settings: 'Settings & Storage',
-  trash: 'Trash & Archive'
+  trash: 'Trash & Archive',
+  utils: 'Productivity Utilities (24 Tools)'
 };
 
 const getInitialSection = (): string => {
@@ -446,6 +452,7 @@ export default function App() {
               activeSection === "review" ? "Weekly Review" :
               activeSection === "settings" ? "Settings" :
               activeSection === "today" ? "Executive Daily Briefing" :
+              activeSection === "utils" ? "Productivity & Planning Utilities" :
               "Tasks & Matrix"
             }
             onSearchClick={() => setShowCommandPalette(true)}
@@ -738,6 +745,7 @@ export default function App() {
           {activeSection === "settings" && <SettingsView />}
           {(activeSection === "analytics" || activeSection === "review") && <WeeklyReview />}
           {activeSection === "trash" && <TrashView />}
+          {activeSection === "utils" && <ProductivityUtilsView />}
         </div>
         </div>
         
@@ -1043,6 +1051,28 @@ export default function App() {
                 <div>
                   <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-primary)" }}>Trash & Archive</div>
                   <div style={{ fontSize: 11, color: "var(--text-tertiary)" }}>Restore deleted items</div>
+                </div>
+              </button>
+
+              <button
+                onClick={() => { setActiveSection('utils'); setShowUtilitiesModal(false); }}
+                className="btn-ghost"
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 10,
+                  padding: "12px 14px",
+                  borderRadius: 10,
+                  border: "1px solid rgba(99,102,241,0.3)",
+                  background: "rgba(99,102,241,0.06)",
+                  textAlign: "left",
+                  cursor: "pointer"
+                }}
+              >
+                <Wrench size={18} color="#6366f1" />
+                <div>
+                  <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text-primary)" }}>Productivity Suite (24)</div>
+                  <div style={{ fontSize: 11, color: "var(--text-tertiary)" }}>Timers, planners, canvas, decisions</div>
                 </div>
               </button>
 
