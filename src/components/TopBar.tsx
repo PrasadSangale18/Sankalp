@@ -214,17 +214,17 @@ export const TopBar: React.FC<TopBarProps> = ({
 
       {/* Right Controls: Exact PRAHARI 3-item layout (Theme toggle, Bell badge, Profile pill) */}
       <div className="relative z-10 flex items-center gap-2 sm:gap-3">
-        {/* Theme Toggle Button */}
+        {/* Theme Toggle Button - Calm neutral slate by default; glows on hover/clickable region */}
         <button
           type="button"
           onClick={onToggleDarkMode}
-          className="w-9 h-9 rounded-xl bg-slate-50 dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] text-slate-400 hover:text-orange-400 dark:hover:text-orange-400 hover:border-orange-500/30 transition-all duration-200 cursor-pointer flex items-center justify-center shrink-0"
+          className="group w-9 h-9 rounded-xl bg-slate-50 dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] text-slate-400 dark:text-slate-400 hover:text-amber-500 dark:hover:text-amber-400 hover:border-amber-400/50 hover:bg-amber-400/10 dark:hover:bg-amber-400/10 hover:shadow-[0_0_12px_rgba(251,191,36,0.3)] transition-all duration-200 cursor-pointer flex items-center justify-center shrink-0"
           title="Toggle Theme"
         >
           {isDarkMode ? (
-            <Sun className="w-4 h-4 text-amber-400 transition-all duration-200 hover:scale-110" />
+            <Sun className="w-4 h-4 text-slate-400 group-hover:text-amber-400 transition-all duration-200 group-hover:scale-110" />
           ) : (
-            <Moon className="w-4 h-4 text-slate-500 transition-all duration-200 hover:scale-110" />
+            <Moon className="w-4 h-4 text-slate-500 group-hover:text-indigo-500 transition-all duration-200 group-hover:scale-110" />
           )}
         </button>
 
