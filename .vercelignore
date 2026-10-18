@@ -1,0 +1,7 @@
+.git
+.github
+edge_temp_profile
+fresh_profile*
+legacy
+scripts
+*.log
