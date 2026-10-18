@@ -25,6 +25,7 @@ import { DayTimeline } from './components/productivity/DayTimeline';
 import { FlowCockpitModal } from './components/focus/FlowCockpitModal';
 import { EveningChronicleModal } from './components/productivity/EveningChronicleModal';
 import { ProductivityUtilsView } from './components/productivity/ProductivityUtilsView';
+import { SystemArchitectureView } from './components/SystemArchitectureView';
 
 const MindMap = lazy(() => import('./components/MindMap').then(m => ({ default: m.MindMap })));
 import { FONT_URL } from './theme/tokens';
@@ -72,6 +73,8 @@ const PATH_TO_SECTION: Record<string, string> = {
   '/trash': 'trash',
   '/utils': 'utils',
   '/productivity': 'utils',
+  '/architecture': 'architecture',
+  '/system-architecture': 'architecture',
 };
 
 const SECTION_TO_PATH: Record<string, string> = {
@@ -93,6 +96,7 @@ const SECTION_TO_PATH: Record<string, string> = {
   settings: '/settings',
   trash: '/trash',
   utils: '/productivity',
+  architecture: '/architecture',
 };
 
 const SECTION_TITLES: Record<string, string> = {
@@ -113,7 +117,8 @@ const SECTION_TITLES: Record<string, string> = {
   review: 'Weekly Operating Review',
   settings: 'Settings & Storage',
   trash: 'Trash & Archive',
-  utils: 'Productivity Hub'
+  utils: 'Productivity Hub',
+  architecture: 'System Architecture & Problem Manifesto'
 };
 
 const getInitialSection = (): string => {
@@ -755,6 +760,15 @@ export default function App() {
           {activeSection === "trash" && <TrashView />}
           {activeSection === "utils" && (
             <ProductivityUtilsView onNavigateBack={() => setActiveSection('tasks')} />
+          )}
+          {activeSection === "architecture" && (
+            <SystemArchitectureView 
+              onNavigateSection={(sec) => setActiveSection(sec)}
+              onOpenCopilot={(prompt) => {
+                setCopilotPrompt(prompt);
+                setShowCopilot(true);
+              }}
+            />
           )}
         </div>
         </div>

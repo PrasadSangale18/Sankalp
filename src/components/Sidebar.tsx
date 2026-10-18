@@ -17,7 +17,8 @@ import {
   LogOut,
   Download,
   Sliders,
-  Wrench
+  Wrench,
+  Layers
 } from 'lucide-react';
 import { SidebarToggleButton } from './SidebarToggleButton';
 
@@ -128,7 +129,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
       category: 'INTELLIGENCE',
       items: [
         { id: 'assistant', name: 'AI Copilot', icon: Zap, badge: 'PRO' },
-        { id: 'organizer', name: 'Smart AI Organizer', icon: Cpu, badge: 'AI' }
+        { id: 'organizer', name: 'Smart AI Organizer', icon: Cpu, badge: 'AI' },
+        { id: 'architecture', name: 'System Architecture', icon: Layers, badge: 'PRAHARI' }
       ]
     }
   ];
