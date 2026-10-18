@@ -330,7 +330,31 @@ export const ProductivityUtilsView: React.FC<{
   initialActiveUtil?: UtilityId | null;
   onNavigateBack?: () => void;
 }> = ({ initialActiveUtil = null, onNavigateBack: _onNavigateBack }) => {
-  const [activeUtilId, setActiveUtilId] = useState<UtilityId | null>(initialActiveUtil);
+  const [activeUtilId, setActiveUtilId] = useState<UtilityId | null>(() => {
+    if (initialActiveUtil) return initialActiveUtil;
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const u = params.get('util') as UtilityId | null;
+      if (u && UTILITIES_REGISTRY.some(x => x.id === u)) return u;
+      const hash = window.location.hash.replace('#', '') as UtilityId;
+      if (hash && UTILITIES_REGISTRY.some(x => x.id === hash)) return hash;
+    }
+    return null;
+  });
+
+  const selectUtil = (id: UtilityId | null) => {
+    setActiveUtilId(id);
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      if (id) {
+        url.searchParams.set('util', id);
+      } else {
+        url.searchParams.delete('util');
+      }
+      window.history.replaceState({}, '', url.toString());
+    }
+  };
+
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All (24)');
 
@@ -366,7 +390,7 @@ export const ProductivityUtilsView: React.FC<{
             <div className="flex items-center gap-3">
               <button
                 type="button"
-                onClick={() => setActiveUtilId(null)}
+                onClick={() => selectUtil(null)}
                 className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#0B0F15] hover:bg-slate-200 text-slate-700 dark:text-slate-300 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 <ArrowLeft size={14} />
@@ -388,7 +412,7 @@ export const ProductivityUtilsView: React.FC<{
             <div className="flex items-center gap-2">
               <select
                 value={activeUtil.id}
-                onChange={(e) => setActiveUtilId(e.target.value as UtilityId)}
+                onChange={(e) => selectUtil(e.target.value as UtilityId)}
                 className="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08] text-xs font-semibold text-slate-700 dark:text-slate-300 outline-none cursor-pointer"
               >
                 {UTILITIES_REGISTRY.map(u => (
@@ -490,7 +514,7 @@ export const ProductivityUtilsView: React.FC<{
             {filteredUtilities.map(util => (
               <div
                 key={util.id}
-                onClick={() => setActiveUtilId(util.id)}
+                onClick={() => selectUtil(util.id)}
                 className="p-5 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200/80 dark:border-[#1E293B] shadow-sm hover:shadow-md hover:border-indigo-500/50 hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between group"
               >
                 <div>
