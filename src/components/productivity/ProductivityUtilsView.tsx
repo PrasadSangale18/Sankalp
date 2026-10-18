@@ -278,7 +278,7 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     rule: 'Never work on a B or C task while an A task remains unfinished.',
     targetUtilId: 'todo-list',
     targetUtilName: 'TODO List',
-    badgeColor: 'bg-amber-500/10 text-amber-400 border-amber-500/30'
+    badgeColor: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30'
   },
   {
     id: 'ivy-lee',
@@ -288,7 +288,7 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     rule: 'Complete Task #1 fully before even looking at Task #2.',
     targetUtilId: 'todo-list',
     targetUtilName: 'TODO List',
-    badgeColor: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30'
+    badgeColor: 'bg-violet-500/10 text-violet-400 border-violet-500/30'
   },
   {
     id: 'kanban-flow',
@@ -328,7 +328,7 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     rule: 'Anchor work to Result & Purpose before scheduling daily actions.',
     targetUtilId: 'goal-tracker',
     targetUtilName: 'Goal Tracker',
-    badgeColor: 'bg-amber-500/10 text-amber-400 border-amber-500/30'
+    badgeColor: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
   },
   {
     id: 'habit-stacking',
@@ -338,7 +338,7 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     rule: 'Takes 66 days to form automatic habits; never break the streak twice.',
     targetUtilId: 'habit-tracker',
     targetUtilName: 'Habit Tracker',
-    badgeColor: 'bg-orange-500/10 text-orange-400 border-orange-500/30'
+    badgeColor: 'bg-teal-500/10 text-teal-400 border-teal-500/30'
   },
   {
     id: 'ohio-2min',
@@ -348,7 +348,7 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     rule: 'Never re-read an email or ticket 5 times. Act, slot, delegate, or discard.',
     targetUtilId: 'sticky-notes',
     targetUtilName: 'Sticky Notes',
-    badgeColor: 'bg-yellow-500/10 text-yellow-400 border-yellow-500/30'
+    badgeColor: 'bg-sky-500/10 text-sky-400 border-sky-500/30'
   },
   {
     id: 'double-loop-journal',
@@ -673,7 +673,7 @@ export const ProductivityUtilsView: React.FC<{
                 onClick={(e) => toggleFavorite(e, activeUtil.id)}
                 className={`p-2 rounded-xl border transition-colors cursor-pointer ${
                   favorites.includes(activeUtil.id)
-                    ? 'bg-amber-500/10 border-amber-500/30 text-amber-500'
+                    ? 'bg-yellow-400/10 border-yellow-400/30 text-yellow-400'
                     : 'bg-slate-50 dark:bg-[#0a0a0a] border-slate-200 dark:border-white/[0.08] text-slate-400 hover:text-slate-200'
                 }`}
                 title={favorites.includes(activeUtil.id) ? 'Favorited' : 'Add to Favorites'}
@@ -745,9 +745,9 @@ export const ProductivityUtilsView: React.FC<{
               <button
                 type="button"
                 onClick={() => setIsPlaybookOpen(true)}
-                className="px-3 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer border border-amber-500/30 shadow-xs"
+                className="px-3 py-1.5 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer border border-indigo-500/30 shadow-xs"
               >
-                <BookOpen size={14} className="text-amber-500" />
+                <BookOpen size={14} className="text-indigo-500" />
                 <span>Methods & Rules ({PRODUCTIVITY_METHODS.length})</span>
               </button>
               <button
@@ -763,7 +763,7 @@ export const ProductivityUtilsView: React.FC<{
                 onClick={() => setQuickActionModal({ isOpen: true, type: 'habit', title: '' })}
                 className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#0a0a0a] hover:bg-slate-200 dark:hover:bg-[#2a2b2a] text-slate-700 dark:text-slate-300 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer border border-slate-200 dark:border-white/[0.06]"
               >
-                <Flame size={14} className="text-amber-500" />
+                <Flame size={14} className="text-emerald-500" />
                 <span>New Habit</span>
               </button>
               <button
@@ -825,10 +825,10 @@ export const ProductivityUtilsView: React.FC<{
               <div>
                 <div className="flex items-center justify-between text-xs font-semibold text-slate-400 mb-1.5">
                   <span className="flex items-center gap-1.5">
-                    <Flame size={14} className="text-amber-500" />
+                    <Flame size={14} className="text-emerald-500" />
                     Habits Today
                   </span>
-                  <span className="font-mono text-amber-500 text-[11px] font-bold">
+                  <span className="font-mono text-emerald-500 text-[11px] font-bold">
                     {habits.length > 0 ? Math.round((habitsDoneToday.length / habits.length) * 100) : 0}%
                   </span>
                 </div>
@@ -839,13 +839,13 @@ export const ProductivityUtilsView: React.FC<{
               <div className="pt-3 mt-3 border-t border-slate-100 dark:border-white/[0.04]">
                 <div className="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
                   <div 
-                    className="bg-amber-500 h-full rounded-full transition-all duration-300"
+                    className="bg-emerald-500 h-full rounded-full transition-all duration-300"
                     style={{ width: `${habits.length > 0 ? (habitsDoneToday.length / habits.length) * 100 : 0}%` }}
                   />
                 </div>
                 <div className="flex items-center justify-between text-[11px] text-slate-400 mt-1.5 font-medium">
                   <span>Consistency Streak</span>
-                  <span className="text-amber-500 font-bold flex items-center gap-1">
+                  <span className="text-emerald-500 font-bold flex items-center gap-1">
                     <Zap size={11} className="fill-current" /> Active
                   </span>
                 </div>
@@ -917,15 +917,15 @@ export const ProductivityUtilsView: React.FC<{
           {/* =========================================================================
               METHODS & RULES PLAYBOOK BANNER STRIP (12 Science-Backed Frameworks)
              ========================================================================= */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-500/10 via-indigo-500/10 to-emerald-500/10 border border-amber-500/20 dark:border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+          <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-indigo-500/15 via-blue-500/10 to-emerald-500/10 border border-indigo-500/20 dark:border-indigo-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-500 dark:text-amber-400 flex items-center justify-center shrink-0 border border-amber-500/30">
+              <div className="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-500 dark:text-indigo-400 flex items-center justify-center shrink-0 border border-indigo-500/30">
                 <BookOpen size={20} />
               </div>
               <div>
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                   <span>Productivity Methods & Rules Playbook</span>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30">
+                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30">
                     12 Frameworks
                   </span>
                 </h3>
@@ -937,7 +937,7 @@ export const ProductivityUtilsView: React.FC<{
             <button
               type="button"
               onClick={() => setIsPlaybookOpen(true)}
-              className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0 shadow-sm"
+              className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0 shadow-sm"
             >
               <Sparkles size={14} />
               <span>Browse 12 Methods</span>
@@ -978,11 +978,11 @@ export const ProductivityUtilsView: React.FC<{
                   onClick={() => setShowFavoritesOnly(!showFavoritesOnly)}
                   className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border ${
                     showFavoritesOnly
-                      ? 'bg-amber-500 text-white border-amber-500 shadow-xs'
+                      ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
                       : 'bg-slate-50 dark:bg-[#0a0a0a] border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
-                  <Star size={13} className={showFavoritesOnly ? 'fill-current' : ''} />
+                  <Star size={13} className={showFavoritesOnly ? 'fill-current' : 'text-yellow-400 fill-yellow-400/20'} />
                   <span>Favorites ({favorites.length})</span>
                 </button>
 
@@ -1075,7 +1075,7 @@ export const ProductivityUtilsView: React.FC<{
           {!isFiltered && favoriteTools.length > 0 && (
             <div className="space-y-3 pt-1">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
-                <Star size={14} className="text-amber-500 fill-amber-500" />
+                <Star size={14} className="text-yellow-400 fill-yellow-400" />
                 <span>Favorite Tools</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -1083,14 +1083,14 @@ export const ProductivityUtilsView: React.FC<{
                   <div
                     key={tool.id}
                     onClick={() => selectUtil(tool.id)}
-                    className="p-3.5 rounded-xl bg-white dark:bg-[#191a19] border border-amber-500/20 shadow-xs hover:border-amber-500/60 transition-all cursor-pointer flex items-center justify-between group"
+                    className="p-3.5 rounded-xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-xs hover:border-indigo-500/50 transition-all cursor-pointer flex items-center justify-between group"
                   >
                     <div className="flex items-center gap-2.5 min-w-0 pr-2">
-                      <div className="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0">
+                      <div className="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center shrink-0">
                         <tool.icon size={16} />
                       </div>
                       <div className="min-w-0">
-                        <h4 className="text-xs font-bold text-slate-900 dark:text-white truncate group-hover:text-amber-500 transition-colors">
+                        <h4 className="text-xs font-bold text-slate-900 dark:text-white truncate group-hover:text-indigo-400 transition-colors">
                           {tool.name}
                         </h4>
                         <span className="text-[10px] text-slate-400 block truncate">
@@ -1098,7 +1098,7 @@ export const ProductivityUtilsView: React.FC<{
                         </span>
                       </div>
                     </div>
-                    <ChevronRight size={14} className="text-slate-400 group-hover:translate-x-0.5 group-hover:text-amber-500 transition-all shrink-0" />
+                    <ChevronRight size={14} className="text-slate-400 group-hover:translate-x-0.5 group-hover:text-indigo-400 transition-all shrink-0" />
                   </div>
                 ))}
               </div>
@@ -1175,7 +1175,7 @@ export const ProductivityUtilsView: React.FC<{
                               onClick={(e) => toggleFavorite(e, util.id)}
                               className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                                 isFavorited 
-                                  ? 'text-amber-400 hover:text-amber-300' 
+                                  ? 'text-yellow-400 hover:text-yellow-300' 
                                   : 'text-slate-400 hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#2a2b2a]'
                               }`}
                               title={isFavorited ? 'Remove from favorites' : 'Add to favorites'}
@@ -1274,13 +1274,13 @@ export const ProductivityUtilsView: React.FC<{
             {/* Header */}
             <div className="p-5 sm:p-6 border-b border-slate-200 dark:border-[#414441] flex items-center justify-between gap-4 shrink-0 bg-slate-50/50 dark:bg-[#0a0a0a]/50">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-amber-500/20 border border-amber-500/30 text-amber-500 dark:text-amber-400 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-2xl bg-indigo-500/20 border border-indigo-500/30 text-indigo-500 dark:text-indigo-400 flex items-center justify-center shrink-0">
                   <BookOpen size={20} />
                 </div>
                 <div>
                   <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <span>Productivity Methods & Rules Playbook</span>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-500/10 text-amber-500 dark:text-amber-400 border border-amber-500/20">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-500/10 text-indigo-500 dark:text-indigo-400 border border-indigo-500/20">
                       12 Science-Backed Frameworks
                     </span>
                   </h3>
@@ -1327,7 +1327,7 @@ export const ProductivityUtilsView: React.FC<{
 
                       <div className="p-2.5 rounded-xl bg-white dark:bg-[#191a19] border border-slate-200/60 dark:border-white/[0.04] space-y-1">
                         <div className="flex items-center gap-1.5 text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
-                          <Sparkles size={11} className="text-amber-400" />
+                          <Sparkles size={11} className="text-indigo-400" />
                           <span>Origin: {method.origin}</span>
                         </div>
                         <p className="text-[11px] text-slate-700 dark:text-slate-300 font-mono italic leading-snug">

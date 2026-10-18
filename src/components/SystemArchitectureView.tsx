@@ -123,7 +123,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
       consequence: 'Busy without purpose: Completing 30 trivial tasks a day while drifting further away from core life goals.',
       sankalpSolution: '5 Life Dimensions (Physical, Mental, Relational, Spiritual, Financial) + Compounding Habits: Anchors daily tasks to horizon OKRs and 66-day habit streaks.',
       scienceCitation: 'Jeremy Wright (Pickle Jar Theory) & Dr. Phillippa Lally (66-Day Habit Compounding)',
-      accentColor: 'amber'
+      accentColor: 'cyan'
     },
     {
       id: 'cloud-lockin',
@@ -255,7 +255,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           </div>
           <div>
             <span className="text-slate-400 block text-[10px] uppercase">Network Resilience</span>
-            <span className={`font-bold flex items-center gap-1.5 mt-0.5 ${isOnline ? 'text-emerald-400' : 'text-amber-400'}`}>
+            <span className={`font-bold flex items-center gap-1.5 mt-0.5 ${isOnline ? 'text-emerald-400' : 'text-cyan-400'}`}>
               <HardDrive size={12} />
               {isOnline ? 'PWA Online (Offline Ready)' : 'Offline Execution Mode'}
             </span>
@@ -263,7 +263,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           <div>
             <span className="text-slate-400 block text-[10px] uppercase">Build Latency</span>
             <span className="text-slate-900 dark:text-white font-bold flex items-center gap-1.5 mt-0.5">
-              <Zap size={12} className="text-amber-400" />
+              <Zap size={12} className="text-emerald-400" />
               &lt; 1.0s Vite 8.3 Bundle
             </span>
           </div>
@@ -335,7 +335,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
 
             {/* Mission Pillar 3 */}
             <div className="p-6 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-500 dark:text-amber-400 flex items-center justify-center border border-amber-500/20">
+              <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-500 dark:text-indigo-400 flex items-center justify-center border border-indigo-500/20">
                 <Cpu size={20} />
               </div>
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
@@ -530,7 +530,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 step: '3. Prioritize',
                 title: '12 Science Frameworks',
                 desc: 'Eat That Frog MIT, HBS Q1 capacity limits (<7), Ivy Lee sequential 6, Little’s Law Kanban',
-                color: 'bg-amber-500/10 text-amber-400 border-amber-500/30'
+                color: 'bg-sky-500/10 text-sky-400 border-sky-500/30'
               },
               {
                 step: '4. Execute',
@@ -617,7 +617,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
 
             <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm">
               <span className="text-[10px] font-mono font-bold uppercase text-slate-400 block mb-1">Habits & Streaks</span>
-              <span className="text-3xl font-black text-amber-500 font-mono">{metrics.habitsCount}</span>
+              <span className="text-3xl font-black text-cyan-400 font-mono">{metrics.habitsCount}</span>
               <span className="text-[11px] text-slate-400 block mt-1">66-day tracking active</span>
             </div>
 
