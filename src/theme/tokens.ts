@@ -11,7 +11,7 @@ export const PILLARS = [
 export const QUADRANTS = [
   { id: "do",       name: "DO",       label: "Urgent & Important",         hint: "Tackle immediately", color: "#34D399", bg: "rgba(52,211,153,0.06)",  border: "rgba(52,211,153,0.22)"  },
   { id: "decide",   name: "DECIDE",   label: "Important, Not Urgent",      hint: "Schedule for later",  color: "#38BDF8", bg: "rgba(56,189,248,0.06)", border: "rgba(56,189,248,0.22)" },
-  { id: "delegate", name: "DELEGATE", label: "Urgent, Not Important",      hint: "Assign to others",    color: "#FBBF24", bg: "rgba(251,191,36,0.06)", border: "rgba(251,191,36,0.22)" },
+  { id: "delegate", name: "DELEGATE", label: "Urgent, Not Important",      hint: "Assign to others",    color: "#818CF8", bg: "rgba(129,140,248,0.06)", border: "rgba(129,140,248,0.22)" },
   { id: "delete",   name: "DELETE",   label: "Not Urgent & Not Important", hint: "Eliminate entirely",  color: "#FB7185", bg: "rgba(251,113,133,0.06)", border: "rgba(251,113,133,0.22)" },
 ] as const;
 

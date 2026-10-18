@@ -63,11 +63,11 @@ const QUADRANT_STYLES: Record<QuadrantId, {
     badgeBorder: 'rgba(14, 165, 233, 0.25)'
   },
   delegate: {
-    accent: '#F59E0B', // Amber-500
-    topBorder: 'border-t-2 border-t-amber-500',
-    badgeBg: 'rgba(245, 158, 11, 0.1)',
-    badgeText: '#F59E0B',
-    badgeBorder: 'rgba(245, 158, 11, 0.25)'
+    accent: '#818CF8', // Indigo-400
+    topBorder: 'border-t-2 border-t-indigo-500',
+    badgeBg: 'rgba(129, 140, 248, 0.1)',
+    badgeText: '#818CF8',
+    badgeBorder: 'rgba(129, 140, 248, 0.25)'
   },
   delete: {
     accent: '#F43F5E', // Rose-500

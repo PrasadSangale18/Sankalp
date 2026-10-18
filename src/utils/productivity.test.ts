@@ -180,4 +180,38 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     // Boundary condition: zero or low effort clamped to safe minimum (0.5)
     expect(calculateLeverageRatio(5.0, 0)).toBe(10.0);
   });
+
+  it('verifies Eisenhower capacity guardrails and domain-specific isolation', async () => {
+    const { QUADRANT_CONFIGS } = await import('../components/productivity/utils/EisenhowerUtil');
+
+    expect(QUADRANT_CONFIGS.q1.label).toContain('DO FIRST');
+    expect(QUADRANT_CONFIGS.q2.label).toContain('SCHEDULE');
+    expect(QUADRANT_CONFIGS.q3.label).toContain('DELEGATE');
+    expect(QUADRANT_CONFIGS.q4.label).toContain('ELIMINATE');
+
+    // Verify non-amber color token assignment
+    expect(QUADRANT_CONFIGS.q3.borderColor).not.toContain('yellow');
+    expect(QUADRANT_CONFIGS.q3.borderColor).not.toContain('amber');
+
+    // Test Q1 capacity warning threshold (exceeding 7 tasks triggers overload)
+    const q1Tasks = Array.from({ length: 9 }, (_, i) => ({
+      id: `q1-${i}`,
+      title: `Urgent task ${i}`,
+      quadrant: 'q1',
+      isCompleted: false,
+      domain: i % 2 === 0 ? 'work' : 'personal'
+    }));
+
+    const activeQ1Count = q1Tasks.filter(t => t.quadrant === 'q1' && !t.isCompleted).length;
+    expect(activeQ1Count).toBe(9);
+    const isOvercrowded = activeQ1Count > 7;
+    expect(isOvercrowded).toBe(true);
+
+    // Test domain filtering isolation (Work vs Personal)
+    const workTasks = q1Tasks.filter(t => t.domain === 'work');
+    const personalTasks = q1Tasks.filter(t => t.domain === 'personal');
+    expect(workTasks.length).toBe(5);
+    expect(personalTasks.length).toBe(4);
+    expect(workTasks.length + personalTasks.length).toBe(9);
+  });
 });

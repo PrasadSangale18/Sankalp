@@ -1,57 +1,177 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { 
   Grid, 
   Plus, 
   Check, 
   Trash2, 
-  Columns2, 
   Maximize2, 
   Minimize2, 
   Bookmark, 
   Star, 
+  Download, 
+  Clock, 
+  Copy, 
+  Briefcase, 
+  User, 
+  Sparkles,
+  Inbox,
+  ArrowRight,
+  ShieldAlert,
+  HelpCircle,
+  X
 } from 'lucide-react';
 
 export type MatrixQuadrantId = 'q1' | 'q2' | 'q3' | 'q4';
+export type TaskDomain = 'work' | 'personal';
 
-interface MatrixTask {
+export interface MatrixTask {
   id: string;
   title: string;
   quadrant: MatrixQuadrantId;
   isCompleted: boolean;
+  domain?: TaskDomain;
+  isParetoLever?: boolean; // 20% high impact driving 80% results
+  estMinutes?: number;     // 15, 30, 45, 60, 90, 120
   createdAt: number;
 }
 
-const QUADRANT_DEFS: { id: MatrixQuadrantId; label: string; sub: string; borderColor: string; textColor: string }[] = [
-  { id: 'q1', label: 'Q1 · DO FIRST', sub: 'Urgent & Important', borderColor: 'border-red-500/70', textColor: 'text-red-400' },
-  { id: 'q2', label: 'Q2 · SCHEDULE', sub: 'Not Urgent & Important', borderColor: 'border-blue-500/70', textColor: 'text-blue-400' },
-  { id: 'q3', label: 'Q3 · DELEGATE', sub: 'Urgent & Not Important', borderColor: 'border-yellow-500/70', textColor: 'text-yellow-400' },
-  { id: 'q4', label: 'Q4 · ELIMINATE', sub: 'Not Urgent & Not Important', borderColor: 'border-slate-500/70', textColor: 'text-slate-400' }
+export interface BrainDumpItem {
+  id: string;
+  title: string;
+  domain?: TaskDomain;
+  createdAt: number;
+}
+
+const STORAGE_KEY_TASKS = 'sankalp_util_eisenhower_matrix_v2';
+const STORAGE_KEY_BRAIN_DUMP = 'sankalp_util_eisenhower_brain_dump';
+
+export const QUADRANT_CONFIGS: Record<MatrixQuadrantId, {
+  label: string;
+  sub: string;
+  actionText: string;
+  borderColor: string;
+  textColor: string;
+  badgeBg: string;
+  accentHex: string;
+  description: string;
+}> = {
+  q1: {
+    label: 'Q1 · DO FIRST',
+    sub: 'Urgent & Important',
+    actionText: 'Act Immediately — Strategic execution without rushing',
+    borderColor: 'border-emerald-500/40',
+    textColor: 'text-emerald-400',
+    badgeBg: 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300',
+    accentHex: '#10b981',
+    description: 'Critical events, major client issues, compliance deadlines. Tackle your Frog here first.'
+  },
+  q2: {
+    label: 'Q2 · SCHEDULE',
+    sub: 'Important, Not Urgent',
+    actionText: 'Schedule Dedicated Focus — Pivotal strategic growth',
+    borderColor: 'border-sky-500/40',
+    textColor: 'text-sky-400',
+    badgeBg: 'bg-sky-500/10 border-sky-500/30 text-sky-300',
+    accentHex: '#38bdf8',
+    description: 'Long-term planning, retrospectives, upskilling, automation. Block time or it will never happen.'
+  },
+  q3: {
+    label: 'Q3 · DELEGATE',
+    sub: 'Urgent, Not Important',
+    actionText: 'Delegate to Team — High dependency, hand off ownership',
+    borderColor: 'border-indigo-500/40',
+    textColor: 'text-indigo-400',
+    badgeBg: 'bg-indigo-500/10 border-indigo-500/30 text-indigo-300',
+    accentHex: '#818cf8',
+    description: 'Administrative tasks, vendor replies, dependency updates. Trust others to execute.'
+  },
+  q4: {
+    label: 'Q4 · ELIMINATE',
+    sub: 'Not Urgent & Not Important',
+    actionText: 'Eliminate or Decline — Ruthlessly drop thankless busywork',
+    borderColor: 'border-rose-500/40',
+    textColor: 'text-rose-400',
+    badgeBg: 'bg-rose-500/10 border-rose-500/30 text-rose-300',
+    accentHex: '#f43f5e',
+    description: 'Meetings with no agenda, manual busywork. Every yes to low value is a no to what matters.'
+  }
+};
+
+const PROJECT_MANAGER_PRESET: MatrixTask[] = [
+  { id: 'pm-1', title: 'Resolve major client SLA escalation & incident report', quadrant: 'q1', isCompleted: false, domain: 'work', isParetoLever: true, estMinutes: 60, createdAt: Date.now() - 5000 },
+  { id: 'pm-2', title: 'Approve production release candidate changes', quadrant: 'q1', isCompleted: false, domain: 'work', isParetoLever: false, estMinutes: 30, createdAt: Date.now() - 4000 },
+  { id: 'pm-3', title: 'Develop Q3 resource allocation strategy & hiring plan', quadrant: 'q2', isCompleted: false, domain: 'work', isParetoLever: true, estMinutes: 90, createdAt: Date.now() - 3000 },
+  { id: 'pm-4', title: 'Conduct post-mortem analysis on staging downtime', quadrant: 'q2', isCompleted: false, domain: 'work', isParetoLever: false, estMinutes: 45, createdAt: Date.now() - 2500 },
+  { id: 'pm-5', title: 'Update task dependencies & Gantt charts for sprint handoff', quadrant: 'q3', isCompleted: false, domain: 'work', isParetoLever: false, estMinutes: 30, createdAt: Date.now() - 2000 },
+  { id: 'pm-6', title: 'Send out weekly stakeholder summaries & meeting notes', quadrant: 'q3', isCompleted: false, domain: 'work', isParetoLever: false, estMinutes: 20, createdAt: Date.now() - 1500 },
+  { id: 'pm-7', title: 'Decline recurring meeting without defined objective or agenda', quadrant: 'q4', isCompleted: false, domain: 'work', isParetoLever: false, estMinutes: 15, createdAt: Date.now() - 1000 },
+  { id: 'pm-8', title: 'Stop manually reformatting legacy spreadsheets', quadrant: 'q4', isCompleted: true, domain: 'work', isParetoLever: false, estMinutes: 15, createdAt: Date.now() - 500 },
+];
+
+const SCRUM_MANAGER_PRESET: MatrixTask[] = [
+  { id: 'sm-1', title: 'Fix release-blocking payment gateway failure', quadrant: 'q1', isCompleted: false, domain: 'work', isParetoLever: true, estMinutes: 45, createdAt: Date.now() - 4000 },
+  { id: 'sm-2', title: 'Refine product backlog & groom upcoming sprint stories', quadrant: 'q2', isCompleted: false, domain: 'work', isParetoLever: true, estMinutes: 60, createdAt: Date.now() - 3000 },
+  { id: 'sm-3', title: 'Facilitate sprint retrospective & double-loop action items', quadrant: 'q2', isCompleted: false, domain: 'work', isParetoLever: false, estMinutes: 45, createdAt: Date.now() - 2000 },
+  { id: 'sm-4', title: 'Delegate calendar coordination for sprint review to coordinator', quadrant: 'q3', isCompleted: false, domain: 'work', isParetoLever: false, estMinutes: 15, createdAt: Date.now() - 1500 },
+  { id: 'sm-5', title: 'Drop unnecessary daily 30m status check when async board is updated', quadrant: 'q4', isCompleted: false, domain: 'work', isParetoLever: false, estMinutes: 30, createdAt: Date.now() - 1000 },
 ];
 
 export const EisenhowerUtil: React.FC = () => {
+  // Tasks state
   const [tasks, setTasks] = useState<MatrixTask[]>(() => {
     try {
-      const saved = localStorage.getItem('sankalp_util_eisenhower_matrix');
+      const saved = localStorage.getItem(STORAGE_KEY_TASKS);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) {
-          return parsed.map((t: any) => ({
-            id: t.id || Date.now().toString(),
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+      // Migrate legacy storage key if exists
+      const legacy = localStorage.getItem('sankalp_util_eisenhower_matrix');
+      if (legacy) {
+        const legacyParsed = JSON.parse(legacy);
+        if (Array.isArray(legacyParsed) && legacyParsed.length > 0) {
+          return legacyParsed.map((t: any) => ({
+            id: t.id || Date.now().toString() + Math.random().toString(36).substring(2, 4),
             title: t.title || '',
             quadrant: (t.quadrant === 'q1_do' ? 'q1' : t.quadrant === 'q2_schedule' ? 'q2' : t.quadrant === 'q3_delegate' ? 'q3' : t.quadrant === 'q4_eliminate' ? 'q4' : t.quadrant) || 'q1',
             isCompleted: t.isCompleted ?? t.isDone ?? false,
+            domain: 'work',
+            isParetoLever: false,
+            estMinutes: 30,
             createdAt: t.createdAt || Date.now()
           }));
         }
       }
-      return [];
+      return PROJECT_MANAGER_PRESET;
+    } catch {
+      return PROJECT_MANAGER_PRESET;
+    }
+  });
+
+  // Raw Brain-Dump inventory queue
+  const [brainDumpItems, setBrainDumpItems] = useState<BrainDumpItem[]>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY_BRAIN_DUMP);
+      return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
     }
   });
 
+  // Active filters and views
+  const [domainFilter, setDomainFilter] = useState<'all' | 'work' | 'personal'>('all');
+  const [showBrainDump, setShowBrainDump] = useState(false);
+  const [showEliminationGuide, setShowEliminationGuide] = useState(false);
+  const [copiedNotification, setCopiedNotification] = useState(false);
+
+  // Form states
   const [inputTitle, setInputTitle] = useState('');
   const [selectedQuadrant, setSelectedQuadrant] = useState<MatrixQuadrantId>('q1');
+  const [inputEstMinutes, setInputEstMinutes] = useState<number>(30);
+  const [inputIsPareto, setInputIsPareto] = useState<boolean>(false);
+  const [brainDumpInput, setBrainDumpInput] = useState('');
+
+  // Editing and Drag states
   const [draggedTaskId, setDraggedTaskId] = useState<string | null>(null);
   const [editingTaskId, setEditingTaskId] = useState<string | null>(null);
   const [editTitle, setEditTitle] = useState('');
@@ -63,7 +183,16 @@ export const EisenhowerUtil: React.FC = () => {
   const saveTasks = (newTasks: MatrixTask[]) => {
     setTasks(newTasks);
     try {
-      localStorage.setItem('sankalp_util_eisenhower_matrix', JSON.stringify(newTasks));
+      localStorage.setItem(STORAGE_KEY_TASKS, JSON.stringify(newTasks));
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
+  const saveBrainDump = (newDump: BrainDumpItem[]) => {
+    setBrainDumpItems(newDump);
+    try {
+      localStorage.setItem(STORAGE_KEY_BRAIN_DUMP, JSON.stringify(newDump));
     } catch (e) {
       console.error(e);
     }
@@ -72,19 +201,72 @@ export const EisenhowerUtil: React.FC = () => {
   const handleAddTask = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     if (!inputTitle.trim()) return;
+
     const newTask: MatrixTask = {
-      id: Date.now().toString(),
+      id: `task-${Date.now()}-${Math.random().toString(36).substring(2, 5)}`,
       title: inputTitle.trim(),
       quadrant: selectedQuadrant,
       isCompleted: false,
+      domain: domainFilter === 'personal' ? 'personal' : 'work',
+      isParetoLever: inputIsPareto,
+      estMinutes: inputEstMinutes,
       createdAt: Date.now()
     };
-    saveTasks([...tasks, newTask]);
+
+    saveTasks([newTask, ...tasks]);
     setInputTitle('');
+    setInputIsPareto(false);
+  };
+
+  // Brain dump operations
+  const handleAddBrainDump = (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    if (!brainDumpInput.trim()) return;
+
+    const newItem: BrainDumpItem = {
+      id: `bd-${Date.now()}-${Math.random().toString(36).substring(2, 5)}`,
+      title: brainDumpInput.trim(),
+      domain: domainFilter === 'personal' ? 'personal' : 'work',
+      createdAt: Date.now()
+    };
+
+    saveBrainDump([...brainDumpItems, newItem]);
+    setBrainDumpInput('');
+  };
+
+  const slotBrainDumpToQuadrant = (dumpItem: BrainDumpItem, targetQuadrant: MatrixQuadrantId) => {
+    const newTask: MatrixTask = {
+      id: dumpItem.id,
+      title: dumpItem.title,
+      quadrant: targetQuadrant,
+      isCompleted: false,
+      domain: dumpItem.domain || (domainFilter === 'personal' ? 'personal' : 'work'),
+      isParetoLever: false,
+      estMinutes: 30,
+      createdAt: Date.now()
+    };
+
+    saveTasks([newTask, ...tasks]);
+    saveBrainDump(brainDumpItems.filter(i => i.id !== dumpItem.id));
+  };
+
+  const removeBrainDumpItem = (id: string) => {
+    saveBrainDump(brainDumpItems.filter(i => i.id !== id));
   };
 
   const toggleTask = (id: string) => {
     saveTasks(tasks.map(t => t.id === id ? { ...t, isCompleted: !t.isCompleted } : t));
+  };
+
+  const togglePareto = (id: string) => {
+    saveTasks(tasks.map(t => t.id === id ? { ...t, isParetoLever: !t.isParetoLever } : t));
+  };
+
+  const toggleDomain = (id: string) => {
+    saveTasks(tasks.map(t => {
+      if (t.id !== id) return t;
+      return { ...t, domain: t.domain === 'personal' ? 'work' : 'personal' };
+    }));
   };
 
   const deleteTask = (id: string) => {
@@ -117,195 +299,624 @@ export const EisenhowerUtil: React.FC = () => {
     e.preventDefault();
   };
 
+  // Preset Loaders
+  const loadPreset = (preset: 'pm' | 'scrum') => {
+    if (window.confirm(`Load ${preset === 'pm' ? 'Project Manager' : 'Scrum Manager'} real-world Eisenhower template?`)) {
+      saveTasks(preset === 'pm' ? PROJECT_MANAGER_PRESET : SCRUM_MANAGER_PRESET);
+    }
+  };
+
+  // Filter tasks by domain
+  const filteredTasks = useMemo(() => {
+    if (domainFilter === 'all') return tasks;
+    return tasks.filter(t => (t.domain || 'work') === domainFilter);
+  }, [tasks, domainFilter]);
+
+  // Telemetry computations
+  const activeQ1Count = useMemo(() => {
+    return filteredTasks.filter(t => t.quadrant === 'q1' && !t.isCompleted).length;
+  }, [filteredTasks]);
+
+  const timeBreakdown = useMemo(() => {
+    const totalMinutes: Record<MatrixQuadrantId, number> = { q1: 0, q2: 0, q3: 0, q4: 0 };
+    filteredTasks.filter(t => !t.isCompleted).forEach(t => {
+      totalMinutes[t.quadrant] += (t.estMinutes || 30);
+    });
+
+    const sumMinutes = totalMinutes.q1 + totalMinutes.q2 + totalMinutes.q3 + totalMinutes.q4;
+    const q2Percent = sumMinutes > 0 ? Math.round((totalMinutes.q2 / sumMinutes) * 100) : 0;
+
+    return {
+      q1Hours: (totalMinutes.q1 / 60).toFixed(1),
+      q2Hours: (totalMinutes.q2 / 60).toFixed(1),
+      q3Hours: (totalMinutes.q3 / 60).toFixed(1),
+      q4Hours: (totalMinutes.q4 / 60).toFixed(1),
+      q2StrategicPercent: q2Percent
+    };
+  }, [filteredTasks]);
+
+  // Export CSV
+  const exportCSV = () => {
+    const headers = ['Title', 'Quadrant', 'Domain', 'Pareto 80/20', 'Estimated Minutes', 'Completed'];
+    const rows = tasks.map(t => [
+      `"${t.title.replace(/"/g, '""')}"`,
+      QUADRANT_CONFIGS[t.quadrant].label,
+      t.domain || 'work',
+      t.isParetoLever ? 'Yes' : 'No',
+      t.estMinutes || 30,
+      t.isCompleted ? 'Yes' : 'No'
+    ].join(','));
+
+    const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows].join('\n');
+    const encoded = encodeURI(csvContent);
+    const link = document.createElement('a');
+    link.setAttribute('href', encoded);
+    link.setAttribute('download', `Eisenhower_Matrix_${domainFilter}_${new Date().toISOString().slice(0, 10)}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
+  // Copy prioritized agenda to clipboard
+  const copyPrioritySummary = () => {
+    const text = (['q1', 'q2', 'q3', 'q4'] as MatrixQuadrantId[]).map(qKey => {
+      const qTasks = filteredTasks.filter(t => t.quadrant === qKey && !t.isCompleted);
+      const header = `=== ${QUADRANT_CONFIGS[qKey].label} (${QUADRANT_CONFIGS[qKey].sub}) ===`;
+      const list = qTasks.length === 0 ? '  (No active tasks)' : qTasks.map((t, idx) => `  ${idx + 1}. [${t.estMinutes || 30}m] ${t.title}${t.isParetoLever ? ' ⭐ [80/20 Key Lever]' : ''}`).join('\n');
+      return `${header}\n${list}`;
+    }).join('\n\n');
+
+    navigator.clipboard.writeText(text).then(() => {
+      setCopiedNotification(true);
+      setTimeout(() => setCopiedNotification(false), 2000);
+    });
+  };
 
   return (
-    <div className={`w-full max-w-5xl mx-auto space-y-6 text-slate-100 transition-all ${isFullscreen ? 'fixed inset-0 z-50 p-6 bg-[#0E1318] overflow-y-auto max-w-none' : ''}`}>
-      {/* HEADER SECTION */}
+    <div className={`w-full max-w-5xl mx-auto space-y-6 text-slate-100 transition-all ${
+      isFullscreen ? 'fixed inset-0 z-50 p-6 bg-[#0a0a0a] overflow-y-auto max-w-none' : ''
+    }`}>
+      {/* 1. HEADER SECTION */}
       <div className="space-y-3">
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-slate-800/80 border border-slate-700/60 flex items-center justify-center shrink-0 shadow-sm">
-              <Grid className="w-6 h-6 text-slate-200" />
+            <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center shrink-0 shadow-sm text-indigo-400">
+              <Grid className="w-6 h-6" />
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-              Eisenhower Matrix
-            </h1>
+            <div>
+              <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white flex items-center gap-2">
+                <span>Eisenhower Matrix</span>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                  DECISION ENGINE
+                </span>
+              </h1>
+              <p className="text-xs sm:text-sm text-slate-400 max-w-2xl mt-0.5 font-medium">
+                “The urgent are not important, and the important are never urgent.” — Dwight D. Eisenhower. Organize priorities across urgency and importance, cap Q1 capacity at 5–7, and defend strategic Q2 focus blocks.
+              </p>
+            </div>
           </div>
 
-          <div className="flex items-center gap-3 text-slate-400">
-            <button 
-              type="button" 
-              className="p-1.5 rounded-lg hover:bg-slate-800 hover:text-slate-200 transition-colors"
-              title="Split view"
+          {/* Quick Header Actions */}
+          <div className="flex items-center gap-2 shrink-0 self-start sm:self-auto">
+            <button
+              type="button"
+              onClick={copyPrioritySummary}
+              className="px-3 py-1.5 rounded-lg bg-[#191a19] hover:bg-[#2a2b2a] border border-[#414441] text-xs font-semibold text-slate-300 flex items-center gap-1.5 transition-colors cursor-pointer"
+              title="Copy prioritized summary to clipboard"
             >
-              <Columns2 size={18} />
+              {copiedNotification ? <Check size={13} className="text-emerald-400" /> : <Copy size={13} />}
+              <span>{copiedNotification ? 'Copied' : 'Copy'}</span>
             </button>
+
+            <button
+              type="button"
+              onClick={exportCSV}
+              className="px-3 py-1.5 rounded-lg bg-[#191a19] hover:bg-[#2a2b2a] border border-[#414441] text-xs font-semibold text-slate-300 flex items-center gap-1.5 transition-colors cursor-pointer"
+              title="Export tasks to CSV"
+            >
+              <Download size={13} />
+              <span className="hidden sm:inline">Export</span>
+            </button>
+
             <button 
               type="button" 
               onClick={() => setIsFullscreen(f => !f)} 
-              className="p-1.5 rounded-lg hover:bg-slate-800 hover:text-slate-200 transition-colors"
+              className="p-1.5 rounded-lg bg-[#191a19] hover:bg-[#2a2b2a] border border-[#414441] text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
               title="Toggle fullscreen"
             >
-              {isFullscreen ? <Minimize2 size={18} /> : <Maximize2 size={18} />}
+              {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
             </button>
+
             <button 
               type="button" 
               onClick={() => setIsBookmarked(b => !b)} 
-              className="p-1.5 rounded-lg hover:bg-slate-800 hover:text-slate-200 transition-colors"
+              className="p-1.5 rounded-lg bg-[#191a19] hover:bg-[#2a2b2a] border border-[#414441] text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
               title="Bookmark tool"
             >
-              <Bookmark size={18} className={isBookmarked ? 'fill-indigo-500 text-indigo-500' : ''} />
+              <Bookmark size={16} className={isBookmarked ? 'fill-indigo-400 text-indigo-400' : ''} />
             </button>
+
             <button 
               type="button" 
               onClick={() => setIsStarred(s => !s)} 
-              className="p-1.5 rounded-lg hover:bg-slate-800 hover:text-slate-200 transition-colors"
+              className="p-1.5 rounded-lg bg-[#191a19] hover:bg-[#2a2b2a] border border-[#414441] text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
               title="Star tool"
             >
-              <Star size={18} className={isStarred ? 'fill-yellow-400 text-yellow-400' : ''} />
+              <Star size={16} className={isStarred ? 'fill-cyan-400 text-cyan-400' : ''} />
             </button>
           </div>
         </div>
 
-        <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-3xl">
-          Prioritize tasks using the Eisenhower Decision Matrix. Organize tasks into four quadrants based on urgency and importance, then focus on what matters most.
-        </p>
+        {/* Tactical Toolbar: Domain Filter, Templates & Brain Dump Toggle */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/[0.06]">
+          {/* Work vs Personal Domain Switcher (Tip 4) */}
+          <div className="flex items-center gap-1 p-1 rounded-xl bg-[#141A22] border border-[#414441]">
+            <button
+              type="button"
+              onClick={() => setDomainFilter('all')}
+              className={`px-3 py-1 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
+                domainFilter === 'all'
+                  ? 'bg-indigo-600 text-white shadow-xs'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              All Focus
+            </button>
+            <button
+              type="button"
+              onClick={() => setDomainFilter('work')}
+              className={`px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors ${
+                domainFilter === 'work'
+                  ? 'bg-indigo-600 text-white shadow-xs'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <Briefcase size={12} />
+              <span>Work Mode</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setDomainFilter('personal')}
+              className={`px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors ${
+                domainFilter === 'personal'
+                  ? 'bg-indigo-600 text-white shadow-xs'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <User size={12} />
+              <span>Personal Life</span>
+            </button>
+          </div>
+
+          {/* Preset templates & Brain-Dump Drawer toggle */}
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[11px] font-mono text-slate-500 uppercase tracking-wider hidden md:inline">
+              Templates:
+            </span>
+            <button
+              type="button"
+              onClick={() => loadPreset('pm')}
+              className="px-2.5 py-1 rounded-lg bg-[#191a19] hover:bg-[#2a2b2a] border border-[#414441] text-[11px] font-mono text-slate-300 transition-colors cursor-pointer"
+              title="Load Project Manager real-world preset"
+            >
+              Project Mgr
+            </button>
+            <button
+              type="button"
+              onClick={() => loadPreset('scrum')}
+              className="px-2.5 py-1 rounded-lg bg-[#191a19] hover:bg-[#2a2b2a] border border-[#414441] text-[11px] font-mono text-slate-300 transition-colors cursor-pointer"
+              title="Load Scrum Manager real-world preset"
+            >
+              Scrum Mgr
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowBrainDump(!showBrainDump)}
+              className={`px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer border ${
+                showBrainDump || brainDumpItems.length > 0
+                  ? 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30'
+                  : 'bg-[#191a19] text-slate-400 border-[#414441] hover:text-slate-200'
+              }`}
+              title="Dump raw tasks first before categorizing (Tip 1)"
+            >
+              <Inbox size={13} />
+              <span>Brain Dump ({brainDumpItems.length})</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowEliminationGuide(!showEliminationGuide)}
+              className="p-1 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-[#191a19] transition-colors cursor-pointer"
+              title="Eliminate-First Decision Rule"
+            >
+              <HelpCircle size={15} />
+            </button>
+          </div>
+        </div>
+
+        {/* Elimination Guide Banner (Tip 2: Eliminate Then Prioritize) */}
+        {showEliminationGuide && (
+          <div className="p-3.5 rounded-xl bg-[#141A22] border border-[#414441] flex items-start justify-between gap-3 text-xs">
+            <div className="space-y-1">
+              <span className="font-bold text-slate-200 flex items-center gap-1.5">
+                <Sparkles size={14} className="text-cyan-400" />
+                ProofHub Principle: Eliminate Before Prioritizing
+              </span>
+              <p className="text-slate-400 leading-relaxed font-sans">
+                Before slotting tasks into quadrants, evaluate: <em>“Will this task contribute to long-term success in the near or distant future?”</em> If <strong>No</strong>, do not manage or schedule it — drop it immediately into Q4 or trash it. Every “yes” to a low-value task is an automatic “no” to what matters.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowEliminationGuide(false)}
+              className="text-slate-500 hover:text-slate-300 p-1"
+            >
+              <X size={14} />
+            </button>
+          </div>
+        )}
+
+        {/* Q1 Capacity Warning Strip (Tip 3: Avoid Overcrowding Q1) */}
+        {activeQ1Count > 7 && (
+          <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 flex items-center justify-between gap-3 text-xs font-mono">
+            <div className="flex items-center gap-2">
+              <ShieldAlert size={16} className="text-rose-400 shrink-0" />
+              <span>
+                <strong>Warning (Capacity Cap Exceeded):</strong> Quadrant 1 has {activeQ1Count} active items. HBS & ProofHub rule: Cap Q1 at 5–7 tasks maximum to prevent permanent crisis firefighting. Shift less critical tasks to Q2 (Schedule) or Q3 (Delegate).
+              </span>
+            </div>
+            <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold shrink-0">
+              {activeQ1Count} / 7 MAX
+            </span>
+          </div>
+        )}
+
+        {/* Real-time Quadrant Time Investment Telemetry (Tip 6 & 7) */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs font-mono">
+          <div className="p-2.5 rounded-xl bg-[#141A22] border border-emerald-500/20 flex flex-col justify-between">
+            <span className="text-[10px] text-slate-400 uppercase">Q1 Urgent Work</span>
+            <span className="text-sm font-bold text-emerald-400 mt-0.5">{timeBreakdown.q1Hours} hrs</span>
+          </div>
+          <div className="p-2.5 rounded-xl bg-[#141A22] border border-sky-500/20 flex flex-col justify-between">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] text-slate-400 uppercase">Q2 Strategic Focus</span>
+              <span className="text-[10px] text-sky-400 font-bold">{timeBreakdown.q2StrategicPercent}%</span>
+            </div>
+            <span className="text-sm font-bold text-sky-400 mt-0.5">{timeBreakdown.q2Hours} hrs</span>
+          </div>
+          <div className="p-2.5 rounded-xl bg-[#141A22] border border-indigo-500/20 flex flex-col justify-between">
+            <span className="text-[10px] text-slate-400 uppercase">Q3 Delegated Work</span>
+            <span className="text-sm font-bold text-indigo-400 mt-0.5">{timeBreakdown.q3Hours} hrs</span>
+          </div>
+          <div className="p-2.5 rounded-xl bg-[#141A22] border border-rose-500/20 flex flex-col justify-between">
+            <span className="text-[10px] text-slate-400 uppercase">Q4 Pruned / Dropped</span>
+            <span className="text-sm font-bold text-rose-400 mt-0.5">{timeBreakdown.q4Hours} hrs</span>
+          </div>
+        </div>
       </div>
 
-      {/* INPUT LINE */}
-      <form onSubmit={handleAddTask} className="flex flex-wrap sm:flex-nowrap items-center gap-2">
-        <input
-          type="text"
-          value={inputTitle}
-          onChange={(e) => setInputTitle(e.target.value)}
-          placeholder="Add a new task..."
-          className="flex-1 bg-[#141A22] border border-[#414441] rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-slate-500 transition-colors font-sans min-w-[200px]"
-        />
+      {/* 2. BRAIN-DUMP INVENTORY DRAWER (Tip 1: Brain-Dump Inventory First) */}
+      {showBrainDump && (
+        <div className="p-4 rounded-2xl bg-[#141A22] border border-indigo-500/30 space-y-3 animate-in fade-in duration-150">
+          <div className="flex items-center justify-between pb-2 border-b border-white/[0.06]">
+            <div className="flex items-center gap-2">
+              <Inbox size={15} className="text-indigo-400" />
+              <span className="text-xs font-bold text-white uppercase tracking-wider font-mono">
+                Raw Brain-Dump Inventory (Tip 1)
+              </span>
+            </div>
+            <span className="text-[11px] text-slate-400 font-mono">
+              Dump everything here first before categorizing
+            </span>
+          </div>
 
-        <select
-          value={selectedQuadrant}
-          onChange={(e) => setSelectedQuadrant(e.target.value as MatrixQuadrantId)}
-          className="bg-[#141A22] border border-[#414441] rounded-lg px-3 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-slate-500 font-sans cursor-pointer"
-        >
-          <option value="q1">Q1 · Do First</option>
-          <option value="q2">Q2 · Schedule</option>
-          <option value="q3">Q3 · Delegate</option>
-          <option value="q4">Q4 · Eliminate</option>
-        </select>
+          <form onSubmit={handleAddBrainDump} className="flex gap-2">
+            <input
+              type="text"
+              value={brainDumpInput}
+              onChange={(e) => setBrainDumpInput(e.target.value)}
+              placeholder="Dump a thought, urgent email, or unverified task..."
+              className="flex-1 bg-[#0a0a0a] border border-[#414441] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors font-sans"
+            />
+            <button
+              type="submit"
+              disabled={!brainDumpInput.trim()}
+              className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
+            >
+              <Plus size={14} />
+              <span>Intake</span>
+            </button>
+          </form>
 
-        <button
-          type="submit"
-          disabled={!inputTitle.trim()}
-          className="px-4 py-2.5 rounded-lg bg-[#323D4D] hover:bg-[#3D4B5D] disabled:opacity-50 text-white font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 shadow-sm"
-        >
-          <Plus size={15} />
-          <span>Add</span>
-        </button>
+          {brainDumpItems.length > 0 && (
+            <div className="space-y-2 pt-1 max-h-48 overflow-y-auto">
+              {brainDumpItems.map(item => (
+                <div
+                  key={item.id}
+                  className="p-2.5 rounded-xl bg-[#0a0a0a] border border-[#414441] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+                >
+                  <span className="text-slate-200 font-medium truncate flex-1">
+                    {item.title}
+                  </span>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => slotBrainDumpToQuadrant(item, 'q1')}
+                      className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20 cursor-pointer"
+                    >
+                      Do (Q1)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => slotBrainDumpToQuadrant(item, 'q2')}
+                      className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-sky-500/10 text-sky-400 border border-sky-500/20 hover:bg-sky-500/20 cursor-pointer"
+                    >
+                      Schedule (Q2)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => slotBrainDumpToQuadrant(item, 'q3')}
+                      className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 hover:bg-indigo-500/20 cursor-pointer"
+                    >
+                      Delegate (Q3)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => slotBrainDumpToQuadrant(item, 'q4')}
+                      className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-500/10 text-rose-400 border border-rose-500/20 hover:bg-rose-500/20 cursor-pointer"
+                    >
+                      Delete (Q4)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => removeBrainDumpItem(item.id)}
+                      className="p-1 text-slate-500 hover:text-rose-400 cursor-pointer"
+                      title="Discard item"
+                    >
+                      <Trash2 size={12} />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* 3. TASK INTAKE BAR */}
+      <form onSubmit={handleAddTask} className="p-3.5 rounded-2xl bg-[#141A22] border border-[#414441] space-y-2.5">
+        <div className="flex flex-col sm:flex-row items-center gap-2">
+          <input
+            type="text"
+            value={inputTitle}
+            onChange={(e) => setInputTitle(e.target.value)}
+            placeholder={`Add a new task in ${domainFilter === 'personal' ? 'Personal Life' : 'Work Mode'}...`}
+            className="flex-1 w-full bg-[#0a0a0a] border border-[#414441] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors font-sans"
+          />
+
+          <select
+            value={selectedQuadrant}
+            onChange={(e) => setSelectedQuadrant(e.target.value as MatrixQuadrantId)}
+            className="w-full sm:w-auto bg-[#0a0a0a] border border-[#414441] rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-indigo-500 font-sans cursor-pointer shrink-0"
+          >
+            <option value="q1">Q1 · Do First (Urgent & Important)</option>
+            <option value="q2">Q2 · Schedule (Important, Not Urgent)</option>
+            <option value="q3">Q3 · Delegate (Urgent, Not Important)</option>
+            <option value="q4">Q4 · Eliminate (Neither)</option>
+          </select>
+
+          <button
+            type="submit"
+            disabled={!inputTitle.trim()}
+            className="w-full sm:w-auto px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0 shadow-sm"
+          >
+            <Plus size={15} />
+            <span>Add Task</span>
+          </button>
+        </div>
+
+        {/* Task Attributes Bar (Time Estimate & Pareto 80/20 Lever) */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/[0.04]">
+          <div className="flex items-center gap-1.5 font-mono text-[11px]">
+            <span className="text-slate-500 uppercase tracking-wider text-[10px]">
+              Estimate:
+            </span>
+            {[15, 30, 45, 60, 90, 120].map(mins => (
+              <button
+                key={mins}
+                type="button"
+                onClick={() => setInputEstMinutes(mins)}
+                className={`px-2 py-0.5 rounded text-[10px] font-mono cursor-pointer transition-colors ${
+                  inputEstMinutes === mins
+                    ? 'bg-slate-200 text-slate-900 font-bold'
+                    : 'bg-white/[0.03] text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                {mins}m
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setInputIsPareto(!inputIsPareto)}
+            className={`px-2.5 py-0.5 rounded text-[10px] font-mono font-bold flex items-center gap-1 transition-all cursor-pointer border ${
+              inputIsPareto
+                ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40 ring-1 ring-cyan-500/30'
+                : 'bg-white/[0.03] text-slate-400 border-transparent hover:text-slate-200'
+            }`}
+            title="Pareto 80/20 Principle (Tip 5): Flag as 20% high-impact needle-mover"
+          >
+            <Sparkles size={11} className={inputIsPareto ? 'fill-current text-cyan-400' : ''} />
+            <span>{inputIsPareto ? '80/20 Key Lever (Active)' : 'Flag as 80/20 Lever'}</span>
+          </button>
+        </div>
       </form>
 
-      {/* 2X2 QUADRANTS WITH AXES */}
+      {/* 4. 2X2 QUADRANTS WITH AXES & MANAGER RULES */}
       <div className="space-y-1 pt-1">
         {/* Horizontal Axis: URGENCY */}
-        <div className="text-center text-[11px] font-bold text-slate-400 uppercase tracking-widest pb-1 select-none">
-          Urgency →
+        <div className="text-center text-[10px] font-mono font-bold text-slate-500 uppercase tracking-widest pb-1 select-none">
+          ← Urgent Tasks • Not Urgent Tasks →
         </div>
 
         <div className="flex gap-2">
           {/* Vertical Axis: IMPORTANCE */}
-          <div className="hidden sm:flex flex-col items-center justify-center pr-1 text-[11px] font-bold text-slate-400 uppercase tracking-widest select-none [writing-mode:vertical-lr] rotate-180">
-            Importance →
+          <div className="hidden sm:flex flex-col items-center justify-center pr-1 text-[10px] font-mono font-bold text-slate-500 uppercase tracking-widest select-none [writing-mode:vertical-lr] rotate-180">
+            ← Important • Not Important →
           </div>
 
           {/* Quadrant Grid */}
-          <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-3">
-            {QUADRANT_DEFS.map((quadrant) => {
-              const quadTasks = tasks.filter(t => t.quadrant === quadrant.id);
+          <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4">
+            {(['q1', 'q2', 'q3', 'q4'] as MatrixQuadrantId[]).map((qId) => {
+              const conf = QUADRANT_CONFIGS[qId];
+              const quadTasks = filteredTasks.filter(t => t.quadrant === qId);
+              const activeCount = quadTasks.filter(t => !t.isCompleted).length;
 
               return (
                 <div
-                  key={quadrant.id}
+                  key={qId}
                   onDragOver={handleDragOver}
-                  onDrop={() => handleDrop(quadrant.id)}
-                  className={`rounded-xl bg-[#141A22] border ${quadrant.borderColor} p-4 flex flex-col min-h-[220px] transition-colors`}
+                  onDrop={() => handleDrop(qId)}
+                  className={`rounded-2xl bg-[#141A22] border ${conf.borderColor} p-4 sm:p-5 flex flex-col min-h-[260px] justify-between transition-colors shadow-sm`}
                 >
-                  {/* Top Bar of Quadrant */}
-                  <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#414441]">
-                    <span className="text-xs font-bold text-slate-200">
-                      {quadrant.label}
-                    </span>
-                    <span className={`text-[11px] font-medium ${quadrant.textColor}`}>
-                      {quadrant.sub}
-                    </span>
+                  <div>
+                    {/* Top Bar of Quadrant */}
+                    <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-white/[0.06]">
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <h3 className="text-sm sm:text-base font-bold text-white">
+                            {conf.label}
+                          </h3>
+                          <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${conf.badgeBg}`}>
+                            {activeCount} active
+                          </span>
+                        </div>
+                        <span className={`text-[11px] font-mono font-medium ${conf.textColor}`}>
+                          {conf.sub}
+                        </span>
+                      </div>
+
+                      <span className="text-[10px] font-mono text-slate-500 text-right max-w-[140px] leading-tight hidden sm:block">
+                        {conf.actionText.split('—')[0]}
+                      </span>
+                    </div>
+
+                    {/* Tasks or Empty State */}
+                    {quadTasks.length === 0 ? (
+                      <div className="flex-1 flex flex-col items-center justify-center text-center text-xs text-slate-500 font-mono py-12 select-none space-y-1">
+                        <span>No tasks in {conf.label}</span>
+                        <span className="text-[10px] text-slate-600">Drag tasks here or add above</span>
+                      </div>
+                    ) : (
+                      <div className="space-y-2 flex-1 overflow-y-auto max-h-72 pr-1">
+                        {quadTasks.map((t) => (
+                          <div
+                            key={t.id}
+                            draggable
+                            onDragStart={() => handleDragStart(t.id)}
+                            onDoubleClick={() => startEdit(t)}
+                            className={`p-3 rounded-xl bg-[#0a0a0a] border border-[#414441] flex flex-col gap-2 text-xs group cursor-grab active:cursor-grabbing hover:border-slate-500 transition-all ${
+                              t.isCompleted ? 'opacity-50' : ''
+                            }`}
+                            title="Drag to move quadrant, double-click to edit text"
+                          >
+                            <div className="flex items-start justify-between gap-2">
+                              <div className="flex items-start gap-2 flex-1 min-w-0">
+                                <button
+                                  type="button"
+                                  onClick={() => toggleTask(t.id)}
+                                  className={`mt-0.5 w-4 h-4 rounded border flex items-center justify-center transition-all cursor-pointer shrink-0 ${
+                                    t.isCompleted
+                                      ? 'bg-indigo-600 border-indigo-600 text-white'
+                                      : 'border-slate-600 hover:border-slate-400 bg-transparent'
+                                  }`}
+                                  title={t.isCompleted ? 'Mark incomplete' : 'Mark complete'}
+                                >
+                                  {t.isCompleted && <Check size={11} className="stroke-[3]" />}
+                                </button>
+
+                                {editingTaskId === t.id ? (
+                                  <input
+                                    type="text"
+                                    value={editTitle}
+                                    onChange={(e) => setEditTitle(e.target.value)}
+                                    onBlur={() => saveEdit(t.id)}
+                                    onKeyDown={(e) => {
+                                      if (e.key === 'Enter') saveEdit(t.id);
+                                      if (e.key === 'Escape') setEditingTaskId(null);
+                                    }}
+                                    autoFocus
+                                    className="flex-1 bg-[#141A22] px-2 py-0.5 rounded border border-indigo-500 outline-none text-xs text-white"
+                                  />
+                                ) : (
+                                  <span className={`flex-1 select-none leading-snug break-words ${
+                                    t.isCompleted ? 'line-through text-slate-500' : 'text-slate-200'
+                                  }`}>
+                                    {t.title}
+                                  </span>
+                                )}
+                              </div>
+
+                              <button
+                                type="button"
+                                onClick={() => deleteTask(t.id)}
+                                className="p-1 text-slate-500 hover:text-rose-400 transition-colors cursor-pointer opacity-0 group-hover:opacity-100 shrink-0"
+                                title="Delete task"
+                              >
+                                <Trash2 size={13} />
+                              </button>
+                            </div>
+
+                            {/* Task Meta Footer: Domain, Duration & Pareto */}
+                            <div className="flex items-center justify-between gap-2 pt-1 border-t border-white/[0.04] text-[10px] font-mono">
+                              <div className="flex items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() => toggleDomain(t.id)}
+                                  className="text-slate-400 hover:text-slate-200 cursor-pointer"
+                                  title="Click to toggle Work vs Personal"
+                                >
+                                  {t.domain === 'personal' ? '🌱 Personal' : '🏢 Work'}
+                                </button>
+                                <span className="text-slate-600">•</span>
+                                <span className="text-slate-400 flex items-center gap-1">
+                                  <Clock size={10} />
+                                  {t.estMinutes || 30}m
+                                </span>
+                              </div>
+
+                              <button
+                                type="button"
+                                onClick={() => togglePareto(t.id)}
+                                className={`px-1.5 py-0.5 rounded cursor-pointer transition-colors ${
+                                  t.isParetoLever
+                                    ? 'bg-cyan-500/20 text-cyan-300 font-bold'
+                                    : 'text-slate-600 hover:text-slate-400'
+                                }`}
+                                title="Pareto 80/20 lever toggle"
+                              >
+                                {t.isParetoLever ? '⭐ 80/20 Lever' : '+ 80/20'}
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
 
-                  {/* Tasks or Empty State */}
-                  {quadTasks.length === 0 ? (
-                    <div className="flex-1 flex items-center justify-center text-xs text-slate-500 py-10 select-none">
-                      Drop tasks here
-                    </div>
-                  ) : (
-                    <div className="space-y-1.5 flex-1 overflow-y-auto max-h-60">
-                      {quadTasks.map((t) => (
-                        <div
-                          key={t.id}
-                          draggable
-                          onDragStart={() => handleDragStart(t.id)}
-                          onDoubleClick={() => startEdit(t)}
-                          className="p-2.5 rounded-lg bg-[#2a2b2a] border border-[#414441] flex items-center justify-between gap-2.5 text-xs group cursor-grab active:cursor-grabbing hover:border-slate-600 transition-colors"
-                          title="Double-click to edit title, drag to move quadrant"
-                        >
-                          <div className="flex items-center gap-2 flex-1 min-w-0">
-                            <button
-                              type="button"
-                              onClick={() => toggleTask(t.id)}
-                              className={`w-4 h-4 rounded border flex items-center justify-center transition-all cursor-pointer shrink-0 ${
-                                t.isCompleted
-                                  ? 'bg-indigo-600 border-indigo-600 text-white'
-                                  : 'border-slate-600 hover:border-slate-400 bg-transparent'
-                              }`}
-                            >
-                              {t.isCompleted && <Check size={11} className="stroke-[3]" />}
-                            </button>
-
-                            {editingTaskId === t.id ? (
-                              <input
-                                type="text"
-                                value={editTitle}
-                                onChange={(e) => setEditTitle(e.target.value)}
-                                onBlur={() => saveEdit(t.id)}
-                                onKeyDown={(e) => {
-                                  if (e.key === 'Enter') saveEdit(t.id);
-                                  if (e.key === 'Escape') setEditingTaskId(null);
-                                }}
-                                autoFocus
-                                className="flex-1 bg-[#141A22] px-2 py-0.5 rounded border border-indigo-500 outline-none text-xs text-white"
-                              />
-                            ) : (
-                              <span className={`truncate flex-1 select-none ${t.isCompleted ? 'line-through text-slate-500' : 'text-slate-200'}`}>
-                                {t.title}
-                              </span>
-                            )}
-                          </div>
-
-                          <button
-                            type="button"
-                            onClick={() => deleteTask(t.id)}
-                            className="p-1 text-slate-500 hover:text-rose-400 transition-colors cursor-pointer opacity-0 group-hover:opacity-100"
-                            title="Delete task"
-                          >
-                            <Trash2 size={13} />
-                          </button>
-                        </div>
-                      ))}
-                    </div>
-                  )}
+                  {/* Quadrant Footer Rule */}
+                  <div className="pt-3 border-t border-white/[0.04] text-[11px] font-mono text-slate-400 flex items-center gap-1.5">
+                    <ArrowRight size={12} className={conf.textColor} />
+                    <span className="truncate">{conf.actionText}</span>
+                  </div>
                 </div>
               );
             })}
           </div>
         </div>
       </div>
-
-      </div>
+    </div>
   );
 };

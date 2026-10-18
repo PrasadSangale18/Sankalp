@@ -137,10 +137,10 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     id: 'eisenhower-matrix',
     name: 'Eisenhower Matrix',
     category: 'Tasks & Planning',
-    description: 'Prioritize tasks across four decision quadrants: Do First, Schedule, Delegate, and Eliminate.',
+    description: 'Prioritize tasks across urgency vs. importance with Q1 capacity caps (5–7), raw brain-dump triage, Pareto 80/20 flags, and separate Work vs. Personal matrices.',
     icon: Grid,
     component: EisenhowerUtil,
-    keywords: ['eisenhower', 'urgent', 'important', 'quadrants', 'priority', 'decision', 'covey']
+    keywords: ['eisenhower', 'urgent', 'important', 'quadrants', 'priority', 'decision', 'covey', 'brain dump', 'pareto', 'proofhub']
   },
 
   // 2. GOALS & HABITS (2 tools)
