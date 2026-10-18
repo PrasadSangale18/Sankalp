@@ -214,4 +214,62 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(personalTasks.length).toBe(4);
     expect(workTasks.length + personalTasks.length).toBe(9);
   });
+
+  it('verifies Deadline-Based Backward Planning & 20-30% Buffer calculations (Abdul Majid Framework 4)', async () => {
+    const { calculateBackwardSchedule } = await import('../components/productivity/utils/DeadlineBufferPlannerUtil');
+
+    const now = Date.now();
+    const fourDaysLater = new Date(now + 4 * 86400000).toISOString().slice(0, 10);
+    const schedule = calculateBackwardSchedule(fourDaysLater, 8, 25);
+
+    // 8 hours with 25% safety buffer = 10 buffered hours
+    expect(schedule.bufferedHours).toBe(10);
+    expect(schedule.daysUntilDeadline).toBeGreaterThanOrEqual(3);
+    expect(schedule.status).toBe('safe');
+
+    // Test buffer eroding when start date has passed but deadline is still in the future
+    const tomorrow = new Date(now + 1 * 86400000).toISOString().slice(0, 10);
+    const heavySchedule = calculateBackwardSchedule(tomorrow, 40, 30);
+    // 40h + 30% = 52 hours. 52 hours > 24 hours (tomorrow), so start date is already in the past!
+    expect(heavySchedule.status).toBe('buffer_eroding');
+
+    // Test overdue when deadline has passed
+    const pastDate = new Date(now - 86400000).toISOString().slice(0, 10);
+    const overdueSchedule = calculateBackwardSchedule(pastDate, 4, 25);
+    expect(overdueSchedule.status).toBe('overdue');
+  });
+
+  it('enforces MoSCoW capacity guardrail (Must-Haves <= 60% sprint capacity cap)', async () => {
+    const { calculateMoscowCapacity } = await import('../components/productivity/utils/KanbanBoardUtil');
+
+    // Case 1: Overloaded (3 Must-Haves out of 4 active tasks = 75% > 60% cap)
+    const overloadedCards = [
+      { column: 'todo', label: 'Must Have' },
+      { column: 'todo', label: 'Must' },
+      { column: 'in_progress', label: 'Must Have' },
+      { column: 'todo', label: 'Could Have' },
+      { column: 'done', label: 'Must Have' } // Done cards should NOT count towards active capacity
+    ];
+
+    const result1 = calculateMoscowCapacity(overloadedCards);
+    expect(result1.totalActive).toBe(4);
+    expect(result1.mustCount).toBe(3);
+    expect(result1.mustPercent).toBe(75);
+    expect(result1.isOverloaded).toBe(true);
+
+    // Case 2: Balanced (2 Must-Haves out of 5 active tasks = 40% <= 60% cap)
+    const balancedCards = [
+      { column: 'todo', label: 'Must Have' },
+      { column: 'in_progress', label: 'Must' },
+      { column: 'todo', label: 'Should Have' },
+      { column: 'todo', label: 'Could Have' },
+      { column: 'in_progress', label: "Won't Have" }
+    ];
+
+    const result2 = calculateMoscowCapacity(balancedCards);
+    expect(result2.totalActive).toBe(5);
+    expect(result2.mustCount).toBe(2);
+    expect(result2.mustPercent).toBe(40);
+    expect(result2.isOverloaded).toBe(false);
+  });
 });

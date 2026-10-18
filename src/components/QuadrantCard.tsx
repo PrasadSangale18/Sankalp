@@ -237,7 +237,7 @@ const SortableTaskItem = ({
           <button
             type="button"
             onClick={() => onBustResistance(task)}
-            className="w-6 h-6 rounded-md flex items-center justify-center text-amber-400 hover:bg-amber-400/20 transition-colors"
+            className="w-6 h-6 rounded-md flex items-center justify-center text-cyan-400 hover:bg-cyan-500/20 transition-colors"
             title="Bust Procrastination / 2-Min Action"
           >
             <Flame size={12} fill="currentColor" strokeWidth={1.5} />

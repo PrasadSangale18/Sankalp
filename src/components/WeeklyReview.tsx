@@ -179,7 +179,7 @@ export const WeeklyReview = () => {
               >
                 <div className="flex flex-col gap-1.5 flex-1 min-w-0">
                   <span className="text-sm font-semibold text-slate-900 dark:text-white break-words">{i.title}</span>
-                  <span className="self-start text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/20 font-mono">Needs Classification</span>
+                  <span className="self-start text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 font-mono">Needs Classification</span>
                 </div>
 
                 {/* 1-Click Triage Controls */}

@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useMemo } from 'react';
 import { 
   Kanban, 
   Columns2, 
@@ -49,6 +49,22 @@ const COLUMNS: { id: KanbanColumnId; title: string; dotColor: string }[] = [
   { id: 'done', title: 'Done', dotColor: 'bg-emerald-500' }
 ];
 
+export const calculateMoscowCapacity = (cards: Array<{ column: string; label?: string }>) => {
+  const activeCards = cards.filter(c => c.column !== 'done');
+  const totalActive = activeCards.length;
+  if (totalActive === 0) return { totalActive: 0, mustCount: 0, mustPercent: 0, isOverloaded: false };
+
+  const mustCount = activeCards.filter(c => {
+    const lower = (c.label || '').toLowerCase().trim();
+    return lower === 'must' || lower === 'must have';
+  }).length;
+
+  const mustPercent = Math.round((mustCount / totalActive) * 100);
+  const isOverloaded = mustPercent > 60;
+
+  return { totalActive, mustCount, mustPercent, isOverloaded };
+};
+
 export const KanbanBoardUtil: React.FC = () => {
   const [cards, setCards] = useState<KanbanCardItem[]>(() => {
     try {
@@ -91,6 +107,9 @@ export const KanbanBoardUtil: React.FC = () => {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [isStarred, setIsStarred] = useState(false);
+
+  // MoSCoW Prioritization Capacity Telemetry (≤60% Must-Have Cap Rule)
+  const moscowStats = useMemo(() => calculateMoscowCapacity(cards), [cards]);
 
   const saveCards = (newCards: KanbanCardItem[]) => {
     setCards(newCards);
@@ -336,21 +355,62 @@ export const KanbanBoardUtil: React.FC = () => {
           <button 
             type="button"
             onClick={() => setIsBookmarked(!isBookmarked)}
-            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isBookmarked ? 'text-amber-400' : 'hover:text-slate-200'}`}
+            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isBookmarked ? 'text-indigo-400' : 'hover:text-slate-200'}`}
             title="Bookmark"
           >
-            <Bookmark size={16} className={isBookmarked ? 'fill-amber-400' : ''} />
+            <Bookmark size={16} className={isBookmarked ? 'fill-indigo-400' : ''} />
           </button>
           <button 
             type="button"
             onClick={() => setIsStarred(!isStarred)}
-            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isStarred ? 'text-amber-400' : 'hover:text-slate-200'}`}
+            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isStarred ? 'text-indigo-400' : 'hover:text-slate-200'}`}
             title="Star"
           >
-            <Star size={16} className={isStarred ? 'fill-amber-400' : ''} />
+            <Star size={16} className={isStarred ? 'fill-indigo-400' : ''} />
           </button>
         </div>
       </div>
+
+      {/* MoSCoW Capacity Guardrail Bar (Dai Clegg / Agile DSDM 60% Cap Rule) */}
+      {moscowStats.totalActive > 0 && (
+        <div className={`p-3 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono transition-colors ${
+          moscowStats.isOverloaded 
+            ? 'bg-rose-950/20 border-rose-500/40 text-rose-300' 
+            : 'bg-[#141A22] border-[#414441] text-slate-300'
+        }`}>
+          <div className="flex items-center gap-2">
+            <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+              moscowStats.isOverloaded 
+                ? 'bg-rose-500/20 text-rose-400 border border-rose-500/40' 
+                : 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
+            }`}>
+              {moscowStats.isOverloaded ? 'SCOPE CREEP ALERT' : 'CAPACITY BALANCED'}
+            </span>
+            <span className="font-sans text-xs">
+              {moscowStats.isOverloaded 
+                ? `Must-Haves exceed 60% capacity cap (${moscowStats.mustPercent}% of active cards). Prune or reclassify to Should/Could to prevent sprint failure.` 
+                : `MoSCoW Guardrail: Must-Haves at ${moscowStats.mustPercent}% (Safe ≤ 60% capacity cap).`}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1.5">
+              <span className="text-[10px] text-slate-400">Must Haves:</span>
+              <span className={`font-bold ${moscowStats.isOverloaded ? 'text-rose-400' : 'text-emerald-400'}`}>
+                {moscowStats.mustCount} / {moscowStats.totalActive} ({moscowStats.mustPercent}%)
+              </span>
+            </div>
+            <div className="w-24 h-1.5 rounded-full bg-[#12161A] overflow-hidden border border-[#414441]">
+              <div 
+                className={`h-full transition-all duration-300 ${
+                  moscowStats.isOverloaded ? 'bg-rose-500' : 'bg-emerald-500'
+                }`}
+                style={{ width: `${Math.min(100, moscowStats.mustPercent)}%` }}
+              />
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* BOARD SECTION BAR & ACTIONS */}
       <div className="flex items-center justify-between">

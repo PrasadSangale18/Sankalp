@@ -33,9 +33,10 @@ import {
 } from 'lucide-react';
 import { useStore } from '../../store';
 
-// Import all 16 core utilities
+// Import all 17 core utilities
 import { DailyJournalUtil } from './utils/DailyJournalUtil';
 import { DailyPlannerUtil } from './utils/DailyPlannerUtil';
+import { DeadlineBufferPlannerUtil } from './utils/DeadlineBufferPlannerUtil';
 import { EisenhowerUtil } from './utils/EisenhowerUtil';
 import { FocusTimerUtil } from './utils/FocusTimerUtil';
 import { GoalTrackerUtil } from './utils/GoalTrackerUtil';
@@ -61,6 +62,7 @@ export type UtilityCategory =
 export type UtilityId =
   | 'daily-journal'
   | 'daily-planner'
+  | 'deadline-buffer-planner'
   | 'eisenhower-matrix'
   | 'focus-timer'
   | 'goal-tracker'
@@ -141,6 +143,15 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     icon: Grid,
     component: EisenhowerUtil,
     keywords: ['eisenhower', 'urgent', 'important', 'quadrants', 'priority', 'decision', 'covey', 'brain dump', 'pareto', 'proofhub']
+  },
+  {
+    id: 'deadline-buffer-planner',
+    name: 'Deadline & Buffer Planner',
+    category: 'Tasks & Planning',
+    description: 'Work backward from deadlines with mandatory 20–30% safety buffers to defeat Parkinson’s Law and lock in your Daily Top 3 Priorities.',
+    icon: Calendar,
+    component: DeadlineBufferPlannerUtil,
+    keywords: ['deadline', 'buffer', 'backward planning', 'top 3', 'parkinson', 'abdul majid', 'critical path', 'contingency']
   },
 
   // 2. GOALS & HABITS (2 tools)
@@ -421,6 +432,16 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     rule: 'Never rank tasks by urgency alone. A 10-minute task unblocking 3 teammates takes immediate precedence.',
     targetUtilId: 'todo-list',
     targetUtilName: 'TODO List',
+    badgeColor: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30'
+  },
+  {
+    id: 'deadline-buffer-planning',
+    name: 'Deadline Backward Planning & Buffer Time',
+    tagline: 'Calculate backward start dates from final deadlines with a mandatory 20–30% delay buffer.',
+    origin: 'Abdul Majid (Desklog 2026)',
+    rule: 'Never plan work up to the deadline. Schedule backward with 20–30% buffer and lock strictly 3 daily priorities.',
+    targetUtilId: 'deadline-buffer-planner',
+    targetUtilName: 'Deadline & Buffer Planner',
     badgeColor: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30'
   }
 ];

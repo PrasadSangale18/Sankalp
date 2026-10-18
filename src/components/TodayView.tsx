@@ -332,7 +332,7 @@ export const TodayView = ({
                 setResistanceTask(task);
                 setShowResistanceBuster(true);
               }}
-              className="p-1.5 rounded-lg text-amber-400 bg-amber-400/10 hover:bg-amber-400/20 border border-amber-400/30 cursor-pointer"
+              className="p-1.5 rounded-lg text-cyan-400 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 cursor-pointer"
               title="Resistance Buster"
             >
               <Flame size={12} />
@@ -643,11 +643,11 @@ export const TodayView = ({
       <div className="rounded-2xl p-5 bg-white dark:bg-[#191a19] border border-slate-200/80 dark:border-[#414441] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] dark:shadow-none hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-all">
         <div className="flex items-center justify-between flex-wrap gap-2 mb-3">
           <div className="flex items-center gap-2">
-            <ShieldCheck size={16} className="text-amber-500" />
+            <ShieldCheck size={16} className="text-indigo-500 dark:text-indigo-400" />
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white font-mono">
               TOP PRODUCTIVITY BOTTLENECKS
             </h3>
-            <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-400/10 text-amber-600 dark:text-amber-400 border border-amber-400/20 font-mono">
+            <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 font-mono">
               COGNITIVE FRICTION DEFECTS
             </span>
           </div>
@@ -656,7 +656,7 @@ export const TodayView = ({
             <button
               type="button"
               onClick={() => onNavigateSection('analytics')}
-              className="text-xs font-bold text-amber-500 hover:text-amber-600 flex items-center gap-1 cursor-pointer transition-colors"
+              className="text-xs font-bold text-indigo-500 dark:text-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-300 flex items-center gap-1 cursor-pointer transition-colors"
             >
               <span>Productivity Analytics Deep Dive</span>
               <ArrowRight size={13} />
@@ -814,7 +814,7 @@ export const TodayView = ({
               focusStats.isOverloaded 
                 ? 'text-rose-500' 
                 : focusStats.percentLoaded > 80 
-                ? 'text-amber-500' 
+                ? 'text-indigo-400' 
                 : 'text-emerald-500'
             }`}>
               {focusStats.percentLoaded}% allocated {focusStats.isOverloaded && '(Overloaded)'}
@@ -826,7 +826,7 @@ export const TodayView = ({
                 focusStats.isOverloaded 
                   ? 'bg-rose-500' 
                   : focusStats.percentLoaded > 80 
-                  ? 'bg-amber-500' 
+                  ? 'bg-indigo-500' 
                   : 'bg-emerald-500'
               }`}
               style={{ width: `${Math.min(focusStats.percentLoaded, 100)}%` }}

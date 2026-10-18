@@ -91,7 +91,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
       title: 'Cognitive Fragmentation & Tool Fatigue',
       crisis: 'Knowledge workers juggle 6 to 10 disconnected apps (Notion, Todoist, Miro, Pomodoro app, habit apps, calendar). Context switching drains up to 23 minutes per interruption (Gloria Mark, UC Irvine).',
       consequence: 'Attention residue, lost context, subscription fatigue, and broken focus loops.',
-      sankalpSolution: 'Single-Pane 6-Tier Architecture: Consolidates planning, focus, habit compounding, and knowledge into one unified browser workspace with 16 integrated offline utilities.',
+      sankalpSolution: 'Single-Pane 6-Tier Architecture: Consolidates planning, focus, habit compounding, and knowledge into one unified browser workspace with 17 integrated offline utilities.',
       scienceCitation: 'Gloria Mark (UC Irvine) on Attention Residue & Context-Switching Penalties',
       accentColor: 'indigo'
     },
@@ -150,8 +150,8 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
       level: 'Layer 2',
       name: 'Cognitive & Prioritization Engine',
       tech: 'Decision Duel Tournament Algorithm, Little’s Law Flow Controls, Action Priority Quad-Tree',
-      description: 'Embeds 16 empirical decision sciences directly into daily workflows to prevent decision fatigue and ensure strategic focus.',
-      components: ['Action Priority Matrix (Impact vs Effort) & Dependency Engine', 'Eisenhower 4-Quadrant Matrix & RICE Scoring Engine', 'Brian Tracy Eat That Frog (MIT) Automatic Classifier', 'MoSCoW Sprint Trade-Off Engine & Ivy Lee Top 6 Sequencing']
+      description: 'Embeds 17 empirical decision sciences directly into daily workflows to prevent decision fatigue and ensure strategic focus.',
+      components: ['Action Priority Matrix (Impact vs Effort) & Dependency Engine', 'Deadline Backward Planning & Buffer Time Engine (20–30% buffer, Top 3 lock)', 'Eisenhower 4-Quadrant Matrix & RICE Scoring Engine', 'Brian Tracy Eat That Frog (MIT) Automatic Classifier', 'MoSCoW Sprint Capacity (≤60% cap) & Ivy Lee Top 6']
     },
     {
       level: 'Layer 3',
@@ -231,7 +231,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 className="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-[#0a0a0a] hover:bg-slate-200 dark:hover:bg-[#2a2b2a] text-slate-700 dark:text-slate-300 font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer border border-slate-200 dark:border-white/[0.08]"
               >
                 <Layers size={14} className="text-indigo-400" />
-                <span>Open Productivity Hub (16 Tools)</span>
+                <span>Open Productivity Hub (17 Tools)</span>
               </button>
             )}
           </div>
@@ -528,8 +528,8 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
               },
               {
                 step: '3. Prioritize',
-                title: '16 Science Frameworks',
-                desc: 'Action Priority Matrix (Impact vs Effort), Dependency-Driven Unblocking, Eat That Frog MIT, RICE Scoring, MoSCoW, ABCDE, HBS Q1 capacity limits (<7), Ivy Lee Top 6',
+                title: '17 Science Frameworks',
+                desc: 'Action Priority Matrix (Impact vs Effort), Deadline Backward Planning & Buffer Time (20–30% buffer, Daily Top 3 lock), Dependency Unblocking, Eat That Frog MIT, RICE Scoring, MoSCoW (≤60% cap), ABCDE, HBS Q1 capacity limits (<7), Ivy Lee Top 6',
                 color: 'bg-sky-500/10 text-sky-400 border-sky-500/30'
               },
               {
