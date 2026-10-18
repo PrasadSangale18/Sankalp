@@ -49,12 +49,11 @@ import { TimeTrackerUtil } from './utils/TimeTrackerUtil';
 import { TodoListUtil } from './utils/TodoListUtil';
 
 export type UtilityCategory = 
-  | 'Tasks and Projects' 
-  | 'Planning and Prioritization' 
-  | 'Focus and Time Management' 
-  | 'Goals and Habits' 
-  | 'Notes and Journaling' 
-  | 'Creative and Visual Tools';
+  | 'Tasks & Planning' 
+  | 'Goals & Habits' 
+  | 'Focus & Time' 
+  | 'Notes & Journal' 
+  | 'More Tools';
 
 export type UtilityId =
   | 'daily-journal'
@@ -83,51 +82,69 @@ export interface UtilityMeta {
 }
 
 export const UTILITIES_REGISTRY: UtilityMeta[] = [
-  // 1. TASKS AND PROJECTS
+  // 1. TASKS & PLANNING (4 tools)
   {
     id: 'todo-list',
     name: 'TODO List',
-    category: 'Tasks and Projects',
+    category: 'Tasks & Planning',
     description: 'A persistent browser task manager with drag-and-drop reordering, inline editing, and active/completed filtering.',
     icon: ListTodo,
     component: TodoListUtil,
-    keywords: ['todo', 'checklist', 'tasks', 'priorities', 'reorder', 'complete']
+    keywords: ['todo', 'checklist', 'tasks', 'priorities', 'reorder', 'complete', '1-3-5', 'ivy lee', 'abcde']
+  },
+  {
+    id: 'daily-planner',
+    name: 'Daily Planner',
+    category: 'Tasks & Planning',
+    description: 'Hourly time-block agenda (6:00 AM – 10:00 PM) with current-hour highlighting, date navigation, and offline saving.',
+    icon: Calendar,
+    component: DailyPlannerUtil,
+    keywords: ['hourly', 'time blocking', 'agenda', 'slots', 'schedule', 'routine', 'timeboxing']
   },
   {
     id: 'kanban-board',
     name: 'Kanban Board',
-    category: 'Tasks and Projects',
+    category: 'Tasks & Planning',
     description: 'Visual workflow management with drag-and-drop task cards across To Do, In Progress, and Done columns.',
     icon: FolderKanban,
     component: KanbanBoardUtil,
-    keywords: ['kanban', 'columns', 'cards', 'workflow', 'pipeline', 'scrum']
-  },
-
-  // 2. PLANNING AND PRIORITIZATION
-  {
-    id: 'daily-planner',
-    name: 'Daily Planner',
-    category: 'Planning and Prioritization',
-    description: 'Hourly time-block agenda (6:00 AM – 10:00 PM) with current-hour highlighting, date navigation, and offline saving.',
-    icon: Calendar,
-    component: DailyPlannerUtil,
-    keywords: ['hourly', 'time blocking', 'agenda', 'slots', 'schedule', 'routine']
+    keywords: ['kanban', 'columns', 'cards', 'workflow', 'pipeline', 'scrum', 'wip']
   },
   {
     id: 'eisenhower-matrix',
     name: 'Eisenhower Matrix',
-    category: 'Planning and Prioritization',
+    category: 'Tasks & Planning',
     description: 'Prioritize tasks across four decision quadrants: Do First, Schedule, Delegate, and Eliminate.',
     icon: Grid,
     component: EisenhowerUtil,
-    keywords: ['eisenhower', 'urgent', 'important', 'quadrants', 'priority', 'decision']
+    keywords: ['eisenhower', 'urgent', 'important', 'quadrants', 'priority', 'decision', 'covey']
   },
 
-  // 3. FOCUS AND TIME MANAGEMENT
+  // 2. GOALS & HABITS (2 tools)
+  {
+    id: 'goal-tracker',
+    name: 'Goal Tracker',
+    category: 'Goals & Habits',
+    description: 'Track long-term goals with target dates, concrete milestones, automatic progress bars, and drag reordering.',
+    icon: Target,
+    component: GoalTrackerUtil,
+    keywords: ['goals', 'milestones', 'progress', 'okrs', 'horizons', 'objectives', 'rpm', 'pickle jar']
+  },
+  {
+    id: 'habit-tracker',
+    name: 'Habit Tracker',
+    category: 'Goals & Habits',
+    description: 'Track daily habits with weekly and monthly visual grids, streak calculation, and consistency metrics.',
+    icon: Flame,
+    component: HabitTrackerUtil,
+    keywords: ['habits', 'streaks', 'grid', 'consistency', 'routines', 'momentum', 'stacking']
+  },
+
+  // 3. FOCUS & TIME (3 tools)
   {
     id: 'pomodoro',
     name: 'Pomodoro Timer',
-    category: 'Focus and Time Management',
+    category: 'Focus & Time',
     description: 'Timed focus and break intervals with cycle tracking, session logs, and daily productivity statistics.',
     icon: Timer,
     component: PomodoroUtil,
@@ -136,85 +153,65 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
   {
     id: 'focus-timer',
     name: 'Focus Mode Timer',
-    category: 'Focus and Time Management',
+    category: 'Focus & Time',
     description: 'Distraction-free custom focus sessions (15–120 min), task labeling, audio chimes, and streak tracking.',
     icon: Clock,
     component: FocusTimerUtil,
-    keywords: ['timer', 'focus', 'break', 'ambient', 'sessions', 'deep work']
+    keywords: ['timer', 'focus', 'break', 'ambient', 'sessions', 'deep work', '52/17', 'eat the frog']
   },
   {
     id: 'time-tracker',
     name: 'Time Tracker',
-    category: 'Focus and Time Management',
+    category: 'Focus & Time',
     description: 'Start/stop project stopwatch with live elapsed time, daily logs, project share breakdown bars, and CSV export.',
     icon: Clock,
     component: TimeTrackerUtil,
-    keywords: ['stopwatch', 'projects', 'logs', 'csv export', 'billable', 'timesheet']
+    keywords: ['stopwatch', 'projects', 'logs', 'csv export', 'billable', 'timesheet', 'flowtime', 'pareto']
   },
 
-  // 4. GOALS AND HABITS
-  {
-    id: 'goal-tracker',
-    name: 'Goal Tracker',
-    category: 'Goals and Habits',
-    description: 'Track long-term goals with target dates, concrete milestones, automatic progress bars, and drag reordering.',
-    icon: Target,
-    component: GoalTrackerUtil,
-    keywords: ['goals', 'milestones', 'progress', 'okrs', 'horizons', 'objectives']
-  },
-  {
-    id: 'habit-tracker',
-    name: 'Habit Tracker',
-    category: 'Goals and Habits',
-    description: 'Track daily habits with weekly and monthly visual grids, streak calculation, and consistency metrics.',
-    icon: Flame,
-    component: HabitTrackerUtil,
-    keywords: ['habits', 'streaks', 'grid', 'consistency', 'routines', 'momentum']
-  },
-
-  // 5. NOTES AND JOURNALING
+  // 4. NOTES & JOURNAL (3 tools)
   {
     id: 'daily-journal',
     name: 'Daily Journal',
-    category: 'Notes and Journaling',
+    category: 'Notes & Journal',
     description: 'Dated journal entries with live Markdown preview, quick date picker, full-text search, and JSON export/import.',
     icon: FileText,
     component: DailyJournalUtil,
-    keywords: ['journal', 'markdown', 'search', 'backup', 'reflections', 'diary']
+    keywords: ['journal', 'markdown', 'search', 'backup', 'reflections', 'diary', 'double-loop']
   },
   {
     id: 'sticky-notes',
     name: 'Sticky Notes',
-    category: 'Notes and Journaling',
+    category: 'Notes & Journal',
     description: 'Freeform canvas with draggable, resizable colored sticky notes, 6 color themes, and browser persistence.',
     icon: StickyNote,
     component: StickyNotesUtil,
-    keywords: ['postit', 'board', 'cards', 'colored', 'freeform', 'canvas']
+    keywords: ['postit', 'board', 'cards', 'colored', 'freeform', 'canvas', 'ohio', '2-minute']
   },
   {
     id: 'note-taking-template',
     name: 'Note-Taking Template',
-    category: 'Notes and Journaling',
+    category: 'Notes & Journal',
     description: 'Take structured notes using the Cornell, Outline, Mind Map, or Charting methods with Markdown preview.',
     icon: BookOpen,
     component: NoteTakingTemplateUtil,
     keywords: ['notes', 'cornell', 'outline', 'mind map', 'charting', 'class', 'markdown']
   },
 
-  // 6. CREATIVE AND VISUAL TOOLS
+  // 5. MORE TOOLS (2 tools)
   {
     id: 'infinite-whiteboard',
     name: 'Infinite Whiteboard',
-    category: 'Creative and Visual Tools',
+    category: 'More Tools',
     description: 'Endless hand-drawn sketch canvas with rectangles, ellipses, arrows, text, zoom/pan, and PNG/SVG export.',
     icon: Sparkles,
     component: InfiniteWhiteboardUtil,
-    keywords: ['whiteboard', 'sketch', 'diagrams', 'shapes', 'arrows', 'excalidraw']
+    keywords: ['whiteboard', 'sketch', 'diagrams', 'shapes', 'arrows', 'excalidraw', 'mindmap']
   },
   {
     id: 'signature-pad',
     name: 'Signature Pad',
-    category: 'Creative and Visual Tools',
+    category: 'More Tools',
     description: 'Draw handwritten signatures with natural-feeling ink smoothing, transparent checkerboard, edge trimming, and PNG export.',
     icon: PenTool,
     component: SignaturePadUtil,
@@ -224,12 +221,145 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
 
 export const CATEGORIES: (UtilityCategory | 'All')[] = [
   'All',
-  'Tasks and Projects',
-  'Planning and Prioritization',
-  'Focus and Time Management',
-  'Goals and Habits',
-  'Notes and Journaling',
-  'Creative and Visual Tools'
+  'Tasks & Planning',
+  'Goals & Habits',
+  'Focus & Time',
+  'Notes & Journal',
+  'More Tools'
+];
+
+export interface ProductivityMethod {
+  id: string;
+  name: string;
+  tagline: string;
+  origin: string;
+  rule: string;
+  targetUtilId: UtilityId;
+  targetUtilName: string;
+  badgeColor: string;
+}
+
+export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
+  {
+    id: 'eat-the-frog',
+    name: 'Eat That Frog',
+    tagline: 'Tackle the single hardest, most intimidating task first thing in the morning.',
+    origin: 'Brian Tracy / Mark Twain',
+    rule: 'Never check email or chat before eating your morning frog.',
+    targetUtilId: 'focus-timer',
+    targetUtilName: 'Focus Mode Timer',
+    badgeColor: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
+  },
+  {
+    id: 'eisenhower-matrix',
+    name: 'Eisenhower Matrix',
+    tagline: 'Separate urgent from important across 4 action quadrants.',
+    origin: 'Dwight D. Eisenhower / Stephen Covey',
+    rule: 'Cap Q1 (Do First) at 5–7 tasks. Protect Q2 (Schedule) as non-negotiable.',
+    targetUtilId: 'eisenhower-matrix',
+    targetUtilName: 'Eisenhower Matrix',
+    badgeColor: 'bg-rose-500/10 text-rose-400 border-rose-500/30'
+  },
+  {
+    id: 'timeboxing',
+    name: 'Timeboxing & Time-Blocking',
+    tagline: 'Assign fixed, unmovable time windows to beat Parkinson\'s Law.',
+    origin: 'Agile DSDM / Cal Newport',
+    rule: 'Work stops when the countdown timer rings. Constrain work duration.',
+    targetUtilId: 'daily-planner',
+    targetUtilName: 'Daily Planner',
+    badgeColor: 'bg-blue-500/10 text-blue-400 border-blue-500/30'
+  },
+  {
+    id: '1-3-5-rule',
+    name: 'The 1-3-5 Rule & ABCDE',
+    tagline: '1 Big Thing + 3 Medium Things + 5 Small Things daily ceiling.',
+    origin: 'Betty Liu / Brian Tracy',
+    rule: 'Never work on a B or C task while an A task remains unfinished.',
+    targetUtilId: 'todo-list',
+    targetUtilName: 'TODO List',
+    badgeColor: 'bg-amber-500/10 text-amber-400 border-amber-500/30'
+  },
+  {
+    id: 'ivy-lee',
+    name: 'The Ivy Lee Method',
+    tagline: 'Select strictly 6 tasks every evening; execute in single-task order.',
+    origin: 'Ivy Lee (1918) / Bethlehem Steel',
+    rule: 'Complete Task #1 fully before even looking at Task #2.',
+    targetUtilId: 'todo-list',
+    targetUtilName: 'TODO List',
+    badgeColor: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30'
+  },
+  {
+    id: 'kanban-flow',
+    name: 'Kanban Flow & WIP Limits',
+    tagline: 'Visual 3-column pipeline governed by Little\'s Law.',
+    origin: 'Taiichi Ohno (Toyota) / David Anderson',
+    rule: 'Strict WIP limit: Max 1–2 items in \'In Progress\' at any time.',
+    targetUtilId: 'kanban-board',
+    targetUtilName: 'Kanban Board',
+    badgeColor: 'bg-purple-500/10 text-purple-400 border-purple-500/30'
+  },
+  {
+    id: 'pomodoro',
+    name: 'Pomodoro & 52/17 Cycles',
+    tagline: 'Structured 25/5 or 52/17 work/rest cycles boosting output by 34%.',
+    origin: 'Francesco Cirillo / Draugiem Group',
+    rule: 'Mandatory physical movement or stretch during every 5-minute break.',
+    targetUtilId: 'pomodoro',
+    targetUtilName: 'Pomodoro Timer',
+    badgeColor: 'bg-rose-500/10 text-rose-400 border-rose-500/30'
+  },
+  {
+    id: 'flowtime-pareto',
+    name: 'Flowtime & Pareto 80/20',
+    tagline: 'Organic stopwatch tracking & auditing 20% high-leverage outputs.',
+    origin: 'Dionne Lew / Vilfredo Pareto',
+    rule: 'Work until natural fatigue; audit time logs to prune the bottom 80% busywork.',
+    targetUtilId: 'time-tracker',
+    targetUtilName: 'Time Tracker',
+    badgeColor: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/30'
+  },
+  {
+    id: 'pickle-jar-rpm',
+    name: 'The Pickle Jar Theory & RPM',
+    tagline: 'Fit Big Rocks into your jar before sand and pebbles consume capacity.',
+    origin: 'Jeremy Wright / Tony Robbins',
+    rule: 'Anchor work to Result & Purpose before scheduling daily actions.',
+    targetUtilId: 'goal-tracker',
+    targetUtilName: 'Goal Tracker',
+    badgeColor: 'bg-amber-500/10 text-amber-400 border-amber-500/30'
+  },
+  {
+    id: 'habit-stacking',
+    name: '66-Day Habit Stacking',
+    tagline: 'Build unbroken momentum through visual consistency grids.',
+    origin: 'Dr. Phillippa Lally / James Clear',
+    rule: 'Takes 66 days to form automatic habits; never break the streak twice.',
+    targetUtilId: 'habit-tracker',
+    targetUtilName: 'Habit Tracker',
+    badgeColor: 'bg-orange-500/10 text-orange-400 border-orange-500/30'
+  },
+  {
+    id: 'ohio-2min',
+    name: 'OHIO & The 2-Minute Rule',
+    tagline: 'Only Handle It Once. If under 120 seconds, execute immediately.',
+    origin: 'David Allen (GTD)',
+    rule: 'Never re-read an email or ticket 5 times. Act, slot, delegate, or discard.',
+    targetUtilId: 'sticky-notes',
+    targetUtilName: 'Sticky Notes',
+    badgeColor: 'bg-yellow-500/10 text-yellow-400 border-yellow-500/30'
+  },
+  {
+    id: 'double-loop-journal',
+    name: 'Double-Loop Learning & Retro',
+    tagline: 'Experience -> Reflection -> Insight -> Systemic Process Improvement.',
+    origin: 'Prof. Joseph Fuller (Harvard Business School)',
+    rule: 'Conduct 5-minute end-of-day shutdown: What worked? What didn\'t? What needs to change?',
+    targetUtilId: 'daily-journal',
+    targetUtilName: 'Daily Journal',
+    badgeColor: 'bg-sky-500/10 text-sky-400 border-sky-500/30'
+  }
 ];
 
 const FAVORITES_STORAGE_KEY = 'sankalp_productivity_favorites';
@@ -293,6 +423,9 @@ export const ProductivityUtilsView: React.FC<{
     type: 'task',
     title: ''
   });
+
+  // Playbook Modal State
+  const [isPlaybookOpen, setIsPlaybookOpen] = useState(false);
 
   // Toggle favorite
   const toggleFavorite = (e: React.MouseEvent, id: string) => {
@@ -611,6 +744,14 @@ export const ProductivityUtilsView: React.FC<{
             <div className="flex flex-wrap items-center gap-2 self-start md:self-auto">
               <button
                 type="button"
+                onClick={() => setIsPlaybookOpen(true)}
+                className="px-3 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer border border-amber-500/30 shadow-xs"
+              >
+                <BookOpen size={14} className="text-amber-500" />
+                <span>Methods & Rules ({PRODUCTIVITY_METHODS.length})</span>
+              </button>
+              <button
+                type="button"
                 onClick={() => setQuickActionModal({ isOpen: true, type: 'task', title: '' })}
                 className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
               >
@@ -771,6 +912,36 @@ export const ProductivityUtilsView: React.FC<{
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* =========================================================================
+              METHODS & RULES PLAYBOOK BANNER STRIP (12 Science-Backed Frameworks)
+             ========================================================================= */}
+          <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-500/10 via-indigo-500/10 to-emerald-500/10 border border-amber-500/20 dark:border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-500 dark:text-amber-400 flex items-center justify-center shrink-0 border border-amber-500/30">
+                <BookOpen size={20} />
+              </div>
+              <div>
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <span>Productivity Methods & Rules Playbook</span>
+                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30">
+                    12 Frameworks
+                  </span>
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-medium">
+                  Cognitive science & management frameworks (Eat The Frog, Eisenhower, 1-3-5, Pomodoro, Flowtime, Ivy Lee, Kanban, HBS Double-Loop) paired with our 14 offline utilities.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsPlaybookOpen(true)}
+              className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0 shadow-sm"
+            >
+              <Sparkles size={14} />
+              <span>Browse 12 Methods</span>
+            </button>
           </div>
 
           {/* =========================================================================
@@ -1092,6 +1263,111 @@ export const ProductivityUtilsView: React.FC<{
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* PRODUCTIVITY METHODS & RULES PLAYBOOK MODAL */}
+      {isPlaybookOpen && (
+        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+          <div className="w-full max-w-4xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] rounded-3xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150 max-h-[90vh] flex flex-col my-auto">
+            {/* Header */}
+            <div className="p-5 sm:p-6 border-b border-slate-200 dark:border-[#414441] flex items-center justify-between gap-4 shrink-0 bg-slate-50/50 dark:bg-[#0a0a0a]/50">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-2xl bg-amber-500/20 border border-amber-500/30 text-amber-500 dark:text-amber-400 flex items-center justify-center shrink-0">
+                  <BookOpen size={20} />
+                </div>
+                <div>
+                  <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <span>Productivity Methods & Rules Playbook</span>
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-500/10 text-amber-500 dark:text-amber-400 border border-amber-500/20">
+                      12 Science-Backed Frameworks
+                    </span>
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                    Grounded in cognitive science, management research, and decision theory. Pick any method to launch its paired utility.
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsPlaybookOpen(false)}
+                className="text-slate-400 hover:text-slate-600 dark:hover:text-white p-2 rounded-xl bg-slate-100 dark:bg-[#191a19] border border-slate-200 dark:border-white/[0.08] cursor-pointer transition-colors shrink-0"
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            {/* Playbook Cards Grid */}
+            <div className="p-4 sm:p-6 overflow-y-auto space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {PRODUCTIVITY_METHODS.map((method, index) => (
+                  <div
+                    key={method.id}
+                    className="p-4 rounded-2xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200/80 dark:border-white/[0.06] hover:border-indigo-500/40 transition-all flex flex-col justify-between group"
+                  >
+                    <div className="space-y-2">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <span className="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-[10px] font-mono font-bold flex items-center justify-center shrink-0">
+                            {index + 1}
+                          </span>
+                          <h4 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-indigo-400 transition-colors">
+                            {method.name}
+                          </h4>
+                        </div>
+                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold font-mono border ${method.badgeColor} shrink-0`}>
+                          {method.targetUtilName}
+                        </span>
+                      </div>
+
+                      <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+                        {method.tagline}
+                      </p>
+
+                      <div className="p-2.5 rounded-xl bg-white dark:bg-[#191a19] border border-slate-200/60 dark:border-white/[0.04] space-y-1">
+                        <div className="flex items-center gap-1.5 text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
+                          <Sparkles size={11} className="text-amber-400" />
+                          <span>Origin: {method.origin}</span>
+                        </div>
+                        <p className="text-[11px] text-slate-700 dark:text-slate-300 font-mono italic leading-snug">
+                          &ldquo;{method.rule}&rdquo;
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="pt-3 mt-3 border-t border-slate-200/60 dark:border-white/[0.04] flex items-center justify-between">
+                      <span className="text-[10px] text-slate-400 font-mono">
+                        Rule #{index + 1}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsPlaybookOpen(false);
+                          selectUtil(method.targetUtilId);
+                        }}
+                        className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                      >
+                        <span>Apply & Open {method.targetUtilName}</span>
+                        <ChevronRight size={13} />
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Footer */}
+            <div className="p-4 border-t border-slate-200 dark:border-[#414441] bg-slate-50/50 dark:bg-[#0a0a0a]/50 flex items-center justify-between text-xs text-slate-400">
+              <span className="font-mono">12 Science-Backed Rules • Integrated with 14 Offline Utilities</span>
+              <button
+                type="button"
+                onClick={() => setIsPlaybookOpen(false)}
+                className="px-4 py-1.5 rounded-xl bg-slate-200 dark:bg-[#2a2b2a] hover:bg-slate-300 dark:hover:bg-[#3a3b3a] text-slate-700 dark:text-slate-200 font-semibold cursor-pointer transition-colors"
+              >
+                Close Playbook
+              </button>
+            </div>
           </div>
         </div>
       )}
