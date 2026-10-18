@@ -1,6 +1,5 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { 
-  Calendar as CalendarIcon, 
   Trash2, 
   Columns2, 
   Maximize2, 
@@ -9,27 +8,33 @@ import {
   Star, 
   Info, 
   Code2, 
-  Check 
+  Check, 
+  X 
 } from 'lucide-react';
 
-const SLOTS = [
-  '6 AM – 7 AM',
-  '7 AM – 8 AM',
-  '8 AM – 9 AM',
-  '9 AM – 10 AM',
-  '10 AM – 11 AM',
-  '11 AM – 12 PM',
-  '12 PM – 1 PM',
-  '1 PM – 2 PM',
-  '2 PM – 3 PM',
-  '3 PM – 4 PM',
-  '4 PM – 5 PM',
-  '5 PM – 6 PM',
-  '6 PM – 7 PM',
-  '7 PM – 8 PM',
-  '8 PM – 9 PM',
-  '9 PM – 10 PM',
-  '10 PM – 11 PM'
+interface SlotDefinition {
+  label: string;
+  startHour: number; // 24-hr format (6 to 22)
+}
+
+const SLOTS: SlotDefinition[] = [
+  { label: '6 AM – 7 AM', startHour: 6 },
+  { label: '7 AM – 8 AM', startHour: 7 },
+  { label: '8 AM – 9 AM', startHour: 8 },
+  { label: '9 AM – 10 AM', startHour: 9 },
+  { label: '10 AM – 11 AM', startHour: 10 },
+  { label: '11 AM – 12 PM', startHour: 11 },
+  { label: '12 PM – 1 PM', startHour: 12 },
+  { label: '1 PM – 2 PM', startHour: 13 },
+  { label: '2 PM – 3 PM', startHour: 14 },
+  { label: '3 PM – 4 PM', startHour: 15 },
+  { label: '4 PM – 5 PM', startHour: 16 },
+  { label: '5 PM – 6 PM', startHour: 17 },
+  { label: '6 PM – 7 PM', startHour: 18 },
+  { label: '7 PM – 8 PM', startHour: 19 },
+  { label: '8 PM – 9 PM', startHour: 20 },
+  { label: '9 PM – 10 PM', startHour: 21 },
+  { label: '10 PM – 11 PM', startHour: 22 }
 ];
 
 export const DailyPlannerUtil: React.FC = () => {
@@ -39,7 +44,6 @@ export const DailyPlannerUtil: React.FC = () => {
       const saved = localStorage.getItem('sankalp_util_daily_schedule');
       if (saved) {
         const parsed = JSON.parse(saved);
-        // Normalize any old format
         const normalized: Record<string, Record<string, string>> = {};
         Object.entries(parsed).forEach(([dt, val]: [string, any]) => {
           normalized[dt] = {};
@@ -59,19 +63,28 @@ export const DailyPlannerUtil: React.FC = () => {
 
   const [editingSlot, setEditingSlot] = useState<string | null>(null);
   const [editValue, setEditValue] = useState('');
+  const [currentHour, setCurrentHour] = useState(() => new Date().getHours());
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [isStarred, setIsStarred] = useState(false);
   const [copiedSnippet, setCopiedSnippet] = useState(false);
 
+  // Keep live current hour updated every minute
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentHour(new Date().getHours());
+    }, 60000);
+    return () => clearInterval(timer);
+  }, []);
+
   const currentSlots = scheduleData[selectedDate] || {};
 
-  const saveSlotActivity = (slot: string, text: string) => {
+  const saveSlotActivity = (slotLabel: string, text: string) => {
     const dayObj = { ...(scheduleData[selectedDate] || {}) };
     if (text.trim()) {
-      dayObj[slot] = text.trim();
+      dayObj[slotLabel] = text.trim();
     } else {
-      delete dayObj[slot];
+      delete dayObj[slotLabel];
     }
     const updated = {
       ...scheduleData,
@@ -123,6 +136,16 @@ export const DailyPlannerUtil: React.FC = () => {
     }
   }, [selectedDate, isToday]);
 
+  const weekdayShort = useMemo(() => {
+    try {
+      const [y, m, d] = selectedDate.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString(undefined, { weekday: 'short' });
+    } catch {
+      return 'Day';
+    }
+  }, [selectedDate]);
+
   // Statistics
   const scheduledCount = useMemo(() => {
     return Object.values(currentSlots).filter(Boolean).length;
@@ -131,18 +154,18 @@ export const DailyPlannerUtil: React.FC = () => {
   const freeCount = SLOTS.length - scheduledCount;
   const filledPercentage = Math.round((scheduledCount / SLOTS.length) * 100);
 
-  const startEdit = (slot: string) => {
-    setEditingSlot(slot);
-    setEditValue(currentSlots[slot] || '');
+  const startEdit = (slotLabel: string) => {
+    setEditingSlot(slotLabel);
+    setEditValue(currentSlots[slotLabel] || '');
   };
 
-  const saveEdit = (slot: string) => {
-    saveSlotActivity(slot, editValue);
+  const saveEdit = (slotLabel: string) => {
+    saveSlotActivity(slotLabel, editValue);
     setEditingSlot(null);
   };
 
   const handleCopySnippet = () => {
-    const snippet = `<iframe src="https://daily-planner.utils.com?embed=1" style="width:100%; height:600px; border:1px solid #ccc; border-radius:8px" title="Daily Planner"></iframe>`;
+    const snippet = `<iframe src="https://daily-planner.utils.com?embed=1" style="width:100%; height:680px; border:1px solid #ccc; border-radius:8px" title="Daily Planner"></iframe>`;
     navigator.clipboard.writeText(snippet);
     setCopiedSnippet(true);
     setTimeout(() => setCopiedSnippet(false), 2500);
@@ -154,8 +177,12 @@ export const DailyPlannerUtil: React.FC = () => {
       <div className="space-y-3">
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-slate-800/80 border border-slate-700/60 flex items-center justify-center shrink-0 shadow-sm">
-              <CalendarIcon className="w-6 h-6 text-slate-200" />
+            {/* Calendar Icon Badge with Day */}
+            <div className="w-10 h-10 rounded-xl bg-[#141A22] border border-[#232B36] flex flex-col items-center justify-center shrink-0 shadow-sm overflow-hidden select-none">
+              <span className="text-[9px] font-bold tracking-wider text-slate-400 uppercase">
+                {weekdayShort}
+              </span>
+              <div className="w-5 h-0.5 bg-slate-600 rounded-full my-0.5" />
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
               Daily Planner
@@ -207,13 +234,13 @@ export const DailyPlannerUtil: React.FC = () => {
         <button
           type="button"
           onClick={() => changeDay(-1)}
-          className="p-1.5 rounded-md border border-[#2D3748] hover:bg-[#1E2631] text-blue-400 transition-colors cursor-pointer"
+          className="p-2 rounded-lg border border-[#2D3748] bg-[#141A22] hover:bg-[#1E2631] text-blue-400 transition-colors cursor-pointer flex items-center justify-center shadow-xs"
           title="Previous day"
         >
-          <span className="font-bold">◀</span>
+          <span className="font-bold text-xs leading-none">◀</span>
         </button>
 
-        <div className="text-sm font-semibold text-slate-200">
+        <div className="text-sm font-semibold text-slate-200 font-sans">
           {formattedDateTitle}
         </div>
 
@@ -222,7 +249,7 @@ export const DailyPlannerUtil: React.FC = () => {
             <button
               type="button"
               onClick={setToday}
-              className="px-2.5 py-1 rounded-md border border-[#2D3748] hover:bg-[#1E2631] text-slate-300 text-xs font-medium transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-lg border border-[#2D3748] bg-[#141A22] hover:bg-[#1E2631] text-slate-300 text-xs font-medium transition-colors cursor-pointer"
             >
               Today
             </button>
@@ -230,10 +257,10 @@ export const DailyPlannerUtil: React.FC = () => {
           <button
             type="button"
             onClick={() => changeDay(1)}
-            className="p-1.5 rounded-md border border-[#2D3748] hover:bg-[#1E2631] text-blue-400 transition-colors cursor-pointer"
+            className="p-2 rounded-lg border border-[#2D3748] bg-[#141A22] hover:bg-[#1E2631] text-blue-400 transition-colors cursor-pointer flex items-center justify-center shadow-xs"
             title="Next day"
           >
-            <span className="font-bold">▶</span>
+            <span className="font-bold text-xs leading-none">▶</span>
           </button>
         </div>
       </div>
@@ -265,7 +292,14 @@ export const DailyPlannerUtil: React.FC = () => {
       {/* SCHEDULE TABLE */}
       <div className="space-y-3 pt-2">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-slate-200">Schedule</h2>
+          <div className="flex items-center gap-3">
+            <h2 className="text-sm font-semibold text-slate-200">Schedule</h2>
+            <div className="flex items-center gap-1 text-xs text-emerald-400 font-sans">
+              <Check size={13} className="stroke-[2.5]" />
+              <span>Saved</span>
+            </div>
+          </div>
+
           <button
             type="button"
             onClick={handleClearDay}
@@ -285,38 +319,70 @@ export const DailyPlannerUtil: React.FC = () => {
 
           <div className="divide-y divide-[#232B36]/60">
             {SLOTS.map((slot) => {
-              const activity = currentSlots[slot] || '';
-              const isEditing = editingSlot === slot;
+              const activity = currentSlots[slot.label] || '';
+              const isEditing = editingSlot === slot.label;
+              const isCurrentHour = isToday && currentHour === slot.startHour;
+              const isPastHour = isToday && currentHour > slot.startHour;
 
               return (
-                <div key={slot} className="grid grid-cols-12 px-4 py-2.5 text-xs text-slate-200 font-sans items-center hover:bg-[#182029]/50 transition-colors">
-                  <span className="col-span-4 sm:col-span-3 font-medium text-slate-400 text-center sm:text-left select-none">
-                    {slot}
+                <div 
+                  key={slot.label} 
+                  className={`grid grid-cols-12 px-4 py-2.5 text-xs text-slate-200 font-sans items-center transition-all group ${
+                    isCurrentHour 
+                      ? 'bg-blue-500/10 border-l-4 border-l-blue-500 font-semibold' 
+                      : isPastHour 
+                        ? 'opacity-60 text-slate-500 hover:opacity-100 hover:bg-[#182029]/50' 
+                        : 'hover:bg-[#182029]/50'
+                  }`}
+                >
+                  <span className={`col-span-4 sm:col-span-3 font-medium select-none ${
+                    isCurrentHour ? 'text-blue-400 font-bold' : isPastHour ? 'text-slate-500' : 'text-slate-400'
+                  }`}>
+                    {slot.label}
                   </span>
 
-                  <div className="col-span-8 sm:col-span-9">
+                  <div className="col-span-8 sm:col-span-9 flex items-center justify-between gap-2">
                     {isEditing ? (
                       <input
                         type="text"
                         value={editValue}
                         onChange={(e) => setEditValue(e.target.value)}
-                        onBlur={() => saveEdit(slot)}
+                        onBlur={() => saveEdit(slot.label)}
                         onKeyDown={(e) => {
-                          if (e.key === 'Enter') saveEdit(slot);
+                          if (e.key === 'Enter') saveEdit(slot.label);
                           if (e.key === 'Escape') setEditingSlot(null);
                         }}
                         placeholder="Type task or activity..."
                         autoFocus
-                        className="w-full bg-[#1A222D] px-2.5 py-1 rounded border border-indigo-500 outline-none text-xs text-white"
+                        className="flex-1 bg-[#1A222D] px-2.5 py-1 rounded border border-indigo-500 outline-none text-xs text-white"
                       />
                     ) : (
                       <div
-                        onClick={() => startEdit(slot)}
-                        className={`cursor-pointer py-0.5 truncate ${activity ? 'text-slate-100 font-medium' : 'text-slate-600'}`}
+                        onClick={() => startEdit(slot.label)}
+                        className={`flex-1 cursor-pointer py-0.5 truncate ${
+                          activity 
+                            ? (isCurrentHour ? 'text-white font-medium' : isPastHour ? 'text-slate-400' : 'text-slate-100 font-medium')
+                            : 'text-slate-600'
+                        }`}
                         title="Click to edit activity"
                       >
                         {activity || '—'}
                       </div>
+                    )}
+
+                    {/* Clear individual slot button */}
+                    {activity && !isEditing && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          saveSlotActivity(slot.label, '');
+                        }}
+                        className="p-1 rounded text-slate-500 hover:text-rose-400 opacity-60 group-hover:opacity-100 transition-all cursor-pointer"
+                        title="Clear this slot"
+                      >
+                        <X size={13} />
+                      </button>
                     )}
                   </div>
                 </div>
@@ -334,8 +400,39 @@ export const DailyPlannerUtil: React.FC = () => {
         </div>
 
         <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-          Daily Planner helps you time-block your day from 6 AM to 11 PM. Click any row to add or edit tasks. All changes persist automatically in <strong className="text-slate-200">localStorage</strong>.
+          The Daily Planner uses your browser's <strong className="text-slate-200">localStorage</strong> to save your schedule automatically. No data leaves your machine and no account is required — your plans persist across sessions.
         </p>
+
+        <div className="space-y-1.5">
+          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Scheduling</h3>
+          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Click on any time slot to type what you plan to do during that hour. Changes are saved automatically as you type. The grid covers 6 AM to 11 PM — 18 one-hour blocks that span a typical waking day.
+          </p>
+        </div>
+
+        <div className="space-y-1.5">
+          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Current Time</h3>
+          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            When viewing today's schedule, the current hour is highlighted with a bold outline so you can see where you are in your day at a glance. Past hours are dimmed to help you focus on what's ahead.
+          </p>
+        </div>
+
+        <div className="space-y-1.5">
+          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Date Navigation</h3>
+          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Use the arrow buttons to move between days, or click <strong className="text-slate-200">Today</strong> to jump back to the current date. Each day's schedule is stored separately, so you can plan ahead or review past days.
+          </p>
+        </div>
+
+        <div className="space-y-1.5">
+          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Time Blocking Tips</h3>
+          <ul className="text-xs sm:text-sm text-slate-400 leading-relaxed list-disc list-inside space-y-1 pl-1">
+            <li>Schedule your most important work during your peak energy hours</li>
+            <li>Include breaks and transition time between tasks</li>
+            <li>Keep a few slots open for unexpected tasks</li>
+            <li>Review tomorrow's plan at the end of each day</li>
+          </ul>
+        </div>
 
         {/* Embed This Util */}
         <div className="space-y-2.5 pt-2">
@@ -347,7 +444,7 @@ export const DailyPlannerUtil: React.FC = () => {
             You can embed this util on your own site as a widget. Adding <code className="px-1.5 py-0.5 rounded bg-slate-800 text-indigo-400 font-mono text-xs">?embed=1</code> to the URL loads a compact version with just the tool itself; no header, menu, or documentation. Paste this snippet into your HTML:
           </p>
           <div className="p-3 rounded-lg bg-[#0D1217] border border-[#232B36] text-xs font-mono text-slate-300 overflow-x-auto select-all">
-            &lt;iframe src="https://daily-planner.utils.com?embed=1" style="width:100%; height:600px; border:1px solid #ccc; border-radius:8px" title="Daily Planner"&gt;&lt;/iframe&gt;
+            &lt;iframe src="https://daily-planner.utils.com?embed=1" style="width:100%; height:680px; border:1px solid #ccc; border-radius:8px" title="Daily Planner"&gt;&lt;/iframe&gt;
           </div>
           <div className="flex items-center gap-3 pt-1">
             <button
