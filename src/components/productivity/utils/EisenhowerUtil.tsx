@@ -55,6 +55,8 @@ export const EisenhowerUtil: React.FC = () => {
   const [inputTitle, setInputTitle] = useState('');
   const [selectedQuadrant, setSelectedQuadrant] = useState<MatrixQuadrantId>('q1');
   const [draggedTaskId, setDraggedTaskId] = useState<string | null>(null);
+  const [editingTaskId, setEditingTaskId] = useState<string | null>(null);
+  const [editTitle, setEditTitle] = useState('');
 
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
@@ -92,6 +94,18 @@ export const EisenhowerUtil: React.FC = () => {
     saveTasks(tasks.filter(t => t.id !== id));
   };
 
+  const startEdit = (task: MatrixTask) => {
+    setEditingTaskId(task.id);
+    setEditTitle(task.title);
+  };
+
+  const saveEdit = (id: string) => {
+    if (editTitle.trim()) {
+      saveTasks(tasks.map(t => t.id === id ? { ...t, title: editTitle.trim() } : t));
+    }
+    setEditingTaskId(null);
+  };
+
   const handleDragStart = (id: string) => {
     setDraggedTaskId(id);
   };
@@ -107,7 +121,7 @@ export const EisenhowerUtil: React.FC = () => {
   };
 
   const handleCopySnippet = () => {
-    const snippet = `<iframe src="https://eisenhower-matrix.utils.com?embed=1" style="width:100%; height:600px; border:1px solid #ccc; border-radius:8px" title="Eisenhower Matrix"></iframe>`;
+    const snippet = `<iframe src="https://eisenhower-matrix.utils.com?embed=1" style="width:100%; height:680px; border:1px solid #ccc; border-radius:8px" title="Eisenhower Matrix"></iframe>`;
     navigator.clipboard.writeText(snippet);
     setCopiedSnippet(true);
     setTimeout(() => setCopiedSnippet(false), 2500);
@@ -221,7 +235,7 @@ export const EisenhowerUtil: React.FC = () => {
                   key={quadrant.id}
                   onDragOver={handleDragOver}
                   onDrop={() => handleDrop(quadrant.id)}
-                  className={`rounded-xl bg-[#141A22] border ${quadrant.borderColor} p-4 flex flex-col min-h-[200px] transition-colors`}
+                  className={`rounded-xl bg-[#141A22] border ${quadrant.borderColor} p-4 flex flex-col min-h-[220px] transition-colors`}
                 >
                   {/* Top Bar of Quadrant */}
                   <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#232B36]">
@@ -235,17 +249,19 @@ export const EisenhowerUtil: React.FC = () => {
 
                   {/* Tasks or Empty State */}
                   {quadTasks.length === 0 ? (
-                    <div className="flex-1 flex items-center justify-center text-xs text-slate-500 py-8 select-none">
+                    <div className="flex-1 flex items-center justify-center text-xs text-slate-500 py-10 select-none">
                       Drop tasks here
                     </div>
                   ) : (
-                    <div className="space-y-1.5 flex-1 overflow-y-auto max-h-56">
+                    <div className="space-y-1.5 flex-1 overflow-y-auto max-h-60">
                       {quadTasks.map((t) => (
                         <div
                           key={t.id}
                           draggable
                           onDragStart={() => handleDragStart(t.id)}
+                          onDoubleClick={() => startEdit(t)}
                           className="p-2.5 rounded-lg bg-[#182029] border border-[#232B36] flex items-center justify-between gap-2.5 text-xs group cursor-grab active:cursor-grabbing hover:border-slate-600 transition-colors"
+                          title="Double-click to edit title, drag to move quadrant"
                         >
                           <div className="flex items-center gap-2 flex-1 min-w-0">
                             <button
@@ -259,9 +275,25 @@ export const EisenhowerUtil: React.FC = () => {
                             >
                               {t.isCompleted && <Check size={11} className="stroke-[3]" />}
                             </button>
-                            <span className={`truncate flex-1 ${t.isCompleted ? 'line-through text-slate-500' : 'text-slate-200'}`}>
-                              {t.title}
-                            </span>
+
+                            {editingTaskId === t.id ? (
+                              <input
+                                type="text"
+                                value={editTitle}
+                                onChange={(e) => setEditTitle(e.target.value)}
+                                onBlur={() => saveEdit(t.id)}
+                                onKeyDown={(e) => {
+                                  if (e.key === 'Enter') saveEdit(t.id);
+                                  if (e.key === 'Escape') setEditingTaskId(null);
+                                }}
+                                autoFocus
+                                className="flex-1 bg-[#141A22] px-2 py-0.5 rounded border border-indigo-500 outline-none text-xs text-white"
+                              />
+                            ) : (
+                              <span className={`truncate flex-1 select-none ${t.isCompleted ? 'line-through text-slate-500' : 'text-slate-200'}`}>
+                                {t.title}
+                              </span>
+                            )}
                           </div>
 
                           <button
@@ -294,6 +326,31 @@ export const EisenhowerUtil: React.FC = () => {
           The <strong className="text-slate-200">Eisenhower Matrix</strong>, named after President Dwight D. Eisenhower, is a time management framework that divides tasks into four quadrants based on two axes: <strong className="text-slate-200">urgency</strong> and <strong className="text-slate-200">importance</strong>.
         </p>
 
+        <div className="space-y-2.5">
+          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">The Four Quadrants</h3>
+          <ul className="text-xs sm:text-sm text-slate-400 leading-relaxed space-y-2">
+            <li>
+              <strong className="text-red-400">Q1 — Do First (Urgent & Important):</strong> Crises, deadlines, and problems that demand immediate attention. Handle these right away.
+            </li>
+            <li>
+              <strong className="text-blue-400">Q2 — Schedule (Not Urgent & Important):</strong> Long-term goals, planning, and personal development. Block dedicated time for these tasks — they drive meaningful progress.
+            </li>
+            <li>
+              <strong className="text-amber-400">Q3 — Delegate (Urgent & Not Important):</strong> Interruptions, some emails, and meetings that feel pressing but don't contribute to your goals. Hand these off when possible.
+            </li>
+            <li>
+              <strong className="text-slate-400">Q4 — Eliminate (Not Urgent & Not Important):</strong> Time-wasters and distractions. Reduce or remove these from your day.
+            </li>
+          </ul>
+        </div>
+
+        <div className="space-y-1.5">
+          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Using This Tool</h3>
+          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Type a task and select its quadrant, then press <strong className="text-slate-200">Enter</strong> or click <strong className="text-slate-200">Add</strong>. Drag tasks between quadrants to re-prioritize. Double-click a task to edit it inline. Click the checkbox to mark a task as done. All data is saved automatically in your browser's <strong className="text-slate-200">localStorage</strong> — no account needed.
+          </p>
+        </div>
+
         {/* Embed This Util */}
         <div className="space-y-2.5 pt-2">
           <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-200">
@@ -304,7 +361,7 @@ export const EisenhowerUtil: React.FC = () => {
             You can embed this util on your own site as a widget. Adding <code className="px-1.5 py-0.5 rounded bg-slate-800 text-indigo-400 font-mono text-xs">?embed=1</code> to the URL loads a compact version with just the tool itself; no header, menu, or documentation. Paste this snippet into your HTML:
           </p>
           <div className="p-3 rounded-lg bg-[#0D1217] border border-[#232B36] text-xs font-mono text-slate-300 overflow-x-auto select-all">
-            &lt;iframe src="https://eisenhower-matrix.utils.com?embed=1" style="width:100%; height:600px; border:1px solid #ccc; border-radius:8px" title="Eisenhower Matrix"&gt;&lt;/iframe&gt;
+            &lt;iframe src="https://eisenhower-matrix.utils.com?embed=1" style="width:100%; height:680px; border:1px solid #ccc; border-radius:8px" title="Eisenhower Matrix"&gt;&lt;/iframe&gt;
           </div>
           <div className="flex items-center gap-3 pt-1">
             <button
