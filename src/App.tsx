@@ -92,7 +92,7 @@ const SECTION_TO_PATH: Record<string, string> = {
   review: '/review',
   settings: '/settings',
   trash: '/trash',
-  utils: '/utils',
+  utils: '/productivity',
 };
 
 const SECTION_TITLES: Record<string, string> = {
@@ -113,7 +113,7 @@ const SECTION_TITLES: Record<string, string> = {
   review: 'Weekly Operating Review',
   settings: 'Settings & Storage',
   trash: 'Trash & Archive',
-  utils: 'Productivity Utilities (24 Tools)'
+  utils: 'Productivity Hub'
 };
 
 const getInitialSection = (): string => {
@@ -452,7 +452,7 @@ export default function App() {
               activeSection === "review" ? "Weekly Review" :
               activeSection === "settings" ? "Settings" :
               activeSection === "today" ? "Executive Daily Briefing" :
-              activeSection === "utils" ? "Productivity & Planning Utilities" :
+              activeSection === "utils" ? "Productivity Hub" :
               "Tasks & Matrix"
             }
             onSearchClick={() => setShowCommandPalette(true)}
@@ -745,7 +745,9 @@ export default function App() {
           {activeSection === "settings" && <SettingsView />}
           {(activeSection === "analytics" || activeSection === "review") && <WeeklyReview />}
           {activeSection === "trash" && <TrashView />}
-          {activeSection === "utils" && <ProductivityUtilsView />}
+          {activeSection === "utils" && (
+            <ProductivityUtilsView onNavigateBack={() => setActiveSection('tasks')} />
+          )}
         </div>
         </div>
         
