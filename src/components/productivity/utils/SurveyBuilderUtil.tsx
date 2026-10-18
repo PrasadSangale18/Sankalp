@@ -250,7 +250,7 @@ export const SurveyBuilderUtil: React.FC = () => {
                           onClick={() => setPreviewAnswers({ ...previewAnswers, [q.id]: val })}
                           className={`p-2 rounded-xl border flex items-center justify-center transition-all cursor-pointer ${
                             (previewAnswers[q.id] || 0) >= val
-                              ? 'bg-amber-500/10 border-amber-500/30 text-amber-500'
+                              ? 'bg-indigo-500/10 border-indigo-500/30 text-indigo-400'
                               : 'bg-white dark:bg-[#191a19] border-slate-200 dark:border-white/[0.06] text-slate-400'
                           }`}
                         >

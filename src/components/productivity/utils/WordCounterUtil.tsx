@@ -207,7 +207,7 @@ export const WordCounterUtil: React.FC = () => {
               type="button"
               onClick={() => setIsBookmarked(!isBookmarked)}
               className={`p-1.5 rounded-lg hover:bg-[#1E2530] transition-colors cursor-pointer ${
-                isBookmarked ? 'text-amber-400' : 'hover:text-slate-200'
+                isBookmarked ? 'text-indigo-400' : 'hover:text-slate-200'
               }`}
               title="Bookmark"
             >
@@ -217,7 +217,7 @@ export const WordCounterUtil: React.FC = () => {
               type="button"
               onClick={() => setIsStarred(!isStarred)}
               className={`p-1.5 rounded-lg hover:bg-[#1E2530] transition-colors cursor-pointer ${
-                isStarred ? 'text-amber-400' : 'hover:text-slate-200'
+                isStarred ? 'text-indigo-400' : 'hover:text-slate-200'
               }`}
               title="Star"
             >
@@ -229,7 +229,7 @@ export const WordCounterUtil: React.FC = () => {
       {/* 4 PRIMARY METRIC CARDS */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center flex flex-col justify-center min-h-[92px]">
-          <div className="text-2xl sm:text-3xl font-bold text-blue-500 font-sans tracking-tight">
+          <div className="text-2xl sm:text-3xl font-bold text-indigo-400 font-sans tracking-tight">
             {metrics.words.toLocaleString()}
           </div>
           <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1 select-none">
@@ -238,7 +238,7 @@ export const WordCounterUtil: React.FC = () => {
         </div>
 
         <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center flex flex-col justify-center min-h-[92px]">
-          <div className="text-2xl sm:text-3xl font-bold text-blue-500 font-sans tracking-tight">
+          <div className="text-2xl sm:text-3xl font-bold text-cyan-400 font-sans tracking-tight">
             {metrics.characters.toLocaleString()}
           </div>
           <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1 select-none">
@@ -247,7 +247,7 @@ export const WordCounterUtil: React.FC = () => {
         </div>
 
         <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center flex flex-col justify-center min-h-[92px]">
-          <div className="text-2xl sm:text-3xl font-bold text-blue-500 font-sans tracking-tight">
+          <div className="text-2xl sm:text-3xl font-bold text-emerald-400 font-sans tracking-tight">
             {metrics.sentences.toLocaleString()}
           </div>
           <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1 select-none">
@@ -256,7 +256,7 @@ export const WordCounterUtil: React.FC = () => {
         </div>
 
         <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center flex flex-col justify-center min-h-[92px]">
-          <div className="text-2xl sm:text-3xl font-bold text-blue-500 font-sans tracking-tight">
+          <div className="text-2xl sm:text-3xl font-bold text-indigo-300 font-sans tracking-tight">
             {metrics.paragraphs.toLocaleString()}
           </div>
           <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1 select-none">
@@ -278,7 +278,7 @@ export const WordCounterUtil: React.FC = () => {
           </span>
           <span>•</span>
           <span className="flex items-center gap-1.5">
-            <AlignLeft size={13} className="text-amber-400" />
+            <AlignLeft size={13} className="text-cyan-400" />
             Speaking time: <strong className="text-slate-200">~{metrics.speakingTimeMinutes} min</strong>
           </span>
         </div>

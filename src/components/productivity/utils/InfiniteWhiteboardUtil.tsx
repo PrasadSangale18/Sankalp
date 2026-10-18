@@ -1000,18 +1000,18 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
           <button 
             type="button"
             onClick={() => setIsBookmarked(!isBookmarked)}
-            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isBookmarked ? 'text-amber-400' : 'hover:text-slate-200'}`}
+            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isBookmarked ? 'text-indigo-400' : 'hover:text-slate-200'}`}
             title="Bookmark"
           >
-            <Bookmark size={16} className={isBookmarked ? 'fill-amber-400' : ''} />
+            <Bookmark size={16} className={isBookmarked ? 'fill-indigo-400' : ''} />
           </button>
           <button 
             type="button"
             onClick={() => setIsStarred(!isStarred)}
-            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isStarred ? 'text-amber-400' : 'hover:text-slate-200'}`}
+            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isStarred ? 'text-indigo-400' : 'hover:text-slate-200'}`}
             title="Star"
           >
-            <Star size={16} className={isStarred ? 'fill-amber-400' : ''} />
+            <Star size={16} className={isStarred ? 'fill-indigo-400' : ''} />
           </button>
         </div>
       </div>
@@ -1116,7 +1116,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
             type="button"
             onClick={() => setIsToolLocked(!isToolLocked)}
             className={`p-2 rounded-lg text-xs transition-colors cursor-pointer ${
-              isToolLocked ? 'text-amber-400 bg-[#2a2b2a]' : 'text-slate-400 hover:text-slate-200'
+              isToolLocked ? 'text-indigo-400 bg-[#2a2b2a]' : 'text-slate-400 hover:text-slate-200'
             }`}
             title={isToolLocked ? 'Tool locked (keeps active)' : 'Lock tool'}
           >
@@ -1316,7 +1316,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
                 onClick={() => handleInsertLibraryItem('decision')}
                 className="w-full text-left px-2 py-1.5 rounded hover:bg-[#2a2b2a] text-slate-200 flex items-center gap-2 cursor-pointer"
               >
-                <span className="text-xs text-amber-400">◇</span>
+                <span className="text-xs text-cyan-400">◇</span>
                 <span>Decision Diamond</span>
               </button>
               <button
@@ -1332,7 +1332,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
                 onClick={() => handleInsertLibraryItem('sticky')}
                 className="w-full text-left px-2 py-1.5 rounded hover:bg-[#2a2b2a] text-slate-200 flex items-center gap-2 cursor-pointer"
               >
-                <span className="w-3 h-3 bg-amber-400 rounded-xs inline-block" />
+                <span className="w-3 h-3 bg-indigo-400 rounded-xs inline-block" />
                 <span>Sticky Note</span>
               </button>
             </div>

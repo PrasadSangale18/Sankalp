@@ -9,21 +9,69 @@ import {
   Maximize2, 
   Minimize2, 
   Bookmark, 
-  Star 
+  Star,
+  Zap
 } from 'lucide-react';
 
-interface SessionItem {
+export interface SessionItem {
   id: string;
   task: string;
   durationMinutes: number;
   completedAt: number;
 }
 
+export interface FocusBoosterPreset {
+  id: string;
+  name: string;
+  tagline: string;
+  focusMinutes: number;
+  breakMinutes: number;
+  badge: string;
+  isFlowtime?: boolean;
+}
+
+export const DEVOT_FOCUS_BOOSTERS: FocusBoosterPreset[] = [
+  {
+    id: 'pomodoro',
+    name: 'Pomodoro Classic',
+    tagline: '25m Sprint / 5m Rest',
+    focusMinutes: 25,
+    breakMinutes: 5,
+    badge: '🍅 25/5'
+  },
+  {
+    id: 'desktime-52-17',
+    name: '52/17 Method',
+    tagline: 'DeskTime Empirical Peak Output',
+    focusMinutes: 52,
+    breakMinutes: 17,
+    badge: '⚡ 52/17'
+  },
+  {
+    id: 'ultradian-90-20',
+    name: 'Ultradian Deep Work',
+    tagline: '90m Biological Cycle / 20m Break',
+    focusMinutes: 90,
+    breakMinutes: 20,
+    badge: '🧠 90/20'
+  },
+  {
+    id: 'flowtime',
+    name: 'Flowtime Engine',
+    tagline: 'Uncapped Flow State without Pressure',
+    focusMinutes: 60,
+    breakMinutes: 15,
+    badge: '🌊 Flowtime',
+    isFlowtime: true
+  }
+];
+
 const PRESET_DURATIONS = [15, 25, 45, 60, 90, 120];
 
 export const FocusTimerUtil: React.FC = () => {
   const [taskName, setTaskName] = useState('');
   const [selectedDuration, setSelectedDuration] = useState(45);
+  const [selectedBoosterId, setSelectedBoosterId] = useState<string | null>(null);
   const [mode, setMode] = useState<'focus' | 'break'>('focus');
   const [focusMinutes, setFocusMinutes] = useState(45);
   const [breakMinutes, setBreakMinutes] = useState(10);
@@ -120,12 +168,26 @@ export const FocusTimerUtil: React.FC = () => {
 
   // Set Preset Duration
   const handleSelectPreset = (mins: number) => {
+    setSelectedBoosterId(null);
     setSelectedDuration(mins);
     setFocusMinutes(mins);
     setCustomFocusInput(mins);
     if (!isRunning && mode === 'focus') {
       setTimeLeft(mins * 60);
     }
+  };
+
+  // Set Science-Backed Booster Preset
+  const handleSelectBooster = (booster: FocusBoosterPreset) => {
+    setSelectedBoosterId(booster.id);
+    setSelectedDuration(booster.focusMinutes);
+    setFocusMinutes(booster.focusMinutes);
+    setBreakMinutes(booster.breakMinutes);
+    setCustomFocusInput(booster.focusMinutes);
+    setCustomBreakInput(booster.breakMinutes);
+    setMode('focus');
+    setIsRunning(false);
+    setTimeLeft(booster.focusMinutes * 60);
   };
 
   // Switch between Focus and Break modes
@@ -209,9 +271,14 @@ export const FocusTimerUtil: React.FC = () => {
                 <circle cx="12" cy="12" r="2" />
               </svg>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-              Focus Mode Timer
-            </h1>
+            <div className="flex items-center gap-2">
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                Focus Mode Timer
+              </h1>
+              <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                Tool #7 • Empirical Focus
+              </span>
+            </div>
           </div>
 
           <div className="flex items-center gap-3 text-slate-400">
@@ -244,13 +311,13 @@ export const FocusTimerUtil: React.FC = () => {
               className="p-1.5 rounded-lg hover:bg-slate-800 hover:text-slate-200 transition-colors"
               title="Star tool"
             >
-              <Star size={18} className={isStarred ? 'fill-amber-400 text-amber-400' : ''} />
+              <Star size={18} className={isStarred ? 'fill-indigo-400 text-indigo-400' : ''} />
             </button>
           </div>
         </div>
 
         <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-3xl">
-          Enter deep work mode with a distraction-free timer. Set your focus duration, label your task, and track completed sessions to build sustained concentration habits.
+          Enter deep work mode with a distraction-free timer and science-backed focus ratios (DEVOT / DeskTime 52/17 and Ultradian 90/20). Set your focus duration, label your task, and track completed sessions.
         </p>
       </div>
 
@@ -266,9 +333,49 @@ export const FocusTimerUtil: React.FC = () => {
         />
       </div>
 
+      {/* SCIENCE-BACKED FOCUS BOOSTERS (DEVOT / EMPIRICAL RATIOS) */}
+      <div className="space-y-2">
+        <div className="flex items-center justify-between">
+          <label className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
+            <Zap size={13} className="text-indigo-400" />
+            <span>Science-Backed Focus Boosters (DEVOT / Empirical Ratios)</span>
+          </label>
+          <span className="text-[11px] text-slate-500">Auto-tunes work/rest ratio</span>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          {DEVOT_FOCUS_BOOSTERS.map((booster) => {
+            const isSelected = selectedBoosterId === booster.id;
+            return (
+              <button
+                key={booster.id}
+                type="button"
+                onClick={() => handleSelectBooster(booster)}
+                className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-1.5 ${
+                  isSelected
+                    ? 'bg-indigo-600/15 border-indigo-500 shadow-xs'
+                    : 'bg-[#141A22] border-[#414441] hover:border-slate-500'
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <span className={`text-xs font-bold ${isSelected ? 'text-indigo-300' : 'text-slate-200'}`}>
+                    {booster.name}
+                  </span>
+                  <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700/60">
+                    {booster.badge}
+                  </span>
+                </div>
+                <p className="text-[10px] text-slate-400 leading-tight">
+                  {booster.tagline}
+                </p>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       {/* PRESET DURATIONS */}
       <div className="space-y-1.5">
-        <label className="text-xs font-semibold text-slate-300">Focus Duration</label>
+        <label className="text-xs font-semibold text-slate-300">Custom Intervals</label>
         <div className="flex flex-wrap items-center gap-2">
           {PRESET_DURATIONS.map((mins) => (
             <button
@@ -276,8 +383,8 @@ export const FocusTimerUtil: React.FC = () => {
               type="button"
               onClick={() => handleSelectPreset(mins)}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
-                selectedDuration === mins
-                  ? 'bg-blue-600 text-white shadow-sm'
+                selectedDuration === mins && !selectedBoosterId
+                  ? 'bg-indigo-600 text-white shadow-sm'
                   : 'bg-[#141A22] border border-[#414441] text-slate-400 hover:text-slate-200 hover:border-slate-600'
               }`}
             >
@@ -295,7 +402,7 @@ export const FocusTimerUtil: React.FC = () => {
             type="button"
             onClick={() => handleSwitchMode('focus')}
             className={`px-4 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
-              mode === 'focus' ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
+              mode === 'focus' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
             Focus
@@ -304,7 +411,7 @@ export const FocusTimerUtil: React.FC = () => {
             type="button"
             onClick={() => handleSwitchMode('break')}
             className={`px-4 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
-              mode === 'break' ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
+              mode === 'break' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
             Break
@@ -312,7 +419,11 @@ export const FocusTimerUtil: React.FC = () => {
         </div>
 
         {/* Circular Dial */}
-        <div className="w-64 h-64 rounded-full border-[3px] border-blue-500 flex flex-col items-center justify-center shadow-lg shadow-blue-500/10">
+        <div className={`w-64 h-64 rounded-full border-[3px] flex flex-col items-center justify-center transition-all ${
+          mode === 'focus' 
+            ? 'border-indigo-500 shadow-lg shadow-indigo-500/10' 
+            : 'border-emerald-500 shadow-lg shadow-emerald-500/10'
+        }`}>
           <span className="text-xs uppercase tracking-widest text-slate-400 font-semibold mb-1">
             {mode === 'focus' ? 'Focus' : 'Break'}
           </span>
@@ -326,7 +437,7 @@ export const FocusTimerUtil: React.FC = () => {
           <button
             type="button"
             onClick={handleStartPause}
-            className="px-6 py-2.5 rounded-lg bg-[#323D4D] hover:bg-[#3D4B5D] text-white font-semibold text-xs flex items-center gap-2 transition-colors cursor-pointer shadow-sm active:scale-95"
+            className="px-6 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs flex items-center gap-2 transition-colors cursor-pointer shadow-sm active:scale-95"
           >
             {isRunning ? (
               <>
@@ -369,7 +480,7 @@ export const FocusTimerUtil: React.FC = () => {
               type="checkbox"
               checked={soundEnabled}
               onChange={(e) => setSoundEnabled(e.target.checked)}
-              className="w-3.5 h-3.5 rounded accent-blue-600 cursor-pointer"
+              className="w-3.5 h-3.5 rounded accent-indigo-600 cursor-pointer"
             />
             <span>Sound</span>
           </label>
@@ -379,7 +490,7 @@ export const FocusTimerUtil: React.FC = () => {
               type="checkbox"
               checked={autoBreak}
               onChange={(e) => setAutoBreak(e.target.checked)}
-              className="w-3.5 h-3.5 rounded accent-blue-600 cursor-pointer"
+              className="w-3.5 h-3.5 rounded accent-indigo-600 cursor-pointer"
             />
             <span>Auto-break</span>
           </label>
@@ -389,28 +500,28 @@ export const FocusTimerUtil: React.FC = () => {
       {/* 4 STAT METRIC CARDS */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center">
-          <div className="text-2xl font-bold text-blue-400 font-mono">{sessions.length}</div>
+          <div className="text-2xl font-bold text-indigo-400 font-mono">{sessions.length}</div>
           <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1">
             Sessions
           </div>
         </div>
 
         <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center">
-          <div className="text-2xl font-bold text-blue-400 font-mono">{totalFocusMins}m</div>
+          <div className="text-2xl font-bold text-cyan-400 font-mono">{totalFocusMins}m</div>
           <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1">
             Focus Time
           </div>
         </div>
 
         <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center">
-          <div className="text-2xl font-bold text-blue-400 font-mono">{sessions.length}</div>
+          <div className="text-2xl font-bold text-emerald-400 font-mono">{sessions.length}</div>
           <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1">
             Streak
           </div>
         </div>
 
         <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center">
-          <div className="text-2xl font-bold text-blue-400 font-mono">{longestSessionMins}m</div>
+          <div className="text-2xl font-bold text-indigo-300 font-mono">{longestSessionMins}m</div>
           <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1">
             Longest
           </div>

@@ -315,18 +315,18 @@ export const HabitTrackerUtil: React.FC = () => {
           <button 
             type="button"
             onClick={() => setIsBookmarked(!isBookmarked)}
-            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isBookmarked ? 'text-amber-400' : 'hover:text-slate-200'}`}
+            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isBookmarked ? 'text-indigo-400' : 'hover:text-slate-200'}`}
             title="Bookmark"
           >
-            <Bookmark size={16} className={isBookmarked ? 'fill-amber-400' : ''} />
+            <Bookmark size={16} className={isBookmarked ? 'fill-indigo-400' : ''} />
           </button>
           <button 
             type="button"
             onClick={() => setIsStarred(!isStarred)}
-            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isStarred ? 'text-amber-400' : 'hover:text-slate-200'}`}
+            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isStarred ? 'text-indigo-400' : 'hover:text-slate-200'}`}
             title="Star"
           >
-            <Star size={16} className={isStarred ? 'fill-amber-400' : ''} />
+            <Star size={16} className={isStarred ? 'fill-indigo-400' : ''} />
           </button>
         </div>
       </div>
@@ -428,10 +428,10 @@ export const HabitTrackerUtil: React.FC = () => {
           </div>
           <div className="p-3.5 rounded-xl bg-[#2a2b2a] border border-[#414441] flex items-center justify-between">
             <span className="text-xs text-slate-400 flex items-center gap-1.5">
-              <Flame size={14} className="text-amber-400 fill-amber-400" />
+              <Flame size={14} className="text-cyan-400 fill-cyan-400" />
               <span>Best Streak</span>
             </span>
-            <span className="text-sm font-bold text-amber-400 font-mono">{bestStreakAllHabits}d</span>
+            <span className="text-sm font-bold text-cyan-400 font-mono">{bestStreakAllHabits}d</span>
           </div>
         </div>
       )}
@@ -558,9 +558,9 @@ export const HabitTrackerUtil: React.FC = () => {
                       {/* Streak Column */}
                       <td className="py-2.5 px-3 text-center font-mono">
                         <span className={`inline-flex items-center gap-1 font-semibold ${
-                          currentStreak > 0 ? 'text-amber-400' : 'text-slate-500'
+                          currentStreak > 0 ? 'text-cyan-400' : 'text-slate-500'
                         }`}>
-                          <Flame size={13} className={currentStreak > 0 ? 'fill-amber-400' : ''} />
+                          <Flame size={13} className={currentStreak > 0 ? 'fill-cyan-400' : ''} />
                           {currentStreak}
                         </span>
                       </td>

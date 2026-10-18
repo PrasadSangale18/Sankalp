@@ -308,7 +308,7 @@ export const DailyJournalUtil: React.FC = () => {
               className="p-1.5 rounded-lg hover:bg-slate-800 hover:text-slate-200 transition-colors"
               title="Star tool"
             >
-              <Star size={18} className={isStarred ? 'fill-amber-400 text-amber-400' : ''} />
+              <Star size={18} className={isStarred ? 'fill-indigo-400 text-indigo-400' : ''} />
             </button>
           </div>
         </div>

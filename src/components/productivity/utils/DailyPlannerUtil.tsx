@@ -7,8 +7,72 @@ import {
   Bookmark, 
   Star, 
   Check, 
-  X 
+  X,
+  Sparkles
 } from 'lucide-react';
+
+export interface CircadianInfo {
+  label: string;
+  badge: string;
+  description: string;
+  colorClass: string;
+}
+
+export function getCircadianEnergy(hour: number): CircadianInfo {
+  if (hour >= 6 && hour < 8) {
+    return {
+      label: 'Morning Warmup',
+      badge: '🌅 Warmup',
+      description: 'Gentle warmup, hydration, review priorities',
+      colorClass: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/30'
+    };
+  }
+  if (hour >= 8 && hour < 12) {
+    return {
+      label: 'Prime Time Peak',
+      badge: '⚡ Peak Focus',
+      description: 'Biological Prime Time: High-cognition deep work',
+      colorClass: 'text-indigo-400 bg-indigo-500/10 border-indigo-500/30'
+    };
+  }
+  if (hour >= 12 && hour < 14) {
+    return {
+      label: 'Circadian Dip',
+      badge: '🍵 Recovery Dip',
+      description: 'Post-lunch dip: Routine tasks, break, lunch',
+      colorClass: 'text-slate-400 bg-slate-500/10 border-slate-500/30'
+    };
+  }
+  if (hour >= 14 && hour < 17) {
+    return {
+      label: 'Afternoon Rebound',
+      badge: '📈 Rebound',
+      description: 'Secondary energy surge: Collaboration & execution',
+      colorClass: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30'
+    };
+  }
+  return {
+    label: 'Evening Shutdown',
+    badge: '🌙 Wind-down',
+    description: 'Daily shutdown ritual, review & rest',
+    colorClass: 'text-indigo-300 bg-indigo-500/10 border-indigo-500/20'
+  };
+}
+
+export const DEVOT_SCHEDULE_TEMPLATE: Record<string, string> = {
+  '6 AM – 7 AM': '🌅 Morning Intention & Daily Planning Ritual (15m saves 2h scramble)',
+  '7 AM – 8 AM': '🏃 Physical Wellness & Nutrition Refuel',
+  '8 AM – 9 AM': '⚡ Frog #1: High-Cognitive Critical Path Deep Work (No email)',
+  '9 AM – 10 AM': '⚡ Frog #1: Deep Work Deep Flow Phase 2',
+  '10 AM – 11 AM': '📬 Asynchronous Comms Batch: Email, Slack & Team Triage',
+  '11 AM – 12 PM': '⚙️ High-Impact Execution & Code Review',
+  '12 PM – 1 PM': '🍵 Post-Lunch Recovery: Nutrient Refuel & Low-Cognitive Walk',
+  '1 PM – 2 PM': '📁 Administrative Batching: Invoicing, Docs & Logistics',
+  '2 PM – 3 PM': '📈 Collaborative Alignment & Strategic Stakeholder Check-ins',
+  '3 PM – 4 PM': '📈 Feature Sprint & Architecture Execution',
+  '4 PM – 5 PM': '🧹 Daily Backlog Grooming & Unfinished Loops Triage',
+  '5 PM – 6 PM': '🌙 DEVOT Daily Shutdown Ritual: Log Defects & Review Next Day'
+};
 
 interface SlotDefinition {
   label: string;
@@ -83,6 +147,20 @@ export const DailyPlannerUtil: React.FC = () => {
     } else {
       delete dayObj[slotLabel];
     }
+    const updated = {
+      ...scheduleData,
+      [selectedDate]: dayObj
+    };
+    setScheduleData(updated);
+    try {
+      localStorage.setItem('sankalp_util_daily_schedule', JSON.stringify(updated));
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
+  const handleLoadDevotTemplate = () => {
+    const dayObj = { ...(scheduleData[selectedDate] || {}), ...DEVOT_SCHEDULE_TEMPLATE };
     const updated = {
       ...scheduleData,
       [selectedDate]: dayObj
@@ -175,9 +253,16 @@ export const DailyPlannerUtil: React.FC = () => {
               </span>
               <div className="w-5 h-0.5 bg-slate-600 rounded-full my-0.5" />
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-              Daily Planner
-            </h1>
+            <div>
+              <div className="flex items-center gap-2">
+                <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                  Daily Planner
+                </h1>
+                <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                  Tool #4 • Chronobiology
+                </span>
+              </div>
+            </div>
           </div>
 
           <div className="flex items-center gap-3 text-slate-400">
@@ -210,13 +295,13 @@ export const DailyPlannerUtil: React.FC = () => {
               className="p-1.5 rounded-lg hover:bg-slate-800 hover:text-slate-200 transition-colors"
               title="Star tool"
             >
-              <Star size={18} className={isStarred ? 'fill-amber-400 text-amber-400' : ''} />
+              <Star size={18} className={isStarred ? 'fill-indigo-400 text-indigo-400' : ''} />
             </button>
           </div>
         </div>
 
         <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-3xl">
-          Plan your day with hourly time blocks from 6 AM to 11 PM. Click any slot to type your task, navigate between dates, and track how much of your day is scheduled. All data is saved in your browser.
+          Plan your day with hourly time blocks from 6 AM to 11 PM mapped to your Circadian Biological Prime Time (BPT). 15 minutes of proactive planning saves 2 hours of reactive firefighting.
         </p>
       </div>
 
@@ -225,7 +310,7 @@ export const DailyPlannerUtil: React.FC = () => {
         <button
           type="button"
           onClick={() => changeDay(-1)}
-          className="p-2 rounded-lg border border-[#414441] bg-[#141A22] hover:bg-[#1E2631] text-blue-400 transition-colors cursor-pointer flex items-center justify-center shadow-xs"
+          className="p-2 rounded-lg border border-[#414441] bg-[#141A22] hover:bg-[#1E2631] text-indigo-400 transition-colors cursor-pointer flex items-center justify-center shadow-xs"
           title="Previous day"
         >
           <span className="font-bold text-xs leading-none">◀</span>
@@ -248,7 +333,7 @@ export const DailyPlannerUtil: React.FC = () => {
           <button
             type="button"
             onClick={() => changeDay(1)}
-            className="p-2 rounded-lg border border-[#414441] bg-[#141A22] hover:bg-[#1E2631] text-blue-400 transition-colors cursor-pointer flex items-center justify-center shadow-xs"
+            className="p-2 rounded-lg border border-[#414441] bg-[#141A22] hover:bg-[#1E2631] text-indigo-400 transition-colors cursor-pointer flex items-center justify-center shadow-xs"
             title="Next day"
           >
             <span className="font-bold text-xs leading-none">▶</span>
@@ -259,21 +344,21 @@ export const DailyPlannerUtil: React.FC = () => {
       {/* 3 METRIC STAT CARDS */}
       <div className="grid grid-cols-3 gap-3">
         <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center">
-          <div className="text-2xl font-bold text-blue-400 font-mono">{scheduledCount}</div>
+          <div className="text-2xl font-bold text-indigo-400 font-mono">{scheduledCount}</div>
           <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1">
             Scheduled
           </div>
         </div>
 
         <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center">
-          <div className="text-2xl font-bold text-blue-400 font-mono">{freeCount}</div>
+          <div className="text-2xl font-bold text-cyan-400 font-mono">{freeCount}</div>
           <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1">
             Free
           </div>
         </div>
 
         <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center">
-          <div className="text-2xl font-bold text-blue-400 font-mono">{filledPercentage}%</div>
+          <div className="text-2xl font-bold text-emerald-400 font-mono">{filledPercentage}%</div>
           <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1">
             Filled
           </div>
@@ -282,30 +367,41 @@ export const DailyPlannerUtil: React.FC = () => {
 
       {/* SCHEDULE TABLE */}
       <div className="space-y-3 pt-2">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-3">
-            <h2 className="text-sm font-semibold text-slate-200">Schedule</h2>
+            <h2 className="text-sm font-semibold text-slate-200">Schedule & Circadian Curve</h2>
             <div className="flex items-center gap-1 text-xs text-emerald-400 font-sans">
               <Check size={13} className="stroke-[2.5]" />
               <span>Saved</span>
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={handleClearDay}
-            disabled={scheduledCount === 0}
-            className="px-2.5 py-1 rounded-md border border-[#414441] hover:bg-rose-500/10 text-slate-400 hover:text-rose-400 disabled:opacity-40 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
-          >
-            <Trash2 size={13} />
-            <span>Clear Day</span>
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleLoadDevotTemplate}
+              className="px-2.5 py-1 rounded-md border border-indigo-500/40 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+              title="Auto-load chronobiology time-blocked day based on DEVOT / Iva P. research"
+            >
+              <Sparkles size={13} className="text-indigo-400" />
+              <span>Load DEVOT Science Schedule</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleClearDay}
+              disabled={scheduledCount === 0}
+              className="px-2.5 py-1 rounded-md border border-[#414441] hover:bg-rose-500/10 text-slate-400 hover:text-rose-400 disabled:opacity-40 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+            >
+              <Trash2 size={13} />
+              <span>Clear Day</span>
+            </button>
+          </div>
         </div>
 
         <div className="border border-[#414441] rounded-xl overflow-hidden bg-[#141A22]">
           <div className="grid grid-cols-12 px-4 py-2 border-b border-[#414441] text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-            <span className="col-span-4 sm:col-span-3">Time</span>
-            <span className="col-span-8 sm:col-span-9">Activity</span>
+            <span className="col-span-5 sm:col-span-4">Time & Chronobiology</span>
+            <span className="col-span-7 sm:col-span-8">Activity</span>
           </div>
 
           <div className="divide-y divide-[#414441]/60">
@@ -314,25 +410,34 @@ export const DailyPlannerUtil: React.FC = () => {
               const isEditing = editingSlot === slot.label;
               const isCurrentHour = isToday && currentHour === slot.startHour;
               const isPastHour = isToday && currentHour > slot.startHour;
+              const circadian = getCircadianEnergy(slot.startHour);
 
               return (
                 <div 
                   key={slot.label} 
                   className={`grid grid-cols-12 px-4 py-2.5 text-xs text-slate-200 font-sans items-center transition-all group ${
                     isCurrentHour 
-                      ? 'bg-blue-500/10 border-l-4 border-l-blue-500 font-semibold' 
+                      ? 'bg-indigo-500/10 border-l-4 border-l-indigo-500 font-semibold' 
                       : isPastHour 
                         ? 'opacity-60 text-slate-500 hover:opacity-100 hover:bg-[#2a2b2a]/50' 
                         : 'hover:bg-[#2a2b2a]/50'
                   }`}
                 >
-                  <span className={`col-span-4 sm:col-span-3 font-medium select-none ${
-                    isCurrentHour ? 'text-blue-400 font-bold' : isPastHour ? 'text-slate-500' : 'text-slate-400'
-                  }`}>
-                    {slot.label}
-                  </span>
+                  <div className="col-span-5 sm:col-span-4 flex flex-col sm:flex-row sm:items-center gap-1.5 select-none pr-2">
+                    <span className={`font-medium ${
+                      isCurrentHour ? 'text-indigo-400 font-bold' : isPastHour ? 'text-slate-500' : 'text-slate-300'
+                    }`}>
+                      {slot.label}
+                    </span>
+                    <span 
+                      title={circadian.description}
+                      className={`inline-block px-1.5 py-0.5 rounded text-[10px] font-mono border w-fit leading-tight ${circadian.colorClass}`}
+                    >
+                      {circadian.badge}
+                    </span>
+                  </div>
 
-                  <div className="col-span-8 sm:col-span-9 flex items-center justify-between gap-2">
+                  <div className="col-span-7 sm:col-span-8 flex items-center justify-between gap-2">
                     {isEditing ? (
                       <input
                         type="text"

@@ -232,7 +232,7 @@ export const RandomDecisionUtil: React.FC = () => {
                 className="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-100 dark:border-white/[0.04] flex items-center justify-between text-xs"
               >
                 <div className="flex items-center gap-2">
-                  <Trophy size={13} className="text-amber-500 shrink-0" />
+                  <Trophy size={13} className="text-indigo-400 shrink-0" />
                   <span className="font-bold text-slate-900 dark:text-white">{item.winner}</span>
                 </div>
                 <span className="text-[11px] text-slate-400 font-mono">

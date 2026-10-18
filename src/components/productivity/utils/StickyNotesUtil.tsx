@@ -12,7 +12,7 @@ import {
   Star 
 } from 'lucide-react';
 
-export type StickyColor = 'yellow' | 'green' | 'blue' | 'pink' | 'orange' | 'gray';
+export type StickyColor = 'indigo' | 'green' | 'blue' | 'pink' | 'cyan' | 'gray' | 'yellow' | 'orange';
 
 export interface StickyNoteItem {
   id: string;
@@ -41,17 +41,17 @@ interface ColorConfig {
 
 const COLOR_CONFIGS: ColorConfig[] = [
   {
-    id: 'yellow',
-    name: 'Yellow',
-    dot: '#EAB308',
-    darkBg: 'bg-[#2E2813]',
-    darkBorder: 'border-[#4A3F1E]',
-    darkText: 'text-amber-100',
-    darkPlaceholder: 'placeholder-amber-200/35',
-    lightBg: 'bg-amber-100',
-    lightBorder: 'border-amber-300',
-    lightText: 'text-amber-950',
-    lightPlaceholder: 'placeholder-amber-800/40'
+    id: 'indigo',
+    name: 'Indigo',
+    dot: '#6366f1',
+    darkBg: 'bg-[#1E1B4B]',
+    darkBorder: 'border-[#3730A3]',
+    darkText: 'text-indigo-100',
+    darkPlaceholder: 'placeholder-indigo-200/35',
+    lightBg: 'bg-indigo-100',
+    lightBorder: 'border-indigo-300',
+    lightText: 'text-indigo-950',
+    lightPlaceholder: 'placeholder-indigo-800/40'
   },
   {
     id: 'green',
@@ -93,17 +93,17 @@ const COLOR_CONFIGS: ColorConfig[] = [
     lightPlaceholder: 'placeholder-pink-800/40'
   },
   {
-    id: 'orange',
-    name: 'Orange',
-    dot: '#F97316',
-    darkBg: 'bg-[#301D13]',
-    darkBorder: 'border-[#52301F]',
-    darkText: 'text-orange-100',
-    darkPlaceholder: 'placeholder-orange-200/35',
-    lightBg: 'bg-orange-100',
-    lightBorder: 'border-orange-300',
-    lightText: 'text-orange-950',
-    lightPlaceholder: 'placeholder-orange-800/40'
+    id: 'cyan',
+    name: 'Cyan',
+    dot: '#06B6D4',
+    darkBg: 'bg-[#083344]',
+    darkBorder: 'border-[#155E75]',
+    darkText: 'text-cyan-100',
+    darkPlaceholder: 'placeholder-cyan-200/35',
+    lightBg: 'bg-cyan-100',
+    lightBorder: 'border-cyan-300',
+    lightText: 'text-cyan-950',
+    lightPlaceholder: 'placeholder-cyan-800/40'
   },
   {
     id: 'gray',
@@ -132,12 +132,12 @@ const DEFAULT_NOTES: StickyNoteItem[] = [
     zIndex: 1
   },
   {
-    id: 'default-yellow',
+    id: 'default-indigo',
     x: 340,
     y: 180,
     width: 220,
     height: 200,
-    color: 'yellow',
+    color: 'indigo',
     content: '',
     zIndex: 2
   }
@@ -159,7 +159,7 @@ export const StickyNotesUtil: React.FC = () => {
             y: typeof n.y === 'number' ? n.y : 60 + idx * 40,
             width: typeof n.width === 'number' ? Math.max(160, n.width) : 220,
             height: typeof n.height === 'number' ? Math.max(140, n.height) : 200,
-            color: (COLOR_CONFIGS.some(c => c.id === n.color) ? n.color : 'yellow') as StickyColor,
+            color: (n.color === 'yellow' || n.color === 'orange' ? 'indigo' : COLOR_CONFIGS.some(c => c.id === n.color) ? n.color : 'indigo') as StickyColor,
             content: typeof n.content === 'string' ? n.content : '',
             zIndex: typeof n.zIndex === 'number' ? n.zIndex : idx + 1
           }));
@@ -224,7 +224,7 @@ export const StickyNotesUtil: React.FC = () => {
     const y = Math.min(Math.max(40, (noteCount * 40) % Math.max(100, canvasHeight - 240)), canvasHeight - 220);
 
     // Pick alternating color
-    const colorCycle: StickyColor[] = ['yellow', 'green', 'blue', 'pink', 'orange', 'gray'];
+    const colorCycle: StickyColor[] = ['indigo', 'green', 'blue', 'pink', 'cyan', 'gray'];
     const nextColor = colorCycle[noteCount % colorCycle.length];
 
     const newNote: StickyNoteItem = {
@@ -430,7 +430,7 @@ export const StickyNotesUtil: React.FC = () => {
               type="button"
               onClick={() => setIsBookmarked(!isBookmarked)}
               className={`p-1.5 rounded-lg hover:bg-[#1E2530] transition-colors cursor-pointer ${
-                isBookmarked ? 'text-amber-400' : 'hover:text-slate-200'
+                isBookmarked ? 'text-indigo-400' : 'hover:text-slate-200'
               }`}
               title="Bookmark"
             >
@@ -440,7 +440,7 @@ export const StickyNotesUtil: React.FC = () => {
               type="button"
               onClick={() => setIsStarred(!isStarred)}
               className={`p-1.5 rounded-lg hover:bg-[#1E2530] transition-colors cursor-pointer ${
-                isStarred ? 'text-amber-400' : 'hover:text-slate-200'
+                isStarred ? 'text-indigo-400' : 'hover:text-slate-200'
               }`}
               title="Star"
             >

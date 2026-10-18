@@ -212,7 +212,7 @@ export const TypingSpeedUtil: React.FC = () => {
               </div>
               <div className="p-3 rounded-xl bg-white dark:bg-[#191a19]">
                 <span className="text-[10px] font-mono uppercase text-slate-400 block">Personal Best</span>
-                <span className="text-2xl font-black text-amber-500 font-mono">{Math.max(netWpm, bestWpm)}</span>
+                <span className="text-2xl font-black text-indigo-400 font-mono">{Math.max(netWpm, bestWpm)}</span>
               </div>
             </div>
 

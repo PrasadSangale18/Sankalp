@@ -302,4 +302,64 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
       expect(art.problemSolved).toBeTruthy();
     });
   });
+
+  it('validates Circadian Biological Prime Time curves and DEVOT daily schedule templates', async () => {
+    const { getCircadianEnergy, DEVOT_SCHEDULE_TEMPLATE } = await import('../components/productivity/utils/DailyPlannerUtil');
+
+    // 7 AM -> Morning Warmup
+    const warmup = getCircadianEnergy(7);
+    expect(warmup.label).toBe('Morning Warmup');
+    expect(warmup.badge).toContain('Warmup');
+
+    // 9 AM -> Prime Time Peak (Biological Prime Time)
+    const peak = getCircadianEnergy(9);
+    expect(peak.label).toBe('Prime Time Peak');
+    expect(peak.badge).toContain('Peak Focus');
+
+    // 13 (1 PM) -> Circadian Recovery Dip
+    const dip = getCircadianEnergy(13);
+    expect(dip.label).toBe('Circadian Dip');
+    expect(dip.badge).toContain('Recovery Dip');
+
+    // 15 (3 PM) -> Afternoon Rebound
+    const rebound = getCircadianEnergy(15);
+    expect(rebound.label).toBe('Afternoon Rebound');
+    expect(rebound.badge).toContain('Rebound');
+
+    // 18 (6 PM) -> Evening Shutdown
+    const shutdown = getCircadianEnergy(18);
+    expect(shutdown.label).toBe('Evening Shutdown');
+    expect(shutdown.badge).toContain('Wind-down');
+
+    // DEVOT Schedule Template includes research-backed time blocks
+    expect(DEVOT_SCHEDULE_TEMPLATE['6 AM – 7 AM']).toContain('Daily Planning');
+    expect(DEVOT_SCHEDULE_TEMPLATE['8 AM – 9 AM']).toContain('High-Cognitive Critical Path Deep Work');
+    expect(DEVOT_SCHEDULE_TEMPLATE['12 PM – 1 PM']).toContain('Post-Lunch Recovery');
+    expect(DEVOT_SCHEDULE_TEMPLATE['5 PM – 6 PM']).toContain('Shutdown Ritual');
+  });
+
+  it('validates DEVOT empirical Focus Booster presets and ratios (Pomodoro, 52/17, Ultradian, Flowtime)', async () => {
+    const { DEVOT_FOCUS_BOOSTERS } = await import('../components/productivity/utils/FocusTimerUtil');
+
+    expect(DEVOT_FOCUS_BOOSTERS.length).toBe(4);
+
+    const pomodoro = DEVOT_FOCUS_BOOSTERS.find(b => b.id === 'pomodoro');
+    expect(pomodoro).toBeDefined();
+    expect(pomodoro?.focusMinutes).toBe(25);
+    expect(pomodoro?.breakMinutes).toBe(5);
+
+    const desktime = DEVOT_FOCUS_BOOSTERS.find(b => b.id === 'desktime-52-17');
+    expect(desktime).toBeDefined();
+    expect(desktime?.focusMinutes).toBe(52);
+    expect(desktime?.breakMinutes).toBe(17);
+
+    const ultradian = DEVOT_FOCUS_BOOSTERS.find(b => b.id === 'ultradian-90-20');
+    expect(ultradian).toBeDefined();
+    expect(ultradian?.focusMinutes).toBe(90);
+    expect(ultradian?.breakMinutes).toBe(20);
+
+    const flowtime = DEVOT_FOCUS_BOOSTERS.find(b => b.id === 'flowtime');
+    expect(flowtime).toBeDefined();
+    expect(flowtime?.isFlowtime).toBe(true);
+  });
 });

@@ -87,7 +87,7 @@ export const ReadingTimeUtil: React.FC = () => {
         <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm flex flex-col justify-between">
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-[10px] font-mono font-bold uppercase tracking-wider">Slide Presentation</span>
-            <Presentation size={16} className="text-amber-500" />
+            <Presentation size={16} className="text-indigo-400" />
           </div>
           <div className="my-2">
             <span className="text-3xl font-black text-slate-900 dark:text-white font-mono">
