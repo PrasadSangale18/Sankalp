@@ -157,4 +157,27 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     const scoreSafe = calculateRiceScore(100, 2.0, 1.0, 0);
     expect(scoreSafe).toBe(800);
   });
+
+  it('correctly classifies tasks in Action Priority Matrix and computes Leverage Ratio', async () => {
+    const { calculateLeverageRatio, classifyQuadrant } = await import('../components/productivity/utils/ImpactEffortUtil');
+
+    // Quick Wins: High Impact (>= 5.5), Low Effort (< 5.5)
+    expect(classifyQuadrant(9.0, 2.0)).toBe('quick-wins');
+    expect(calculateLeverageRatio(9.0, 2.0)).toBe(4.5);
+
+    // Major Projects: High Impact (>= 5.5), High Effort (>= 5.5)
+    expect(classifyQuadrant(8.0, 8.0)).toBe('major-projects');
+    expect(calculateLeverageRatio(8.0, 8.0)).toBe(1.0);
+
+    // Fill-Ins: Low Impact (< 5.5), Low Effort (< 5.5)
+    expect(classifyQuadrant(3.0, 2.0)).toBe('fill-ins');
+    expect(calculateLeverageRatio(3.0, 2.0)).toBe(1.5);
+
+    // Time Wasters: Low Impact (< 5.5), High Effort (>= 5.5)
+    expect(classifyQuadrant(2.0, 9.0)).toBe('time-wasters');
+    expect(calculateLeverageRatio(2.0, 9.0)).toBe(0.2);
+
+    // Boundary condition: zero or low effort clamped to safe minimum (0.5)
+    expect(calculateLeverageRatio(5.0, 0)).toBe(10.0);
+  });
 });

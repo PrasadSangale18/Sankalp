@@ -262,10 +262,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 type="button"
                 onClick={() => onNavigateToUtils()}
                 className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#191a19] hover:bg-slate-200 dark:hover:bg-[#2a2b2a] border border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer"
-                title="Open full 15-tool offline Productivity Hub"
+                title="Open full 16-tool offline Productivity Hub"
               >
                 <Sparkles size={13} className="text-indigo-500 dark:text-indigo-400" />
-                <span>Hub (15 Tools)</span>
+                <span>Hub (16 Tools)</span>
               </button>
             )}
 

@@ -10,7 +10,8 @@ import {
   Minimize2, 
   Bookmark, 
   Star, 
-  Award
+  Award,
+  Zap
 } from 'lucide-react';
 
 export type AbcdePriority = 'A' | 'B' | 'C' | 'D' | 'E';
@@ -20,6 +21,7 @@ export interface TodoItem {
   title: string;
   isCompleted: boolean;
   priority?: AbcdePriority;
+  isBlocker?: boolean;
   createdAt: number;
 }
 
@@ -38,6 +40,7 @@ export const TodoListUtil: React.FC = () => {
             title: typeof t.title === 'string' ? t.title : '',
             isCompleted: !!t.isCompleted,
             priority: (t.priority && ['A', 'B', 'C', 'D', 'E'].includes(t.priority)) ? t.priority : 'A',
+            isBlocker: !!t.isBlocker,
             createdAt: t.createdAt || Date.now()
           }));
         }
@@ -50,7 +53,8 @@ export const TodoListUtil: React.FC = () => {
 
   const [inputTitle, setInputTitle] = useState('');
   const [inputPriority, setInputPriority] = useState<AbcdePriority>('A');
-  const [filter, setFilter] = useState<'all' | 'active' | 'completed' | 'abcde'>('all');
+  const [inputIsBlocker, setInputIsBlocker] = useState(false);
+  const [filter, setFilter] = useState<'all' | 'active' | 'completed' | 'abcde' | 'blockers'>('all');
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editTitle, setEditTitle] = useState('');
 
@@ -80,6 +84,10 @@ export const TodoListUtil: React.FC = () => {
     }));
   };
 
+  const toggleBlocker = (id: string) => {
+    saveTodos(todos.map(t => t.id === id ? { ...t, isBlocker: !t.isBlocker } : t));
+  };
+
   const handleAdd = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     if (!inputTitle.trim()) return;
@@ -88,10 +96,12 @@ export const TodoListUtil: React.FC = () => {
       title: inputTitle.trim(),
       isCompleted: false,
       priority: inputPriority,
+      isBlocker: inputIsBlocker,
       createdAt: Date.now()
     };
     saveTodos([...todos, newTodo]);
     setInputTitle('');
+    setInputIsBlocker(false);
   };
 
   const toggleComplete = (id: string) => {
@@ -147,10 +157,13 @@ export const TodoListUtil: React.FC = () => {
   const filteredTodos = useMemo(() => {
     if (filter === 'active') return todos.filter(t => !t.isCompleted);
     if (filter === 'completed') return todos.filter(t => t.isCompleted);
+    if (filter === 'blockers') return todos.filter(t => t.isBlocker && !t.isCompleted);
     if (filter === 'abcde') {
       const priorityOrder: Record<string, number> = { A: 1, B: 2, C: 3, D: 4, E: 5 };
       return [...todos].sort((a, b) => {
         if (a.isCompleted !== b.isCompleted) return a.isCompleted ? 1 : -1;
+        // Prioritize blockers first within active tasks
+        if (a.isBlocker !== b.isBlocker) return a.isBlocker ? -1 : 1;
         const pa = priorityOrder[a.priority || 'A'] || 99;
         const pb = priorityOrder[b.priority || 'A'] || 99;
         return pa - pb;
@@ -160,6 +173,7 @@ export const TodoListUtil: React.FC = () => {
   }, [todos, filter]);
 
   const activeTodosCount = useMemo(() => todos.filter(t => !t.isCompleted).length, [todos]);
+  const activeBlockersCount = useMemo(() => todos.filter(t => !t.isCompleted && t.isBlocker).length, [todos]);
 
   const getPriorityBadgeClass = (priority?: AbcdePriority) => {
     switch (priority) {
@@ -186,7 +200,7 @@ export const TodoListUtil: React.FC = () => {
               </h1>
             </div>
             <p className="text-xs sm:text-sm text-slate-400 max-w-2xl leading-relaxed">
-              A persistent browser task manager. Add, edit, reorder, and filter your tasks. Everything is saved automatically in your browser — no account needed.
+              A persistent browser task manager with ABCDE consequence ranking, Ivy Lee Top 6 sequencing, and ProofHub dependency-driven blocker unblocking.
             </p>
           </div>
 
@@ -211,7 +225,7 @@ export const TodoListUtil: React.FC = () => {
               type="button"
               onClick={() => setIsBookmarked(!isBookmarked)}
               className={`p-1.5 rounded-lg hover:bg-[#1E2530] transition-colors cursor-pointer ${
-                isBookmarked ? 'text-amber-400' : 'hover:text-slate-200'
+                isBookmarked ? 'text-indigo-400' : 'hover:text-slate-200'
               }`}
               title="Bookmark"
             >
@@ -221,7 +235,7 @@ export const TodoListUtil: React.FC = () => {
               type="button"
               onClick={() => setIsStarred(!isStarred)}
               className={`p-1.5 rounded-lg hover:bg-[#1E2530] transition-colors cursor-pointer ${
-                isStarred ? 'text-yellow-400' : 'hover:text-slate-200'
+                isStarred ? 'text-cyan-400' : 'hover:text-slate-200'
               }`}
               title="Star"
             >
@@ -230,7 +244,7 @@ export const TodoListUtil: React.FC = () => {
           </div>
         </div>
 
-      {/* IVY LEE PROTOCOL BANNER */}
+      {/* IVY LEE PROTOCOL & DEPENDENCY BANNER */}
       <div className="p-3.5 rounded-xl bg-slate-900/60 border border-[#414441] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div className="flex items-center gap-2">
           <Award size={16} className="text-indigo-400 shrink-0" />
@@ -238,8 +252,14 @@ export const TodoListUtil: React.FC = () => {
             Ivy Lee Protocol: Execute Task #1 fully before looking at #2. Daily limit: strictly 6 tasks.
           </span>
         </div>
-        <div className="flex items-center gap-1.5 font-mono text-[11px] shrink-0 self-start sm:self-auto">
-          <span className="text-slate-400">Daily Active Capacity:</span>
+        <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] shrink-0 self-start sm:self-auto">
+          {activeBlockersCount > 0 && (
+            <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 border border-rose-500/30 font-bold flex items-center gap-1">
+              <Zap size={10} className="fill-current" />
+              {activeBlockersCount} Unblocking Team
+            </span>
+          )}
+          <span className="text-slate-400">Daily Active:</span>
           <span className={`font-bold px-2 py-0.5 rounded ${
             activeTodosCount <= 6 ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400'
           }`}>
@@ -248,14 +268,14 @@ export const TodoListUtil: React.FC = () => {
         </div>
       </div>
 
-      {/* ADD TASK INPUT ROW WITH ABCDE SELECTOR */}
+      {/* ADD TASK INPUT ROW WITH ABCDE & BLOCKER SELECTOR */}
       <form onSubmit={handleAdd} className="p-3 rounded-xl bg-[#141A22] border border-[#414441] space-y-2.5">
         <div className="flex items-center gap-2">
           <input
             type="text"
             value={inputTitle}
             onChange={(e) => setInputTitle(e.target.value)}
-            placeholder="Add a new task (e.g. Prepare executive review)..."
+            placeholder="Add a new task (e.g. Unblock staging environment, Review PR)..."
             className="flex-1 bg-[#0a0a0a] border border-[#414441] rounded-lg px-3.5 py-2 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors font-sans"
           />
           <button
@@ -268,46 +288,64 @@ export const TodoListUtil: React.FC = () => {
           </button>
         </div>
 
-        {/* ABCDE Priority Selector Bar */}
-        <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-white/[0.04]">
-          <span className="text-[10px] text-slate-400 font-mono font-semibold uppercase tracking-wider mr-1">
-            ABCDE Priority:
-          </span>
-          {([
-            { id: 'A', label: 'A · Must Do', desc: 'Critical consequence' },
-            { id: 'B', label: 'B · Should Do', desc: 'Mild consequence' },
-            { id: 'C', label: 'C · Nice To Do', desc: 'No consequence' },
-            { id: 'D', label: 'D · Delegate', desc: 'Hand off' },
-            { id: 'E', label: 'E · Eliminate', desc: 'Prune / Drop' },
-          ] as const).map(item => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setInputPriority(item.id)}
-              className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold transition-all cursor-pointer border ${
-                inputPriority === item.id
-                  ? getPriorityBadgeClass(item.id) + ' ring-1 ring-white/20'
-                  : 'bg-white/[0.03] text-slate-400 border-transparent hover:text-slate-200'
-              }`}
-              title={item.desc}
-            >
-              {item.label}
-            </button>
-          ))}
+        {/* Priority & Blocker Selector Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/[0.04]">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-[10px] text-slate-400 font-mono font-semibold uppercase tracking-wider mr-1">
+              ABCDE:
+            </span>
+            {([
+              { id: 'A', label: 'A · Must Do', desc: 'Critical consequence' },
+              { id: 'B', label: 'B · Should Do', desc: 'Mild consequence' },
+              { id: 'C', label: 'C · Nice To Do', desc: 'No consequence' },
+              { id: 'D', label: 'D · Delegate', desc: 'Hand off' },
+              { id: 'E', label: 'E · Eliminate', desc: 'Prune / Drop' },
+            ] as const).map(item => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setInputPriority(item.id)}
+                className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold transition-all cursor-pointer border ${
+                  inputPriority === item.id
+                    ? getPriorityBadgeClass(item.id) + ' ring-1 ring-white/20'
+                    : 'bg-white/[0.03] text-slate-400 border-transparent hover:text-slate-200'
+                }`}
+                title={item.desc}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Unblocks Team Blocker Toggle */}
+          <button
+            type="button"
+            onClick={() => setInputIsBlocker(!inputIsBlocker)}
+            className={`px-2.5 py-0.5 rounded text-[10px] font-mono font-bold transition-all cursor-pointer border flex items-center gap-1.5 ${
+              inputIsBlocker
+                ? 'bg-rose-500/20 text-rose-300 border-rose-500/40 ring-1 ring-rose-500/30'
+                : 'bg-white/[0.03] text-slate-400 border-transparent hover:text-slate-200'
+            }`}
+            title="ProofHub Dependency Rule: Prioritize tasks that unblock others on the team"
+          >
+            <Zap size={11} className={inputIsBlocker ? 'fill-current text-rose-400' : ''} />
+            <span>{inputIsBlocker ? 'Unblocks Team (Active)' : 'Flag as Blocker'}</span>
+          </button>
         </div>
       </form>
 
       {/* FILTER TABS & STATUS ROW */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        {/* Tabs: All, Active, Completed, ABCDE Ranked */}
+        {/* Tabs: All, Active, Completed, ABCDE Ranked, Blockers */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
-          {(['all', 'active', 'completed', 'abcde'] as const).map((mode) => {
+          {(['all', 'active', 'completed', 'abcde', 'blockers'] as const).map((mode) => {
             const isActive = filter === mode;
             const labels = {
               all: 'All Tasks',
               active: 'Active',
               completed: 'Completed',
-              abcde: 'ABCDE Ranked'
+              abcde: 'ABCDE Ranked',
+              blockers: `Blockers (${activeBlockersCount})`
             };
             return (
               <button
@@ -344,8 +382,8 @@ export const TodoListUtil: React.FC = () => {
       {/* TASKS LIST OR EMPTY STATE */}
       <div className="min-h-[180px] flex flex-col justify-center">
         {filteredTodos.length === 0 ? (
-          <div className="text-center py-16 text-xs sm:text-sm text-slate-500 select-none">
-            No tasks yet. Add one above.
+          <div className="text-center py-16 text-xs sm:text-sm text-slate-500 select-none font-mono">
+            {filter === 'blockers' ? 'No active blocker tasks found.' : 'No tasks yet. Add one above.'}
           </div>
         ) : (
           <div className="space-y-2">
@@ -356,7 +394,9 @@ export const TodoListUtil: React.FC = () => {
                 onDragStart={(e) => handleDragStart(e, idx)}
                 onDragOver={(e) => handleDragOver(e, idx)}
                 onDragEnd={handleDragEnd}
-                className={`p-3 rounded-lg bg-[#141A22] border border-[#414441] flex items-center justify-between gap-3 text-xs sm:text-sm transition-all group ${
+                className={`p-3 rounded-lg bg-[#141A22] border ${
+                  todo.isBlocker ? 'border-rose-500/40 bg-rose-950/10' : 'border-[#414441]'
+                } flex items-center justify-between gap-3 text-xs sm:text-sm transition-all group ${
                   draggedIndex === idx ? 'opacity-50 ring-1 ring-indigo-500' : 'hover:border-slate-500'
                 }`}
               >
@@ -426,8 +466,23 @@ export const TodoListUtil: React.FC = () => {
                   )}
                 </div>
 
-                {/* Priority Badge & Delete button */}
+                {/* Priority Badge, Blocker Pill & Delete button */}
                 <div className="flex items-center gap-2 shrink-0">
+                  {/* Blocker indicator toggle */}
+                  <button
+                    type="button"
+                    onClick={() => toggleBlocker(todo.id)}
+                    className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold cursor-pointer transition-all border flex items-center gap-1 ${
+                      todo.isBlocker
+                        ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
+                        : 'bg-transparent text-slate-600 border-transparent hover:text-slate-400 opacity-0 group-hover:opacity-100'
+                    }`}
+                    title="Click to toggle: Blocks team / dependency"
+                  >
+                    <Zap size={10} className={todo.isBlocker ? 'fill-current text-rose-400' : ''} />
+                    <span>{todo.isBlocker ? 'BLOCKS TEAM' : '+ Blocker'}</span>
+                  </button>
+
                   <button
                     type="button"
                     onClick={() => cyclePriority(todo.id)}

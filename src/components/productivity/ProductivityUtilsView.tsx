@@ -33,13 +33,14 @@ import {
 } from 'lucide-react';
 import { useStore } from '../../store';
 
-// Import all 15 core utilities
+// Import all 16 core utilities
 import { DailyJournalUtil } from './utils/DailyJournalUtil';
 import { DailyPlannerUtil } from './utils/DailyPlannerUtil';
 import { EisenhowerUtil } from './utils/EisenhowerUtil';
 import { FocusTimerUtil } from './utils/FocusTimerUtil';
 import { GoalTrackerUtil } from './utils/GoalTrackerUtil';
 import { HabitTrackerUtil } from './utils/HabitTrackerUtil';
+import { ImpactEffortUtil } from './utils/ImpactEffortUtil';
 import { InfiniteWhiteboardUtil } from './utils/InfiniteWhiteboardUtil';
 import { KanbanBoardUtil } from './utils/KanbanBoardUtil';
 import { NoteTakingTemplateUtil } from './utils/NoteTakingTemplateUtil';
@@ -64,6 +65,7 @@ export type UtilityId =
   | 'focus-timer'
   | 'goal-tracker'
   | 'habit-tracker'
+  | 'impact-effort'
   | 'infinite-whiteboard'
   | 'kanban-board'
   | 'note-taking-template'
@@ -85,15 +87,24 @@ export interface UtilityMeta {
 }
 
 export const UTILITIES_REGISTRY: UtilityMeta[] = [
-  // 1. TASKS & PLANNING (5 tools)
+  // 1. TASKS & PLANNING (6 tools)
   {
     id: 'todo-list',
     name: 'TODO List',
     category: 'Tasks & Planning',
-    description: 'A persistent browser task manager with ABCDE consequence ranking, Ivy Lee Top 6 sequencing, and drag-and-drop reordering.',
+    description: 'A persistent browser task manager with ABCDE consequence ranking, Ivy Lee Top 6 sequencing, and dependency-driven blocker unblocking.',
     icon: ListTodo,
     component: TodoListUtil,
-    keywords: ['todo', 'checklist', 'tasks', 'priorities', 'reorder', 'complete', '1-3-5', 'ivy lee', 'abcde']
+    keywords: ['todo', 'checklist', 'tasks', 'priorities', 'reorder', 'complete', '1-3-5', 'ivy lee', 'abcde', 'blockers', 'dependencies']
+  },
+  {
+    id: 'impact-effort',
+    name: 'Action Priority Matrix',
+    category: 'Tasks & Planning',
+    description: 'Plot tasks on Impact vs. Effort to instantly reveal Quick Wins, schedule Major Projects, batch Fill-Ins, and eliminate Time Wasters.',
+    icon: Grid,
+    component: ImpactEffortUtil,
+    keywords: ['impact', 'effort', 'action priority', 'matrix', 'quick wins', 'major projects', 'fill ins', 'time wasters', 'proofhub', 'roi', 'leverage']
   },
   {
     id: 'rice-scorer',
@@ -391,6 +402,26 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     targetUtilId: 'kanban-board',
     targetUtilName: 'Kanban Board',
     badgeColor: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
+  },
+  {
+    id: 'impact-effort-matrix',
+    name: 'Action Priority Matrix (Impact vs. Effort)',
+    tagline: 'Plot tasks on a 2x2 grid of Impact vs. Effort to instantly separate Quick Wins from Time Wasters.',
+    origin: 'ProofHub Manager Guide (2026) / HBS',
+    rule: 'Prioritize Quick Wins (High Impact, Low Effort) first for high ROI momentum; schedule Major Projects; decline Time Wasters.',
+    targetUtilId: 'impact-effort',
+    targetUtilName: 'Action Priority Matrix',
+    badgeColor: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
+  },
+  {
+    id: 'dependency-unblocking',
+    name: 'Dependency-Driven Unblocking',
+    tagline: 'Treat tasks that unblock others as critical team multipliers over isolated individual tasks.',
+    origin: 'ProofHub Manager Guide (2026)',
+    rule: 'Never rank tasks by urgency alone. A 10-minute task unblocking 3 teammates takes immediate precedence.',
+    targetUtilId: 'todo-list',
+    targetUtilName: 'TODO List',
+    badgeColor: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30'
   }
 ];
 
