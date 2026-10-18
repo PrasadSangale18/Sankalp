@@ -71,13 +71,15 @@ import { WpmEstimatorUtil } from './utils/WpmEstimatorUtil';
 import { WordCounterUtil } from './utils/WordCounterUtil';
 
 export type UtilityCategory = 
-  | 'Tasks & Projects' 
-  | 'Focus & Time Management' 
-  | 'Goals & Planning' 
-  | 'Habits & Personal Growth' 
-  | 'Notes & Knowledge Management' 
-  | 'Decision-Making & Reflection' 
-  | 'Calculators & Utilities';
+  | 'Tasks and Projects' 
+  | 'Planning and Prioritization' 
+  | 'Focus and Time Management' 
+  | 'Goals and Habits' 
+  | 'Notes and Journaling' 
+  | 'Decision-Making' 
+  | 'Creative and Visual Tools'
+  | 'Calculators and Utilities'
+  | 'Skill Development';
 
 export type UtilityId =
   | 'todo-list'
@@ -118,11 +120,11 @@ export interface UtilityMeta {
 }
 
 export const UTILITIES_REGISTRY: UtilityMeta[] = [
-  // 1. TASKS & PROJECTS
+  // 1. TASKS AND PROJECTS
   {
     id: 'todo-list',
     name: 'Todo List',
-    category: 'Tasks & Projects',
+    category: 'Tasks and Projects',
     description: 'A persistent browser task manager with drag-and-drop reordering, inline editing, and active/completed filtering.',
     icon: ListTodo,
     component: TodoListUtil,
@@ -131,7 +133,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
   {
     id: 'kanban-board',
     name: 'Kanban Board',
-    category: 'Tasks & Projects',
+    category: 'Tasks and Projects',
     description: 'Visual workflow management with drag-and-drop task cards across To Do, In Progress, and Done columns.',
     icon: FolderKanban,
     component: KanbanBoardUtil,
@@ -140,18 +142,38 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
   {
     id: 'task-estimator',
     name: 'Task Estimator',
-    category: 'Tasks & Projects',
+    category: 'Tasks and Projects',
     description: 'Estimate durations with optimistic, likely, and pessimistic values using PERT calculation and buffer forecasting.',
     icon: Calculator,
     component: TaskEstimatorUtil,
     keywords: ['pert', 'estimates', 'three point', 'standard deviation', 'buffer', 'planning']
   },
 
-  // 2. FOCUS & TIME MANAGEMENT
+  // 2. PLANNING AND PRIORITIZATION
+  {
+    id: 'daily-planner',
+    name: 'Daily Planner',
+    category: 'Planning and Prioritization',
+    description: 'Hourly time-block agenda (6:00 AM – 10:00 PM) with current-hour highlighting, date navigation, and offline saving.',
+    icon: Calendar,
+    component: DailyPlannerUtil,
+    keywords: ['hourly', 'time blocking', 'agenda', 'slots', 'schedule', 'routine']
+  },
+  {
+    id: 'eisenhower-matrix',
+    name: 'Eisenhower Matrix',
+    category: 'Planning and Prioritization',
+    description: 'Prioritize tasks across four decision quadrants: Do First, Schedule, Delegate, and Eliminate.',
+    icon: Grid,
+    component: EisenhowerUtil,
+    keywords: ['eisenhower', 'urgent', 'important', 'quadrants', 'priority', 'decision']
+  },
+
+  // 3. FOCUS AND TIME MANAGEMENT
   {
     id: 'pomodoro',
     name: 'Pomodoro Timer',
-    category: 'Focus & Time Management',
+    category: 'Focus and Time Management',
     description: 'Timed focus and break intervals with cycle tracking, session logs, and daily productivity statistics.',
     icon: Timer,
     component: PomodoroUtil,
@@ -160,7 +182,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
   {
     id: 'focus-timer',
     name: 'Focus Mode Timer',
-    category: 'Focus & Time Management',
+    category: 'Focus and Time Management',
     description: 'Distraction-free custom focus sessions (15–120 min), task labeling, audio chimes, and streak tracking.',
     icon: Clock,
     component: FocusTimerUtil,
@@ -169,58 +191,38 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
   {
     id: 'time-tracker',
     name: 'Time Tracker',
-    category: 'Focus & Time Management',
+    category: 'Focus and Time Management',
     description: 'Start/stop project stopwatch with live elapsed time, daily logs, project share breakdown bars, and CSV export.',
     icon: Clock,
     component: TimeTrackerUtil,
     keywords: ['stopwatch', 'projects', 'logs', 'csv export', 'billable', 'timesheet']
   },
-  {
-    id: 'daily-planner',
-    name: 'Daily Planner',
-    category: 'Focus & Time Management',
-    description: 'Hourly time-block agenda (6:00 AM – 10:00 PM) with current-hour highlighting, date navigation, and offline saving.',
-    icon: Calendar,
-    component: DailyPlannerUtil,
-    keywords: ['hourly', 'time blocking', 'agenda', 'slots', 'schedule', 'routine']
-  },
 
-  // 3. GOALS & PLANNING
+  // 4. GOALS AND HABITS
   {
     id: 'goal-tracker',
     name: 'Goal Tracker',
-    category: 'Goals & Planning',
+    category: 'Goals and Habits',
     description: 'Track long-term goals with target dates, concrete milestones, automatic progress bars, and drag reordering.',
     icon: Target,
     component: GoalTrackerUtil,
     keywords: ['goals', 'milestones', 'progress', 'okrs', 'horizons', 'objectives']
   },
   {
-    id: 'eisenhower-matrix',
-    name: 'Eisenhower Matrix',
-    category: 'Goals & Planning',
-    description: 'Prioritize tasks across four decision quadrants: Do First, Schedule, Delegate, and Eliminate.',
-    icon: Grid,
-    component: EisenhowerUtil,
-    keywords: ['eisenhower', 'urgent', 'important', 'quadrants', 'priority', 'decision']
-  },
-
-  // 4. HABITS & PERSONAL GROWTH
-  {
     id: 'habit-tracker',
     name: 'Habit Tracker',
-    category: 'Habits & Personal Growth',
+    category: 'Goals and Habits',
     description: 'Track daily habits with weekly and monthly visual grids, streak calculation, and consistency metrics.',
     icon: Flame,
     component: HabitTrackerUtil,
     keywords: ['habits', 'streaks', 'grid', 'consistency', 'routines', 'momentum']
   },
 
-  // 5. NOTES & KNOWLEDGE MANAGEMENT
+  // 5. NOTES AND JOURNALING
   {
     id: 'daily-journal',
     name: 'Daily Journal',
-    category: 'Notes & Knowledge Management',
+    category: 'Notes and Journaling',
     description: 'Dated journal entries with live Markdown preview, quick date picker, full-text search, and JSON export/import.',
     icon: FileText,
     component: DailyJournalUtil,
@@ -229,7 +231,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
   {
     id: 'scratchpad',
     name: 'Scratchpad',
-    category: 'Notes & Knowledge Management',
+    category: 'Notes and Journaling',
     description: 'Instant scratchpad with word/character counts, live Markdown preview, and one-click TXT/MD export.',
     icon: FileEdit,
     component: ScratchpadUtil,
@@ -238,7 +240,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
   {
     id: 'sticky-notes',
     name: 'Sticky Notes',
-    category: 'Notes & Knowledge Management',
+    category: 'Notes and Journaling',
     description: 'Freeform canvas with draggable, resizable colored sticky notes, 6 color themes, and browser persistence.',
     icon: StickyNote,
     component: StickyNotesUtil,
@@ -247,36 +249,27 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
   {
     id: 'meeting-notes',
     name: 'Meeting Notes Template',
-    category: 'Notes & Knowledge Management',
+    category: 'Notes and Journaling',
     description: 'Capture structured meeting minutes: title, attendees, agenda, decisions, and action items with Markdown export.',
     icon: FileText,
     component: MeetingNotesUtil,
     keywords: ['minutes', 'attendees', 'action items', 'agenda', 'summary']
   },
   {
-    id: 'infinite-whiteboard',
-    name: 'Infinite Whiteboard',
-    category: 'Notes & Knowledge Management',
-    description: 'Endless hand-drawn sketch canvas with rectangles, ellipses, arrows, text, zoom/pan, and PNG/SVG export.',
-    icon: Sparkles,
-    component: InfiniteWhiteboardUtil,
-    keywords: ['whiteboard', 'sketch', 'diagrams', 'shapes', 'arrows', 'excalidraw']
-  },
-  {
     id: 'note-taking-template',
     name: 'Note-Taking Template',
-    category: 'Notes & Knowledge Management',
+    category: 'Notes and Journaling',
     description: 'Take structured notes using the Cornell, Outline, Mind Map, or Charting methods with Markdown preview.',
     icon: BookOpen,
     component: NoteTakingTemplateUtil,
     keywords: ['notes', 'cornell', 'outline', 'mind map', 'charting', 'class', 'markdown']
   },
 
-  // 6. DECISION-MAKING & REFLECTION
+  // 6. DECISION-MAKING
   {
     id: 'pros-cons',
     name: 'Pros and Cons List',
-    category: 'Decision-Making & Reflection',
+    category: 'Decision-Making',
     description: 'Evaluate tough choices with weighted scoring, net score verdict recommendation, and decision comparison.',
     icon: Scale,
     component: ProsConsUtil,
@@ -285,45 +278,47 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
   {
     id: 'random-decision',
     name: 'Random Decision',
-    category: 'Decision-Making & Reflection',
+    category: 'Decision-Making',
     description: 'Resolve deadlocks and make fair choices with animated random selection and decision history logs.',
     icon: Shuffle,
     component: RandomDecisionUtil,
     keywords: ['randomizer', 'coin flip', 'dice', 'deadlock', 'pick', 'wheel']
   },
 
-  // 7. CALCULATORS & UTILITIES
+  // 7. CREATIVE AND VISUAL TOOLS
+  {
+    id: 'infinite-whiteboard',
+    name: 'Infinite Whiteboard',
+    category: 'Creative and Visual Tools',
+    description: 'Endless hand-drawn sketch canvas with rectangles, ellipses, arrows, text, zoom/pan, and PNG/SVG export.',
+    icon: Sparkles,
+    component: InfiniteWhiteboardUtil,
+    keywords: ['whiteboard', 'sketch', 'diagrams', 'shapes', 'arrows', 'excalidraw']
+  },
+  {
+    id: 'powerpoint-generator',
+    name: 'PowerPoint Generator',
+    category: 'Creative and Visual Tools',
+    description: 'Create presentation slides with titles, bullet points, images, and download a valid 16:9 .pptx file in-browser.',
+    icon: Presentation,
+    component: PowerPointGenUtil,
+    keywords: ['powerpoint', 'slides', 'deck', 'presentation', '16:9', 'pptx']
+  },
+
+  // 8. CALCULATORS AND UTILITIES
   {
     id: 'reading-time',
     name: 'Reading Time Calculator',
-    category: 'Calculators & Utilities',
+    category: 'Calculators and Utilities',
     description: 'Estimate reading, speaking, and keynote presentation time with adjustable reading speeds and word count breakdown.',
     icon: Clock,
     component: ReadingTimeUtil,
     keywords: ['reading speed', 'wpm', 'keynote', 'speech duration', 'words', 'presentation']
   },
   {
-    id: 'typing-speed',
-    name: 'Typing Speed Test',
-    category: 'Calculators & Utilities',
-    description: 'Test typing speed and keystroke accuracy with 30s, 60s, and 120s timer modes and instant benchmark metrics.',
-    icon: Keyboard,
-    component: TypingSpeedUtil,
-    keywords: ['typing', 'speed', 'test', '30s', '60s', 'wpm', 'keystrokes']
-  },
-  {
-    id: 'wpm-estimator',
-    name: 'Words Per Minute Estimator',
-    category: 'Calculators & Utilities',
-    description: 'Benchmark your net typing speed, raw WPM, and error rate across customizable practice passages.',
-    icon: Gauge,
-    component: WpmEstimatorUtil,
-    keywords: ['wpm', 'accuracy', 'passages', 'benchmark', 'keystrokes', 'words per minute']
-  },
-  {
     id: 'meeting-cost',
     name: 'Meeting Cost Calculator',
-    category: 'Calculators & Utilities',
+    category: 'Calculators and Utilities',
     description: 'Calculate live burn rate of meetings based on attendees, hourly rates, and real-time elapsed duration.',
     icon: DollarSign,
     component: MeetingCostUtil,
@@ -332,7 +327,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
   {
     id: 'signature-pad',
     name: 'Signature Pad',
-    category: 'Calculators & Utilities',
+    category: 'Calculators and Utilities',
     description: 'Draw handwritten signatures with natural-feeling ink smoothing, transparent checkerboard, edge trimming, and PNG export.',
     icon: PenTool,
     component: SignaturePadUtil,
@@ -341,41 +336,54 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
   {
     id: 'survey-builder',
     name: 'Survey Builder',
-    category: 'Calculators & Utilities',
+    category: 'Calculators and Utilities',
     description: 'Build custom forms and surveys with multiple question types, required fields, and live interactive preview.',
     icon: FormInput,
     component: SurveyBuilderUtil,
     keywords: ['forms', 'surveys', 'questions', 'rating', 'feedback', 'builder']
   },
   {
-    id: 'powerpoint-generator',
-    name: 'PowerPoint Generator',
-    category: 'Calculators & Utilities',
-    description: 'Create presentation slides with titles, bullet points, images, and download a valid 16:9 .pptx file in-browser.',
-    icon: Presentation,
-    component: PowerPointGenUtil,
-    keywords: ['powerpoint', 'slides', 'deck', 'presentation', '16:9', 'pptx']
-  },
-  {
     id: 'word-counter',
     name: 'Word Counter & Text Formatter',
-    category: 'Calculators & Utilities',
+    category: 'Calculators and Utilities',
     description: 'Real-time word, character, sentence, and paragraph counts with letter-case conversions and whitespace cleanup.',
     icon: Type,
     component: WordCounterUtil,
     keywords: ['word counter', 'character count', 'formatter', 'case converter', 'cleanup', 'uppercase']
+  },
+
+  // 9. SKILL DEVELOPMENT
+  {
+    id: 'typing-speed',
+    name: 'Typing Speed Test',
+    category: 'Skill Development',
+    description: 'Test typing speed and keystroke accuracy with 30s, 60s, and 120s timer modes and instant benchmark metrics.',
+    icon: Keyboard,
+    component: TypingSpeedUtil,
+    keywords: ['typing', 'speed', 'test', '30s', '60s', 'wpm', 'keystrokes']
+  },
+  {
+    id: 'wpm-estimator',
+    name: 'Words Per Minute Estimator',
+    category: 'Skill Development',
+    description: 'Benchmark your net typing speed, raw WPM, and error rate across customizable practice passages.',
+    icon: Gauge,
+    component: WpmEstimatorUtil,
+    keywords: ['wpm', 'accuracy', 'passages', 'benchmark', 'keystrokes', 'words per minute']
   }
 ];
 
 export const CATEGORIES: (UtilityCategory | 'All')[] = [
   'All',
-  'Tasks & Projects',
-  'Focus & Time Management',
-  'Goals & Planning',
-  'Habits & Personal Growth',
-  'Notes & Knowledge Management',
-  'Decision-Making & Reflection',
-  'Calculators & Utilities'
+  'Tasks and Projects',
+  'Planning and Prioritization',
+  'Focus and Time Management',
+  'Goals and Habits',
+  'Notes and Journaling',
+  'Decision-Making',
+  'Creative and Visual Tools',
+  'Calculators and Utilities',
+  'Skill Development'
 ];
 
 const FAVORITES_STORAGE_KEY = 'sankalp_productivity_favorites';
@@ -987,7 +995,7 @@ export const ProductivityUtilsView: React.FC<{
               </div>
             </div>
 
-            {/* Category Navigation Pills (7 Canonical Categories from Master Prompt) */}
+            {/* Category Navigation Pills (9 Canonical Categories from Prompt 2) */}
             <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
               {CATEGORIES.map(cat => {
                 const isSelected = selectedCategory === cat;
