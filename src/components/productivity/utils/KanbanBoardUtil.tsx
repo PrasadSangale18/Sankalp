@@ -232,32 +232,60 @@ export const KanbanBoardUtil: React.FC = () => {
   };
 
 
-  // Label badge styling helper
+  // Label badge styling helper (supports standard priority + MoSCoW method)
   const renderLabelBadge = (label: string) => {
-    const lower = label.toLowerCase();
+    const lower = label.toLowerCase().trim();
+    if (lower === 'must' || lower === 'must have') {
+      return (
+        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30 inline-block font-mono">
+          Must Have
+        </span>
+      );
+    }
+    if (lower === 'should' || lower === 'should have') {
+      return (
+        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 inline-block font-mono">
+          Should Have
+        </span>
+      );
+    }
+    if (lower === 'could' || lower === 'could have') {
+      return (
+        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 inline-block font-mono">
+          Could Have
+        </span>
+      );
+    }
+    if (lower === "won't" || lower === "won't have" || lower === 'wont have') {
+      return (
+        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-500/20 text-slate-400 border border-slate-500/30 inline-block font-mono">
+          Won&apos;t Have
+        </span>
+      );
+    }
     if (lower === 'low') {
       return (
-        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500 text-slate-950 inline-block">
+        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 inline-block">
           Low
         </span>
       );
     }
     if (lower === 'medium') {
       return (
-        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400 text-slate-950 inline-block">
+        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 inline-block">
           Medium
         </span>
       );
     }
     if (lower === 'high') {
       return (
-        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500 text-white inline-block">
+        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30 inline-block">
           High
         </span>
       );
     }
     return (
-      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-700 text-slate-200 border border-slate-600 inline-block">
+      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-700/60 text-slate-200 border border-slate-600 inline-block">
         {label}
       </span>
     );
@@ -533,13 +561,13 @@ export const KanbanBoardUtil: React.FC = () => {
                       type="text"
                       value={newCardLabel}
                       onChange={(e) => setNewCardLabel(e.target.value)}
-                      placeholder="Label (e.g. Low, Bug)..."
+                      placeholder="Label (e.g. Must Have, High)..."
                       className="flex-1 px-2 py-1 rounded bg-[#12161A] border border-[#414441] text-[11px] text-slate-100 outline-none"
                     />
                     <button
                       type="button"
                       onClick={() => handleAddCard(col.id)}
-                      className="px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold cursor-pointer"
+                      className="px-2.5 py-1 rounded bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer"
                     >
                       Add
                     </button>
@@ -550,6 +578,20 @@ export const KanbanBoardUtil: React.FC = () => {
                     >
                       Cancel
                     </button>
+                  </div>
+                  {/* MoSCoW quick presets */}
+                  <div className="flex flex-wrap items-center gap-1 pt-1 border-t border-white/[0.04]">
+                    <span className="text-[10px] text-slate-500 font-mono">MoSCoW:</span>
+                    {(['Must Have', 'Should Have', 'Could Have', "Won't Have"] as const).map(tag => (
+                      <button
+                        key={tag}
+                        type="button"
+                        onClick={() => setNewCardLabel(tag)}
+                        className="px-1.5 py-0.5 rounded text-[9px] font-mono font-semibold bg-white/[0.04] hover:bg-indigo-500/20 text-slate-400 hover:text-indigo-300 transition-colors cursor-pointer"
+                      >
+                        {tag}
+                      </button>
+                    ))}
                   </div>
                 </div>
               ) : (

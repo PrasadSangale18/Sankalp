@@ -91,7 +91,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
       title: 'Cognitive Fragmentation & Tool Fatigue',
       crisis: 'Knowledge workers juggle 6 to 10 disconnected apps (Notion, Todoist, Miro, Pomodoro app, habit apps, calendar). Context switching drains up to 23 minutes per interruption (Gloria Mark, UC Irvine).',
       consequence: 'Attention residue, lost context, subscription fatigue, and broken focus loops.',
-      sankalpSolution: 'Single-Pane 6-Tier Architecture: Consolidates planning, focus, habit compounding, and knowledge into one unified browser workspace with 14 integrated offline utilities.',
+      sankalpSolution: 'Single-Pane 6-Tier Architecture: Consolidates planning, focus, habit compounding, and knowledge into one unified browser workspace with 15 integrated offline utilities.',
       scienceCitation: 'Gloria Mark (UC Irvine) on Attention Residue & Context-Switching Penalties',
       accentColor: 'indigo'
     },
@@ -101,8 +101,8 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
       title: 'The "Urgency Trap" & Reactive Firefighting',
       crisis: '82% of professionals have no structured personal prioritization system (DEVOT study). Managers spend the vast majority of their workday reacting to emails, urgent pings, and moving deadlines rather than high-leverage strategic priorities.',
       consequence: 'Strategic stagnation: High-impact work is constantly deferred for trivial tasks disguised as emergencies.',
-      sankalpSolution: 'Automated Eisenhower Action Matrix + HBS Urgency Guardrails: Caps Q1 (Do First) at 5–7 items, defending strategic Q2 (Schedule) work and offering binary Decision Duel tournament choices.',
-      scienceCitation: 'Prof. Joseph Fuller (Harvard Business School) on Managerial Urgency Bias & Dwight Eisenhower',
+      sankalpSolution: 'Automated Eisenhower Action Matrix + RICE Prioritizer + HBS Urgency Guardrails: Replaces emotional firefighting with mathematical ROI scoring ((R×I×C)/E), caps Q1 at 5–7 items, and defends strategic Q2 schedule horizons.',
+      scienceCitation: 'Prof. Joseph Fuller (Harvard Business School), Franchesca Tan (2026), & Dwight Eisenhower',
       accentColor: 'rose'
     },
     {
@@ -150,8 +150,8 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
       level: 'Layer 2',
       name: 'Cognitive & Prioritization Engine',
       tech: 'Decision Duel Tournament Algorithm, Little’s Law Flow Controls, Eisenhower Quad-Tree',
-      description: 'Embeds 12 empirical decision sciences directly into daily workflows to prevent decision fatigue and ensure strategic focus.',
-      components: ['Eisenhower 4-Quadrant Urgency vs Importance Matrix', 'Brian Tracy Eat That Frog (MIT) Automatic Classifier', 'HBS Prof. Joseph Fuller Q1 Capacity Guardrails (<7 tasks)', 'Decision Duel (Pairwise Tournament Chooser)']
+      description: 'Embeds 14 empirical decision sciences directly into daily workflows to prevent decision fatigue and ensure strategic focus.',
+      components: ['Eisenhower 4-Quadrant Matrix & RICE Scoring Engine', 'Brian Tracy Eat That Frog (MIT) Automatic Classifier', 'MoSCoW Sprint Trade-Off Engine & Ivy Lee Top 6 Sequencing', 'HBS Prof. Joseph Fuller Q1 Capacity Guardrails (<7 tasks)']
     },
     {
       level: 'Layer 3',
@@ -231,7 +231,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 className="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-[#0a0a0a] hover:bg-slate-200 dark:hover:bg-[#2a2b2a] text-slate-700 dark:text-slate-300 font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer border border-slate-200 dark:border-white/[0.08]"
               >
                 <Layers size={14} className="text-indigo-400" />
-                <span>Open Productivity Hub (14 Tools)</span>
+                <span>Open Productivity Hub (15 Tools)</span>
               </button>
             )}
           </div>
@@ -528,8 +528,8 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
               },
               {
                 step: '3. Prioritize',
-                title: '12 Science Frameworks',
-                desc: 'Eat That Frog MIT, HBS Q1 capacity limits (<7), Ivy Lee sequential 6, Little’s Law Kanban',
+                title: '14 Science Frameworks',
+                desc: 'Eat That Frog MIT, RICE Scoring, MoSCoW, ABCDE, HBS Q1 capacity limits (<7), Ivy Lee Top 6, Little’s Law Kanban',
                 color: 'bg-sky-500/10 text-sky-400 border-sky-500/30'
               },
               {

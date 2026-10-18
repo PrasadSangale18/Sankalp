@@ -251,7 +251,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               type="button"
               onClick={() => setShowPlaybook(true)}
               className="px-3 py-1.5 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 text-indigo-600 dark:text-indigo-400 text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer"
-              title="12 Science-Backed Prioritization Frameworks"
+              title={`${PRODUCTIVITY_METHODS.length} Science-Backed Prioritization Frameworks`}
             >
               <BookOpen size={13} className="text-indigo-500 dark:text-indigo-400" />
               <span>Methods & Rules ({PRODUCTIVITY_METHODS.length})</span>
@@ -262,10 +262,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 type="button"
                 onClick={() => onNavigateToUtils()}
                 className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#191a19] hover:bg-slate-200 dark:hover:bg-[#2a2b2a] border border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer"
-                title="Open full 14-tool offline Productivity Hub"
+                title="Open full 15-tool offline Productivity Hub"
               >
                 <Sparkles size={13} className="text-indigo-500 dark:text-indigo-400" />
-                <span>Hub (14 Tools)</span>
+                <span>Hub (15 Tools)</span>
               </button>
             )}
 
@@ -374,7 +374,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <span>Productivity Methods & Rules Playbook</span>
                     <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
-                      12 Science-Backed Frameworks
+                      {PRODUCTIVITY_METHODS.length} Science-Backed Frameworks
                     </span>
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -456,7 +456,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
             {/* Footer */}
             <div className="p-4 border-t border-slate-200 dark:border-[#414441] bg-slate-50/50 dark:bg-[#0a0a0a]/50 flex items-center justify-between text-xs text-slate-400">
-              <span className="font-mono">12 Science-Backed Rules • Integrated with 14 Offline Utilities</span>
+              <span className="font-mono">{PRODUCTIVITY_METHODS.length} Science-Backed Rules • Integrated with 15 Offline Utilities</span>
               <button
                 type="button"
                 onClick={() => setShowPlaybook(false)}

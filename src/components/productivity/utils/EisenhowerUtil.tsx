@@ -24,7 +24,7 @@ interface MatrixTask {
 const QUADRANT_DEFS: { id: MatrixQuadrantId; label: string; sub: string; borderColor: string; textColor: string }[] = [
   { id: 'q1', label: 'Q1 · DO FIRST', sub: 'Urgent & Important', borderColor: 'border-red-500/70', textColor: 'text-red-400' },
   { id: 'q2', label: 'Q2 · SCHEDULE', sub: 'Not Urgent & Important', borderColor: 'border-blue-500/70', textColor: 'text-blue-400' },
-  { id: 'q3', label: 'Q3 · DELEGATE', sub: 'Urgent & Not Important', borderColor: 'border-amber-500/70', textColor: 'text-amber-400' },
+  { id: 'q3', label: 'Q3 · DELEGATE', sub: 'Urgent & Not Important', borderColor: 'border-yellow-500/70', textColor: 'text-yellow-400' },
   { id: 'q4', label: 'Q4 · ELIMINATE', sub: 'Not Urgent & Not Important', borderColor: 'border-slate-500/70', textColor: 'text-slate-400' }
 ];
 
@@ -162,7 +162,7 @@ export const EisenhowerUtil: React.FC = () => {
               className="p-1.5 rounded-lg hover:bg-slate-800 hover:text-slate-200 transition-colors"
               title="Star tool"
             >
-              <Star size={18} className={isStarred ? 'fill-amber-400 text-amber-400' : ''} />
+              <Star size={18} className={isStarred ? 'fill-yellow-400 text-yellow-400' : ''} />
             </button>
           </div>
         </div>

@@ -139,4 +139,22 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(financial?.total).toBe(0);
     expect(financial?.done).toBe(0);
   });
+
+  it('calculates RICE scores objectively using (Reach * Impact * Confidence) / Effort', async () => {
+    const { calculateRiceScore } = await import('../components/productivity/utils/RiceScorerUtil');
+    
+    // Example 1: High Reach (500), Massive Impact (3.0), Medium Confidence (0.8), Effort (2.0)
+    // (500 * 3.0 * 0.8) / 2.0 = 1200 / 2.0 = 600
+    const score1 = calculateRiceScore(500, 3.0, 0.8, 2.0);
+    expect(score1).toBe(600);
+
+    // Example 2: Low Reach (20), Low Impact (0.5), High Confidence (1.0), Effort (1.0)
+    // (20 * 0.5 * 1.0) / 1.0 = 10
+    const score2 = calculateRiceScore(20, 0.5, 1.0, 1.0);
+    expect(score2).toBe(10);
+
+    // Boundary case: Effort clamped to minimum 0.25 to prevent division by zero
+    const scoreSafe = calculateRiceScore(100, 2.0, 1.0, 0);
+    expect(scoreSafe).toBe(800);
+  });
 });

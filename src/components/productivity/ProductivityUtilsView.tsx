@@ -28,11 +28,12 @@ import {
   AlertCircle,
   X,
   Zap,
-  Activity
+  Activity,
+  Calculator
 } from 'lucide-react';
 import { useStore } from '../../store';
 
-// Import all 14 core utilities
+// Import all 15 core utilities
 import { DailyJournalUtil } from './utils/DailyJournalUtil';
 import { DailyPlannerUtil } from './utils/DailyPlannerUtil';
 import { EisenhowerUtil } from './utils/EisenhowerUtil';
@@ -43,6 +44,7 @@ import { InfiniteWhiteboardUtil } from './utils/InfiniteWhiteboardUtil';
 import { KanbanBoardUtil } from './utils/KanbanBoardUtil';
 import { NoteTakingTemplateUtil } from './utils/NoteTakingTemplateUtil';
 import { PomodoroUtil } from './utils/PomodoroUtil';
+import { RiceScorerUtil } from './utils/RiceScorerUtil';
 import { SignaturePadUtil } from './utils/SignaturePadUtil';
 import { StickyNotesUtil } from './utils/StickyNotesUtil';
 import { TimeTrackerUtil } from './utils/TimeTrackerUtil';
@@ -66,6 +68,7 @@ export type UtilityId =
   | 'kanban-board'
   | 'note-taking-template'
   | 'pomodoro'
+  | 'rice-scorer'
   | 'signature-pad'
   | 'sticky-notes'
   | 'time-tracker'
@@ -82,15 +85,24 @@ export interface UtilityMeta {
 }
 
 export const UTILITIES_REGISTRY: UtilityMeta[] = [
-  // 1. TASKS & PLANNING (4 tools)
+  // 1. TASKS & PLANNING (5 tools)
   {
     id: 'todo-list',
     name: 'TODO List',
     category: 'Tasks & Planning',
-    description: 'A persistent browser task manager with drag-and-drop reordering, inline editing, and active/completed filtering.',
+    description: 'A persistent browser task manager with ABCDE consequence ranking, Ivy Lee Top 6 sequencing, and drag-and-drop reordering.',
     icon: ListTodo,
     component: TodoListUtil,
     keywords: ['todo', 'checklist', 'tasks', 'priorities', 'reorder', 'complete', '1-3-5', 'ivy lee', 'abcde']
+  },
+  {
+    id: 'rice-scorer',
+    name: 'RICE Prioritizer',
+    category: 'Tasks & Planning',
+    description: 'Mathematically score and rank competing tasks by Reach, Impact, Confidence, and Effort to eliminate urgency bias.',
+    icon: Calculator,
+    component: RiceScorerUtil,
+    keywords: ['rice', 'score', 'prioritize', 'reach', 'impact', 'confidence', 'effort', 'roi', 'leaderboard', 'franchesca tan']
   },
   {
     id: 'daily-planner',
@@ -105,10 +117,10 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     id: 'kanban-board',
     name: 'Kanban Board',
     category: 'Tasks & Planning',
-    description: 'Visual workflow management with drag-and-drop task cards across To Do, In Progress, and Done columns.',
+    description: 'Visual workflow management with MoSCoW priority labels, drag-and-drop cards across To Do, In Progress, and Done columns.',
     icon: FolderKanban,
     component: KanbanBoardUtil,
-    keywords: ['kanban', 'columns', 'cards', 'workflow', 'pipeline', 'scrum', 'wip']
+    keywords: ['kanban', 'columns', 'cards', 'workflow', 'pipeline', 'scrum', 'wip', 'moscow']
   },
   {
     id: 'eisenhower-matrix',
@@ -359,6 +371,26 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     targetUtilId: 'daily-journal',
     targetUtilName: 'Daily Journal',
     badgeColor: 'bg-sky-500/10 text-sky-400 border-sky-500/30'
+  },
+  {
+    id: 'rice-scoring',
+    name: 'RICE Scoring Model',
+    tagline: 'Prioritize competing ideas by calculated ROI (Reach × Impact × Confidence ÷ Effort).',
+    origin: 'Franchesca Tan / Intercom',
+    rule: 'Never greenlight a major task or feature without calculating its RICE score against existing backlog.',
+    targetUtilId: 'rice-scorer',
+    targetUtilName: 'RICE Prioritizer',
+    badgeColor: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30'
+  },
+  {
+    id: 'moscow-method',
+    name: 'MoSCoW Prioritization',
+    tagline: 'Divide sprint scope into Must have, Should have, Could have, Won\'t have.',
+    origin: 'Dai Clegg / Agile DSDM Consortium',
+    rule: 'Must-Haves cannot exceed 60% of capacity; explicitly prune Won\'t-Haves to protect focus.',
+    targetUtilId: 'kanban-board',
+    targetUtilName: 'Kanban Board',
+    badgeColor: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
   }
 ];
 
@@ -926,11 +958,11 @@ export const ProductivityUtilsView: React.FC<{
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                   <span>Productivity Methods & Rules Playbook</span>
                   <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30">
-                    12 Frameworks
+                    {PRODUCTIVITY_METHODS.length} Frameworks
                   </span>
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 font-medium">
-                  Cognitive science & management frameworks (Eat The Frog, Eisenhower, 1-3-5, Pomodoro, Flowtime, Ivy Lee, Kanban, HBS Double-Loop) paired with our 14 offline utilities.
+                  Cognitive science & management frameworks (Eat The Frog, RICE Scoring, MoSCoW, Eisenhower, ABCDE, Ivy Lee, Pomodoro, Flowtime, Kanban, HBS Double-Loop) paired with our {UTILITIES_REGISTRY.length} offline utilities.
                 </p>
               </div>
             </div>
@@ -940,7 +972,7 @@ export const ProductivityUtilsView: React.FC<{
               className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0 shadow-sm"
             >
               <Sparkles size={14} />
-              <span>Browse 12 Methods</span>
+              <span>Browse {PRODUCTIVITY_METHODS.length} Methods</span>
             </button>
           </div>
 
@@ -1281,7 +1313,7 @@ export const ProductivityUtilsView: React.FC<{
                   <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <span>Productivity Methods & Rules Playbook</span>
                     <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-500/10 text-indigo-500 dark:text-indigo-400 border border-indigo-500/20">
-                      12 Science-Backed Frameworks
+                      {PRODUCTIVITY_METHODS.length} Science-Backed Frameworks
                     </span>
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -1359,7 +1391,7 @@ export const ProductivityUtilsView: React.FC<{
 
             {/* Footer */}
             <div className="p-4 border-t border-slate-200 dark:border-[#414441] bg-slate-50/50 dark:bg-[#0a0a0a]/50 flex items-center justify-between text-xs text-slate-400">
-              <span className="font-mono">12 Science-Backed Rules • Integrated with 14 Offline Utilities</span>
+              <span className="font-mono">{PRODUCTIVITY_METHODS.length} Science-Backed Rules • Integrated with {UTILITIES_REGISTRY.length} Offline Utilities</span>
               <button
                 type="button"
                 onClick={() => setIsPlaybookOpen(false)}

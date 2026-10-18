@@ -106,7 +106,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         { id: 'tasks', name: 'Tasks & Matrix', icon: CheckSquare, count: pendingCount > 0 ? pendingCount : undefined },
         { id: 'calendar', name: 'Calendar & Schedule', icon: Calendar },
         { id: 'focus', name: 'Focus Timer', icon: Clock },
-        { id: 'utils', name: 'Productivity Hub', icon: Wrench, badge: '14' }
+        { id: 'utils', name: 'Productivity Hub', icon: Wrench, badge: '15' }
       ]
     },
     {

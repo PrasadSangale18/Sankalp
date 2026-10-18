@@ -10,12 +10,16 @@ import {
   Minimize2, 
   Bookmark, 
   Star, 
+  Award
 } from 'lucide-react';
+
+export type AbcdePriority = 'A' | 'B' | 'C' | 'D' | 'E';
 
 export interface TodoItem {
   id: string;
   title: string;
   isCompleted: boolean;
+  priority?: AbcdePriority;
   createdAt: number;
 }
 
@@ -33,6 +37,7 @@ export const TodoListUtil: React.FC = () => {
             id: t.id || `todo-${idx}`,
             title: typeof t.title === 'string' ? t.title : '',
             isCompleted: !!t.isCompleted,
+            priority: (t.priority && ['A', 'B', 'C', 'D', 'E'].includes(t.priority)) ? t.priority : 'A',
             createdAt: t.createdAt || Date.now()
           }));
         }
@@ -44,7 +49,8 @@ export const TodoListUtil: React.FC = () => {
   });
 
   const [inputTitle, setInputTitle] = useState('');
-  const [filter, setFilter] = useState<'all' | 'active' | 'completed'>('all');
+  const [inputPriority, setInputPriority] = useState<AbcdePriority>('A');
+  const [filter, setFilter] = useState<'all' | 'active' | 'completed' | 'abcde'>('all');
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editTitle, setEditTitle] = useState('');
 
@@ -64,6 +70,16 @@ export const TodoListUtil: React.FC = () => {
     }
   };
 
+  const cyclePriority = (id: string) => {
+    const order: AbcdePriority[] = ['A', 'B', 'C', 'D', 'E'];
+    saveTodos(todos.map(t => {
+      if (t.id !== id) return t;
+      const current = t.priority || 'A';
+      const nextIndex = (order.indexOf(current) + 1) % order.length;
+      return { ...t, priority: order[nextIndex] };
+    }));
+  };
+
   const handleAdd = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     if (!inputTitle.trim()) return;
@@ -71,6 +87,7 @@ export const TodoListUtil: React.FC = () => {
       id: Date.now().toString() + Math.random().toString(36).substring(2, 5),
       title: inputTitle.trim(),
       isCompleted: false,
+      priority: inputPriority,
       createdAt: Date.now()
     };
     saveTodos([...todos, newTodo]);
@@ -128,12 +145,32 @@ export const TodoListUtil: React.FC = () => {
 
 
   const filteredTodos = useMemo(() => {
-    return todos.filter(t => {
-      if (filter === 'active') return !t.isCompleted;
-      if (filter === 'completed') return t.isCompleted;
-      return true;
-    });
+    if (filter === 'active') return todos.filter(t => !t.isCompleted);
+    if (filter === 'completed') return todos.filter(t => t.isCompleted);
+    if (filter === 'abcde') {
+      const priorityOrder: Record<string, number> = { A: 1, B: 2, C: 3, D: 4, E: 5 };
+      return [...todos].sort((a, b) => {
+        if (a.isCompleted !== b.isCompleted) return a.isCompleted ? 1 : -1;
+        const pa = priorityOrder[a.priority || 'A'] || 99;
+        const pb = priorityOrder[b.priority || 'A'] || 99;
+        return pa - pb;
+      });
+    }
+    return todos;
   }, [todos, filter]);
+
+  const activeTodosCount = useMemo(() => todos.filter(t => !t.isCompleted).length, [todos]);
+
+  const getPriorityBadgeClass = (priority?: AbcdePriority) => {
+    switch (priority) {
+      case 'A': return 'bg-rose-500/20 text-rose-400 border-rose-500/30';
+      case 'B': return 'bg-indigo-500/20 text-indigo-400 border-indigo-500/30';
+      case 'C': return 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30';
+      case 'D': return 'bg-purple-500/20 text-purple-400 border-purple-500/30';
+      case 'E': return 'bg-slate-500/20 text-slate-400 border-slate-500/30';
+      default: return 'bg-rose-500/20 text-rose-400 border-rose-500/30';
+    }
+  };
 
   return (
     <div className={`w-full max-w-4xl mx-auto space-y-6 text-slate-100 ${
@@ -184,7 +221,7 @@ export const TodoListUtil: React.FC = () => {
               type="button"
               onClick={() => setIsStarred(!isStarred)}
               className={`p-1.5 rounded-lg hover:bg-[#1E2530] transition-colors cursor-pointer ${
-                isStarred ? 'text-amber-400' : 'hover:text-slate-200'
+                isStarred ? 'text-yellow-400' : 'hover:text-slate-200'
               }`}
               title="Star"
             >
@@ -193,44 +230,97 @@ export const TodoListUtil: React.FC = () => {
           </div>
         </div>
 
-      {/* ADD TASK INPUT ROW */}
-      <form onSubmit={handleAdd} className="flex items-center gap-2">
-        <input
-          type="text"
-          value={inputTitle}
-          onChange={(e) => setInputTitle(e.target.value)}
-          placeholder="Add a new task..."
-          className="flex-1 bg-[#141A22] border border-[#414441] rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-slate-500 transition-colors font-sans"
-        />
-        <button
-          type="submit"
-          disabled={!inputTitle.trim()}
-          className="px-4 py-2.5 rounded-lg bg-[#323D4D] hover:bg-[#3D4B5D] disabled:opacity-40 text-slate-100 font-medium text-xs sm:text-sm flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 shadow-sm"
-        >
-          <Plus size={15} />
-          <span>Add</span>
-        </button>
+      {/* IVY LEE PROTOCOL BANNER */}
+      <div className="p-3.5 rounded-xl bg-slate-900/60 border border-[#414441] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div className="flex items-center gap-2">
+          <Award size={16} className="text-indigo-400 shrink-0" />
+          <span className="text-xs font-semibold text-slate-300">
+            Ivy Lee Protocol: Execute Task #1 fully before looking at #2. Daily limit: strictly 6 tasks.
+          </span>
+        </div>
+        <div className="flex items-center gap-1.5 font-mono text-[11px] shrink-0 self-start sm:self-auto">
+          <span className="text-slate-400">Daily Active Capacity:</span>
+          <span className={`font-bold px-2 py-0.5 rounded ${
+            activeTodosCount <= 6 ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400'
+          }`}>
+            {activeTodosCount} / 6 {activeTodosCount <= 6 ? '(Balanced)' : '(Overloaded)'}
+          </span>
+        </div>
+      </div>
+
+      {/* ADD TASK INPUT ROW WITH ABCDE SELECTOR */}
+      <form onSubmit={handleAdd} className="p-3 rounded-xl bg-[#141A22] border border-[#414441] space-y-2.5">
+        <div className="flex items-center gap-2">
+          <input
+            type="text"
+            value={inputTitle}
+            onChange={(e) => setInputTitle(e.target.value)}
+            placeholder="Add a new task (e.g. Prepare executive review)..."
+            className="flex-1 bg-[#0a0a0a] border border-[#414441] rounded-lg px-3.5 py-2 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors font-sans"
+          />
+          <button
+            type="submit"
+            disabled={!inputTitle.trim()}
+            className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white font-medium text-xs sm:text-sm flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 shadow-sm"
+          >
+            <Plus size={15} />
+            <span>Add Task</span>
+          </button>
+        </div>
+
+        {/* ABCDE Priority Selector Bar */}
+        <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-white/[0.04]">
+          <span className="text-[10px] text-slate-400 font-mono font-semibold uppercase tracking-wider mr-1">
+            ABCDE Priority:
+          </span>
+          {([
+            { id: 'A', label: 'A · Must Do', desc: 'Critical consequence' },
+            { id: 'B', label: 'B · Should Do', desc: 'Mild consequence' },
+            { id: 'C', label: 'C · Nice To Do', desc: 'No consequence' },
+            { id: 'D', label: 'D · Delegate', desc: 'Hand off' },
+            { id: 'E', label: 'E · Eliminate', desc: 'Prune / Drop' },
+          ] as const).map(item => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setInputPriority(item.id)}
+              className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold transition-all cursor-pointer border ${
+                inputPriority === item.id
+                  ? getPriorityBadgeClass(item.id) + ' ring-1 ring-white/20'
+                  : 'bg-white/[0.03] text-slate-400 border-transparent hover:text-slate-200'
+              }`}
+              title={item.desc}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
       </form>
 
       {/* FILTER TABS & STATUS ROW */}
-      <div className="flex items-center justify-between gap-4">
-        {/* Tabs: All, Active, Completed */}
-        <div className="flex items-center gap-1.5">
-          {(['all', 'active', 'completed'] as const).map((mode) => {
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        {/* Tabs: All, Active, Completed, ABCDE Ranked */}
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+          {(['all', 'active', 'completed', 'abcde'] as const).map((mode) => {
             const isActive = filter === mode;
-            const label = mode.charAt(0).toUpperCase() + mode.slice(1);
+            const labels = {
+              all: 'All Tasks',
+              active: 'Active',
+              completed: 'Completed',
+              abcde: 'ABCDE Ranked'
+            };
             return (
               <button
                 key={mode}
                 type="button"
                 onClick={() => setFilter(mode)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors whitespace-nowrap ${
                   isActive
-                    ? 'bg-[#E2E8F0] text-slate-900 font-semibold shadow-xs'
-                    : 'bg-[#2a2b2a] border border-[#414441] text-slate-300 hover:bg-[#414441]'
+                    ? 'bg-indigo-600 text-white font-semibold shadow-xs'
+                    : 'bg-[#191a19] border border-[#414441] text-slate-300 hover:bg-[#2a2b2a]'
                 }`}
               >
-                {label}
+                {labels[mode]}
               </button>
             );
           })}
@@ -267,7 +357,7 @@ export const TodoListUtil: React.FC = () => {
                 onDragOver={(e) => handleDragOver(e, idx)}
                 onDragEnd={handleDragEnd}
                 className={`p-3 rounded-lg bg-[#141A22] border border-[#414441] flex items-center justify-between gap-3 text-xs sm:text-sm transition-all group ${
-                  draggedIndex === idx ? 'opacity-50 ring-1 ring-blue-500' : 'hover:border-[#414441]'
+                  draggedIndex === idx ? 'opacity-50 ring-1 ring-indigo-500' : 'hover:border-slate-500'
                 }`}
               >
                 {/* Drag Handle & Checkbox & Title */}
@@ -279,12 +369,28 @@ export const TodoListUtil: React.FC = () => {
                     <GripVertical size={14} />
                   </div>
 
+                  {/* Ivy Lee Sequence Pill (for top 6 active tasks) */}
+                  {!todo.isCompleted && (
+                    <span 
+                      className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold shrink-0 border ${
+                        idx === 0 
+                          ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' 
+                          : idx < 6
+                          ? 'bg-indigo-500/20 text-indigo-400 border-indigo-500/30'
+                          : 'bg-slate-800 text-slate-500 border-slate-700'
+                      }`}
+                      title={idx === 0 ? 'Ivy Lee Focus #1 (Execute First)' : `Ivy Lee #${idx + 1}`}
+                    >
+                      #{idx + 1}
+                    </span>
+                  )}
+
                   <button
                     type="button"
                     onClick={() => toggleComplete(todo.id)}
                     className={`w-4 h-4 rounded border flex items-center justify-center transition-all cursor-pointer shrink-0 ${
                       todo.isCompleted
-                        ? 'bg-blue-600 border-blue-600 text-white'
+                        ? 'bg-indigo-600 border-indigo-600 text-white'
                         : 'border-slate-600 hover:border-slate-400 bg-transparent'
                     }`}
                     title={todo.isCompleted ? 'Mark incomplete' : 'Mark complete'}
@@ -303,7 +409,7 @@ export const TodoListUtil: React.FC = () => {
                         if (e.key === 'Escape') cancelEdit();
                       }}
                       autoFocus
-                      className="flex-1 bg-[#1A222D] px-2.5 py-1 rounded border border-blue-500 outline-none text-xs sm:text-sm text-white"
+                      className="flex-1 bg-[#1A222D] px-2.5 py-1 rounded border border-indigo-500 outline-none text-xs sm:text-sm text-white"
                     />
                   ) : (
                     <span 
@@ -320,12 +426,21 @@ export const TodoListUtil: React.FC = () => {
                   )}
                 </div>
 
-                {/* Delete button */}
-                <div className="flex items-center gap-1 shrink-0 opacity-0 group-hover:opacity-100 transition-opacity">
+                {/* Priority Badge & Delete button */}
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => cyclePriority(todo.id)}
+                    className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold cursor-pointer transition-all border ${getPriorityBadgeClass(todo.priority)}`}
+                    title={`ABCDE Priority: ${todo.priority || 'A'} (Click to cycle)`}
+                  >
+                    {todo.priority || 'A'}
+                  </button>
+
                   <button
                     type="button"
                     onClick={() => handleDelete(todo.id)}
-                    className="p-1 rounded text-slate-500 hover:text-rose-400 hover:bg-slate-800 transition-colors cursor-pointer"
+                    className="p-1 rounded text-slate-500 hover:text-rose-400 hover:bg-slate-800 transition-colors cursor-pointer opacity-0 group-hover:opacity-100"
                     title="Delete task"
                   >
                     <Trash2 size={13} />
