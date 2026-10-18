@@ -11,19 +11,10 @@ import {
   Flame, 
   Sparkles, 
   FolderKanban, 
-  DollarSign, 
   FileText, 
-  Scale, 
-  Shuffle, 
-  FileEdit, 
   PenTool, 
   StickyNote, 
-  FormInput, 
-  Calculator, 
   ListTodo, 
-  Keyboard, 
-  Gauge, 
-  Presentation,
   ChevronRight,
   BookOpen,
   Star,
@@ -31,7 +22,6 @@ import {
   History,
   Layers,
   ArrowUpDown,
-  Type,
   Plus,
   CheckCircle2,
   Circle,
@@ -42,7 +32,7 @@ import {
 } from 'lucide-react';
 import { useStore } from '../../store';
 
-// Import all utilities
+// Import all 14 core utilities
 import { DailyJournalUtil } from './utils/DailyJournalUtil';
 import { DailyPlannerUtil } from './utils/DailyPlannerUtil';
 import { EisenhowerUtil } from './utils/EisenhowerUtil';
@@ -51,24 +41,12 @@ import { GoalTrackerUtil } from './utils/GoalTrackerUtil';
 import { HabitTrackerUtil } from './utils/HabitTrackerUtil';
 import { InfiniteWhiteboardUtil } from './utils/InfiniteWhiteboardUtil';
 import { KanbanBoardUtil } from './utils/KanbanBoardUtil';
-import { MeetingCostUtil } from './utils/MeetingCostUtil';
-import { MeetingNotesUtil } from './utils/MeetingNotesUtil';
 import { NoteTakingTemplateUtil } from './utils/NoteTakingTemplateUtil';
 import { PomodoroUtil } from './utils/PomodoroUtil';
-import { PowerPointGenUtil } from './utils/PowerPointGenUtil';
-import { ProsConsUtil } from './utils/ProsConsUtil';
-import { RandomDecisionUtil } from './utils/RandomDecisionUtil';
-import { ReadingTimeUtil } from './utils/ReadingTimeUtil';
-import { ScratchpadUtil } from './utils/ScratchpadUtil';
 import { SignaturePadUtil } from './utils/SignaturePadUtil';
 import { StickyNotesUtil } from './utils/StickyNotesUtil';
-import { SurveyBuilderUtil } from './utils/SurveyBuilderUtil';
-import { TaskEstimatorUtil } from './utils/TaskEstimatorUtil';
 import { TimeTrackerUtil } from './utils/TimeTrackerUtil';
 import { TodoListUtil } from './utils/TodoListUtil';
-import { TypingSpeedUtil } from './utils/TypingSpeedUtil';
-import { WpmEstimatorUtil } from './utils/WpmEstimatorUtil';
-import { WordCounterUtil } from './utils/WordCounterUtil';
 
 export type UtilityCategory = 
   | 'Tasks and Projects' 
@@ -76,38 +54,23 @@ export type UtilityCategory =
   | 'Focus and Time Management' 
   | 'Goals and Habits' 
   | 'Notes and Journaling' 
-  | 'Decision-Making' 
-  | 'Creative and Visual Tools'
-  | 'Calculators and Utilities'
-  | 'Skill Development';
+  | 'Creative and Visual Tools';
 
 export type UtilityId =
-  | 'todo-list'
-  | 'kanban-board'
-  | 'task-estimator'
-  | 'pomodoro'
-  | 'focus-timer'
-  | 'time-tracker'
-  | 'daily-planner'
-  | 'goal-tracker'
-  | 'eisenhower-matrix'
   | 'daily-journal'
-  | 'scratchpad'
-  | 'sticky-notes'
-  | 'meeting-notes'
-  | 'infinite-whiteboard'
-  | 'note-taking-template'
+  | 'daily-planner'
+  | 'eisenhower-matrix'
+  | 'focus-timer'
+  | 'goal-tracker'
   | 'habit-tracker'
-  | 'pros-cons'
-  | 'random-decision'
-  | 'reading-time'
-  | 'typing-speed'
-  | 'wpm-estimator'
-  | 'meeting-cost'
+  | 'infinite-whiteboard'
+  | 'kanban-board'
+  | 'note-taking-template'
+  | 'pomodoro'
   | 'signature-pad'
-  | 'survey-builder'
-  | 'powerpoint-generator'
-  | 'word-counter';
+  | 'sticky-notes'
+  | 'time-tracker'
+  | 'todo-list';
 
 export interface UtilityMeta {
   id: UtilityId;
@@ -123,7 +86,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
   // 1. TASKS AND PROJECTS
   {
     id: 'todo-list',
-    name: 'Todo List',
+    name: 'TODO List',
     category: 'Tasks and Projects',
     description: 'A persistent browser task manager with drag-and-drop reordering, inline editing, and active/completed filtering.',
     icon: ListTodo,
@@ -138,15 +101,6 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     icon: FolderKanban,
     component: KanbanBoardUtil,
     keywords: ['kanban', 'columns', 'cards', 'workflow', 'pipeline', 'scrum']
-  },
-  {
-    id: 'task-estimator',
-    name: 'Task Estimator',
-    category: 'Tasks and Projects',
-    description: 'Estimate durations with optimistic, likely, and pessimistic values using PERT calculation and buffer forecasting.',
-    icon: Calculator,
-    component: TaskEstimatorUtil,
-    keywords: ['pert', 'estimates', 'three point', 'standard deviation', 'buffer', 'planning']
   },
 
   // 2. PLANNING AND PRIORITIZATION
@@ -229,15 +183,6 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     keywords: ['journal', 'markdown', 'search', 'backup', 'reflections', 'diary']
   },
   {
-    id: 'scratchpad',
-    name: 'Scratchpad',
-    category: 'Notes and Journaling',
-    description: 'Instant scratchpad with word/character counts, live Markdown preview, and one-click TXT/MD export.',
-    icon: FileEdit,
-    component: ScratchpadUtil,
-    keywords: ['scratchpad', 'notes', 'word count', 'autosave', 'buffer', 'draft']
-  },
-  {
     id: 'sticky-notes',
     name: 'Sticky Notes',
     category: 'Notes and Journaling',
@@ -245,15 +190,6 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     icon: StickyNote,
     component: StickyNotesUtil,
     keywords: ['postit', 'board', 'cards', 'colored', 'freeform', 'canvas']
-  },
-  {
-    id: 'meeting-notes',
-    name: 'Meeting Notes Template',
-    category: 'Notes and Journaling',
-    description: 'Capture structured meeting minutes: title, attendees, agenda, decisions, and action items with Markdown export.',
-    icon: FileText,
-    component: MeetingNotesUtil,
-    keywords: ['minutes', 'attendees', 'action items', 'agenda', 'summary']
   },
   {
     id: 'note-taking-template',
@@ -265,27 +201,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     keywords: ['notes', 'cornell', 'outline', 'mind map', 'charting', 'class', 'markdown']
   },
 
-  // 6. DECISION-MAKING
-  {
-    id: 'pros-cons',
-    name: 'Pros and Cons List',
-    category: 'Decision-Making',
-    description: 'Evaluate tough choices with weighted scoring, net score verdict recommendation, and decision comparison.',
-    icon: Scale,
-    component: ProsConsUtil,
-    keywords: ['decisions', 'weighted', 'tradeoffs', 'verdict', 'scoring', 'dilemma']
-  },
-  {
-    id: 'random-decision',
-    name: 'Random Decision',
-    category: 'Decision-Making',
-    description: 'Resolve deadlocks and make fair choices with animated random selection and decision history logs.',
-    icon: Shuffle,
-    component: RandomDecisionUtil,
-    keywords: ['randomizer', 'coin flip', 'dice', 'deadlock', 'pick', 'wheel']
-  },
-
-  // 7. CREATIVE AND VISUAL TOOLS
+  // 6. CREATIVE AND VISUAL TOOLS
   {
     id: 'infinite-whiteboard',
     name: 'Infinite Whiteboard',
@@ -296,80 +212,13 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     keywords: ['whiteboard', 'sketch', 'diagrams', 'shapes', 'arrows', 'excalidraw']
   },
   {
-    id: 'powerpoint-generator',
-    name: 'PowerPoint Generator',
-    category: 'Creative and Visual Tools',
-    description: 'Create presentation slides with titles, bullet points, images, and download a valid 16:9 .pptx file in-browser.',
-    icon: Presentation,
-    component: PowerPointGenUtil,
-    keywords: ['powerpoint', 'slides', 'deck', 'presentation', '16:9', 'pptx']
-  },
-
-  // 8. CALCULATORS AND UTILITIES
-  {
-    id: 'reading-time',
-    name: 'Reading Time Calculator',
-    category: 'Calculators and Utilities',
-    description: 'Estimate reading, speaking, and keynote presentation time with adjustable reading speeds and word count breakdown.',
-    icon: Clock,
-    component: ReadingTimeUtil,
-    keywords: ['reading speed', 'wpm', 'keynote', 'speech duration', 'words', 'presentation']
-  },
-  {
-    id: 'meeting-cost',
-    name: 'Meeting Cost Calculator',
-    category: 'Calculators and Utilities',
-    description: 'Calculate live burn rate of meetings based on attendees, hourly rates, and real-time elapsed duration.',
-    icon: DollarSign,
-    component: MeetingCostUtil,
-    keywords: ['meetings', 'burn rate', 'hourly rate', 'currency', 'calculator', 'cost']
-  },
-  {
     id: 'signature-pad',
     name: 'Signature Pad',
-    category: 'Calculators and Utilities',
+    category: 'Creative and Visual Tools',
     description: 'Draw handwritten signatures with natural-feeling ink smoothing, transparent checkerboard, edge trimming, and PNG export.',
     icon: PenTool,
     component: SignaturePadUtil,
     keywords: ['signature', 'drawing', 'canvas', 'png', 'contracts', 'transparent']
-  },
-  {
-    id: 'survey-builder',
-    name: 'Survey Builder',
-    category: 'Calculators and Utilities',
-    description: 'Build custom forms and surveys with multiple question types, required fields, and live interactive preview.',
-    icon: FormInput,
-    component: SurveyBuilderUtil,
-    keywords: ['forms', 'surveys', 'questions', 'rating', 'feedback', 'builder']
-  },
-  {
-    id: 'word-counter',
-    name: 'Word Counter & Text Formatter',
-    category: 'Calculators and Utilities',
-    description: 'Real-time word, character, sentence, and paragraph counts with letter-case conversions and whitespace cleanup.',
-    icon: Type,
-    component: WordCounterUtil,
-    keywords: ['word counter', 'character count', 'formatter', 'case converter', 'cleanup', 'uppercase']
-  },
-
-  // 9. SKILL DEVELOPMENT
-  {
-    id: 'typing-speed',
-    name: 'Typing Speed Test',
-    category: 'Skill Development',
-    description: 'Test typing speed and keystroke accuracy with 30s, 60s, and 120s timer modes and instant benchmark metrics.',
-    icon: Keyboard,
-    component: TypingSpeedUtil,
-    keywords: ['typing', 'speed', 'test', '30s', '60s', 'wpm', 'keystrokes']
-  },
-  {
-    id: 'wpm-estimator',
-    name: 'Words Per Minute Estimator',
-    category: 'Skill Development',
-    description: 'Benchmark your net typing speed, raw WPM, and error rate across customizable practice passages.',
-    icon: Gauge,
-    component: WpmEstimatorUtil,
-    keywords: ['wpm', 'accuracy', 'passages', 'benchmark', 'keystrokes', 'words per minute']
   }
 ];
 
@@ -380,10 +229,7 @@ export const CATEGORIES: (UtilityCategory | 'All')[] = [
   'Focus and Time Management',
   'Goals and Habits',
   'Notes and Journaling',
-  'Decision-Making',
-  'Creative and Visual Tools',
-  'Calculators and Utilities',
-  'Skill Development'
+  'Creative and Visual Tools'
 ];
 
 const FAVORITES_STORAGE_KEY = 'sankalp_productivity_favorites';
