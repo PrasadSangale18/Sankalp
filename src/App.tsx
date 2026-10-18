@@ -499,6 +499,14 @@ export default function App() {
                     isMobile={isMobile} 
                     onAddTaskClick={(q) => { setEditingTask(undefined); setCaptureTarget('quadrant'); setNewTaskQuadrant(q); setShowTaskModal(true); }}
                     onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }}
+                    onNavigateToUtils={(utilId) => {
+                      if (utilId && typeof window !== 'undefined') {
+                        const url = new URL(window.location.href);
+                        url.searchParams.set('util', utilId);
+                        window.history.pushState({}, '', url.toString());
+                      }
+                      setActiveSection('utils');
+                    }}
                   />
                 </motion.div>
               )}
