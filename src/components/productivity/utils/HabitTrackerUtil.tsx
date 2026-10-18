@@ -1,55 +1,115 @@
-import React, { useState } from 'react';
-import { Plus, Flame, Check, Trash2, Target } from 'lucide-react';
+import React, { useState, useMemo } from 'react';
+import { 
+  CheckCircle2, 
+  Columns2, 
+  Maximize2, 
+  Minimize2, 
+  Bookmark, 
+  Star, 
+  Check, 
+  ChevronLeft, 
+  ChevronRight, 
+  Flame, 
+  Edit2, 
+  Trash2, 
+  Info, 
+  Code2 
+} from 'lucide-react';
 
-interface HabitItem {
+export interface HabitItem {
   id: string;
   name: string;
-  category: string;
   completedDates: string[]; // YYYY-MM-DD
   createdAt: number;
 }
 
-const DEFAULT_HABITS: HabitItem[] = [
-  { id: '1', name: 'Morning Deep Meditation & Breathwork', category: 'Spiritual', completedDates: [], createdAt: Date.now() },
-  { id: '2', name: '45-Min Zone 2 Cardio / Strength', category: 'Physical', completedDates: [], createdAt: Date.now() },
-  { id: '3', name: 'Zero Distraction 90-Min Coding Block', category: 'Mental', completedDates: [], createdAt: Date.now() },
-  { id: '4', name: 'Daily Family & Partner Connection', category: 'Relational', completedDates: [], createdAt: Date.now() }
-];
+type ViewMode = 'week' | 'month';
+
+// Helper to format Date to YYYY-MM-DD using local time
+const formatDateStr = (d: Date): string => {
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
 
 export const HabitTrackerUtil: React.FC = () => {
   const [habits, setHabits] = useState<HabitItem[]>(() => {
     try {
       const saved = localStorage.getItem('sankalp_util_habits');
-      return saved ? JSON.parse(saved) : DEFAULT_HABITS;
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          return parsed.map((h: any) => ({
+            id: h.id || Date.now().toString() + Math.random(),
+            name: h.name || '',
+            completedDates: Array.isArray(h.completedDates) ? h.completedDates : [],
+            createdAt: h.createdAt || Date.now()
+          }));
+        }
+      }
+      return [];
     } catch {
-      return DEFAULT_HABITS;
+      return [];
     }
   });
 
-  const [newHabitName, setNewHabitName] = useState('');
-  const [newHabitCategory, setNewHabitCategory] = useState('Mental');
-  const [viewDays, setViewDays] = useState<7 | 14 | 30>(7);
+  const [inputHabitName, setInputHabitName] = useState('');
+  const [viewMode, setViewMode] = useState<ViewMode>('week');
+  const [anchorDate, setAnchorDate] = useState<Date>(() => new Date());
 
-  // Generate date list for view
-  const dates = React.useMemo(() => {
-    const list: { dateStr: string; dayName: string; dayNum: number }[] = [];
-    const today = new Date();
-    for (let i = viewDays - 1; i >= 0; i--) {
-      const d = new Date();
-      d.setDate(today.getDate() - i);
-      const dateStr = d.toISOString().slice(0, 10);
-      list.push({
-        dateStr,
-        dayName: d.toLocaleDateString([], { weekday: 'narrow' }),
-        dayNum: d.getDate()
-      });
-    }
-    return list;
-  }, [viewDays]);
+  // Inline editing state
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editingName, setEditingName] = useState('');
+
+  // Top header button toggles
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isBookmarked, setIsBookmarked] = useState(false);
+  const [isStarred, setIsStarred] = useState(false);
+  const [copiedSnippet, setCopiedSnippet] = useState(false);
+
+  const todayStr = useMemo(() => formatDateStr(new Date()), []);
 
   const saveHabits = (newHabits: HabitItem[]) => {
     setHabits(newHabits);
-    localStorage.setItem('sankalp_util_habits', JSON.stringify(newHabits));
+    try {
+      localStorage.setItem('sankalp_util_habits', JSON.stringify(newHabits));
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
+  const handleAddHabit = (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    if (!inputHabitName.trim()) return;
+    const newHabit: HabitItem = {
+      id: Date.now().toString(),
+      name: inputHabitName.trim(),
+      completedDates: [],
+      createdAt: Date.now()
+    };
+    saveHabits([...habits, newHabit]);
+    setInputHabitName('');
+  };
+
+  const handleDeleteHabit = (id: string) => {
+    saveHabits(habits.filter(h => h.id !== id));
+  };
+
+  const handleStartEdit = (habit: HabitItem) => {
+    setEditingId(habit.id);
+    setEditingName(habit.name);
+  };
+
+  const handleSaveEdit = (id: string) => {
+    if (!editingName.trim()) {
+      setEditingId(null);
+      return;
+    }
+    const updated = habits.map(h => h.id === id ? { ...h, name: editingName.trim() } : h);
+    saveHabits(updated);
+    setEditingId(null);
+    setEditingName('');
   };
 
   const toggleCheck = (habitId: string, dateStr: string) => {
@@ -64,51 +124,33 @@ export const HabitTrackerUtil: React.FC = () => {
     saveHabits(updated);
   };
 
-  const handleAddHabit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newHabitName.trim()) return;
-    const newHabit: HabitItem = {
-      id: Date.now().toString(),
-      name: newHabitName.trim(),
-      category: newHabitCategory,
-      completedDates: [],
-      createdAt: Date.now()
-    };
-    saveHabits([...habits, newHabit]);
-    setNewHabitName('');
-  };
-
-  const handleDeleteHabit = (id: string) => {
-    saveHabits(habits.filter(h => h.id !== id));
-  };
-
   // Calculate current streak
   const calculateStreak = (completedDates: string[]): number => {
-    const sorted = [...completedDates].sort().reverse();
-    if (sorted.length === 0) return 0;
-    
+    if (completedDates.length === 0) return 0;
+    const completedSet = new Set(completedDates);
+    const today = new Date();
+    const tStr = formatDateStr(today);
+    const yesterday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
+    const yStr = formatDateStr(yesterday);
+
     let streak = 0;
-    const checkDate = new Date();
-    const todayStr = checkDate.toISOString().slice(0, 10);
-    
-    // If today is completed, start streak at 1
-    if (sorted.includes(todayStr)) {
+    let pointer = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+    if (completedSet.has(tStr)) {
       streak = 1;
-      checkDate.setDate(checkDate.getDate() - 1);
+      pointer.setDate(pointer.getDate() - 1);
+    } else if (completedSet.has(yStr)) {
+      streak = 1;
+      pointer.setDate(pointer.getDate() - 2);
     } else {
-      // Check if yesterday was completed
-      checkDate.setDate(checkDate.getDate() - 1);
-      const yesterdayStr = checkDate.toISOString().slice(0, 10);
-      if (!sorted.includes(yesterdayStr)) {
-        return 0;
-      }
+      return 0;
     }
 
     while (true) {
-      const dStr = checkDate.toISOString().slice(0, 10);
-      if (sorted.includes(dStr)) {
+      const dStr = formatDateStr(pointer);
+      if (completedSet.has(dStr)) {
         streak++;
-        checkDate.setDate(checkDate.getDate() - 1);
+        pointer.setDate(pointer.getDate() - 1);
       } else {
         break;
       }
@@ -116,152 +158,498 @@ export const HabitTrackerUtil: React.FC = () => {
     return streak;
   };
 
-  return (
-    <div className="w-full max-w-4xl mx-auto space-y-6">
-      {/* Header and Controls */}
-      <div className="p-6 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-          <div>
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Target className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
-              <span>Habit Streak Tracker</span>
-            </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">Daily check-off grid with streak count and momentum heatmaps</p>
-          </div>
+  // Calculate all-time longest streak for a single habit
+  const calculateBestStreak = (completedDates: string[]): number => {
+    if (completedDates.length === 0) return 0;
+    const sorted = Array.from(new Set(completedDates)).sort();
+    let maxStreak = 0;
+    let currentRun = 0;
+    let prevDate: Date | null = null;
 
-          <div className="flex items-center gap-1.5 p-1 bg-slate-100 dark:bg-[#0B0F15] rounded-xl self-start">
-            {[7, 14, 30].map(days => (
-              <button
-                key={days}
-                type="button"
-                onClick={() => setViewDays(days as any)}
-                className={`px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-                  viewDays === days
-                    ? 'bg-white dark:bg-[#1E293B] text-indigo-600 dark:text-indigo-400 shadow-xs'
-                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                }`}
-              >
-                {days} Days
-              </button>
-            ))}
+    for (const dStr of sorted) {
+      const [y, m, d] = dStr.split('-').map(Number);
+      const curDate = new Date(y, m - 1, d);
+      if (!prevDate) {
+        currentRun = 1;
+      } else {
+        const diffTime = curDate.getTime() - prevDate.getTime();
+        const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
+        if (diffDays === 1) {
+          currentRun++;
+        } else if (diffDays > 1) {
+          currentRun = 1;
+        }
+      }
+      if (currentRun > maxStreak) {
+        maxStreak = currentRun;
+      }
+      prevDate = curDate;
+    }
+    return maxStreak;
+  };
+
+  // Best streak across all habits for the stat card
+  const bestStreakAllHabits = useMemo(() => {
+    if (habits.length === 0) return 0;
+    return Math.max(...habits.map(h => calculateBestStreak(h.completedDates)));
+  }, [habits]);
+
+  // Completed today count
+  const completedTodayCount = useMemo(() => {
+    return habits.filter(h => h.completedDates.includes(todayStr)).length;
+  }, [habits, todayStr]);
+
+  // Navigation handlers
+  const handlePrev = () => {
+    if (viewMode === 'week') {
+      const d = new Date(anchorDate);
+      d.setDate(d.getDate() - 7);
+      setAnchorDate(d);
+    } else {
+      const d = new Date(anchorDate.getFullYear(), anchorDate.getMonth() - 1, 1);
+      setAnchorDate(d);
+    }
+  };
+
+  const handleNext = () => {
+    if (viewMode === 'week') {
+      const d = new Date(anchorDate);
+      d.setDate(d.getDate() + 7);
+      setAnchorDate(d);
+    } else {
+      const d = new Date(anchorDate.getFullYear(), anchorDate.getMonth() + 1, 1);
+      setAnchorDate(d);
+    }
+  };
+
+  const handleToday = () => {
+    setAnchorDate(new Date());
+  };
+
+  // Date columns generation
+  const { dateColumns, dateRangeLabel } = useMemo(() => {
+    if (viewMode === 'week') {
+      const dayOfWeek = anchorDate.getDay();
+      const diffToMon = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+      const mon = new Date(anchorDate.getFullYear(), anchorDate.getMonth(), anchorDate.getDate() + diffToMon);
+      const sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
+
+      const cols = [];
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i);
+        const dStr = formatDateStr(d);
+        cols.push({
+          dateStr: dStr,
+          dayName: d.toLocaleDateString('en-US', { weekday: 'short' }),
+          dayNum: d.getDate(),
+          isToday: dStr === todayStr
+        });
+      }
+
+      let label = '';
+      if (mon.getFullYear() === sun.getFullYear()) {
+        if (mon.getMonth() === sun.getMonth()) {
+          label = `${mon.toLocaleDateString('en-US', { month: 'short' })} ${mon.getDate()} – ${sun.getDate()}, ${mon.getFullYear()}`;
+        } else {
+          label = `${mon.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} – ${sun.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}, ${mon.getFullYear()}`;
+        }
+      } else {
+        label = `${mon.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} – ${sun.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`;
+      }
+
+      return { dateColumns: cols, dateRangeLabel: label };
+    } else {
+      const year = anchorDate.getFullYear();
+      const month = anchorDate.getMonth();
+      const lastDay = new Date(year, month + 1, 0);
+      const totalDays = lastDay.getDate();
+
+      const cols = [];
+      for (let day = 1; day <= totalDays; day++) {
+        const d = new Date(year, month, day);
+        const dStr = formatDateStr(d);
+        cols.push({
+          dateStr: dStr,
+          dayName: d.toLocaleDateString('en-US', { weekday: 'narrow' }),
+          dayNum: day,
+          isToday: dStr === todayStr
+        });
+      }
+
+      const label = anchorDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      return { dateColumns: cols, dateRangeLabel: label };
+    }
+  }, [viewMode, anchorDate, todayStr]);
+
+  const handleCopySnippet = () => {
+    const snippet = '<iframe src="https://habit-tracker.utils.com?embed=1" style="width:100%; height:640px; border:1px solid #ccc; border-radius:8px" title="Habit Tracker"></iframe>';
+    navigator.clipboard.writeText(snippet);
+    setCopiedSnippet(true);
+    setTimeout(() => setCopiedSnippet(false), 2000);
+  };
+
+  return (
+    <div className={`w-full max-w-4xl mx-auto space-y-6 ${isFullscreen ? 'fixed inset-0 z-50 bg-[#141A22] p-6 overflow-y-auto max-w-none' : ''}`}>
+      {/* HEADER SECTION */}
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+        <div className="space-y-1.5 max-w-2xl">
+          <div className="flex items-center gap-2.5">
+            <CheckCircle2 className="w-8 h-8 text-slate-300 shrink-0" strokeWidth={1.8} />
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-100">
+              Habit Tracker
+            </h1>
           </div>
+          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Track your daily habits with a visual check-off grid. Monitor streaks, switch between weekly and monthly views, and stay consistent. All data is saved in your browser.
+          </p>
         </div>
 
-        {/* Add Habit Form */}
-        <form onSubmit={handleAddHabit} className="flex flex-wrap sm:flex-nowrap items-center gap-2 mb-6">
-          <input
-            type="text"
-            value={newHabitName}
-            onChange={(e) => setNewHabitName(e.target.value)}
-            placeholder="Add new atomic habit (e.g. 10 pages reading, 2L water)..."
-            className="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-indigo-500"
-          />
-          <select
-            value={newHabitCategory}
-            onChange={(e) => setNewHabitCategory(e.target.value)}
-            className="px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08] text-xs font-semibold text-slate-700 dark:text-slate-300 outline-none"
+        {/* Top-right utility action icons */}
+        <div className="flex items-center gap-1 text-slate-400 self-end sm:self-start">
+          <button 
+            type="button"
+            className="p-1.5 hover:text-slate-200 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer"
+            title="Split view"
           >
-            <option value="Mental">Mental</option>
-            <option value="Physical">Physical</option>
-            <option value="Spiritual">Spiritual</option>
-            <option value="Financial">Financial</option>
-            <option value="Relational">Relational</option>
-          </select>
-          <button
-            type="submit"
-            disabled={!newHabitName.trim()}
-            className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors shrink-0"
-          >
-            <Plus size={14} />
-            <span>Add Habit</span>
+            <Columns2 size={16} />
           </button>
-        </form>
+          <button 
+            type="button"
+            onClick={() => setIsFullscreen(!isFullscreen)}
+            className="p-1.5 hover:text-slate-200 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer"
+            title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
+          >
+            {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+          </button>
+          <button 
+            type="button"
+            onClick={() => setIsBookmarked(!isBookmarked)}
+            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isBookmarked ? 'text-amber-400' : 'hover:text-slate-200'}`}
+            title="Bookmark"
+          >
+            <Bookmark size={16} className={isBookmarked ? 'fill-amber-400' : ''} />
+          </button>
+          <button 
+            type="button"
+            onClick={() => setIsStarred(!isStarred)}
+            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isStarred ? 'text-amber-400' : 'hover:text-slate-200'}`}
+            title="Star"
+          >
+            <Star size={16} className={isStarred ? 'fill-amber-400' : ''} />
+          </button>
+        </div>
+      </div>
 
-        {/* Habits Matrix Grid */}
-        <div className="overflow-x-auto">
-          <table className="w-full border-collapse">
-            <thead>
-              <tr className="border-b border-slate-100 dark:border-white/[0.06]">
-                <th className="text-left py-2 px-3 text-xs font-bold text-slate-500 uppercase tracking-wider font-mono">
-                  Habit
-                </th>
-                <th className="text-center py-2 px-2 text-xs font-bold text-slate-500 uppercase tracking-wider font-mono w-20">
-                  Streak
-                </th>
-                <th className="py-2 px-2 text-right">
-                  <div className="flex items-center justify-end gap-1.5">
-                    {dates.map((d) => (
-                      <div key={d.dateStr} className="w-7 text-center">
-                        <span className="text-[10px] text-slate-400 block font-mono">{d.dayName}</span>
-                        <span className="text-xs font-bold text-slate-700 dark:text-slate-300 font-mono">{d.dayNum}</span>
+      {/* INPUT BAR */}
+      <form onSubmit={handleAddHabit} className="flex items-center gap-2">
+        <input
+          type="text"
+          value={inputHabitName}
+          onChange={(e) => setInputHabitName(e.target.value)}
+          placeholder="Add a new habit..."
+          className="flex-1 px-4 py-2.5 rounded-lg bg-[#182029] border border-[#2D3748] text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-slate-400 transition-colors"
+        />
+        <button
+          type="submit"
+          disabled={!inputHabitName.trim()}
+          className="px-5 py-2.5 rounded-lg bg-[#232B36] hover:bg-[#2D3748] text-slate-200 text-sm font-medium transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
+        >
+          + Add
+        </button>
+      </form>
+
+      {/* TABS & SAVED STATUS ROW */}
+      <div className="flex items-center justify-between">
+        <div className="inline-flex rounded-md bg-[#182029] border border-[#2D3748] p-0.5">
+          <button
+            type="button"
+            onClick={() => setViewMode('week')}
+            className={`px-3 py-1 text-xs font-medium rounded transition-colors cursor-pointer ${
+              viewMode === 'week'
+                ? 'bg-slate-200 text-slate-900 font-semibold shadow-xs'
+                : 'text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            Week
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode('month')}
+            className={`px-3 py-1 text-xs font-medium rounded transition-colors cursor-pointer ${
+              viewMode === 'month'
+                ? 'bg-slate-200 text-slate-900 font-semibold shadow-xs'
+                : 'text-slate-400 hover:text-slate-200'
+            }`}
+          >
+            Month
+          </button>
+        </div>
+
+        <div className="text-xs text-slate-400 font-medium select-none">
+          ✓ Saved
+        </div>
+      </div>
+
+      {/* DATE NAVIGATION BAR */}
+      <div className="flex items-center justify-between">
+        <button
+          type="button"
+          onClick={handlePrev}
+          className="w-9 h-8 rounded bg-[#182029] border border-[#2D3748] text-slate-300 hover:bg-[#232B36] flex items-center justify-center transition-colors cursor-pointer"
+          title="Previous period"
+        >
+          <ChevronLeft size={16} />
+        </button>
+
+        <div className="flex items-center gap-3">
+          <span className="text-sm font-semibold text-slate-200">
+            {dateRangeLabel}
+          </span>
+          <button
+            type="button"
+            onClick={handleToday}
+            className="px-3 py-1 rounded bg-[#182029] border border-[#2D3748] text-xs font-medium text-slate-300 hover:bg-[#232B36] transition-colors cursor-pointer"
+          >
+            Today
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onClick={handleNext}
+          className="w-9 h-8 rounded bg-[#182029] border border-[#2D3748] text-slate-300 hover:bg-[#232B36] flex items-center justify-center transition-colors cursor-pointer"
+          title="Next period"
+        >
+          <ChevronRight size={16} />
+        </button>
+      </div>
+
+      {/* STATS CARDS (SHOWN WHEN HABITS EXIST) */}
+      {habits.length > 0 && (
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="p-3.5 rounded-xl bg-[#182029] border border-[#2D3748] flex items-center justify-between">
+            <span className="text-xs text-slate-400">Habits Tracked</span>
+            <span className="text-sm font-bold text-slate-200">{habits.length}</span>
+          </div>
+          <div className="p-3.5 rounded-xl bg-[#182029] border border-[#2D3748] flex items-center justify-between">
+            <span className="text-xs text-slate-400">Completed Today</span>
+            <span className="text-sm font-bold text-emerald-400">{completedTodayCount} / {habits.length}</span>
+          </div>
+          <div className="p-3.5 rounded-xl bg-[#182029] border border-[#2D3748] flex items-center justify-between">
+            <span className="text-xs text-slate-400 flex items-center gap-1.5">
+              <Flame size={14} className="text-amber-400 fill-amber-400" />
+              <span>Best Streak</span>
+            </span>
+            <span className="text-sm font-bold text-amber-400 font-mono">{bestStreakAllHabits}d</span>
+          </div>
+        </div>
+      )}
+
+      {/* CONTENT AREA: EMPTY STATE OR INTERACTIVE GRID */}
+      {habits.length === 0 ? (
+        <div className="py-20 text-center text-sm text-slate-400">
+          No habits yet. Add one above to start tracking.
+        </div>
+      ) : (
+        <div className="rounded-xl border border-[#2D3748] bg-[#182029] overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-left">
+              <thead>
+                <tr className="border-b border-[#2D3748] bg-[#141A22]/70 text-xs text-slate-400 font-medium">
+                  <th className="py-3 px-4 min-w-[200px]">Habit</th>
+                  {dateColumns.map(col => (
+                    <th 
+                      key={col.dateStr}
+                      className={`py-2 px-1 text-center font-mono transition-colors ${
+                        col.isToday 
+                          ? 'bg-blue-900/30 text-blue-200 border-x border-blue-500/30' 
+                          : 'text-slate-400'
+                      } ${viewMode === 'week' ? 'w-14' : 'w-8'}`}
+                    >
+                      <div className="text-[10px] uppercase opacity-75">{col.dayName}</div>
+                      <div className={`text-xs font-semibold ${col.isToday ? 'text-blue-300 font-bold' : 'text-slate-200'}`}>
+                        {col.dayNum}
                       </div>
-                    ))}
-                  </div>
-                </th>
-                <th className="w-8"></th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-white/[0.04]">
-              {habits.map(habit => {
-                const streak = calculateStreak(habit.completedDates);
-                return (
-                  <tr key={habit.id} className="hover:bg-slate-50/60 dark:hover:bg-white/[0.02] transition-colors">
-                    <td className="py-3 px-3">
-                      <div className="text-xs font-semibold text-slate-900 dark:text-white flex items-center gap-2">
-                        <span>{habit.name}</span>
-                        <span className="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wide bg-slate-100 dark:bg-white/[0.04] text-slate-500">
-                          {habit.category}
-                        </span>
-                      </div>
-                    </td>
+                    </th>
+                  ))}
+                  <th className="py-3 px-3 text-center w-20 font-mono text-xs">Streak</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#232B36] text-xs">
+                {habits.map(habit => {
+                  const currentStreak = calculateStreak(habit.completedDates);
+                  const isEditing = editingId === habit.id;
 
-                    <td className="py-3 px-2 text-center">
-                      <span className={`inline-flex items-center gap-1 font-mono text-xs font-bold ${
-                        streak > 0 ? 'text-amber-500' : 'text-slate-400'
-                      }`}>
-                        <Flame size={13} className={streak > 0 ? 'fill-amber-500' : ''} />
-                        {streak}d
-                      </span>
-                    </td>
-
-                    <td className="py-3 px-2">
-                      <div className="flex items-center justify-end gap-1.5">
-                        {dates.map(d => {
-                          const isDone = habit.completedDates.includes(d.dateStr);
-                          return (
+                  return (
+                    <tr 
+                      key={habit.id} 
+                      className="group hover:bg-[#1E2733] transition-colors"
+                    >
+                      {/* Habit Name Column */}
+                      <td className="py-2.5 px-4 text-slate-200">
+                        {isEditing ? (
+                          <div className="flex items-center gap-1.5">
+                            <input
+                              type="text"
+                              value={editingName}
+                              onChange={(e) => setEditingName(e.target.value)}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter') handleSaveEdit(habit.id);
+                                if (e.key === 'Escape') setEditingId(null);
+                              }}
+                              autoFocus
+                              className="px-2 py-1 rounded bg-[#141A22] border border-slate-500 text-xs text-slate-100 outline-none w-full"
+                            />
                             <button
-                              key={d.dateStr}
                               type="button"
-                              onClick={() => toggleCheck(habit.id, d.dateStr)}
-                              className={`w-7 h-7 rounded-lg flex items-center justify-center transition-all cursor-pointer ${
-                                isDone 
-                                  ? 'bg-indigo-600 text-white shadow-xs' 
-                                  : 'bg-slate-100 dark:bg-[#0B0F15] text-transparent hover:bg-slate-200 dark:hover:bg-slate-800'
-                              }`}
-                              title={`${habit.name} on ${d.dateStr}: ${isDone ? 'Completed' : 'Pending'}`}
+                              onClick={() => handleSaveEdit(habit.id)}
+                              className="p-1 rounded hover:bg-slate-700 text-emerald-400 transition-colors"
+                              title="Save"
                             >
-                              <Check size={14} className={isDone ? 'opacity-100' : 'opacity-0'} />
+                              <Check size={14} />
                             </button>
-                          );
-                        })}
-                      </div>
-                    </td>
+                          </div>
+                        ) : (
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-medium text-slate-200 truncate" title={habit.name}>
+                              {habit.name}
+                            </span>
+                            <div className="opacity-0 group-hover:opacity-100 flex items-center gap-1 transition-opacity shrink-0">
+                              <button
+                                type="button"
+                                onClick={() => handleStartEdit(habit)}
+                                className="p-1 text-slate-400 hover:text-slate-200 hover:bg-slate-700/60 rounded transition-colors"
+                                title="Edit habit name"
+                              >
+                                <Edit2 size={12} />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteHabit(habit.id)}
+                                className="p-1 text-slate-400 hover:text-rose-400 hover:bg-slate-700/60 rounded transition-colors"
+                                title="Delete habit"
+                              >
+                                <Trash2 size={12} />
+                              </button>
+                            </div>
+                          </div>
+                        )}
+                      </td>
 
-                    <td className="py-3 pl-2 pr-1 text-right">
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteHabit(habit.id)}
-                        className="text-slate-300 hover:text-rose-500 p-1 rounded-lg cursor-pointer transition-colors"
-                        title="Delete habit"
-                      >
-                        <Trash2 size={13} />
-                      </button>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                      {/* Day Columns */}
+                      {dateColumns.map(col => {
+                        const isDone = habit.completedDates.includes(col.dateStr);
+                        return (
+                          <td 
+                            key={col.dateStr} 
+                            className={`py-2 px-1 text-center align-middle ${
+                              col.isToday ? 'bg-blue-900/15 border-x border-blue-500/30' : ''
+                            }`}
+                          >
+                            <button
+                              type="button"
+                              onClick={() => toggleCheck(habit.id, col.dateStr)}
+                              className={`mx-auto rounded flex items-center justify-center transition-all cursor-pointer ${
+                                viewMode === 'week' ? 'w-7 h-7' : 'w-6 h-6'
+                              } ${
+                                isDone
+                                  ? 'bg-slate-200 text-slate-900 font-bold shadow-xs hover:bg-white'
+                                  : 'bg-[#141A22] border border-[#2D3748] text-transparent hover:border-slate-500'
+                              }`}
+                              title={`${habit.name} (${col.dateStr}): ${isDone ? 'Completed' : 'Pending'}`}
+                            >
+                              <Check size={13} className={isDone ? 'opacity-100 stroke-[2.5]' : 'opacity-0'} />
+                            </button>
+                          </td>
+                        );
+                      })}
+
+                      {/* Streak Column */}
+                      <td className="py-2.5 px-3 text-center font-mono">
+                        <span className={`inline-flex items-center gap-1 font-semibold ${
+                          currentStreak > 0 ? 'text-amber-400' : 'text-slate-500'
+                        }`}>
+                          <Flame size={13} className={currentStreak > 0 ? 'fill-amber-400' : ''} />
+                          {currentStreak}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* DOCUMENTATION SECTION (HOW IT WORKS) */}
+      <div className="pt-8 border-t border-[#232B36] space-y-6">
+        <div className="flex items-center gap-2 text-base font-semibold text-slate-100">
+          <Info className="w-5 h-5 text-slate-400" />
+          <span>How It Works</span>
+        </div>
+
+        <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          The Habit Tracker uses your browser's <strong className="text-slate-200">localStorage</strong> to save all habit data automatically. No data leaves your machine and no account is required — your habits and check-offs persist even after closing the browser.
+        </p>
+
+        <div className="space-y-1.5">
+          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Tracking Habits</h3>
+          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Type a habit name and click <strong className="text-slate-200">Add</strong> or press <strong className="text-slate-200">Enter</strong>. Click any cell in the grid to check off that habit for the corresponding day. Click again to uncheck. The grid highlights today's column so you can quickly see what needs attention.
+          </p>
+        </div>
+
+        <div className="space-y-1.5">
+          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Views &amp; Navigation</h3>
+          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Switch between <strong className="text-slate-200">Weekly</strong> and <strong className="text-slate-200">Monthly</strong> views using the tabs. Use the arrow buttons to navigate to previous or future periods, or click <strong className="text-slate-200">Today</strong> to jump back to the current period.
+          </p>
+        </div>
+
+        <div className="space-y-1.5">
+          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Streaks</h3>
+          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            The <strong className="text-slate-200">Streak</strong> column shows your current consecutive-day streak for each habit. The <strong className="text-slate-200">Best Streak</strong> stat card displays the longest streak across all habits. Consistency is key — keep your streaks going!
+          </p>
+        </div>
+
+        <div className="space-y-1.5">
+          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Managing Habits</h3>
+          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Hover over a habit name to reveal edit and delete buttons. You can rename a habit or remove it entirely at any time.
+          </p>
+        </div>
+
+        {/* Embed This Util */}
+        <div className="space-y-2.5 pt-2">
+          <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-200">
+            <Code2 className="w-4 h-4 text-slate-400" />
+            <span>Embed This Util</span>
+          </div>
+          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            You can embed this util on your own website by copying the code below:
+          </p>
+          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#232B36] text-xs font-mono text-slate-300 overflow-x-auto select-all">
+            &lt;iframe src="https://habit-tracker.utils.com?embed=1" style="width:100%; height:640px; border:1px solid #ccc; border-radius:8px" title="Habit Tracker"&gt;&lt;/iframe&gt;
+          </div>
+          <div className="flex items-center gap-3 pt-1">
+            <button
+              type="button"
+              onClick={handleCopySnippet}
+              className="text-xs font-semibold text-indigo-400 hover:text-indigo-300 transition-colors cursor-pointer flex items-center gap-1"
+            >
+              {copiedSnippet ? (
+                <>
+                  <Check size={13} className="text-emerald-400" />
+                  <span className="text-emerald-400">Copied snippet</span>
+                </>
+              ) : (
+                <span>Copy snippet</span>
+              )}
+            </button>
+            <span className="text-xs text-slate-500">Adjust the height to taste.</span>
+          </div>
         </div>
       </div>
     </div>
