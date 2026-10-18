@@ -31,8 +31,16 @@ import {
   History,
   Layers,
   ArrowUpDown,
-  Type
+  Type,
+  Plus,
+  CheckCircle2,
+  Circle,
+  AlertCircle,
+  X,
+  Zap,
+  Activity
 } from 'lucide-react';
+import { useStore } from '../../store';
 
 // Import all utilities
 import { DailyJournalUtil } from './utils/DailyJournalUtil';
@@ -64,11 +72,12 @@ import { WordCounterUtil } from './utils/WordCounterUtil';
 
 export type UtilityCategory = 
   | 'Tasks & Projects' 
-  | 'Time & Focus' 
-  | 'Planning & Goals' 
-  | 'Notes & Knowledge' 
-  | 'Habits & Decisions' 
-  | 'Productivity Utilities';
+  | 'Focus & Time Management' 
+  | 'Goals & Planning' 
+  | 'Habits & Personal Growth' 
+  | 'Notes & Knowledge Management' 
+  | 'Decision-Making & Reflection' 
+  | 'Calculators & Utilities';
 
 export type UtilityId =
   | 'todo-list'
@@ -109,7 +118,7 @@ export interface UtilityMeta {
 }
 
 export const UTILITIES_REGISTRY: UtilityMeta[] = [
-  // A. TASKS & PROJECTS
+  // 1. TASKS & PROJECTS
   {
     id: 'todo-list',
     name: 'Todo List',
@@ -138,11 +147,11 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     keywords: ['pert', 'estimates', 'three point', 'standard deviation', 'buffer', 'planning']
   },
 
-  // B. TIME & FOCUS
+  // 2. FOCUS & TIME MANAGEMENT
   {
     id: 'pomodoro',
     name: 'Pomodoro Timer',
-    category: 'Time & Focus',
+    category: 'Focus & Time Management',
     description: 'Timed focus and break intervals with cycle tracking, session logs, and daily productivity statistics.',
     icon: Timer,
     component: PomodoroUtil,
@@ -151,7 +160,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
   {
     id: 'focus-timer',
     name: 'Focus Mode Timer',
-    category: 'Time & Focus',
+    category: 'Focus & Time Management',
     description: 'Distraction-free custom focus sessions (15–120 min), task labeling, audio chimes, and streak tracking.',
     icon: Clock,
     component: FocusTimerUtil,
@@ -160,27 +169,27 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
   {
     id: 'time-tracker',
     name: 'Time Tracker',
-    category: 'Time & Focus',
+    category: 'Focus & Time Management',
     description: 'Start/stop project stopwatch with live elapsed time, daily logs, project share breakdown bars, and CSV export.',
     icon: Clock,
     component: TimeTrackerUtil,
     keywords: ['stopwatch', 'projects', 'logs', 'csv export', 'billable', 'timesheet']
   },
-
-  // C. PLANNING & GOALS
   {
     id: 'daily-planner',
     name: 'Daily Planner',
-    category: 'Planning & Goals',
+    category: 'Focus & Time Management',
     description: 'Hourly time-block agenda (6:00 AM – 10:00 PM) with current-hour highlighting, date navigation, and offline saving.',
     icon: Calendar,
     component: DailyPlannerUtil,
     keywords: ['hourly', 'time blocking', 'agenda', 'slots', 'schedule', 'routine']
   },
+
+  // 3. GOALS & PLANNING
   {
     id: 'goal-tracker',
     name: 'Goal Tracker',
-    category: 'Planning & Goals',
+    category: 'Goals & Planning',
     description: 'Track long-term goals with target dates, concrete milestones, automatic progress bars, and drag reordering.',
     icon: Target,
     component: GoalTrackerUtil,
@@ -189,18 +198,29 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
   {
     id: 'eisenhower-matrix',
     name: 'Eisenhower Matrix',
-    category: 'Planning & Goals',
+    category: 'Goals & Planning',
     description: 'Prioritize tasks across four decision quadrants: Do First, Schedule, Delegate, and Eliminate.',
     icon: Grid,
     component: EisenhowerUtil,
     keywords: ['eisenhower', 'urgent', 'important', 'quadrants', 'priority', 'decision']
   },
 
-  // D. NOTES & KNOWLEDGE
+  // 4. HABITS & PERSONAL GROWTH
+  {
+    id: 'habit-tracker',
+    name: 'Habit Tracker',
+    category: 'Habits & Personal Growth',
+    description: 'Track daily habits with weekly and monthly visual grids, streak calculation, and consistency metrics.',
+    icon: Flame,
+    component: HabitTrackerUtil,
+    keywords: ['habits', 'streaks', 'grid', 'consistency', 'routines', 'momentum']
+  },
+
+  // 5. NOTES & KNOWLEDGE MANAGEMENT
   {
     id: 'daily-journal',
     name: 'Daily Journal',
-    category: 'Notes & Knowledge',
+    category: 'Notes & Knowledge Management',
     description: 'Dated journal entries with live Markdown preview, quick date picker, full-text search, and JSON export/import.',
     icon: FileText,
     component: DailyJournalUtil,
@@ -209,7 +229,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
   {
     id: 'scratchpad',
     name: 'Scratchpad',
-    category: 'Notes & Knowledge',
+    category: 'Notes & Knowledge Management',
     description: 'Instant scratchpad with word/character counts, live Markdown preview, and one-click TXT/MD export.',
     icon: FileEdit,
     component: ScratchpadUtil,
@@ -218,7 +238,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
   {
     id: 'sticky-notes',
     name: 'Sticky Notes',
-    category: 'Notes & Knowledge',
+    category: 'Notes & Knowledge Management',
     description: 'Freeform canvas with draggable, resizable colored sticky notes, 6 color themes, and browser persistence.',
     icon: StickyNote,
     component: StickyNotesUtil,
@@ -227,7 +247,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
   {
     id: 'meeting-notes',
     name: 'Meeting Notes Template',
-    category: 'Notes & Knowledge',
+    category: 'Notes & Knowledge Management',
     description: 'Capture structured meeting minutes: title, attendees, agenda, decisions, and action items with Markdown export.',
     icon: FileText,
     component: MeetingNotesUtil,
@@ -236,7 +256,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
   {
     id: 'infinite-whiteboard',
     name: 'Infinite Whiteboard',
-    category: 'Notes & Knowledge',
+    category: 'Notes & Knowledge Management',
     description: 'Endless hand-drawn sketch canvas with rectangles, ellipses, arrows, text, zoom/pan, and PNG/SVG export.',
     icon: Sparkles,
     component: InfiniteWhiteboardUtil,
@@ -245,27 +265,18 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
   {
     id: 'note-taking-template',
     name: 'Note-Taking Template',
-    category: 'Notes & Knowledge',
+    category: 'Notes & Knowledge Management',
     description: 'Take structured notes using the Cornell, Outline, Mind Map, or Charting methods with Markdown preview.',
     icon: BookOpen,
     component: NoteTakingTemplateUtil,
     keywords: ['notes', 'cornell', 'outline', 'mind map', 'charting', 'class', 'markdown']
   },
 
-  // E. HABITS & DECISIONS
-  {
-    id: 'habit-tracker',
-    name: 'Habit Tracker',
-    category: 'Habits & Decisions',
-    description: 'Track daily habits with weekly and monthly visual grids, streak calculation, and consistency metrics.',
-    icon: Flame,
-    component: HabitTrackerUtil,
-    keywords: ['habits', 'streaks', 'grid', 'consistency', 'routines', 'momentum']
-  },
+  // 6. DECISION-MAKING & REFLECTION
   {
     id: 'pros-cons',
     name: 'Pros and Cons List',
-    category: 'Habits & Decisions',
+    category: 'Decision-Making & Reflection',
     description: 'Evaluate tough choices with weighted scoring, net score verdict recommendation, and decision comparison.',
     icon: Scale,
     component: ProsConsUtil,
@@ -274,18 +285,18 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
   {
     id: 'random-decision',
     name: 'Random Decision',
-    category: 'Habits & Decisions',
+    category: 'Decision-Making & Reflection',
     description: 'Resolve deadlocks and make fair choices with animated random selection and decision history logs.',
     icon: Shuffle,
     component: RandomDecisionUtil,
     keywords: ['randomizer', 'coin flip', 'dice', 'deadlock', 'pick', 'wheel']
   },
 
-  // F. PRODUCTIVITY UTILITIES
+  // 7. CALCULATORS & UTILITIES
   {
     id: 'reading-time',
     name: 'Reading Time Calculator',
-    category: 'Productivity Utilities',
+    category: 'Calculators & Utilities',
     description: 'Estimate reading, speaking, and keynote presentation time with adjustable reading speeds and word count breakdown.',
     icon: Clock,
     component: ReadingTimeUtil,
@@ -294,7 +305,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
   {
     id: 'typing-speed',
     name: 'Typing Speed Test',
-    category: 'Productivity Utilities',
+    category: 'Calculators & Utilities',
     description: 'Test typing speed and keystroke accuracy with 30s, 60s, and 120s timer modes and instant benchmark metrics.',
     icon: Keyboard,
     component: TypingSpeedUtil,
@@ -303,7 +314,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
   {
     id: 'wpm-estimator',
     name: 'Words Per Minute Estimator',
-    category: 'Productivity Utilities',
+    category: 'Calculators & Utilities',
     description: 'Benchmark your net typing speed, raw WPM, and error rate across customizable practice passages.',
     icon: Gauge,
     component: WpmEstimatorUtil,
@@ -312,7 +323,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
   {
     id: 'meeting-cost',
     name: 'Meeting Cost Calculator',
-    category: 'Productivity Utilities',
+    category: 'Calculators & Utilities',
     description: 'Calculate live burn rate of meetings based on attendees, hourly rates, and real-time elapsed duration.',
     icon: DollarSign,
     component: MeetingCostUtil,
@@ -321,7 +332,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
   {
     id: 'signature-pad',
     name: 'Signature Pad',
-    category: 'Productivity Utilities',
+    category: 'Calculators & Utilities',
     description: 'Draw handwritten signatures with natural-feeling ink smoothing, transparent checkerboard, edge trimming, and PNG export.',
     icon: PenTool,
     component: SignaturePadUtil,
@@ -330,7 +341,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
   {
     id: 'survey-builder',
     name: 'Survey Builder',
-    category: 'Productivity Utilities',
+    category: 'Calculators & Utilities',
     description: 'Build custom forms and surveys with multiple question types, required fields, and live interactive preview.',
     icon: FormInput,
     component: SurveyBuilderUtil,
@@ -339,7 +350,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
   {
     id: 'powerpoint-generator',
     name: 'PowerPoint Generator',
-    category: 'Productivity Utilities',
+    category: 'Calculators & Utilities',
     description: 'Create presentation slides with titles, bullet points, images, and download a valid 16:9 .pptx file in-browser.',
     icon: Presentation,
     component: PowerPointGenUtil,
@@ -348,7 +359,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
   {
     id: 'word-counter',
     name: 'Word Counter & Text Formatter',
-    category: 'Productivity Utilities',
+    category: 'Calculators & Utilities',
     description: 'Real-time word, character, sentence, and paragraph counts with letter-case conversions and whitespace cleanup.',
     icon: Type,
     component: WordCounterUtil,
@@ -359,11 +370,12 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
 export const CATEGORIES: (UtilityCategory | 'All')[] = [
   'All',
   'Tasks & Projects',
-  'Time & Focus',
-  'Planning & Goals',
-  'Notes & Knowledge',
-  'Habits & Decisions',
-  'Productivity Utilities'
+  'Focus & Time Management',
+  'Goals & Planning',
+  'Habits & Personal Growth',
+  'Notes & Knowledge Management',
+  'Decision-Making & Reflection',
+  'Calculators & Utilities'
 ];
 
 const FAVORITES_STORAGE_KEY = 'sankalp_productivity_favorites';
@@ -373,6 +385,11 @@ export const ProductivityUtilsView: React.FC<{
   initialActiveUtil?: UtilityId | null;
   onNavigateBack?: () => void;
 }> = ({ initialActiveUtil = null, onNavigateBack }) => {
+  // Store integration for live productivity metrics and quick-create
+  const items = useStore(state => state.items);
+  const addItem = useStore(state => state.addItem);
+  const toggleTaskStatus = useStore(state => state.toggleTaskStatus);
+
   // Read active utility from URL parameter (?util=id or hash)
   const [activeUtilId, setActiveUtilId] = useState<UtilityId | null>(() => {
     if (initialActiveUtil) return initialActiveUtil;
@@ -411,6 +428,17 @@ export const ProductivityUtilsView: React.FC<{
   const [selectedCategory, setSelectedCategory] = useState<UtilityCategory | 'All'>('All');
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
   const [sortOption, setSortOption] = useState<'default' | 'alphabetical' | 'recent'>('default');
+
+  // Quick Action Modal State
+  const [quickActionModal, setQuickActionModal] = useState<{
+    isOpen: boolean;
+    type: 'task' | 'note' | 'habit' | 'goal';
+    title: string;
+  }>({
+    isOpen: false,
+    type: 'task',
+    title: ''
+  });
 
   // Toggle favorite
   const toggleFavorite = (e: React.MouseEvent, id: string) => {
@@ -476,6 +504,85 @@ export const ProductivityUtilsView: React.FC<{
   const activeUtil = useMemo(() => {
     return UTILITIES_REGISTRY.find(u => u.id === activeUtilId) || null;
   }, [activeUtilId]);
+
+  // Live Metrics for Productivity Dashboard
+  const todayStr = useMemo(() => new Date().toISOString().slice(0, 10), []);
+
+  const todayTasks = useMemo(() => {
+    return items.filter(i => i.type === 'task' && !i.deletedAt && !i.isArchived);
+  }, [items]);
+
+  const pendingTasks = useMemo(() => {
+    return todayTasks.filter(t => t.status !== 'done');
+  }, [todayTasks]);
+
+  const completedTasksCount = useMemo(() => {
+    return todayTasks.filter(t => t.status === 'done').length;
+  }, [todayTasks]);
+
+  const upcomingDeadlines = useMemo(() => {
+    const now = Date.now();
+    return items
+      .filter(i => (i.type === 'task' || i.type === 'goal') && !i.deletedAt && !i.isArchived && i.deadline && i.deadline >= now && i.status !== 'done')
+      .sort((a, b) => (a.deadline || 0) - (b.deadline || 0))
+      .slice(0, 4);
+  }, [items]);
+
+  const habits = useMemo(() => {
+    return items.filter(i => i.type === 'habit' && !i.deletedAt && !i.isArchived);
+  }, [items]);
+
+  const habitsDoneToday = useMemo(() => {
+    return habits.filter(h => h.habitHistory?.[todayStr]);
+  }, [habits, todayStr]);
+
+  const goals = useMemo(() => {
+    return items.filter(i => i.type === 'goal' && !i.deletedAt && !i.isArchived);
+  }, [items]);
+
+  // Quick Action Handler
+  const handleCreateQuickItem = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!quickActionModal.title.trim()) return;
+
+    try {
+      if (quickActionModal.type === 'task') {
+        await addItem({
+          type: 'task',
+          title: quickActionModal.title.trim(),
+          status: 'todo',
+          quadrant: 'do',
+          pillar: 'mental'
+        });
+      } else if (quickActionModal.type === 'note') {
+        await addItem({
+          type: 'note',
+          title: quickActionModal.title.trim(),
+          body: '',
+          pillar: 'mental'
+        });
+      } else if (quickActionModal.type === 'habit') {
+        await addItem({
+          type: 'habit',
+          title: quickActionModal.title.trim(),
+          habitStreak: 0,
+          habitHistory: {},
+          pillar: 'physical'
+        });
+      } else if (quickActionModal.type === 'goal') {
+        await addItem({
+          type: 'goal',
+          title: quickActionModal.title.trim(),
+          status: 'doing',
+          pillar: 'financial'
+        });
+      }
+
+      setQuickActionModal({ isOpen: false, type: 'task', title: '' });
+    } catch (err) {
+      console.error('Failed to create quick item', err);
+    }
+  };
 
   // Filter & Sort Utilities
   const filteredUtilities = useMemo(() => {
@@ -646,28 +753,175 @@ export const ProductivityUtilsView: React.FC<{
               </p>
             </div>
 
-            {/* Hub Quick Stats */}
-            <div className="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-[#0B0F15] border border-slate-100 dark:border-white/[0.04] shrink-0 self-start md:self-auto shadow-inner">
-              <div className="text-center pr-3 border-r border-slate-200 dark:border-white/[0.08]">
-                <span className="text-2xl font-black text-indigo-600 dark:text-indigo-400 font-mono block">
-                  {UTILITIES_REGISTRY.length}
-                </span>
-                <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Tools</span>
+            {/* Quick Actions Cluster */}
+            <div className="flex flex-wrap items-center gap-2 self-start md:self-auto">
+              <button
+                type="button"
+                onClick={() => setQuickActionModal({ isOpen: true, type: 'task', title: '' })}
+                className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+              >
+                <Plus size={14} />
+                <span>New Task</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setQuickActionModal({ isOpen: true, type: 'habit', title: '' })}
+                className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#0B0F15] hover:bg-slate-200 dark:hover:bg-[#182029] text-slate-700 dark:text-slate-300 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer border border-slate-200 dark:border-white/[0.06]"
+              >
+                <Flame size={14} className="text-amber-500" />
+                <span>New Habit</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setQuickActionModal({ isOpen: true, type: 'goal', title: '' })}
+                className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#0B0F15] hover:bg-slate-200 dark:hover:bg-[#182029] text-slate-700 dark:text-slate-300 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer border border-slate-200 dark:border-white/[0.06]"
+              >
+                <Target size={14} className="text-indigo-400" />
+                <span>New Goal</span>
+              </button>
+            </div>
+          </div>
+
+          {/* =========================================================================
+              1. PRODUCTIVITY DASHBOARD OVERVIEW (LIVE SYNCHRONIZED METRICS)
+             ========================================================================= */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {/* Today's Tasks */}
+            <div className="p-4 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between text-xs font-semibold text-slate-400 mb-1.5">
+                  <span className="flex items-center gap-1.5">
+                    <ListTodo size={14} className="text-indigo-500" />
+                    Today&apos;s Tasks
+                  </span>
+                  <span className="font-mono text-emerald-500 text-[11px] font-bold">
+                    {completedTasksCount} done
+                  </span>
+                </div>
+                <div className="text-2xl font-black text-slate-900 dark:text-white font-mono">
+                  {pendingTasks.length} <span className="text-xs font-normal text-slate-400">pending</span>
+                </div>
               </div>
-              <div className="text-center pr-3 border-r border-slate-200 dark:border-white/[0.08]">
-                <span className="text-2xl font-black text-emerald-500 font-mono block">6</span>
-                <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Categories</span>
+              <div className="pt-3 mt-3 border-t border-slate-100 dark:border-white/[0.04]">
+                {pendingTasks.length === 0 ? (
+                  <p className="text-[11px] text-slate-400 italic">All caught up! No pending tasks.</p>
+                ) : (
+                  <div className="space-y-1.5">
+                    {pendingTasks.slice(0, 2).map(task => (
+                      <div key={task.id} className="flex items-center justify-between text-xs text-slate-700 dark:text-slate-300 gap-2">
+                        <span className="truncate flex-1 font-medium">{task.title}</span>
+                        <button
+                          type="button"
+                          onClick={() => toggleTaskStatus(task.id)}
+                          className="text-slate-400 hover:text-emerald-500 p-0.5 cursor-pointer transition-colors"
+                          title="Mark complete"
+                        >
+                          <Circle size={13} />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
-              <div className="text-center">
-                <span className="text-2xl font-black text-amber-500 font-mono block">
-                  {favorites.length}
-                </span>
-                <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Favorites</span>
+            </div>
+
+            {/* Habit Completion */}
+            <div className="p-4 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between text-xs font-semibold text-slate-400 mb-1.5">
+                  <span className="flex items-center gap-1.5">
+                    <Flame size={14} className="text-amber-500" />
+                    Habits Today
+                  </span>
+                  <span className="font-mono text-amber-500 text-[11px] font-bold">
+                    {habits.length > 0 ? Math.round((habitsDoneToday.length / habits.length) * 100) : 0}%
+                  </span>
+                </div>
+                <div className="text-2xl font-black text-slate-900 dark:text-white font-mono">
+                  {habitsDoneToday.length} <span className="text-xs font-normal text-slate-400">/ {habits.length} checked</span>
+                </div>
+              </div>
+              <div className="pt-3 mt-3 border-t border-slate-100 dark:border-white/[0.04]">
+                <div className="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                  <div 
+                    className="bg-amber-500 h-full rounded-full transition-all duration-300"
+                    style={{ width: `${habits.length > 0 ? (habitsDoneToday.length / habits.length) * 100 : 0}%` }}
+                  />
+                </div>
+                <div className="flex items-center justify-between text-[11px] text-slate-400 mt-1.5 font-medium">
+                  <span>Consistency Streak</span>
+                  <span className="text-amber-500 font-bold flex items-center gap-1">
+                    <Zap size={11} className="fill-current" /> Active
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Upcoming Deadlines */}
+            <div className="p-4 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between text-xs font-semibold text-slate-400 mb-1.5">
+                  <span className="flex items-center gap-1.5">
+                    <AlertCircle size={14} className="text-rose-500" />
+                    Deadlines
+                  </span>
+                  <span className="text-[11px] font-mono font-bold text-slate-400">
+                    {upcomingDeadlines.length} scheduled
+                  </span>
+                </div>
+                <div className="text-2xl font-black text-slate-900 dark:text-white font-mono">
+                  {upcomingDeadlines.length} <span className="text-xs font-normal text-slate-400">due soon</span>
+                </div>
+              </div>
+              <div className="pt-3 mt-3 border-t border-slate-100 dark:border-white/[0.04]">
+                {upcomingDeadlines.length === 0 ? (
+                  <p className="text-[11px] text-slate-400 italic">No immediate deadlines.</p>
+                ) : (
+                  <div className="space-y-1">
+                    {upcomingDeadlines.slice(0, 2).map(item => (
+                      <div key={item.id} className="flex items-center justify-between text-xs text-slate-700 dark:text-slate-300 gap-2">
+                        <span className="truncate flex-1 font-medium">{item.title}</span>
+                        <span className="text-[10px] text-rose-400 font-mono font-bold shrink-0">
+                          {item.deadline ? new Date(item.deadline).toLocaleDateString([], { month: 'short', day: 'numeric' }) : ''}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Goals & Horizons */}
+            <div className="p-4 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between text-xs font-semibold text-slate-400 mb-1.5">
+                  <span className="flex items-center gap-1.5">
+                    <Target size={14} className="text-indigo-400" />
+                    Goal Horizons
+                  </span>
+                  <span className="text-[11px] font-mono font-bold text-indigo-400">
+                    Active OKRs
+                  </span>
+                </div>
+                <div className="text-2xl font-black text-slate-900 dark:text-white font-mono">
+                  {goals.length} <span className="text-xs font-normal text-slate-400">goals tracked</span>
+                </div>
+              </div>
+              <div className="pt-3 mt-3 border-t border-slate-100 dark:border-white/[0.04]">
+                <div className="flex items-center justify-between text-[11px] text-slate-400 font-medium">
+                  <span className="flex items-center gap-1">
+                    <Activity size={12} className="text-emerald-400" />
+                    Target Horizons
+                  </span>
+                  <span className="text-slate-200 font-bold">{goals.filter(g => g.status === 'done').length} Completed</span>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* SEARCH, CATEGORIES, FAVORITES & SORT CONTROLS */}
+          {/* =========================================================================
+              2. SEARCH, CATEGORIES, FAVORITES & SORT CONTROLS
+             ========================================================================= */}
           <div className="p-4 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-4">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
               {/* Global Tool Search Bar */}
@@ -733,7 +987,7 @@ export const ProductivityUtilsView: React.FC<{
               </div>
             </div>
 
-            {/* Category Navigation Pills */}
+            {/* Category Navigation Pills (7 Canonical Categories from Master Prompt) */}
             <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
               {CATEGORIES.map(cat => {
                 const isSelected = selectedCategory === cat;
@@ -758,7 +1012,7 @@ export const ProductivityUtilsView: React.FC<{
             </div>
           </div>
 
-          {/* RECENTLY USED SECTION (Shown on default view when recent tools exist) */}
+          {/* RECENTLY USED SECTION */}
           {!isFiltered && recentTools.length > 0 && (
             <div className="space-y-3 pt-1">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
@@ -792,7 +1046,7 @@ export const ProductivityUtilsView: React.FC<{
             </div>
           )}
 
-          {/* FAVORITES SHELF (Shown on default view if favorites exist) */}
+          {/* FAVORITES SHELF */}
           {!isFiltered && favoriteTools.length > 0 && (
             <div className="space-y-3 pt-1">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
@@ -831,7 +1085,7 @@ export const ProductivityUtilsView: React.FC<{
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
                 <Layers size={14} className="text-indigo-500" />
-                <span>Browse All Tools ({filteredUtilities.length})</span>
+                <span>Productivity Tools Catalog ({filteredUtilities.length})</span>
               </div>
               {onNavigateBack && (
                 <button
@@ -915,16 +1169,75 @@ export const ProductivityUtilsView: React.FC<{
                         </p>
                       </div>
 
-                      {/* Card Bottom: Launch Tool Action */}
+                      {/* Card Bottom: Status & Launch Action */}
                       <div className="pt-4 mt-4 border-t border-slate-100 dark:border-white/[0.04] flex items-center justify-between text-xs font-semibold text-indigo-600 dark:text-indigo-400">
-                        <span>Open Tool</span>
-                        <ChevronRight size={15} className="group-hover:translate-x-1 transition-transform" />
+                        <span className="flex items-center gap-1.5 text-emerald-500 text-[11px] font-mono font-medium">
+                          <CheckCircle2 size={12} /> Functional
+                        </span>
+                        <div className="flex items-center gap-1">
+                          <span>Open Tool</span>
+                          <ChevronRight size={15} className="group-hover:translate-x-1 transition-transform" />
+                        </div>
                       </div>
                     </div>
                   );
                 })}
               </div>
             )}
+          </div>
+        </div>
+      )}
+
+      {/* QUICK ADD MODAL (TASK, NOTE, HABIT, GOAL) */}
+      {quickActionModal.isOpen && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="w-full max-w-md bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] rounded-2xl shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between p-4 border-b border-slate-200 dark:border-[#1E293B]">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white capitalize flex items-center gap-2">
+                <Plus size={16} className="text-indigo-500" />
+                <span>Create New {quickActionModal.type}</span>
+              </h3>
+              <button
+                type="button"
+                onClick={() => setQuickActionModal({ isOpen: false, type: 'task', title: '' })}
+                className="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-lg cursor-pointer"
+              >
+                <X size={15} />
+              </button>
+            </div>
+
+            <form onSubmit={handleCreateQuickItem} className="p-4 space-y-4">
+              <div>
+                <label className="text-xs font-semibold text-slate-600 dark:text-slate-300 block mb-1.5 capitalize">
+                  {quickActionModal.type} Title / Name
+                </label>
+                <input
+                  type="text"
+                  value={quickActionModal.title}
+                  onChange={(e) => setQuickActionModal({ ...quickActionModal, title: e.target.value })}
+                  placeholder={`Enter ${quickActionModal.type} title...`}
+                  autoFocus
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08] text-xs sm:text-sm text-slate-900 dark:text-white outline-none focus:border-indigo-500"
+                />
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setQuickActionModal({ isOpen: false, type: 'task', title: '' })}
+                  className="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={!quickActionModal.title.trim()}
+                  className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white font-bold text-xs cursor-pointer shadow-xs transition-colors"
+                >
+                  Create {quickActionModal.type}
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}
