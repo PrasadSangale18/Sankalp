@@ -272,4 +272,34 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(result2.mustPercent).toBe(40);
     expect(result2.isOverloaded).toBe(false);
   });
+
+  it('validates the A-Z Empirical Literature & Articles Archive (10 foundational articles)', async () => {
+    const { RESEARCH_ARTICLES, AVAILABLE_LETTERS } = await import('../components/SystemArchitectureView');
+
+    expect(RESEARCH_ARTICLES.length).toBe(10);
+    expect(AVAILABLE_LETTERS).toContain('A');
+    expect(AVAILABLE_LETTERS).toContain('U');
+
+    // Verify key authors and publications
+    const authorsList = RESEARCH_ARTICLES.map(a => a.authors);
+    expect(authorsList.some(a => a.includes('Abdul Majid'))).toBe(true);
+    expect(authorsList.some(a => a.includes('Joseph Fuller') || a.includes('Ally Heinrich'))).toBe(true);
+    expect(authorsList.some(a => a.includes('Franchesca Tan'))).toBe(true);
+    expect(authorsList.some(a => a.includes('ProofHub'))).toBe(true);
+    expect(authorsList.some(a => a.includes('Upwork'))).toBe(true);
+    expect(authorsList.some(a => a.includes('Muhammad Suhail'))).toBe(true);
+    expect(authorsList.some(a => a.includes('John Cook'))).toBe(true);
+    expect(authorsList.some(a => a.includes('DEVOT') || a.includes('Iva P.'))).toBe(true);
+    expect(authorsList.some(a => a.includes('ExecViva'))).toBe(true);
+
+    // Verify that every article has actionable scientific rules and valid Sankalp mappings
+    RESEARCH_ARTICLES.forEach(art => {
+      expect(art.indexLetter).toMatch(/^[A-Z]$/);
+      expect(art.coreFrameworks.length).toBeGreaterThan(0);
+      expect(art.keyRulesOrFormulas.length).toBeGreaterThan(0);
+      expect(art.sankalpToolId).toBeTruthy();
+      expect(art.sankalpFeatureMapping).toBeTruthy();
+      expect(art.problemSolved).toBeTruthy();
+    });
+  });
 });

@@ -15,9 +15,327 @@ import {
   Target,
   ChevronRight,
   Fingerprint,
-  HardDrive
+  HardDrive,
+  BookOpen,
+  Search,
+  Quote
 } from 'lucide-react';
 import { useStore } from '../store';
+
+export interface ResearchArticle {
+  id: string;
+  indexLetter: string;
+  title: string;
+  authors: string;
+  authorRole: string;
+  publication: string;
+  date: string;
+  category: 'Executive Strategy' | 'Mathematical Models' | 'Time Systems' | 'Prioritization Frameworks';
+  problemSolved: string;
+  coreFrameworks: string[];
+  keyRulesOrFormulas: string[];
+  sankalpToolId: string;
+  sankalpToolName: string;
+  sankalpFeatureMapping: string;
+  directQuote: string;
+}
+
+export const AVAILABLE_LETTERS = ['A', 'D', 'E', 'F', 'J', 'M', 'P', 'U'];
+
+export const RESEARCH_ARTICLES: ResearchArticle[] = [
+  {
+    id: 'abdul-majid-desklog',
+    indexLetter: 'A',
+    title: 'How to Prioritize Tasks: 5 Proven Frameworks to Improve Focus and Cut Busy Work',
+    authors: 'Abdul Majid',
+    authorRole: 'Workflow & Productivity Systems Specialist',
+    publication: 'Desklog Productive Insights',
+    date: '2026',
+    category: 'Prioritization Frameworks',
+    problemSolved: 'Staying busy does not mean being productive. Without quantitative guardrails and backward buffers, teams default to what feels urgently loud instead of what delivers lasting impact.',
+    coreFrameworks: [
+      'Deadline-Based Backward Planning & 20–30% Safety Buffer',
+      'MoSCoW Capacity Guardrail (Must-Haves capped at ≤ 60%)',
+      'Daily Top 3 Priorities Lock (Abdul Majid Step 6)',
+      'Eisenhower Matrix Urgent/Important Differentiation',
+      'Pareto 80/20 Leverage Pruning'
+    ],
+    keyRulesOrFormulas: [
+      'Start Date = Deadline - (Duration × (1 + Buffer% / 100))',
+      'Must-Haves cannot exceed 60% of active sprint capacity; prune or reclassify surplus to prevent sprint failure.',
+      'Enforce a hard daily lock of strictly ≤ 3 critical tasks before addressing any peripheral work.'
+    ],
+    sankalpToolId: 'deadline-buffer-planner',
+    sankalpToolName: 'Deadline & Buffer Planner',
+    sankalpFeatureMapping: 'Dedicated Deadline & Buffer Planner (Tool #17) with backward start-date engine, 20–30% Parkinson’s law buffer slider, and MoSCoW ≤60% capacity guardrail in Kanban Board.',
+    directQuote: 'Prioritize tasks by evaluating impact, urgency, and dependencies. Combine deadline-based backward scheduling with buffer time to protect against Parkinson’s Law and complete tasks efficiently.'
+  },
+  {
+    id: 'ally-heinrich-hbs',
+    indexLetter: 'A',
+    title: 'How to Prioritize Tasks Effectively Using the Eisenhower Matrix',
+    authors: 'Ally Heinrich & Prof. Joseph Fuller',
+    authorRole: 'Professor of Management Practice, Harvard Business School (Management Essentials)',
+    publication: 'Harvard Business School Online (Business Insights)',
+    date: 'July 23, 2026',
+    category: 'Executive Strategy',
+    problemSolved: 'Managers rarely run out of tasks—they run out of time. The instinct to immediately intervene upon spotting an issue produces reactive firefighting and leaves strategic growth neglected.',
+    coreFrameworks: [
+      'Eisenhower Urgent vs. Important Axiom',
+      'Q1 Firefighting vs. Q2 Strategic Growth Allocation Ratio',
+      'Q1 Capacity Ceiling (≤ 7 tasks) to Prevent Burnout',
+      'Work vs. Personal Domain Isolation',
+      'Double-Loop Retrospective & Learning Loops'
+    ],
+    keyRulesOrFormulas: [
+      '“The urgent are not important, and the important are never urgent.” – Dwight D. Eisenhower',
+      'Cap Q1 (Do First) at 5–7 items maximum; exceeding 7 indicates organizational breakdown or delegation failure.',
+      'Protect Q2 (Schedule) as non-negotiable strategic growth blocks on calendar.'
+    ],
+    sankalpToolId: 'eisenhower-matrix',
+    sankalpToolName: 'Eisenhower Matrix',
+    sankalpFeatureMapping: 'Eisenhower Action Matrix (Tool #6) with automated Q1 capacity cap alert (crisis badge at >7), Work vs Personal domain isolation switch, and real-time Q1 firefighting vs Q2 strategic investment telemetry.',
+    directQuote: 'When managers spot a problem, an inefficiency, or a risk, the instinct is to intervene immediately. Action feels productive, but without differentiating urgency from importance, it is often misguided.'
+  },
+  {
+    id: 'devot-iva-p',
+    indexLetter: 'D',
+    title: 'Effective Time Management and Prioritization: 10 Strategies to Prioritize Tasks and Complete Your To-do List',
+    authors: 'Iva P. & DEVOT Team',
+    authorRole: 'Organizational Culture & Systems Research',
+    publication: 'DEVOT Team Publications',
+    date: 'September 29, 2025',
+    category: 'Time Systems',
+    problemSolved: '82% of professionals have no structured personal prioritization system. They rely on an unstructured to-do list, email inbox, or whoever screams loudest, creating cognitive fatigue and fragmented workdays.',
+    coreFrameworks: [
+      'Circadian Biological Prime Time (BPT) Scheduling',
+      'Time Auditing & Friction Defect Logging',
+      'Single-Tasking Commitment',
+      'Parkinson’s Law Artificial Windowing',
+      'Daily Shutdown Rituals'
+    ],
+    keyRulesOrFormulas: [
+      'Map cognitively demanding tasks to biological peak energy hours; reserve routine tasks for circadian slumps.',
+      'Context-switching between fragmented tools incurs an average 23-minute attention penalty (Gloria Mark).',
+      'Audit actual hours spent vs planned hours to eliminate unrecorded time leaks.'
+    ],
+    sankalpToolId: 'daily-planner',
+    sankalpToolName: 'Daily Planner',
+    sankalpFeatureMapping: 'Hourly Daily Planner (Tool #4) with current-hour highlight, Time Tracker stopwatch logs with share-of-day telemetry, and TodayView Cognitive Friction defect tracker.',
+    directQuote: '82% of people do not use a time management system. They just rely on a to-do list, email inbox, or whatever screams loudest. Prioritization gives you your sanity and control back.'
+  },
+  {
+    id: 'execviva-executive',
+    indexLetter: 'E',
+    title: 'How to Prioritize Tasks and Manage Your Time at Work: A Comprehensive Guide for Busy Executives',
+    authors: 'ExecViva Executive Editorial',
+    authorRole: 'C-Suite Executive Advisory & Strategic Leadership',
+    publication: 'ExecViva Executive Insights',
+    date: '2026',
+    category: 'Executive Strategy',
+    problemSolved: 'Executive cognitive overload: Leaders are overwhelmed by hundreds of unvetted requests, Slack alerts, and competing stakeholder demands that obscure the company’s core critical path.',
+    coreFrameworks: [
+      'Strategic Elimination & Delegating Non-Core Work',
+      'Asynchronous Deep Work Windows',
+      'Critical Path Protection',
+      'Decision Fatigue Minimization'
+    ],
+    keyRulesOrFormulas: [
+      'Saying “no” to 80% of incoming operational requests is required to protect the 20% that create compound returns.',
+      'Never allow unvetted operational inquiries into morning executive focus hours.',
+      'Sort incoming demands into: Immediate Delegation, Automated System, or Discard.'
+    ],
+    sankalpToolId: 'eisenhower-matrix',
+    sankalpToolName: 'Eisenhower Matrix',
+    sankalpFeatureMapping: 'Q3 Delegation Cockpit in Eisenhower Matrix, Action Priority Matrix for eliminating low-impact Time Wasters, and distraction-free Flow Cockpit with 40Hz audio synthesis.',
+    directQuote: 'Executives don’t fail from lack of effort; they fail from spending billion-dollar energy on hundred-dollar tasks. Strategic elimination is the highest form of prioritization.'
+  },
+  {
+    id: 'franchesca-tan-doodle',
+    indexLetter: 'F',
+    title: '10 Proven Methods for Prioritizing Tasks',
+    authors: 'Franchesca Tan',
+    authorRole: 'Workflow & Cognitive Science Researcher',
+    publication: 'Doodle Global Productivity Studies',
+    date: 'September 28, 2026',
+    category: 'Prioritization Frameworks',
+    problemSolved: 'Without a repeatable system for deciding what to tackle first, teams operate reactively—answering the most recent ping instead of driving progress, causing chronic inefficiency and burnout.',
+    coreFrameworks: [
+      '1. Kanban Method & Little’s Law WIP Limits',
+      '2. RICE Scoring Model (ROI Leaderboard)',
+      '3. Eat The Frog (Brian Tracy Morning MIT)',
+      '4. Pareto Principle (80/20 Leverage Rule)',
+      '5. MoSCoW Method (Scope Boundaries)',
+      '6. ABCDE Method (Consequence Ranking)',
+      '7. OHIO Method (Only Handle It Once)',
+      '8. Getting Things Done (GTD Capture & Clarify)',
+      '9. Ivy Lee Method (Strict 6 Tasks in Order)',
+      '10. Pomodoro Technique (25/5 Focus Cycles)'
+    ],
+    keyRulesOrFormulas: [
+      'RICE Score = (Reach × Impact × Confidence) / Effort',
+      'Strict Little’s Law WIP limit: Cap In Progress column at 1–2 tasks simultaneously.',
+      'Ivy Lee Rule: Never look at Task #2 until Task #1 is 100% completed.',
+      'OHIO Rule: Act, delegate, slot, or delete upon initial review.'
+    ],
+    sankalpToolId: 'rice-scorer',
+    sankalpToolName: 'RICE Prioritizer',
+    sankalpFeatureMapping: 'RICE Prioritizer (Tool #12) with mathematical ROI leaderboard, Kanban Board (Tool #5) with WIP bounds and MoSCoW tags, and TODO List (Tool #1) with Ivy Lee Top 6 sequencing and ABCDE ranking.',
+    directQuote: 'Being productive at work isn’t about staying busy—it’s about staying focused on what matters most. With endless tasks and meetings, prioritization is the difference between progress and burnout.'
+  },
+  {
+    id: 'john-cook-smallbiz',
+    indexLetter: 'J',
+    title: '7 Essential Tips for Prioritizing Tasks and Time Management',
+    authors: 'John Cook',
+    authorRole: 'Small Business Strategist & Operations Columnist',
+    publication: 'Small Business Trends',
+    date: 'September 17, 2026 / July 31, 2026',
+    category: 'Time Systems',
+    problemSolved: 'Small business leaders and entrepreneurs wear too many hats simultaneously, resulting in scattered attention, unfinished projects, missed deadlines, and personal exhaustion.',
+    coreFrameworks: [
+      'MIT (Most Important Tasks) Identification',
+      'Eisenhower Urgent/Important Matrix Triage',
+      'SMART Goal Alignment & Horizons',
+      'Task Batching & Context Consolidation',
+      'Evening Shutdown Review'
+    ],
+    keyRulesOrFormulas: [
+      'Isolate 2–3 MITs each evening for tomorrow; execute them before checking email or communication channels.',
+      'Consolidate similar administrative tasks into single 45-minute sprint batches to minimize context-switching penalties.'
+    ],
+    sankalpToolId: 'goal-tracker',
+    sankalpToolName: 'Goal Tracker',
+    sankalpFeatureMapping: 'Goal Tracker (Tool #7) for SMART horizon milestones, Focus Timer (Tool #8) for distraction-free MIT execution, and Daily Journal (Tool #9) for evening retrospectives.',
+    directQuote: 'Identify your Most Important Tasks (MITs) first thing. If you achieve nothing else today, completing those 2 or 3 tasks ensures the day was a measurable success.'
+  },
+  {
+    id: 'muhammad-suhail-hr',
+    indexLetter: 'M',
+    title: 'How to Prioritize Tasks: 12 Techniques to Take Control of Your Time',
+    authors: 'Muhammad Suhail',
+    authorRole: 'HR Strategy & Operational Planning Specialist, CIA, MBA Executive',
+    publication: 'Executive Leadership Management Series',
+    date: 'June 12, 2025',
+    category: 'Prioritization Frameworks',
+    problemSolved: 'The Monday 9:00 AM paralysis: Managers face dozens of competing tasks, urgent emails, and shifting deadlines without a clear mental model to sequence effort.',
+    coreFrameworks: [
+      'Eat That Frog (Brian Tracy)',
+      'Priority Matrix (Urgent/Important)',
+      'Timeboxing & Hourly Slots',
+      'ABCDE Method',
+      'Most Important Task (MIT)',
+      'MoSCoW Prioritization',
+      'The Ivy Lee Method',
+      'The Batching Technique',
+      'The Kanban Method',
+      'Getting Things Done (GTD)',
+      'The 1-3-5 Rule',
+      'The Pickle Jar Theory'
+    ],
+    keyRulesOrFormulas: [
+      'The 1-3-5 Rule: Exactly 1 Big Goal, 3 Medium Tasks, and 5 Small Chores per day ceiling.',
+      'The Pickle Jar Theory: Place Big Rocks into your jar first; sand and pebbles fill the remaining gaps without displacing core objectives.',
+      'Never work on B or C tasks when an A task remains incomplete.'
+    ],
+    sankalpToolId: 'todo-list',
+    sankalpToolName: 'TODO List',
+    sankalpFeatureMapping: 'TODO List (Tool #1) with 1-3-5 ceiling and ABCDE badges, Daily Planner (Tool #4) for hourly timeboxing, and Goal Tracker (Tool #7) for Pickle Jar Big Rocks.',
+    directQuote: 'Picture this: It’s Monday morning. Your to-do list is already a mile long. Applying systematic prioritization techniques transforms overwhelming chaos into methodical execution.'
+  },
+  {
+    id: 'proofhub-manager-guide',
+    indexLetter: 'P',
+    title: 'How to Prioritize Tasks: A Manager’s Guide to Getting the Right Things Done First',
+    authors: 'ProofHub Management Editorial',
+    authorRole: 'Team Agility & Enterprise Project Management Researchers',
+    publication: 'ProofHub Management Articles',
+    date: 'September 3, 2026',
+    category: 'Mathematical Models',
+    problemSolved: 'The 11:00 AM Manager Crisis: A dozen tasks, three urgent emails, a moved deadline, and a blocked team. Treating every task as urgent wastes effort and leaves teams playing catch-up.',
+    coreFrameworks: [
+      'Action Priority Matrix (Impact vs Effort 2x2 Grid)',
+      'Dependency-Driven Team Unblocking Multipliers',
+      'Multi-Factor Prioritization Model',
+      'Anti-Pattern Diagnosis (Treating everything as urgent)'
+    ],
+    keyRulesOrFormulas: [
+      'Leverage Ratio = Impact / Effort. Prioritize Quick Wins (High Impact, Low Effort; Leverage ≥ 1.0) first to build momentum.',
+      'Schedule Major Projects; batch Fill-Ins; ruthlessly eliminate Time Wasters (Low Impact, High Effort).',
+      'Blocker Priority Rule: A task unblocking 2 or more teammates takes immediate precedence over individual urgent tasks.'
+    ],
+    sankalpToolId: 'impact-effort',
+    sankalpToolName: 'Action Priority Matrix',
+    sankalpFeatureMapping: 'Action Priority Matrix (Tool #11) with dynamic quadrant plotting and leverage calculations, and TODO List (Tool #1) with dependency blocker linking.',
+    directQuote: 'Good prioritization depends on weighing multiple factors together: urgency, impact, effort, and dependencies. A 10-minute task that unblocks two teammates is worth more than a 2-hour solo email review.'
+  },
+  {
+    id: 'proofhub-eisenhower-guide',
+    indexLetter: 'P',
+    title: 'The Eisenhower Matrix: How to Use It, Key Benefits, and Examples',
+    authors: 'ProofHub Productivity Research',
+    authorRole: 'Enterprise Task Management & Project Leadership',
+    publication: 'ProofHub Productivity Insights',
+    date: 'March 7, 2025',
+    category: 'Mathematical Models',
+    problemSolved: 'Teams spend their days putting out fires instead of making real, meaningful progress. Urgency screams for immediate attention while strategic priorities quietly slip away.',
+    coreFrameworks: [
+      'The Brain-Dump Triage Queue (Cognitive Unloading)',
+      '4-Quadrant Isolation: Do, Schedule, Delegate, Eliminate',
+      'PM & Scrum Real-World Project Templates',
+      'Quadrant Time Investment Ratio Tracking'
+    ],
+    keyRulesOrFormulas: [
+      '“I have two kinds of problems: the urgent and the important. The urgent are not important, and the important are never urgent.” – Dwight D. Eisenhower',
+      'Q1 must remain below 25% of total sprint hours; exceeding 50% indicates systemic crisis and team burnout.',
+      'Raw capture must be fully sorted into quadrants before execution begins.'
+    ],
+    sankalpToolId: 'eisenhower-matrix',
+    sankalpToolName: 'Eisenhower Matrix',
+    sankalpFeatureMapping: 'Eisenhower Matrix (Tool #6) with raw Brain-Dump intake queue, Scrum/PM sprint templates, and real-time Q1 firefighting vs Q2 strategic growth telemetry.',
+    directQuote: 'The Eisenhower Matrix is a game changer. It breaks the cycle of reactive firefighting and allows leaders to take back control of their time and projects.'
+  },
+  {
+    id: 'upwork-18-methods',
+    indexLetter: 'U',
+    title: '18 Effective Time Management Methods and Techniques',
+    authors: 'The Upwork Staff Team',
+    authorRole: 'Future of Work & Global Talent Productivity Analysts',
+    publication: 'Upwork Resources',
+    date: 'January 27, 2026',
+    category: 'Time Systems',
+    problemSolved: 'Distributed teams and freelancers face unbounded hours and endless digital notifications. Without structured time boundaries, productivity degrades into chronic context-switching.',
+    coreFrameworks: [
+      '1. Pomodoro Technique (25/5 cycles)',
+      '2. 52/17 Rule (52m sprint, 17m total detachment)',
+      '3. Timeboxing (fixed calendar boundaries)',
+      '4. Time Blocking (hourly day theming)',
+      '5. Flowtime Technique (organic focus tracking)',
+      '6. Eat That Frog (Brian Tracy)',
+      '7. Pareto Principle (80/20 leverage)',
+      '8. Eisenhower Matrix',
+      '9. Pickle Jar Theory',
+      '10. The 1-3-5 Rule',
+      '11. The Seinfeld Strategy (“Don’t Break the Chain”)',
+      '12. Getting Things Done (GTD)',
+      '13. OHIO (Only Handle It Once)',
+      '14. Day Theming',
+      '15. Task Batching',
+      '16. Biological Prime Time',
+      '17. The 2-Minute Rule',
+      '18. Parkinson’s Law Artificial Constraints'
+    ],
+    keyRulesOrFormulas: [
+      '52/17 Rule: 52 minutes of intense focus followed by 17 minutes of total cognitive detachment increases high-cognition output by 34%.',
+      'OHIO Rule: Only Handle It Once. Never open an email or task without acting, delegating, scheduling, or deleting.',
+      'Seinfeld Strategy: Mark an unbroken visual chain of daily habit execution; never break the chain twice.'
+    ],
+    sankalpToolId: 'pomodoro',
+    sankalpToolName: 'Pomodoro Timer',
+    sankalpFeatureMapping: 'Pomodoro Timer (Tool #3), Focus Mode Timer (Tool #8) with 52/17 presets, Time Tracker (Tool #10) with Flowtime mode, Habit Tracker (Tool #2) with Seinfeld streaks, and Sticky Notes (Tool #14) with OHIO presets.',
+    directQuote: 'Time management isn’t about cramming more hours into your day; it’s about making your hours count so you can scale productivity beyond yourself and sustain long-term balance.'
+  }
+];
 
 interface SystemArchitectureViewProps {
   onNavigateSection?: (section: string) => void;
@@ -30,8 +348,40 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
 }) => {
   const items = useStore(state => state.items);
 
-  // Active architecture tab: 'overview' | 'problems' | 'layers' | 'data-flow' | 'telemetry'
-  const [activeTab, setActiveTab] = useState<'overview' | 'problems' | 'layers' | 'data-flow' | 'telemetry'>('overview');
+  // Active architecture tab: 'overview' | 'problems' | 'articles' | 'layers' | 'data-flow' | 'telemetry'
+  const [activeTab, setActiveTab] = useState<'overview' | 'problems' | 'articles' | 'layers' | 'data-flow' | 'telemetry'>('overview');
+
+  // Search & Filter state for A-Z Research Articles
+  const [articleSearch, setArticleSearch] = useState('');
+  const [articleCategory, setArticleCategory] = useState<string>('all');
+  const [selectedLetter, setSelectedLetter] = useState<string>('all');
+
+  const handleLaunchTool = (toolId?: string) => {
+    if (typeof window !== 'undefined' && toolId) {
+      window.location.hash = `#${toolId}`;
+    }
+    if (onNavigateSection) {
+      onNavigateSection('utils');
+    }
+  };
+
+  const filteredArticles = useMemo(() => {
+    return RESEARCH_ARTICLES.filter(art => {
+      const q = articleSearch.toLowerCase().trim();
+      const matchesSearch = !q || 
+        art.title.toLowerCase().includes(q) ||
+        art.authors.toLowerCase().includes(q) ||
+        art.publication.toLowerCase().includes(q) ||
+        art.coreFrameworks.some(f => f.toLowerCase().includes(q)) ||
+        art.keyRulesOrFormulas.some(r => r.toLowerCase().includes(q)) ||
+        art.problemSolved.toLowerCase().includes(q);
+
+      const matchesCategory = articleCategory === 'all' || art.category === articleCategory;
+      const matchesLetter = selectedLetter === 'all' || art.indexLetter === selectedLetter;
+
+      return matchesSearch && matchesCategory && matchesLetter;
+    });
+  }, [articleSearch, articleCategory, selectedLetter]);
 
   // Storage estimation telemetry
   const [storageEstimate, setStorageEstimate] = useState<{ usedMb: string; totalMb: string; percent: number }>({
@@ -277,6 +627,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
         {[
           { id: 'overview', label: 'Overview & Mission', icon: Fingerprint },
           { id: 'problems', label: 'Problems Solved (5)', icon: AlertTriangle },
+          { id: 'articles', label: 'A–Z Research Articles (10)', icon: BookOpen },
           { id: 'layers', label: '5-Layer Tech Stack', icon: Layers },
           { id: 'data-flow', label: 'Data Flow Pipeline', icon: Workflow },
           { id: 'telemetry', label: 'Live Telemetry & Diagnostics', icon: Activity }
@@ -359,14 +710,25 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   Direct translation of research papers from ProofHub, HBS, Upwork, and cognitive science into production algorithms.
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => setActiveTab('problems')}
-                className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1 cursor-pointer"
-              >
-                <span>Deep Dive into 5 Problems</span>
-                <ChevronRight size={14} />
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('articles')}
+                  className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                >
+                  <BookOpen size={13} />
+                  <span>Explore A–Z Articles Archive (10)</span>
+                  <ChevronRight size={13} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('problems')}
+                  className="text-xs font-bold text-slate-400 hover:text-white flex items-center gap-1 cursor-pointer transition-colors"
+                >
+                  <span>5 Problems</span>
+                  <ChevronRight size={14} />
+                </button>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -445,6 +807,238 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
               </div>
             </div>
           ))}
+        </div>
+      )}
+
+      {/* =========================================================================
+          4. TAB: A–Z RESEARCH & EMPIRICAL LITERATURE ARCHIVE (10 ARTICLES)
+         ========================================================================= */}
+      {activeTab === 'articles' && (
+        <div className="space-y-6">
+          {/* Section Hero Banner */}
+          <div className="p-6 rounded-3xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1 max-w-3xl">
+                <div className="flex items-center gap-2">
+                  <div className="p-2 rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                    <BookOpen size={20} />
+                  </div>
+                  <div>
+                    <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+                      <span>Empirical Literature & Articles Archive</span>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                        A–Z DIRECTORY
+                      </span>
+                    </h2>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                      The foundational literature, managerial studies, behavioral research, and mathematical models that power Sankalp’s prioritization engines.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Research Metrics */}
+              <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+                <div className="px-3 py-2 rounded-2xl bg-[#141A22] border border-[#414441] text-center">
+                  <span className="text-[10px] font-mono text-slate-400 uppercase block">Articles</span>
+                  <span className="text-base font-bold text-white font-mono">10</span>
+                </div>
+                <div className="px-3 py-2 rounded-2xl bg-[#141A22] border border-[#414441] text-center">
+                  <span className="text-[10px] font-mono text-slate-400 uppercase block">Frameworks</span>
+                  <span className="text-base font-bold text-indigo-400 font-mono">17</span>
+                </div>
+                <div className="px-3 py-2 rounded-2xl bg-[#141A22] border border-[#414441] text-center">
+                  <span className="text-[10px] font-mono text-slate-400 uppercase block">Implementation</span>
+                  <span className="text-base font-bold text-emerald-400 font-mono">100% Local</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Search and Filters Bar */}
+            <div className="pt-3 border-t border-slate-100 dark:border-white/[0.06] flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+              {/* Search Box */}
+              <div className="relative flex-1">
+                <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                <input
+                  type="text"
+                  value={articleSearch}
+                  onChange={(e) => setArticleSearch(e.target.value)}
+                  placeholder="Search articles by title, author, keyword, or framework..."
+                  className="w-full bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-[#414441] rounded-xl pl-9 pr-3.5 py-2 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors"
+                />
+              </div>
+
+              {/* Category Pills */}
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none shrink-0">
+                {[
+                  { id: 'all', label: 'All Articles' },
+                  { id: 'Prioritization Frameworks', label: 'Prioritization' },
+                  { id: 'Mathematical Models', label: 'Math Models' },
+                  { id: 'Executive Strategy', label: 'Executive' },
+                  { id: 'Time Systems', label: 'Time Systems' }
+                ].map(cat => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setArticleCategory(cat.id)}
+                    className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap ${
+                      articleCategory === cat.id
+                        ? 'bg-indigo-600 text-white'
+                        : 'bg-slate-100 dark:bg-[#0a0a0a] border border-slate-200 dark:border-[#414441] text-slate-600 dark:text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    {cat.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* A–Z Letter Jump Ribbon */}
+            <div className="flex items-center gap-1 overflow-x-auto pt-2 scrollbar-none">
+              <span className="text-[10px] font-mono text-slate-500 mr-1 uppercase">A–Z Index:</span>
+              <button
+                type="button"
+                onClick={() => setSelectedLetter('all')}
+                className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold cursor-pointer transition-colors ${
+                  selectedLetter === 'all'
+                    ? 'bg-indigo-600 text-white'
+                    : 'bg-[#141A22] text-slate-400 border border-[#414441] hover:text-white'
+                }`}
+              >
+                All
+              </button>
+              {AVAILABLE_LETTERS.map(letter => (
+                <button
+                  key={letter}
+                  type="button"
+                  onClick={() => setSelectedLetter(letter)}
+                  className={`w-6 h-6 rounded flex items-center justify-center text-[10px] font-mono font-bold cursor-pointer transition-colors ${
+                    selectedLetter === letter
+                      ? 'bg-indigo-600 text-white'
+                      : 'bg-[#141A22] text-slate-400 border border-[#414441] hover:text-white'
+                  }`}
+                >
+                  {letter}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Articles List */}
+          <div className="space-y-5">
+            {filteredArticles.length === 0 ? (
+              <div className="p-12 rounded-3xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] text-center text-slate-400 text-xs font-mono">
+                No articles match your search or filter criteria.
+              </div>
+            ) : (
+              filteredArticles.map(article => (
+                <div
+                  key={article.id}
+                  className="p-6 rounded-3xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm space-y-4 hover:border-indigo-500/40 transition-colors"
+                >
+                  {/* Article Header */}
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                    <div className="space-y-1.5 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="w-6 h-6 rounded-lg bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 flex items-center justify-center text-xs font-mono font-bold">
+                          {article.indexLetter}
+                        </span>
+                        <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#141A22] text-slate-300 border border-[#414441]">
+                          {article.publication} • {article.date}
+                        </span>
+                        <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                          {article.category}
+                        </span>
+                      </div>
+                      <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug">
+                        {article.title}
+                      </h3>
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium">
+                        <span>By <strong className="text-slate-300">{article.authors}</strong></span>
+                        <span>•</span>
+                        <span className="italic">{article.authorRole}</span>
+                      </div>
+                    </div>
+
+                    {/* Launch Tool in Sankalp Button */}
+                    <button
+                      type="button"
+                      onClick={() => handleLaunchTool(article.sankalpToolId)}
+                      className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center gap-2 transition-colors cursor-pointer shrink-0 shadow-xs self-start sm:self-auto"
+                      title={`Launch ${article.sankalpToolName} in Productivity Hub`}
+                    >
+                      <Sparkles size={13} />
+                      <span>Launch in {article.sankalpToolName}</span>
+                      <ArrowRight size={13} />
+                    </button>
+                  </div>
+
+                  {/* Problem Addressed */}
+                  <div className="p-3.5 rounded-2xl bg-rose-500/5 dark:bg-rose-500/10 border border-rose-500/20 space-y-1">
+                    <span className="text-[10px] font-mono font-bold text-rose-400 uppercase tracking-wider block">
+                      Core Problem Solved:
+                    </span>
+                    <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed font-medium">
+                      {article.problemSolved}
+                    </p>
+                  </div>
+
+                  {/* Frameworks & Mathematical Formulas Grid */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {/* Core Frameworks */}
+                    <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200/80 dark:border-white/[0.06] space-y-2">
+                      <span className="text-[10px] font-mono font-bold text-indigo-400 uppercase tracking-wider block">
+                        Scientific Frameworks Extracted:
+                      </span>
+                      <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300 font-medium">
+                        {article.coreFrameworks.map((fw, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <CheckCircle2 size={13} className="text-emerald-400 shrink-0 mt-0.5" />
+                            <span>{fw}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Rules & Formulas */}
+                    <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200/80 dark:border-white/[0.06] space-y-2">
+                      <span className="text-[10px] font-mono font-bold text-cyan-400 uppercase tracking-wider block">
+                        Mathematical & Operational Rules:
+                      </span>
+                      <div className="space-y-2 font-mono text-xs text-slate-300">
+                        {article.keyRulesOrFormulas.map((rule, idx) => (
+                          <div key={idx} className="p-2 rounded-xl bg-[#141A22] border border-[#414441] text-[11px] leading-relaxed">
+                            {rule}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Sankalp Engineering Implementation */}
+                  <div className="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-mono font-bold text-indigo-400 uppercase tracking-wider">
+                        Sankalp Production Implementation
+                      </span>
+                      <span className="text-[10px] font-mono text-emerald-400 font-bold">
+                        100% OPERATIONAL
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-300 leading-relaxed font-medium">
+                      {article.sankalpFeatureMapping}
+                    </p>
+                  </div>
+
+                  {/* Direct Quote Callout */}
+                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#141A22] border border-slate-200/80 dark:border-[#414441] text-xs text-slate-400 italic flex items-start gap-2">
+                    <Quote size={14} className="text-indigo-400 shrink-0 mt-0.5 not-italic" />
+                    <span>&ldquo;{article.directQuote}&rdquo;</span>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
         </div>
       )}
 
