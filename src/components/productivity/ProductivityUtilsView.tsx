@@ -24,10 +24,11 @@ import {
   Keyboard, 
   Gauge, 
   Presentation,
-  ChevronRight
+  ChevronRight,
+  BookOpen
 } from 'lucide-react';
 
-// Import all 24 utilities
+// Import all utilities
 import { DailyJournalUtil } from './utils/DailyJournalUtil';
 import { DailyPlannerUtil } from './utils/DailyPlannerUtil';
 import { EisenhowerUtil } from './utils/EisenhowerUtil';
@@ -38,6 +39,7 @@ import { InfiniteWhiteboardUtil } from './utils/InfiniteWhiteboardUtil';
 import { KanbanBoardUtil } from './utils/KanbanBoardUtil';
 import { MeetingCostUtil } from './utils/MeetingCostUtil';
 import { MeetingNotesUtil } from './utils/MeetingNotesUtil';
+import { NoteTakingTemplateUtil } from './utils/NoteTakingTemplateUtil';
 import { PomodoroUtil } from './utils/PomodoroUtil';
 import { PowerPointGenUtil } from './utils/PowerPointGenUtil';
 import { ProsConsUtil } from './utils/ProsConsUtil';
@@ -64,6 +66,7 @@ export type UtilityId =
   | 'kanban-board'
   | 'meeting-cost'
   | 'meeting-notes'
+  | 'note-taking-template'
   | 'pomodoro'
   | 'powerpoint-generator'
   | 'pros-cons'
@@ -268,6 +271,15 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     component: InfiniteWhiteboardUtil,
     keywords: ['whiteboard', 'sketch', 'diagrams', 'shapes', 'arrows']
   },
+  {
+    id: 'note-taking-template',
+    name: 'Note-Taking Template',
+    category: 'Notes & Canvas',
+    description: 'Take structured notes with the Cornell, outline, mind map or charting method; write in Markdown and see a live preview. Notes save automatically per class in your browser.',
+    icon: BookOpen,
+    component: NoteTakingTemplateUtil,
+    keywords: ['notes', 'cornell', 'outline', 'mind map', 'charting', 'class', 'markdown']
+  },
 
   // 5. Writing & Output
   {
@@ -318,7 +330,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
 ];
 
 const CATEGORIES = [
-  'All (24)',
+  'All',
   'Timers & Trackers',
   'Planners & Tasks',
   'Decision & Estimation',
@@ -356,7 +368,7 @@ export const ProductivityUtilsView: React.FC<{
   };
 
   const [search, setSearch] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<string>('All (24)');
+  const [selectedCategory, setSelectedCategory] = useState<string>('All');
 
   const activeUtil = useMemo(() => {
     return UTILITIES_REGISTRY.find(u => u.id === activeUtilId) || null;
@@ -365,7 +377,7 @@ export const ProductivityUtilsView: React.FC<{
   const filteredUtilities = useMemo(() => {
     return UTILITIES_REGISTRY.filter(u => {
       // Category filter
-      if (selectedCategory !== 'All (24)' && u.category !== selectedCategory) {
+      if (selectedCategory !== 'All' && u.category !== selectedCategory) {
         return false;
       }
       // Search query
@@ -394,7 +406,7 @@ export const ProductivityUtilsView: React.FC<{
                 className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#0B0F15] hover:bg-slate-200 text-slate-700 dark:text-slate-300 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 <ArrowLeft size={14} />
-                <span>All Utilities (24)</span>
+                <span>All Utilities ({UTILITIES_REGISTRY.length})</span>
               </button>
 
               <div className="flex items-center gap-2">
@@ -438,12 +450,12 @@ export const ProductivityUtilsView: React.FC<{
               <div className="flex items-center gap-2">
                 <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 flex items-center gap-1.5">
                   <Wrench size={12} />
-                  Productivity Suite • 24 Local-First Tools
+                  Productivity Suite • {UTILITIES_REGISTRY.length} Local-First Tools
                 </span>
                 <span className="text-xs text-slate-400 font-mono">100% Offline Resilience</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                Productivity & Planning Utilities
+                Productivity &amp; Planning Utilities
               </h1>
               <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
                 Task managers, timers, trackers, planners, and decision-making aids — all with instant localStorage browser persistence and zero external dependencies.
@@ -453,7 +465,7 @@ export const ProductivityUtilsView: React.FC<{
             {/* Quick Stats Pill */}
             <div className="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-[#0B0F15] border border-slate-100 dark:border-white/[0.04] shrink-0 self-start md:self-auto">
               <div className="text-center pr-3 border-r border-slate-200 dark:border-white/[0.08]">
-                <span className="text-2xl font-black text-indigo-600 dark:text-indigo-400 font-mono block">24</span>
+                <span className="text-2xl font-black text-indigo-600 dark:text-indigo-400 font-mono block">{UTILITIES_REGISTRY.length}</span>
                 <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Utilities</span>
               </div>
               <div className="text-center pr-3 border-r border-slate-200 dark:border-white/[0.08]">
