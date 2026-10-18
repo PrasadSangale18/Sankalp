@@ -440,7 +440,7 @@ export const SignaturePadUtil: React.FC = () => {
                     className={`w-7 h-7 rounded-full border-2 transition-transform cursor-pointer flex items-center justify-center ${
                       isSelected 
                         ? 'scale-110 border-white ring-2 ring-slate-400/40 shadow-sm' 
-                        : 'border-[#2D3748] hover:scale-105'
+                        : 'border-[#414441] hover:scale-105'
                     }`}
                     style={{ backgroundColor: c.hex }}
                     title={c.label}
@@ -451,7 +451,7 @@ export const SignaturePadUtil: React.FC = () => {
           </div>
 
           {/* Mode Switcher: Draw / Erase */}
-          <div className="inline-flex rounded-lg bg-[#182029] border border-[#2D3748] p-0.5">
+          <div className="inline-flex rounded-lg bg-[#2a2b2a] border border-[#414441] p-0.5">
             <button
               type="button"
               onClick={() => setMode('draw')}
@@ -517,7 +517,7 @@ export const SignaturePadUtil: React.FC = () => {
         </div>
 
         {/* SIGNATURE CANVAS SURFACE (CHECKERBOARD PATTERN) */}
-        <div className="relative w-full h-64 rounded-xl border border-[#2D3748] overflow-hidden select-none bg-[#FFFFFF]"
+        <div className="relative w-full h-64 rounded-xl border border-[#414441] overflow-hidden select-none bg-[#FFFFFF]"
           style={{
             backgroundImage: 'repeating-conic-gradient(#E2E8F0 0% 25%, #FFFFFF 0% 50%)',
             backgroundPosition: '0 0, 8px 8px',
@@ -570,7 +570,7 @@ export const SignaturePadUtil: React.FC = () => {
             type="button"
             onClick={handleUndo}
             disabled={strokes.length === 0}
-            className="px-3.5 py-2 rounded-lg bg-[#182029] hover:bg-[#232B36] border border-[#2D3748] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            className="px-3.5 py-2 rounded-lg bg-[#2a2b2a] hover:bg-[#414441] border border-[#414441] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <RotateCcw size={13} />
             <span>Undo</span>
@@ -581,7 +581,7 @@ export const SignaturePadUtil: React.FC = () => {
             type="button"
             onClick={handleClear}
             disabled={strokes.length === 0}
-            className="px-3.5 py-2 rounded-lg bg-[#182029] hover:bg-[#232B36] hover:text-rose-400 border border-[#2D3748] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            className="px-3.5 py-2 rounded-lg bg-[#2a2b2a] hover:bg-[#414441] hover:text-rose-400 border border-[#414441] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <Trash2 size={13} />
             <span>Clear</span>
@@ -595,7 +595,7 @@ export const SignaturePadUtil: React.FC = () => {
               type="checkbox"
               checked={trimEdges}
               onChange={(e) => setTrimEdges(e.target.checked)}
-              className="rounded border-[#2D3748] bg-[#182029] text-blue-600 focus:ring-0 cursor-pointer"
+              className="rounded border-[#414441] bg-[#2a2b2a] text-blue-600 focus:ring-0 cursor-pointer"
             />
             <span>Trim empty edges</span>
           </label>
@@ -603,7 +603,7 @@ export const SignaturePadUtil: React.FC = () => {
       </div>
 
       {/* DOCUMENTATION SECTION (HOW IT WORKS) */}
-      <div className="pt-8 border-t border-[#232B36] space-y-6">
+      <div className="pt-8 border-t border-[#414441] space-y-6">
         <div className="flex items-center gap-2 text-base font-semibold text-slate-100">
           <Info className="w-5 h-5 text-slate-400" />
           <span>How It Works</span>
@@ -652,7 +652,7 @@ export const SignaturePadUtil: React.FC = () => {
           <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
             You can embed this util on your own site as a widget. Adding <code className="px-1.5 py-0.5 rounded bg-slate-800 text-indigo-400 font-mono text-xs">?embed=1</code> to the URL loads a compact version with just the tool itself; no header, menu, or documentation. Paste this snippet into your HTML:
           </p>
-          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#2D3748] text-xs font-mono text-slate-300 overflow-x-auto select-all">
+          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#414441] text-xs font-mono text-slate-300 overflow-x-auto select-all">
             &lt;iframe src="https://signature-pad.utils.com?embed=1" style="width:100%; height:600px; border:1px solid #ccc; border-radius:8px" title="Signature Pad"&gt;&lt;/iframe&gt;
           </div>
           <div className="flex items-center gap-3 pt-1">

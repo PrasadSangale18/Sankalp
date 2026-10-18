@@ -257,10 +257,10 @@ export const GoalTrackerUtil: React.FC = () => {
           value={inputTitle}
           onChange={(e) => setInputTitle(e.target.value)}
           placeholder="New goal..."
-          className="flex-1 bg-[#141A22] border border-[#232B36] rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-slate-500 transition-colors font-sans min-w-[200px]"
+          className="flex-1 bg-[#141A22] border border-[#414441] rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-slate-500 transition-colors font-sans min-w-[200px]"
         />
 
-        <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#141A22] border border-[#232B36] text-xs text-slate-400 font-mono">
+        <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#141A22] border border-[#414441] text-xs text-slate-400 font-mono">
           <Calendar size={14} className="text-slate-500" />
           <input
             type="date"
@@ -291,7 +291,7 @@ export const GoalTrackerUtil: React.FC = () => {
               onClick={() => setFilter(tab)}
               className={`px-3 py-1 rounded-md text-xs font-medium cursor-pointer transition-colors ${
                 filter === tab
-                  ? 'bg-[#1E2632] border border-[#2D3748] text-white shadow-xs'
+                  ? 'bg-[#1E2632] border border-[#414441] text-white shadow-xs'
                   : 'text-slate-400 hover:text-slate-200 border border-transparent'
               }`}
             >
@@ -327,7 +327,7 @@ export const GoalTrackerUtil: React.FC = () => {
                 onDragStart={() => handleDragStart(goal.id)}
                 onDragOver={handleDragOver}
                 onDrop={() => handleDrop(goal.id)}
-                className="rounded-xl bg-[#141A22] border border-[#232B36] overflow-hidden transition-all group"
+                className="rounded-xl bg-[#141A22] border border-[#414441] overflow-hidden transition-all group"
               >
                 {/* Goal Header */}
                 <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -360,7 +360,7 @@ export const GoalTrackerUtil: React.FC = () => {
 
                       {/* Progress Bar */}
                       <div className="flex items-center gap-3 mt-2">
-                        <div className="flex-1 h-2 bg-[#182029] rounded-full overflow-hidden border border-[#232B36]">
+                        <div className="flex-1 h-2 bg-[#2a2b2a] rounded-full overflow-hidden border border-[#414441]">
                           <div
                             className={`h-full rounded-full transition-all duration-300 ${
                               status === 'Completed' ? 'bg-emerald-500' : 'bg-blue-500'
@@ -379,7 +379,7 @@ export const GoalTrackerUtil: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setExpandedGoalId(isExpanded ? null : goal.id)}
-                      className="px-2.5 py-1 rounded-md border border-[#2D3748] hover:bg-[#1E2631] text-slate-300 text-xs font-medium flex items-center gap-1 transition-colors cursor-pointer"
+                      className="px-2.5 py-1 rounded-md border border-[#414441] hover:bg-[#1E2631] text-slate-300 text-xs font-medium flex items-center gap-1 transition-colors cursor-pointer"
                     >
                       <span>Milestones</span>
                       {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
@@ -398,7 +398,7 @@ export const GoalTrackerUtil: React.FC = () => {
 
                 {/* Expanded Milestones Section */}
                 {isExpanded && (
-                  <div className="p-4 bg-[#11161D] border-t border-[#232B36] space-y-3">
+                  <div className="p-4 bg-[#191a19] border-t border-[#414441] space-y-3">
                     <div className="space-y-2">
                       {goal.milestones.length === 0 ? (
                         <p className="text-xs text-slate-500 italic py-1">
@@ -408,7 +408,7 @@ export const GoalTrackerUtil: React.FC = () => {
                         goal.milestones.map((m) => (
                           <div
                             key={m.id}
-                            className="flex items-center justify-between gap-2.5 p-2 rounded-lg bg-[#141A22] border border-[#232B36] text-xs group"
+                            className="flex items-center justify-between gap-2.5 p-2 rounded-lg bg-[#141A22] border border-[#414441] text-xs group"
                           >
                             <label className="flex items-center gap-2.5 flex-1 min-w-0 cursor-pointer">
                               <input
@@ -443,7 +443,7 @@ export const GoalTrackerUtil: React.FC = () => {
                         onChange={(e) => setMilestoneInputs(prev => ({ ...prev, [goal.id]: e.target.value }))}
                         onKeyDown={(e) => e.key === 'Enter' && handleAddMilestone(goal.id)}
                         placeholder="Add milestone step..."
-                        className="flex-1 bg-[#141A22] border border-[#232B36] rounded-md px-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-slate-500 font-sans"
+                        className="flex-1 bg-[#141A22] border border-[#414441] rounded-md px-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-slate-500 font-sans"
                       />
                       <button
                         type="button"
@@ -463,7 +463,7 @@ export const GoalTrackerUtil: React.FC = () => {
       )}
 
       {/* DOCUMENTATION SECTION (HOW IT WORKS) */}
-      <div className="pt-8 border-t border-[#232B36] space-y-6">
+      <div className="pt-8 border-t border-[#414441] space-y-6">
         <div className="flex items-center gap-2 text-base font-semibold text-slate-100">
           <Info className="w-5 h-5 text-slate-400" />
           <span>How It Works</span>
@@ -510,7 +510,7 @@ export const GoalTrackerUtil: React.FC = () => {
           <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
             You can embed this util on your own site as a widget. Adding <code className="px-1.5 py-0.5 rounded bg-slate-800 text-indigo-400 font-mono text-xs">?embed=1</code> to the URL loads a compact version with just the tool itself; no header, menu, or documentation. Paste this snippet into your HTML:
           </p>
-          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#232B36] text-xs font-mono text-slate-300 overflow-x-auto select-all">
+          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#414441] text-xs font-mono text-slate-300 overflow-x-auto select-all">
             &lt;iframe src="https://goal-tracker.utils.com?embed=1" style="width:100%; height:640px; border:1px solid #ccc; border-radius:8px" title="Goal Tracker"&gt;&lt;/iframe&gt;
           </div>
           <div className="flex items-center gap-3 pt-1">

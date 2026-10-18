@@ -115,7 +115,7 @@ const SortableTaskItem = ({
       className={`group/task relative flex items-start gap-2.5 p-3 rounded-xl transition-all duration-200 cursor-pointer ${
         isDone 
           ? 'bg-slate-100/60 dark:bg-white/[0.02] border border-slate-200/50 dark:border-white/[0.04]' 
-          : 'bg-white dark:bg-[#161D27] border border-slate-200 dark:border-[#1E293B] shadow-xs hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-md hover:-translate-y-[1px]'
+          : 'bg-white dark:bg-[#2a2b2a] border border-slate-200 dark:border-[#414441] shadow-xs hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-md hover:-translate-y-[1px]'
       }`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -317,10 +317,10 @@ export const QuadrantCard = ({
   return (
     <div 
       ref={setNodeRef} 
-      className={`group/quadrant relative flex flex-col rounded-2xl bg-white dark:bg-[#11161D] border transition-all duration-300 overflow-hidden ${
+      className={`group/quadrant relative flex flex-col rounded-2xl bg-white dark:bg-[#191a19] border transition-all duration-300 overflow-hidden ${
         isOver 
           ? 'border-indigo-500 ring-2 ring-indigo-500/30 shadow-lg' 
-          : 'border-slate-200 dark:border-[#1E293B] shadow-[0_4px_24px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)] hover:border-slate-300 dark:hover:border-slate-700'
+          : 'border-slate-200 dark:border-[#414441] shadow-[0_4px_24px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)] hover:border-slate-300 dark:hover:border-slate-700'
       } ${themeStyle.topBorder}`}
       style={{ 
         height: isMobile ? 'auto' : '100%',

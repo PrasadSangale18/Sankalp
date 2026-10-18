@@ -114,7 +114,7 @@ export const SurveyBuilderUtil: React.FC = () => {
   return (
     <div className="w-full max-w-4xl mx-auto space-y-6">
       {/* Header and Toolbar */}
-      <div className="p-5 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <FormInput className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
@@ -130,7 +130,7 @@ export const SurveyBuilderUtil: React.FC = () => {
             className={`px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all flex items-center gap-1.5 cursor-pointer ${
               isPreview
                 ? 'bg-indigo-600 text-white border-indigo-600'
-                : 'bg-slate-100 dark:bg-[#0B0F15] border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-slate-300'
+                : 'bg-slate-100 dark:bg-[#0a0a0a] border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-slate-300'
             }`}
           >
             {isPreview ? <Edit3 size={13} /> : <Eye size={13} />}
@@ -151,7 +151,7 @@ export const SurveyBuilderUtil: React.FC = () => {
           <button
             type="button"
             onClick={handleExportJSON}
-            className="p-2 rounded-xl bg-slate-100 dark:bg-[#0B0F15] hover:bg-slate-200 text-slate-600 dark:text-slate-300 cursor-pointer"
+            className="p-2 rounded-xl bg-slate-100 dark:bg-[#0a0a0a] hover:bg-slate-200 text-slate-600 dark:text-slate-300 cursor-pointer"
             title="Export Schema JSON"
           >
             <Download size={15} />
@@ -162,7 +162,7 @@ export const SurveyBuilderUtil: React.FC = () => {
       {/* Main Survey Area */}
       {isPreview ? (
         /* LIVE PREVIEW MODE */
-        <div className="p-8 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-6">
+        <div className="p-8 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm space-y-6">
           <div className="border-b border-slate-100 dark:border-white/[0.06] pb-4">
             <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">{surveyTitle}</h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{description}</p>
@@ -184,7 +184,7 @@ export const SurveyBuilderUtil: React.FC = () => {
           ) : (
             <div className="space-y-6">
               {questions.map((q, idx) => (
-                <div key={q.id} className="p-5 rounded-xl bg-slate-50 dark:bg-[#0B0F15] border border-slate-100 dark:border-white/[0.04] space-y-3">
+                <div key={q.id} className="p-5 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-100 dark:border-white/[0.04] space-y-3">
                   <div className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
                     <span className="text-indigo-600 dark:text-indigo-400 font-mono">{idx + 1}.</span>
                     <span>{q.title}</span>
@@ -237,7 +237,7 @@ export const SurveyBuilderUtil: React.FC = () => {
                       value={previewAnswers[q.id] || ''}
                       onChange={(e) => setPreviewAnswers({ ...previewAnswers, [q.id]: e.target.value })}
                       placeholder="Type your response..."
-                      className="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-indigo-500"
+                      className="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-indigo-500"
                     />
                   )}
 
@@ -251,7 +251,7 @@ export const SurveyBuilderUtil: React.FC = () => {
                           className={`p-2 rounded-xl border flex items-center justify-center transition-all cursor-pointer ${
                             (previewAnswers[q.id] || 0) >= val
                               ? 'bg-amber-500/10 border-amber-500/30 text-amber-500'
-                              : 'bg-white dark:bg-[#11161D] border-slate-200 dark:border-white/[0.06] text-slate-400'
+                              : 'bg-white dark:bg-[#191a19] border-slate-200 dark:border-white/[0.06] text-slate-400'
                           }`}
                         >
                           <Star size={18} className={(previewAnswers[q.id] || 0) >= val ? 'fill-current' : ''} />
@@ -270,7 +270,7 @@ export const SurveyBuilderUtil: React.FC = () => {
                           className={`px-4 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
                             previewAnswers[q.id] === choice
                               ? 'bg-indigo-600 text-white border-indigo-600'
-                              : 'bg-white dark:bg-[#11161D] border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-slate-300'
+                              : 'bg-white dark:bg-[#191a19] border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-slate-300'
                           }`}
                         >
                           {choice}
@@ -295,7 +295,7 @@ export const SurveyBuilderUtil: React.FC = () => {
         /* BUILDER / EDITOR MODE */
         <div className="space-y-4">
           {/* Survey Metadata Editor */}
-          <div className="p-5 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-3">
+          <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm space-y-3">
             <div>
               <label className="block text-[11px] font-semibold text-slate-500 mb-1">Survey Title</label>
               <input
@@ -320,7 +320,7 @@ export const SurveyBuilderUtil: React.FC = () => {
           {questions.map((q, idx) => (
             <div
               key={q.id}
-              className="p-5 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-3"
+              className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm space-y-3"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-white/[0.04]">
                 <span className="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400">
@@ -331,7 +331,7 @@ export const SurveyBuilderUtil: React.FC = () => {
                   <select
                     value={q.type}
                     onChange={(e) => updateQuestion(q.id, { type: e.target.value as QuestionType })}
-                    className="px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08] text-xs font-semibold text-slate-700 dark:text-slate-300 outline-none"
+                    className="px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs font-semibold text-slate-700 dark:text-slate-300 outline-none"
                   >
                     <option value="choice">Multiple Choice</option>
                     <option value="checkbox">Multi-Checkboxes</option>
@@ -368,7 +368,7 @@ export const SurveyBuilderUtil: React.FC = () => {
                 value={q.title}
                 onChange={(e) => updateQuestion(q.id, { title: e.target.value })}
                 placeholder="Question title or prompt..."
-                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08] text-xs font-bold text-slate-900 dark:text-white outline-none focus:border-indigo-500"
+                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs font-bold text-slate-900 dark:text-white outline-none focus:border-indigo-500"
               />
 
               {/* Options list for choice/checkbox */}
@@ -381,7 +381,7 @@ export const SurveyBuilderUtil: React.FC = () => {
                         type="text"
                         value={opt}
                         onChange={(e) => updateOptionText(q.id, optIdx, e.target.value)}
-                        className="flex-1 px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.06] text-xs text-slate-900 dark:text-white outline-none"
+                        className="flex-1 px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.06] text-xs text-slate-900 dark:text-white outline-none"
                       />
                       {q.options.length > 1 && (
                         <button

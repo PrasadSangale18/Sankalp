@@ -188,13 +188,13 @@ export const EisenhowerUtil: React.FC = () => {
           value={inputTitle}
           onChange={(e) => setInputTitle(e.target.value)}
           placeholder="Add a new task..."
-          className="flex-1 bg-[#141A22] border border-[#232B36] rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-slate-500 transition-colors font-sans min-w-[200px]"
+          className="flex-1 bg-[#141A22] border border-[#414441] rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-slate-500 transition-colors font-sans min-w-[200px]"
         />
 
         <select
           value={selectedQuadrant}
           onChange={(e) => setSelectedQuadrant(e.target.value as MatrixQuadrantId)}
-          className="bg-[#141A22] border border-[#232B36] rounded-lg px-3 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-slate-500 font-sans cursor-pointer"
+          className="bg-[#141A22] border border-[#414441] rounded-lg px-3 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-slate-500 font-sans cursor-pointer"
         >
           <option value="q1">Q1 · Do First</option>
           <option value="q2">Q2 · Schedule</option>
@@ -238,7 +238,7 @@ export const EisenhowerUtil: React.FC = () => {
                   className={`rounded-xl bg-[#141A22] border ${quadrant.borderColor} p-4 flex flex-col min-h-[220px] transition-colors`}
                 >
                   {/* Top Bar of Quadrant */}
-                  <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#232B36]">
+                  <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#414441]">
                     <span className="text-xs font-bold text-slate-200">
                       {quadrant.label}
                     </span>
@@ -260,7 +260,7 @@ export const EisenhowerUtil: React.FC = () => {
                           draggable
                           onDragStart={() => handleDragStart(t.id)}
                           onDoubleClick={() => startEdit(t)}
-                          className="p-2.5 rounded-lg bg-[#182029] border border-[#232B36] flex items-center justify-between gap-2.5 text-xs group cursor-grab active:cursor-grabbing hover:border-slate-600 transition-colors"
+                          className="p-2.5 rounded-lg bg-[#2a2b2a] border border-[#414441] flex items-center justify-between gap-2.5 text-xs group cursor-grab active:cursor-grabbing hover:border-slate-600 transition-colors"
                           title="Double-click to edit title, drag to move quadrant"
                         >
                           <div className="flex items-center gap-2 flex-1 min-w-0">
@@ -316,7 +316,7 @@ export const EisenhowerUtil: React.FC = () => {
       </div>
 
       {/* DOCUMENTATION SECTION (HOW IT WORKS) */}
-      <div className="pt-8 border-t border-[#232B36] space-y-6">
+      <div className="pt-8 border-t border-[#414441] space-y-6">
         <div className="flex items-center gap-2 text-base font-semibold text-slate-100">
           <Info className="w-5 h-5 text-slate-400" />
           <span>How It Works</span>
@@ -360,7 +360,7 @@ export const EisenhowerUtil: React.FC = () => {
           <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
             You can embed this util on your own site as a widget. Adding <code className="px-1.5 py-0.5 rounded bg-slate-800 text-indigo-400 font-mono text-xs">?embed=1</code> to the URL loads a compact version with just the tool itself; no header, menu, or documentation. Paste this snippet into your HTML:
           </p>
-          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#232B36] text-xs font-mono text-slate-300 overflow-x-auto select-all">
+          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#414441] text-xs font-mono text-slate-300 overflow-x-auto select-all">
             &lt;iframe src="https://eisenhower-matrix.utils.com?embed=1" style="width:100%; height:680px; border:1px solid #ccc; border-radius:8px" title="Eisenhower Matrix"&gt;&lt;/iframe&gt;
           </div>
           <div className="flex items-center gap-3 pt-1">

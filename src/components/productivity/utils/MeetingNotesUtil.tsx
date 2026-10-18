@@ -89,7 +89,7 @@ ${actions.map(a => `| ${a.isDone ? '✅ Done' : '⏳ Pending'} | ${a.assignee} |
   return (
     <div className="w-full max-w-4xl mx-auto space-y-6">
       {/* Header and Actions */}
-      <div className="p-5 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <FileText className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
@@ -111,7 +111,7 @@ ${actions.map(a => `| ${a.isDone ? '✅ Done' : '⏳ Pending'} | ${a.assignee} |
           <button
             type="button"
             onClick={() => window.print()}
-            className="p-2 rounded-xl bg-slate-100 dark:bg-[#0B0F15] hover:bg-slate-200 text-slate-600 dark:text-slate-300 cursor-pointer"
+            className="p-2 rounded-xl bg-slate-100 dark:bg-[#0a0a0a] hover:bg-slate-200 text-slate-600 dark:text-slate-300 cursor-pointer"
             title="Print or Save as PDF"
           >
             <Printer size={15} />
@@ -120,7 +120,7 @@ ${actions.map(a => `| ${a.isDone ? '✅ Done' : '⏳ Pending'} | ${a.assignee} |
       </div>
 
       {/* Structured Document Form */}
-      <div className="p-6 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-6">
+      <div className="p-6 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm space-y-6">
         {/* Title & Date */}
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 pb-4 border-b border-slate-100 dark:border-white/[0.06]">
           <div className="sm:col-span-3">
@@ -153,7 +153,7 @@ ${actions.map(a => `| ${a.isDone ? '✅ Done' : '⏳ Pending'} | ${a.assignee} |
             value={attendees}
             onChange={(e) => setAttendees(e.target.value)}
             placeholder="e.g. Alice, Bob, Charlie (PM)"
-            className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-indigo-500"
+            className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-indigo-500"
           />
         </div>
 
@@ -167,7 +167,7 @@ ${actions.map(a => `| ${a.isDone ? '✅ Done' : '⏳ Pending'} | ${a.assignee} |
             value={objectives}
             onChange={(e) => setObjectives(e.target.value)}
             placeholder="Primary goal of this meeting session..."
-            className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-indigo-500"
+            className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-indigo-500"
           />
         </div>
 
@@ -181,7 +181,7 @@ ${actions.map(a => `| ${a.isDone ? '✅ Done' : '⏳ Pending'} | ${a.assignee} |
             value={agenda}
             onChange={(e) => setAgenda(e.target.value)}
             placeholder="Record discussion points, trade-offs, and perspectives..."
-            className="w-full p-3 rounded-xl bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08] text-xs font-mono text-slate-900 dark:text-white outline-none focus:border-indigo-500 leading-relaxed"
+            className="w-full p-3 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs font-mono text-slate-900 dark:text-white outline-none focus:border-indigo-500 leading-relaxed"
           />
         </div>
 
@@ -211,21 +211,21 @@ ${actions.map(a => `| ${a.isDone ? '✅ Done' : '⏳ Pending'} | ${a.assignee} |
               value={newAssignee}
               onChange={(e) => setNewAssignee(e.target.value)}
               placeholder="Assignee"
-              className="sm:col-span-3 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-indigo-500"
+              className="sm:col-span-3 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-indigo-500"
             />
             <input
               type="text"
               value={newTask}
               onChange={(e) => setNewTask(e.target.value)}
               placeholder="Action deliverable task..."
-              className="sm:col-span-6 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-indigo-500"
+              className="sm:col-span-6 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-indigo-500"
             />
             <input
               type="text"
               value={newDueDate}
               onChange={(e) => setNewDueDate(e.target.value)}
               placeholder="Due Date"
-              className="sm:col-span-2 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-indigo-500"
+              className="sm:col-span-2 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-indigo-500"
             />
             <button
               type="submit"
@@ -241,7 +241,7 @@ ${actions.map(a => `| ${a.isDone ? '✅ Done' : '⏳ Pending'} | ${a.assignee} |
             {actions.map(a => (
               <div
                 key={a.id}
-                className="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0F15] border border-slate-200/60 dark:border-white/[0.06] flex items-center justify-between gap-3 text-xs"
+                className="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200/60 dark:border-white/[0.06] flex items-center justify-between gap-3 text-xs"
               >
                 <button
                   type="button"

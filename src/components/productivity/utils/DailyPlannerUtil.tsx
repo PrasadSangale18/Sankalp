@@ -178,7 +178,7 @@ export const DailyPlannerUtil: React.FC = () => {
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
             {/* Calendar Icon Badge with Day */}
-            <div className="w-10 h-10 rounded-xl bg-[#141A22] border border-[#232B36] flex flex-col items-center justify-center shrink-0 shadow-sm overflow-hidden select-none">
+            <div className="w-10 h-10 rounded-xl bg-[#141A22] border border-[#414441] flex flex-col items-center justify-center shrink-0 shadow-sm overflow-hidden select-none">
               <span className="text-[9px] font-bold tracking-wider text-slate-400 uppercase">
                 {weekdayShort}
               </span>
@@ -234,7 +234,7 @@ export const DailyPlannerUtil: React.FC = () => {
         <button
           type="button"
           onClick={() => changeDay(-1)}
-          className="p-2 rounded-lg border border-[#2D3748] bg-[#141A22] hover:bg-[#1E2631] text-blue-400 transition-colors cursor-pointer flex items-center justify-center shadow-xs"
+          className="p-2 rounded-lg border border-[#414441] bg-[#141A22] hover:bg-[#1E2631] text-blue-400 transition-colors cursor-pointer flex items-center justify-center shadow-xs"
           title="Previous day"
         >
           <span className="font-bold text-xs leading-none">◀</span>
@@ -249,7 +249,7 @@ export const DailyPlannerUtil: React.FC = () => {
             <button
               type="button"
               onClick={setToday}
-              className="px-3 py-1.5 rounded-lg border border-[#2D3748] bg-[#141A22] hover:bg-[#1E2631] text-slate-300 text-xs font-medium transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-lg border border-[#414441] bg-[#141A22] hover:bg-[#1E2631] text-slate-300 text-xs font-medium transition-colors cursor-pointer"
             >
               Today
             </button>
@@ -257,7 +257,7 @@ export const DailyPlannerUtil: React.FC = () => {
           <button
             type="button"
             onClick={() => changeDay(1)}
-            className="p-2 rounded-lg border border-[#2D3748] bg-[#141A22] hover:bg-[#1E2631] text-blue-400 transition-colors cursor-pointer flex items-center justify-center shadow-xs"
+            className="p-2 rounded-lg border border-[#414441] bg-[#141A22] hover:bg-[#1E2631] text-blue-400 transition-colors cursor-pointer flex items-center justify-center shadow-xs"
             title="Next day"
           >
             <span className="font-bold text-xs leading-none">▶</span>
@@ -267,21 +267,21 @@ export const DailyPlannerUtil: React.FC = () => {
 
       {/* 3 METRIC STAT CARDS */}
       <div className="grid grid-cols-3 gap-3">
-        <div className="p-4 rounded-xl bg-[#141A22] border border-[#232B36] text-center">
+        <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center">
           <div className="text-2xl font-bold text-blue-400 font-mono">{scheduledCount}</div>
           <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1">
             Scheduled
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-[#141A22] border border-[#232B36] text-center">
+        <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center">
           <div className="text-2xl font-bold text-blue-400 font-mono">{freeCount}</div>
           <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1">
             Free
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-[#141A22] border border-[#232B36] text-center">
+        <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center">
           <div className="text-2xl font-bold text-blue-400 font-mono">{filledPercentage}%</div>
           <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1">
             Filled
@@ -304,20 +304,20 @@ export const DailyPlannerUtil: React.FC = () => {
             type="button"
             onClick={handleClearDay}
             disabled={scheduledCount === 0}
-            className="px-2.5 py-1 rounded-md border border-[#2D3748] hover:bg-rose-500/10 text-slate-400 hover:text-rose-400 disabled:opacity-40 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-2.5 py-1 rounded-md border border-[#414441] hover:bg-rose-500/10 text-slate-400 hover:text-rose-400 disabled:opacity-40 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <Trash2 size={13} />
             <span>Clear Day</span>
           </button>
         </div>
 
-        <div className="border border-[#232B36] rounded-xl overflow-hidden bg-[#141A22]">
-          <div className="grid grid-cols-12 px-4 py-2 border-b border-[#232B36] text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+        <div className="border border-[#414441] rounded-xl overflow-hidden bg-[#141A22]">
+          <div className="grid grid-cols-12 px-4 py-2 border-b border-[#414441] text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
             <span className="col-span-4 sm:col-span-3">Time</span>
             <span className="col-span-8 sm:col-span-9">Activity</span>
           </div>
 
-          <div className="divide-y divide-[#232B36]/60">
+          <div className="divide-y divide-[#414441]/60">
             {SLOTS.map((slot) => {
               const activity = currentSlots[slot.label] || '';
               const isEditing = editingSlot === slot.label;
@@ -331,8 +331,8 @@ export const DailyPlannerUtil: React.FC = () => {
                     isCurrentHour 
                       ? 'bg-blue-500/10 border-l-4 border-l-blue-500 font-semibold' 
                       : isPastHour 
-                        ? 'opacity-60 text-slate-500 hover:opacity-100 hover:bg-[#182029]/50' 
-                        : 'hover:bg-[#182029]/50'
+                        ? 'opacity-60 text-slate-500 hover:opacity-100 hover:bg-[#2a2b2a]/50' 
+                        : 'hover:bg-[#2a2b2a]/50'
                   }`}
                 >
                   <span className={`col-span-4 sm:col-span-3 font-medium select-none ${
@@ -393,7 +393,7 @@ export const DailyPlannerUtil: React.FC = () => {
       </div>
 
       {/* DOCUMENTATION SECTION (HOW IT WORKS) */}
-      <div className="pt-8 border-t border-[#232B36] space-y-6">
+      <div className="pt-8 border-t border-[#414441] space-y-6">
         <div className="flex items-center gap-2 text-base font-semibold text-slate-100">
           <Info className="w-5 h-5 text-slate-400" />
           <span>How It Works</span>
@@ -443,7 +443,7 @@ export const DailyPlannerUtil: React.FC = () => {
           <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
             You can embed this util on your own site as a widget. Adding <code className="px-1.5 py-0.5 rounded bg-slate-800 text-indigo-400 font-mono text-xs">?embed=1</code> to the URL loads a compact version with just the tool itself; no header, menu, or documentation. Paste this snippet into your HTML:
           </p>
-          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#232B36] text-xs font-mono text-slate-300 overflow-x-auto select-all">
+          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#414441] text-xs font-mono text-slate-300 overflow-x-auto select-all">
             &lt;iframe src="https://daily-planner.utils.com?embed=1" style="width:100%; height:680px; border:1px solid #ccc; border-radius:8px" title="Daily Planner"&gt;&lt;/iframe&gt;
           </div>
           <div className="flex items-center gap-3 pt-1">

@@ -38,7 +38,7 @@ export const ReadingTimeUtil: React.FC = () => {
   return (
     <div className="w-full max-w-4xl mx-auto space-y-6">
       {/* Header */}
-      <div className="p-5 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <Clock className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
@@ -50,7 +50,7 @@ export const ReadingTimeUtil: React.FC = () => {
         <button
           type="button"
           onClick={() => setText('')}
-          className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#0B0F15] hover:bg-slate-200 text-slate-600 dark:text-slate-300 text-xs font-semibold self-start sm:self-auto cursor-pointer"
+          className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#0a0a0a] hover:bg-slate-200 text-slate-600 dark:text-slate-300 text-xs font-semibold self-start sm:self-auto cursor-pointer"
         >
           Clear Text
         </button>
@@ -58,7 +58,7 @@ export const ReadingTimeUtil: React.FC = () => {
 
       {/* 3 Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm flex flex-col justify-between">
+        <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm flex flex-col justify-between">
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-[10px] font-mono font-bold uppercase tracking-wider">Silent Reading</span>
             <BookOpen size={16} className="text-indigo-600 dark:text-indigo-400" />
@@ -71,7 +71,7 @@ export const ReadingTimeUtil: React.FC = () => {
           <span className="text-[11px] text-slate-400">Paced @ {readingWpm} Words/Min</span>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm flex flex-col justify-between">
+        <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm flex flex-col justify-between">
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-[10px] font-mono font-bold uppercase tracking-wider">Spoken Aloud / Speech</span>
             <Mic size={16} className="text-emerald-500" />
@@ -84,7 +84,7 @@ export const ReadingTimeUtil: React.FC = () => {
           <span className="text-[11px] text-slate-400">Average voice pace (140 WPM)</span>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm flex flex-col justify-between">
+        <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm flex flex-col justify-between">
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-[10px] font-mono font-bold uppercase tracking-wider">Slide Presentation</span>
             <Presentation size={16} className="text-amber-500" />
@@ -99,7 +99,7 @@ export const ReadingTimeUtil: React.FC = () => {
       </div>
 
       {/* Speed Slider Adjuster */}
-      <div className="p-4 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-4 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">Target Reading Speed:</span>
           <span className="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400">{readingWpm} WPM</span>
@@ -120,7 +120,7 @@ export const ReadingTimeUtil: React.FC = () => {
       </div>
 
       {/* Text Area Input */}
-      <div className="p-5 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-3">
+      <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm space-y-3">
         <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 font-mono">
           Paste or Enter Text
         </label>
@@ -129,7 +129,7 @@ export const ReadingTimeUtil: React.FC = () => {
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="Paste document, draft, speech, or chapter here..."
-          className="w-full p-3.5 rounded-xl bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08] text-xs sm:text-sm font-mono text-slate-900 dark:text-white outline-none focus:border-indigo-500 leading-relaxed"
+          className="w-full p-3.5 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs sm:text-sm font-mono text-slate-900 dark:text-white outline-none focus:border-indigo-500 leading-relaxed"
         />
 
         {/* Text Breakdown Stats */}

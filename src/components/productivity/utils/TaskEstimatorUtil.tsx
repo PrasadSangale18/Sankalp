@@ -196,7 +196,7 @@ export const TaskEstimatorUtil: React.FC = () => {
       {/* TASKS HEADER & UNIT TOGGLE */}
       <div className="flex items-center justify-between pt-1">
         <h2 className="text-sm font-semibold text-slate-200">Tasks</h2>
-        <div className="flex items-center p-0.5 rounded-lg bg-[#141A22] border border-[#232B36]">
+        <div className="flex items-center p-0.5 rounded-lg bg-[#141A22] border border-[#414441]">
           {(['Minutes', 'Hours', 'Days'] as const).map(u => (
             <button
               key={u}
@@ -233,7 +233,7 @@ export const TaskEstimatorUtil: React.FC = () => {
                   value={task.name}
                   onChange={(e) => updateTask(task.id, { name: e.target.value })}
                   placeholder="Task name..."
-                  className="w-full bg-[#141A22] border border-[#232B36] rounded-md px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-slate-500 font-sans"
+                  className="w-full bg-[#141A22] border border-[#414441] rounded-md px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-slate-500 font-sans"
                 />
               </div>
               <div className="col-span-2">
@@ -243,7 +243,7 @@ export const TaskEstimatorUtil: React.FC = () => {
                   step="any"
                   value={task.optimistic}
                   onChange={(e) => updateTask(task.id, { optimistic: parseFloat(e.target.value) || 0 })}
-                  className="w-full bg-[#141A22] border border-[#232B36] rounded-md px-2.5 py-1.5 text-xs text-slate-200 text-center focus:outline-none focus:border-slate-500 font-mono"
+                  className="w-full bg-[#141A22] border border-[#414441] rounded-md px-2.5 py-1.5 text-xs text-slate-200 text-center focus:outline-none focus:border-slate-500 font-mono"
                 />
               </div>
               <div className="col-span-2">
@@ -253,7 +253,7 @@ export const TaskEstimatorUtil: React.FC = () => {
                   step="any"
                   value={task.likely}
                   onChange={(e) => updateTask(task.id, { likely: parseFloat(e.target.value) || 0 })}
-                  className="w-full bg-[#141A22] border border-[#232B36] rounded-md px-2.5 py-1.5 text-xs text-slate-200 text-center focus:outline-none focus:border-slate-500 font-mono"
+                  className="w-full bg-[#141A22] border border-[#414441] rounded-md px-2.5 py-1.5 text-xs text-slate-200 text-center focus:outline-none focus:border-slate-500 font-mono"
                 />
               </div>
               <div className="col-span-2">
@@ -263,7 +263,7 @@ export const TaskEstimatorUtil: React.FC = () => {
                   step="any"
                   value={task.pessimistic}
                   onChange={(e) => updateTask(task.id, { pessimistic: parseFloat(e.target.value) || 0 })}
-                  className="w-full bg-[#141A22] border border-[#232B36] rounded-md px-2.5 py-1.5 text-xs text-slate-200 text-center focus:outline-none focus:border-slate-500 font-mono"
+                  className="w-full bg-[#141A22] border border-[#414441] rounded-md px-2.5 py-1.5 text-xs text-slate-200 text-center focus:outline-none focus:border-slate-500 font-mono"
                 />
               </div>
               <div className="col-span-1 flex justify-center">
@@ -285,7 +285,7 @@ export const TaskEstimatorUtil: React.FC = () => {
           <button
             type="button"
             onClick={handleAddTask}
-            className="px-3 py-1.5 rounded-lg border border-[#2D3748] hover:bg-[#1E2631] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-3 py-1.5 rounded-lg border border-[#414441] hover:bg-[#1E2631] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <Plus size={14} />
             <span>Add Task</span>
@@ -293,7 +293,7 @@ export const TaskEstimatorUtil: React.FC = () => {
           <button
             type="button"
             onClick={handleLoadExample}
-            className="px-3 py-1.5 rounded-lg border border-[#2D3748] hover:bg-[#1E2631] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-3 py-1.5 rounded-lg border border-[#414441] hover:bg-[#1E2631] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <Zap size={14} />
             <span>Load Example</span>
@@ -306,7 +306,7 @@ export const TaskEstimatorUtil: React.FC = () => {
           <button
             type="button"
             onClick={handleReset}
-            className="px-3 py-1 rounded-md border border-[#2D3748] hover:bg-slate-800 text-slate-300 text-xs cursor-pointer transition-colors"
+            className="px-3 py-1 rounded-md border border-[#414441] hover:bg-slate-800 text-slate-300 text-xs cursor-pointer transition-colors"
           >
             Reset
           </button>
@@ -317,7 +317,7 @@ export const TaskEstimatorUtil: React.FC = () => {
       <div className="space-y-3 pt-2">
         <h2 className="text-sm font-semibold text-slate-200">Estimate Summary</h2>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div className="p-4 rounded-xl bg-[#141A22] border border-[#232B36] text-center">
+          <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center">
             <div className="text-2xl font-bold text-blue-400 font-mono">
               {calculations.bestCase.toFixed(1)} {unitShort}
             </div>
@@ -326,7 +326,7 @@ export const TaskEstimatorUtil: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#141A22] border border-[#232B36] text-center">
+          <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center">
             <div className="text-2xl font-bold text-blue-400 font-mono">
               {calculations.totalPert.toFixed(1)} {unitShort}
             </div>
@@ -335,7 +335,7 @@ export const TaskEstimatorUtil: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#141A22] border border-[#232B36] text-center">
+          <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center">
             <div className="text-2xl font-bold text-blue-400 font-mono">
               {calculations.worstCase.toFixed(1)} {unitShort}
             </div>
@@ -344,7 +344,7 @@ export const TaskEstimatorUtil: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#141A22] border border-[#232B36] text-center">
+          <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center">
             <div className="text-2xl font-bold text-blue-400 font-mono">
               {calculations.withBuffer20.toFixed(1)} {unitShort}
             </div>
@@ -380,7 +380,7 @@ export const TaskEstimatorUtil: React.FC = () => {
                     {task.pert.toFixed(2)} {unitShort} (+{task.stdDev.toFixed(2)})
                   </span>
                 </div>
-                <div className="w-full h-4 bg-[#141A22] rounded-md overflow-hidden border border-[#232B36]">
+                <div className="w-full h-4 bg-[#141A22] rounded-md overflow-hidden border border-[#414441]">
                   <div 
                     className="h-full bg-blue-500 rounded-sm transition-all duration-300" 
                     style={{ width: `${Math.max(4, pct)}%` }} 
@@ -393,7 +393,7 @@ export const TaskEstimatorUtil: React.FC = () => {
       </div>
 
       {/* DOCUMENTATION SECTION (HOW IT WORKS) */}
-      <div className="pt-8 border-t border-[#232B36] space-y-6">
+      <div className="pt-8 border-t border-[#414441] space-y-6">
         <div className="flex items-center gap-2 text-base font-semibold text-slate-100">
           <Info className="w-5 h-5 text-slate-400" />
           <span>How It Works</span>
@@ -412,7 +412,7 @@ export const TaskEstimatorUtil: React.FC = () => {
           <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
             You can embed this util on your own site as a widget. Adding <code className="px-1.5 py-0.5 rounded bg-slate-800 text-indigo-400 font-mono text-xs">?embed=1</code> to the URL loads a compact version with just the tool itself; no header, menu, or documentation. Paste this snippet into your HTML:
           </p>
-          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#232B36] text-xs font-mono text-slate-300 overflow-x-auto select-all">
+          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#414441] text-xs font-mono text-slate-300 overflow-x-auto select-all">
             &lt;iframe src="https://task-time-estimator.utils.com?embed=1" style="width:100%; height:620px; border:1px solid #ccc; border-radius:8px" title="Task Time Estimator"&gt;&lt;/iframe&gt;
           </div>
           <div className="flex items-center gap-3 pt-1">

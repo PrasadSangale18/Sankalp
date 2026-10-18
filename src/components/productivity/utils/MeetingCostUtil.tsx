@@ -69,7 +69,7 @@ export const MeetingCostUtil: React.FC = () => {
   return (
     <div className="w-full max-w-2xl mx-auto space-y-6">
       {/* Main Console */}
-      <div className="p-6 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm">
+      <div className="p-6 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm">
         <div className="flex items-center justify-between mb-6">
           <div>
             <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -82,7 +82,7 @@ export const MeetingCostUtil: React.FC = () => {
           <select
             value={currency}
             onChange={(e) => setCurrency(e.target.value)}
-            className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08] text-xs font-bold text-slate-700 dark:text-slate-300 outline-none"
+            className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs font-bold text-slate-700 dark:text-slate-300 outline-none"
           >
             {Object.keys(CURRENCIES).map(c => (
               <option key={c} value={c}>{c} ({CURRENCIES[c]})</option>
@@ -112,7 +112,7 @@ export const MeetingCostUtil: React.FC = () => {
         </div>
 
         {/* Inputs Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 p-4 rounded-xl bg-slate-50 dark:bg-[#0B0F15] border border-slate-100 dark:border-white/[0.04]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6 p-4 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-100 dark:border-white/[0.04]">
           <div>
             <div className="flex justify-between text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
               <span className="flex items-center gap-1">
@@ -152,7 +152,7 @@ export const MeetingCostUtil: React.FC = () => {
         </div>
 
         {/* Big Live Cost Display */}
-        <div className="flex flex-col items-center justify-center py-6 bg-slate-50 dark:bg-[#0B0F15] rounded-xl border border-slate-100 dark:border-white/[0.04] mb-6 relative overflow-hidden">
+        <div className="flex flex-col items-center justify-center py-6 bg-slate-50 dark:bg-[#0a0a0a] rounded-xl border border-slate-100 dark:border-white/[0.04] mb-6 relative overflow-hidden">
           <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-slate-400 mb-1">
             Total Meeting Investment
           </span>

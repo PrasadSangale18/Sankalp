@@ -181,7 +181,7 @@ ${recommendation.verdict}: ${recommendation.description}
   return (
     <div className="w-full max-w-4xl mx-auto space-y-6">
       {/* Header and Decision Switcher */}
-      <div className="p-5 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <Scale className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
@@ -194,7 +194,7 @@ ${recommendation.verdict}: ${recommendation.description}
           <select
             value={activeDecision.id}
             onChange={(e) => setActiveDecisionId(e.target.value)}
-            className="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08] text-xs font-semibold text-slate-700 dark:text-slate-300 outline-none max-w-[200px] truncate"
+            className="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs font-semibold text-slate-700 dark:text-slate-300 outline-none max-w-[200px] truncate"
           >
             {decisions.map(d => (
               <option key={d.id} value={d.id}>{d.title}</option>
@@ -212,7 +212,7 @@ ${recommendation.verdict}: ${recommendation.description}
           <button
             type="button"
             onClick={exportDecisionMarkdown}
-            className="p-2 rounded-xl bg-slate-100 dark:bg-[#0B0F15] hover:bg-slate-200 text-slate-600 dark:text-slate-300 cursor-pointer transition-colors"
+            className="p-2 rounded-xl bg-slate-100 dark:bg-[#0a0a0a] hover:bg-slate-200 text-slate-600 dark:text-slate-300 cursor-pointer transition-colors"
             title="Export Markdown"
           >
             <Download size={15} />
@@ -222,14 +222,14 @@ ${recommendation.verdict}: ${recommendation.description}
 
       {/* New Decision Form */}
       {isCreatingNew && (
-        <form onSubmit={handleCreateDecision} className="p-4 rounded-2xl bg-white dark:bg-[#11161D] border border-indigo-500/30 shadow-md flex items-center gap-2">
+        <form onSubmit={handleCreateDecision} className="p-4 rounded-2xl bg-white dark:bg-[#191a19] border border-indigo-500/30 shadow-md flex items-center gap-2">
           <input
             type="text"
             value={newDecisionTitle}
             onChange={(e) => setNewDecisionTitle(e.target.value)}
             placeholder="What decision or dilemma are you evaluating?"
             autoFocus
-            className="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-indigo-500"
+            className="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-indigo-500"
           />
           <button
             type="submit"
@@ -242,7 +242,7 @@ ${recommendation.verdict}: ${recommendation.description}
       )}
 
       {/* Decision Title & Verdict Banner */}
-      <div className="p-5 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-3">
+      <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
             {activeDecision.title}
@@ -288,7 +288,7 @@ ${recommendation.verdict}: ${recommendation.description}
       {/* 2 Columns: Pros vs Cons */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {/* PROS COLUMN */}
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#11161D] border border-emerald-500/20 shadow-sm space-y-4">
+        <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-emerald-500/20 shadow-sm space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/[0.06]">
             <h4 className="text-xs font-black uppercase tracking-wider text-emerald-500 font-mono">
               PROS & ADVANTAGES (+{totalProsScore})
@@ -303,12 +303,12 @@ ${recommendation.verdict}: ${recommendation.description}
               value={proInput}
               onChange={(e) => setProInput(e.target.value)}
               placeholder="Add positive factor / upside..."
-              className="flex-1 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-emerald-500"
+              className="flex-1 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-emerald-500"
             />
             <select
               value={proWeight}
               onChange={(e) => setProWeight(Number(e.target.value))}
-              className="px-2 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08] text-xs font-mono font-bold text-slate-700 dark:text-slate-300 outline-none"
+              className="px-2 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs font-mono font-bold text-slate-700 dark:text-slate-300 outline-none"
               title="Weight importance 1 to 5"
             >
               <option value={1}>1 ★</option>
@@ -334,7 +334,7 @@ ${recommendation.verdict}: ${recommendation.description}
               activeDecision.pros.map(p => (
                 <div
                   key={p.id}
-                  className="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0F15] border border-emerald-500/10 flex items-center justify-between gap-2 text-xs group"
+                  className="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-emerald-500/10 flex items-center justify-between gap-2 text-xs group"
                 >
                   <span className="flex-1 text-slate-800 dark:text-slate-200">{p.text}</span>
                   <div className="flex items-center gap-2 shrink-0">
@@ -356,7 +356,7 @@ ${recommendation.verdict}: ${recommendation.description}
         </div>
 
         {/* CONS COLUMN */}
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#11161D] border border-rose-500/20 shadow-sm space-y-4">
+        <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-rose-500/20 shadow-sm space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/[0.06]">
             <h4 className="text-xs font-black uppercase tracking-wider text-rose-500 font-mono">
               CONS & DRAWBACKS (-{totalConsScore})
@@ -371,12 +371,12 @@ ${recommendation.verdict}: ${recommendation.description}
               value={conInput}
               onChange={(e) => setConInput(e.target.value)}
               placeholder="Add downside / risk factor..."
-              className="flex-1 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-rose-500"
+              className="flex-1 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-rose-500"
             />
             <select
               value={conWeight}
               onChange={(e) => setConWeight(Number(e.target.value))}
-              className="px-2 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08] text-xs font-mono font-bold text-slate-700 dark:text-slate-300 outline-none"
+              className="px-2 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs font-mono font-bold text-slate-700 dark:text-slate-300 outline-none"
               title="Weight importance 1 to 5"
             >
               <option value={1}>1 ★</option>
@@ -402,7 +402,7 @@ ${recommendation.verdict}: ${recommendation.description}
               activeDecision.cons.map(c => (
                 <div
                   key={c.id}
-                  className="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0F15] border border-rose-500/10 flex items-center justify-between gap-2 text-xs group"
+                  className="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-rose-500/10 flex items-center justify-between gap-2 text-xs group"
                 >
                   <span className="flex-1 text-slate-800 dark:text-slate-200">{c.text}</span>
                   <div className="flex items-center gap-2 shrink-0">

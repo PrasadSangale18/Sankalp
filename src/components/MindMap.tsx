@@ -14,7 +14,7 @@ export interface MindMapProps {
  */
 export const MindMap: React.FC<MindMapProps> = ({ onEditTask, onNewItem }) => {
   return (
-    <div className="w-full h-full relative overflow-hidden bg-[#05080C]">
+    <div className="w-full h-full relative overflow-hidden bg-[#0a0a0a]">
       <CanvasWorkspace 
         onEditTask={onEditTask} 
         onNewItem={onNewItem ? () => onNewItem() : undefined} 

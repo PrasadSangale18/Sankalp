@@ -414,7 +414,7 @@ export const NoteTakingTemplateUtil: React.FC = () => {
                 value={renameValue}
                 onChange={(e) => setRenameValue(e.target.value)}
                 autoFocus
-                className="flex-1 px-3 py-2 rounded-lg bg-[#182029] border border-blue-500 text-xs text-slate-100 outline-none"
+                className="flex-1 px-3 py-2 rounded-lg bg-[#2a2b2a] border border-blue-500 text-xs text-slate-100 outline-none"
               />
               <button
                 type="button"
@@ -439,7 +439,7 @@ export const NoteTakingTemplateUtil: React.FC = () => {
                   setActiveClass(e.target.value);
                   localStorage.setItem('sankalp_util_notetemplate_active_class', e.target.value);
                 }}
-                className="w-full appearance-none px-3.5 py-2.5 rounded-lg bg-[#182029] border border-[#2D3748] text-xs font-medium text-slate-200 outline-none cursor-pointer pr-9 focus:border-slate-400"
+                className="w-full appearance-none px-3.5 py-2.5 rounded-lg bg-[#2a2b2a] border border-[#414441] text-xs font-medium text-slate-200 outline-none cursor-pointer pr-9 focus:border-slate-400"
               >
                 {classes.map(c => (
                   <option key={c} value={c}>{c}</option>
@@ -459,12 +459,12 @@ export const NoteTakingTemplateUtil: React.FC = () => {
               value={newClassName}
               onChange={(e) => setNewClassName(e.target.value)}
               placeholder="e.g. Biology 101"
-              className="flex-1 px-3.5 py-2.5 rounded-lg bg-[#182029] border border-[#2D3748] text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-slate-400"
+              className="flex-1 px-3.5 py-2.5 rounded-lg bg-[#2a2b2a] border border-[#414441] text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-slate-400"
             />
             <button
               type="submit"
               disabled={!newClassName.trim()}
-              className="px-4 py-2.5 rounded-lg bg-[#232B36] hover:bg-[#2D3748] text-slate-200 text-xs font-medium transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
+              className="px-4 py-2.5 rounded-lg bg-[#414441] hover:bg-[#414441] text-slate-200 text-xs font-medium transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
             >
               + Add
             </button>
@@ -481,7 +481,7 @@ export const NoteTakingTemplateUtil: React.FC = () => {
               setIsRenamingClass(true);
               setRenameValue(activeClass);
             }}
-            className="px-2.5 py-1.5 rounded-lg border border-[#2D3748] bg-[#182029] hover:bg-[#232B36] text-slate-300 text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
+            className="px-2.5 py-1.5 rounded-lg border border-[#414441] bg-[#2a2b2a] hover:bg-[#414441] text-slate-300 text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
           >
             <Pencil size={12} />
             <span>Rename</span>
@@ -491,7 +491,7 @@ export const NoteTakingTemplateUtil: React.FC = () => {
             <button
               type="button"
               onClick={handleDeleteClass}
-              className="px-2.5 py-1.5 rounded-lg border border-[#2D3748] bg-[#182029] hover:bg-[#232B36] hover:text-rose-400 text-slate-300 text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
+              className="px-2.5 py-1.5 rounded-lg border border-[#414441] bg-[#2a2b2a] hover:bg-[#414441] hover:text-rose-400 text-slate-300 text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
             >
               <Trash2 size={12} />
               <span>Delete class</span>
@@ -506,7 +506,7 @@ export const NoteTakingTemplateUtil: React.FC = () => {
       </div>
 
       {/* METHOD TABS */}
-      <div className="border-b border-[#2D3748] flex items-center gap-6">
+      <div className="border-b border-[#414441] flex items-center gap-6">
         {[
           { id: 'cornell', label: 'Cornell' },
           { id: 'outline', label: 'Outline' },
@@ -541,14 +541,14 @@ export const NoteTakingTemplateUtil: React.FC = () => {
               value={currentData.cornell.topic}
               onChange={(e) => updateMethodData('cornell', { ...currentData.cornell, topic: e.target.value })}
               placeholder="Topic"
-              className="w-full px-3.5 py-2 rounded-lg bg-[#182029] border border-[#2D3748] text-sm text-slate-100 focus:outline-none focus:border-slate-400"
+              className="w-full px-3.5 py-2 rounded-lg bg-[#2a2b2a] border border-[#414441] text-sm text-slate-100 focus:outline-none focus:border-slate-400"
             />
           </div>
 
           {showPreview ? (
-            <div className="p-4 rounded-xl bg-[#141A22] border border-[#2D3748] space-y-4 text-xs sm:text-sm text-slate-200">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 border-b border-[#232B36] pb-4">
-                <div className="md:col-span-1 border-r border-[#232B36] pr-4">
+            <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] space-y-4 text-xs sm:text-sm text-slate-200">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 border-b border-[#414441] pb-4">
+                <div className="md:col-span-1 border-r border-[#414441] pr-4">
                   <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">Cues / Questions</div>
                   <div className="prose prose-invert prose-xs max-w-none">
                     <ReactMarkdown>{currentData.cornell.cues || '*(Empty)*'}</ReactMarkdown>
@@ -582,7 +582,7 @@ export const NoteTakingTemplateUtil: React.FC = () => {
                     value={currentData.cornell.cues}
                     onChange={(e) => updateMethodData('cornell', { ...currentData.cornell, cues: e.target.value })}
                     placeholder="Keywords, questions, prompts..."
-                    className="w-full p-3 rounded-lg bg-[#182029] border border-[#2D3748] text-xs font-mono text-slate-100 placeholder-slate-500 focus:outline-none focus:border-slate-400 resize-y leading-relaxed"
+                    className="w-full p-3 rounded-lg bg-[#2a2b2a] border border-[#414441] text-xs font-mono text-slate-100 placeholder-slate-500 focus:outline-none focus:border-slate-400 resize-y leading-relaxed"
                   />
                 </div>
 
@@ -596,7 +596,7 @@ export const NoteTakingTemplateUtil: React.FC = () => {
                     value={currentData.cornell.notes}
                     onChange={(e) => updateMethodData('cornell', { ...currentData.cornell, notes: e.target.value })}
                     placeholder="Main notes during class..."
-                    className="w-full p-3 rounded-lg bg-[#182029] border border-[#2D3748] text-xs font-mono text-slate-100 placeholder-slate-500 focus:outline-none focus:border-slate-400 resize-y leading-relaxed"
+                    className="w-full p-3 rounded-lg bg-[#2a2b2a] border border-[#414441] text-xs font-mono text-slate-100 placeholder-slate-500 focus:outline-none focus:border-slate-400 resize-y leading-relaxed"
                   />
                 </div>
               </div>
@@ -611,7 +611,7 @@ export const NoteTakingTemplateUtil: React.FC = () => {
                   value={currentData.cornell.summary}
                   onChange={(e) => updateMethodData('cornell', { ...currentData.cornell, summary: e.target.value })}
                   placeholder="Summarize the key points in your own words..."
-                  className="w-full p-3 rounded-lg bg-[#182029] border border-[#2D3748] text-xs font-mono text-slate-100 placeholder-slate-500 focus:outline-none focus:border-slate-400 resize-y leading-relaxed"
+                  className="w-full p-3 rounded-lg bg-[#2a2b2a] border border-[#414441] text-xs font-mono text-slate-100 placeholder-slate-500 focus:outline-none focus:border-slate-400 resize-y leading-relaxed"
                 />
               </div>
             </>
@@ -621,7 +621,7 @@ export const NoteTakingTemplateUtil: React.FC = () => {
           <button
             type="button"
             onClick={() => setShowPreview(!showPreview)}
-            className="px-3 py-1.5 rounded-lg border border-[#2D3748] bg-[#182029] hover:bg-[#232B36] text-xs text-slate-300 flex items-center gap-1.5 cursor-pointer transition-colors"
+            className="px-3 py-1.5 rounded-lg border border-[#414441] bg-[#2a2b2a] hover:bg-[#414441] text-xs text-slate-300 flex items-center gap-1.5 cursor-pointer transition-colors"
           >
             {showPreview ? <EyeOff size={13} /> : <Eye size={13} />}
             <span>{showPreview ? 'Hide preview' : 'Show preview'}</span>
@@ -639,12 +639,12 @@ export const NoteTakingTemplateUtil: React.FC = () => {
               value={currentData.outline.topic}
               onChange={(e) => updateMethodData('outline', { ...currentData.outline, topic: e.target.value })}
               placeholder="Topic"
-              className="w-full px-3.5 py-2 rounded-lg bg-[#182029] border border-[#2D3748] text-sm text-slate-100 focus:outline-none focus:border-slate-400"
+              className="w-full px-3.5 py-2 rounded-lg bg-[#2a2b2a] border border-[#414441] text-sm text-slate-100 focus:outline-none focus:border-slate-400"
             />
           </div>
 
           {showPreview ? (
-            <div className="p-4 rounded-xl bg-[#141A22] border border-[#2D3748] text-xs sm:text-sm text-slate-200 min-h-[300px]">
+            <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-xs sm:text-sm text-slate-200 min-h-[300px]">
               <div className="prose prose-invert prose-xs max-w-none">
                 <ReactMarkdown>{currentData.outline.content || '*(No outline content yet)*'}</ReactMarkdown>
               </div>
@@ -660,7 +660,7 @@ export const NoteTakingTemplateUtil: React.FC = () => {
                 value={currentData.outline.content}
                 onChange={(e) => updateMethodData('outline', { ...currentData.outline, content: e.target.value })}
                 placeholder={`# Main Heading\n- First major concept\n  - Sub-point A\n  - Sub-point B\n- Second major concept...`}
-                className="w-full p-3 rounded-lg bg-[#182029] border border-[#2D3748] text-xs font-mono text-slate-100 placeholder-slate-500 focus:outline-none focus:border-slate-400 resize-y leading-relaxed"
+                className="w-full p-3 rounded-lg bg-[#2a2b2a] border border-[#414441] text-xs font-mono text-slate-100 placeholder-slate-500 focus:outline-none focus:border-slate-400 resize-y leading-relaxed"
               />
             </div>
           )}
@@ -668,7 +668,7 @@ export const NoteTakingTemplateUtil: React.FC = () => {
           <button
             type="button"
             onClick={() => setShowPreview(!showPreview)}
-            className="px-3 py-1.5 rounded-lg border border-[#2D3748] bg-[#182029] hover:bg-[#232B36] text-xs text-slate-300 flex items-center gap-1.5 cursor-pointer transition-colors"
+            className="px-3 py-1.5 rounded-lg border border-[#414441] bg-[#2a2b2a] hover:bg-[#414441] text-xs text-slate-300 flex items-center gap-1.5 cursor-pointer transition-colors"
           >
             {showPreview ? <EyeOff size={13} /> : <Eye size={13} />}
             <span>{showPreview ? 'Hide preview' : 'Show preview'}</span>
@@ -686,7 +686,7 @@ export const NoteTakingTemplateUtil: React.FC = () => {
               value={currentData.mindmap.topic}
               onChange={(e) => updateMethodData('mindmap', { ...currentData.mindmap, topic: e.target.value })}
               placeholder="Central Topic / Idea"
-              className="w-full px-3.5 py-2 rounded-lg bg-[#182029] border border-[#2D3748] text-sm text-slate-100 font-semibold focus:outline-none focus:border-slate-400"
+              className="w-full px-3.5 py-2 rounded-lg bg-[#2a2b2a] border border-[#414441] text-sm text-slate-100 font-semibold focus:outline-none focus:border-slate-400"
             />
           </div>
 
@@ -709,7 +709,7 @@ export const NoteTakingTemplateUtil: React.FC = () => {
                     branches: [...currentData.mindmap.branches, newBranch]
                   });
                 }}
-                className="px-2.5 py-1 rounded bg-[#232B36] hover:bg-[#2D3748] text-slate-200 text-xs font-medium flex items-center gap-1 cursor-pointer transition-colors"
+                className="px-2.5 py-1 rounded bg-[#414441] hover:bg-[#414441] text-slate-200 text-xs font-medium flex items-center gap-1 cursor-pointer transition-colors"
               >
                 <Plus size={13} />
                 <span>Add Branch</span>
@@ -718,7 +718,7 @@ export const NoteTakingTemplateUtil: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {currentData.mindmap.branches.map(b => (
-                <div key={b.id} className="p-3.5 rounded-xl bg-[#182029] border border-[#2D3748] space-y-2.5">
+                <div key={b.id} className="p-3.5 rounded-xl bg-[#2a2b2a] border border-[#414441] space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
                     <input
                       type="text"
@@ -727,7 +727,7 @@ export const NoteTakingTemplateUtil: React.FC = () => {
                         const updatedBranches = currentData.mindmap.branches.map(x => x.id === b.id ? { ...x, title: e.target.value } : x);
                         updateMethodData('mindmap', { ...currentData.mindmap, branches: updatedBranches });
                       }}
-                      className="px-2 py-1 rounded bg-[#12161A] border border-[#2D3748] text-xs font-semibold text-indigo-400 outline-none flex-1"
+                      className="px-2 py-1 rounded bg-[#12161A] border border-[#414441] text-xs font-semibold text-indigo-400 outline-none flex-1"
                     />
                     <button
                       type="button"
@@ -755,7 +755,7 @@ export const NoteTakingTemplateUtil: React.FC = () => {
                             const updatedBranches = currentData.mindmap.branches.map(x => x.id === b.id ? { ...x, items: newItems } : x);
                             updateMethodData('mindmap', { ...currentData.mindmap, branches: updatedBranches });
                           }}
-                          className="px-2 py-0.5 rounded bg-[#12161A] border border-transparent hover:border-[#2D3748] focus:border-[#2D3748] text-xs text-slate-200 outline-none flex-1"
+                          className="px-2 py-0.5 rounded bg-[#12161A] border border-transparent hover:border-[#414441] focus:border-[#414441] text-xs text-slate-200 outline-none flex-1"
                         />
                         <button
                           type="button"
@@ -800,7 +800,7 @@ export const NoteTakingTemplateUtil: React.FC = () => {
               value={currentData.charting.topic}
               onChange={(e) => updateMethodData('charting', { ...currentData.charting, topic: e.target.value })}
               placeholder="Topic"
-              className="w-full px-3.5 py-2 rounded-lg bg-[#182029] border border-[#2D3748] text-sm text-slate-100 focus:outline-none focus:border-slate-400"
+              className="w-full px-3.5 py-2 rounded-lg bg-[#2a2b2a] border border-[#414441] text-sm text-slate-100 focus:outline-none focus:border-slate-400"
             />
           </div>
 
@@ -818,7 +818,7 @@ export const NoteTakingTemplateUtil: React.FC = () => {
                     const newRows = currentData.charting.rows.map(r => [...r, '']);
                     updateMethodData('charting', { ...currentData.charting, headers: newHeaders, rows: newRows });
                   }}
-                  className="px-2.5 py-1 rounded bg-[#232B36] hover:bg-[#2D3748] text-slate-200 text-xs font-medium cursor-pointer"
+                  className="px-2.5 py-1 rounded bg-[#414441] hover:bg-[#414441] text-slate-200 text-xs font-medium cursor-pointer"
                 >
                   + Add Column
                 </button>
@@ -828,17 +828,17 @@ export const NoteTakingTemplateUtil: React.FC = () => {
                     const newRow = currentData.charting.headers.map(() => '');
                     updateMethodData('charting', { ...currentData.charting, rows: [...currentData.charting.rows, newRow] });
                   }}
-                  className="px-2.5 py-1 rounded bg-[#232B36] hover:bg-[#2D3748] text-slate-200 text-xs font-medium cursor-pointer"
+                  className="px-2.5 py-1 rounded bg-[#414441] hover:bg-[#414441] text-slate-200 text-xs font-medium cursor-pointer"
                 >
                   + Add Row
                 </button>
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#2D3748] bg-[#182029] overflow-x-auto">
+            <div className="rounded-xl border border-[#414441] bg-[#2a2b2a] overflow-x-auto">
               <table className="w-full border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-[#2D3748] bg-[#12161A]/80">
+                  <tr className="border-b border-[#414441] bg-[#12161A]/80">
                     {currentData.charting.headers.map((h, hIdx) => (
                       <th key={hIdx} className="p-2 text-left min-w-[140px]">
                         <input
@@ -856,7 +856,7 @@ export const NoteTakingTemplateUtil: React.FC = () => {
                     <th className="w-8"></th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#232B36]">
+                <tbody className="divide-y divide-[#414441]">
                   {currentData.charting.rows.map((row, rIdx) => (
                     <tr key={rIdx} className="hover:bg-[#1E2530] transition-colors">
                       {row.map((cell, cIdx) => (
@@ -928,7 +928,7 @@ export const NoteTakingTemplateUtil: React.FC = () => {
         <button
           type="button"
           onClick={handleClearNote}
-          className="px-3.5 py-2 rounded-lg bg-[#182029] hover:bg-[#232B36] hover:text-rose-400 border border-[#2D3748] text-slate-400 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+          className="px-3.5 py-2 rounded-lg bg-[#2a2b2a] hover:bg-[#414441] hover:text-rose-400 border border-[#414441] text-slate-400 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
         >
           <RotateCcw size={13} />
           <span>Clear this note</span>
@@ -936,7 +936,7 @@ export const NoteTakingTemplateUtil: React.FC = () => {
       </div>
 
       {/* DOCUMENTATION SECTION (HOW IT WORKS) */}
-      <div className="pt-8 border-t border-[#232B36] space-y-6">
+      <div className="pt-8 border-t border-[#414441] space-y-6">
         <div className="flex items-center gap-2 text-base font-semibold text-slate-100">
           <Info className="w-5 h-5 text-slate-400" />
           <span>How It Works</span>
@@ -989,7 +989,7 @@ export const NoteTakingTemplateUtil: React.FC = () => {
           <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
             You can embed this util on your own site as a widget. Adding <code className="px-1.5 py-0.5 rounded bg-slate-800 text-indigo-400 font-mono text-xs">?embed=1</code> to the URL loads a compact version with just the tool itself; no header, menu, or documentation. Paste this snippet into your HTML:
           </p>
-          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#2D3748] text-xs font-mono text-slate-300 overflow-x-auto select-all">
+          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#414441] text-xs font-mono text-slate-300 overflow-x-auto select-all">
             &lt;iframe src="https://note-template.utils.com?embed=1" style="width:100%; height:640px; border:1px solid #ccc; border-radius:8px" title="Note-Taking Template"&gt;&lt;/iframe&gt;
           </div>
           <div className="flex items-center gap-3 pt-1">

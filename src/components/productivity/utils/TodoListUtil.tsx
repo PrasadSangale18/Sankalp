@@ -216,7 +216,7 @@ export const TodoListUtil: React.FC = () => {
           value={inputTitle}
           onChange={(e) => setInputTitle(e.target.value)}
           placeholder="Add a new task..."
-          className="flex-1 bg-[#141A22] border border-[#232B36] rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-slate-500 transition-colors font-sans"
+          className="flex-1 bg-[#141A22] border border-[#414441] rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-slate-500 transition-colors font-sans"
         />
         <button
           type="submit"
@@ -243,7 +243,7 @@ export const TodoListUtil: React.FC = () => {
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
                   isActive
                     ? 'bg-[#E2E8F0] text-slate-900 font-semibold shadow-xs'
-                    : 'bg-[#182029] border border-[#2D3748] text-slate-300 hover:bg-[#232B36]'
+                    : 'bg-[#2a2b2a] border border-[#414441] text-slate-300 hover:bg-[#414441]'
                 }`}
               >
                 {label}
@@ -282,8 +282,8 @@ export const TodoListUtil: React.FC = () => {
                 onDragStart={(e) => handleDragStart(e, idx)}
                 onDragOver={(e) => handleDragOver(e, idx)}
                 onDragEnd={handleDragEnd}
-                className={`p-3 rounded-lg bg-[#141A22] border border-[#232B36] flex items-center justify-between gap-3 text-xs sm:text-sm transition-all group ${
-                  draggedIndex === idx ? 'opacity-50 ring-1 ring-blue-500' : 'hover:border-[#2D3748]'
+                className={`p-3 rounded-lg bg-[#141A22] border border-[#414441] flex items-center justify-between gap-3 text-xs sm:text-sm transition-all group ${
+                  draggedIndex === idx ? 'opacity-50 ring-1 ring-blue-500' : 'hover:border-[#414441]'
                 }`}
               >
                 {/* Drag Handle & Checkbox & Title */}
@@ -355,7 +355,7 @@ export const TodoListUtil: React.FC = () => {
 
       {/* DOCUMENTATION SECTION (HOW IT WORKS) - Hidden in embed mode */}
       {!isEmbed && (
-        <div className="pt-8 border-t border-[#232B36] space-y-6">
+        <div className="pt-8 border-t border-[#414441] space-y-6">
           <div className="flex items-center gap-2 text-base font-semibold text-slate-100">
             <Info className="w-5 h-5 text-slate-400" />
             <span>How It Works</span>
@@ -388,7 +388,7 @@ export const TodoListUtil: React.FC = () => {
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
               You can embed this util on your own site as a widget. Adding <code className="px-1.5 py-0.5 rounded bg-slate-800 text-indigo-400 font-mono text-xs">?embed=1</code> to the URL loads a compact version with just the tool itself; no header, menu, or documentation. Paste this snippet into your HTML:
             </p>
-            <div className="p-3 rounded-lg bg-[#0D1217] border border-[#2D3748] text-xs font-mono text-slate-300 overflow-x-auto select-all">
+            <div className="p-3 rounded-lg bg-[#0D1217] border border-[#414441] text-xs font-mono text-slate-300 overflow-x-auto select-all">
               &lt;iframe src=&quot;https://todo.utils.com?embed=1&quot; style=&quot;width:100%; height:620px; border:1px solid #ccc; border-radius:8px&quot; title=&quot;TODO List&quot;&gt;&lt;/iframe&gt;
             </div>
             <div className="flex items-center gap-3 pt-1">

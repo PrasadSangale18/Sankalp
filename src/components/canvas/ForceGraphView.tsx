@@ -106,7 +106,7 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
     svg.append('rect')
       .attr('width', '100%')
       .attr('height', '100%')
-      .attr('fill', showGrid ? 'url(#force-grid-dots)' : '#05080C')
+      .attr('fill', showGrid ? 'url(#force-grid-dots)' : '#0a0a0a')
       .style('pointer-events', 'all');
 
     const g = svg.append('g');
@@ -192,7 +192,7 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
     node.append('circle')
       .attr('r', (d: any) => d.isRoot ? 18 : d.isPillar ? 13 : 7)
       .attr('fill', (d: any) => d.isRoot ? '#6366F1' : d.color || '#38BDF8')
-      .attr('stroke', '#05080C')
+      .attr('stroke', '#0a0a0a')
       .attr('stroke-width', 2);
 
     // Node Title Text
@@ -270,7 +270,7 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
   };
 
   return (
-    <div ref={containerRef} className="w-full h-full relative overflow-hidden select-none bg-[#05080C]">
+    <div ref={containerRef} className="w-full h-full relative overflow-hidden select-none bg-[#0a0a0a]">
       {/* SVG Container */}
       <svg ref={svgRef} className="w-full h-full block cursor-grab active:cursor-grabbing" />
 
@@ -307,7 +307,7 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
       )}
 
       {/* Floating Mini-Legend Bar (Bottom Left) */}
-      <div className="absolute bottom-3 left-4 z-20 flex items-center gap-3 px-3 py-1.5 rounded-xl bg-[#11161D]/90 border border-white/[0.08] backdrop-blur-md text-[11px] text-slate-400 shadow-xl pointer-events-auto">
+      <div className="absolute bottom-3 left-4 z-20 flex items-center gap-3 px-3 py-1.5 rounded-xl bg-[#191a19]/90 border border-white/[0.08] backdrop-blur-md text-[11px] text-slate-400 shadow-xl pointer-events-auto">
         <div className="flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-full bg-[#6366F1]" />
           <span className="text-slate-300 font-medium">SANKALP Core</span>
@@ -327,7 +327,7 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
       </div>
 
       {/* Floating Bottom-Right Zoom Dock */}
-      <div className="absolute bottom-3 right-4 z-20 flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#11161D]/90 border border-white/[0.08] backdrop-blur-md text-xs shadow-xl pointer-events-auto">
+      <div className="absolute bottom-3 right-4 z-20 flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#191a19]/90 border border-white/[0.08] backdrop-blur-md text-xs shadow-xl pointer-events-auto">
         <button
           type="button"
           onClick={handleZoomOut}

@@ -344,7 +344,7 @@ export const KanbanBoardUtil: React.FC = () => {
           <button
             type="button"
             onClick={handleExportJSON}
-            className="px-3 py-1.5 rounded-lg bg-[#182029] hover:bg-[#232B36] border border-[#2D3748] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-[#2a2b2a] hover:bg-[#414441] border border-[#414441] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <Download size={13} />
             <span>Export</span>
@@ -354,7 +354,7 @@ export const KanbanBoardUtil: React.FC = () => {
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="px-3 py-1.5 rounded-lg bg-[#182029] hover:bg-[#232B36] border border-[#2D3748] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-[#2a2b2a] hover:bg-[#414441] border border-[#414441] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <Upload size={13} />
             <span>Import</span>
@@ -364,7 +364,7 @@ export const KanbanBoardUtil: React.FC = () => {
           <button
             type="button"
             onClick={handleClearBoard}
-            className="px-3 py-1.5 rounded-lg bg-[#182029] hover:bg-[#232B36] hover:text-rose-400 border border-[#2D3748] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-[#2a2b2a] hover:bg-[#414441] hover:text-rose-400 border border-[#414441] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <Trash2 size={13} />
             <span>Clear</span>
@@ -385,11 +385,11 @@ export const KanbanBoardUtil: React.FC = () => {
               onDragLeave={handleDragLeave}
               onDrop={(e) => handleDrop(e, col.id)}
               className={`rounded-xl border bg-[#141A22] p-3 flex flex-col min-h-[460px] transition-colors ${
-                isOver ? 'border-blue-500/80 bg-[#172230]' : 'border-[#2D3748]'
+                isOver ? 'border-blue-500/80 bg-[#172230]' : 'border-[#414441]'
               }`}
             >
               {/* Column Header */}
-              <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#232B36]">
+              <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#414441]">
                 <div className="flex items-center gap-2">
                   <span className={`w-2 h-2 rounded-full ${col.dotColor}`} />
                   <h3 className="text-sm font-semibold text-slate-100">
@@ -404,7 +404,7 @@ export const KanbanBoardUtil: React.FC = () => {
               {/* Cards List / Drop Target */}
               <div className="space-y-2.5 flex-1 flex flex-col">
                 {colCards.length === 0 ? (
-                  <div className="flex-1 border border-dashed border-[#2D3748]/70 rounded-lg flex items-center justify-center text-xs text-slate-500 italic min-h-[160px] select-none">
+                  <div className="flex-1 border border-dashed border-[#414441]/70 rounded-lg flex items-center justify-center text-xs text-slate-500 italic min-h-[160px] select-none">
                     Drop cards here
                   </div>
                 ) : (
@@ -416,7 +416,7 @@ export const KanbanBoardUtil: React.FC = () => {
                         key={card.id}
                         draggable
                         onDragStart={(e) => handleDragStart(e, card.id)}
-                        className="rounded-lg border border-[#2D3748] bg-[#1A222C] p-3 shadow-xs space-y-2 group transition-all cursor-grab active:cursor-grabbing hover:border-slate-500"
+                        className="rounded-lg border border-[#414441] bg-[#1A222C] p-3 shadow-xs space-y-2 group transition-all cursor-grab active:cursor-grabbing hover:border-slate-500"
                       >
                         {isEditing ? (
                           <div className="space-y-2">
@@ -426,7 +426,7 @@ export const KanbanBoardUtil: React.FC = () => {
                               onChange={(e) => setEditingText(e.target.value)}
                               placeholder="Task text..."
                               autoFocus
-                              className="w-full px-2.5 py-1.5 rounded bg-[#12161A] border border-[#2D3748] text-xs text-slate-100 outline-none focus:border-blue-500"
+                              className="w-full px-2.5 py-1.5 rounded bg-[#12161A] border border-[#414441] text-xs text-slate-100 outline-none focus:border-blue-500"
                             />
                             <div className="flex items-center gap-2">
                               <input
@@ -434,7 +434,7 @@ export const KanbanBoardUtil: React.FC = () => {
                                 value={editingLabel}
                                 onChange={(e) => setEditingLabel(e.target.value)}
                                 placeholder="Label (e.g. Low, High)..."
-                                className="flex-1 px-2 py-1 rounded bg-[#12161A] border border-[#2D3748] text-[11px] text-slate-100 outline-none"
+                                className="flex-1 px-2 py-1 rounded bg-[#12161A] border border-[#414441] text-[11px] text-slate-100 outline-none"
                               />
                               <button
                                 type="button"
@@ -524,7 +524,7 @@ export const KanbanBoardUtil: React.FC = () => {
 
               {/* Add Card Form or Button */}
               {addingColumn === col.id ? (
-                <div className="mt-2 p-2.5 rounded-lg bg-[#1A222C] border border-[#2D3748] space-y-2">
+                <div className="mt-2 p-2.5 rounded-lg bg-[#1A222C] border border-[#414441] space-y-2">
                   <input
                     type="text"
                     value={newCardText}
@@ -535,7 +535,7 @@ export const KanbanBoardUtil: React.FC = () => {
                     }}
                     placeholder="Task description..."
                     autoFocus
-                    className="w-full px-2.5 py-1.5 rounded bg-[#12161A] border border-[#2D3748] text-xs text-slate-100 outline-none focus:border-blue-500"
+                    className="w-full px-2.5 py-1.5 rounded bg-[#12161A] border border-[#414441] text-xs text-slate-100 outline-none focus:border-blue-500"
                   />
                   <div className="flex items-center gap-2">
                     <input
@@ -543,7 +543,7 @@ export const KanbanBoardUtil: React.FC = () => {
                       value={newCardLabel}
                       onChange={(e) => setNewCardLabel(e.target.value)}
                       placeholder="Label (e.g. Low, Bug)..."
-                      className="flex-1 px-2 py-1 rounded bg-[#12161A] border border-[#2D3748] text-[11px] text-slate-100 outline-none"
+                      className="flex-1 px-2 py-1 rounded bg-[#12161A] border border-[#414441] text-[11px] text-slate-100 outline-none"
                     />
                     <button
                       type="button"
@@ -569,7 +569,7 @@ export const KanbanBoardUtil: React.FC = () => {
                     setNewCardText('');
                     setNewCardLabel('');
                   }}
-                  className="mt-2 border border-dashed border-[#2D3748] hover:border-slate-500 rounded-lg py-2 text-xs text-slate-400 hover:text-slate-200 flex items-center justify-center gap-1 transition-colors w-full cursor-pointer"
+                  className="mt-2 border border-dashed border-[#414441] hover:border-slate-500 rounded-lg py-2 text-xs text-slate-400 hover:text-slate-200 flex items-center justify-center gap-1 transition-colors w-full cursor-pointer"
                 >
                   <Plus size={13} />
                   <span>Add card</span>
@@ -581,7 +581,7 @@ export const KanbanBoardUtil: React.FC = () => {
       </div>
 
       {/* DOCUMENTATION SECTION (HOW IT WORKS) */}
-      <div className="pt-8 border-t border-[#232B36] space-y-6">
+      <div className="pt-8 border-t border-[#414441] space-y-6">
         <div className="flex items-center gap-2 text-base font-semibold text-slate-100">
           <Info className="w-5 h-5 text-slate-400" />
           <span>How It Works</span>
@@ -634,7 +634,7 @@ export const KanbanBoardUtil: React.FC = () => {
           <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
             You can embed this util on your own site as a widget. Adding <code className="px-1.5 py-0.5 rounded bg-slate-800 text-indigo-400 font-mono text-xs">?embed=1</code> to the URL loads a compact version with just the tool itself; no header, menu, or documentation. Paste this snippet into your HTML:
           </p>
-          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#2D3748] text-xs font-mono text-slate-300 overflow-x-auto select-all">
+          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#414441] text-xs font-mono text-slate-300 overflow-x-auto select-all">
             &lt;iframe src="https://kanban-board.utils.com?embed=1" style="width:100%; height:680px; border:1px solid #ccc; border-radius:8px" title="Kanban Board"&gt;&lt;/iframe&gt;
           </div>
           <div className="flex items-center gap-3 pt-1">

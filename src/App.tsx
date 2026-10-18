@@ -356,7 +356,7 @@ export default function App() {
   };
 
   return (
-    <div className="flex h-screen bg-[#F8FAFC] dark:bg-[#05080C] text-slate-900 dark:text-slate-100 font-sans overflow-hidden relative">
+    <div className="flex h-screen bg-[#F8FAFC] dark:bg-[#0a0a0a] text-slate-900 dark:text-slate-100 font-sans overflow-hidden relative">
       {/* Futuristic Ambient Background */}
       <div className="fixed inset-0 pointer-events-none z-0">
         {/* Cyber Grid */}
@@ -654,7 +654,7 @@ export default function App() {
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#0c1017] border border-slate-200 dark:border-white/[0.06] max-w-md mx-auto text-left space-y-2 text-xs">
+                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#191a19] border border-slate-200 dark:border-white/[0.06] max-w-md mx-auto text-left space-y-2 text-xs">
                   <div className="flex items-center justify-between text-slate-700 dark:text-slate-300 font-bold">
                     <span>Active Focus Candidate:</span>
                     <span className="font-mono text-indigo-600 dark:text-indigo-400">{pt[0]?.title || 'Operational Briefing'}</span>
@@ -698,17 +698,17 @@ export default function App() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#0c1017] border border-slate-200 dark:border-white/[0.06]">
+                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#191a19] border border-slate-200 dark:border-white/[0.06]">
                     <span className="text-[10px] font-mono font-bold uppercase text-slate-400 block">Completed Today</span>
                     <span className="text-2xl font-black text-emerald-500 font-mono mt-1 block">{doneTasks}</span>
                     <span className="text-[11px] text-slate-500">Tasks closed</span>
                   </div>
-                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#0c1017] border border-slate-200 dark:border-white/[0.06]">
+                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#191a19] border border-slate-200 dark:border-white/[0.06]">
                     <span className="text-[10px] font-mono font-bold uppercase text-slate-400 block">Active Notes</span>
                     <span className="text-2xl font-black text-purple-500 font-mono mt-1 block">{totalNotesCount}</span>
                     <span className="text-[11px] text-slate-500">Captured insights</span>
                   </div>
-                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#0c1017] border border-slate-200 dark:border-white/[0.06]">
+                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#191a19] border border-slate-200 dark:border-white/[0.06]">
                     <span className="text-[10px] font-mono font-bold uppercase text-slate-400 block">Focus Momentum</span>
                     <span className="text-2xl font-black text-indigo-600 dark:text-indigo-400 font-mono mt-1 block">94%</span>
                     <span className="text-[11px] text-slate-500">Cognitive clarity</span>
@@ -754,7 +754,7 @@ export default function App() {
         {/* Mobile Fixed Bottom Navigation Bar - Exactly 4 Core Workspaces + Central Capture */}
         {isMobile && (
           <nav 
-            className="fixed bottom-0 left-0 right-0 h-16 bg-white/85 dark:bg-[#05080C]/85 backdrop-blur-xl border-t border-slate-200/80 dark:border-[#1E293B]/80 flex items-center justify-around z-35 px-2 pb-[env(safe-area-inset-bottom,0px)] shadow-lg"
+            className="fixed bottom-0 left-0 right-0 h-16 bg-white/85 dark:bg-[#0a0a0a]/85 backdrop-blur-xl border-t border-slate-200/80 dark:border-[#414441]/80 flex items-center justify-around z-35 px-2 pb-[env(safe-area-inset-bottom,0px)] shadow-lg"
           >
             {/* 1. To-do list */}
             <button
@@ -794,7 +794,7 @@ export default function App() {
                 setShowTaskModal(true); 
               }}
               aria-label="Quick Capture"
-              className="w-12 h-12 rounded-full -translate-y-3 bg-linear-to-r from-indigo-500 to-blue-600 text-white flex items-center justify-center shadow-lg shadow-indigo-500/35 hover:scale-105 active:scale-95 transition-all cursor-pointer border-2 border-white dark:border-[#05080C] shrink-0"
+              className="w-12 h-12 rounded-full -translate-y-3 bg-linear-to-r from-indigo-500 to-blue-600 text-white flex items-center justify-center shadow-lg shadow-indigo-500/35 hover:scale-105 active:scale-95 transition-all cursor-pointer border-2 border-white dark:border-[#0a0a0a] shrink-0"
             >
               <Plus size={22} strokeWidth={2.8} />
             </button>

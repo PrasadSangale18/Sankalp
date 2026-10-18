@@ -101,7 +101,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   const glassTheme = getPillarGlassGlow(activePillar);
 
   return (
-    <header className="relative sticky top-0 z-30 h-16 bg-white/75 dark:bg-[#05080C]/75 backdrop-blur-xl backdrop-saturate-180 border-b border-slate-200/80 dark:border-[#1E293B]/80 px-3 sm:px-4 md:px-8 flex items-center justify-between transition-colors shadow-xs overflow-hidden select-none">
+    <header className="relative sticky top-0 z-30 h-16 bg-white/75 dark:bg-[#0a0a0a]/75 backdrop-blur-xl backdrop-saturate-180 border-b border-slate-200/80 dark:border-[#414441]/80 px-3 sm:px-4 md:px-8 flex items-center justify-between transition-colors shadow-xs overflow-hidden select-none">
       {/* Liquid Glass Ambient Color Spreading Sheen (Prahari / Apple iOS Liquid Glass) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
         {/* Ambient radial color spreading orb diffusing into the top glass */}
@@ -153,7 +153,7 @@ export const TopBar: React.FC<TopBarProps> = ({
 
         {/* Segmented View Switcher (when tasks view) */}
         {showViewSwitcher && (
-          <div className="hidden xl:flex items-center bg-slate-100 dark:bg-[#11161D] p-1 rounded-xl border border-slate-200/80 dark:border-[#1E293B]">
+          <div className="hidden xl:flex items-center bg-slate-100 dark:bg-[#191a19] p-1 rounded-xl border border-slate-200/80 dark:border-[#414441]">
             {[
               { id: 'matrix', label: 'Matrix', icon: LayoutGrid },
               { id: 'list', label: 'List', icon: List },
@@ -169,7 +169,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                   onClick={() => onViewChange(tab.id as any)}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                     isActive
-                      ? 'bg-white dark:bg-[#161D27] text-slate-900 dark:text-white shadow-xs'
+                      ? 'bg-white dark:bg-[#2a2b2a] text-slate-900 dark:text-white shadow-xs'
                       : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                   }`}
                 >
@@ -208,7 +208,7 @@ export const TopBar: React.FC<TopBarProps> = ({
         <button
           type="button"
           onClick={onToggleDarkMode}
-          className="group w-9 h-9 rounded-xl bg-slate-50 dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] text-slate-400 dark:text-slate-400 hover:text-amber-500 dark:hover:text-amber-400 hover:border-amber-400/50 hover:bg-amber-400/10 dark:hover:bg-amber-400/10 hover:shadow-[0_0_12px_rgba(251,191,36,0.3)] transition-all duration-200 cursor-pointer flex items-center justify-center shrink-0"
+          className="group w-9 h-9 rounded-xl bg-slate-50 dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] text-slate-400 dark:text-slate-400 hover:text-amber-500 dark:hover:text-amber-400 hover:border-amber-400/50 hover:bg-amber-400/10 dark:hover:bg-amber-400/10 hover:shadow-[0_0_12px_rgba(251,191,36,0.3)] transition-all duration-200 cursor-pointer flex items-center justify-center shrink-0"
           title="Toggle Theme"
         >
           {isDarkMode ? (
@@ -222,7 +222,7 @@ export const TopBar: React.FC<TopBarProps> = ({
         <div className="relative">
           <button
             type="button"
-            className="w-9 h-9 rounded-xl bg-slate-50 dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer flex items-center justify-center shrink-0"
+            className="w-9 h-9 rounded-xl bg-slate-50 dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer flex items-center justify-center shrink-0"
             title="12 Active Notifications"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-bell">

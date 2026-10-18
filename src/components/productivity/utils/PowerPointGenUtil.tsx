@@ -77,17 +77,17 @@ export const PowerPointGenUtil: React.FC = () => {
   <title>${deckTitle}</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0B0F15; color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .slide-container { width: 960px; height: 540px; background: #11161D; border: 1px solid #1E293B; border-radius: 20px; padding: 48px; display: flex; flex-direction: column; justify-content: space-between; position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0a0a0a; color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .slide-container { width: 960px; height: 540px; background: #191a19; border: 1px solid #414441; border-radius: 20px; padding: 48px; display: flex; flex-direction: column; justify-content: space-between; position: relative; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
     h1 { font-size: 32px; font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 24px; }
     ul { list-style: none; space-y: 16px; }
     li { font-size: 18px; color: #cbd5e1; margin-bottom: 12px; display: flex; align-items: center; }
     li:before { content: "•"; color: #6366f1; font-size: 28px; margin-right: 12px; }
-    .kpi { display: flex; flex-direction: column; border-top: 1px solid #1e293b; padding-top: 16px; margin-top: auto; }
+    .kpi { display: flex; flex-direction: column; border-top: 1px solid #414441; padding-top: 16px; margin-top: auto; }
     .kpi-num { font-size: 40px; font-weight: 900; color: #6366f1; font-family: monospace; }
     .kpi-lbl { font-size: 13px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.1em; }
     .deck-nav { margin-top: 24px; display: flex; gap: 12px; }
-    button { padding: 8px 16px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #fff; cursor: pointer; font-weight: 600; }
+    button { padding: 8px 16px; border-radius: 8px; border: 1px solid #334155; background: #414441; color: #fff; cursor: pointer; font-weight: 600; }
   </style>
 </head>
 <body>
@@ -141,7 +141,7 @@ export const PowerPointGenUtil: React.FC = () => {
   return (
     <div className="w-full max-w-5xl mx-auto space-y-6">
       {/* Header and Download */}
-      <div className="p-5 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <Presentation className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
@@ -169,7 +169,7 @@ export const PowerPointGenUtil: React.FC = () => {
           <button
             type="button"
             onClick={handleDownloadDeck}
-            className="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-[#0B0F15] hover:bg-slate-200 text-slate-700 dark:text-slate-300 font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
+            className="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-[#0a0a0a] hover:bg-slate-200 text-slate-700 dark:text-slate-300 font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
           >
             <Download size={14} />
             <span>Export Deck</span>
@@ -178,7 +178,7 @@ export const PowerPointGenUtil: React.FC = () => {
       </div>
 
       {/* 16:9 Interactive Slide Preview Canvas */}
-      <div className="p-8 rounded-2xl bg-[#0B0F15] border border-slate-800 text-white shadow-xl aspect-video flex flex-col justify-between relative overflow-hidden">
+      <div className="p-8 rounded-2xl bg-[#0a0a0a] border border-slate-800 text-white shadow-xl aspect-video flex flex-col justify-between relative overflow-hidden">
         <div>
           <div className="flex items-center justify-between text-xs font-mono text-indigo-400 font-bold uppercase tracking-wider mb-2">
             <span>Slide {activeSlideIdx + 1} of {slides.length}</span>
@@ -226,7 +226,7 @@ export const PowerPointGenUtil: React.FC = () => {
       </div>
 
       {/* Slide Editor Form */}
-      <div className="p-5 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-4">
+      <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm space-y-4">
         <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/[0.06]">
           <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white font-mono">
             Edit Slide #{activeSlideIdx + 1}
@@ -248,7 +248,7 @@ export const PowerPointGenUtil: React.FC = () => {
             type="text"
             value={currentSlide.title}
             onChange={(e) => updateActiveSlide({ title: e.target.value })}
-            className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08] text-xs font-bold text-slate-900 dark:text-white outline-none focus:border-indigo-500"
+            className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs font-bold text-slate-900 dark:text-white outline-none focus:border-indigo-500"
           />
         </div>
 
@@ -258,7 +258,7 @@ export const PowerPointGenUtil: React.FC = () => {
             rows={3}
             value={currentSlide.bullets.join('\n')}
             onChange={(e) => updateActiveSlide({ bullets: e.target.value.split('\n').filter(b => b.trim().length > 0) })}
-            className="w-full p-3 rounded-xl bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08] text-xs font-mono text-slate-900 dark:text-white outline-none focus:border-indigo-500"
+            className="w-full p-3 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs font-mono text-slate-900 dark:text-white outline-none focus:border-indigo-500"
           />
         </div>
 
@@ -270,7 +270,7 @@ export const PowerPointGenUtil: React.FC = () => {
               value={currentSlide.kpiNumber || ''}
               onChange={(e) => updateActiveSlide({ kpiNumber: e.target.value })}
               placeholder="e.g. 10x or 99.9%"
-              className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08] text-xs font-mono text-slate-900 dark:text-white outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs font-mono text-slate-900 dark:text-white outline-none focus:border-indigo-500"
             />
           </div>
           <div>
@@ -280,7 +280,7 @@ export const PowerPointGenUtil: React.FC = () => {
               value={currentSlide.kpiLabel || ''}
               onChange={(e) => updateActiveSlide({ kpiLabel: e.target.value })}
               placeholder="e.g. Performance Improvement"
-              className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-indigo-500"
+              className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-indigo-500"
             />
           </div>
         </div>

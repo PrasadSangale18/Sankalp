@@ -133,7 +133,7 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
   };
 
   return (
-    <div className="w-full h-full overflow-y-auto p-4 md:p-6 bg-[#05080C] select-none font-sans">
+    <div className="w-full h-full overflow-y-auto p-4 md:p-6 bg-[#0a0a0a] select-none font-sans">
       <div className="max-w-5xl mx-auto space-y-4">
         
         {/* 5 Strategic Pillars Cards */}
@@ -153,7 +153,7 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
               key={pillar.id}
               className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
                 isExpanded 
-                  ? 'bg-[#11161D] border-[#1E293B] shadow-lg' 
+                  ? 'bg-[#191a19] border-[#414441] shadow-lg' 
                   : 'bg-[#0D1219] border-white/[0.06] hover:border-white/[0.12]'
               }`}
             >
@@ -231,7 +231,7 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
 
               {/* Pillar Expanded Items List */}
               {isExpanded && (
-                <div className="border-t border-[#1E293B] bg-[#0A0E15] p-2.5 sm:p-3 space-y-1.5">
+                <div className="border-t border-[#414441] bg-[#0A0E15] p-2.5 sm:p-3 space-y-1.5">
                   {pillarItems.length === 0 ? (
                     <div className="py-6 text-center text-xs text-slate-500">
                       No matching items in {pillar.name}. Click "Add" above to create one.
@@ -341,7 +341,7 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
             </div>
 
             {expandedPillars.unassigned && (
-              <div className="border-t border-[#1E293B] bg-[#0A0E15] p-2.5 sm:p-3 space-y-1.5">
+              <div className="border-t border-[#414441] bg-[#0A0E15] p-2.5 sm:p-3 space-y-1.5">
                 {unassignedItems.map(item => (
                   <div
                     key={item.id}

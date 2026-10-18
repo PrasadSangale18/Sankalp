@@ -345,7 +345,7 @@ export const DailyJournalUtil: React.FC = () => {
           <button
             type="button"
             onClick={handleExportJSON}
-            className="px-3 py-1.5 rounded-lg border border-[#2D3748] hover:bg-[#1E2631] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-3 py-1.5 rounded-lg border border-[#414441] hover:bg-[#1E2631] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
             title="Download full JSON backup"
           >
             <Download size={14} />
@@ -354,7 +354,7 @@ export const DailyJournalUtil: React.FC = () => {
 
           {/* Import Button */}
           <label 
-            className="px-3 py-1.5 rounded-lg border border-[#2D3748] hover:bg-[#1E2631] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-3 py-1.5 rounded-lg border border-[#414441] hover:bg-[#1E2631] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
             title="Import JSON backup"
           >
             <Upload size={14} />
@@ -366,7 +366,7 @@ export const DailyJournalUtil: React.FC = () => {
           <button
             type="button"
             onClick={() => setSortDesc(s => !s)}
-            className="p-1.5 rounded-lg border border-[#2D3748] hover:bg-[#1E2631] text-slate-300 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg border border-[#414441] hover:bg-[#1E2631] text-slate-300 transition-colors cursor-pointer"
             title={sortDesc ? 'Sorted by Newest First' : 'Sorted by Oldest First'}
           >
             <ArrowUpDown size={14} />
@@ -393,7 +393,7 @@ export const DailyJournalUtil: React.FC = () => {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search entries by date or content.."
-          className="w-full bg-[#141A22] border border-[#232B36] rounded-lg pl-9 pr-9 py-2 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-slate-500 transition-colors font-sans"
+          className="w-full bg-[#141A22] border border-[#414441] rounded-lg pl-9 pr-9 py-2 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-slate-500 transition-colors font-sans"
         />
         {search && (
           <button
@@ -409,7 +409,7 @@ export const DailyJournalUtil: React.FC = () => {
 
       {/* ENTRIES LIST OR EMPTY BANNER */}
       {filteredEntries.length === 0 ? (
-        <div className="w-full py-3 px-4 rounded-lg bg-[#141A22]/70 border border-[#232B36] text-center text-xs sm:text-sm text-slate-400 font-sans">
+        <div className="w-full py-3 px-4 rounded-lg bg-[#141A22]/70 border border-[#414441] text-center text-xs sm:text-sm text-slate-400 font-sans">
           {search ? 'No matching entries found for this search.' : 'No entries yet. Click "New Entry" to begin.'}
         </div>
       ) : (
@@ -427,7 +427,7 @@ export const DailyJournalUtil: React.FC = () => {
                 className={`group px-3 py-1.5 rounded-lg text-xs font-mono shrink-0 transition-all cursor-pointer flex items-center gap-2 border ${
                   isSelected
                     ? 'bg-[#1E2632] border-indigo-500/50 text-white shadow-sm'
-                    : 'bg-[#141A22] border-[#232B36] text-slate-400 hover:text-slate-200 hover:border-slate-600'
+                    : 'bg-[#141A22] border-[#414441] text-slate-400 hover:text-slate-200 hover:border-slate-600'
                 }`}
               >
                 <CalendarIcon size={12} className={isSelected ? 'text-indigo-400' : 'text-slate-500'} />
@@ -452,7 +452,7 @@ export const DailyJournalUtil: React.FC = () => {
 
       {/* MAIN WRITING / EDITOR CARD */}
       {!activeEntry ? (
-        <div className="w-full min-h-[340px] rounded-xl bg-[#141A22]/50 border border-[#232B36] flex flex-col items-center justify-center p-8 text-center space-y-3">
+        <div className="w-full min-h-[340px] rounded-xl bg-[#141A22]/50 border border-[#414441] flex flex-col items-center justify-center p-8 text-center space-y-3">
           <div className="w-12 h-12 rounded-2xl bg-slate-800/40 border border-slate-700/50 flex items-center justify-center text-slate-500">
             <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -474,12 +474,12 @@ export const DailyJournalUtil: React.FC = () => {
           </button>
         </div>
       ) : (
-        <div className="w-full rounded-xl bg-[#141A22]/50 border border-[#232B36] overflow-hidden flex flex-col shadow-sm">
+        <div className="w-full rounded-xl bg-[#141A22]/50 border border-[#414441] overflow-hidden flex flex-col shadow-sm">
           {/* Editor Header Toolbar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 border-b border-[#232B36] bg-[#11161D]">
+          <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 border-b border-[#414441] bg-[#191a19]">
             {/* Left: Date Selector */}
             <div className="flex items-center gap-2.5">
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#182029] border border-[#2D3748] text-xs font-mono text-slate-200">
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#2a2b2a] border border-[#414441] text-xs font-mono text-slate-200">
                 <CalendarIcon size={13} className="text-slate-400" />
                 <input
                   type="date"
@@ -496,7 +496,7 @@ export const DailyJournalUtil: React.FC = () => {
 
             {/* Right: Write / Preview Tabs & Download */}
             <div className="flex items-center gap-2">
-              <div className="flex items-center p-0.5 rounded-lg bg-[#182029] border border-[#2D3748]">
+              <div className="flex items-center p-0.5 rounded-lg bg-[#2a2b2a] border border-[#414441]">
                 <button
                   type="button"
                   onClick={() => setActiveTab('write')}
@@ -527,7 +527,7 @@ export const DailyJournalUtil: React.FC = () => {
               <button
                 type="button"
                 onClick={handleDownloadSingleMd}
-                className="px-2.5 py-1 rounded-md border border-[#2D3748] hover:bg-[#1E2631] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-2.5 py-1 rounded-md border border-[#414441] hover:bg-[#1E2631] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
                 title="Download this entry as a .md file"
               >
                 <Download size={13} />
@@ -570,7 +570,7 @@ export const DailyJournalUtil: React.FC = () => {
           </div>
 
           {/* Editor Footer Status */}
-          <div className="flex items-center justify-between px-4 py-2.5 border-t border-[#232B36] bg-[#11161D] text-[11px] text-slate-400 font-mono">
+          <div className="flex items-center justify-between px-4 py-2.5 border-t border-[#414441] bg-[#191a19] text-[11px] text-slate-400 font-mono">
             <div>
               <span>{wordCount} words</span>
               <span className="mx-2">•</span>
@@ -585,7 +585,7 @@ export const DailyJournalUtil: React.FC = () => {
       )}
 
       {/* DOCUMENTATION SECTION (HOW IT WORKS) */}
-      <div className="pt-8 border-t border-[#232B36] space-y-6">
+      <div className="pt-8 border-t border-[#414441] space-y-6">
         <div className="flex items-center gap-2 text-base font-semibold text-slate-100">
           <Info className="w-5 h-5 text-slate-400" />
           <span>How It Works</span>
@@ -632,7 +632,7 @@ export const DailyJournalUtil: React.FC = () => {
           <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
             You can embed this util on your own site as a widget. Adding <code className="px-1.5 py-0.5 rounded bg-slate-800 text-indigo-400 font-mono text-xs">?embed=1</code> to the URL loads a compact version with just the tool itself; no header, menu, or documentation. Paste this snippet into your HTML:
           </p>
-          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#232B36] text-xs font-mono text-slate-300 overflow-x-auto select-all">
+          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#414441] text-xs font-mono text-slate-300 overflow-x-auto select-all">
             &lt;iframe src="https://daily-journal.utils.com?embed=1" style="width:100%; height:640px; border:1px solid #ccc; border-radius:8px" title="Daily Journal"&gt;&lt;/iframe&gt;
           </div>
           <div className="flex items-center gap-3 pt-1">

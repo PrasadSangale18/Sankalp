@@ -45,7 +45,7 @@ Drop ideas, code snippets, temporary clipboard fragments, or draft notes here.
   return (
     <div className="w-full max-w-4xl mx-auto space-y-4">
       {/* Header and Toolbar */}
-      <div className="p-5 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <FileEdit className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
@@ -61,7 +61,7 @@ Drop ideas, code snippets, temporary clipboard fragments, or draft notes here.
             className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all flex items-center gap-1.5 cursor-pointer ${
               showPreview
                 ? 'bg-indigo-600 text-white border-indigo-600'
-                : 'bg-slate-100 dark:bg-[#0B0F15] border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-300'
+                : 'bg-slate-100 dark:bg-[#0a0a0a] border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-300'
             }`}
           >
             {showPreview ? <Edit3 size={13} /> : <Eye size={13} />}
@@ -71,7 +71,7 @@ Drop ideas, code snippets, temporary clipboard fragments, or draft notes here.
           <button
             type="button"
             onClick={handleCopy}
-            className="p-2 rounded-xl bg-slate-100 dark:bg-[#0B0F15] hover:bg-slate-200 text-slate-600 dark:text-slate-300 cursor-pointer transition-colors"
+            className="p-2 rounded-xl bg-slate-100 dark:bg-[#0a0a0a] hover:bg-slate-200 text-slate-600 dark:text-slate-300 cursor-pointer transition-colors"
             title="Copy all to clipboard"
           >
             {copied ? <Check size={15} className="text-emerald-500" /> : <Copy size={15} />}
@@ -80,7 +80,7 @@ Drop ideas, code snippets, temporary clipboard fragments, or draft notes here.
           <button
             type="button"
             onClick={() => handleDownload('md')}
-            className="p-2 rounded-xl bg-slate-100 dark:bg-[#0B0F15] hover:bg-slate-200 text-slate-600 dark:text-slate-300 cursor-pointer transition-colors"
+            className="p-2 rounded-xl bg-slate-100 dark:bg-[#0a0a0a] hover:bg-slate-200 text-slate-600 dark:text-slate-300 cursor-pointer transition-colors"
             title="Download as Markdown (.md)"
           >
             <Download size={15} />
@@ -89,7 +89,7 @@ Drop ideas, code snippets, temporary clipboard fragments, or draft notes here.
           <button
             type="button"
             onClick={() => setContent('')}
-            className="p-2 rounded-xl bg-slate-100 dark:bg-[#0B0F15] hover:bg-rose-500/10 hover:text-rose-500 text-slate-400 cursor-pointer transition-colors"
+            className="p-2 rounded-xl bg-slate-100 dark:bg-[#0a0a0a] hover:bg-rose-500/10 hover:text-rose-500 text-slate-400 cursor-pointer transition-colors"
             title="Clear Scratchpad"
           >
             <Trash2 size={15} />
@@ -98,7 +98,7 @@ Drop ideas, code snippets, temporary clipboard fragments, or draft notes here.
       </div>
 
       {/* Editor Box */}
-      <div className="p-6 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm flex flex-col min-h-[420px]">
+      <div className="p-6 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm flex flex-col min-h-[420px]">
         {showPreview ? (
           <div className="prose dark:prose-invert max-w-none text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed whitespace-pre-wrap flex-1">
             {content}

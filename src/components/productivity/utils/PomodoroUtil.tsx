@@ -362,7 +362,7 @@ export const PomodoroUtil: React.FC = () => {
 
       {/* MODE SELECTOR PILL */}
       <div className="flex justify-center">
-        <div className="inline-flex rounded-lg bg-[#182029] border border-[#2D3748] p-0.5">
+        <div className="inline-flex rounded-lg bg-[#2a2b2a] border border-[#414441] p-0.5">
           <button
             type="button"
             onClick={() => switchMode('focus', false)}
@@ -450,7 +450,7 @@ export const PomodoroUtil: React.FC = () => {
                     ? 'bg-[#3B82F6]'
                     : isCurrent
                       ? 'border border-[#3B82F6] bg-transparent'
-                      : 'border border-[#2D3748] bg-transparent'
+                      : 'border border-[#414441] bg-transparent'
                 }`}
                 title={`Pomodoro ${idx + 1} of ${settings.perCycle}`}
               />
@@ -474,7 +474,7 @@ export const PomodoroUtil: React.FC = () => {
           <button
             type="button"
             onClick={handleSkip}
-            className="px-3.5 py-2 rounded-lg bg-[#182029] hover:bg-[#232B36] border border-[#2D3748] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-3.5 py-2 rounded-lg bg-[#2a2b2a] hover:bg-[#414441] border border-[#414441] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <SkipForward size={13} />
             <span>Skip</span>
@@ -484,7 +484,7 @@ export const PomodoroUtil: React.FC = () => {
           <button
             type="button"
             onClick={handleReset}
-            className="px-3.5 py-2 rounded-lg bg-[#182029] hover:bg-[#232B36] border border-[#2D3748] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-3.5 py-2 rounded-lg bg-[#2a2b2a] hover:bg-[#414441] border border-[#414441] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <RotateCcw size={13} />
             <span>Reset</span>
@@ -499,7 +499,7 @@ export const PomodoroUtil: React.FC = () => {
         </h2>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div className="p-3.5 rounded-xl bg-[#141A22] border border-[#2D3748] text-center space-y-1">
+          <div className="p-3.5 rounded-xl bg-[#141A22] border border-[#414441] text-center space-y-1">
             <span className="text-xl sm:text-2xl font-bold font-mono text-[#3B82F6] block">
               {stats.pomodoros}
             </span>
@@ -508,7 +508,7 @@ export const PomodoroUtil: React.FC = () => {
             </span>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-[#141A22] border border-[#2D3748] text-center space-y-1">
+          <div className="p-3.5 rounded-xl bg-[#141A22] border border-[#414441] text-center space-y-1">
             <span className="text-xl sm:text-2xl font-bold font-mono text-[#3B82F6] block">
               {stats.focusMinutes}m
             </span>
@@ -517,7 +517,7 @@ export const PomodoroUtil: React.FC = () => {
             </span>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-[#141A22] border border-[#2D3748] text-center space-y-1">
+          <div className="p-3.5 rounded-xl bg-[#141A22] border border-[#414441] text-center space-y-1">
             <span className="text-xl sm:text-2xl font-bold font-mono text-[#3B82F6] block">
               {stats.breakMinutes}m
             </span>
@@ -526,7 +526,7 @@ export const PomodoroUtil: React.FC = () => {
             </span>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-[#141A22] border border-[#2D3748] text-center space-y-1">
+          <div className="p-3.5 rounded-xl bg-[#141A22] border border-[#414441] text-center space-y-1">
             <span className="text-xl sm:text-2xl font-bold font-mono text-[#3B82F6] block">
               {stats.fullCycles}
             </span>
@@ -543,17 +543,17 @@ export const PomodoroUtil: React.FC = () => {
           Session Log
         </h2>
 
-        <div className="rounded-xl border border-[#2D3748] bg-[#141A22] overflow-hidden text-xs">
+        <div className="rounded-xl border border-[#414441] bg-[#141A22] overflow-hidden text-xs">
           <table className="w-full border-collapse text-left">
             <thead>
-              <tr className="border-b border-[#2D3748] bg-[#182029]/80 text-[11px] font-medium text-slate-400 font-mono">
+              <tr className="border-b border-[#414441] bg-[#2a2b2a]/80 text-[11px] font-medium text-slate-400 font-mono">
                 <th className="py-2.5 px-3 w-12 text-center">#</th>
                 <th className="py-2.5 px-3">Type</th>
                 <th className="py-2.5 px-3">Duration</th>
                 <th className="py-2.5 px-3 text-right">Completed</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#232B36]">
+            <tbody className="divide-y divide-[#414441]">
               {logs.length === 0 ? (
                 <tr>
                   <td colSpan={4} className="py-8 text-center text-slate-500 italic">
@@ -562,7 +562,7 @@ export const PomodoroUtil: React.FC = () => {
                 </tr>
               ) : (
                 logs.map((log, idx) => (
-                  <tr key={log.id} className="hover:bg-[#182029]/60 transition-colors">
+                  <tr key={log.id} className="hover:bg-[#2a2b2a]/60 transition-colors">
                     <td className="py-2 px-3 text-center text-slate-400 font-mono">{logs.length - idx}</td>
                     <td className="py-2 px-3 font-medium text-slate-200">{log.type}</td>
                     <td className="py-2 px-3 text-slate-300 font-mono">{log.durationMin} min</td>
@@ -579,7 +579,7 @@ export const PomodoroUtil: React.FC = () => {
           <button
             type="button"
             onClick={handleClearStats}
-            className="px-3 py-1.5 rounded-lg border border-[#2D3748] bg-[#182029] hover:bg-[#232B36] hover:text-rose-400 text-slate-400 text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-3 py-1.5 rounded-lg border border-[#414441] bg-[#2a2b2a] hover:bg-[#414441] hover:text-rose-400 text-slate-400 text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <Trash2 size={12} />
             <span>Clear Statistics</span>
@@ -607,7 +607,7 @@ export const PomodoroUtil: React.FC = () => {
                 updateSettings({ focusMin: val });
                 if (mode === 'focus' && !isRunning) setTimeLeft(val * 60);
               }}
-              className="w-full px-3 py-2 rounded-lg bg-[#182029] border border-[#2D3748] text-xs font-mono text-slate-100 focus:outline-none focus:border-slate-400"
+              className="w-full px-3 py-2 rounded-lg bg-[#2a2b2a] border border-[#414441] text-xs font-mono text-slate-100 focus:outline-none focus:border-slate-400"
             />
           </div>
 
@@ -623,7 +623,7 @@ export const PomodoroUtil: React.FC = () => {
                 updateSettings({ shortBreakMin: val });
                 if (mode === 'shortBreak' && !isRunning) setTimeLeft(val * 60);
               }}
-              className="w-full px-3 py-2 rounded-lg bg-[#182029] border border-[#2D3748] text-xs font-mono text-slate-100 focus:outline-none focus:border-slate-400"
+              className="w-full px-3 py-2 rounded-lg bg-[#2a2b2a] border border-[#414441] text-xs font-mono text-slate-100 focus:outline-none focus:border-slate-400"
             />
           </div>
 
@@ -639,7 +639,7 @@ export const PomodoroUtil: React.FC = () => {
                 updateSettings({ longBreakMin: val });
                 if (mode === 'longBreak' && !isRunning) setTimeLeft(val * 60);
               }}
-              className="w-full px-3 py-2 rounded-lg bg-[#182029] border border-[#2D3748] text-xs font-mono text-slate-100 focus:outline-none focus:border-slate-400"
+              className="w-full px-3 py-2 rounded-lg bg-[#2a2b2a] border border-[#414441] text-xs font-mono text-slate-100 focus:outline-none focus:border-slate-400"
             />
           </div>
 
@@ -654,7 +654,7 @@ export const PomodoroUtil: React.FC = () => {
                 const val = Number(e.target.value) || 4;
                 updateSettings({ perCycle: val });
               }}
-              className="w-full px-3 py-2 rounded-lg bg-[#182029] border border-[#2D3748] text-xs font-mono text-slate-100 focus:outline-none focus:border-slate-400"
+              className="w-full px-3 py-2 rounded-lg bg-[#2a2b2a] border border-[#414441] text-xs font-mono text-slate-100 focus:outline-none focus:border-slate-400"
             />
           </div>
         </div>
@@ -666,7 +666,7 @@ export const PomodoroUtil: React.FC = () => {
               type="checkbox"
               checked={settings.autoStartBreaks}
               onChange={(e) => updateSettings({ autoStartBreaks: e.target.checked })}
-              className="rounded border-[#2D3748] bg-[#182029] text-blue-600 focus:ring-0 cursor-pointer"
+              className="rounded border-[#414441] bg-[#2a2b2a] text-blue-600 focus:ring-0 cursor-pointer"
             />
             <span>Auto-start breaks after focus sessions</span>
           </label>
@@ -676,7 +676,7 @@ export const PomodoroUtil: React.FC = () => {
               type="checkbox"
               checked={settings.autoStartFocus}
               onChange={(e) => updateSettings({ autoStartFocus: e.target.checked })}
-              className="rounded border-[#2D3748] bg-[#182029] text-blue-600 focus:ring-0 cursor-pointer"
+              className="rounded border-[#414441] bg-[#2a2b2a] text-blue-600 focus:ring-0 cursor-pointer"
             />
             <span>Auto-start focus after breaks</span>
           </label>
@@ -686,7 +686,7 @@ export const PomodoroUtil: React.FC = () => {
               type="checkbox"
               checked={settings.playSound}
               onChange={(e) => updateSettings({ playSound: e.target.checked })}
-              className="rounded border-[#2D3748] bg-[#182029] text-blue-600 focus:ring-0 cursor-pointer"
+              className="rounded border-[#414441] bg-[#2a2b2a] text-blue-600 focus:ring-0 cursor-pointer"
             />
             <span>Play sound when session ends</span>
           </label>
@@ -694,7 +694,7 @@ export const PomodoroUtil: React.FC = () => {
       </div>
 
       {/* DOCUMENTATION SECTION (HOW IT WORKS) */}
-      <div className="pt-8 border-t border-[#232B36] space-y-6">
+      <div className="pt-8 border-t border-[#414441] space-y-6">
         <div className="flex items-center gap-2 text-base font-semibold text-slate-100">
           <Info className="w-5 h-5 text-slate-400" />
           <span>How It Works</span>
@@ -704,7 +704,7 @@ export const PomodoroUtil: React.FC = () => {
           The Pomodoro Technique is a time management method developed by Francesco Cirillo. It breaks work into focused intervals (traditionally 25 minutes) separated by short breaks.
         </p>
 
-        <div className="p-3 rounded-lg bg-[#141A22] border border-[#232B36] text-xs font-mono text-blue-400">
+        <div className="p-3 rounded-lg bg-[#141A22] border border-[#414441] text-xs font-mono text-blue-400">
           1 Cycle = 4 Focus Sessions + 3 Short Breaks + 1 Long Break
         </div>
 
@@ -751,7 +751,7 @@ export const PomodoroUtil: React.FC = () => {
           <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
             You can embed this util on your own site as a widget. Adding <code className="px-1.5 py-0.5 rounded bg-slate-800 text-indigo-400 font-mono text-xs">?embed=1</code> to the URL loads a compact version with just the tool itself; no header, menu, or documentation. Paste this snippet into your HTML:
           </p>
-          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#2D3748] text-xs font-mono text-slate-300 overflow-x-auto select-all">
+          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#414441] text-xs font-mono text-slate-300 overflow-x-auto select-all">
             &lt;iframe src="https://pomodoro.utils.com?embed=1" style="width:100%; height:600px; border:1px solid #ccc; border-radius:8px" title="Pomodoro Timer with Statistics"&gt;&lt;/iframe&gt;
           </div>
           <div className="flex items-center gap-3 pt-1">

@@ -4,21 +4,46 @@
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
 @theme {
-  --color-prahari-orange: #6366f1;
-  --color-prahari-orangeHover: #4f46e5;
-  --color-prahari-peach: #eef2ff;
-  --color-prahari-peachBorder: #c7d2fe;
-  --color-prahari-peachText: #4338ca;
+  --color-mine-shaft-50: #fafafa;
+  --color-mine-shaft-100: #f4f5f4;
+  --color-mine-shaft-200: #e5e6e5;
+  --color-mine-shaft-300: #d5d7d5;
+  --color-mine-shaft-400: #a4a7a4;
+  --color-mine-shaft-500: #747774;
+  --color-mine-shaft-600: #555855;
+  --color-mine-shaft-700: #414441;
+  --color-mine-shaft-800: #2a2b2a;
+  --color-mine-shaft-900: #191a19;
+  --color-mine-shaft-950: #0a0a0a;
 
-  --color-dark-canvas: #05080C;
-  --color-dark-sidebar: #080C14;
-  --color-dark-card: #11161D;
-  --color-dark-cardHover: #161D27;
-  --color-dark-border: #1E293B;
+  --color-primary-50: #fafafa;
+  --color-primary-100: #f4f5f4;
+  --color-primary-200: #e5e6e5;
+  --color-primary-300: #d5d7d5;
+  --color-primary-400: #a4a7a4;
+  --color-primary-500: #747774;
+  --color-primary-600: #555855;
+  --color-primary-700: #414441;
+  --color-primary-800: #2a2b2a;
+  --color-primary-900: #191a19;
+  --color-primary-950: #0a0a0a;
+  --color-primary: #191a19;
+
+  --color-prahari-orange: #191a19;
+  --color-prahari-orangeHover: #2a2b2a;
+  --color-prahari-peach: #f4f5f4;
+  --color-prahari-peachBorder: #d5d7d5;
+  --color-prahari-peachText: #191a19;
+
+  --color-dark-canvas: #0a0a0a;
+  --color-dark-sidebar: #191a19;
+  --color-dark-card: #191a19;
+  --color-dark-cardHover: #2a2b2a;
+  --color-dark-border: #414441;
 
   --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.04);
   --shadow-cardDark: 0 8px 32px rgba(0, 0, 0, 0.35);
-  --shadow-glowOrange: 0 0 20px rgba(99, 102, 241, 0.25);
+  --shadow-glowOrange: 0 0 20px rgba(25, 26, 25, 0.25);
 }
 
 :root,
@@ -28,33 +53,33 @@
   --font-serif: 'DM Serif Display', Georgia, serif;
   --font-mono: 'JetBrains Mono', 'IBM Plex Mono', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Surfaces (PRAHARI Clean Enterprise White & Blueprint Grid) */
-  --bg-base: #f8fafc;
+  /* Surfaces (Mine Shaft Clean Enterprise & Blueprint Grid) */
+  --bg-base: #fafafa;
   --bg-sidebar: #ffffff;
   --bg-surface: #ffffff;
-  --bg-surface-elevated: #f1f5f9;
-  --bg-surface-hover: #e2e8f0;
-  --bg-surface-active: #cbd5e1;
-  --bg-overlay: rgba(15, 23, 42, 0.4);
+  --bg-surface-elevated: #f4f5f4;
+  --bg-surface-hover: #e5e6e5;
+  --bg-surface-active: #d5d7d5;
+  --bg-overlay: rgba(10, 10, 10, 0.4);
 
   /* Borders */
-  --border-subtle: #f1f5f9;
-  --border-default: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --border-focus: #6366f1;
+  --border-subtle: #f4f5f4;
+  --border-default: #e5e6e5;
+  --border-strong: #d5d7d5;
+  --border-focus: #191a19;
 
   /* Text Colors */
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-tertiary: #64748b;
-  --text-muted: #94a3b8;
+  --text-primary: #191a19;
+  --text-secondary: #555855;
+  --text-tertiary: #747774;
+  --text-muted: #a4a7a4;
 
-  /* Accents (Sankalp Linear Electric Indigo & Calm Pill Active) */
-  --accent-primary: #6366f1;
-  --accent-hover: #4f46e5;
-  --accent-bg: #eef2ff;
-  --accent-border: #c7d2fe;
-  --accent-warm: #f59e0b;
+  /* Accents (Mine Shaft Primary) */
+  --accent-primary: #191a19;
+  --accent-hover: #2a2b2a;
+  --accent-bg: #f4f5f4;
+  --accent-border: #d5d7d5;
+  --accent-warm: #414441;
 
   /* Signature Highlights from Mockup */
   --hl-lilac: #ede9fe;
@@ -68,14 +93,14 @@
   --hl-coral: #ffe4e6;
   --hl-coral-text: #be123c;
 
-  /* Shadows matching PRAHARI soft elevated card */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
-  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
-  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.06), 0 4px 8px rgba(0, 0, 0, 0.03);
-  --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  /* Shadows matching Mine Shaft soft elevated card */
+  --shadow-sm: 0 1px 3px rgba(10, 10, 10, 0.04), 0 1px 2px rgba(10, 10, 10, 0.02);
+  --shadow-md: 0 4px 20px rgba(10, 10, 10, 0.06), 0 1px 3px rgba(10, 10, 10, 0.03);
+  --shadow-lg: 0 12px 32px rgba(10, 10, 10, 0.08), 0 4px 8px rgba(10, 10, 10, 0.04);
+  --shadow-modal: 0 24px 60px rgba(10, 10, 10, 0.15), 0 0 0 1px rgba(10, 10, 10, 0.06);
 
-  /* Grid Line matching PRAHARI canvas technical blueprint */
-  --grid-line: rgba(0, 0, 0, 0.035);
+  /* Grid Line matching canvas technical blueprint */
+  --grid-line: rgba(25, 26, 25, 0.035);
 
   color-scheme: light;
 }
@@ -86,33 +111,33 @@
   --font-serif: 'DM Serif Display', Georgia, serif;
   --font-mono: 'IBM Plex Mono', 'JetBrains Mono', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Surfaces (PRAHARI Dark Enterprise Canvas) */
-  --bg-base: #05080c;
-  --bg-sidebar: #080c14;
-  --bg-surface: #11161d;
-  --bg-surface-elevated: #161d27;
-  --bg-surface-hover: #1c2430;
-  --bg-surface-active: #242e3e;
-  --bg-overlay: rgba(5, 8, 12, 0.85);
+  /* Surfaces (Mine Shaft Dark Enterprise Canvas) */
+  --bg-base: #0a0a0a;
+  --bg-sidebar: #191a19;
+  --bg-surface: #191a19;
+  --bg-surface-elevated: #2a2b2a;
+  --bg-surface-hover: #414441;
+  --bg-surface-active: #555855;
+  --bg-overlay: rgba(10, 10, 10, 0.85);
 
   /* Borders */
-  --border-subtle: #161f2e;
-  --border-default: #1e293b;
-  --border-strong: #334155;
-  --border-focus: #6366f1;
+  --border-subtle: #2a2b2a;
+  --border-default: #414441;
+  --border-strong: #555855;
+  --border-focus: #fafafa;
 
   /* Text Colors */
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-tertiary: #64748b;
-  --text-muted: #475569;
+  --text-primary: #fafafa;
+  --text-secondary: #d5d7d5;
+  --text-tertiary: #a4a7a4;
+  --text-muted: #747774;
 
-  /* Accents (Sankalp Linear Electric Indigo & Calm Tint) */
-  --accent-primary: #6366f1;
-  --accent-hover: #4f46e5;
-  --accent-bg: rgba(99, 102, 241, 0.14);
-  --accent-border: rgba(99, 102, 241, 0.3);
-  --accent-warm: #f59e0b;
+  /* Accents (Mine Shaft Primary) */
+  --accent-primary: #fafafa;
+  --accent-hover: #f4f5f4;
+  --accent-bg: rgba(250, 250, 250, 0.12);
+  --accent-border: rgba(250, 250, 250, 0.24);
+  --accent-warm: #a4a7a4;
 
   /* Signature Highlights from Mockup */
   --hl-lilac: #ddd6fe;
@@ -133,7 +158,7 @@
   --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08);
 
   /* Grid Line */
-  --grid-line: rgba(255, 255, 255, 0.03);
+  --grid-line: rgba(250, 250, 250, 0.03);
 
   color-scheme: dark;
 }

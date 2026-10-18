@@ -90,7 +90,7 @@ export const RandomDecisionUtil: React.FC = () => {
   return (
     <div className="w-full max-w-2xl mx-auto space-y-6">
       {/* Header */}
-      <div className="p-6 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm">
+      <div className="p-6 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
           <div>
             <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -104,14 +104,14 @@ export const RandomDecisionUtil: React.FC = () => {
             <button
               type="button"
               onClick={setCoinFlip}
-              className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-[#0B0F15] hover:bg-slate-200 text-slate-700 dark:text-slate-300 cursor-pointer"
+              className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-[#0a0a0a] hover:bg-slate-200 text-slate-700 dark:text-slate-300 cursor-pointer"
             >
               Coin Flip
             </button>
             <button
               type="button"
               onClick={setDiceRoll}
-              className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-[#0B0F15] hover:bg-slate-200 text-slate-700 dark:text-slate-300 cursor-pointer"
+              className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-[#0a0a0a] hover:bg-slate-200 text-slate-700 dark:text-slate-300 cursor-pointer"
             >
               Dice Roll
             </button>
@@ -119,7 +119,7 @@ export const RandomDecisionUtil: React.FC = () => {
         </div>
 
         {/* Shuffle Display Arena */}
-        <div className="p-8 rounded-2xl bg-slate-50 dark:bg-[#0B0F15] border border-slate-100 dark:border-white/[0.04] flex flex-col items-center justify-center text-center min-h-[160px] relative overflow-hidden mb-6">
+        <div className="p-8 rounded-2xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-100 dark:border-white/[0.04] flex flex-col items-center justify-center text-center min-h-[160px] relative overflow-hidden mb-6">
           {winner ? (
             <div className="space-y-2 animate-in fade-in zoom-in duration-300">
               <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 inline-flex items-center gap-1">
@@ -167,7 +167,7 @@ export const RandomDecisionUtil: React.FC = () => {
             value={inputOption}
             onChange={(e) => setInputOption(e.target.value)}
             placeholder="Type another choice or candidate..."
-            className="flex-1 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-indigo-500"
+            className="flex-1 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-indigo-500"
           />
           <button
             type="submit"
@@ -188,7 +188,7 @@ export const RandomDecisionUtil: React.FC = () => {
             {options.map((opt, i) => (
               <div
                 key={i}
-                className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#0B0F15] border border-slate-200/60 dark:border-white/[0.06] text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2"
+                className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#0a0a0a] border border-slate-200/60 dark:border-white/[0.06] text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2"
               >
                 <span>{opt}</span>
                 {options.length > 2 && (
@@ -208,7 +208,7 @@ export const RandomDecisionUtil: React.FC = () => {
 
       {/* History Log */}
       {history.length > 0 && (
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B]">
+        <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441]">
           <div className="flex items-center justify-between mb-3">
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white font-mono flex items-center gap-1.5">
               <History size={14} className="text-indigo-600 dark:text-indigo-400" />
@@ -229,7 +229,7 @@ export const RandomDecisionUtil: React.FC = () => {
             {history.map(item => (
               <div
                 key={item.id}
-                className="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0F15] border border-slate-100 dark:border-white/[0.04] flex items-center justify-between text-xs"
+                className="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-100 dark:border-white/[0.04] flex items-center justify-between text-xs"
               >
                 <div className="flex items-center gap-2">
                   <Trophy size={13} className="text-amber-500 shrink-0" />

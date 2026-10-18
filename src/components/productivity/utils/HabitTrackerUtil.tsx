@@ -347,12 +347,12 @@ export const HabitTrackerUtil: React.FC = () => {
           value={inputHabitName}
           onChange={(e) => setInputHabitName(e.target.value)}
           placeholder="Add a new habit..."
-          className="flex-1 px-4 py-2.5 rounded-lg bg-[#182029] border border-[#2D3748] text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-slate-400 transition-colors"
+          className="flex-1 px-4 py-2.5 rounded-lg bg-[#2a2b2a] border border-[#414441] text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-slate-400 transition-colors"
         />
         <button
           type="submit"
           disabled={!inputHabitName.trim()}
-          className="px-5 py-2.5 rounded-lg bg-[#232B36] hover:bg-[#2D3748] text-slate-200 text-sm font-medium transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
+          className="px-5 py-2.5 rounded-lg bg-[#414441] hover:bg-[#414441] text-slate-200 text-sm font-medium transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
         >
           + Add
         </button>
@@ -360,7 +360,7 @@ export const HabitTrackerUtil: React.FC = () => {
 
       {/* TABS & SAVED STATUS ROW */}
       <div className="flex items-center justify-between">
-        <div className="inline-flex rounded-md bg-[#182029] border border-[#2D3748] p-0.5">
+        <div className="inline-flex rounded-md bg-[#2a2b2a] border border-[#414441] p-0.5">
           <button
             type="button"
             onClick={() => setViewMode('week')}
@@ -395,7 +395,7 @@ export const HabitTrackerUtil: React.FC = () => {
         <button
           type="button"
           onClick={handlePrev}
-          className="w-9 h-8 rounded bg-[#182029] border border-[#2D3748] text-slate-300 hover:bg-[#232B36] flex items-center justify-center transition-colors cursor-pointer"
+          className="w-9 h-8 rounded bg-[#2a2b2a] border border-[#414441] text-slate-300 hover:bg-[#414441] flex items-center justify-center transition-colors cursor-pointer"
           title="Previous period"
         >
           <ChevronLeft size={16} />
@@ -408,7 +408,7 @@ export const HabitTrackerUtil: React.FC = () => {
           <button
             type="button"
             onClick={handleToday}
-            className="px-3 py-1 rounded bg-[#182029] border border-[#2D3748] text-xs font-medium text-slate-300 hover:bg-[#232B36] transition-colors cursor-pointer"
+            className="px-3 py-1 rounded bg-[#2a2b2a] border border-[#414441] text-xs font-medium text-slate-300 hover:bg-[#414441] transition-colors cursor-pointer"
           >
             Today
           </button>
@@ -417,7 +417,7 @@ export const HabitTrackerUtil: React.FC = () => {
         <button
           type="button"
           onClick={handleNext}
-          className="w-9 h-8 rounded bg-[#182029] border border-[#2D3748] text-slate-300 hover:bg-[#232B36] flex items-center justify-center transition-colors cursor-pointer"
+          className="w-9 h-8 rounded bg-[#2a2b2a] border border-[#414441] text-slate-300 hover:bg-[#414441] flex items-center justify-center transition-colors cursor-pointer"
           title="Next period"
         >
           <ChevronRight size={16} />
@@ -427,15 +427,15 @@ export const HabitTrackerUtil: React.FC = () => {
       {/* STATS CARDS (SHOWN WHEN HABITS EXIST) */}
       {habits.length > 0 && (
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="p-3.5 rounded-xl bg-[#182029] border border-[#2D3748] flex items-center justify-between">
+          <div className="p-3.5 rounded-xl bg-[#2a2b2a] border border-[#414441] flex items-center justify-between">
             <span className="text-xs text-slate-400">Habits Tracked</span>
             <span className="text-sm font-bold text-slate-200">{habits.length}</span>
           </div>
-          <div className="p-3.5 rounded-xl bg-[#182029] border border-[#2D3748] flex items-center justify-between">
+          <div className="p-3.5 rounded-xl bg-[#2a2b2a] border border-[#414441] flex items-center justify-between">
             <span className="text-xs text-slate-400">Completed Today</span>
             <span className="text-sm font-bold text-emerald-400">{completedTodayCount} / {habits.length}</span>
           </div>
-          <div className="p-3.5 rounded-xl bg-[#182029] border border-[#2D3748] flex items-center justify-between">
+          <div className="p-3.5 rounded-xl bg-[#2a2b2a] border border-[#414441] flex items-center justify-between">
             <span className="text-xs text-slate-400 flex items-center gap-1.5">
               <Flame size={14} className="text-amber-400 fill-amber-400" />
               <span>Best Streak</span>
@@ -451,11 +451,11 @@ export const HabitTrackerUtil: React.FC = () => {
           No habits yet. Add one above to start tracking.
         </div>
       ) : (
-        <div className="rounded-xl border border-[#2D3748] bg-[#182029] overflow-hidden">
+        <div className="rounded-xl border border-[#414441] bg-[#2a2b2a] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left">
               <thead>
-                <tr className="border-b border-[#2D3748] bg-[#141A22]/70 text-xs text-slate-400 font-medium">
+                <tr className="border-b border-[#414441] bg-[#141A22]/70 text-xs text-slate-400 font-medium">
                   <th className="py-3 px-4 min-w-[200px]">Habit</th>
                   {dateColumns.map(col => (
                     <th 
@@ -475,7 +475,7 @@ export const HabitTrackerUtil: React.FC = () => {
                   <th className="py-3 px-3 text-center w-20 font-mono text-xs">Streak</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#232B36] text-xs">
+              <tbody className="divide-y divide-[#414441] text-xs">
                 {habits.map(habit => {
                   const currentStreak = calculateStreak(habit.completedDates);
                   const isEditing = editingId === habit.id;
@@ -554,7 +554,7 @@ export const HabitTrackerUtil: React.FC = () => {
                               } ${
                                 isDone
                                   ? 'bg-slate-200 text-slate-900 font-bold shadow-xs hover:bg-white'
-                                  : 'bg-[#141A22] border border-[#2D3748] text-transparent hover:border-slate-500'
+                                  : 'bg-[#141A22] border border-[#414441] text-transparent hover:border-slate-500'
                               }`}
                               title={`${habit.name} (${col.dateStr}): ${isDone ? 'Completed' : 'Pending'}`}
                             >
@@ -583,7 +583,7 @@ export const HabitTrackerUtil: React.FC = () => {
       )}
 
       {/* DOCUMENTATION SECTION (HOW IT WORKS) */}
-      <div className="pt-8 border-t border-[#232B36] space-y-6">
+      <div className="pt-8 border-t border-[#414441] space-y-6">
         <div className="flex items-center gap-2 text-base font-semibold text-slate-100">
           <Info className="w-5 h-5 text-slate-400" />
           <span>How It Works</span>
@@ -630,7 +630,7 @@ export const HabitTrackerUtil: React.FC = () => {
           <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
             You can embed this util on your own website by copying the code below:
           </p>
-          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#232B36] text-xs font-mono text-slate-300 overflow-x-auto select-all">
+          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#414441] text-xs font-mono text-slate-300 overflow-x-auto select-all">
             &lt;iframe src="https://habit-tracker.utils.com?embed=1" style="width:100%; height:640px; border:1px solid #ccc; border-radius:8px" title="Habit Tracker"&gt;&lt;/iframe&gt;
           </div>
           <div className="flex items-center gap-3 pt-1">

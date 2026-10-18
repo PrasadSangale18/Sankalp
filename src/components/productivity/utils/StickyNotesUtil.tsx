@@ -472,7 +472,7 @@ export const StickyNotesUtil: React.FC = () => {
           <button
             type="button"
             onClick={handleAddNote}
-            className="px-3.5 py-1.5 rounded-lg bg-[#232B36] hover:bg-[#2D3748] border border-slate-700/80 text-slate-100 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm active:scale-95"
+            className="px-3.5 py-1.5 rounded-lg bg-[#414441] hover:bg-[#414441] border border-slate-700/80 text-slate-100 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm active:scale-95"
           >
             <Plus size={15} />
             <span>Add Note</span>
@@ -480,7 +480,7 @@ export const StickyNotesUtil: React.FC = () => {
 
           {/* Clear All Button */}
           {showClearConfirm ? (
-            <div className="flex items-center gap-1.5 bg-[#182029] p-1 rounded-lg border border-rose-500/50">
+            <div className="flex items-center gap-1.5 bg-[#2a2b2a] p-1 rounded-lg border border-rose-500/50">
               <span className="text-[11px] text-rose-300 font-medium px-1.5">Clear all notes?</span>
               <button
                 type="button"
@@ -502,7 +502,7 @@ export const StickyNotesUtil: React.FC = () => {
               type="button"
               onClick={() => setShowClearConfirm(true)}
               disabled={notes.length === 0}
-              className="px-3.5 py-1.5 rounded-lg bg-[#182029] hover:bg-[#232B36] hover:text-rose-400 border border-slate-700/60 text-slate-300 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+              className="px-3.5 py-1.5 rounded-lg bg-[#2a2b2a] hover:bg-[#414441] hover:text-rose-400 border border-slate-700/60 text-slate-300 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <Trash2 size={14} />
               <span>Clear All</span>
@@ -524,7 +524,7 @@ export const StickyNotesUtil: React.FC = () => {
       {/* FREEFORM CANVAS BOARD */}
       <div
         ref={canvasRef}
-        className="w-full h-[580px] sm:h-[620px] rounded-2xl bg-[#141A22] border border-[#232B36] relative overflow-hidden shadow-inner select-none"
+        className="w-full h-[580px] sm:h-[620px] rounded-2xl bg-[#141A22] border border-[#414441] relative overflow-hidden shadow-inner select-none"
         style={{
           backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px)',
           backgroundSize: '24px 24px'
@@ -625,7 +625,7 @@ export const StickyNotesUtil: React.FC = () => {
 
       {/* DOCUMENTATION SECTION (HOW IT WORKS) - Hidden in embed mode */}
       {!isEmbed && (
-        <div className="pt-8 border-t border-[#232B36] space-y-6">
+        <div className="pt-8 border-t border-[#414441] space-y-6">
           <div className="flex items-center gap-2 text-base font-semibold text-slate-100">
             <Info className="w-5 h-5 text-slate-400" />
             <span>How It Works</span>
@@ -665,7 +665,7 @@ export const StickyNotesUtil: React.FC = () => {
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
               You can embed this util on your own site as a widget. Adding <code className="px-1.5 py-0.5 rounded bg-slate-800 text-indigo-400 font-mono text-xs">?embed=1</code> to the URL loads a compact version with just the tool itself; no header, menu, or documentation. Paste this snippet into your HTML:
             </p>
-            <div className="p-3 rounded-lg bg-[#0D1217] border border-[#2D3748] text-xs font-mono text-slate-300 overflow-x-auto select-all">
+            <div className="p-3 rounded-lg bg-[#0D1217] border border-[#414441] text-xs font-mono text-slate-300 overflow-x-auto select-all">
               &lt;iframe src=&quot;https://sticky-notes.utils.com?embed=1&quot; style=&quot;width:100%; height:680px; border:1px solid #ccc; border-radius:8px&quot; title=&quot;Sticky Notes&quot;&gt;&lt;/iframe&gt;
             </div>
             <div className="flex items-center gap-3 pt-1">

@@ -272,7 +272,7 @@ export const FocusTimerUtil: React.FC = () => {
           value={taskName}
           onChange={(e) => setTaskName(e.target.value)}
           placeholder="e.g. Write report, Study chapter 5, Code review..."
-          className="w-full bg-[#141A22] border border-[#232B36] rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-slate-500 transition-colors font-sans"
+          className="w-full bg-[#141A22] border border-[#414441] rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-slate-500 transition-colors font-sans"
         />
       </div>
 
@@ -288,7 +288,7 @@ export const FocusTimerUtil: React.FC = () => {
               className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                 selectedDuration === mins
                   ? 'bg-blue-600 text-white shadow-sm'
-                  : 'bg-[#141A22] border border-[#232B36] text-slate-400 hover:text-slate-200 hover:border-slate-600'
+                  : 'bg-[#141A22] border border-[#414441] text-slate-400 hover:text-slate-200 hover:border-slate-600'
               }`}
             >
               {mins} min
@@ -298,9 +298,9 @@ export const FocusTimerUtil: React.FC = () => {
       </div>
 
       {/* TIMER CARD */}
-      <div className="p-6 rounded-2xl bg-[#141A22] border border-[#232B36] flex flex-col items-center justify-center space-y-6">
+      <div className="p-6 rounded-2xl bg-[#141A22] border border-[#414441] flex flex-col items-center justify-center space-y-6">
         {/* Mode Pill Toggle (Focus / Break) */}
-        <div className="flex items-center p-0.5 rounded-lg bg-[#182029] border border-[#2D3748]">
+        <div className="flex items-center p-0.5 rounded-lg bg-[#2a2b2a] border border-[#414441]">
           <button
             type="button"
             onClick={() => handleSwitchMode('focus')}
@@ -354,7 +354,7 @@ export const FocusTimerUtil: React.FC = () => {
           <button
             type="button"
             onClick={handleSkip}
-            className="px-4 py-2.5 rounded-lg border border-[#2D3748] hover:bg-[#1E2631] text-slate-300 font-medium text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-4 py-2.5 rounded-lg border border-[#414441] hover:bg-[#1E2631] text-slate-300 font-medium text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
             title="Skip current session"
           >
             <SkipForward size={14} />
@@ -364,7 +364,7 @@ export const FocusTimerUtil: React.FC = () => {
           <button
             type="button"
             onClick={handleReset}
-            className="px-4 py-2.5 rounded-lg border border-[#2D3748] hover:bg-[#1E2631] text-slate-300 font-medium text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-4 py-2.5 rounded-lg border border-[#414441] hover:bg-[#1E2631] text-slate-300 font-medium text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
             title="Reset timer"
           >
             <RotateCcw size={14} />
@@ -398,28 +398,28 @@ export const FocusTimerUtil: React.FC = () => {
 
       {/* 4 STAT METRIC CARDS */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="p-4 rounded-xl bg-[#141A22] border border-[#232B36] text-center">
+        <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center">
           <div className="text-2xl font-bold text-blue-400 font-mono">{sessions.length}</div>
           <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1">
             Sessions
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-[#141A22] border border-[#232B36] text-center">
+        <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center">
           <div className="text-2xl font-bold text-blue-400 font-mono">{totalFocusMins}m</div>
           <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1">
             Focus Time
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-[#141A22] border border-[#232B36] text-center">
+        <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center">
           <div className="text-2xl font-bold text-blue-400 font-mono">{sessions.length}</div>
           <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1">
             Streak
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-[#141A22] border border-[#232B36] text-center">
+        <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center">
           <div className="text-2xl font-bold text-blue-400 font-mono">{longestSessionMins}m</div>
           <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1">
             Longest
@@ -439,7 +439,7 @@ export const FocusTimerUtil: React.FC = () => {
               max="240"
               value={customFocusInput}
               onChange={(e) => setCustomFocusInput(parseInt(e.target.value) || 1)}
-              className="w-24 bg-[#141A22] border border-[#232B36] rounded-md px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-slate-500 font-mono"
+              className="w-24 bg-[#141A22] border border-[#414441] rounded-md px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-slate-500 font-mono"
             />
           </div>
 
@@ -451,7 +451,7 @@ export const FocusTimerUtil: React.FC = () => {
               max="60"
               value={customBreakInput}
               onChange={(e) => setCustomBreakInput(parseInt(e.target.value) || 1)}
-              className="w-24 bg-[#141A22] border border-[#232B36] rounded-md px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-slate-500 font-mono"
+              className="w-24 bg-[#141A22] border border-[#414441] rounded-md px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-slate-500 font-mono"
             />
           </div>
 
@@ -473,15 +473,15 @@ export const FocusTimerUtil: React.FC = () => {
             type="button"
             onClick={handleClearHistory}
             disabled={sessions.length === 0}
-            className="px-2.5 py-1 rounded-md border border-[#2D3748] hover:bg-rose-500/10 text-slate-400 hover:text-rose-400 disabled:opacity-40 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-2.5 py-1 rounded-md border border-[#414441] hover:bg-rose-500/10 text-slate-400 hover:text-rose-400 disabled:opacity-40 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <Trash2 size={13} />
             <span>Clear</span>
           </button>
         </div>
 
-        <div className="border border-[#232B36] rounded-xl overflow-hidden bg-[#141A22]">
-          <div className="grid grid-cols-12 px-4 py-2 border-b border-[#232B36] text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+        <div className="border border-[#414441] rounded-xl overflow-hidden bg-[#141A22]">
+          <div className="grid grid-cols-12 px-4 py-2 border-b border-[#414441] text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
             <span className="col-span-1">#</span>
             <span className="col-span-6">Task</span>
             <span className="col-span-3">Duration</span>
@@ -493,7 +493,7 @@ export const FocusTimerUtil: React.FC = () => {
               No sessions yet. Start your first focus session.
             </div>
           ) : (
-            <div className="divide-y divide-[#232B36]/60 max-h-60 overflow-y-auto">
+            <div className="divide-y divide-[#414441]/60 max-h-60 overflow-y-auto">
               {sessions.map((s, idx) => (
                 <div key={s.id} className="grid grid-cols-12 px-4 py-2.5 text-xs text-slate-200 font-sans items-center">
                   <span className="col-span-1 text-slate-500 font-mono">{sessions.length - idx}</span>
@@ -512,7 +512,7 @@ export const FocusTimerUtil: React.FC = () => {
       </div>
 
       {/* DOCUMENTATION SECTION (HOW IT WORKS) */}
-      <div className="pt-8 border-t border-[#232B36] space-y-6">
+      <div className="pt-8 border-t border-[#414441] space-y-6">
         <div className="flex items-center gap-2 text-base font-semibold text-slate-100">
           <Info className="w-5 h-5 text-slate-400" />
           <span>How It Works</span>
@@ -565,7 +565,7 @@ export const FocusTimerUtil: React.FC = () => {
           <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
             You can embed this util on your own site as a widget. Adding <code className="px-1.5 py-0.5 rounded bg-slate-800 text-indigo-400 font-mono text-xs">?embed=1</code> to the URL loads a compact version with just the tool itself; no header, menu, or documentation. Paste this snippet into your HTML:
           </p>
-          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#232B36] text-xs font-mono text-slate-300 overflow-x-auto select-all">
+          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#414441] text-xs font-mono text-slate-300 overflow-x-auto select-all">
             &lt;iframe src="https://focus-timer.utils.com?embed=1" style="width:100%; height:600px; border:1px solid #ccc; border-radius:8px" title="Focus Mode Timer"&gt;&lt;/iframe&gt;
           </div>
           <div className="flex items-center gap-3 pt-1">

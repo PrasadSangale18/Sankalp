@@ -1038,7 +1038,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
       {/* INFINITE CANVAS CONTAINER */}
       <div 
         ref={containerRef}
-        className="relative w-full h-[580px] rounded-xl border border-[#2D3748] bg-[#12161A] overflow-hidden select-none"
+        className="relative w-full h-[580px] rounded-xl border border-[#414441] bg-[#12161A] overflow-hidden select-none"
       >
         <canvas
           ref={canvasRef}
@@ -1060,7 +1060,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
           <button
             type="button"
             onClick={() => setShowMenu(!showMenu)}
-            className="w-9 h-9 rounded-lg bg-[#1E2530] text-slate-300 hover:text-white hover:bg-[#2A3444] border border-[#2D3748] flex items-center justify-center shadow-lg transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-lg bg-[#1E2530] text-slate-300 hover:text-white hover:bg-[#2a2b2a] border border-[#414441] flex items-center justify-center shadow-lg transition-colors cursor-pointer"
             title="Canvas Options"
           >
             <Menu size={16} />
@@ -1068,19 +1068,19 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
 
           {/* Menu Dropdown */}
           {showMenu && (
-            <div className="absolute top-11 left-0 w-52 p-2 rounded-xl bg-[#1E2530] border border-[#2D3748] shadow-2xl space-y-2 z-20 text-xs">
-              <div className="px-2 py-1 font-semibold text-slate-400 border-b border-[#2D3748]">
+            <div className="absolute top-11 left-0 w-52 p-2 rounded-xl bg-[#1E2530] border border-[#414441] shadow-2xl space-y-2 z-20 text-xs">
+              <div className="px-2 py-1 font-semibold text-slate-400 border-b border-[#414441]">
                 Canvas Settings
               </div>
               <button
                 type="button"
                 onClick={() => { setShowGrid(!showGrid); setShowMenu(false); }}
-                className="w-full text-left px-2 py-1.5 rounded hover:bg-[#2A3444] text-slate-200 flex items-center justify-between cursor-pointer"
+                className="w-full text-left px-2 py-1.5 rounded hover:bg-[#2a2b2a] text-slate-200 flex items-center justify-between cursor-pointer"
               >
                 <span>Grid Background</span>
                 {showGrid && <Check size={14} className="text-emerald-400" />}
               </button>
-              <div className="px-2 py-1 border-t border-[#2D3748]">
+              <div className="px-2 py-1 border-t border-[#414441]">
                 <div className="text-[11px] text-slate-400 mb-1.5">Stroke Color</div>
                 <div className="flex items-center gap-1.5">
                   {['#E2E8F0', '#F87171', '#34D399', '#60A5FA', '#FBBF24', '#A78BFA'].map(c => (
@@ -1096,7 +1096,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
                   ))}
                 </div>
               </div>
-              <div className="px-2 py-1 border-t border-[#2D3748]">
+              <div className="px-2 py-1 border-t border-[#414441]">
                 <div className="text-[11px] text-slate-400 mb-1.5">Stroke Width</div>
                 <div className="flex items-center gap-2">
                   {[1, 2, 4].map(w => (
@@ -1105,7 +1105,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
                       type="button"
                       onClick={() => { setStrokeWidth(w); setShowMenu(false); }}
                       className={`px-2 py-1 rounded cursor-pointer ${
-                        strokeWidth === w ? 'bg-indigo-600 text-white' : 'bg-[#2A3444] text-slate-300'
+                        strokeWidth === w ? 'bg-indigo-600 text-white' : 'bg-[#2a2b2a] text-slate-300'
                       }`}
                     >
                       {w}px
@@ -1118,13 +1118,13 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
         </div>
 
         {/* TOP-CENTER FLOATING TOOLBAR */}
-        <div className="absolute top-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-0.5 bg-[#1E2530] border border-[#2D3748] p-1 rounded-xl shadow-xl">
+        <div className="absolute top-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-0.5 bg-[#1E2530] border border-[#414441] p-1 rounded-xl shadow-xl">
           {/* Lock Tool */}
           <button
             type="button"
             onClick={() => setIsToolLocked(!isToolLocked)}
             className={`p-2 rounded-lg text-xs transition-colors cursor-pointer ${
-              isToolLocked ? 'text-amber-400 bg-[#2A3444]' : 'text-slate-400 hover:text-slate-200'
+              isToolLocked ? 'text-amber-400 bg-[#2a2b2a]' : 'text-slate-400 hover:text-slate-200'
             }`}
             title={isToolLocked ? 'Tool locked (keeps active)' : 'Lock tool'}
           >
@@ -1136,7 +1136,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
             type="button"
             onClick={() => setActiveTool('hand')}
             className={`p-2 rounded-lg text-xs transition-colors cursor-pointer ${
-              activeTool === 'hand' ? 'bg-[#6965DB] text-white shadow-xs' : 'text-slate-300 hover:text-white hover:bg-[#2A3444]'
+              activeTool === 'hand' ? 'bg-[#6965DB] text-white shadow-xs' : 'text-slate-300 hover:text-white hover:bg-[#2a2b2a]'
             }`}
             title="Hand (Pan canvas) [H]"
           >
@@ -1148,7 +1148,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
             type="button"
             onClick={() => setActiveTool('select')}
             className={`p-2 rounded-lg text-xs transition-colors cursor-pointer relative ${
-              activeTool === 'select' ? 'bg-[#6965DB] text-white shadow-xs' : 'text-slate-300 hover:text-white hover:bg-[#2A3444]'
+              activeTool === 'select' ? 'bg-[#6965DB] text-white shadow-xs' : 'text-slate-300 hover:text-white hover:bg-[#2a2b2a]'
             }`}
             title="Selection [1]"
           >
@@ -1163,7 +1163,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
             type="button"
             onClick={() => setActiveTool('rectangle')}
             className={`p-2 rounded-lg text-xs transition-colors cursor-pointer relative ${
-              activeTool === 'rectangle' ? 'bg-[#6965DB] text-white shadow-xs' : 'text-slate-300 hover:text-white hover:bg-[#2A3444]'
+              activeTool === 'rectangle' ? 'bg-[#6965DB] text-white shadow-xs' : 'text-slate-300 hover:text-white hover:bg-[#2a2b2a]'
             }`}
             title="Rectangle [2]"
           >
@@ -1178,7 +1178,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
             type="button"
             onClick={() => setActiveTool('diamond')}
             className={`p-2 rounded-lg text-xs transition-colors cursor-pointer relative ${
-              activeTool === 'diamond' ? 'bg-[#6965DB] text-white shadow-xs' : 'text-slate-300 hover:text-white hover:bg-[#2A3444]'
+              activeTool === 'diamond' ? 'bg-[#6965DB] text-white shadow-xs' : 'text-slate-300 hover:text-white hover:bg-[#2a2b2a]'
             }`}
             title="Diamond [3]"
           >
@@ -1193,7 +1193,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
             type="button"
             onClick={() => setActiveTool('ellipse')}
             className={`p-2 rounded-lg text-xs transition-colors cursor-pointer relative ${
-              activeTool === 'ellipse' ? 'bg-[#6965DB] text-white shadow-xs' : 'text-slate-300 hover:text-white hover:bg-[#2A3444]'
+              activeTool === 'ellipse' ? 'bg-[#6965DB] text-white shadow-xs' : 'text-slate-300 hover:text-white hover:bg-[#2a2b2a]'
             }`}
             title="Ellipse [4]"
           >
@@ -1208,7 +1208,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
             type="button"
             onClick={() => setActiveTool('arrow')}
             className={`p-2 rounded-lg text-xs transition-colors cursor-pointer relative ${
-              activeTool === 'arrow' ? 'bg-[#6965DB] text-white shadow-xs' : 'text-slate-300 hover:text-white hover:bg-[#2A3444]'
+              activeTool === 'arrow' ? 'bg-[#6965DB] text-white shadow-xs' : 'text-slate-300 hover:text-white hover:bg-[#2a2b2a]'
             }`}
             title="Arrow [5]"
           >
@@ -1223,7 +1223,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
             type="button"
             onClick={() => setActiveTool('line')}
             className={`p-2 rounded-lg text-xs transition-colors cursor-pointer relative ${
-              activeTool === 'line' ? 'bg-[#6965DB] text-white shadow-xs' : 'text-slate-300 hover:text-white hover:bg-[#2A3444]'
+              activeTool === 'line' ? 'bg-[#6965DB] text-white shadow-xs' : 'text-slate-300 hover:text-white hover:bg-[#2a2b2a]'
             }`}
             title="Line [6]"
           >
@@ -1238,7 +1238,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
             type="button"
             onClick={() => setActiveTool('draw')}
             className={`p-2 rounded-lg text-xs transition-colors cursor-pointer relative ${
-              activeTool === 'draw' ? 'bg-[#6965DB] text-white shadow-xs' : 'text-slate-300 hover:text-white hover:bg-[#2A3444]'
+              activeTool === 'draw' ? 'bg-[#6965DB] text-white shadow-xs' : 'text-slate-300 hover:text-white hover:bg-[#2a2b2a]'
             }`}
             title="Draw / Freehand [7]"
           >
@@ -1253,7 +1253,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
             type="button"
             onClick={() => setActiveTool('text')}
             className={`p-2 rounded-lg text-xs transition-colors cursor-pointer relative ${
-              activeTool === 'text' ? 'bg-[#6965DB] text-white shadow-xs' : 'text-slate-300 hover:text-white hover:bg-[#2A3444]'
+              activeTool === 'text' ? 'bg-[#6965DB] text-white shadow-xs' : 'text-slate-300 hover:text-white hover:bg-[#2a2b2a]'
             }`}
             title="Text [8]"
           >
@@ -1268,7 +1268,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
             type="button"
             onClick={() => imageInputRef.current?.click()}
             className={`p-2 rounded-lg text-xs transition-colors cursor-pointer relative ${
-              activeTool === 'image' ? 'bg-[#6965DB] text-white shadow-xs' : 'text-slate-300 hover:text-white hover:bg-[#2A3444]'
+              activeTool === 'image' ? 'bg-[#6965DB] text-white shadow-xs' : 'text-slate-300 hover:text-white hover:bg-[#2a2b2a]'
             }`}
             title="Insert image [9]"
           >
@@ -1283,7 +1283,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
             type="button"
             onClick={() => setActiveTool('eraser')}
             className={`p-2 rounded-lg text-xs transition-colors cursor-pointer relative ${
-              activeTool === 'eraser' ? 'bg-[#6965DB] text-white shadow-xs' : 'text-slate-300 hover:text-white hover:bg-[#2A3444]'
+              activeTool === 'eraser' ? 'bg-[#6965DB] text-white shadow-xs' : 'text-slate-300 hover:text-white hover:bg-[#2a2b2a]'
             }`}
             title="Eraser [0]"
           >
@@ -1299,7 +1299,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
           <button
             type="button"
             onClick={() => setShowLibrary(!showLibrary)}
-            className="px-3 py-1.5 rounded-lg bg-[#1E2530] text-slate-300 hover:text-white hover:bg-[#2A3444] border border-[#2D3748] flex items-center gap-1.5 text-xs font-medium shadow-lg transition-colors cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-[#1E2530] text-slate-300 hover:text-white hover:bg-[#2a2b2a] border border-[#414441] flex items-center gap-1.5 text-xs font-medium shadow-lg transition-colors cursor-pointer"
           >
             <BookOpen size={14} />
             <span>Library</span>
@@ -1307,14 +1307,14 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
 
           {/* Library Flyout */}
           {showLibrary && (
-            <div className="absolute top-10 right-0 w-56 p-2 rounded-xl bg-[#1E2530] border border-[#2D3748] shadow-2xl space-y-1.5 z-20 text-xs">
-              <div className="px-2 py-1 font-semibold text-slate-400 border-b border-[#2D3748]">
+            <div className="absolute top-10 right-0 w-56 p-2 rounded-xl bg-[#1E2530] border border-[#414441] shadow-2xl space-y-1.5 z-20 text-xs">
+              <div className="px-2 py-1 font-semibold text-slate-400 border-b border-[#414441]">
                 Template Elements
               </div>
               <button
                 type="button"
                 onClick={() => handleInsertLibraryItem('card')}
-                className="w-full text-left px-2 py-1.5 rounded hover:bg-[#2A3444] text-slate-200 flex items-center gap-2 cursor-pointer"
+                className="w-full text-left px-2 py-1.5 rounded hover:bg-[#2a2b2a] text-slate-200 flex items-center gap-2 cursor-pointer"
               >
                 <Square size={13} className="text-indigo-400" />
                 <span>Process Card</span>
@@ -1322,7 +1322,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleInsertLibraryItem('decision')}
-                className="w-full text-left px-2 py-1.5 rounded hover:bg-[#2A3444] text-slate-200 flex items-center gap-2 cursor-pointer"
+                className="w-full text-left px-2 py-1.5 rounded hover:bg-[#2a2b2a] text-slate-200 flex items-center gap-2 cursor-pointer"
               >
                 <span className="text-xs text-amber-400">◇</span>
                 <span>Decision Diamond</span>
@@ -1330,7 +1330,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleInsertLibraryItem('circle_node')}
-                className="w-full text-left px-2 py-1.5 rounded hover:bg-[#2A3444] text-slate-200 flex items-center gap-2 cursor-pointer"
+                className="w-full text-left px-2 py-1.5 rounded hover:bg-[#2a2b2a] text-slate-200 flex items-center gap-2 cursor-pointer"
               >
                 <Circle size={13} className="text-emerald-400" />
                 <span>Node Circle</span>
@@ -1338,7 +1338,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleInsertLibraryItem('sticky')}
-                className="w-full text-left px-2 py-1.5 rounded hover:bg-[#2A3444] text-slate-200 flex items-center gap-2 cursor-pointer"
+                className="w-full text-left px-2 py-1.5 rounded hover:bg-[#2a2b2a] text-slate-200 flex items-center gap-2 cursor-pointer"
               >
                 <span className="w-3 h-3 bg-amber-400 rounded-xs inline-block" />
                 <span>Sticky Note</span>
@@ -1348,11 +1348,11 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
         </div>
 
         {/* BOTTOM-LEFT ZOOM & HISTORY CONTROLS */}
-        <div className="absolute bottom-3 left-3 z-10 flex items-center gap-1 bg-[#1E2530] border border-[#2D3748] px-2 py-1 rounded-xl shadow-xl text-xs text-slate-300">
+        <div className="absolute bottom-3 left-3 z-10 flex items-center gap-1 bg-[#1E2530] border border-[#414441] px-2 py-1 rounded-xl shadow-xl text-xs text-slate-300">
           <button
             type="button"
             onClick={() => setZoom(prev => Math.max(0.2, prev - 0.1))}
-            className="p-1 hover:text-white hover:bg-[#2A3444] rounded cursor-pointer transition-colors"
+            className="p-1 hover:text-white hover:bg-[#2a2b2a] rounded cursor-pointer transition-colors"
             title="Zoom out"
           >
             <Minus size={13} />
@@ -1361,7 +1361,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
           <button
             type="button"
             onClick={() => { setZoom(1); setPanOffset({ x: 0, y: 0 }); }}
-            className="px-1.5 py-0.5 hover:text-white hover:bg-[#2A3444] rounded font-mono font-medium cursor-pointer transition-colors"
+            className="px-1.5 py-0.5 hover:text-white hover:bg-[#2a2b2a] rounded font-mono font-medium cursor-pointer transition-colors"
             title="Reset to 100%"
           >
             {zoomPercent}%
@@ -1370,19 +1370,19 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
           <button
             type="button"
             onClick={() => setZoom(prev => Math.min(3.0, prev + 0.1))}
-            className="p-1 hover:text-white hover:bg-[#2A3444] rounded cursor-pointer transition-colors"
+            className="p-1 hover:text-white hover:bg-[#2a2b2a] rounded cursor-pointer transition-colors"
             title="Zoom in"
           >
             <Plus size={13} />
           </button>
 
-          <div className="w-[1px] h-3.5 bg-[#2D3748] mx-1" />
+          <div className="w-[1px] h-3.5 bg-[#414441] mx-1" />
 
           <button
             type="button"
             onClick={handleUndo}
             disabled={historyIndex <= 0}
-            className="p-1 hover:text-white hover:bg-[#2A3444] rounded cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            className="p-1 hover:text-white hover:bg-[#2a2b2a] rounded cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             title="Undo (Ctrl+Z)"
           >
             <Undo2 size={13} />
@@ -1392,7 +1392,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
             type="button"
             onClick={handleRedo}
             disabled={historyIndex >= history.length - 1}
-            className="p-1 hover:text-white hover:bg-[#2A3444] rounded cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+            className="p-1 hover:text-white hover:bg-[#2a2b2a] rounded cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             title="Redo (Ctrl+Y)"
           >
             <Redo2 size={13} />
@@ -1404,7 +1404,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
           <button
             type="button"
             onClick={() => setShowHelp(!showHelp)}
-            className="w-8 h-8 rounded-lg bg-[#1E2530] text-slate-400 hover:text-slate-200 hover:bg-[#2A3444] border border-[#2D3748] flex items-center justify-center shadow-lg transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-lg bg-[#1E2530] text-slate-400 hover:text-slate-200 hover:bg-[#2a2b2a] border border-[#414441] flex items-center justify-center shadow-lg transition-colors cursor-pointer"
             title="Whiteboard Help & Shortcuts"
           >
             <HelpCircle size={15} />
@@ -1412,8 +1412,8 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
 
           {/* Help Modal */}
           {showHelp && (
-            <div className="absolute bottom-10 right-0 w-72 p-3 rounded-xl bg-[#1E2530] border border-[#2D3748] shadow-2xl space-y-2 z-20 text-xs text-slate-300">
-              <div className="flex items-center justify-between font-semibold text-slate-100 border-b border-[#2D3748] pb-1.5">
+            <div className="absolute bottom-10 right-0 w-72 p-3 rounded-xl bg-[#1E2530] border border-[#414441] shadow-2xl space-y-2 z-20 text-xs text-slate-300">
+              <div className="flex items-center justify-between font-semibold text-slate-100 border-b border-[#414441] pb-1.5">
                 <span>Keyboard Shortcuts</span>
                 <button type="button" onClick={() => setShowHelp(false)} className="cursor-pointer text-slate-400 hover:text-white">
                   <X size={14} />
@@ -1497,7 +1497,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
         <button
           type="button"
           onClick={handleSaveExcalidraw}
-          className="px-3.5 py-2 rounded-lg bg-[#182029] hover:bg-[#232B36] border border-[#2D3748] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+          className="px-3.5 py-2 rounded-lg bg-[#2a2b2a] hover:bg-[#414441] border border-[#414441] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
         >
           <Download size={13} />
           <span>Save .excalidraw</span>
@@ -1507,7 +1507,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className="px-3.5 py-2 rounded-lg bg-[#182029] hover:bg-[#232B36] border border-[#2D3748] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+          className="px-3.5 py-2 rounded-lg bg-[#2a2b2a] hover:bg-[#414441] border border-[#414441] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
         >
           <Upload size={13} />
           <span>Load .excalidraw</span>
@@ -1517,7 +1517,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
         <button
           type="button"
           onClick={handleClearBoard}
-          className="px-3.5 py-2 rounded-lg bg-[#182029] hover:bg-[#232B36] hover:text-rose-400 border border-[#2D3748] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+          className="px-3.5 py-2 rounded-lg bg-[#2a2b2a] hover:bg-[#414441] hover:text-rose-400 border border-[#414441] text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
         >
           <Trash2 size={13} />
           <span>Clear Board</span>
@@ -1531,7 +1531,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
             type="checkbox"
             checked={transparentBg}
             onChange={(e) => setTransparentBg(e.target.checked)}
-            className="rounded border-[#2D3748] bg-[#182029] text-indigo-600 focus:ring-0 cursor-pointer"
+            className="rounded border-[#414441] bg-[#2a2b2a] text-indigo-600 focus:ring-0 cursor-pointer"
           />
           <span>Transparent PNG background</span>
         </label>
@@ -1539,13 +1539,13 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
         <div className="flex items-center gap-1.5 text-xs text-slate-400">
           <Info size={14} className="shrink-0 text-slate-400" />
           <span>
-            Tip: scroll to pan, pinch or <kbd className="px-1.5 py-0.5 rounded bg-[#182029] border border-[#2D3748] text-[11px] font-mono text-slate-300">Ctrl</kbd>+scroll to zoom. Press <kbd className="px-1.5 py-0.5 rounded bg-[#182029] border border-[#2D3748] text-[11px] font-mono text-slate-300">1</kbd>–<kbd className="px-1.5 py-0.5 rounded bg-[#182029] border border-[#2D3748] text-[11px] font-mono text-slate-300">9</kbd> to switch tools.
+            Tip: scroll to pan, pinch or <kbd className="px-1.5 py-0.5 rounded bg-[#2a2b2a] border border-[#414441] text-[11px] font-mono text-slate-300">Ctrl</kbd>+scroll to zoom. Press <kbd className="px-1.5 py-0.5 rounded bg-[#2a2b2a] border border-[#414441] text-[11px] font-mono text-slate-300">1</kbd>–<kbd className="px-1.5 py-0.5 rounded bg-[#2a2b2a] border border-[#414441] text-[11px] font-mono text-slate-300">9</kbd> to switch tools.
           </span>
         </div>
       </div>
 
       {/* DOCUMENTATION SECTION (HOW IT WORKS) */}
-      <div className="pt-8 border-t border-[#232B36] space-y-6">
+      <div className="pt-8 border-t border-[#414441] space-y-6">
         <div className="flex items-center gap-2 text-base font-semibold text-slate-100">
           <Info className="w-5 h-5 text-slate-400" />
           <span>How It Works</span>
@@ -1595,7 +1595,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
           <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
             You can embed this util on your own site as a widget. Adding <code className="px-1.5 py-0.5 rounded bg-slate-800 text-indigo-400 font-mono text-xs">?embed=1</code> to the URL loads a compact version with just the tool itself; no header, menu, or documentation. Paste this snippet into your HTML:
           </p>
-          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#232B36] text-xs font-mono text-slate-300 overflow-x-auto select-all">
+          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#414441] text-xs font-mono text-slate-300 overflow-x-auto select-all">
             &lt;iframe src="https://infinite-whiteboard.utils.com?embed=1" style="width:100%; height:700px; border:1px solid #ccc; border-radius:8px" title="Infinite Whiteboard"&gt;&lt;/iframe&gt;
           </div>
           <div className="flex items-center gap-3 pt-1">

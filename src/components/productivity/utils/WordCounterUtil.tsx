@@ -244,7 +244,7 @@ export const WordCounterUtil: React.FC = () => {
 
       {/* 4 PRIMARY METRIC CARDS */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="p-4 rounded-xl bg-[#141A22] border border-[#232B36] text-center flex flex-col justify-center min-h-[92px]">
+        <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center flex flex-col justify-center min-h-[92px]">
           <div className="text-2xl sm:text-3xl font-bold text-blue-500 font-sans tracking-tight">
             {metrics.words.toLocaleString()}
           </div>
@@ -253,7 +253,7 @@ export const WordCounterUtil: React.FC = () => {
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-[#141A22] border border-[#232B36] text-center flex flex-col justify-center min-h-[92px]">
+        <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center flex flex-col justify-center min-h-[92px]">
           <div className="text-2xl sm:text-3xl font-bold text-blue-500 font-sans tracking-tight">
             {metrics.characters.toLocaleString()}
           </div>
@@ -262,7 +262,7 @@ export const WordCounterUtil: React.FC = () => {
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-[#141A22] border border-[#232B36] text-center flex flex-col justify-center min-h-[92px]">
+        <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center flex flex-col justify-center min-h-[92px]">
           <div className="text-2xl sm:text-3xl font-bold text-blue-500 font-sans tracking-tight">
             {metrics.sentences.toLocaleString()}
           </div>
@@ -271,7 +271,7 @@ export const WordCounterUtil: React.FC = () => {
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-[#141A22] border border-[#232B36] text-center flex flex-col justify-center min-h-[92px]">
+        <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center flex flex-col justify-center min-h-[92px]">
           <div className="text-2xl sm:text-3xl font-bold text-blue-500 font-sans tracking-tight">
             {metrics.paragraphs.toLocaleString()}
           </div>
@@ -282,7 +282,7 @@ export const WordCounterUtil: React.FC = () => {
       </div>
 
       {/* SECONDARY INFO STRIP (Chars without spaces, Reading & Speaking time) */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-[#141A22]/60 border border-[#232B36] text-xs text-slate-400">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-[#141A22]/60 border border-[#414441] text-xs text-slate-400">
         <div className="flex items-center gap-4">
           <span>
             Without spaces: <strong className="text-slate-200">{metrics.charactersNoSpaces.toLocaleString()}</strong>
@@ -311,12 +311,12 @@ export const WordCounterUtil: React.FC = () => {
           value={text}
           onChange={(e) => handleTextChange(e.target.value)}
           placeholder="Type or paste your text here to analyze and format..."
-          className="w-full h-64 sm:h-72 p-4 rounded-xl bg-[#141A22] border border-[#232B36] focus:border-slate-500 outline-none text-slate-200 text-xs sm:text-sm font-sans leading-relaxed resize-y placeholder-slate-500 transition-colors"
+          className="w-full h-64 sm:h-72 p-4 rounded-xl bg-[#141A22] border border-[#414441] focus:border-slate-500 outline-none text-slate-200 text-xs sm:text-sm font-sans leading-relaxed resize-y placeholder-slate-500 transition-colors"
         />
       </div>
 
       {/* TOOLBAR CONTROLS: FORMATTING & TRANSFORMATIONS */}
-      <div className="space-y-3 p-4 rounded-xl bg-[#141A22] border border-[#232B36]">
+      <div className="space-y-3 p-4 rounded-xl bg-[#141A22] border border-[#414441]">
         {/* Case Transformations */}
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs text-slate-400 font-medium mr-1 flex items-center gap-1">
@@ -327,7 +327,7 @@ export const WordCounterUtil: React.FC = () => {
             type="button"
             onClick={toSentenceCase}
             disabled={!text}
-            className="px-2.5 py-1 rounded-lg bg-[#182029] hover:bg-[#232B36] border border-[#2D3748] text-xs text-slate-200 transition-colors disabled:opacity-40 cursor-pointer"
+            className="px-2.5 py-1 rounded-lg bg-[#2a2b2a] hover:bg-[#414441] border border-[#414441] text-xs text-slate-200 transition-colors disabled:opacity-40 cursor-pointer"
           >
             Sentence case
           </button>
@@ -335,7 +335,7 @@ export const WordCounterUtil: React.FC = () => {
             type="button"
             onClick={toTitleCase}
             disabled={!text}
-            className="px-2.5 py-1 rounded-lg bg-[#182029] hover:bg-[#232B36] border border-[#2D3748] text-xs text-slate-200 transition-colors disabled:opacity-40 cursor-pointer"
+            className="px-2.5 py-1 rounded-lg bg-[#2a2b2a] hover:bg-[#414441] border border-[#414441] text-xs text-slate-200 transition-colors disabled:opacity-40 cursor-pointer"
           >
             Title Case
           </button>
@@ -343,7 +343,7 @@ export const WordCounterUtil: React.FC = () => {
             type="button"
             onClick={toUppercase}
             disabled={!text}
-            className="px-2.5 py-1 rounded-lg bg-[#182029] hover:bg-[#232B36] border border-[#2D3748] text-xs text-slate-200 transition-colors disabled:opacity-40 cursor-pointer"
+            className="px-2.5 py-1 rounded-lg bg-[#2a2b2a] hover:bg-[#414441] border border-[#414441] text-xs text-slate-200 transition-colors disabled:opacity-40 cursor-pointer"
           >
             UPPERCASE
           </button>
@@ -351,7 +351,7 @@ export const WordCounterUtil: React.FC = () => {
             type="button"
             onClick={toLowercase}
             disabled={!text}
-            className="px-2.5 py-1 rounded-lg bg-[#182029] hover:bg-[#232B36] border border-[#2D3748] text-xs text-slate-200 transition-colors disabled:opacity-40 cursor-pointer"
+            className="px-2.5 py-1 rounded-lg bg-[#2a2b2a] hover:bg-[#414441] border border-[#414441] text-xs text-slate-200 transition-colors disabled:opacity-40 cursor-pointer"
           >
             lowercase
           </button>
@@ -359,7 +359,7 @@ export const WordCounterUtil: React.FC = () => {
             type="button"
             onClick={toCamelCase}
             disabled={!text}
-            className="px-2.5 py-1 rounded-lg bg-[#182029] hover:bg-[#232B36] border border-[#2D3748] text-xs text-slate-200 transition-colors disabled:opacity-40 cursor-pointer"
+            className="px-2.5 py-1 rounded-lg bg-[#2a2b2a] hover:bg-[#414441] border border-[#414441] text-xs text-slate-200 transition-colors disabled:opacity-40 cursor-pointer"
           >
             camelCase
           </button>
@@ -367,7 +367,7 @@ export const WordCounterUtil: React.FC = () => {
             type="button"
             onClick={toSnakeCase}
             disabled={!text}
-            className="px-2.5 py-1 rounded-lg bg-[#182029] hover:bg-[#232B36] border border-[#2D3748] text-xs text-slate-200 transition-colors disabled:opacity-40 cursor-pointer"
+            className="px-2.5 py-1 rounded-lg bg-[#2a2b2a] hover:bg-[#414441] border border-[#414441] text-xs text-slate-200 transition-colors disabled:opacity-40 cursor-pointer"
           >
             snake_case
           </button>
@@ -375,14 +375,14 @@ export const WordCounterUtil: React.FC = () => {
             type="button"
             onClick={toKebabCase}
             disabled={!text}
-            className="px-2.5 py-1 rounded-lg bg-[#182029] hover:bg-[#232B36] border border-[#2D3748] text-xs text-slate-200 transition-colors disabled:opacity-40 cursor-pointer"
+            className="px-2.5 py-1 rounded-lg bg-[#2a2b2a] hover:bg-[#414441] border border-[#414441] text-xs text-slate-200 transition-colors disabled:opacity-40 cursor-pointer"
           >
             kebab-case
           </button>
         </div>
 
         {/* Cleaners & Actions */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#232B36]/60">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#414441]/60">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs text-slate-400 font-medium mr-1 flex items-center gap-1">
               <Sparkles size={13} />
@@ -392,7 +392,7 @@ export const WordCounterUtil: React.FC = () => {
               type="button"
               onClick={removeExtraSpaces}
               disabled={!text}
-              className="px-2.5 py-1 rounded-lg bg-[#182029] hover:bg-[#232B36] border border-[#2D3748] text-xs text-slate-200 transition-colors disabled:opacity-40 cursor-pointer"
+              className="px-2.5 py-1 rounded-lg bg-[#2a2b2a] hover:bg-[#414441] border border-[#414441] text-xs text-slate-200 transition-colors disabled:opacity-40 cursor-pointer"
             >
               Extra Spaces
             </button>
@@ -400,7 +400,7 @@ export const WordCounterUtil: React.FC = () => {
               type="button"
               onClick={trimLines}
               disabled={!text}
-              className="px-2.5 py-1 rounded-lg bg-[#182029] hover:bg-[#232B36] border border-[#2D3748] text-xs text-slate-200 transition-colors disabled:opacity-40 cursor-pointer"
+              className="px-2.5 py-1 rounded-lg bg-[#2a2b2a] hover:bg-[#414441] border border-[#414441] text-xs text-slate-200 transition-colors disabled:opacity-40 cursor-pointer"
             >
               Trim Lines
             </button>
@@ -408,7 +408,7 @@ export const WordCounterUtil: React.FC = () => {
               type="button"
               onClick={removeEmptyLines}
               disabled={!text}
-              className="px-2.5 py-1 rounded-lg bg-[#182029] hover:bg-[#232B36] border border-[#2D3748] text-xs text-slate-200 transition-colors disabled:opacity-40 cursor-pointer"
+              className="px-2.5 py-1 rounded-lg bg-[#2a2b2a] hover:bg-[#414441] border border-[#414441] text-xs text-slate-200 transition-colors disabled:opacity-40 cursor-pointer"
             >
               Empty Lines
             </button>
@@ -416,7 +416,7 @@ export const WordCounterUtil: React.FC = () => {
               type="button"
               onClick={stripHtmlTags}
               disabled={!text}
-              className="px-2.5 py-1 rounded-lg bg-[#182029] hover:bg-[#232B36] border border-[#2D3748] text-xs text-slate-200 transition-colors disabled:opacity-40 cursor-pointer"
+              className="px-2.5 py-1 rounded-lg bg-[#2a2b2a] hover:bg-[#414441] border border-[#414441] text-xs text-slate-200 transition-colors disabled:opacity-40 cursor-pointer"
             >
               Strip HTML
             </button>
@@ -436,7 +436,7 @@ export const WordCounterUtil: React.FC = () => {
               type="button"
               onClick={handleDownloadTxt}
               disabled={!text}
-              className="px-3 py-1.5 rounded-lg bg-[#182029] hover:bg-[#232B36] border border-[#2D3748] text-slate-200 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-40"
+              className="px-3 py-1.5 rounded-lg bg-[#2a2b2a] hover:bg-[#414441] border border-[#414441] text-slate-200 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-40"
             >
               <Download size={13} />
               <span>Export</span>
@@ -445,7 +445,7 @@ export const WordCounterUtil: React.FC = () => {
               type="button"
               onClick={handleClear}
               disabled={!text}
-              className="p-1.5 rounded-lg bg-[#182029] hover:bg-rose-950/40 border border-[#2D3748] hover:border-rose-500/50 text-slate-400 hover:text-rose-400 transition-colors cursor-pointer disabled:opacity-40"
+              className="p-1.5 rounded-lg bg-[#2a2b2a] hover:bg-rose-950/40 border border-[#414441] hover:border-rose-500/50 text-slate-400 hover:text-rose-400 transition-colors cursor-pointer disabled:opacity-40"
               title="Clear text"
             >
               <Trash2 size={14} />
@@ -456,7 +456,7 @@ export const WordCounterUtil: React.FC = () => {
 
       {/* DOCUMENTATION SECTION (HOW IT WORKS) - Hidden in embed mode */}
       {!isEmbed && (
-        <div className="pt-8 border-t border-[#232B36] space-y-6">
+        <div className="pt-8 border-t border-[#414441] space-y-6">
           <div className="flex items-center gap-2 text-base font-semibold text-slate-100">
             <Info className="w-5 h-5 text-slate-400" />
             <span>How It Works</span>
@@ -489,7 +489,7 @@ export const WordCounterUtil: React.FC = () => {
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
               You can embed this util on your own site as a widget. Adding <code className="px-1.5 py-0.5 rounded bg-slate-800 text-indigo-400 font-mono text-xs">?embed=1</code> to the URL loads a compact version with just the tool itself; no header, menu, or documentation. Paste this snippet into your HTML:
             </p>
-            <div className="p-3 rounded-lg bg-[#0D1217] border border-[#2D3748] text-xs font-mono text-slate-300 overflow-x-auto select-all">
+            <div className="p-3 rounded-lg bg-[#0D1217] border border-[#414441] text-xs font-mono text-slate-300 overflow-x-auto select-all">
               &lt;iframe src=&quot;https://word-counter.utils.com?embed=1&quot; style=&quot;width:100%; height:620px; border:1px solid #ccc; border-radius:8px&quot; title=&quot;Word Counter &amp; Text Formatter&quot;&gt;&lt;/iframe&gt;
             </div>
             <div className="flex items-center gap-3 pt-1">

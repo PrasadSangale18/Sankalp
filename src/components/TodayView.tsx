@@ -410,7 +410,7 @@ export const TodayView = ({
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
         
         {/* Card 1: CRITICAL / P0 FOCUS */}
-        <div className="rounded-2xl p-5 bg-white dark:bg-[#11161D] border border-slate-200/80 dark:border-[#1E293B] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] dark:shadow-none hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] hover:border-slate-300 dark:hover:border-slate-700/80 hover:-translate-y-0.5 transition-all flex flex-col justify-between">
+        <div className="rounded-2xl p-5 bg-white dark:bg-[#191a19] border border-slate-200/80 dark:border-[#414441] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] dark:shadow-none hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] hover:border-slate-300 dark:hover:border-slate-700/80 hover:-translate-y-0.5 transition-all flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 font-mono">
               CRITICAL / P0 FOCUS
@@ -436,7 +436,7 @@ export const TodayView = ({
         </div>
 
         {/* Card 2: HABIT MOMENTUM */}
-        <div className="rounded-2xl p-5 bg-white dark:bg-[#11161D] border border-slate-200/80 dark:border-[#1E293B] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] dark:shadow-none hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] hover:border-slate-300 dark:hover:border-slate-700/80 hover:-translate-y-0.5 transition-all flex flex-col justify-between">
+        <div className="rounded-2xl p-5 bg-white dark:bg-[#191a19] border border-slate-200/80 dark:border-[#414441] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] dark:shadow-none hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] hover:border-slate-300 dark:hover:border-slate-700/80 hover:-translate-y-0.5 transition-all flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 font-mono">
               HABIT MOMENTUM
@@ -462,7 +462,7 @@ export const TodayView = ({
         </div>
 
         {/* Card 3: TOTAL KNOWLEDGE ASSETS */}
-        <div className="rounded-2xl p-5 bg-white dark:bg-[#11161D] border border-slate-200/80 dark:border-[#1E293B] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] dark:shadow-none hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] hover:border-slate-300 dark:hover:border-slate-700/80 hover:-translate-y-0.5 transition-all flex flex-col justify-between">
+        <div className="rounded-2xl p-5 bg-white dark:bg-[#191a19] border border-slate-200/80 dark:border-[#414441] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] dark:shadow-none hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] hover:border-slate-300 dark:hover:border-slate-700/80 hover:-translate-y-0.5 transition-all flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 font-mono">
               TOTAL KNOWLEDGE ASSETS
@@ -492,7 +492,7 @@ export const TodayView = ({
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         
         {/* Column 1: PILLAR EXECUTION DENSITY (Span 2) */}
-        <div className="lg:col-span-2 rounded-2xl p-5 bg-white dark:bg-[#11161D] border border-slate-200/80 dark:border-[#1E293B] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] dark:shadow-none hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-all flex flex-col">
+        <div className="lg:col-span-2 rounded-2xl p-5 bg-white dark:bg-[#191a19] border border-slate-200/80 dark:border-[#414441] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] dark:shadow-none hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-all flex flex-col">
           <div className="flex items-start justify-between flex-wrap gap-2 mb-4">
             <div>
               <div className="flex items-center gap-2">
@@ -559,7 +559,7 @@ export const TodayView = ({
         </div>
 
         {/* Column 2: COGNITIVE LOAD DISTRIBUTION (Circular Donut Chart) */}
-        <div className="rounded-2xl p-5 bg-white dark:bg-[#11161D] border border-slate-200/80 dark:border-[#1E293B] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] dark:shadow-none hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-all flex flex-col justify-between">
+        <div className="rounded-2xl p-5 bg-white dark:bg-[#191a19] border border-slate-200/80 dark:border-[#414441] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] dark:shadow-none hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-all flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2">
               <PieChart size={16} className="text-purple-500" />
@@ -640,7 +640,7 @@ export const TodayView = ({
       </div>
 
       {/* 4. FULL-WIDTH CARD: TOP PRODUCTIVITY BOTTLENECKS */}
-      <div className="rounded-2xl p-5 bg-white dark:bg-[#11161D] border border-slate-200/80 dark:border-[#1E293B] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] dark:shadow-none hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-all">
+      <div className="rounded-2xl p-5 bg-white dark:bg-[#191a19] border border-slate-200/80 dark:border-[#414441] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] dark:shadow-none hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-all">
         <div className="flex items-center justify-between flex-wrap gap-2 mb-3">
           <div className="flex items-center gap-2">
             <ShieldCheck size={16} className="text-amber-500" />
@@ -734,7 +734,7 @@ export const TodayView = ({
       )}
 
       {/* 5. INTERACTIVE OPERATIONAL DELIVERABLES & QUICK CAPTURE */}
-      <div className="rounded-2xl p-5 bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-xs space-y-4">
+      <div className="rounded-2xl p-5 bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-xs space-y-4">
         
         {/* Header & Tabs */}
         <div className="flex items-center justify-between flex-wrap gap-3 pb-3 border-b border-slate-200 dark:border-white/[0.06]">

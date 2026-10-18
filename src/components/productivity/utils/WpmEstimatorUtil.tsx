@@ -53,7 +53,7 @@ export const WpmEstimatorUtil: React.FC = () => {
   return (
     <div className="w-full max-w-3xl mx-auto space-y-6">
       {/* Header and Category Selector */}
-      <div className="p-5 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <Gauge className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
@@ -62,7 +62,7 @@ export const WpmEstimatorUtil: React.FC = () => {
           <p className="text-xs text-slate-500 dark:text-slate-400">Measure words per minute and accuracy across customizable passages</p>
         </div>
 
-        <div className="flex items-center gap-1.5 p-1 bg-slate-100 dark:bg-[#0B0F15] rounded-xl self-start sm:self-auto">
+        <div className="flex items-center gap-1.5 p-1 bg-slate-100 dark:bg-[#0a0a0a] rounded-xl self-start sm:self-auto">
           {(['Technical', 'Philosophy', 'Creative', 'Custom'] as const).map(cat => (
             <button
               key={cat}
@@ -70,7 +70,7 @@ export const WpmEstimatorUtil: React.FC = () => {
               onClick={() => { setCategory(cat); handleReset(); }}
               className={`px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                 category === cat
-                  ? 'bg-white dark:bg-[#1E293B] text-indigo-600 dark:text-indigo-400 shadow-xs'
+                  ? 'bg-white dark:bg-[#414441] text-indigo-600 dark:text-indigo-400 shadow-xs'
                   : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -82,7 +82,7 @@ export const WpmEstimatorUtil: React.FC = () => {
 
       {/* Custom Passage Input (if custom) */}
       {category === 'Custom' && (
-        <div className="p-4 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-2">
+        <div className="p-4 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm space-y-2">
           <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 font-mono">
             Custom Passage Definition
           </label>
@@ -91,28 +91,28 @@ export const WpmEstimatorUtil: React.FC = () => {
             value={customText}
             onChange={(e) => { setCustomText(e.target.value); handleReset(); }}
             placeholder="Paste document text, essay, or code to benchmark..."
-            className="w-full p-3 rounded-xl bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08] text-xs font-mono text-slate-900 dark:text-white outline-none focus:border-indigo-500"
+            className="w-full p-3 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs font-mono text-slate-900 dark:text-white outline-none focus:border-indigo-500"
           />
         </div>
       )}
 
       {/* Arena */}
-      <div className="p-6 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-6">
+      <div className="p-6 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm space-y-6">
         {/* Speedometer Gauges */}
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#0B0F15] text-center">
+          <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] text-center">
             <span className="text-[10px] font-mono uppercase text-slate-400 block">Current Velocity</span>
             <span className="text-3xl font-black text-indigo-600 dark:text-indigo-400 font-mono mt-0.5 block">{wpm}</span>
             <span className="text-[11px] text-slate-400">Words Per Minute</span>
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#0B0F15] text-center">
+          <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] text-center">
             <span className="text-[10px] font-mono uppercase text-slate-400 block">Accuracy Rate</span>
             <span className="text-3xl font-black text-emerald-500 font-mono mt-0.5 block">{accuracy}%</span>
             <span className="text-[11px] text-slate-400">Precision Score</span>
           </div>
 
-          <div className="col-span-2 sm:col-span-1 p-4 rounded-xl bg-slate-50 dark:bg-[#0B0F15] text-center">
+          <div className="col-span-2 sm:col-span-1 p-4 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] text-center">
             <span className="text-[10px] font-mono uppercase text-slate-400 block">Progress</span>
             <span className="text-3xl font-black text-slate-900 dark:text-white font-mono mt-0.5 block">
               {Math.min(100, Math.round((typedText.length / activePassage.length) * 100))}%
@@ -122,7 +122,7 @@ export const WpmEstimatorUtil: React.FC = () => {
         </div>
 
         {/* Target Passage Highlighting */}
-        <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#0B0F15] border border-slate-100 dark:border-white/[0.04] text-xs sm:text-sm font-mono leading-relaxed select-none">
+        <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-100 dark:border-white/[0.04] text-xs sm:text-sm font-mono leading-relaxed select-none">
           {activePassage.split('').map((char, index) => {
             let color = 'text-slate-400 dark:text-slate-500';
             let bg = '';
@@ -153,7 +153,7 @@ export const WpmEstimatorUtil: React.FC = () => {
             onChange={handleType}
             disabled={isFinished}
             placeholder="Click here and begin typing to benchmark your pace..."
-            className="w-full p-3.5 rounded-xl bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08] text-xs sm:text-sm font-mono text-slate-900 dark:text-white outline-none focus:border-indigo-500 disabled:opacity-50"
+            className="w-full p-3.5 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs sm:text-sm font-mono text-slate-900 dark:text-white outline-none focus:border-indigo-500 disabled:opacity-50"
           />
 
           <div className="flex items-center justify-between">
@@ -163,7 +163,7 @@ export const WpmEstimatorUtil: React.FC = () => {
             <button
               type="button"
               onClick={handleReset}
-              className="px-4 py-1.5 rounded-xl bg-slate-100 dark:bg-[#0B0F15] hover:bg-slate-200 text-slate-700 dark:text-slate-300 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-1.5 rounded-xl bg-slate-100 dark:bg-[#0a0a0a] hover:bg-slate-200 text-slate-700 dark:text-slate-300 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
             >
               <RefreshCw size={13} />
               <span>Reset Benchmark</span>

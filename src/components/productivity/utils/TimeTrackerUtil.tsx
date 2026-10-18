@@ -338,7 +338,7 @@ export const TimeTrackerUtil: React.FC = () => {
             onChange={(e) => setProjectName(e.target.value)}
             disabled={isRunning}
             placeholder="e.g. Client Work, Study, Side Project..."
-            className="flex-1 bg-[#141A22] border border-[#232B36] rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-slate-500 transition-colors disabled:opacity-80"
+            className="flex-1 bg-[#141A22] border border-[#414441] rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-slate-500 transition-colors disabled:opacity-80"
           />
           <datalist id="previous-projects-list">
             {previousProjects.map((p, idx) => (
@@ -378,7 +378,7 @@ export const TimeTrackerUtil: React.FC = () => {
       {/* 4 STAT METRIC CARDS */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {/* Entries Today */}
-        <div className="p-4 rounded-xl bg-[#141A22] border border-[#232B36] text-center flex flex-col justify-center min-h-[92px]">
+        <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center flex flex-col justify-center min-h-[92px]">
           <div className="text-2xl font-bold text-blue-500 font-sans tracking-tight">
             {entriesToday}
           </div>
@@ -388,7 +388,7 @@ export const TimeTrackerUtil: React.FC = () => {
         </div>
 
         {/* Total Today */}
-        <div className="p-4 rounded-xl bg-[#141A22] border border-[#232B36] text-center flex flex-col justify-center min-h-[92px]">
+        <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center flex flex-col justify-center min-h-[92px]">
           <div className="text-2xl font-bold text-blue-500 font-sans tracking-tight">
             {formatDuration(totalTodaySeconds)}
           </div>
@@ -398,7 +398,7 @@ export const TimeTrackerUtil: React.FC = () => {
         </div>
 
         {/* Projects */}
-        <div className="p-4 rounded-xl bg-[#141A22] border border-[#232B36] text-center flex flex-col justify-center min-h-[92px]">
+        <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center flex flex-col justify-center min-h-[92px]">
           <div className="text-2xl font-bold text-blue-500 font-sans tracking-tight">
             {projectsCount}
           </div>
@@ -408,7 +408,7 @@ export const TimeTrackerUtil: React.FC = () => {
         </div>
 
         {/* Longest Entry */}
-        <div className="p-4 rounded-xl bg-[#141A22] border border-[#232B36] text-center flex flex-col justify-center min-h-[92px]">
+        <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center flex flex-col justify-center min-h-[92px]">
           <div className="text-2xl font-bold text-blue-500 font-sans tracking-tight">
             {formatDuration(longestEntrySeconds)}
           </div>
@@ -423,7 +423,7 @@ export const TimeTrackerUtil: React.FC = () => {
         <h2 className="text-base font-semibold text-slate-200">Project Totals</h2>
         <div className="w-full">
           {/* Table Headers */}
-          <div className="grid grid-cols-12 py-2 border-b border-[#232B36] text-xs font-semibold text-slate-400">
+          <div className="grid grid-cols-12 py-2 border-b border-[#414441] text-xs font-semibold text-slate-400">
             <span className="col-span-5 sm:col-span-6">Project</span>
             <span className="col-span-3 sm:col-span-3">Time</span>
             <span className="col-span-4 sm:col-span-3 text-right">Share</span>
@@ -434,7 +434,7 @@ export const TimeTrackerUtil: React.FC = () => {
               No project data yet.
             </div>
           ) : (
-            <div className="divide-y divide-[#232B36]/60">
+            <div className="divide-y divide-[#414441]/60">
               {projectTotals.map((item, idx) => (
                 <div key={idx} className="grid grid-cols-12 py-3 text-xs sm:text-sm text-slate-200 items-center">
                   <span className="col-span-5 sm:col-span-6 font-medium text-slate-100 truncate pr-2">
@@ -470,14 +470,14 @@ export const TimeTrackerUtil: React.FC = () => {
               type="button"
               onClick={handleExportCSV}
               disabled={logs.length === 0}
-              className="px-2.5 py-1.5 rounded-lg border border-[#2D3748] bg-[#182029] hover:bg-[#232B36] disabled:opacity-40 text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-2.5 py-1.5 rounded-lg border border-[#414441] bg-[#2a2b2a] hover:bg-[#414441] disabled:opacity-40 text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <Download size={13} />
               <span>Export</span>
             </button>
 
             {showClearConfirm ? (
-              <div className="flex items-center gap-1 bg-[#182029] p-0.5 rounded-lg border border-rose-500/50">
+              <div className="flex items-center gap-1 bg-[#2a2b2a] p-0.5 rounded-lg border border-rose-500/50">
                 <button
                   type="button"
                   onClick={handleClearAll}
@@ -498,7 +498,7 @@ export const TimeTrackerUtil: React.FC = () => {
                 type="button"
                 onClick={() => setShowClearConfirm(true)}
                 disabled={logs.length === 0}
-                className="px-2.5 py-1.5 rounded-lg border border-[#2D3748] bg-[#182029] hover:bg-[#232B36] hover:text-rose-400 disabled:opacity-40 text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-2.5 py-1.5 rounded-lg border border-[#414441] bg-[#2a2b2a] hover:bg-[#414441] hover:text-rose-400 disabled:opacity-40 text-slate-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 <Trash2 size={13} />
                 <span>Clear</span>
@@ -509,7 +509,7 @@ export const TimeTrackerUtil: React.FC = () => {
 
         <div className="w-full">
           {/* Table Headers */}
-          <div className="grid grid-cols-12 py-2 border-b border-[#232B36] text-xs font-semibold text-slate-400">
+          <div className="grid grid-cols-12 py-2 border-b border-[#414441] text-xs font-semibold text-slate-400">
             <span className="col-span-4 sm:col-span-5">Project</span>
             <span className="col-span-3 sm:col-span-2">Start</span>
             <span className="col-span-3 sm:col-span-2">End</span>
@@ -522,7 +522,7 @@ export const TimeTrackerUtil: React.FC = () => {
               No entries yet. Start a timer to begin tracking.
             </div>
           ) : (
-            <div className="divide-y divide-[#232B36]/60 max-h-80 overflow-y-auto">
+            <div className="divide-y divide-[#414441]/60 max-h-80 overflow-y-auto">
               {logs.map((log) => (
                 <div key={log.id} className="grid grid-cols-12 py-2.5 text-xs sm:text-sm text-slate-200 items-center hover:bg-[#141A22]/40 rounded-md px-1 transition-colors group">
                   <span className="col-span-4 sm:col-span-5 font-medium text-slate-100 truncate pr-2">
@@ -556,7 +556,7 @@ export const TimeTrackerUtil: React.FC = () => {
 
       {/* DOCUMENTATION SECTION (HOW IT WORKS) - Hidden in embed mode */}
       {!isEmbed && (
-        <div className="pt-8 border-t border-[#232B36] space-y-6">
+        <div className="pt-8 border-t border-[#414441] space-y-6">
           <div className="flex items-center gap-2 text-base font-semibold text-slate-100">
             <Info className="w-5 h-5 text-slate-400" />
             <span>How It Works</span>
@@ -606,7 +606,7 @@ export const TimeTrackerUtil: React.FC = () => {
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
               You can embed this util on your own site as a widget. Adding <code className="px-1.5 py-0.5 rounded bg-slate-800 text-indigo-400 font-mono text-xs">?embed=1</code> to the URL loads a compact version with just the tool itself; no header, menu, or documentation. Paste this snippet into your HTML:
             </p>
-            <div className="p-3 rounded-lg bg-[#0D1217] border border-[#2D3748] text-xs font-mono text-slate-300 overflow-x-auto select-all">
+            <div className="p-3 rounded-lg bg-[#0D1217] border border-[#414441] text-xs font-mono text-slate-300 overflow-x-auto select-all">
               &lt;iframe src=&quot;https://time-tracker.utils.com?embed=1&quot; style=&quot;width:100%; height:640px; border:1px solid #ccc; border-radius:8px&quot; title=&quot;Time Tracker&quot;&gt;&lt;/iframe&gt;
             </div>
             <div className="flex items-center gap-3 pt-1">

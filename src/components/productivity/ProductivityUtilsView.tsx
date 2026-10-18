@@ -663,12 +663,12 @@ export const ProductivityUtilsView: React.FC<{
       {activeUtil ? (
         <div className="space-y-6 animate-in fade-in duration-200">
           {/* Breadcrumb Navigation Bar */}
-          <div className="p-4 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div className="p-4 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => selectUtil(null)}
-                className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#0B0F15] hover:bg-slate-200 dark:hover:bg-[#182029] text-slate-700 dark:text-slate-300 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors shadow-xs"
+                className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#0a0a0a] hover:bg-slate-200 dark:hover:bg-[#2a2b2a] text-slate-700 dark:text-slate-300 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors shadow-xs"
               >
                 <ArrowLeft size={14} />
                 <span>Productivity Hub</span>
@@ -695,7 +695,7 @@ export const ProductivityUtilsView: React.FC<{
                 className={`p-2 rounded-xl border transition-colors cursor-pointer ${
                   favorites.includes(activeUtil.id)
                     ? 'bg-amber-500/10 border-amber-500/30 text-amber-500'
-                    : 'bg-slate-50 dark:bg-[#0B0F15] border-slate-200 dark:border-white/[0.08] text-slate-400 hover:text-slate-200'
+                    : 'bg-slate-50 dark:bg-[#0a0a0a] border-slate-200 dark:border-white/[0.08] text-slate-400 hover:text-slate-200'
                 }`}
                 title={favorites.includes(activeUtil.id) ? 'Favorited' : 'Add to Favorites'}
               >
@@ -705,7 +705,7 @@ export const ProductivityUtilsView: React.FC<{
               <select
                 value={activeUtil.id}
                 onChange={(e) => selectUtil(e.target.value as UtilityId)}
-                className="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08] text-xs font-semibold text-slate-700 dark:text-slate-300 outline-none cursor-pointer max-w-[200px] sm:max-w-none"
+                className="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs font-semibold text-slate-700 dark:text-slate-300 outline-none cursor-pointer max-w-[200px] sm:max-w-none"
               >
                 {UTILITIES_REGISTRY.map(u => (
                   <option key={u.id} value={u.id}>
@@ -723,7 +723,7 @@ export const ProductivityUtilsView: React.FC<{
         </div>
       ) : activeUtilId ? (
         /* Fallback for invalid or missing utility ID */
-        <div className="p-12 text-center rounded-3xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-4">
+        <div className="p-12 text-center rounded-3xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm space-y-4">
           <Wrench className="w-12 h-12 text-slate-400 mx-auto stroke-[1.2]" />
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">Tool Not Found</h2>
           <p className="text-xs sm:text-sm text-slate-400 max-w-md mx-auto">
@@ -744,7 +744,7 @@ export const ProductivityUtilsView: React.FC<{
            ========================================================================= */
         <div className="space-y-6">
           {/* SANKALP PRODUCTIVITY HUB HERO BANNER */}
-          <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
+          <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
             <div className="space-y-2 max-w-2xl relative z-10">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 flex items-center gap-1.5">
@@ -774,7 +774,7 @@ export const ProductivityUtilsView: React.FC<{
               <button
                 type="button"
                 onClick={() => setQuickActionModal({ isOpen: true, type: 'habit', title: '' })}
-                className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#0B0F15] hover:bg-slate-200 dark:hover:bg-[#182029] text-slate-700 dark:text-slate-300 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer border border-slate-200 dark:border-white/[0.06]"
+                className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#0a0a0a] hover:bg-slate-200 dark:hover:bg-[#2a2b2a] text-slate-700 dark:text-slate-300 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer border border-slate-200 dark:border-white/[0.06]"
               >
                 <Flame size={14} className="text-amber-500" />
                 <span>New Habit</span>
@@ -782,7 +782,7 @@ export const ProductivityUtilsView: React.FC<{
               <button
                 type="button"
                 onClick={() => setQuickActionModal({ isOpen: true, type: 'goal', title: '' })}
-                className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#0B0F15] hover:bg-slate-200 dark:hover:bg-[#182029] text-slate-700 dark:text-slate-300 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer border border-slate-200 dark:border-white/[0.06]"
+                className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#0a0a0a] hover:bg-slate-200 dark:hover:bg-[#2a2b2a] text-slate-700 dark:text-slate-300 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer border border-slate-200 dark:border-white/[0.06]"
               >
                 <Target size={14} className="text-indigo-400" />
                 <span>New Goal</span>
@@ -795,7 +795,7 @@ export const ProductivityUtilsView: React.FC<{
              ========================================================================= */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* Today's Tasks */}
-            <div className="p-4 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm flex flex-col justify-between">
+            <div className="p-4 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between text-xs font-semibold text-slate-400 mb-1.5">
                   <span className="flex items-center gap-1.5">
@@ -834,7 +834,7 @@ export const ProductivityUtilsView: React.FC<{
             </div>
 
             {/* Habit Completion */}
-            <div className="p-4 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm flex flex-col justify-between">
+            <div className="p-4 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between text-xs font-semibold text-slate-400 mb-1.5">
                   <span className="flex items-center gap-1.5">
@@ -866,7 +866,7 @@ export const ProductivityUtilsView: React.FC<{
             </div>
 
             {/* Upcoming Deadlines */}
-            <div className="p-4 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm flex flex-col justify-between">
+            <div className="p-4 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between text-xs font-semibold text-slate-400 mb-1.5">
                   <span className="flex items-center gap-1.5">
@@ -900,7 +900,7 @@ export const ProductivityUtilsView: React.FC<{
             </div>
 
             {/* Goals & Horizons */}
-            <div className="p-4 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm flex flex-col justify-between">
+            <div className="p-4 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between text-xs font-semibold text-slate-400 mb-1.5">
                   <span className="flex items-center gap-1.5">
@@ -930,10 +930,10 @@ export const ProductivityUtilsView: React.FC<{
           {/* =========================================================================
               2. SEARCH, CATEGORIES, FAVORITES & SORT CONTROLS
              ========================================================================= */}
-          <div className="p-4 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-4">
+          <div className="p-4 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm space-y-4">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
               {/* Global Tool Search Bar */}
-              <div className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08] flex-1 max-w-lg">
+              <div className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] flex-1 max-w-lg">
                 <Search size={15} className="text-slate-400" />
                 <input
                   type="text"
@@ -962,14 +962,14 @@ export const ProductivityUtilsView: React.FC<{
                   className={`px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer border ${
                     showFavoritesOnly
                       ? 'bg-amber-500 text-white border-amber-500 shadow-xs'
-                      : 'bg-slate-50 dark:bg-[#0B0F15] border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                      : 'bg-slate-50 dark:bg-[#0a0a0a] border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   <Star size={13} className={showFavoritesOnly ? 'fill-current' : ''} />
                   <span>Favorites ({favorites.length})</span>
                 </button>
 
-                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-400">
+                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-400">
                   <ArrowUpDown size={13} />
                   <select
                     value={sortOption}
@@ -986,7 +986,7 @@ export const ProductivityUtilsView: React.FC<{
                   <button
                     type="button"
                     onClick={clearAllFilters}
-                    className="p-2 rounded-xl bg-slate-100 dark:bg-[#0B0F15] text-slate-400 hover:text-rose-400 border border-slate-200 dark:border-white/[0.08] transition-colors cursor-pointer"
+                    className="p-2 rounded-xl bg-slate-100 dark:bg-[#0a0a0a] text-slate-400 hover:text-rose-400 border border-slate-200 dark:border-white/[0.08] transition-colors cursor-pointer"
                     title="Reset all filters"
                   >
                     <RotateCcw size={14} />
@@ -1010,7 +1010,7 @@ export const ProductivityUtilsView: React.FC<{
                     className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                       isSelected && !showFavoritesOnly
                         ? 'bg-indigo-600 text-white shadow-xs'
-                        : 'bg-slate-100 dark:bg-[#0B0F15] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                        : 'bg-slate-100 dark:bg-[#0a0a0a] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
                     {cat}
@@ -1032,7 +1032,7 @@ export const ProductivityUtilsView: React.FC<{
                   <div
                     key={tool.id}
                     onClick={() => selectUtil(tool.id)}
-                    className="p-3.5 rounded-xl bg-white dark:bg-[#11161D] border border-slate-200/80 dark:border-[#1E293B] shadow-xs hover:border-indigo-500/50 hover:shadow-sm transition-all cursor-pointer flex items-center justify-between group"
+                    className="p-3.5 rounded-xl bg-white dark:bg-[#191a19] border border-slate-200/80 dark:border-[#414441] shadow-xs hover:border-indigo-500/50 hover:shadow-sm transition-all cursor-pointer flex items-center justify-between group"
                   >
                     <div className="flex items-center gap-2.5 min-w-0 pr-2">
                       <div className="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
@@ -1066,7 +1066,7 @@ export const ProductivityUtilsView: React.FC<{
                   <div
                     key={tool.id}
                     onClick={() => selectUtil(tool.id)}
-                    className="p-3.5 rounded-xl bg-white dark:bg-[#11161D] border border-amber-500/20 shadow-xs hover:border-amber-500/60 transition-all cursor-pointer flex items-center justify-between group"
+                    className="p-3.5 rounded-xl bg-white dark:bg-[#191a19] border border-amber-500/20 shadow-xs hover:border-amber-500/60 transition-all cursor-pointer flex items-center justify-between group"
                   >
                     <div className="flex items-center gap-2.5 min-w-0 pr-2">
                       <div className="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0">
@@ -1109,7 +1109,7 @@ export const ProductivityUtilsView: React.FC<{
 
             {filteredUtilities.length === 0 ? (
               /* EMPTY STATE */
-              <div className="p-12 text-center rounded-3xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] shadow-sm space-y-3">
+              <div className="p-12 text-center rounded-3xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm space-y-3">
                 <Search className="w-10 h-10 text-slate-400 mx-auto stroke-[1.2]" />
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white">No tools matched your criteria</h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
@@ -1135,7 +1135,7 @@ export const ProductivityUtilsView: React.FC<{
                     <div
                       key={util.id}
                       onClick={() => selectUtil(util.id)}
-                      className="p-5 rounded-2xl bg-white dark:bg-[#11161D] border border-slate-200/80 dark:border-[#1E293B] shadow-sm hover:shadow-md hover:border-indigo-500/50 hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between group relative"
+                      className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200/80 dark:border-[#414441] shadow-sm hover:shadow-md hover:border-indigo-500/50 hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between group relative"
                     >
                       <div>
                         {/* Card Top: Icon, Category Badge & Favorite Star */}
@@ -1150,7 +1150,7 @@ export const ProductivityUtilsView: React.FC<{
                                 Recent
                               </span>
                             )}
-                            <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider font-mono bg-slate-100 dark:bg-[#0B0F15] text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-white/[0.06]">
+                            <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider font-mono bg-slate-100 dark:bg-[#0a0a0a] text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-white/[0.06]">
                               {util.category}
                             </span>
                             <button
@@ -1159,7 +1159,7 @@ export const ProductivityUtilsView: React.FC<{
                               className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                                 isFavorited 
                                   ? 'text-amber-400 hover:text-amber-300' 
-                                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#182029]'
+                                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#2a2b2a]'
                               }`}
                               title={isFavorited ? 'Remove from favorites' : 'Add to favorites'}
                             >
@@ -1199,8 +1199,8 @@ export const ProductivityUtilsView: React.FC<{
       {/* QUICK ADD MODAL (TASK, NOTE, HABIT, GOAL) */}
       {quickActionModal.isOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="w-full max-w-md bg-white dark:bg-[#11161D] border border-slate-200 dark:border-[#1E293B] rounded-2xl shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between p-4 border-b border-slate-200 dark:border-[#1E293B]">
+          <div className="w-full max-w-md bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] rounded-2xl shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between p-4 border-b border-slate-200 dark:border-[#414441]">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white capitalize flex items-center gap-2">
                 <Plus size={16} className="text-indigo-500" />
                 <span>Create New {quickActionModal.type}</span>
@@ -1225,7 +1225,7 @@ export const ProductivityUtilsView: React.FC<{
                   onChange={(e) => setQuickActionModal({ ...quickActionModal, title: e.target.value })}
                   placeholder={`Enter ${quickActionModal.type} title...`}
                   autoFocus
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B0F15] border border-slate-200 dark:border-white/[0.08] text-xs sm:text-sm text-slate-900 dark:text-white outline-none focus:border-indigo-500"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs sm:text-sm text-slate-900 dark:text-white outline-none focus:border-indigo-500"
                 />
               </div>
 
