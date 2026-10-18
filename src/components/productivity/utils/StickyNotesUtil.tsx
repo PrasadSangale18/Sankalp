@@ -1,12 +1,10 @@
-import React, { useState, useRef, useEffect, useMemo } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { 
   StickyNote, 
   Plus, 
   Trash2, 
   X, 
   Check, 
-  Info, 
-  Code2, 
   Columns2, 
   Maximize2, 
   Minimize2, 
@@ -148,11 +146,6 @@ const DEFAULT_NOTES: StickyNoteItem[] = [
 const STORAGE_KEY = 'sankalp_util_sticky_notes';
 
 export const StickyNotesUtil: React.FC = () => {
-  // Check if loaded in embed mode (?embed=1)
-  const isEmbed = useMemo(() => {
-    if (typeof window === 'undefined') return false;
-    return new URLSearchParams(window.location.search).get('embed') === '1';
-  }, []);
 
   const [notes, setNotes] = useState<StickyNoteItem[]>(() => {
     try {
@@ -181,7 +174,6 @@ export const StickyNotesUtil: React.FC = () => {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [isStarred, setIsStarred] = useState(false);
-  const [copiedSnippet, setCopiedSnippet] = useState(false);
   const [showClearConfirm, setShowClearConfirm] = useState(false);
 
   const canvasRef = useRef<HTMLDivElement>(null);
@@ -395,12 +387,6 @@ export const StickyNotesUtil: React.FC = () => {
     return () => document.removeEventListener('fullscreenchange', handleFsChange);
   }, []);
 
-  const handleCopySnippet = () => {
-    const snippet = `<iframe src="https://sticky-notes.utils.com?embed=1" style="width:100%; height:680px; border:1px solid #ccc; border-radius:8px" title="Sticky Notes"></iframe>`;
-    navigator.clipboard.writeText(snippet);
-    setCopiedSnippet(true);
-    setTimeout(() => setCopiedSnippet(false), 2000);
-  };
 
   return (
     <div 
@@ -409,8 +395,7 @@ export const StickyNotesUtil: React.FC = () => {
         isFullscreen ? 'fixed inset-0 z-50 bg-[#0B0F14] p-6 overflow-y-auto max-w-none' : ''
       }`}
     >
-      {/* HEADER SECTION (Hidden in Embed Mode) */}
-      {!isEmbed && (
+      {/* HEADER SECTION */}
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2.5">
@@ -463,7 +448,6 @@ export const StickyNotesUtil: React.FC = () => {
             </button>
           </div>
         </div>
-      )}
 
       {/* TOOLBAR CONTROLS ROW */}
       <div className="flex items-center justify-between gap-4">
@@ -623,71 +607,6 @@ export const StickyNotesUtil: React.FC = () => {
         )}
       </div>
 
-      {/* DOCUMENTATION SECTION (HOW IT WORKS) - Hidden in embed mode */}
-      {!isEmbed && (
-        <div className="pt-8 border-t border-[#414441] space-y-6">
-          <div className="flex items-center gap-2 text-base font-semibold text-slate-100">
-            <Info className="w-5 h-5 text-slate-400" />
-            <span>How It Works</span>
-          </div>
-
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Sticky Notes uses your browser&apos;s <strong className="text-slate-200">localStorage</strong> to save all notes automatically. No data leaves your machine and no account is required — your notes persist even after closing the browser tab.
-          </p>
-
-          <div className="space-y-1.5">
-            <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Creating and Editing Notes</h3>
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              Click <strong className="text-slate-200">Add Note</strong> to create a new sticky note on the canvas. Click the note body to type or edit text. Each note can be dragged by its header bar and resized from the bottom-right corner.
-            </p>
-          </div>
-
-          <div className="space-y-1.5">
-            <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Colors</h3>
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              Each note has color dots in its header. Click a color dot to change the note&apos;s color. Six colors are available: yellow, green, blue, pink, orange, and gray. Colors adapt to both light and dark modes.
-            </p>
-          </div>
-
-          <div className="space-y-1.5">
-            <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Organizing</h3>
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              Drag notes freely around the canvas to arrange them however you like. Each note&apos;s position, size, color, and content are saved individually so your board stays exactly as you left it.
-            </p>
-          </div>
-
-          {/* Embed This Util */}
-          <div className="space-y-2.5 pt-2">
-            <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-200">
-              <Code2 className="w-4 h-4 text-slate-400" />
-              <span>Embed This Util</span>
-            </div>
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              You can embed this util on your own site as a widget. Adding <code className="px-1.5 py-0.5 rounded bg-slate-800 text-indigo-400 font-mono text-xs">?embed=1</code> to the URL loads a compact version with just the tool itself; no header, menu, or documentation. Paste this snippet into your HTML:
-            </p>
-            <div className="p-3 rounded-lg bg-[#0D1217] border border-[#414441] text-xs font-mono text-slate-300 overflow-x-auto select-all">
-              &lt;iframe src=&quot;https://sticky-notes.utils.com?embed=1&quot; style=&quot;width:100%; height:680px; border:1px solid #ccc; border-radius:8px&quot; title=&quot;Sticky Notes&quot;&gt;&lt;/iframe&gt;
-            </div>
-            <div className="flex items-center gap-3 pt-1">
-              <button
-                type="button"
-                onClick={handleCopySnippet}
-                className="text-xs font-semibold text-indigo-400 hover:text-indigo-300 transition-colors cursor-pointer flex items-center gap-1"
-              >
-                {copiedSnippet ? (
-                  <>
-                    <Check size={13} className="text-emerald-400" />
-                    <span className="text-emerald-400">Copied snippet</span>
-                  </>
-                ) : (
-                  <span>Copy snippet</span>
-                )}
-              </button>
-              <span className="text-xs text-slate-500">Adjust the height to taste.</span>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
+      </div>
   );
 };

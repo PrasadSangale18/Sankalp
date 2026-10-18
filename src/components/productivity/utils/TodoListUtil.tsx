@@ -10,8 +10,6 @@ import {
   Minimize2, 
   Bookmark, 
   Star, 
-  Info, 
-  Code2 
 } from 'lucide-react';
 
 export interface TodoItem {
@@ -24,11 +22,6 @@ export interface TodoItem {
 const STORAGE_KEY = 'sankalp_util_simple_todo';
 
 export const TodoListUtil: React.FC = () => {
-  // Check if loaded in embed mode (?embed=1)
-  const isEmbed = useMemo(() => {
-    if (typeof window === 'undefined') return false;
-    return new URLSearchParams(window.location.search).get('embed') === '1';
-  }, []);
 
   const [todos, setTodos] = useState<TodoItem[]>(() => {
     try {
@@ -61,7 +54,6 @@ export const TodoListUtil: React.FC = () => {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [isStarred, setIsStarred] = useState(false);
-  const [copiedSnippet, setCopiedSnippet] = useState(false);
 
   const saveTodos = (newTodos: TodoItem[]) => {
     setTodos(newTodos);
@@ -134,12 +126,6 @@ export const TodoListUtil: React.FC = () => {
     setDraggedIndex(null);
   };
 
-  const handleCopySnippet = () => {
-    const snippet = `<iframe src="https://todo.utils.com?embed=1" style="width:100%; height:620px; border:1px solid #ccc; border-radius:8px" title="TODO List"></iframe>`;
-    navigator.clipboard.writeText(snippet);
-    setCopiedSnippet(true);
-    setTimeout(() => setCopiedSnippet(false), 2000);
-  };
 
   const filteredTodos = useMemo(() => {
     return todos.filter(t => {
@@ -153,8 +139,7 @@ export const TodoListUtil: React.FC = () => {
     <div className={`w-full max-w-4xl mx-auto space-y-6 text-slate-100 ${
       isFullscreen ? 'fixed inset-0 z-50 p-6 bg-[#0E1318] overflow-y-auto max-w-none' : ''
     }`}>
-      {/* HEADER SECTION (Hidden in Embed Mode) */}
-      {!isEmbed && (
+      {/* HEADER SECTION */}
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2.5">
@@ -207,7 +192,6 @@ export const TodoListUtil: React.FC = () => {
             </button>
           </div>
         </div>
-      )}
 
       {/* ADD TASK INPUT ROW */}
       <form onSubmit={handleAdd} className="flex items-center gap-2">
@@ -353,64 +337,6 @@ export const TodoListUtil: React.FC = () => {
         )}
       </div>
 
-      {/* DOCUMENTATION SECTION (HOW IT WORKS) - Hidden in embed mode */}
-      {!isEmbed && (
-        <div className="pt-8 border-t border-[#414441] space-y-6">
-          <div className="flex items-center gap-2 text-base font-semibold text-slate-100">
-            <Info className="w-5 h-5 text-slate-400" />
-            <span>How It Works</span>
-          </div>
-
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            The TODO List uses your browser&apos;s <strong className="text-slate-200">localStorage</strong> to save tasks automatically. No data leaves your machine and no account is required — your tasks persist even after closing the browser tab.
-          </p>
-
-          <div className="space-y-1.5">
-            <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Managing Tasks</h3>
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              Type a task and press <strong className="text-slate-200">Enter</strong> or click <strong className="text-slate-200">Add</strong>. Click the checkbox to mark a task as complete. Click a task&apos;s text to edit it inline. Drag tasks to reorder them. Use the filter tabs to view all, active, or completed tasks.
-            </p>
-          </div>
-
-          <div className="space-y-1.5">
-            <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Keyboard Shortcuts</h3>
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              Press <strong className="text-slate-200">Enter</strong> in the input to add a task. Press <strong className="text-slate-200">Enter</strong> or <strong className="text-slate-200">Escape</strong> while editing a task to save changes.
-            </p>
-          </div>
-
-          {/* Embed This Util */}
-          <div className="space-y-2.5 pt-2">
-            <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-200">
-              <Code2 className="w-4 h-4 text-slate-400" />
-              <span>Embed This Util</span>
-            </div>
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              You can embed this util on your own site as a widget. Adding <code className="px-1.5 py-0.5 rounded bg-slate-800 text-indigo-400 font-mono text-xs">?embed=1</code> to the URL loads a compact version with just the tool itself; no header, menu, or documentation. Paste this snippet into your HTML:
-            </p>
-            <div className="p-3 rounded-lg bg-[#0D1217] border border-[#414441] text-xs font-mono text-slate-300 overflow-x-auto select-all">
-              &lt;iframe src=&quot;https://todo.utils.com?embed=1&quot; style=&quot;width:100%; height:620px; border:1px solid #ccc; border-radius:8px&quot; title=&quot;TODO List&quot;&gt;&lt;/iframe&gt;
-            </div>
-            <div className="flex items-center gap-3 pt-1">
-              <button
-                type="button"
-                onClick={handleCopySnippet}
-                className="text-xs font-semibold text-indigo-400 hover:text-indigo-300 transition-colors cursor-pointer flex items-center gap-1"
-              >
-                {copiedSnippet ? (
-                  <>
-                    <Check size={13} className="text-emerald-400" />
-                    <span className="text-emerald-400">Copied snippet</span>
-                  </>
-                ) : (
-                  <span>Copy snippet</span>
-                )}
-              </button>
-              <span className="text-xs text-slate-500">Adjust the height to taste.</span>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
+      </div>
   );
 };

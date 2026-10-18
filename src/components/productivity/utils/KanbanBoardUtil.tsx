@@ -11,8 +11,6 @@ import {
   Trash2, 
   Plus, 
   Pencil, 
-  Info, 
-  Code2, 
   Check, 
   X,
   ArrowLeft,
@@ -93,7 +91,6 @@ export const KanbanBoardUtil: React.FC = () => {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [isStarred, setIsStarred] = useState(false);
-  const [copiedSnippet, setCopiedSnippet] = useState(false);
 
   const saveCards = (newCards: KanbanCardItem[]) => {
     setCards(newCards);
@@ -234,12 +231,6 @@ export const KanbanBoardUtil: React.FC = () => {
     }
   };
 
-  const handleCopySnippet = () => {
-    const snippet = '<iframe src="https://kanban-board.utils.com?embed=1" style="width:100%; height:680px; border:1px solid #ccc; border-radius:8px" title="Kanban Board"></iframe>';
-    navigator.clipboard.writeText(snippet);
-    setCopiedSnippet(true);
-    setTimeout(() => setCopiedSnippet(false), 2000);
-  };
 
   // Label badge styling helper
   const renderLabelBadge = (label: string) => {
@@ -580,82 +571,6 @@ export const KanbanBoardUtil: React.FC = () => {
         })}
       </div>
 
-      {/* DOCUMENTATION SECTION (HOW IT WORKS) */}
-      <div className="pt-8 border-t border-[#414441] space-y-6">
-        <div className="flex items-center gap-2 text-base font-semibold text-slate-100">
-          <Info className="w-5 h-5 text-slate-400" />
-          <span>How It Works</span>
-        </div>
-
-        <div className="space-y-1.5">
-          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">What is a Kanban Board?</h3>
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            A Kanban board is a visual workflow tool that represents work as cards moving through stages. Originating from lean manufacturing at Toyota, it is now widely used for personal task management and software development to visualize progress and limit work in progress.
-          </p>
-        </div>
-
-        <div className="space-y-2">
-          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Using This Board</h3>
-          <ul className="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed pl-1">
-            <li><strong className="text-slate-200">Add a card:</strong> Click "Add card" at the bottom of any column, type a task, and assign labels.</li>
-            <li><strong className="text-slate-200">Move a card:</strong> Drag any card and drop it onto another column to change its status.</li>
-            <li><strong className="text-slate-200">Edit a card:</strong> Click the pencil icon to change the text or labels.</li>
-            <li><strong className="text-slate-200">Delete a card:</strong> Click the trash icon to remove it.</li>
-            <li><strong className="text-slate-200">Labels:</strong> Colored tags help group cards by priority, type, or context.</li>
-          </ul>
-        </div>
-
-        <div className="space-y-2">
-          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">The Three Columns</h3>
-          <ul className="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed pl-1">
-            <li><strong className="text-slate-200">To Do:</strong> Tasks that are planned but not yet started.</li>
-            <li><strong className="text-slate-200">In Progress:</strong> Tasks you are actively working on.</li>
-            <li><strong className="text-slate-200">Done:</strong> Completed tasks.</li>
-          </ul>
-        </div>
-
-        <div className="space-y-1.5">
-          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Privacy &amp; Storage</h3>
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Your board is stored entirely in your browser using <strong className="text-slate-200">localStorage</strong>. No data is sent to any server, and the board persists when you return. Use <strong className="text-slate-200">Export</strong> to keep a JSON backup, or <strong className="text-slate-200">Import</strong> to restore one on another device.
-          </p>
-        </div>
-
-        <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-          <strong className="text-slate-200">Tip:</strong> Keep the "In Progress" column short. Limiting work in progress helps you finish tasks faster and reduces context switching.
-        </p>
-
-        {/* Embed This Util */}
-        <div className="space-y-2.5 pt-2">
-          <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-200">
-            <Code2 className="w-4 h-4 text-slate-400" />
-            <span>Embed This Util</span>
-          </div>
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            You can embed this util on your own site as a widget. Adding <code className="px-1.5 py-0.5 rounded bg-slate-800 text-indigo-400 font-mono text-xs">?embed=1</code> to the URL loads a compact version with just the tool itself; no header, menu, or documentation. Paste this snippet into your HTML:
-          </p>
-          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#414441] text-xs font-mono text-slate-300 overflow-x-auto select-all">
-            &lt;iframe src="https://kanban-board.utils.com?embed=1" style="width:100%; height:680px; border:1px solid #ccc; border-radius:8px" title="Kanban Board"&gt;&lt;/iframe&gt;
-          </div>
-          <div className="flex items-center gap-3 pt-1">
-            <button
-              type="button"
-              onClick={handleCopySnippet}
-              className="text-xs font-semibold text-indigo-400 hover:text-indigo-300 transition-colors cursor-pointer flex items-center gap-1"
-            >
-              {copiedSnippet ? (
-                <>
-                  <Check size={13} className="text-emerald-400" />
-                  <span className="text-emerald-400">Copied snippet</span>
-                </>
-              ) : (
-                <span>Copy snippet</span>
-              )}
-            </button>
-            <span className="text-xs text-slate-500">Adjust the height to taste.</span>
-          </div>
-        </div>
       </div>
-    </div>
   );
 };

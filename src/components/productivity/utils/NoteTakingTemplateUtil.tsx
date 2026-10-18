@@ -15,8 +15,6 @@ import {
   EyeOff, 
   Copy, 
   Download, 
-  Info, 
-  Code2, 
   Check, 
   ChevronDown, 
   RotateCcw,
@@ -165,7 +163,6 @@ export const NoteTakingTemplateUtil: React.FC = () => {
   // UI state
   const [showPreview, setShowPreview] = useState(false);
   const [copiedMarkdown, setCopiedMarkdown] = useState(false);
-  const [copiedSnippet, setCopiedSnippet] = useState(false);
   const [savedIndicator, setSavedIndicator] = useState(false);
 
   // Top header button toggles
@@ -343,12 +340,6 @@ export const NoteTakingTemplateUtil: React.FC = () => {
     URL.revokeObjectURL(url);
   };
 
-  const handleCopySnippet = () => {
-    const snippet = '<iframe src="https://note-template.utils.com?embed=1" style="width:100%; height:640px; border:1px solid #ccc; border-radius:8px" title="Note-Taking Template"></iframe>';
-    navigator.clipboard.writeText(snippet);
-    setCopiedSnippet(true);
-    setTimeout(() => setCopiedSnippet(false), 2000);
-  };
 
   return (
     <div className={`w-full max-w-4xl mx-auto space-y-6 ${isFullscreen ? 'fixed inset-0 z-50 bg-[#141A22] p-6 overflow-y-auto max-w-none' : ''}`}>
@@ -935,82 +926,6 @@ export const NoteTakingTemplateUtil: React.FC = () => {
         </button>
       </div>
 
-      {/* DOCUMENTATION SECTION (HOW IT WORKS) */}
-      <div className="pt-8 border-t border-[#414441] space-y-6">
-        <div className="flex items-center gap-2 text-base font-semibold text-slate-100">
-          <Info className="w-5 h-5 text-slate-400" />
-          <span>How It Works</span>
-        </div>
-
-        <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-          This tool gives you four proven note-taking layouts in one place; pick the method that fits the material, write in plain text or Markdown, and everything saves automatically to your browser under the selected class. Nothing is sent to a server, so your notes stay private on your device.
-        </p>
-
-        <div className="space-y-2">
-          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">The four methods</h3>
-          <ul className="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed pl-1">
-            <li><strong className="text-slate-200">Cornell method:</strong> a two-column layout with a cue column for keywords and questions, a wider notes column for detail, and a summary box at the bottom; great for lectures and self-testing.</li>
-            <li><strong className="text-slate-200">Outline:</strong> a single hierarchical list using dashes and indentation; best for structured, sequential content like textbook chapters.</li>
-            <li><strong className="text-slate-200">Mind map:</strong> a central idea with radiating branches and sub-branches; ideal for brainstorming and seeing connections between concepts.</li>
-            <li><strong className="text-slate-200">Charting:</strong> a grid of columns and rows for comparing categories side by side; useful for history, biology and any topic with parallel facts.</li>
-          </ul>
-        </div>
-
-        <div className="space-y-1.5">
-          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Markdown support</h3>
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Type Markdown in any text area and toggle the preview to see it formatted. Supported syntax includes:
-          </p>
-          <ul className="list-disc list-inside space-y-1 text-xs sm:text-sm text-slate-400 pl-1 font-mono text-[11px]">
-            <li># Heading, ## Subheading</li>
-            <li>**bold**, *italic*, `code`</li>
-            <li>- list item and indented sub-items</li>
-            <li>&gt; quote and [link](https://example.com)</li>
-          </ul>
-        </div>
-
-        <div className="space-y-1.5">
-          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Saving per class</h3>
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Add each class or subject, then switch between them from the dropdown; every template keeps its own notes for the selected class. Because the data lives in your browser's <strong className="text-slate-200">localStorage</strong>, clearing site data or switching devices will not carry the notes over. Use <strong className="text-slate-200">Download .md</strong> to keep a portable copy.
-          </p>
-        </div>
-
-        <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-          <strong className="text-slate-200">Tip:</strong> Notes save the moment you stop typing; there is no save button to remember.
-        </p>
-
-        {/* Embed This Util */}
-        <div className="space-y-2.5 pt-2">
-          <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-200">
-            <Code2 className="w-4 h-4 text-slate-400" />
-            <span>Embed This Util</span>
-          </div>
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            You can embed this util on your own site as a widget. Adding <code className="px-1.5 py-0.5 rounded bg-slate-800 text-indigo-400 font-mono text-xs">?embed=1</code> to the URL loads a compact version with just the tool itself; no header, menu, or documentation. Paste this snippet into your HTML:
-          </p>
-          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#414441] text-xs font-mono text-slate-300 overflow-x-auto select-all">
-            &lt;iframe src="https://note-template.utils.com?embed=1" style="width:100%; height:640px; border:1px solid #ccc; border-radius:8px" title="Note-Taking Template"&gt;&lt;/iframe&gt;
-          </div>
-          <div className="flex items-center gap-3 pt-1">
-            <button
-              type="button"
-              onClick={handleCopySnippet}
-              className="text-xs font-semibold text-indigo-400 hover:text-indigo-300 transition-colors cursor-pointer flex items-center gap-1"
-            >
-              {copiedSnippet ? (
-                <>
-                  <Check size={13} className="text-emerald-400" />
-                  <span className="text-emerald-400">Copied snippet</span>
-                </>
-              ) : (
-                <span>Copy snippet</span>
-              )}
-            </button>
-            <span className="text-xs text-slate-500">Adjust the height to taste.</span>
-          </div>
-        </div>
       </div>
-    </div>
   );
 };

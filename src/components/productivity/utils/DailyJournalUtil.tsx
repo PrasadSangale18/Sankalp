@@ -16,8 +16,6 @@ import {
   Eye, 
   Edit3, 
   Trash2, 
-  Info, 
-  Code2, 
   Check 
 } from 'lucide-react';
 
@@ -67,7 +65,6 @@ export const DailyJournalUtil: React.FC = () => {
   const [viewMode, setViewMode] = useState<'stacked' | 'split'>('stacked');
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [isStarred, setIsStarred] = useState(false);
-  const [copiedSnippet, setCopiedSnippet] = useState(false);
 
   // Sync to localStorage
   const saveAllEntries = (updated: JournalEntry[]) => {
@@ -218,12 +215,6 @@ export const DailyJournalUtil: React.FC = () => {
   };
 
   // Copy embed snippet
-  const handleCopySnippet = () => {
-    const snippet = `<iframe src="https://daily-journal.utils.com?embed=1" style="width:100%; height:640px; border:1px solid #ccc; border-radius:8px" title="Daily Journal"></iframe>`;
-    navigator.clipboard.writeText(snippet);
-    setCopiedSnippet(true);
-    setTimeout(() => setCopiedSnippet(false), 2500);
-  };
 
   // Filter & sort entries
   const filteredEntries = useMemo(() => {
@@ -584,76 +575,6 @@ export const DailyJournalUtil: React.FC = () => {
         </div>
       )}
 
-      {/* DOCUMENTATION SECTION (HOW IT WORKS) */}
-      <div className="pt-8 border-t border-[#414441] space-y-6">
-        <div className="flex items-center gap-2 text-base font-semibold text-slate-100">
-          <Info className="w-5 h-5 text-slate-400" />
-          <span>How It Works</span>
-        </div>
-
-        <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-          Daily Journal stores every entry in your browser's <strong className="text-slate-200">localStorage</strong>, so your writing stays private and works offline. No data leaves your machine and no account is required. entries persist even after you close the tab.
-        </p>
-
-        <div className="space-y-1.5">
-          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Writing Entries</h3>
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Click <strong className="text-slate-200">New Entry</strong> to start a journal entry dated today; you can change the date with the date picker. Each date holds one entry, so opening today's date again continues where you left off. Text saves automatically as you type.
-          </p>
-        </div>
-
-        <div className="space-y-1.5">
-          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Markdown Support</h3>
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Write in Markdown and switch to the Preview tab to see it formatted. Supported syntax includes # headings, <strong>bold</strong>, <em>italic</em>, <code className="px-1 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]">code</code>, fenced code blocks, &gt; quotes, - bullet lists, numbered lists, links, and horizontal rules.
-          </p>
-        </div>
-
-        <div className="space-y-1.5">
-          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Search</h3>
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Type in the search box to filter your entries instantly. Search matches both the entry date and the full text of every entry, so you can quickly find a memory or note from any day.
-          </p>
-        </div>
-
-        <div className="space-y-1.5">
-          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Export, Import & Download</h3>
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Use <strong className="text-slate-200">Export</strong> to download all entries as a single JSON file for backup or transfer to another device, and <strong className="text-slate-200">Import</strong> to merge an exported file back in. You can also download any individual entry as a .md Markdown file using the download button in the editor.
-          </p>
-        </div>
-
-        {/* Embed This Util */}
-        <div className="space-y-2.5 pt-2">
-          <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-200">
-            <Code2 className="w-4 h-4 text-slate-400" />
-            <span>Embed This Util</span>
-          </div>
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            You can embed this util on your own site as a widget. Adding <code className="px-1.5 py-0.5 rounded bg-slate-800 text-indigo-400 font-mono text-xs">?embed=1</code> to the URL loads a compact version with just the tool itself; no header, menu, or documentation. Paste this snippet into your HTML:
-          </p>
-          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#414441] text-xs font-mono text-slate-300 overflow-x-auto select-all">
-            &lt;iframe src="https://daily-journal.utils.com?embed=1" style="width:100%; height:640px; border:1px solid #ccc; border-radius:8px" title="Daily Journal"&gt;&lt;/iframe&gt;
-          </div>
-          <div className="flex items-center gap-3 pt-1">
-            <button
-              type="button"
-              onClick={handleCopySnippet}
-              className="text-xs font-semibold text-indigo-400 hover:text-indigo-300 transition-colors cursor-pointer flex items-center gap-1"
-            >
-              {copiedSnippet ? (
-                <>
-                  <Check size={13} className="text-emerald-400" />
-                  <span className="text-emerald-400">Copied snippet</span>
-                </>
-              ) : (
-                <span>Copy snippet</span>
-              )}
-            </button>
-            <span className="text-xs text-slate-500">Adjust the height to taste.</span>
-          </div>
-        </div>
       </div>
-    </div>
   );
 };

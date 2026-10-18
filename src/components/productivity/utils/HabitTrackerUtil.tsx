@@ -12,8 +12,6 @@ import {
   Flame, 
   Edit2, 
   Trash2, 
-  Info, 
-  Code2 
 } from 'lucide-react';
 
 export interface HabitItem {
@@ -66,7 +64,6 @@ export const HabitTrackerUtil: React.FC = () => {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [isStarred, setIsStarred] = useState(false);
-  const [copiedSnippet, setCopiedSnippet] = useState(false);
 
   const todayStr = useMemo(() => formatDateStr(new Date()), []);
 
@@ -281,12 +278,6 @@ export const HabitTrackerUtil: React.FC = () => {
     }
   }, [viewMode, anchorDate, todayStr]);
 
-  const handleCopySnippet = () => {
-    const snippet = '<iframe src="https://habit-tracker.utils.com?embed=1" style="width:100%; height:640px; border:1px solid #ccc; border-radius:8px" title="Habit Tracker"></iframe>';
-    navigator.clipboard.writeText(snippet);
-    setCopiedSnippet(true);
-    setTimeout(() => setCopiedSnippet(false), 2000);
-  };
 
   return (
     <div className={`w-full max-w-4xl mx-auto space-y-6 ${isFullscreen ? 'fixed inset-0 z-50 bg-[#141A22] p-6 overflow-y-auto max-w-none' : ''}`}>
@@ -582,76 +573,6 @@ export const HabitTrackerUtil: React.FC = () => {
         </div>
       )}
 
-      {/* DOCUMENTATION SECTION (HOW IT WORKS) */}
-      <div className="pt-8 border-t border-[#414441] space-y-6">
-        <div className="flex items-center gap-2 text-base font-semibold text-slate-100">
-          <Info className="w-5 h-5 text-slate-400" />
-          <span>How It Works</span>
-        </div>
-
-        <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-          The Habit Tracker uses your browser's <strong className="text-slate-200">localStorage</strong> to save all habit data automatically. No data leaves your machine and no account is required — your habits and check-offs persist even after closing the browser.
-        </p>
-
-        <div className="space-y-1.5">
-          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Tracking Habits</h3>
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Type a habit name and click <strong className="text-slate-200">Add</strong> or press <strong className="text-slate-200">Enter</strong>. Click any cell in the grid to check off that habit for the corresponding day. Click again to uncheck. The grid highlights today's column so you can quickly see what needs attention.
-          </p>
-        </div>
-
-        <div className="space-y-1.5">
-          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Views &amp; Navigation</h3>
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Switch between <strong className="text-slate-200">Weekly</strong> and <strong className="text-slate-200">Monthly</strong> views using the tabs. Use the arrow buttons to navigate to previous or future periods, or click <strong className="text-slate-200">Today</strong> to jump back to the current period.
-          </p>
-        </div>
-
-        <div className="space-y-1.5">
-          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Streaks</h3>
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            The <strong className="text-slate-200">Streak</strong> column shows your current consecutive-day streak for each habit. The <strong className="text-slate-200">Best Streak</strong> stat card displays the longest streak across all habits. Consistency is key — keep your streaks going!
-          </p>
-        </div>
-
-        <div className="space-y-1.5">
-          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Managing Habits</h3>
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Hover over a habit name to reveal edit and delete buttons. You can rename a habit or remove it entirely at any time.
-          </p>
-        </div>
-
-        {/* Embed This Util */}
-        <div className="space-y-2.5 pt-2">
-          <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-200">
-            <Code2 className="w-4 h-4 text-slate-400" />
-            <span>Embed This Util</span>
-          </div>
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            You can embed this util on your own website by copying the code below:
-          </p>
-          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#414441] text-xs font-mono text-slate-300 overflow-x-auto select-all">
-            &lt;iframe src="https://habit-tracker.utils.com?embed=1" style="width:100%; height:640px; border:1px solid #ccc; border-radius:8px" title="Habit Tracker"&gt;&lt;/iframe&gt;
-          </div>
-          <div className="flex items-center gap-3 pt-1">
-            <button
-              type="button"
-              onClick={handleCopySnippet}
-              className="text-xs font-semibold text-indigo-400 hover:text-indigo-300 transition-colors cursor-pointer flex items-center gap-1"
-            >
-              {copiedSnippet ? (
-                <>
-                  <Check size={13} className="text-emerald-400" />
-                  <span className="text-emerald-400">Copied snippet</span>
-                </>
-              ) : (
-                <span>Copy snippet</span>
-              )}
-            </button>
-            <span className="text-xs text-slate-500">Adjust the height to taste.</span>
-          </div>
-        </div>
       </div>
-    </div>
   );
 };

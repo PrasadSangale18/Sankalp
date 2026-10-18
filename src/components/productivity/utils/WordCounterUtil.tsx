@@ -9,8 +9,6 @@ import {
   Minimize2, 
   Bookmark, 
   Star, 
-  Info, 
-  Code2, 
   Sparkles, 
   Clock, 
   Type, 
@@ -18,11 +16,6 @@ import {
 } from 'lucide-react';
 
 export const WordCounterUtil: React.FC = () => {
-  // Check if loaded in embed mode (?embed=1)
-  const isEmbed = useMemo(() => {
-    if (typeof window === 'undefined') return false;
-    return new URLSearchParams(window.location.search).get('embed') === '1';
-  }, []);
 
   const [text, setText] = useState<string>(() => {
     try {
@@ -36,7 +29,6 @@ export const WordCounterUtil: React.FC = () => {
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [isStarred, setIsStarred] = useState(false);
   const [copiedText, setCopiedText] = useState(false);
-  const [copiedSnippet, setCopiedSnippet] = useState(false);
 
   const handleTextChange = (newVal: string) => {
     setText(newVal);
@@ -175,19 +167,12 @@ export const WordCounterUtil: React.FC = () => {
     handleTextChange('');
   };
 
-  const handleCopySnippet = () => {
-    const snippet = `<iframe src="https://word-counter.utils.com?embed=1" style="width:100%; height:620px; border:1px solid #ccc; border-radius:8px" title="Word Counter & Text Formatter"></iframe>`;
-    navigator.clipboard.writeText(snippet);
-    setCopiedSnippet(true);
-    setTimeout(() => setCopiedSnippet(false), 2000);
-  };
 
   return (
     <div className={`w-full max-w-4xl mx-auto space-y-6 text-slate-100 ${
       isFullscreen ? 'fixed inset-0 z-50 p-6 bg-[#0E1318] overflow-y-auto max-w-none' : ''
     }`}>
-      {/* HEADER SECTION (Hidden in Embed Mode) */}
-      {!isEmbed && (
+      {/* HEADER SECTION */}
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2.5">
@@ -240,7 +225,6 @@ export const WordCounterUtil: React.FC = () => {
             </button>
           </div>
         </div>
-      )}
 
       {/* 4 PRIMARY METRIC CARDS */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -454,64 +438,6 @@ export const WordCounterUtil: React.FC = () => {
         </div>
       </div>
 
-      {/* DOCUMENTATION SECTION (HOW IT WORKS) - Hidden in embed mode */}
-      {!isEmbed && (
-        <div className="pt-8 border-t border-[#414441] space-y-6">
-          <div className="flex items-center gap-2 text-base font-semibold text-slate-100">
-            <Info className="w-5 h-5 text-slate-400" />
-            <span>How It Works</span>
-          </div>
-
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            The Word Counter &amp; Text Formatter analyzes text client-side in your browser. All statistics and transformations occur instantly without sending your writing to any external server. Your drafted text is automatically saved locally.
-          </p>
-
-          <div className="space-y-1.5">
-            <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Metrics &amp; Reading Speeds</h3>
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              Calculates total words, characters (with and without whitespace), sentences, and paragraphs. Reading time is estimated at a standard 200 words per minute (WPM), while speaking time is estimated at a comfortable speech rate of 130 WPM.
-            </p>
-          </div>
-
-          <div className="space-y-1.5">
-            <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Formatting &amp; Case Transformations</h3>
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              Quickly transform text between Sentence case, Title Case, UPPERCASE, lowercase, camelCase, snake_case, and kebab-case. Use the Clean buttons to normalize multiple spaces, trim trailing line whitespace, remove empty blank lines, or strip HTML formatting tags.
-            </p>
-          </div>
-
-          {/* Embed This Util */}
-          <div className="space-y-2.5 pt-2">
-            <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-200">
-              <Code2 className="w-4 h-4 text-slate-400" />
-              <span>Embed This Util</span>
-            </div>
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              You can embed this util on your own site as a widget. Adding <code className="px-1.5 py-0.5 rounded bg-slate-800 text-indigo-400 font-mono text-xs">?embed=1</code> to the URL loads a compact version with just the tool itself; no header, menu, or documentation. Paste this snippet into your HTML:
-            </p>
-            <div className="p-3 rounded-lg bg-[#0D1217] border border-[#414441] text-xs font-mono text-slate-300 overflow-x-auto select-all">
-              &lt;iframe src=&quot;https://word-counter.utils.com?embed=1&quot; style=&quot;width:100%; height:620px; border:1px solid #ccc; border-radius:8px&quot; title=&quot;Word Counter &amp; Text Formatter&quot;&gt;&lt;/iframe&gt;
-            </div>
-            <div className="flex items-center gap-3 pt-1">
-              <button
-                type="button"
-                onClick={handleCopySnippet}
-                className="text-xs font-semibold text-indigo-400 hover:text-indigo-300 transition-colors cursor-pointer flex items-center gap-1"
-              >
-                {copiedSnippet ? (
-                  <>
-                    <Check size={13} className="text-emerald-400" />
-                    <span className="text-emerald-400">Copied snippet</span>
-                  </>
-                ) : (
-                  <span>Copy snippet</span>
-                )}
-              </button>
-              <span className="text-xs text-slate-500">Adjust the height to taste.</span>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
+      </div>
   );
 };

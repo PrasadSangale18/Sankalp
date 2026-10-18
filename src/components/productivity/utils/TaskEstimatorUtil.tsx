@@ -8,10 +8,7 @@ import {
   Maximize2, 
   Minimize2, 
   Bookmark, 
-  Star, 
-  Info, 
-  Code2, 
-  Check 
+  Star 
 } from 'lucide-react';
 
 interface TaskEstimate {
@@ -45,7 +42,6 @@ export const TaskEstimatorUtil: React.FC = () => {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [isStarred, setIsStarred] = useState(false);
-  const [copiedSnippet, setCopiedSnippet] = useState(false);
 
   const saveTasks = (newTasks: TaskEstimate[]) => {
     setTasks(newTasks);
@@ -84,12 +80,6 @@ export const TaskEstimatorUtil: React.FC = () => {
     saveTasks([]);
   };
 
-  const handleCopySnippet = () => {
-    const snippet = `<iframe src="https://task-time-estimator.utils.com?embed=1" style="width:100%; height:620px; border:1px solid #ccc; border-radius:8px" title="Task Time Estimator"></iframe>`;
-    navigator.clipboard.writeText(snippet);
-    setCopiedSnippet(true);
-    setTimeout(() => setCopiedSnippet(false), 2500);
-  };
 
   // Calculations
   const calculations = useMemo(() => {
@@ -392,48 +382,6 @@ export const TaskEstimatorUtil: React.FC = () => {
         </div>
       </div>
 
-      {/* DOCUMENTATION SECTION (HOW IT WORKS) */}
-      <div className="pt-8 border-t border-[#414441] space-y-6">
-        <div className="flex items-center gap-2 text-base font-semibold text-slate-100">
-          <Info className="w-5 h-5 text-slate-400" />
-          <span>How It Works</span>
-        </div>
-
-        <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-          The Task Time Estimator uses the <strong className="text-slate-200">PERT</strong> (Program Evaluation and Review Technique) 3-point estimation methodology. By providing optimistic (best-case), likely (most probable), and pessimistic (worst-case) values, it calculates statistically weighted project timelines and variances.
-        </p>
-
-        {/* Embed This Util */}
-        <div className="space-y-2.5 pt-2">
-          <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-200">
-            <Code2 className="w-4 h-4 text-slate-400" />
-            <span>Embed This Util</span>
-          </div>
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            You can embed this util on your own site as a widget. Adding <code className="px-1.5 py-0.5 rounded bg-slate-800 text-indigo-400 font-mono text-xs">?embed=1</code> to the URL loads a compact version with just the tool itself; no header, menu, or documentation. Paste this snippet into your HTML:
-          </p>
-          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#414441] text-xs font-mono text-slate-300 overflow-x-auto select-all">
-            &lt;iframe src="https://task-time-estimator.utils.com?embed=1" style="width:100%; height:620px; border:1px solid #ccc; border-radius:8px" title="Task Time Estimator"&gt;&lt;/iframe&gt;
-          </div>
-          <div className="flex items-center gap-3 pt-1">
-            <button
-              type="button"
-              onClick={handleCopySnippet}
-              className="text-xs font-semibold text-indigo-400 hover:text-indigo-300 transition-colors cursor-pointer flex items-center gap-1"
-            >
-              {copiedSnippet ? (
-                <>
-                  <Check size={13} className="text-emerald-400" />
-                  <span className="text-emerald-400">Copied snippet</span>
-                </>
-              ) : (
-                <span>Copy snippet</span>
-              )}
-            </button>
-            <span className="text-xs text-slate-500">Adjust the height to taste.</span>
-          </div>
-        </div>
       </div>
-    </div>
   );
 };

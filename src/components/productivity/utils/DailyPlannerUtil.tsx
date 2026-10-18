@@ -6,8 +6,6 @@ import {
   Minimize2, 
   Bookmark, 
   Star, 
-  Info, 
-  Code2, 
   Check, 
   X 
 } from 'lucide-react';
@@ -67,7 +65,6 @@ export const DailyPlannerUtil: React.FC = () => {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [isStarred, setIsStarred] = useState(false);
-  const [copiedSnippet, setCopiedSnippet] = useState(false);
 
   // Keep live current hour updated every minute
   useEffect(() => {
@@ -164,12 +161,6 @@ export const DailyPlannerUtil: React.FC = () => {
     setEditingSlot(null);
   };
 
-  const handleCopySnippet = () => {
-    const snippet = `<iframe src="https://daily-planner.utils.com?embed=1" style="width:100%; height:680px; border:1px solid #ccc; border-radius:8px" title="Daily Planner"></iframe>`;
-    navigator.clipboard.writeText(snippet);
-    setCopiedSnippet(true);
-    setTimeout(() => setCopiedSnippet(false), 2500);
-  };
 
   return (
     <div className={`w-full max-w-4xl mx-auto space-y-6 text-slate-100 transition-all ${isFullscreen ? 'fixed inset-0 z-50 p-6 bg-[#0E1318] overflow-y-auto max-w-none' : ''}`}>
@@ -392,79 +383,6 @@ export const DailyPlannerUtil: React.FC = () => {
         </div>
       </div>
 
-      {/* DOCUMENTATION SECTION (HOW IT WORKS) */}
-      <div className="pt-8 border-t border-[#414441] space-y-6">
-        <div className="flex items-center gap-2 text-base font-semibold text-slate-100">
-          <Info className="w-5 h-5 text-slate-400" />
-          <span>How It Works</span>
-        </div>
-
-        <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-          The Daily Planner uses your browser's <strong className="text-slate-200">localStorage</strong> to save your schedule automatically. No data leaves your machine and no account is required — your plans persist across sessions.
-        </p>
-
-        <div className="space-y-1.5">
-          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Scheduling</h3>
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Click on any time slot to type what you plan to do during that hour. Changes are saved automatically as you type. The grid covers 6 AM to 11 PM — 18 one-hour blocks that span a typical waking day.
-          </p>
-        </div>
-
-        <div className="space-y-1.5">
-          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Current Time</h3>
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            When viewing today's schedule, the current hour is highlighted with a bold outline so you can see where you are in your day at a glance. Past hours are dimmed to help you focus on what's ahead.
-          </p>
-        </div>
-
-        <div className="space-y-1.5">
-          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Date Navigation</h3>
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Use the arrow buttons to move between days, or click <strong className="text-slate-200">Today</strong> to jump back to the current date. Each day's schedule is stored separately, so you can plan ahead or review past days.
-          </p>
-        </div>
-
-        <div className="space-y-1.5">
-          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Time Blocking Tips</h3>
-          <ul className="text-xs sm:text-sm text-slate-400 leading-relaxed list-disc list-inside space-y-1 pl-1">
-            <li>Schedule your most important work during your peak energy hours</li>
-            <li>Include breaks and transition time between tasks</li>
-            <li>Keep a few slots open for unexpected tasks</li>
-            <li>Review tomorrow's plan at the end of each day</li>
-          </ul>
-        </div>
-
-        {/* Embed This Util */}
-        <div className="space-y-2.5 pt-2">
-          <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-200">
-            <Code2 className="w-4 h-4 text-slate-400" />
-            <span>Embed This Util</span>
-          </div>
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            You can embed this util on your own site as a widget. Adding <code className="px-1.5 py-0.5 rounded bg-slate-800 text-indigo-400 font-mono text-xs">?embed=1</code> to the URL loads a compact version with just the tool itself; no header, menu, or documentation. Paste this snippet into your HTML:
-          </p>
-          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#414441] text-xs font-mono text-slate-300 overflow-x-auto select-all">
-            &lt;iframe src="https://daily-planner.utils.com?embed=1" style="width:100%; height:680px; border:1px solid #ccc; border-radius:8px" title="Daily Planner"&gt;&lt;/iframe&gt;
-          </div>
-          <div className="flex items-center gap-3 pt-1">
-            <button
-              type="button"
-              onClick={handleCopySnippet}
-              className="text-xs font-semibold text-indigo-400 hover:text-indigo-300 transition-colors cursor-pointer flex items-center gap-1"
-            >
-              {copiedSnippet ? (
-                <>
-                  <Check size={13} className="text-emerald-400" />
-                  <span className="text-emerald-400">Copied snippet</span>
-                </>
-              ) : (
-                <span>Copy snippet</span>
-              )}
-            </button>
-            <span className="text-xs text-slate-500">Adjust the height to taste.</span>
-          </div>
-        </div>
       </div>
-    </div>
   );
 };

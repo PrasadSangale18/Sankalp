@@ -10,9 +10,6 @@ import {
   Minimize2, 
   Bookmark, 
   Star, 
-  Info, 
-  Code2, 
-  Check, 
   X 
 } from 'lucide-react';
 
@@ -28,11 +25,6 @@ const STORAGE_KEY = 'sankalp_util_time_tracker_logs';
 const RUNNING_TIMER_KEY = 'sankalp_util_running_timer';
 
 export const TimeTrackerUtil: React.FC = () => {
-  // Check if loaded in embed mode (?embed=1)
-  const isEmbed = useMemo(() => {
-    if (typeof window === 'undefined') return false;
-    return new URLSearchParams(window.location.search).get('embed') === '1';
-  }, []);
 
   const [projectName, setProjectName] = useState('');
   const [isRunning, setIsRunning] = useState(false);
@@ -51,7 +43,6 @@ export const TimeTrackerUtil: React.FC = () => {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [isStarred, setIsStarred] = useState(false);
-  const [copiedSnippet, setCopiedSnippet] = useState(false);
   const [showClearConfirm, setShowClearConfirm] = useState(false);
 
   // Restore running timer state if page was refreshed
@@ -260,19 +251,12 @@ export const TimeTrackerUtil: React.FC = () => {
     }).sort((a, b) => b.seconds - a.seconds);
   }, [todayLogs]);
 
-  const handleCopySnippet = () => {
-    const snippet = `<iframe src="https://time-tracker.utils.com?embed=1" style="width:100%; height:640px; border:1px solid #ccc; border-radius:8px" title="Time Tracker"></iframe>`;
-    navigator.clipboard.writeText(snippet);
-    setCopiedSnippet(true);
-    setTimeout(() => setCopiedSnippet(false), 2000);
-  };
 
   return (
     <div className={`w-full max-w-4xl mx-auto space-y-6 text-slate-100 ${
       isFullscreen ? 'fixed inset-0 z-50 p-6 bg-[#0E1318] overflow-y-auto max-w-none' : ''
     }`}>
-      {/* HEADER SECTION (Hidden in Embed Mode) */}
-      {!isEmbed && (
+      {/* HEADER SECTION */}
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2.5">
@@ -325,7 +309,6 @@ export const TimeTrackerUtil: React.FC = () => {
             </button>
           </div>
         </div>
-      )}
 
       {/* PROJECT INPUT & START/STOP CONTROLS */}
       <div className="space-y-1.5">
@@ -553,82 +536,6 @@ export const TimeTrackerUtil: React.FC = () => {
           )}
         </div>
       </div>
-
-      {/* DOCUMENTATION SECTION (HOW IT WORKS) - Hidden in embed mode */}
-      {!isEmbed && (
-        <div className="pt-8 border-t border-[#414441] space-y-6">
-          <div className="flex items-center gap-2 text-base font-semibold text-slate-100">
-            <Info className="w-5 h-5 text-slate-400" />
-            <span>How It Works</span>
-          </div>
-
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            The Time Tracker lets you measure how long you spend on different projects throughout the day. It uses a simple start/stop model: type a project name, press Start, and the timer begins counting. When you finish, press Stop and the entry is logged with its start time, end time, and duration.
-          </p>
-
-          <div className="space-y-2">
-            <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Tracking Time</h3>
-            <ul className="list-disc list-inside space-y-1 text-xs sm:text-sm text-slate-400 leading-relaxed pl-1">
-              <li>Enter a project name in the input field (previous project names are suggested automatically)</li>
-              <li>Press Start to begin timing — the live elapsed time updates every second</li>
-              <li>Press Stop when you finish — the entry is added to your daily log</li>
-              <li>Switch projects by stopping the current timer and starting a new one</li>
-            </ul>
-          </div>
-
-          <div className="space-y-1.5">
-            <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Daily Log</h3>
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              Every completed time entry appears in the daily log table showing the project name, start time, end time, and duration. You can delete individual entries by clicking the × button next to each row. The log can be exported as a CSV file for use in spreadsheets.
-            </p>
-          </div>
-
-          <div className="space-y-1.5">
-            <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Project Totals</h3>
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              The project totals section aggregates all logged time per project and displays a proportional bar showing each project&apos;s share of your total tracked time. This gives you a quick overview of how your day was distributed across different tasks.
-            </p>
-          </div>
-
-          <div className="space-y-1.5">
-            <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Data Storage</h3>
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              All data is stored in your browser&apos;s local storage. Nothing is sent to a server. Data persists across page reloads but is specific to your browser. Use the export feature to save a permanent copy of your log.
-            </p>
-          </div>
-
-          {/* Embed This Util */}
-          <div className="space-y-2.5 pt-2">
-            <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-200">
-              <Code2 className="w-4 h-4 text-slate-400" />
-              <span>Embed This Util</span>
-            </div>
-            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              You can embed this util on your own site as a widget. Adding <code className="px-1.5 py-0.5 rounded bg-slate-800 text-indigo-400 font-mono text-xs">?embed=1</code> to the URL loads a compact version with just the tool itself; no header, menu, or documentation. Paste this snippet into your HTML:
-            </p>
-            <div className="p-3 rounded-lg bg-[#0D1217] border border-[#414441] text-xs font-mono text-slate-300 overflow-x-auto select-all">
-              &lt;iframe src=&quot;https://time-tracker.utils.com?embed=1&quot; style=&quot;width:100%; height:640px; border:1px solid #ccc; border-radius:8px&quot; title=&quot;Time Tracker&quot;&gt;&lt;/iframe&gt;
-            </div>
-            <div className="flex items-center gap-3 pt-1">
-              <button
-                type="button"
-                onClick={handleCopySnippet}
-                className="text-xs font-semibold text-indigo-400 hover:text-indigo-300 transition-colors cursor-pointer flex items-center gap-1"
-              >
-                {copiedSnippet ? (
-                  <>
-                    <Check size={13} className="text-emerald-400" />
-                    <span className="text-emerald-400">Copied snippet</span>
-                  </>
-                ) : (
-                  <span>Copy snippet</span>
-                )}
-              </button>
-              <span className="text-xs text-slate-500">Adjust the height to taste.</span>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };

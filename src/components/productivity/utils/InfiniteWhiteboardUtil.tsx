@@ -26,10 +26,9 @@ import {
   Download, 
   Upload, 
   Trash2, 
-  Info, 
-  Code2, 
   Check, 
   X,
+  Info,
   FileCode,
   FileImage
 } from 'lucide-react';
@@ -220,7 +219,6 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [isStarred, setIsStarred] = useState(false);
-  const [copiedSnippet, setCopiedSnippet] = useState(false);
 
   // Record history snapshot
   const pushHistory = useCallback((newElements: WhiteboardElement[]) => {
@@ -925,12 +923,6 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
     setShowLibrary(false);
   };
 
-  const handleCopySnippet = () => {
-    const snippet = '<iframe src="https://infinite-whiteboard.utils.com?embed=1" style="width:100%; height:700px; border:1px solid #ccc; border-radius:8px" title="Infinite Whiteboard"></iframe>';
-    navigator.clipboard.writeText(snippet);
-    setCopiedSnippet(true);
-    setTimeout(() => setCopiedSnippet(false), 2000);
-  };
 
   const zoomPercent = Math.round(zoom * 100);
 
@@ -1544,79 +1536,6 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
         </div>
       </div>
 
-      {/* DOCUMENTATION SECTION (HOW IT WORKS) */}
-      <div className="pt-8 border-t border-[#414441] space-y-6">
-        <div className="flex items-center gap-2 text-base font-semibold text-slate-100">
-          <Info className="w-5 h-5 text-slate-400" />
-          <span>How It Works</span>
-        </div>
-
-        <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-          This whiteboard is powered by Excalidraw, an open-source drawing engine that renders every shape with a subtly imperfect, hand-sketched look. The canvas is infinite — pan and zoom in any direction and your diagram grows with you. It runs entirely in your browser; nothing is ever uploaded to a server.
-        </p>
-
-        <div className="space-y-2">
-          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Steps</h3>
-          <ul className="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-slate-400 leading-relaxed pl-1">
-            <li>Pick a tool from the toolbar — rectangle, ellipse, arrow, line, freehand, or text — and draw on the canvas.</li>
-            <li>Select elements to move, resize, restyle, or connect them with arrows that snap to shapes.</li>
-            <li>Scroll to pan and Ctrl+scroll (or pinch) to zoom; the canvas has no edges.</li>
-            <li>Click Export PNG or Export SVG to download an image of your board.</li>
-          </ul>
-        </div>
-
-        <div className="space-y-1.5">
-          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">Saved automatically</h3>
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Your board is written to your browser's <strong className="text-slate-200">localStorage</strong> as you work, so it will still be here when you come back — no account needed. Use <strong className="text-slate-200">Save .excalidraw</strong> to keep a portable copy of the raw scene, and <strong className="text-slate-200">Load .excalidraw</strong> to reopen it later or on another device.
-          </p>
-        </div>
-
-        <div className="space-y-1.5">
-          <h3 className="text-xs sm:text-sm font-semibold text-slate-200">PNG vs SVG</h3>
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            <strong className="text-slate-200">PNG</strong> is a flat raster image, ideal for pasting into docs, chats, and slides. Tick Transparent background for a cut-out with no fill.
-          </p>
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            <strong className="text-slate-200">SVG</strong> is a vector image that stays crisp at any size and can be re-edited in vector tools like Inkscape or Figma.
-          </p>
-        </div>
-
-        <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-          <strong className="text-slate-200">Privacy:</strong> Your drawing never leaves your device. All rendering, saving, and exporting happens client-side in JavaScript.
-        </p>
-
-        {/* Embed This Util */}
-        <div className="space-y-2.5 pt-2">
-          <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-200">
-            <Code2 className="w-4 h-4 text-slate-400" />
-            <span>Embed This Util</span>
-          </div>
-          <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            You can embed this util on your own site as a widget. Adding <code className="px-1.5 py-0.5 rounded bg-slate-800 text-indigo-400 font-mono text-xs">?embed=1</code> to the URL loads a compact version with just the tool itself; no header, menu, or documentation. Paste this snippet into your HTML:
-          </p>
-          <div className="p-3 rounded-lg bg-[#0D1217] border border-[#414441] text-xs font-mono text-slate-300 overflow-x-auto select-all">
-            &lt;iframe src="https://infinite-whiteboard.utils.com?embed=1" style="width:100%; height:700px; border:1px solid #ccc; border-radius:8px" title="Infinite Whiteboard"&gt;&lt;/iframe&gt;
-          </div>
-          <div className="flex items-center gap-3 pt-1">
-            <button
-              type="button"
-              onClick={handleCopySnippet}
-              className="text-xs font-semibold text-indigo-400 hover:text-indigo-300 transition-colors cursor-pointer flex items-center gap-1"
-            >
-              {copiedSnippet ? (
-                <>
-                  <Check size={13} className="text-emerald-400" />
-                  <span className="text-emerald-400">Copied snippet</span>
-                </>
-              ) : (
-                <span>Copy snippet</span>
-              )}
-            </button>
-            <span className="text-xs text-slate-500">Adjust the height to taste.</span>
-          </div>
-        </div>
       </div>
-    </div>
   );
 };
