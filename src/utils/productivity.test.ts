@@ -273,12 +273,13 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(result2.isOverloaded).toBe(false);
   });
 
-  it('validates the A-Z Empirical Literature & Articles Archive (14 foundational articles)', async () => {
+  it('validates the A-Z Empirical Literature & Articles Archive (15 foundational articles)', async () => {
     const { RESEARCH_ARTICLES, AVAILABLE_LETTERS } = await import('../components/SystemArchitectureView');
 
-    expect(RESEARCH_ARTICLES.length).toBe(14);
+    expect(RESEARCH_ARTICLES.length).toBe(15);
     expect(AVAILABLE_LETTERS).toContain('A');
     expect(AVAILABLE_LETTERS).toContain('K');
+    expect(AVAILABLE_LETTERS).toContain('L');
     expect(AVAILABLE_LETTERS).toContain('S');
     expect(AVAILABLE_LETTERS).toContain('U');
 
@@ -290,6 +291,7 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(authorsList.some(a => a.includes('Joseph Fuller') || a.includes('Ally Heinrich'))).toBe(true);
     expect(authorsList.some(a => a.includes('Franchesca Tan'))).toBe(true);
     expect(authorsList.some(a => a.includes('Kamalnath Ravi'))).toBe(true);
+    expect(authorsList.some(a => a.includes('Lindsay Kelly'))).toBe(true);
     expect(authorsList.some(a => a.includes('Slack'))).toBe(true);
     expect(authorsList.some(a => a.includes('ProofHub'))).toBe(true);
     expect(authorsList.some(a => a.includes('Upwork'))).toBe(true);
@@ -307,6 +309,30 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
       expect(art.sankalpFeatureMapping).toBeTruthy();
       expect(art.problemSolved).toBeTruthy();
     });
+  });
+
+  it('validates Lindsay Kelly 3-3-3 productivity method capacity and schedule templates', async () => {
+    const { calculateThreeThreeThreeCapacity, LINDSAY_KELLY_333_TEMPLATE } = await import('../components/productivity/utils/DailyPlannerUtil');
+
+    // Balanced day: 3h deep work, 3 urgent tasks, 3 maintenance tasks
+    const balanced = calculateThreeThreeThreeCapacity(3, 3, 3);
+    expect(balanced.deepWorkHours).toBe(3);
+    expect(balanced.urgentTasks).toBe(3);
+    expect(balanced.maintenanceTasks).toBe(3);
+    expect(balanced.isDeepWorkSufficient).toBe(true);
+    expect(balanced.isUrgentBalanced).toBe(true);
+    expect(balanced.isMaintenanceBalanced).toBe(true);
+
+    // Deficit day: only 1.5h deep work, 5 urgent tasks (reactive trap)
+    const reactive = calculateThreeThreeThreeCapacity(1.5, 5, 2);
+    expect(reactive.isDeepWorkSufficient).toBe(false);
+    expect(reactive.isUrgentBalanced).toBe(false);
+    expect(reactive.isMaintenanceBalanced).toBe(true);
+
+    // Verify 3-3-3 template structure
+    expect(LINDSAY_KELLY_333_TEMPLATE['8 AM – 11 AM']).toContain('3 Hours Deep Work');
+    expect(LINDSAY_KELLY_333_TEMPLATE['11 AM – 12 PM']).toContain('Urgent Short Task #1');
+    expect(LINDSAY_KELLY_333_TEMPLATE['3 PM – 4 PM']).toContain('Maintenance Activity #1');
   });
 
   it('validates actiTIME ICE scoring formula (Impact + Confidence + Ease) / 3', async () => {

@@ -40,7 +40,7 @@ export interface ResearchArticle {
   directQuote: string;
 }
 
-export const AVAILABLE_LETTERS = ['A', 'D', 'E', 'F', 'J', 'K', 'M', 'P', 'S', 'U'];
+export const AVAILABLE_LETTERS = ['A', 'D', 'E', 'F', 'J', 'K', 'L', 'M', 'P', 'S', 'U'];
 
 export const RESEARCH_ARTICLES: ResearchArticle[] = [
   {
@@ -302,6 +302,37 @@ export const RESEARCH_ARTICLES: ResearchArticle[] = [
     sankalpToolName: 'Action Priority Matrix',
     sankalpFeatureMapping: 'Action Priority Matrix (Tool #11) with Value vs Effort leverage rankings, TODO List (Tool #1) 4-tier priority levels (Critical, High, Medium, Low), and Deadline & Buffer Planner (Tool #17) for dependency chains.',
     directQuote: 'In 2026, productivity is not measured by how busy your team looks. It is measured by how effectively they focus on the work that creates the greatest value. The challenge is not effort—it is clarity of priorities.'
+  },
+  {
+    id: 'lindsay-kelly-organize-online-biz',
+    indexLetter: 'L',
+    title: '15 Time Management and Task Prioritization Techniques For Easy Planning',
+    authors: 'Lindsay Kelly',
+    authorRole: 'Digital Organization & Operations Systems Specialist',
+    publication: 'Organize Your Online Biz',
+    date: 'June 10, 2024 (Updated June 3, 2026)',
+    category: 'Time Systems',
+    problemSolved: 'The "Never Enough Time" & Procrastination Paralysis: Professionals struggle to complete meaningful work because they fail to align planning with their specific cognitive style. Procrastination acts as the #1 silent productivity killer, while attempting to follow rigid, monolithic systems causes friction, overwhelm, and eventual abandonment.',
+    coreFrameworks: [
+      'The 3-3-3 Method (3 Hours Deep Work on 1 Big Project, 3 Urgent Shorter Tasks, 3 Maintenance Activities)',
+      'The Hybrid Triad Architecture (Visual Time Blocking + Timed Focus Interval + Eisenhower Priority Matrix)',
+      'Rapid Planning Method / RPM (Tony Robbins Result-Oriented Thinking: Result → Purpose → Massive Action Plan)',
+      'Time Chunking (1–3 Hour Uninterrupted Focused Macro Blocks)',
+      'Relative Prioritization (Direct Pairwise Evaluation)',
+      'Routine-Based Procrastination Dissolution',
+      'RICE Mathematical ROI Model & Little’s Law WIP Kanban'
+    ],
+    keyRulesOrFormulas: [
+      'The 3-3-3 Formula: Daily Balance = 3h Deep Work (Single Core Project) + 3 Urgent Short Tasks + 3 Maintenance Activities (Life/Workflow Upkeep).',
+      'The Hybrid Triad Invariant: Optimal individual productivity requires a combination of 3 layers: (1) Visual Time Blocking, (2) Timed Focus Sessions (Pomodoro 25/5 or 52/17), and (3) Value Triage (Eisenhower).',
+      'Tony Robbins RPM Formula: Outcome Clarity = Specific Desired Result (R) + Emotional/Strategic Purpose (P) + Massive Action Plan (M). Shift from activity-driven to outcome-driven execution.',
+      'Procrastination Invariant: Procrastination stalls productivity more than flawed mechanics; dissolve resistance by shrinking the initial activation threshold to 25 minutes or fewer.',
+      'Macro Time Chunking: Partition the workday into 1–3 hour uninterrupted focus windows to conquer cognitively heavy deliverables.'
+    ],
+    sankalpToolId: 'daily-planner',
+    sankalpToolName: 'Daily Planner & 3-3-3 Focus Scheduler',
+    sankalpFeatureMapping: 'Hourly Daily Planner (Tool #4) with 3-3-3 method allocation, Focus Timer (Tool #8) with Pomodoro & Time Chunking presets, Eisenhower Matrix (Tool #6) for triage, and Goal Tracker (Tool #7) for RPM outcome-oriented roadmaps.',
+    directQuote: 'There is never enough time to get everything done. Everyone feels this problem, but part of the issue is that people don’t properly plan their day to complete important tasks. What works for one person may not work for the next, so you need to find what works best for your brain. Work smarter, not harder!'
   },
   {
     id: 'muhammad-suhail-hr',

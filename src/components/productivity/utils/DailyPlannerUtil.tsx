@@ -74,6 +74,40 @@ export const DEVOT_SCHEDULE_TEMPLATE: Record<string, string> = {
   '5 PM – 6 PM': '🌙 DEVOT Daily Shutdown Ritual: Log Defects & Review Next Day'
 };
 
+export interface ThreeThreeThreeCapacity {
+  deepWorkHours: number;   // Target 3 hours on one main project
+  urgentTasks: number;     // Target 3 shorter urgent tasks
+  maintenanceTasks: number;// Target 3 maintenance tasks
+  isDeepWorkSufficient: boolean;
+  isUrgentBalanced: boolean;
+  isMaintenanceBalanced: boolean;
+}
+
+export const calculateThreeThreeThreeCapacity = (
+  deepWorkHours: number,
+  urgentTasksCount: number,
+  maintenanceTasksCount: number
+): ThreeThreeThreeCapacity => {
+  return {
+    deepWorkHours,
+    urgentTasks: urgentTasksCount,
+    maintenanceTasks: maintenanceTasksCount,
+    isDeepWorkSufficient: deepWorkHours >= 3,
+    isUrgentBalanced: urgentTasksCount <= 3,
+    isMaintenanceBalanced: maintenanceTasksCount <= 3
+  };
+};
+
+export const LINDSAY_KELLY_333_TEMPLATE: Record<string, string> = {
+  '8 AM – 11 AM': '🎯 3-3-3 Component 1: 3 Hours Deep Work on Single Core Project (Unbroken Focus)',
+  '11 AM – 12 PM': '⚡ 3-3-3 Component 2: Urgent Short Task #1 (High-Priority Deliverable)',
+  '1 PM – 2 PM': '⚡ 3-3-3 Component 2: Urgent Short Task #2 (Stakeholder Unblocker)',
+  '2 PM – 3 PM': '⚡ 3-3-3 Component 2: Urgent Short Task #3 (Immediate Milestone Check)',
+  '3 PM – 4 PM': '🧹 3-3-3 Component 3: Maintenance Activity #1 (Inbox & Comms Clearance)',
+  '4 PM – 4:30 PM': '📁 3-3-3 Component 3: Maintenance Activity #2 (Docs, Invoicing & Filing)',
+  '4:30 PM – 5 PM': '🌙 3-3-3 Component 3: Maintenance Activity #3 (Shutdown & Tomorrow Planning)'
+};
+
 interface SlotDefinition {
   label: string;
   startHour: number; // 24-hr format (6 to 22)
