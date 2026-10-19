@@ -10,7 +10,6 @@ import { TaskModal } from './components/TaskModal';
 import { ListView, TrashView, InboxView } from './components/Views';
 import { TopBar } from './components/TopBar';
 import { Sidebar } from './components/Sidebar';
-import { DimensionFilter } from './components/DimensionFilter';
 
 // Secondary workspaces & tools loaded on demand via code-splitting
 const NotesView = lazy(() => import('./components/NotesView').then(m => ({ default: m.NotesView })));
@@ -504,14 +503,9 @@ export default function App() {
                   transition={{ duration: 0.18, ease: "easeOut" }}
                   style={{ display: "flex", flexDirection: "column", gap: 14 }}
                 >
-                  {/* Prahari Life Dimension Filter Pills */}
-                  <DimensionFilter 
-                    activeDimension={activePillar} 
-                    onSelectDimension={(dim) => setActivePillar(dim)} 
-                  />
-
                   <Dashboard 
                     activePillar={activePillar} 
+                    onSelectPillar={(dim) => setActivePillar(dim)}
                     isMobile={isMobile} 
                     onAddTaskClick={(q) => { setEditingTask(undefined); setCaptureTarget('quadrant'); setNewTaskQuadrant(q); setShowTaskModal(true); }}
                     onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }}

@@ -30,6 +30,7 @@ import {
   X
 } from 'lucide-react';
 import { PRODUCTIVITY_METHODS, type UtilityId } from './productivity/productivityMethodsData';
+import { DimensionFilter } from './DimensionFilter';
 
 const FlowCockpitModal = React.lazy(() => import('./focus/FlowCockpitModal').then(m => ({ default: m.FlowCockpitModal })));
 const ResistanceBusterModal = React.lazy(() => import('./productivity/ResistanceBusterModal').then(m => ({ default: m.ResistanceBusterModal })));
@@ -37,6 +38,7 @@ const DecisionDuelModal = React.lazy(() => import('./productivity/DecisionDuelMo
 
 interface DashboardProps {
   activePillar: PillarId;
+  onSelectPillar?: (pillar: PillarId) => void;
   isMobile: boolean;
   onAddTaskClick: (quadrantId: string) => void;
   onEditTask: (task: Item) => void;
@@ -46,6 +48,7 @@ interface DashboardProps {
 
 export const Dashboard: React.FC<DashboardProps> = ({ 
   activePillar, 
+  onSelectPillar,
   isMobile, 
   onAddTaskClick, 
   onEditTask,
@@ -176,6 +179,16 @@ export const Dashboard: React.FC<DashboardProps> = ({
             </button>
           </div>
         </div>
+
+        {/* 5 Life Dimensions Filter Pills (Clean row below Greeting Banner) */}
+        {onSelectPillar && (
+          <div className="py-0.5">
+            <DimensionFilter 
+              activeDimension={activePillar} 
+              onSelectDimension={onSelectPillar} 
+            />
+          </div>
+        )}
 
         {/* Productivity Telemetry Strip (Boardless Glass Tiles) */}
         <div className={`grid gap-3 ${isMobile ? 'grid-cols-2' : 'grid-cols-4'}`}>
