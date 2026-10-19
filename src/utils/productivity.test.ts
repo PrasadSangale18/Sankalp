@@ -273,10 +273,10 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(result2.isOverloaded).toBe(false);
   });
 
-  it('validates the A-Z Empirical Literature & Articles Archive (24 foundational articles)', async () => {
+  it('validates the A-Z Empirical Literature & Articles Archive (25 foundational articles)', async () => {
     const { RESEARCH_ARTICLES, AVAILABLE_LETTERS } = await import('../components/SystemArchitectureView');
 
-    expect(RESEARCH_ARTICLES.length).toBe(24);
+    expect(RESEARCH_ARTICLES.length).toBe(25);
     expect(AVAILABLE_LETTERS).toContain('A');
     expect(AVAILABLE_LETTERS).toContain('C');
     expect(AVAILABLE_LETTERS).toContain('D');
@@ -714,5 +714,61 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(crowdedRes.completionBiasDetected).toBe(false);
     expect(crowdedRes.deleteCount).toBe(0);
     expect(crowdedRes.recommendation).toContain('Zero tasks deleted');
+  });
+
+  it('validates John Cook 3-3-3 workload triage, Two-Minute Rule, and 5Ds prioritization', async () => {
+    const { evaluateCookThreeThreeThree, evaluateTwoMinuteRule } = await import('../components/productivity/utils/TodoListUtil');
+    const { evaluateFiveDPrioritization } = await import('../components/productivity/utils/EisenhowerUtil');
+
+    // 1. John Cook 3-3-3 Workload Triage (3 Complete + 3 Delegate + 3 Eliminate)
+    const balancedTriage = evaluateCookThreeThreeThree(3, 2, 2);
+    expect(balancedTriage.totalTriaged).toBe(7);
+    expect(balancedTriage.isBalanced).toBe(true);
+    expect(balancedTriage.recommendation).toContain('Optimal John Cook 3-3-3');
+
+    const overloadTriage = evaluateCookThreeThreeThree(5, 1, 1);
+    expect(overloadTriage.isBalanced).toBe(false);
+    expect(overloadTriage.recommendation).toContain('Execution overload: 5 tasks selected');
+
+    const noEliminationTriage = evaluateCookThreeThreeThree(3, 3, 0);
+    expect(noEliminationTriage.isBalanced).toBe(false);
+    expect(noEliminationTriage.recommendation).toContain('Zero tasks eliminated');
+
+    // 2. Two-Minute Rule Invariant
+    const quickTask = evaluateTwoMinuteRule(1.5);
+    expect(quickTask.executeImmediately).toBe(true);
+    expect(quickTask.recommendation).toContain('Execute immediately');
+
+    const longTask = evaluateTwoMinuteRule(15);
+    expect(longTask.executeImmediately).toBe(false);
+    expect(longTask.recommendation).toContain('Task exceeds 2 minutes');
+
+    // 3. 5Ds Prioritization (Do, Delegate, Defer, Delete, Decide)
+    const fiveDTasks = [
+      { action: 'do' as const, alignsWithLongTermGoals: true },
+      { action: 'delegate' as const, alignsWithLongTermGoals: true },
+      { action: 'defer' as const, alignsWithLongTermGoals: true },
+      { action: 'delete' as const, alignsWithLongTermGoals: false },
+      { action: 'decide' as const, alignsWithLongTermGoals: true },
+    ];
+    const fiveDReport = evaluateFiveDPrioritization(fiveDTasks);
+    expect(fiveDReport.total).toBe(5);
+    expect(fiveDReport.doCount).toBe(1);
+    expect(fiveDReport.delegateCount).toBe(1);
+    expect(fiveDReport.deferCount).toBe(1);
+    expect(fiveDReport.deleteCount).toBe(1);
+    expect(fiveDReport.decideCount).toBe(1);
+    expect(fiveDReport.alignmentScore).toBe(80);
+    expect(fiveDReport.recommendation).toContain('Balanced 5Ds triage');
+
+    // Decision bottleneck alert (>3 decide items)
+    const bottleneckTasks = [
+      { action: 'decide' as const },
+      { action: 'decide' as const },
+      { action: 'decide' as const },
+      { action: 'decide' as const },
+    ];
+    const bottleneckReport = evaluateFiveDPrioritization(bottleneckTasks);
+    expect(bottleneckReport.recommendation).toContain('Decision bottleneck: More than 3 items');
   });
 });

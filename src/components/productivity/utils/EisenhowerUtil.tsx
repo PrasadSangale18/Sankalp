@@ -156,6 +156,63 @@ export const evaluateFourDTriage = (
   };
 };
 
+export type FiveDAction = 'do' | 'delegate' | 'defer' | 'delete' | 'decide';
+
+export interface FiveDPrioritizationReport {
+  doCount: number;
+  delegateCount: number;
+  deferCount: number;
+  deleteCount: number;
+  decideCount: number;
+  total: number;
+  alignmentScore: number;
+  recommendation: string;
+}
+
+export const evaluateFiveDPrioritization = (
+  tasks: Array<{ action: FiveDAction; alignsWithLongTermGoals?: boolean }>
+): FiveDPrioritizationReport => {
+  let doCount = 0;
+  let delegateCount = 0;
+  let deferCount = 0;
+  let deleteCount = 0;
+  let decideCount = 0;
+  let alignedCount = 0;
+
+  tasks.forEach(t => {
+    if (t.action === 'do') doCount++;
+    else if (t.action === 'delegate') delegateCount++;
+    else if (t.action === 'defer') deferCount++;
+    else if (t.action === 'delete') deleteCount++;
+    else if (t.action === 'decide') decideCount++;
+
+    if (t.alignsWithLongTermGoals) alignedCount++;
+  });
+
+  const total = tasks.length;
+  const alignmentScore = total > 0 ? Math.round((alignedCount / total) * 100) : 100;
+
+  let recommendation = 'Balanced 5Ds triage distribution aligned with long-term strategic objectives.';
+  if (decideCount > 3) {
+    recommendation = 'Decision bottleneck: More than 3 items awaiting strategic evaluation. Apply the 4 Ps (Purpose, Passion, People, Process) to finalize triage.';
+  } else if (doCount > 4) {
+    recommendation = 'Excessive immediate tasks (>4). Consider delegating or deferring to safeguard deep work focus.';
+  } else if (deleteCount === 0 && total > 5) {
+    recommendation = 'Zero items deleted. Ruthlessly purge unaligned distractions to maintain operational efficiency.';
+  }
+
+  return {
+    doCount,
+    delegateCount,
+    deferCount,
+    deleteCount,
+    decideCount,
+    total,
+    alignmentScore,
+    recommendation
+  };
+};
+
 const PROJECT_MANAGER_PRESET: MatrixTask[] = [
   { id: 'pm-1', title: 'Resolve major client SLA escalation & incident report', quadrant: 'q1', isCompleted: false, domain: 'work', isParetoLever: true, estMinutes: 60, createdAt: Date.now() - 5000 },
   { id: 'pm-2', title: 'Approve production release candidate changes', quadrant: 'q1', isCompleted: false, domain: 'work', isParetoLever: false, estMinutes: 30, createdAt: Date.now() - 4000 },

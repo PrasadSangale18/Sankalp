@@ -168,6 +168,57 @@ export const evaluateDailyChecklistCapacity = (
   };
 };
 
+export interface CookThreeThreeThreeTriage {
+  completeCount: number;
+  delegateCount: number;
+  eliminateCount: number;
+  totalTriaged: number;
+  isBalanced: boolean;
+  recommendation: string;
+}
+
+export const evaluateCookThreeThreeThree = (
+  completeCount: number,
+  delegateCount: number,
+  eliminateCount: number
+): CookThreeThreeThreeTriage => {
+  const totalTriaged = completeCount + delegateCount + eliminateCount;
+  const isOverCapacity = completeCount > 3 || delegateCount > 3 || eliminateCount > 3;
+  const missingElimination = eliminateCount === 0 && totalTriaged >= 5;
+  const isBalanced = !isOverCapacity && !missingElimination && totalTriaged > 0;
+
+  let recommendation = 'Optimal John Cook 3-3-3 workload triage (capped at 3 Complete, 3 Delegate, 3 Eliminate).';
+  if (completeCount > 3) {
+    recommendation = `Execution overload: ${completeCount} tasks selected for completion (cap is 3). Delegate or eliminate surplus tasks.`;
+  } else if (missingElimination) {
+    recommendation = 'Zero tasks eliminated. John Cook’s 3-3-3 mandates cutting at least 1–3 low-leverage tasks to protect executive bandwidth.';
+  } else if (totalTriaged === 0) {
+    recommendation = 'Empty triage. Select up to 3 to complete, 3 to delegate, and 3 to eliminate for today.';
+  }
+
+  return {
+    completeCount,
+    delegateCount,
+    eliminateCount,
+    totalTriaged,
+    isBalanced,
+    recommendation
+  };
+};
+
+export const evaluateTwoMinuteRule = (estMinutes: number): { executeImmediately: boolean; recommendation: string } => {
+  if (estMinutes <= 2) {
+    return {
+      executeImmediately: true,
+      recommendation: 'David Allen & John Cook Two-Minute Rule: Execute immediately. Do not log, schedule, or defer micro-tasks ≤ 2 minutes.'
+    };
+  }
+  return {
+    executeImmediately: false,
+    recommendation: 'Task exceeds 2 minutes. Prioritize via Eisenhower Matrix or ABC Method and schedule dedicated time block.'
+  };
+};
+
 const STORAGE_KEY = 'sankalp_util_simple_todo';
 
 export const TodoListUtil: React.FC = () => {

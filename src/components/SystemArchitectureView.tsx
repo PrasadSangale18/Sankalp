@@ -401,6 +401,37 @@ export const RESEARCH_ARTICLES: ResearchArticle[] = [
     directQuote: 'Identify your Most Important Tasks (MITs) first thing. If you achieve nothing else today, completing those 2 or 3 tasks ensures the day was a measurable success.'
   },
   {
+    id: 'john-cook-5-techniques',
+    indexLetter: 'J',
+    title: '5 Essential Techniques for Time Management and Prioritization',
+    authors: 'John Cook',
+    authorRole: 'Small Business Strategist & Operations Columnist',
+    publication: 'Small Business Trends',
+    date: 'August 29, 2026',
+    category: 'Prioritization Frameworks',
+    problemSolved: 'Small business leaders and professionals drown in fragmented daily tasks, reactive fire-fighting, and task-initiation anxiety. Without structured triage boundaries, quick 2-minute chores crowd out high-leverage strategic initiatives and induce severe executive exhaustion.',
+    coreFrameworks: [
+      'The 5 P’s of Time Management (Purpose → Prioritize → Plan → Perform → Perfect)',
+      'The John Cook 3-3-3 Workload Triage Rule (3 Complete + 3 Delegate + 3 Eliminate)',
+      'The 5 D’s of Prioritization (Do, Delegate, Defer, Delete, Decide)',
+      'The 4 P’s of Prioritization (Purpose, Passion, People, Process)',
+      'Two-Minute Rule Immediate Execution Invariant (David Allen & John Cook)',
+      'ABC Importance Categorization (A: Most Important, B: Important, C: Nice to Do)',
+      'Eat That Frog Momentum Protocol with 25/5 Pomodoro Intervals'
+    ],
+    keyRulesOrFormulas: [
+      'The 5 P’s Closed Feedback Loop: Purpose (align long-term goals) → Prioritize (Eisenhower & ABC) → Plan (time-block calendar) → Perform (Pomodoro intervals) → Perfect (weekly retrospective audit).',
+      'John Cook 3-3-3 Invariant: Workload Balance = 3 Complete (Core Deliverables) + 3 Delegate (Team Empowerment) + 3 Eliminate (Ruthless Pruning). Never exceed 9 total daily triage anchors.',
+      'The 5 D’s Protocol: Do (urgent/important), Delegate (important, external owner), Defer (important, scheduled), Delete (drop distraction), Decide (evaluate goal alignment before allocating bandwidth).',
+      'The Two-Minute Rule: Any task requiring ≤ 2 minutes must be completed immediately upon intake—never queue, log, or defer micro-tasks into the backlog.',
+      'The 4 P’s Filter: Score ambiguous projects across Purpose (strategic impact), Passion (intrinsic drive), People (stakeholder relationship value), and Process (efficiency upside).'
+    ],
+    sankalpToolId: 'simple-todo',
+    sankalpToolName: 'TODO List & 3-3-3 Triage Hub',
+    sankalpFeatureMapping: 'TODO List (Tool #1) with ABCDE priorities and John Cook 3-3-3 workload triage (evaluateCookThreeThreeThree), Eisenhower Matrix (Tool #6) with 5Ds prioritization (evaluateFiveDPrioritization), and Pomodoro Timer (Tool #3) with Eat That Frog activation.',
+    directQuote: 'Managing your time effectively can transform your productivity. Start by identifying your most urgent tasks using the Eisenhower Matrix, then label priorities with the ABC Method. Try the Two-Minute Rule for quick wins and implement time blocking to allocate focused periods for important work. Finally, use the Pomodoro Technique to maintain concentration through structured intervals.'
+  },
+  {
     id: 'kamalnath-ravi-apps365',
     indexLetter: 'K',
     title: 'How to Prioritize Tasks Like a Pro and Save Time in 2026',
