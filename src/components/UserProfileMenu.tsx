@@ -6,7 +6,8 @@ import {
   Download, 
   Sparkles, 
   ChevronDown,
-  Sliders
+  Sliders,
+  Share2
 } from 'lucide-react';
 
 interface UserProfileMenuProps {
@@ -251,6 +252,36 @@ export const UserProfileMenu = ({
               <span>Utilities & Preferences</span>
             </button>
           )}
+
+          <button
+            type="button"
+            onClick={() => { setIsOpen(false); onOpenSettings(); }}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 9,
+              padding: "8px 10px",
+              borderRadius: 7,
+              background: "transparent",
+              border: "none",
+              color: "var(--text-secondary)",
+              fontSize: 12.5,
+              cursor: "pointer",
+              textAlign: "left",
+              transition: "all 0.12s ease"
+            }}
+            onMouseEnter={e => {
+              e.currentTarget.style.background = "var(--bg-surface-hover)";
+              e.currentTarget.style.color = "var(--text-primary)";
+            }}
+            onMouseLeave={e => {
+              e.currentTarget.style.background = "transparent";
+              e.currentTarget.style.color = "var(--text-secondary)";
+            }}
+          >
+            <Share2 size={14} color="#6366f1" />
+            <span>Creator & Ecosystem</span>
+          </button>
 
           <button
             type="button"
