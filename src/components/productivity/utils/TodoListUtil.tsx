@@ -219,6 +219,55 @@ export const evaluateTwoMinuteRule = (estMinutes: number): { executeImmediately:
   };
 };
 
+export interface AsanaMasterTaskMetadata {
+  hasEstimatedTime: boolean;
+  hasDueDate: boolean;
+  hasPriorityLevel: boolean;
+  isDeconstructed: boolean;
+}
+
+export interface AsanaMasterListReadiness {
+  totalTasks: number;
+  fullyQualifiedCount: number;
+  readinessScore: number; // 0 to 100%
+  recommendation: string;
+}
+
+export const evaluateAsanaMasterListReadiness = (
+  tasks: AsanaMasterTaskMetadata[]
+): AsanaMasterListReadiness => {
+  if (tasks.length === 0) {
+    return {
+      totalTasks: 0,
+      fullyQualifiedCount: 0,
+      readinessScore: 0,
+      recommendation: 'Master list is empty. Do a comprehensive brain dump of all daily, weekly, and long-term responsibilities.'
+    };
+  }
+
+  let fullyQualified = 0;
+  tasks.forEach(t => {
+    if (t.hasEstimatedTime && t.hasDueDate && t.hasPriorityLevel && t.isDeconstructed) {
+      fullyQualified++;
+    }
+  });
+
+  const readinessScore = Math.round((fullyQualified / tasks.length) * 100);
+  let recommendation = 'Master list is fully qualified with estimates, due dates, priority tier, and subtask decomposition.';
+  if (readinessScore < 50) {
+    recommendation = `Low metadata fidelity (${readinessScore}%). Asana guide mandates that all master list tasks specify estimated time, deadline, priority, and subtasks.`;
+  } else if (readinessScore < 85) {
+    recommendation = `Moderate metadata fidelity (${readinessScore}%). Fill in missing time estimates or break down large tasks into subtasks before scheduling.`;
+  }
+
+  return {
+    totalTasks: tasks.length,
+    fullyQualifiedCount: fullyQualified,
+    readinessScore,
+    recommendation
+  };
+};
+
 const STORAGE_KEY = 'sankalp_util_simple_todo';
 
 export const TodoListUtil: React.FC = () => {

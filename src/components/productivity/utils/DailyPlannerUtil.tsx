@@ -98,6 +98,40 @@ export const calculateThreeThreeThreeCapacity = (
   };
 };
 
+export interface MasterTimeBlockBufferEvaluation {
+  scheduledMinutes: number;
+  bufferMinutes: number;
+  totalWorkingMinutes: number;
+  bufferPercent: number;
+  isBufferSafe: boolean; // buffer >= 20%
+  recommendation: string;
+}
+
+export const evaluateMasterTimeBlockBuffer = (
+  scheduledMinutes: number,
+  totalWorkingMinutes: number = 480 // 8 hours standard
+): MasterTimeBlockBufferEvaluation => {
+  const bufferMinutes = Math.max(0, totalWorkingMinutes - scheduledMinutes);
+  const bufferPercent = totalWorkingMinutes > 0 ? Math.round((bufferMinutes / totalWorkingMinutes) * 100) : 0;
+  const isBufferSafe = bufferPercent >= 20;
+
+  let recommendation = 'Optimal schedule buffer (≥20%). Leaves adequate margin for interruptions, emergencies, and end-of-day review.';
+  if (bufferPercent < 10) {
+    recommendation = `Critical schedule compression: Only ${bufferMinutes}m buffer (${bufferPercent}%). Asana & Everhour recommend leaving at least 20% (approx 90–96m) unallocated to prevent burnout and absorb delays.`;
+  } else if (!isBufferSafe) {
+    recommendation = `Tight buffer (${bufferPercent}%). Consider trimming or deferring lower-priority items to guarantee a 20% safety margin.`;
+  }
+
+  return {
+    scheduledMinutes,
+    bufferMinutes,
+    totalWorkingMinutes,
+    bufferPercent,
+    isBufferSafe,
+    recommendation
+  };
+};
+
 export const LINDSAY_KELLY_333_TEMPLATE: Record<string, string> = {
   '8 AM – 11 AM': '🎯 3-3-3 Component 1: 3 Hours Deep Work on Single Core Project (Unbroken Focus)',
   '11 AM – 12 PM': '⚡ 3-3-3 Component 2: Urgent Short Task #1 (High-Priority Deliverable)',

@@ -163,6 +163,35 @@ export const RESEARCH_ARTICLES: ResearchArticle[] = [
     directQuote: 'When managers spot a problem, an inefficiency, or a risk, the instinct is to intervene immediately. Action feels productive, but without differentiating urgency from importance, it is often misguided.'
   },
   {
+    id: 'asana-work-innovation-lab',
+    indexLetter: 'A',
+    title: 'How to Prioritize Tasks at Work: The Complete Master List & Time-Blocking Guide',
+    authors: 'Asana Work Innovation Lab & Research Team (with Everhour, The Digital Project Manager & Teamwork)',
+    authorRole: 'Work Management Systems, Capacity Planning & Productivity Architects',
+    publication: 'Asana Resources & Everhour Enterprise Intelligence',
+    date: '2026',
+    category: 'Prioritization Frameworks',
+    problemSolved: 'The Unstructured Workload & Fragmentation Crisis: Teams drown under scattered to-dos across disparate communication tools without unified priority criteria. Without explicit task metadata (time estimates, deadlines, and urgency) and calendar time-blocking buffers, workers suffer from constant context-switching, chronic deadline slippage, and burnout.',
+    coreFrameworks: [
+      'The Master Task List Architecture (Centralized capture with duration estimates, deadlines, and priority levels)',
+      'Multi-Framework Prioritization Pipeline (Eisenhower 4-Quadrant, MoSCoW, Eat the Frog, ABCDE)',
+      'Calendar Time-Blocking & 20% Schedule Buffer Preservation',
+      'Subtask Micro-Decomposition & Single-Tasking Deep Work',
+      'Proactive Team Communication & Priority Alignment',
+      'Sustainable Work-Life Balance & Cognitive Bandwidth Protection'
+    ],
+    keyRulesOrFormulas: [
+      'Asana Master List Invariant: Every master list entry must contain 4 metadata coordinates: (1) Estimated Time, (2) Hard Due Date, (3) Urgency/Importance Priority Level, and (4) Subtask Decomposition.',
+      'The 20% Buffer Invariant: Daily scheduled commitments must never exceed 80% of total working hours; reserve ≥20% buffer for unexpected interrupts, emergencies, and next-day review.',
+      'Monotasking Focus Rule: Strictly execute one task at a time; multitasking degrades cognitive throughput by up to 40% and exponentially increases error rates.',
+      'Evening Plan-Ahead Rule: Review completed work at the end of each day and stage tomorrow\'s schedule with pre-assigned focus blocks.'
+    ],
+    sankalpToolId: 'simple-todo',
+    sankalpToolName: 'TODO List & Master Task Console',
+    sankalpFeatureMapping: 'TODO List (Tool #1) with Asana master list readiness validation (evaluateAsanaMasterListReadiness), Daily Planner (Tool #4) with 20% time-block buffer preservation (evaluateMasterTimeBlockBuffer), and Eisenhower Matrix (Tool #6).',
+    directQuote: 'Prioritize tasks by urgency and importance, schedule your day with clear time blocks, and use proven frameworks to focus on high-impact work while minimizing distractions. By combining a master task list, prioritization frameworks, structured scheduling, and adaptability, you can manage your time effectively, meet deadlines, and maintain productivity without burnout.'
+  },
+  {
     id: 'cfi-team-time-management',
     indexLetter: 'C',
     title: 'Time Management: Planning and Controlling How Much Time to Spend on Specific Activities',

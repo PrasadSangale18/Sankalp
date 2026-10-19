@@ -273,10 +273,10 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(result2.isOverloaded).toBe(false);
   });
 
-  it('validates the A-Z Empirical Literature & Articles Archive (25 foundational articles)', async () => {
+  it('validates the A-Z Empirical Literature & Articles Archive (26 foundational articles)', async () => {
     const { RESEARCH_ARTICLES, AVAILABLE_LETTERS } = await import('../components/SystemArchitectureView');
 
-    expect(RESEARCH_ARTICLES.length).toBe(25);
+    expect(RESEARCH_ARTICLES.length).toBe(26);
     expect(AVAILABLE_LETTERS).toContain('A');
     expect(AVAILABLE_LETTERS).toContain('C');
     expect(AVAILABLE_LETTERS).toContain('D');
@@ -295,7 +295,8 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(authorsList.some(a => a.includes('Abdul Majid'))).toBe(true);
     expect(authorsList.some(a => a.includes('actiTIME'))).toBe(true);
     expect(authorsList.some(a => a.includes('Akiflow') || a.includes('Francesco'))).toBe(true);
-    expect(authorsList.some(a => a.includes('Joseph Fuller') || a.includes('Ally Heinrich'))).toBe(true);
+    expect(authorsList.some(a => a.includes('Ally Heinrich') || a.includes('Joseph Fuller'))).toBe(true);
+    expect(authorsList.some(a => a.includes('Asana') || a.includes('Everhour'))).toBe(true);
     expect(authorsList.some(a => a.includes('CFI') || a.includes('Corporate Finance Institute'))).toBe(true);
     expect(authorsList.some(a => a.includes('Dan Silvestre'))).toBe(true);
     expect(authorsList.some(a => a.includes('Franchesca Tan'))).toBe(true);
@@ -770,5 +771,41 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     ];
     const bottleneckReport = evaluateFiveDPrioritization(bottleneckTasks);
     expect(bottleneckReport.recommendation).toContain('Decision bottleneck: More than 3 items');
+  });
+
+  it('validates Asana master list readiness and Everhour 20% time-block buffer preservation', async () => {
+    const { evaluateAsanaMasterListReadiness } = await import('../components/productivity/utils/TodoListUtil');
+    const { evaluateMasterTimeBlockBuffer } = await import('../components/productivity/utils/DailyPlannerUtil');
+
+    // 1. Asana Master List Metadata Readiness
+    const qualifiedTasks = [
+      { hasEstimatedTime: true, hasDueDate: true, hasPriorityLevel: true, isDeconstructed: true },
+      { hasEstimatedTime: true, hasDueDate: true, hasPriorityLevel: true, isDeconstructed: true },
+      { hasEstimatedTime: true, hasDueDate: false, hasPriorityLevel: true, isDeconstructed: true },
+    ];
+    const readiness = evaluateAsanaMasterListReadiness(qualifiedTasks);
+    expect(readiness.totalTasks).toBe(3);
+    expect(readiness.fullyQualifiedCount).toBe(2);
+    expect(readiness.readinessScore).toBe(67);
+    expect(readiness.recommendation).toContain('Moderate metadata fidelity');
+
+    const emptyReadiness = evaluateAsanaMasterListReadiness([]);
+    expect(emptyReadiness.readinessScore).toBe(0);
+    expect(emptyReadiness.recommendation).toContain('Master list is empty');
+
+    // 2. Everhour & Asana 20% Time-Block Buffer
+    // 360m scheduled out of 480m (8h standard) -> 120m buffer (25%) -> Safe
+    const safeBuffer = evaluateMasterTimeBlockBuffer(360, 480);
+    expect(safeBuffer.bufferMinutes).toBe(120);
+    expect(safeBuffer.bufferPercent).toBe(25);
+    expect(safeBuffer.isBufferSafe).toBe(true);
+    expect(safeBuffer.recommendation).toContain('Optimal schedule buffer');
+
+    // 450m scheduled out of 480m -> 30m buffer (6%) -> Critical compression
+    const tightBuffer = evaluateMasterTimeBlockBuffer(450, 480);
+    expect(tightBuffer.bufferMinutes).toBe(30);
+    expect(tightBuffer.bufferPercent).toBe(6);
+    expect(tightBuffer.isBufferSafe).toBe(false);
+    expect(tightBuffer.recommendation).toContain('Critical schedule compression');
   });
 });
