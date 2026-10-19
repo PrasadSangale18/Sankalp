@@ -59,6 +59,38 @@ export const calculateOneThreeNineCapacity = (items: { tier?: 'critical' | 'impo
   };
 };
 
+export interface OneThreeFiveCapacity {
+  bigCount: number;
+  mediumCount: number;
+  smallCount: number;
+  total: number;
+  isOverloaded: boolean;
+  message: string;
+}
+
+export const calculateOneThreeFiveCapacity = (
+  bigCount: number,
+  mediumCount: number,
+  smallCount: number
+): OneThreeFiveCapacity => {
+  const isOverloaded = bigCount > 1 || mediumCount > 3 || smallCount > 5;
+  const total = bigCount + mediumCount + smallCount;
+  let message = 'Optimal 1-3-5 daily load (1 Big, ≤3 Medium, ≤5 Small). Balanced focus maintained.';
+  if (total === 0) {
+    message = 'Daily task queue is empty. Choose 1 Big goal to anchor the day.';
+  } else if (isOverloaded) {
+    message = `Overloaded capacity: 1-3-5 limits exceeded (Max 1 Big, 3 Medium, 5 Small; current: ${bigCount}B / ${mediumCount}M / ${smallCount}S).`;
+  }
+  return {
+    bigCount,
+    mediumCount,
+    smallCount,
+    total,
+    isOverloaded,
+    message
+  };
+};
+
 export const bubbleSortTasks = <T extends { priorityWeight: number }>(tasks: T[]): T[] => {
   const arr = [...tasks];
   let n = arr.length;

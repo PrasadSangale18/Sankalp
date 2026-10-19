@@ -273,15 +273,16 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(result2.isOverloaded).toBe(false);
   });
 
-  it('validates the A-Z Empirical Literature & Articles Archive (18 foundational articles)', async () => {
+  it('validates the A-Z Empirical Literature & Articles Archive (19 foundational articles)', async () => {
     const { RESEARCH_ARTICLES, AVAILABLE_LETTERS } = await import('../components/SystemArchitectureView');
 
-    expect(RESEARCH_ARTICLES.length).toBe(18);
+    expect(RESEARCH_ARTICLES.length).toBe(19);
     expect(AVAILABLE_LETTERS).toContain('A');
     expect(AVAILABLE_LETTERS).toContain('C');
     expect(AVAILABLE_LETTERS).toContain('J');
     expect(AVAILABLE_LETTERS).toContain('K');
     expect(AVAILABLE_LETTERS).toContain('L');
+    expect(AVAILABLE_LETTERS).toContain('P');
     expect(AVAILABLE_LETTERS).toContain('S');
     expect(AVAILABLE_LETTERS).toContain('T');
     expect(AVAILABLE_LETTERS).toContain('U');
@@ -297,6 +298,7 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(authorsList.some(a => a.includes('Jacob') || a.includes('Daily Checklist'))).toBe(true);
     expect(authorsList.some(a => a.includes('Kamalnath Ravi'))).toBe(true);
     expect(authorsList.some(a => a.includes('Lindsay Kelly'))).toBe(true);
+    expect(authorsList.some(a => a.includes('Planfix'))).toBe(true);
     expect(authorsList.some(a => a.includes('Slack'))).toBe(true);
     expect(authorsList.some(a => a.includes('ProofHub'))).toBe(true);
     expect(authorsList.some(a => a.includes('Tasin Ahmed') || a.includes('Onethread'))).toBe(true);
@@ -315,6 +317,36 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
       expect(art.sankalpFeatureMapping).toBeTruthy();
       expect(art.problemSolved).toBeTruthy();
     });
+  });
+
+  it('validates Planfix WSJF (Weighted Shortest Job First) economic scoring and 1-3-5 capacity', async () => {
+    const { calculateWsjfScore } = await import('../components/productivity/utils/RiceScorerUtil');
+    const { calculateOneThreeFiveCapacity } = await import('../components/productivity/utils/TodoListUtil');
+
+    // Case 1: WSJF calculation: Business Value = 8, Urgency = 6, Job Size = 2
+    // Cost of Delay = 8 + 6 = 14; WSJF = 14 / 2 = 7.0
+    const wsjf1 = calculateWsjfScore(8, 6, 2);
+    expect(wsjf1.businessValue).toBe(8);
+    expect(wsjf1.urgency).toBe(6);
+    expect(wsjf1.jobSize).toBe(2);
+    expect(wsjf1.costOfDelay).toBe(14);
+    expect(wsjf1.wsjfScore).toBe(7.0);
+
+    // Case 2: WSJF with high duration: Business Value = 10, Urgency = 8, Job Size = 9 -> 18 / 9 = 2.0
+    const wsjf2 = calculateWsjfScore(10, 8, 9);
+    expect(wsjf2.wsjfScore).toBe(2.0);
+    expect(wsjf1.wsjfScore).toBeGreaterThan(wsjf2.wsjfScore); // Shortest job first preference
+
+    // Case 3: 1-3-5 Capacity check
+    const balanced135 = calculateOneThreeFiveCapacity(1, 3, 5);
+    expect(balanced135.isOverloaded).toBe(false);
+    expect(balanced135.total).toBe(9);
+    expect(balanced135.message).toContain('Optimal 1-3-5 daily load');
+
+    const overloaded135 = calculateOneThreeFiveCapacity(2, 4, 6);
+    expect(overloaded135.isOverloaded).toBe(true);
+    expect(overloaded135.total).toBe(12);
+    expect(overloaded135.message).toContain('Overloaded capacity');
   });
 
   it('validates Jacob & Daily Checklist 3-5 MIT capacity and 55-minute reclaimed decision time', async () => {

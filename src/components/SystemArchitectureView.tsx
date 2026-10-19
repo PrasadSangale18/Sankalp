@@ -431,6 +431,36 @@ export const RESEARCH_ARTICLES: ResearchArticle[] = [
     directQuote: 'Picture this: It’s Monday morning. Your to-do list is already a mile long. Applying systematic prioritization techniques transforms overwhelming chaos into methodical execution.'
   },
   {
+    id: 'planfix-ultimate-collection',
+    indexLetter: 'P',
+    title: 'How to Prioritize – The Ultimate Collection of Techniques and Methods',
+    authors: 'Planfix Research & Systems Engineering Team',
+    authorRole: 'Enterprise Agile Workflow & Prioritization Architects',
+    publication: 'Planfix Industry Insights & Project Management Academy',
+    date: 'January 8, 2025',
+    category: 'Mathematical Models',
+    problemSolved: 'The Busy vs. Productive Illusion & Unanchored Task Paralysis: Professionals confuse frantic activity with needle-moving execution, spending entire workdays on low-impact reactive tasks while vital project milestones stack up. Without objective mathematical models and structured scoring (like WSJF, RICE, 1-3-5, Bubble Sort), teams default to whatever is easiest or loudest.',
+    coreFrameworks: [
+      'The 15-Method Enterprise Prioritization Taxonomy (Eisenhower Matrix, ABCDE Model, Eat That Frog, MoSCoW, Pareto 80/20, Time Blocking, Value vs. Effort Matrix, RICE Scoring, Kanban Method, MIT, Task Batching, WSJF, Bubble Sort, 1-3-5 Rule, Ivy Lee Method)',
+      'Weighted Shortest Job First / WSJF (Agile economic scheduling: [Business Value + Urgency] / Job Size)',
+      'The 1-3-5 Daily Task Quota (1 Big Task + 3 Medium Tasks + 5 Small Tasks = 9-Task Daily Invariant)',
+      'Tactile Bubble Sort Pairwise Priority Ordering (Iterative adjacent comparison until priority order stabilizes)',
+      'The Busy vs. Productive Invariant ("It’s not just about doing more; it’s doing more of what matters most")',
+      'Monthly System Audit Cadence (Systematic monthly review to verify alignment between daily effort and high-level ambition)'
+    ],
+    keyRulesOrFormulas: [
+      'WSJF Formula: WSJF = (Business Value + Urgency) / Job Size. Prioritizes items delivering maximum economic value and time-criticality per unit of duration.',
+      '1-3-5 Daily Task Invariant: Constrain daily commitments to strictly 1 Big, ≤ 3 Medium, and ≤ 5 Small tasks (Total ≤ 9 tasks) to prevent cognitive overload.',
+      'RICE Mathematical Formula: RICE = (Reach × Impact × Confidence) / Effort. Objective ROI ranking across competing product initiatives.',
+      'Value vs. Effort Quadrant Rule: Prioritize High Value / Low Effort quick wins immediately; schedule High Value / High Effort strategic projects; eliminate Low Value / High Effort time-wasters.',
+      'Monthly Retrospective Invariant: Conduct a formal monthly audit of active prioritization techniques to eliminate mechanical friction as team scale increases.'
+    ],
+    sankalpToolId: 'rice-scorer',
+    sankalpToolName: 'RICE & WSJF Prioritizer',
+    sankalpFeatureMapping: 'RICE & WSJF Prioritizer (Tool #12) with mathematical ROI and WSJF economic scheduling, Action Priority Matrix (Tool #11) with Value vs. Effort quadrants, and TODO List (Tool #1) with 1-3-5 quotas and Bubble Sort pairwise tournament.',
+    directQuote: 'In today’s cut-throat work culture, managing priorities is no longer a nice-to-have skill — it has become a lifeline to stay focused and organized. It’s not so much about checking items off a to-do list as about moving meaningfully toward your highest-priority objectives. It’s not just about doing more. It’s doing more of what matters most.'
+  },
+  {
     id: 'proofhub-manager-guide',
     indexLetter: 'P',
     title: 'How to Prioritize Tasks: A Manager’s Guide to Getting the Right Things Done First',

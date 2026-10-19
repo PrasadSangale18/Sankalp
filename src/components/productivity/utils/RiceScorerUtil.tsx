@@ -78,6 +78,27 @@ export const calculateIceScore = (impact: number, confidence: number, ease: numb
   return Math.round(((impact + confidence + ease) / 3) * 10) / 10;
 };
 
+export interface WsjfResult {
+  businessValue: number;
+  urgency: number;
+  jobSize: number;
+  wsjfScore: number;
+  costOfDelay: number;
+}
+
+export const calculateWsjfScore = (businessValue: number, urgency: number, jobSize: number): WsjfResult => {
+  const safeJobSize = Math.max(0.25, jobSize);
+  const costOfDelay = businessValue + urgency;
+  const wsjfScore = Math.round((costOfDelay / safeJobSize) * 10) / 10;
+  return {
+    businessValue,
+    urgency,
+    jobSize: safeJobSize,
+    wsjfScore,
+    costOfDelay
+  };
+};
+
 export const RiceScorerUtil: React.FC = () => {
   const [items, setItems] = useState<RiceItem[]>(() => {
     try {
