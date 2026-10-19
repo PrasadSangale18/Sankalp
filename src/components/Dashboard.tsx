@@ -41,6 +41,7 @@ interface DashboardProps {
   onAddTaskClick: (quadrantId: string) => void;
   onEditTask: (task: Item) => void;
   onNavigateToUtils?: (utilId?: UtilityId) => void;
+  onOpenDailyBriefing?: () => void;
 }
 
 export const Dashboard: React.FC<DashboardProps> = ({ 
@@ -48,7 +49,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
   isMobile, 
   onAddTaskClick, 
   onEditTask,
-  onNavigateToUtils
+  onNavigateToUtils,
+  onOpenDailyBriefing
 }) => {
   const items = useStore(state => state.items);
   const updateItem = useStore(state => state.updateItem);
@@ -153,7 +155,29 @@ export const Dashboard: React.FC<DashboardProps> = ({
       onDragEnd={handleDragEnd}
     >
       <div className="flex flex-col gap-4 w-full">
-        {/* Productivity Telemetry Strip */}
+        {/* Executive Hero Greeting Banner (Prahari Front Standard) */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 py-1.5 px-1">
+          <div>
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white font-sans">
+              Hello, Prasad Sangale.
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-2xl leading-relaxed">
+              SANKALP Autonomous AI Life OS is active. Synchronizing 5 Life Pillars, Eisenhower priority execution, and cognitive flow to maximize high-leverage focus.
+            </p>
+          </div>
+          <div className="flex items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => onOpenDailyBriefing ? onOpenDailyBriefing() : onNavigateToUtils ? onNavigateToUtils() : null}
+              className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-indigo-600 hover:from-indigo-500 hover:to-indigo-500 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-[0_4px_20px_rgba(99,102,241,0.35)] hover:shadow-[0_6px_25px_rgba(99,102,241,0.5)] transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+            >
+              <Sparkles size={16} className="animate-pulse" />
+              <span>⚡ Executive Daily Briefing</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Productivity Telemetry Strip (Boardless Glass Tiles) */}
         <div className={`grid gap-3 ${isMobile ? 'grid-cols-2' : 'grid-cols-4'}`}>
           <MetricCard 
             title="Active Queue" 
@@ -191,9 +215,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
           />
         </div>
  
-        {/* Highest-Leverage Priority Task (Brian Tracy's MIT) - Executive Cockpit */}
+        {/* Highest-Leverage Priority Task (Brian Tracy's MIT) - Boardless Executive Cockpit */}
         {morningFrog && (
-          <div className="relative overflow-hidden p-4 rounded-2xl bg-gradient-to-r from-emerald-500/[0.08] via-white/95 to-indigo-500/[0.04] dark:from-emerald-950/40 dark:via-[#141A22]/95 dark:to-indigo-950/25 backdrop-blur-xl border border-emerald-500/30 dark:border-emerald-500/25 shadow-[0_12px_36px_rgba(16,185,129,0.08)] dark:shadow-[0_16px_48px_rgba(0,0,0,0.5)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
+          <div className="relative overflow-hidden p-4 rounded-2xl bg-white/90 dark:bg-[#111720]/90 backdrop-blur-md border border-slate-200/50 dark:border-white/[0.05] shadow-[0_4px_20px_rgba(0,0,0,0.03)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.3)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
             {/* Specular Top Micro-Highlight Line */}
             <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-emerald-400/40 dark:via-emerald-400/25 to-transparent pointer-events-none" />
 

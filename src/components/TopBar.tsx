@@ -8,7 +8,8 @@ import {
   Inbox,
   Search,
   Sparkles,
-  Plus
+  Plus,
+  Bell
 } from 'lucide-react';
 import { SidebarToggleButton } from './SidebarToggleButton';
 import { SankalpLogo } from './LifeOSLogo';
@@ -39,48 +40,6 @@ interface TopBarProps {
   children?: React.ReactNode;
 }
 
-const getPillarGlassGlow = (pillar?: string) => {
-  switch (pillar) {
-    case 'physical':
-      return {
-        glow: 'from-emerald-500/25 via-teal-400/20 to-emerald-500/20 dark:from-emerald-500/30 dark:via-teal-500/15 dark:to-emerald-500/10',
-        sheen: 'bg-gradient-to-b from-emerald-500/10 via-teal-400/4 to-transparent dark:from-emerald-500/14 dark:via-transparent dark:to-transparent',
-        line: 'via-emerald-400/50 dark:via-emerald-400/35'
-      };
-    case 'mental':
-      return {
-        glow: 'from-sky-500/25 via-blue-400/20 to-sky-500/20 dark:from-sky-500/30 dark:via-blue-500/15 dark:to-sky-500/10',
-        sheen: 'bg-gradient-to-b from-sky-500/10 via-blue-400/4 to-transparent dark:from-sky-500/14 dark:via-transparent dark:to-transparent',
-        line: 'via-sky-400/50 dark:via-sky-400/35'
-      };
-    case 'relational':
-      return {
-        glow: 'from-rose-500/25 via-pink-400/20 to-rose-500/20 dark:from-rose-500/30 dark:via-pink-500/15 dark:to-rose-500/10',
-        sheen: 'bg-gradient-to-b from-rose-500/10 via-pink-400/4 to-transparent dark:from-rose-500/14 dark:via-transparent dark:to-transparent',
-        line: 'via-rose-400/50 dark:via-rose-400/35'
-      };
-    case 'spiritual':
-      return {
-        glow: 'from-purple-500/25 via-violet-400/20 to-purple-500/20 dark:from-purple-500/30 dark:via-violet-500/15 dark:to-purple-500/10',
-        sheen: 'bg-gradient-to-b from-purple-500/10 via-violet-400/4 to-transparent dark:from-purple-500/14 dark:via-transparent dark:to-transparent',
-        line: 'via-purple-400/50 dark:via-purple-400/35'
-      };
-    case 'financial':
-      return {
-        glow: 'from-cyan-500/25 via-teal-400/20 to-cyan-500/20 dark:from-cyan-500/30 dark:via-teal-500/15 dark:to-cyan-500/10',
-        sheen: 'bg-gradient-to-b from-cyan-500/10 via-teal-400/4 to-transparent dark:from-cyan-500/14 dark:via-transparent dark:to-transparent',
-        line: 'via-cyan-400/50 dark:via-cyan-400/35'
-      };
-    default:
-      // Sankalp signature luminous electric indigo & azure liquid glass spread
-      return {
-        glow: 'from-indigo-500/20 via-blue-400/20 to-indigo-500/15 dark:from-indigo-500/25 dark:via-blue-500/15 dark:to-indigo-500/10',
-        sheen: 'bg-gradient-to-b from-indigo-500/10 via-blue-400/4 to-transparent dark:from-indigo-500/14 dark:via-transparent dark:to-transparent',
-        line: 'via-indigo-400/50 dark:via-indigo-400/35'
-      };
-  }
-};
-
 export const TopBar: React.FC<TopBarProps> = ({
   currentView,
   onViewChange,
@@ -88,12 +47,12 @@ export const TopBar: React.FC<TopBarProps> = ({
   inboxCount = 0,
   isDarkMode,
   onToggleDarkMode,
-  activePillar,
+  activePillar: _activePillar,
   onQuickCapture,
   onOpenPromptWise: _onOpenPromptWise,
   onOpenCopilot,
   onSearchClick,
-  pageTitle = "Shift Radar",
+  pageTitle = "Dashboard",
   onToggleSidebar,
   onMenuToggle,
   onDesktopMenuToggle,
@@ -103,28 +62,13 @@ export const TopBar: React.FC<TopBarProps> = ({
   isPinned,
   isMobile: _isMobile,
   onLogoClick,
-  user: _user,
+  user,
   children
 }) => {
-  const glassTheme = getPillarGlassGlow(activePillar);
-
   return (
-    <header className="relative sticky top-0 z-30 h-16 bg-white/75 dark:bg-[#0a0a0a]/75 backdrop-blur-xl backdrop-saturate-180 border-b border-slate-200/80 dark:border-[#414441]/80 px-3 sm:px-4 md:px-8 flex items-center justify-between transition-colors shadow-xs overflow-hidden select-none">
-      {/* Liquid Glass Ambient Color Spreading Sheen (Prahari / Apple iOS Liquid Glass) */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
-        {/* Ambient radial color spreading orb diffusing into the top glass */}
-        <div 
-          className={`absolute -top-10 left-1/2 -translate-x-1/2 w-4/5 max-w-3xl h-24 bg-gradient-to-r ${glassTheme.glow} blur-2xl rounded-full transition-all duration-700 ease-out`} 
-        />
-        {/* Subtle vertical frosted glass tint */}
-        <div 
-          className={`absolute inset-0 ${glassTheme.sheen} transition-all duration-700 ease-out`} 
-        />
-        {/* Specular glass highlight line at the very top edge (Apple iOS specular reflection) */}
-        <div className={`absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent ${glassTheme.line} to-transparent transition-all duration-700`} />
-        {/* Fine bottom glass highlight */}
-        <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/40 dark:via-white/5 to-transparent" />
-      </div>
+    <header className="relative sticky top-0 z-30 h-16 bg-white/95 dark:bg-[#0a0a0a]/95 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/[0.08] px-3 sm:px-4 md:px-8 flex items-center justify-between transition-colors shadow-2xs select-none">
+      {/* Specular top highlight line */}
+      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-slate-200/60 dark:via-white/10 to-transparent pointer-events-none" />
 
       {/* Left: Sidebar Toggle + Page Title & View Selector */}
       <div className="relative z-10 flex items-center gap-2 sm:gap-3">
@@ -273,6 +217,37 @@ export const TopBar: React.FC<TopBarProps> = ({
             <Moon className="w-4 h-4 text-slate-500 group-hover:text-indigo-600 transition-all duration-200 group-hover:scale-110" />
           )}
         </button>
+
+        {/* Executive Notification Bell with 12 Alerts Badge (Matching Prahari) */}
+        <button
+          type="button"
+          onClick={() => alert("12 Executive Alerts Active:\n• 1 Critical Eat-the-Frog MIT pending\n• 3 High-Impact Decision items scheduled\n• 8 Habit routines primed for completion")}
+          className="relative p-2 rounded-xl text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] border border-slate-200/80 dark:border-white/[0.08] transition-colors cursor-pointer select-none"
+          title="Executive Alerts (12 active notifications)"
+        >
+          <Bell className="w-4 h-4" />
+          <span className="absolute -top-1 -right-1 px-1.5 py-0.2 text-[9px] font-bold font-mono bg-rose-500 text-white rounded-full ring-2 ring-white dark:ring-[#0a0a0a] shadow-xs">
+            12
+          </span>
+        </button>
+
+        {/* Organization / Workspace Pill (Direct Prahari Parity) */}
+        <div className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100/90 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] text-xs font-semibold select-none shadow-2xs">
+          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="font-mono tracking-wider text-[11px] uppercase font-bold text-slate-700 dark:text-slate-200">
+            SANKALP WORKSPACE
+          </span>
+        </div>
+
+        {/* User Profile Avatar Circle (Prasad Sangale) */}
+        <div className="flex items-center pl-1 sm:pl-2 border-l border-slate-200/80 dark:border-white/[0.08]">
+          <div 
+            className="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-600 to-indigo-500 text-white flex items-center justify-center font-bold text-xs shadow-xs ring-2 ring-indigo-500/20 cursor-pointer select-none" 
+            title={user?.name || "Prasad Sangale"}
+          >
+            {user?.name ? user.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase() : 'PS'}
+          </div>
+        </div>
 
         {/* Optional Right Action Slot */}
         {children && (

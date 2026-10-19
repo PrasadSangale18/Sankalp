@@ -107,8 +107,8 @@ const SECTION_TO_PATH: Record<string, string> = {
 };
 
 const SECTION_TITLES: Record<string, string> = {
-  tasks: 'Tasks & Matrix',
-  dashboard: 'Tasks & Matrix',
+  tasks: 'Autonomous AI Life OS',
+  dashboard: 'Autonomous AI Life OS',
   today: 'Executive Daily Briefing',
   calendar: 'Calendar & Schedule',
   focus: 'Flow Cockpit',
@@ -152,7 +152,7 @@ export default function App() {
     return true;
   });
 
-  const [isHovered, setIsHovered] = useState(false);
+  const [_isHovered, setIsHovered] = useState(false);
   const hoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const handleMouseEnter = () => {
@@ -180,8 +180,8 @@ export default function App() {
     });
   };
 
-  // Desktop visibility is active if pinned OR hovered
-  const isDesktopVisible = isPinned || isHovered;
+  // Desktop visibility directly tracks pinned state to ensure smooth, non-overlapping layout
+  const isDesktopVisible = isPinned;
 
   const [activeSection, setActiveSectionState] = useState<string>(getInitialSection);
 
@@ -209,8 +209,12 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const pageTitle = SECTION_TITLES[activeSection] || 'Intelligent Workspace';
-    document.title = `${pageTitle} — SANKALP`;
+    if (activeSection === 'tasks' || activeSection === 'dashboard') {
+      document.title = 'SANKALP | Autonomous AI Life OS';
+    } else {
+      const pageTitle = SECTION_TITLES[activeSection] || 'Autonomous AI Life OS';
+      document.title = `${pageTitle} | SANKALP`;
+    }
   }, [activeSection]);
   const [taskViewMode, setTaskViewMode] = useState<'matrix' | 'list' | 'projects' | 'inbox'>('matrix');
   const [activePillar, setActivePillar] = useState<PillarId>("physical");
@@ -387,15 +391,6 @@ export default function App() {
         <div className="absolute bottom-[-10%] right-[-5%] w-[35rem] h-[35rem] bg-blue-500/10 dark:bg-blue-500/6 rounded-full blur-[100px] animate-pulse pointer-events-none" style={{ animationDuration: '12s', animationDelay: '2s' }} />
       </div>
 
-      {/* Left Edge Hover Trigger (Claude-style hover zone when unpinned) */}
-      {!isPinned && (
-        <div 
-          onMouseEnter={handleMouseEnter}
-          className="hidden lg:block fixed left-0 top-0 bottom-0 w-4 z-40 cursor-e-resize"
-          title="Hover to peek sidebar"
-        />
-      )}
-
       {/* SANKALP Sliding Sidebar */}
       <Sidebar 
         currentTab={activeSection}
@@ -459,7 +454,7 @@ export default function App() {
               setShowTaskModal(true);
             }}
             pageTitle={
-              activeSection === "tasks" ? "Tasks & Matrix" :
+              activeSection === "tasks" ? "Dashboard" :
               activeSection === "calendar" ? "Calendar & Schedule" :
               activeSection === "focus" ? "Flow Cockpit" :
               activeSection === "habits" ? "Habits & Routines" :
@@ -474,7 +469,7 @@ export default function App() {
               activeSection === "settings" ? "Settings" :
               activeSection === "today" ? "Executive Daily Briefing" :
               activeSection === "utils" ? "Productivity Hub" :
-              "Tasks & Matrix"
+              "Dashboard"
             }
             onSearchClick={() => setShowCommandPalette(true)}
             onMenuToggle={() => setSidebarOpen(!sidebarOpen)}
@@ -520,6 +515,7 @@ export default function App() {
                     isMobile={isMobile} 
                     onAddTaskClick={(q) => { setEditingTask(undefined); setCaptureTarget('quadrant'); setNewTaskQuadrant(q); setShowTaskModal(true); }}
                     onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }}
+                    onOpenDailyBriefing={() => setActiveSection('today')}
                     onNavigateToUtils={(utilId) => {
                       if (utilId && typeof window !== 'undefined') {
                         const url = new URL(window.location.href);

@@ -61,7 +61,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
   return (
     <Component
       onClick={onClick}
-      className={`group relative flex flex-col justify-between p-5 rounded-2xl text-left transition-all duration-300 outline-none overflow-hidden bg-white/95 dark:bg-[#141A22]/95 backdrop-blur-xl border border-slate-200/90 dark:border-white/[0.08] hover:bg-slate-50 dark:hover:bg-[#19222c] hover:border-slate-300 dark:hover:border-white/[0.2] hover:shadow-[0_12px_40px_rgba(0,0,0,0.12)] dark:hover:shadow-[0_16px_48px_rgba(0,0,0,0.6)] hover:-translate-y-0.5 shadow-sm ${className}`}
+      className={`group relative flex flex-col justify-between p-5 rounded-2xl text-left transition-all duration-300 outline-none overflow-hidden bg-white/90 dark:bg-[#111720]/90 backdrop-blur-md border border-slate-200/50 dark:border-white/[0.05] hover:bg-slate-50/90 dark:hover:bg-[#161e2a] hover:border-slate-300/60 dark:hover:border-white/[0.15] shadow-[0_4px_20px_rgba(0,0,0,0.03)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.3)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.07)] dark:hover:shadow-[0_12px_32px_rgba(0,0,0,0.5)] hover:-translate-y-0.5 ${className}`}
       style={style}
     >
       {/* Ambient Radial Accent Glow */}
