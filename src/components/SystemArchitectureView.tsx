@@ -40,7 +40,7 @@ export interface ResearchArticle {
   directQuote: string;
 }
 
-export const AVAILABLE_LETTERS = ['A', 'D', 'E', 'F', 'J', 'K', 'M', 'P', 'U'];
+export const AVAILABLE_LETTERS = ['A', 'D', 'E', 'F', 'J', 'K', 'M', 'P', 'S', 'U'];
 
 export const RESEARCH_ARTICLES: ResearchArticle[] = [
   {
@@ -69,6 +69,39 @@ export const RESEARCH_ARTICLES: ResearchArticle[] = [
     sankalpToolName: 'Deadline & Buffer Planner',
     sankalpFeatureMapping: 'Dedicated Deadline & Buffer Planner (Tool #17) with backward start-date engine, 20–30% Parkinson’s law buffer slider, and MoSCoW ≤60% capacity guardrail in Kanban Board.',
     directQuote: 'Prioritize tasks by evaluating impact, urgency, and dependencies. Combine deadline-based backward scheduling with buffer time to protect against Parkinson’s Law and complete tasks efficiently.'
+  },
+  {
+    id: 'actitime-prioritization-guide',
+    indexLetter: 'A',
+    title: '10 Ways to Prioritize Tasks When Everything Is Top Priority (+ Worksheets)',
+    authors: 'actiTIME Research & Editorial Team',
+    authorRole: 'Time Intelligence & Algorithmic Work Optimization Specialists',
+    publication: 'actiTIME Productivity & Project Management Insights',
+    date: 'April 2021',
+    category: 'Mathematical Models',
+    problemSolved: 'The "Everything is Top Priority" Paradox: Professionals jot down daily to-dos and immediately face anxiety and paralysis because every task appears equally urgent and crucial. If everything is called a priority, then nothing is a priority, producing chronic context-switching, cognitive exhaustion, and lost leverage.',
+    coreFrameworks: [
+      'Master List to Daily To-Do 5-Step Pipeline (Master Brain-Dump → Monthly/Weekly Triage → Daily Invariant Lock)',
+      'Covey/Eisenhower Urgent vs. Important & Finite Willpower Allocation Economics',
+      'Warren Buffett’s 5/25 Prioritization Strategy & "Avoid-At-All-Cost" List',
+      'ICE Scoring Model (Impact, Confidence, Ease Evaluation on a 1–10 Scale)',
+      'Leo Babauta’s Zen to Done (ZTD) MIT List (Strict 1–3 Most Important Tasks Daily Ceiling)',
+      'Action Priority Matrix (Quick Wins, Major Projects, Fill-Ins, Thankless Tasks)',
+      'Brian Tracy’s 6-Step "Eat That Frog" High-Resistance Morning Invariant',
+      'Ivy Lee Method (Strict 6-Task Ordered Execution Sequence)',
+      'Time Tracking & Empirical Calibration (Planned vs. Actual Delta Logging)'
+    ],
+    keyRulesOrFormulas: [
+      'The Prioritization Axiom: "If everything is called a priority, then nothing is." – Over-prioritization paralyzes execution.',
+      'ICE Score Formula: ICE = (Impact + Confidence + Ease) / 3 (1–10 scale). Objective project ranking when reach data is unknown.',
+      'Warren Buffett 5/25 Invariant: Choose 25 goals, circle top 5. Items 6–25 become the "Avoid-At-All-Cost" list until the top 5 succeed.',
+      'Babauta ZTD MIT Invariant: Enforce a hard ceiling of strictly 1–3 Most Important Tasks per day; execute MIT #1 first before checking notifications.',
+      'Willpower Economics: Willpower is a depleting biological currency; allocate peak morning metabolic energy exclusively to Q2/Eat The Frog tasks.'
+    ],
+    sankalpToolId: 'rice-scorer',
+    sankalpToolName: 'RICE & ICE Prioritizer',
+    sankalpFeatureMapping: 'RICE & ICE Scoring Engine (Tool #12) with dual mathematical ROI and ICE 1–10 average evaluators, TODO List (Tool #1) with Babauta 1–3 MIT daily lock & Buffett Avoid-At-All-Cost filter, and Eisenhower Matrix (Tool #6) with finite willpower allocation telemetry.',
+    directQuote: 'We’ve all been there: you begin jotting down your to-do list for the day and feel anxiety coming up because there’s no way you’ll be able to get all these things done today. When you try to prioritize items in your list and decide what to do first, you feel paralyzed because most tasks seem equally important and time-pressing. If everything is called a priority, then nothing is.'
   },
   {
     id: 'ally-heinrich-hbs',
@@ -323,6 +356,35 @@ export const RESEARCH_ARTICLES: ResearchArticle[] = [
     sankalpToolName: 'Eisenhower Matrix',
     sankalpFeatureMapping: 'Eisenhower Matrix (Tool #6) with raw Brain-Dump intake queue, Scrum/PM sprint templates, and real-time Q1 firefighting vs Q2 strategic growth telemetry.',
     directQuote: 'The Eisenhower Matrix is a game changer. It breaks the cycle of reactive firefighting and allows leaders to take back control of their time and projects.'
+  },
+  {
+    id: 'team-slack-prioritization',
+    indexLetter: 'S',
+    title: 'Best Methods for Prioritizing Tasks and Projects at Work',
+    authors: 'The Team at Slack',
+    authorRole: 'Enterprise Collaboration & Workplace Research Group',
+    publication: 'Slack Blog / Productivity & Time Management',
+    date: 'September 24, 2025',
+    category: 'Prioritization Frameworks',
+    problemSolved: 'The Monday Morning Derailment: Starting with ambitious deep work intent, only to be hijacked by incoming chat notifications and false "urgent" requests. Overtime workers report daily productivity blocked by competing, unaligned priorities rather than workload volume.',
+    coreFrameworks: [
+      '5-Step Intentional Prioritization Pipeline (Gather, Select Framework, Evaluate, Schedule with Buffer, Review Cadence)',
+      '4-Quadrant Value vs. Effort Matrix (Quick Wins, Strategic Initiatives, Nice-to-Haves, Time Sinks)',
+      '4-Step Cognitive Bias Recovery Protocol (Acknowledge, Assess Impact, Communicate Rapidly, Re-prioritize)',
+      'Multi-Tier Check-in Cadence (10-min Morning Invariant, Weekly Sync, Monthly Strategic, Quarterly Audit)',
+      'Cognitive Bias Defense (Recency Bias vs. Sunk Cost Fallacy Immunization)'
+    ],
+    keyRulesOrFormulas: [
+      'The Morning Invariant: Conduct a 10-minute priority check-in before opening inbound chat, email, or tickets.',
+      'Slack Productivity Ceiling: Workers report only ~70% of work time is productive; unaligned priorities directly drive involuntary overtime.',
+      'RICE Formulation: SCORE = (Reach × Impact × Confidence) ÷ Effort. Rank competing department initiatives objectively.',
+      'Dynamic Buffer Rule: Schedule backward from milestones with a 20% delay buffer to prevent inbound escalations from breaking focus blocks.',
+      'Recency Bias Defense: Re-rank incoming "urgent" requests against active sprint backlog value before switching context.'
+    ],
+    sankalpToolId: 'impact-effort',
+    sankalpToolName: 'Action Priority & Value vs. Effort Matrix',
+    sankalpFeatureMapping: 'Action Priority Matrix (Tool #11) with Value vs. Effort 4-quadrant scoring, Daily Command Center (Today View) morning check-in invariant, and Weekly Review retrospectives.',
+    directQuote: 'Employees who end up having to work extra hours to get things done say they feel their daily productivity is blocked because of competing priorities. Prioritization means intentionally organizing tasks based on their importance, time requirements, and deadlines so you can get more done and feel less stressed.'
   },
   {
     id: 'upwork-18-methods',

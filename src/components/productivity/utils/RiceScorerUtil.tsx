@@ -74,6 +74,10 @@ export const calculateRiceScore = (reach: number, impact: number, confidence: nu
   return Math.round(((reach * impact * confidence) / safeEffort) * 10) / 10;
 };
 
+export const calculateIceScore = (impact: number, confidence: number, ease: number): number => {
+  return Math.round(((impact + confidence + ease) / 3) * 10) / 10;
+};
+
 export const RiceScorerUtil: React.FC = () => {
   const [items, setItems] = useState<RiceItem[]>(() => {
     try {
@@ -203,9 +207,9 @@ export const RiceScorerUtil: React.FC = () => {
           </div>
           <div>
             <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <span>RICE Scoring Prioritizer</span>
+              <span>RICE &amp; ICE Scoring Prioritizer</span>
               <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
-                Formula: (R × I × C) / E
+                Formula: (R × I × C) / E | (I + C + E) / 3
               </span>
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -382,11 +386,17 @@ export const RiceScorerUtil: React.FC = () => {
           <div className="space-y-3">
             <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider font-mono">
               <Sparkles size={14} className="text-indigo-400" />
-              <span>The RICE Framework</span>
+              <span>RICE & ICE Frameworks</span>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
-              Popularized by Intercom and validated by modern product operations. Solves the <em>&ldquo;everything is urgent&rdquo;</em> fallacy by requiring four explicit objective inputs before prioritizing.
+              Popularized by Intercom and validated by <strong>actiTIME Research</strong>. Solves the <em>&ldquo;everything is top priority&rdquo;</em> paradox through quantitative ROI and ease calibration.
             </p>
+
+            <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.06] text-[11px] font-mono space-y-1">
+              <div className="text-indigo-400 font-bold">RICE = (Reach × Impact × Confidence) ÷ Effort</div>
+              <div className="text-cyan-400 font-bold">ICE = (Impact + Confidence + Ease) ÷ 3</div>
+              <div className="text-slate-400 text-[10px]">Axiom: &ldquo;If everything is a priority, nothing is.&rdquo;</div>
+            </div>
 
             <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-white/[0.04]">
               <div className="text-[11px] text-slate-300 flex items-center justify-between">

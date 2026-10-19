@@ -273,20 +273,23 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(result2.isOverloaded).toBe(false);
   });
 
-  it('validates the A-Z Empirical Literature & Articles Archive (11 foundational articles)', async () => {
+  it('validates the A-Z Empirical Literature & Articles Archive (13 foundational articles)', async () => {
     const { RESEARCH_ARTICLES, AVAILABLE_LETTERS } = await import('../components/SystemArchitectureView');
 
-    expect(RESEARCH_ARTICLES.length).toBe(11);
+    expect(RESEARCH_ARTICLES.length).toBe(13);
     expect(AVAILABLE_LETTERS).toContain('A');
     expect(AVAILABLE_LETTERS).toContain('K');
+    expect(AVAILABLE_LETTERS).toContain('S');
     expect(AVAILABLE_LETTERS).toContain('U');
 
     // Verify key authors and publications
     const authorsList = RESEARCH_ARTICLES.map(a => a.authors);
     expect(authorsList.some(a => a.includes('Abdul Majid'))).toBe(true);
+    expect(authorsList.some(a => a.includes('actiTIME'))).toBe(true);
     expect(authorsList.some(a => a.includes('Joseph Fuller') || a.includes('Ally Heinrich'))).toBe(true);
     expect(authorsList.some(a => a.includes('Franchesca Tan'))).toBe(true);
     expect(authorsList.some(a => a.includes('Kamalnath Ravi'))).toBe(true);
+    expect(authorsList.some(a => a.includes('Slack'))).toBe(true);
     expect(authorsList.some(a => a.includes('ProofHub'))).toBe(true);
     expect(authorsList.some(a => a.includes('Upwork'))).toBe(true);
     expect(authorsList.some(a => a.includes('Muhammad Suhail'))).toBe(true);
@@ -303,6 +306,15 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
       expect(art.sankalpFeatureMapping).toBeTruthy();
       expect(art.problemSolved).toBeTruthy();
     });
+  });
+
+  it('validates actiTIME ICE scoring formula (Impact + Confidence + Ease) / 3', async () => {
+    const { calculateIceScore } = await import('../components/productivity/utils/RiceScorerUtil');
+
+    // Test exact scoring
+    expect(calculateIceScore(8, 7, 9)).toBe(8); // (8 + 7 + 9) / 3 = 24 / 3 = 8
+    expect(calculateIceScore(10, 8, 6)).toBe(8); // (10 + 8 + 6) / 3 = 24 / 3 = 8
+    expect(calculateIceScore(9, 9, 8)).toBe(8.7); // 26 / 3 = 8.666... -> 8.7
   });
 
   it('validates Circadian Biological Prime Time curves and DEVOT daily schedule templates', async () => {
