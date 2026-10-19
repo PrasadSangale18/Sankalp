@@ -280,6 +280,37 @@ export const RESEARCH_ARTICLES: ResearchArticle[] = [
     directQuote: 'Being productive at work isn’t about staying busy—it’s about staying focused on what matters most. With endless tasks and meetings, prioritization is the difference between progress and burnout.'
   },
   {
+    id: 'jacob-daily-checklist',
+    indexLetter: 'J',
+    title: 'How to Prioritize Tasks on a Daily Checklist: 12 Proven Methods for 2025',
+    authors: 'Jacob & Daily Checklist™ Editorial Team',
+    authorRole: 'Daily Task Architecture & Executive Function Specialist',
+    publication: 'Daily Checklist™ Time Management & Productivity Systems',
+    date: 'July 3, 2025',
+    category: 'Prioritization Frameworks',
+    problemSolved: 'The 55-Minute Prioritization Deficit & Daily Checklist Paralysis: The average person wastes approximately 55 minutes every day simply deciding what to tackle next. Unstructured to-do lists trigger cognitive overload, emotional avoidance, and the multitasking myth (which degrades productivity by up to 40% according to APA empirical research), creating chronic checklist anxiety and unfinished backlogs.',
+    coreFrameworks: [
+      'The 12-Method Daily Prioritization Taxonomy (Eisenhower Matrix, ABCDE Method, MoSCoW, Eat the Frog, Time Blocking & Batching, Pareto 80/20, Ivy Lee 6-Task Sequence, Kanban Board Flow, Value vs. Effort Matrix, 2-Minute Rule, Now-Next-Later Triad, Energy-First Method)',
+      'The 5-Step Foundation Checklist Pipeline (Unfiltered Brain Dump → Granular Deconstruction → Parameter Enrichment [duration/deadline/dependency] → Context & Energy Categorization → Medium Selection)',
+      'The 55-Minute Reclaimed Productive Time Invariant (Eliminating daily decision latency restores up to 25% output per HBR study)',
+      'APA Multitasking Cognitive Penalty (Multitasking imposes an empirical ~40% throughput loss; single-tasking invariant)',
+      'The Energy-First Circadian Alignment (Routing demanding cognitive labor to mid-morning peak hours and routine admin to low-energy troughs)',
+      'Strict 3–5 High-Impact Daily MIT Constraint (Preventing checklist overwhelm by capping core deliverables)',
+      'The Micro-Win Dopamine Reinforcement Loop (Celebrating incremental checkoffs and applying the 2-Minute Rule to build execution momentum)'
+    ],
+    keyRulesOrFormulas: [
+      '55-Minute Decision Deficit Axiom: Structured daily checklist prioritization reclaims ~55 minutes wasted on daily decision fatigue, yielding up to a 25% boost in effective throughput (HBR).',
+      'APA Multitasking Friction Invariant: Multitasking reduces cognitive throughput by up to 40%; enforce strict single-task focus on one prioritized item until completion.',
+      'The 3–5 Daily Task Invariant: Constrain daily commitments to strictly 3–5 high-impact tasks; anything beyond 5 degrades execution quality and induces executive paralysis.',
+      'Energy-First Circadian Rule: Match task cognitive weight to biological energy levels — schedule heavy analytical deep work for mid-morning peak hours and administrative maintenance for post-lunch valleys.',
+      'The Two-Minute Momentum Rule: If a newly emergent or backlog task requires ≤ 2 minutes, execute immediately to prevent cognitive queue pollution and ignite dopamine momentum.'
+    ],
+    sankalpToolId: 'todo-list',
+    sankalpToolName: 'TODO List & Daily Checklist Engine',
+    sankalpFeatureMapping: 'TODO List (Tool #1) with 3–5 MIT daily cap and Two-Minute Rule fast-path, Daily Planner (Tool #4) with Energy-First circadian scheduling, and TodayView morning checklist triage.',
+    directQuote: 'Ever stared at your daily to-do list and felt like you were drowning in tasks? You’re not alone. The average person spends nearly an hour every day just deciding what to tackle next—time that could be better spent actually getting things done. Studies show multitasking reduces productivity by up to 40%. Focus on one prioritized task at a time.'
+  },
+  {
     id: 'john-cook-smallbiz',
     indexLetter: 'J',
     title: '7 Essential Tips for Prioritizing Tasks and Time Management',

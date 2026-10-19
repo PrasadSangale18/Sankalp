@@ -103,6 +103,39 @@ export const calculateTimeMultiplierImpact = (
   };
 };
 
+export interface DailyChecklistCapacity {
+  highImpactCount: number;
+  isOverloaded: boolean;
+  decisionTimeSavedMinutes: number;
+  multitaskingLossMitigatedPercent: number;
+  recommendation: string;
+}
+
+export const evaluateDailyChecklistCapacity = (
+  highImpactCount: number,
+  isPrioritized: boolean = true,
+  isSingleTasking: boolean = true
+): DailyChecklistCapacity => {
+  const isOverloaded = highImpactCount > 5;
+  const decisionTimeSavedMinutes = isPrioritized ? 55 : 0;
+  const multitaskingLossMitigatedPercent = isSingleTasking ? 40 : 0;
+
+  let recommendation = 'Optimal daily checklist volume (3–5 high-impact tasks). Peak cognitive execution enabled.';
+  if (highImpactCount < 3) {
+    recommendation = 'Checklist under capacity (< 3 high-impact tasks). Consider promoting strategic initiatives.';
+  } else if (isOverloaded) {
+    recommendation = `Checklist overloaded (${highImpactCount} tasks). Daily Checklist™ mandates capping high-impact tasks at ≤ 5 to prevent executive fatigue.`;
+  }
+
+  return {
+    highImpactCount,
+    isOverloaded,
+    decisionTimeSavedMinutes,
+    multitaskingLossMitigatedPercent,
+    recommendation
+  };
+};
+
 const STORAGE_KEY = 'sankalp_util_simple_todo';
 
 export const TodoListUtil: React.FC = () => {

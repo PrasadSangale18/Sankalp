@@ -273,12 +273,13 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(result2.isOverloaded).toBe(false);
   });
 
-  it('validates the A-Z Empirical Literature & Articles Archive (17 foundational articles)', async () => {
+  it('validates the A-Z Empirical Literature & Articles Archive (18 foundational articles)', async () => {
     const { RESEARCH_ARTICLES, AVAILABLE_LETTERS } = await import('../components/SystemArchitectureView');
 
-    expect(RESEARCH_ARTICLES.length).toBe(17);
+    expect(RESEARCH_ARTICLES.length).toBe(18);
     expect(AVAILABLE_LETTERS).toContain('A');
     expect(AVAILABLE_LETTERS).toContain('C');
+    expect(AVAILABLE_LETTERS).toContain('J');
     expect(AVAILABLE_LETTERS).toContain('K');
     expect(AVAILABLE_LETTERS).toContain('L');
     expect(AVAILABLE_LETTERS).toContain('S');
@@ -293,6 +294,7 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(authorsList.some(a => a.includes('Joseph Fuller') || a.includes('Ally Heinrich'))).toBe(true);
     expect(authorsList.some(a => a.includes('CFI') || a.includes('Corporate Finance Institute'))).toBe(true);
     expect(authorsList.some(a => a.includes('Franchesca Tan'))).toBe(true);
+    expect(authorsList.some(a => a.includes('Jacob') || a.includes('Daily Checklist'))).toBe(true);
     expect(authorsList.some(a => a.includes('Kamalnath Ravi'))).toBe(true);
     expect(authorsList.some(a => a.includes('Lindsay Kelly'))).toBe(true);
     expect(authorsList.some(a => a.includes('Slack'))).toBe(true);
@@ -313,6 +315,30 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
       expect(art.sankalpFeatureMapping).toBeTruthy();
       expect(art.problemSolved).toBeTruthy();
     });
+  });
+
+  it('validates Jacob & Daily Checklist 3-5 MIT capacity and 55-minute reclaimed decision time', async () => {
+    const { evaluateDailyChecklistCapacity } = await import('../components/productivity/utils/TodoListUtil');
+
+    // Case 1: Optimal 4 high-impact tasks with single-tasking and prioritization
+    const optimal = evaluateDailyChecklistCapacity(4, true, true);
+    expect(optimal.highImpactCount).toBe(4);
+    expect(optimal.isOverloaded).toBe(false);
+    expect(optimal.decisionTimeSavedMinutes).toBe(55);
+    expect(optimal.multitaskingLossMitigatedPercent).toBe(40);
+    expect(optimal.recommendation).toContain('Optimal daily checklist volume');
+
+    // Case 2: Overloaded checklist (7 high-impact tasks)
+    const overloaded = evaluateDailyChecklistCapacity(7, true, true);
+    expect(overloaded.isOverloaded).toBe(true);
+    expect(overloaded.recommendation).toContain('Checklist overloaded');
+
+    // Case 3: Under capacity (2 tasks) without prioritization
+    const under = evaluateDailyChecklistCapacity(2, false, false);
+    expect(under.isOverloaded).toBe(false);
+    expect(under.decisionTimeSavedMinutes).toBe(0);
+    expect(under.multitaskingLossMitigatedPercent).toBe(0);
+    expect(under.recommendation).toContain('Checklist under capacity');
   });
 
   it('validates Tasin Ahmed & Onethread Time Multiplier calculations and cognitive relief', async () => {
