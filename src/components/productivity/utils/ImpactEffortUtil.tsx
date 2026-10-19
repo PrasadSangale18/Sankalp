@@ -99,6 +99,47 @@ export const evaluateCognitiveLoad = (
   };
 };
 
+export type TenKWorkTier = '10' | '100' | '1000' | '10000';
+
+export interface TenKWorkAnalysis {
+  tierHours: Record<TenKWorkTier, number>;
+  totalHours: number;
+  totalLeverageValue: number;
+  effectiveHourlyRate: number;
+  highLeveragePercentage: number;
+  recommendation: string;
+}
+
+export const calculateTenKWorkLeverage = (
+  tierHours: { '10'?: number; '100'?: number; '1000'?: number; '10000'?: number }
+): TenKWorkAnalysis => {
+  const h10 = tierHours['10'] || 0;
+  const h100 = tierHours['100'] || 0;
+  const h1000 = tierHours['1000'] || 0;
+  const h10000 = tierHours['10000'] || 0;
+
+  const totalHours = Math.max(0.1, h10 + h100 + h1000 + h10000);
+  const totalLeverageValue = (h10 * 10) + (h100 * 100) + (h1000 * 1000) + (h10000 * 10000);
+  const effectiveHourlyRate = Math.round((totalLeverageValue / totalHours) * 10) / 10;
+  const highLeveragePercentage = Math.round(((h1000 + h10000) / totalHours) * 100);
+
+  let recommendation = 'High strategic leverage! Over 50% of your time is dedicated to compounding systems and $10K multipliers.';
+  if (highLeveragePercentage < 20) {
+    recommendation = 'Operational trap: Under 20% of effort is spent on $1K/$10K work. Automate $100 tasks and ruthlessly delegate $10 chores.';
+  } else if (highLeveragePercentage < 50) {
+    recommendation = 'Moderate leverage. Carve out a daily 90-minute morning focus window dedicated strictly to $10K systems or SOPs.';
+  }
+
+  return {
+    tierHours: { '10': h10, '100': h100, '1000': h1000, '10000': h10000 },
+    totalHours,
+    totalLeverageValue,
+    effectiveHourlyRate,
+    highLeveragePercentage,
+    recommendation
+  };
+};
+
 export const QUADRANT_CONFIG: Record<QuadrantType, {
   label: string;
   tagline: string;

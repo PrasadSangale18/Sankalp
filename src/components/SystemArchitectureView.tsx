@@ -194,6 +194,38 @@ export const RESEARCH_ARTICLES: ResearchArticle[] = [
     directQuote: 'Time management is the process of planning and controlling how much time to spend on specific activities. Good time management enables an individual to complete more in a shorter period of time, lowers stress, and leads to career success. If clients cannot rely on you to get something done on time, they will likely take their business elsewhere.'
   },
   {
+    id: 'dan-silvestre-prioritization',
+    indexLetter: 'D',
+    title: 'How to Prioritize Tasks: 7 Powerful Frameworks for Prioritization',
+    authors: 'Dan Silvestre',
+    authorRole: 'Executive Productivity Coach & High-Leverage Systems Architect',
+    publication: 'Dan Silvestre Executive Insights & Time Architecture',
+    date: '2025 / 2026',
+    category: 'Executive Strategy',
+    problemSolved: 'The Manager’s Reactive Tug-of-War & Priority Vacuum: Professionals and managers work with fragmented direction, spending workdays reacting to colleagues’ emergent requests while their personal strategic to-do list spirals. Without a centralized master intake repository and high-leverage sorting filters, they feel pulled in a million directions.',
+    coreFrameworks: [
+      'The Centralized Master Task List Brain Dump Protocol',
+      'The $10K Work Framework ($10 Operational Chores, $100 Automatable Work, $1,000 High-Leverage Skills, $10,000 Exponential Systems & SOPs)',
+      'The Eisenhower Matrix Morning Decision Ritual',
+      'The MoSCoW Method Across Macro (Weekly/Sprint) and Micro (Daily) Scopes',
+      'The ABCDE Method with Secondary Integer Granularity (A1, A2, A3 Execution Sequencing)',
+      'Pareto 80/20 Goal Scoring (Binary alignment check + 1–10 impact scoring to isolate Top 3 needle-movers)',
+      'The 1-3-5 Technique with Explicit Duration Boundaries (1 Big [3–4h], 3 Medium [1–2h], 5 Small [<30m])',
+      'MIT with Parkinson’s Law Artificial Deadline Windowing (e.g., complete MITs before 11:00 AM)'
+    ],
+    keyRulesOrFormulas: [
+      'Steve Jobs Axiom: "I’m actually as proud of the things we haven’t done as the things I have done."',
+      '$10K Leverage Formula: Leverage Factor = ($10K Hours / Total Work Hours). Carve out dedicated daily calendar blocks exclusively for $10K systemic multipliers and SOP creation.',
+      '1-3-5 Duration Boundaries: Big Task = 3–4 hours; Medium Tasks = 1–2 hours each; Small Tasks = <30 minutes each. Total daily commitment must balance within available capacity.',
+      'Pareto Goal Filter: If an item does not directly advance a quarterly milestone, it cannot be rated in the Top 3 deep work focus queue.',
+      'MIT Parkinson’s Deadline Rule: Set an aggressive artificial morning deadline (e.g. 11:00 AM) to conquer MITs before interruptions can derail the day.'
+    ],
+    sankalpToolId: 'impact-effort',
+    sankalpToolName: 'Action Priority Matrix & $10K Work Engine',
+    sankalpFeatureMapping: 'Action Priority Matrix (Tool #11) with $10K leverage tiering and leverage ratio analytics, TODO List (Tool #1) with ABCDE secondary numbering (A1/A2/A3) and 1-3-5 duration bounds, and Focus Timer (Tool #8) with Parkinson’s 11:00 AM deadline windowing.',
+    directQuote: 'Think of the successful people you know or admire. Do you know the one thing they do better than anyone else? They prioritize their tasks better. “I’m actually as proud of the things we haven’t done as the things I have done.” — Steve Jobs. Prioritizing well is the common thread behind successful people.'
+  },
+  {
     id: 'devot-iva-p',
     indexLetter: 'D',
     title: 'Effective Time Management and Prioritization: 10 Strategies to Prioritize Tasks and Complete Your To-do List',

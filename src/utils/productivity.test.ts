@@ -273,12 +273,13 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(result2.isOverloaded).toBe(false);
   });
 
-  it('validates the A-Z Empirical Literature & Articles Archive (22 foundational articles)', async () => {
+  it('validates the A-Z Empirical Literature & Articles Archive (23 foundational articles)', async () => {
     const { RESEARCH_ARTICLES, AVAILABLE_LETTERS } = await import('../components/SystemArchitectureView');
 
-    expect(RESEARCH_ARTICLES.length).toBe(22);
+    expect(RESEARCH_ARTICLES.length).toBe(23);
     expect(AVAILABLE_LETTERS).toContain('A');
     expect(AVAILABLE_LETTERS).toContain('C');
+    expect(AVAILABLE_LETTERS).toContain('D');
     expect(AVAILABLE_LETTERS).toContain('J');
     expect(AVAILABLE_LETTERS).toContain('K');
     expect(AVAILABLE_LETTERS).toContain('L');
@@ -296,6 +297,7 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(authorsList.some(a => a.includes('Akiflow') || a.includes('Francesco'))).toBe(true);
     expect(authorsList.some(a => a.includes('Joseph Fuller') || a.includes('Ally Heinrich'))).toBe(true);
     expect(authorsList.some(a => a.includes('CFI') || a.includes('Corporate Finance Institute'))).toBe(true);
+    expect(authorsList.some(a => a.includes('Dan Silvestre'))).toBe(true);
     expect(authorsList.some(a => a.includes('Franchesca Tan'))).toBe(true);
     expect(authorsList.some(a => a.includes('Jacob') || a.includes('Daily Checklist'))).toBe(true);
     expect(authorsList.some(a => a.includes('Jeremy Jarvis') || a.includes('Mind Clarity'))).toBe(true);
@@ -322,6 +324,35 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
       expect(art.sankalpFeatureMapping).toBeTruthy();
       expect(art.problemSolved).toBeTruthy();
     });
+  });
+
+  it('validates Dan Silvestre $10K work leverage formula and high-leverage tier analysis', async () => {
+    const { calculateTenKWorkLeverage } = await import('../components/productivity/utils/ImpactEffortUtil');
+
+    // Case 1: High leverage executive schedule (2h on $10k systems, 2h on $1k skills, 2h on $100, 2h on $10)
+    // Total hours = 8. Leverage Value = (2*10) + (2*100) + (2*1000) + (2*10000) = 20 + 200 + 2000 + 20000 = 22220
+    // Rate = 22220 / 8 = 2777.5. High leverage % = (4 / 8) * 100 = 50%
+    const executive = calculateTenKWorkLeverage({
+      '10': 2,
+      '100': 2,
+      '1000': 2,
+      '10000': 2
+    });
+
+    expect(executive.totalHours).toBe(8);
+    expect(executive.totalLeverageValue).toBe(22220);
+    expect(executive.effectiveHourlyRate).toBe(2777.5);
+    expect(executive.highLeveragePercentage).toBe(50);
+    expect(executive.recommendation).toContain('High strategic leverage');
+
+    // Case 2: Low-leverage operational trap (6h on $10 emails, 2h on $100 administrative tasks)
+    const trapped = calculateTenKWorkLeverage({
+      '10': 6,
+      '100': 2
+    });
+
+    expect(trapped.highLeveragePercentage).toBe(0);
+    expect(trapped.recommendation).toContain('Operational trap');
   });
 
   it('validates Jeremy Jarvis & Mind Clarity cognitive load diagnosis and prefrontal fatigue risk', async () => {
