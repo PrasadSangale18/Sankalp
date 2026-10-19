@@ -89,6 +89,48 @@ export const QUADRANT_CONFIG: Record<QuadrantType, {
   }
 };
 
+export type KamalnathActionLevel = 'critical' | 'high' | 'medium' | 'low';
+
+export const KAMALNATH_ACTION_LEVELS: Record<KamalnathActionLevel, {
+  label: string;
+  action: string;
+  meaning: string;
+  badgeClass: string;
+}> = {
+  critical: {
+    label: 'Critical',
+    action: 'Do Immediately',
+    meaning: 'Business stops without it',
+    badgeClass: 'bg-rose-500/10 text-rose-400 border-rose-500/30'
+  },
+  high: {
+    label: 'High',
+    action: 'Schedule Today',
+    meaning: 'Important with upcoming deadline',
+    badgeClass: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30'
+  },
+  medium: {
+    label: 'Medium',
+    action: 'Plan This Week',
+    meaning: 'Valuable but not urgent',
+    badgeClass: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/30'
+  },
+  low: {
+    label: 'Low',
+    action: 'Complete Later',
+    meaning: 'Nice to have / Eliminate',
+    badgeClass: 'bg-slate-500/10 text-slate-400 border-slate-500/30'
+  }
+};
+
+export const getKamalnathActionLevel = (impact: number, effort: number): KamalnathActionLevel => {
+  const quadrant = classifyQuadrant(impact, effort);
+  if (quadrant === 'quick-wins') return 'critical';
+  if (quadrant === 'major-projects') return 'high';
+  if (quadrant === 'fill-ins') return 'medium';
+  return 'low';
+};
+
 const DEFAULT_ITEMS: ImpactEffortItem[] = [
   {
     id: 'ie-1',
@@ -293,7 +335,7 @@ export const ImpactEffortUtil: React.FC = () => {
                 </span>
               </h1>
               <p className="text-xs sm:text-sm text-slate-400 max-w-2xl mt-0.5">
-                ProofHub & HBS Manager Decision Model: Plot tasks on Impact vs. Effort to instantly reveal Quick Wins, schedule Major Projects, batch Fill-Ins, and eliminate Time Wasters.
+                ProofHub, HBS & Kamalnath 2026 Enterprise Model: Plot tasks on Impact vs. Effort to instantly reveal Quick Wins (Critical/Do Now), schedule Major Projects (High), batch Fill-Ins (Medium), and eliminate Time Wasters (Low).
               </p>
             </div>
           </div>
@@ -350,10 +392,13 @@ export const ImpactEffortUtil: React.FC = () => {
               Score & Slot New Task
             </span>
           </div>
-          <div className="flex items-center gap-2 font-mono text-[11px]">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
             <span className="text-slate-400">Classifies as:</span>
             <span className={`px-2 py-0.5 rounded font-bold border ${QUADRANT_CONFIG[previewQuadrant].badgeClass}`}>
               {QUADRANT_CONFIG[previewQuadrant].label} ({previewLeverage}x Leverage)
+            </span>
+            <span className={`px-2 py-0.5 rounded font-bold border ${KAMALNATH_ACTION_LEVELS[getKamalnathActionLevel(impact, effort)].badgeClass}`}>
+              {KAMALNATH_ACTION_LEVELS[getKamalnathActionLevel(impact, effort)].label} • {KAMALNATH_ACTION_LEVELS[getKamalnathActionLevel(impact, effort)].action}
             </span>
           </div>
         </div>
@@ -587,9 +632,19 @@ export const ImpactEffortUtil: React.FC = () => {
                             </div>
 
                             <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/[0.04] text-[10px] font-mono">
-                              <span className="text-slate-500">
-                                {item.category}
-                              </span>
+                              <div className="flex items-center gap-1.5 flex-wrap">
+                                <span className="text-slate-500">
+                                  {item.category}
+                                </span>
+                                {(() => {
+                                  const kamal = KAMALNATH_ACTION_LEVELS[getKamalnathActionLevel(item.impact, item.effort)];
+                                  return (
+                                    <span className={`px-1.5 py-0.5 rounded text-[9px] font-bold border ${kamal.badgeClass}`}>
+                                      {kamal.label}: {kamal.action}
+                                    </span>
+                                  );
+                                })()}
+                              </div>
 
                               <div className="flex items-center gap-2">
                                 <span className="text-indigo-400 font-bold">
@@ -682,7 +737,16 @@ export const ImpactEffortUtil: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3 shrink-0 self-end sm:self-center">
+                  <div className="flex items-center gap-2 sm:gap-3 shrink-0 self-end sm:self-center flex-wrap">
+                    {(() => {
+                      const kamal = KAMALNATH_ACTION_LEVELS[getKamalnathActionLevel(item.impact, item.effort)];
+                      return (
+                        <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${kamal.badgeClass}`}>
+                          {kamal.label} • {kamal.action}
+                        </span>
+                      );
+                    })()}
+
                     <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${conf.badgeClass}`}>
                       {conf.label}
                     </span>

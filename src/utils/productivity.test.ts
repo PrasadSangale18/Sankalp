@@ -273,11 +273,12 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(result2.isOverloaded).toBe(false);
   });
 
-  it('validates the A-Z Empirical Literature & Articles Archive (10 foundational articles)', async () => {
+  it('validates the A-Z Empirical Literature & Articles Archive (11 foundational articles)', async () => {
     const { RESEARCH_ARTICLES, AVAILABLE_LETTERS } = await import('../components/SystemArchitectureView');
 
-    expect(RESEARCH_ARTICLES.length).toBe(10);
+    expect(RESEARCH_ARTICLES.length).toBe(11);
     expect(AVAILABLE_LETTERS).toContain('A');
+    expect(AVAILABLE_LETTERS).toContain('K');
     expect(AVAILABLE_LETTERS).toContain('U');
 
     // Verify key authors and publications
@@ -285,6 +286,7 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(authorsList.some(a => a.includes('Abdul Majid'))).toBe(true);
     expect(authorsList.some(a => a.includes('Joseph Fuller') || a.includes('Ally Heinrich'))).toBe(true);
     expect(authorsList.some(a => a.includes('Franchesca Tan'))).toBe(true);
+    expect(authorsList.some(a => a.includes('Kamalnath Ravi'))).toBe(true);
     expect(authorsList.some(a => a.includes('ProofHub'))).toBe(true);
     expect(authorsList.some(a => a.includes('Upwork'))).toBe(true);
     expect(authorsList.some(a => a.includes('Muhammad Suhail'))).toBe(true);
@@ -361,5 +363,26 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     const flowtime = DEVOT_FOCUS_BOOSTERS.find(b => b.id === 'flowtime');
     expect(flowtime).toBeDefined();
     expect(flowtime?.isFlowtime).toBe(true);
+  });
+
+  it('validates Kamalnath Ravi 2026 4-Tier Operational Action Levels and classification', async () => {
+    const { getKamalnathActionLevel, KAMALNATH_ACTION_LEVELS } = await import('../components/productivity/utils/ImpactEffortUtil');
+
+    expect(KAMALNATH_ACTION_LEVELS.critical.action).toBe('Do Immediately');
+    expect(KAMALNATH_ACTION_LEVELS.high.action).toBe('Schedule Today');
+    expect(KAMALNATH_ACTION_LEVELS.medium.action).toBe('Plan This Week');
+    expect(KAMALNATH_ACTION_LEVELS.low.action).toBe('Complete Later');
+
+    // Quick Wins (Impact >= 6, Effort < 6) -> Critical (Do Immediately)
+    expect(getKamalnathActionLevel(9, 2)).toBe('critical');
+
+    // Major Projects (Impact >= 6, Effort >= 6) -> High (Schedule Today)
+    expect(getKamalnathActionLevel(8, 8)).toBe('high');
+
+    // Fill-Ins (Impact < 6, Effort < 6) -> Medium (Plan This Week)
+    expect(getKamalnathActionLevel(3, 2)).toBe('medium');
+
+    // Time Wasters (Impact < 6, Effort >= 6) -> Low (Complete Later / Eliminate)
+    expect(getKamalnathActionLevel(2, 8)).toBe('low');
   });
 });

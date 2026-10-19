@@ -40,7 +40,7 @@ export interface ResearchArticle {
   directQuote: string;
 }
 
-export const AVAILABLE_LETTERS = ['A', 'D', 'E', 'F', 'J', 'M', 'P', 'U'];
+export const AVAILABLE_LETTERS = ['A', 'D', 'E', 'F', 'J', 'K', 'M', 'P', 'U'];
 
 export const RESEARCH_ARTICLES: ResearchArticle[] = [
   {
@@ -208,6 +208,35 @@ export const RESEARCH_ARTICLES: ResearchArticle[] = [
     sankalpToolName: 'Goal Tracker',
     sankalpFeatureMapping: 'Goal Tracker (Tool #7) for SMART horizon milestones, Focus Timer (Tool #8) for distraction-free MIT execution, and Daily Journal (Tool #9) for evening retrospectives.',
     directQuote: 'Identify your Most Important Tasks (MITs) first thing. If you achieve nothing else today, completing those 2 or 3 tasks ensures the day was a measurable success.'
+  },
+  {
+    id: 'kamalnath-ravi-apps365',
+    indexLetter: 'K',
+    title: 'How to Prioritize Tasks Like a Pro and Save Time in 2026',
+    authors: 'Kamalnath Ravi',
+    authorRole: 'Enterprise Project Governance & Productivity Architect',
+    publication: 'Apps365 / Task 365 Enterprise Insights',
+    date: 'July 30, 2026',
+    category: 'Executive Strategy',
+    problemSolved: 'Enterprise fragmented work in 2026: Hybrid and AI-augmented teams start with good intentions but get trapped in reactive communication loops (Teams/emails/meetings), leaving high-impact business deliverables neglected and burning out top performers.',
+    coreFrameworks: [
+      'The 7-Step Pro Prioritization Pipeline (Capture → OKR Align → Urgency/Importance → Effort → Dependency → 4-Tier Assign → Cadence Review)',
+      '4-Tier Operational Action Matrix (Critical: Do Immediately, High: Schedule Today, Medium: Plan This Week, Low: Complete Later)',
+      'Dependency Chain Protection (Requirements → Design → Dev → QA → Release)',
+      'Role-Specific Governance (Team Leader workload balance, PM critical path, Dept Head OKR alignment)',
+      'Value vs. Effort Matrix (Quick Wins, Strategic Projects, Fill-Ins, Time Sinks)',
+      'The 6 Enterprise Anti-Patterns (Treating all as urgent, vanity to-dos, stale priorities, scattered tools, top-performer burnout, unmapped dependencies)'
+    ],
+    keyRulesOrFormulas: [
+      'Rule of Criticality: Work is only labeled "Critical" if business operations halt without it; never dilute Critical priority with mere urgency.',
+      'Dependency Invariant: Upstream dependencies (Requirements → Design → Dev → QA) strictly gate downstream execution; never schedule execution before dependencies clear.',
+      'Top-Performer Workload Cap: Monitor and balance assignments across the team to prevent overloading reliable high-performers and triggering burnout.',
+      'Triple Cadence Alignment: Daily operational triage, weekly sprint planning, and quarterly OKR milestone alignment.'
+    ],
+    sankalpToolId: 'impact-effort',
+    sankalpToolName: 'Action Priority Matrix',
+    sankalpFeatureMapping: 'Action Priority Matrix (Tool #11) with Value vs Effort leverage rankings, TODO List (Tool #1) 4-tier priority levels (Critical, High, Medium, Low), and Deadline & Buffer Planner (Tool #17) for dependency chains.',
+    directQuote: 'In 2026, productivity is not measured by how busy your team looks. It is measured by how effectively they focus on the work that creates the greatest value. The challenge is not effort—it is clarity of priorities.'
   },
   {
     id: 'muhammad-suhail-hr',
@@ -627,7 +656,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
         {[
           { id: 'overview', label: 'Overview & Mission', icon: Fingerprint },
           { id: 'problems', label: 'Problems Solved (5)', icon: AlertTriangle },
-          { id: 'articles', label: 'A–Z Research Articles (10)', icon: BookOpen },
+          { id: 'articles', label: `A–Z Research Articles (${RESEARCH_ARTICLES.length})`, icon: BookOpen },
           { id: 'layers', label: '5-Layer Tech Stack', icon: Layers },
           { id: 'data-flow', label: 'Data Flow Pipeline', icon: Workflow },
           { id: 'telemetry', label: 'Live Telemetry & Diagnostics', icon: Activity }
@@ -717,7 +746,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
                 >
                   <BookOpen size={13} />
-                  <span>Explore A–Z Articles Archive (10)</span>
+                  <span>Explore A–Z Articles Archive ({RESEARCH_ARTICLES.length})</span>
                   <ChevronRight size={13} />
                 </button>
                 <button
@@ -841,7 +870,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
               <div className="flex items-center gap-2 sm:gap-4 shrink-0">
                 <div className="px-3 py-2 rounded-2xl bg-[#141A22] border border-[#414441] text-center">
                   <span className="text-[10px] font-mono text-slate-400 uppercase block">Articles</span>
-                  <span className="text-base font-bold text-white font-mono">10</span>
+                  <span className="text-base font-bold text-white font-mono">{RESEARCH_ARTICLES.length}</span>
                 </div>
                 <div className="px-3 py-2 rounded-2xl bg-[#141A22] border border-[#414441] text-center">
                   <span className="text-[10px] font-mono text-slate-400 uppercase block">Frameworks</span>
