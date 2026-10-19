@@ -840,4 +840,31 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(overBudget.utilizationPercent).toBe(110);
     expect(overBudget.recommendation).toContain('Over-budget alert');
   });
+
+  it('validates The Management Center (TMC) Big Rocks in the Jar and Good Enough mode workload capacity', async () => {
+    const { evaluateTmcWorkloadCapacity } = await import('../components/productivity/utils/EisenhowerUtil');
+
+    // 1. Clean allocation: 4h Big Rocks, 2h Pebbles, 8h day -> 1.2h buffer, 6h total < 6.8h capacity -> Not overfilled
+    const optimal = evaluateTmcWorkloadCapacity([2, 2], [1, 1], 8, 0);
+    expect(optimal.bigRockHours).toBe(4);
+    expect(optimal.pebbleHours).toBe(2);
+    expect(optimal.bufferHours).toBe(1.2);
+    expect(optimal.totalCommittedHours).toBe(6);
+    expect(optimal.isJarOverfilled).toBe(false);
+    expect(optimal.recommendations[0]).toContain('Optimal Big Rocks allocation');
+
+    // 2. Overfilled jar: 5h Big Rocks, 3h Pebbles -> 8h total > 6.8h capacity -> Jar overfilled
+    const overfilled = evaluateTmcWorkloadCapacity([3, 2], [1.5, 1.5], 8, 0);
+    expect(overfilled.bigRockHours).toBe(5);
+    expect(overfilled.pebbleHours).toBe(3);
+    expect(overfilled.totalCommittedHours).toBe(8);
+    expect(overfilled.isJarOverfilled).toBe(true);
+    expect(overfilled.recommendations[0]).toContain('Jar overfilled');
+
+    // 3. Applying "Good Enough" mode to 2 tasks saves 1.0h, bringing committed down to 7h
+    const relieved = evaluateTmcWorkloadCapacity([3, 2], [1.5, 1.5], 8, 2);
+    expect(relieved.goodEnoughHoursSaved).toBe(1);
+    expect(relieved.pebbleHours).toBe(2);
+    expect(relieved.totalCommittedHours).toBe(7);
+  });
 });

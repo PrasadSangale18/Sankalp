@@ -204,17 +204,17 @@ export const TopBar: React.FC<TopBarProps> = ({
 
       {/* Right Controls: Exact PRAHARI 3-item layout (Theme toggle, Bell badge, Profile pill) */}
       <div className="relative z-10 flex items-center gap-2 sm:gap-3">
-        {/* Theme Toggle Button - Calm neutral slate by default; glows on hover/clickable region */}
+        {/* Theme Toggle Button - Calm neutral slate by default; glows on hover */}
         <button
           type="button"
           onClick={onToggleDarkMode}
-          className="group w-9 h-9 rounded-xl bg-slate-50 dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] text-slate-400 dark:text-slate-400 hover:text-amber-500 dark:hover:text-amber-400 hover:border-amber-400/50 hover:bg-amber-400/10 dark:hover:bg-amber-400/10 hover:shadow-[0_0_12px_rgba(251,191,36,0.3)] transition-all duration-200 cursor-pointer flex items-center justify-center shrink-0"
-          title="Toggle Theme"
+          className="group w-9 h-9 rounded-xl bg-slate-50 dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-sky-400 hover:border-indigo-400/40 dark:hover:border-sky-400/40 hover:bg-indigo-500/10 dark:hover:bg-sky-400/10 hover:shadow-[0_0_12px_rgba(99,102,241,0.25)] transition-all duration-200 cursor-pointer flex items-center justify-center shrink-0"
+          title={isDarkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
         >
           {isDarkMode ? (
-            <Sun className="w-4 h-4 text-slate-400 group-hover:text-amber-400 transition-all duration-200 group-hover:scale-110" />
+            <Sun className="w-4 h-4 text-slate-400 group-hover:text-sky-400 transition-all duration-200 group-hover:scale-110" />
           ) : (
-            <Moon className="w-4 h-4 text-slate-500 group-hover:text-indigo-500 transition-all duration-200 group-hover:scale-110" />
+            <Moon className="w-4 h-4 text-slate-500 group-hover:text-indigo-600 transition-all duration-200 group-hover:scale-110" />
           )}
         </button>
 

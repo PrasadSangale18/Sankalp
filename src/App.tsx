@@ -226,10 +226,12 @@ export default function App() {
   
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     if (typeof window !== 'undefined') {
-      const stored = localStorage.getItem('lifeos_theme_mode');
-      if (stored === 'light' || stored === 'dark') return stored;
+      try {
+        const sessionStored = sessionStorage.getItem('lifeos_theme_mode');
+        if (sessionStored === 'light' || sessionStored === 'dark') return sessionStored;
+      } catch (e) {}
     }
-    return 'light'; // Clean light UI mode by default
+    return 'light'; // Always starts in light mode by default
   });
 
   const [showExportModal, setShowExportModal] = useState(false);
@@ -244,8 +246,11 @@ export default function App() {
       document.documentElement.classList.remove('dark');
       document.documentElement.classList.add('light');
     }
-    localStorage.setItem('lifeos_theme_mode', theme);
-    localStorage.setItem('lifeos_theme', theme);
+    try {
+      sessionStorage.setItem('lifeos_theme_mode', theme);
+      localStorage.setItem('lifeos_theme_mode', theme);
+      localStorage.setItem('lifeos_theme', theme);
+    } catch (e) {}
   }, [theme]);
 
   const toggleTheme = () => {
