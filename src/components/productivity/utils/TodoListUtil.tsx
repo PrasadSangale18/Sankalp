@@ -25,6 +25,59 @@ export interface TodoItem {
   createdAt: number;
 }
 
+export interface OneThreeNineCapacity {
+  critical: number;  // max 1
+  important: number; // max 3
+  minor: number;     // max 9
+  total: number;     // max 13
+  isCriticalExceeded: boolean;
+  isImportantExceeded: boolean;
+  isMinorExceeded: boolean;
+  isTotalExceeded: boolean;
+}
+
+export const calculateOneThreeNineCapacity = (items: { tier?: 'critical' | 'important' | 'minor' | string }[]): OneThreeNineCapacity => {
+  let critical = 0;
+  let important = 0;
+  let minor = 0;
+
+  items.forEach(item => {
+    if (item.tier === 'critical') critical++;
+    else if (item.tier === 'important') important++;
+    else if (item.tier === 'minor') minor++;
+  });
+
+  return {
+    critical,
+    important,
+    minor,
+    total: critical + important + minor,
+    isCriticalExceeded: critical > 1,
+    isImportantExceeded: important > 3,
+    isMinorExceeded: minor > 9,
+    isTotalExceeded: (critical + important + minor) > 13
+  };
+};
+
+export const bubbleSortTasks = <T extends { priorityWeight: number }>(tasks: T[]): T[] => {
+  const arr = [...tasks];
+  let n = arr.length;
+  let swapped: boolean;
+  do {
+    swapped = false;
+    for (let i = 0; i < n - 1; i++) {
+      if (arr[i].priorityWeight < arr[i + 1].priorityWeight) {
+        const temp = arr[i];
+        arr[i] = arr[i + 1];
+        arr[i + 1] = temp;
+        swapped = true;
+      }
+    }
+    n--;
+  } while (swapped);
+  return arr;
+};
+
 const STORAGE_KEY = 'sankalp_util_simple_todo';
 
 export const TodoListUtil: React.FC = () => {

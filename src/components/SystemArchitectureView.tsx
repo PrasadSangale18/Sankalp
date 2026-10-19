@@ -104,6 +104,38 @@ export const RESEARCH_ARTICLES: ResearchArticle[] = [
     directQuote: 'We’ve all been there: you begin jotting down your to-do list for the day and feel anxiety coming up because there’s no way you’ll be able to get all these things done today. When you try to prioritize items in your list and decide what to do first, you feel paralyzed because most tasks seem equally important and time-pressing. If everything is called a priority, then nothing is.'
   },
   {
+    id: 'akiflow-francesco-prioritization',
+    indexLetter: 'A',
+    title: 'The Best Task Prioritization Strategies for Maximum Productivity',
+    authors: 'Francesco & Akiflow Research Group',
+    authorRole: 'Executive Time-Blocking & Daily Planning Architect',
+    publication: 'Akiflow Productivity Intelligence',
+    date: 'March 19, 2025 (Updated October 17, 2026)',
+    category: 'Prioritization Frameworks',
+    problemSolved: 'The Midday Derailment & Disruption Spiral: Professionals start with good intentions, but sudden emails, meetings, and competing urgent requests throw the schedule off track by midday. Without pairwise ranking and balanced 1-3-9 daily quotas, teams drown in maintenance chores while high-impact strategic goals stall.',
+    coreFrameworks: [
+      '1. The 1-3-9 Prioritization Rule (1 Critical Daily Invariant, 3 Important Goal Drivers, 9 Maintenance Sub-Tasks)',
+      '2. The Bubble Sort Pairwise Tournament (Pairwise Comparison to Eliminate Cognitive Decision Fatigue)',
+      '3. The Problem-Solving ABCDE Method (Analyze Root Cause → Brainstorm Alternatives → Choose Best Solution → Develop & Execute → Evaluate Metrics)',
+      '4. Scrum Sprint Prioritization & Visual Flow (To Do, In Progress, Done with Bottleneck Spotting)',
+      '5. Midday Reassessment & Dynamic Priority Shifting (Midday checkpoint to push low-impact tasks when urgent work emerges)',
+      '6. Most Important Task (MIT) 1–3 Focus Lock (Dedicated deep-work blocks before opening reactive communication)',
+      '7. Warren Buffett’s Two-List Rule & Pareto 80/20 Leverage Pruning',
+      '8. The Ivy Lee Method (Strict Ordered 6-Task Sequence)'
+    ],
+    keyRulesOrFormulas: [
+      'Antoine de Saint-Exupéry Axiom: "A goal without a plan is just a wish."',
+      'The 1-3-9 Daily Rule: Cap daily commitments at exactly 1 Critical Task, 3 Important Tasks, and 9 Minor Tasks (Total ≤ 13 tasks) to guarantee strategic progress.',
+      'Bubble Sort Pairwise Invariant: When facing overwhelming backlogs, evaluate items in adjacent pairs (A vs. B) to avoid full-list choice paralysis.',
+      'Midday Reassessment Protocol: Conduct a 12:00 PM sanity check; if high-priority emergencies arise, consciously move lower-impact work to tomorrow rather than compromising sleep.',
+      'Dedicated Focus Blocks: Shield MIT focus blocks on calendar before allowing inbound Slack, email, or meeting intrusions.'
+    ],
+    sankalpToolId: 'decision-duel',
+    sankalpToolName: 'Decision Duel Tournament & 1-3-9 Planner',
+    sankalpFeatureMapping: 'Decision Duel Tournament (Modal #5) with pairwise binary comparison engine, TODO List (Tool #1) with 1-3-9 balanced priority tiering, Daily Planner (Tool #4) with midday reassessment checkpoint, and Eisenhower Matrix (Tool #6).',
+    directQuote: 'You start the day with a plan. Then the emails roll in, meetings pop up, and urgent requests throw everything off track. By the time you get back to your tasks, half the day is gone. The problem isn’t time, it’s what you do with it. With endless tasks competing for attention, knowing what to tackle first is the difference between feeling productive and feeling overwhelmed.'
+  },
+  {
     id: 'ally-heinrich-hbs',
     indexLetter: 'A',
     title: 'How to Prioritize Tasks Effectively Using the Eisenhower Matrix',

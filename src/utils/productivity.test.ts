@@ -273,10 +273,10 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(result2.isOverloaded).toBe(false);
   });
 
-  it('validates the A-Z Empirical Literature & Articles Archive (13 foundational articles)', async () => {
+  it('validates the A-Z Empirical Literature & Articles Archive (14 foundational articles)', async () => {
     const { RESEARCH_ARTICLES, AVAILABLE_LETTERS } = await import('../components/SystemArchitectureView');
 
-    expect(RESEARCH_ARTICLES.length).toBe(13);
+    expect(RESEARCH_ARTICLES.length).toBe(14);
     expect(AVAILABLE_LETTERS).toContain('A');
     expect(AVAILABLE_LETTERS).toContain('K');
     expect(AVAILABLE_LETTERS).toContain('S');
@@ -286,6 +286,7 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     const authorsList = RESEARCH_ARTICLES.map(a => a.authors);
     expect(authorsList.some(a => a.includes('Abdul Majid'))).toBe(true);
     expect(authorsList.some(a => a.includes('actiTIME'))).toBe(true);
+    expect(authorsList.some(a => a.includes('Akiflow') || a.includes('Francesco'))).toBe(true);
     expect(authorsList.some(a => a.includes('Joseph Fuller') || a.includes('Ally Heinrich'))).toBe(true);
     expect(authorsList.some(a => a.includes('Franchesca Tan'))).toBe(true);
     expect(authorsList.some(a => a.includes('Kamalnath Ravi'))).toBe(true);
@@ -315,6 +316,54 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(calculateIceScore(8, 7, 9)).toBe(8); // (8 + 7 + 9) / 3 = 24 / 3 = 8
     expect(calculateIceScore(10, 8, 6)).toBe(8); // (10 + 8 + 6) / 3 = 24 / 3 = 8
     expect(calculateIceScore(9, 9, 8)).toBe(8.7); // 26 / 3 = 8.666... -> 8.7
+  });
+
+  it('validates Francesco & Akiflow 1-3-9 daily prioritization capacity and Bubble Sort ranking', async () => {
+    const { calculateOneThreeNineCapacity, bubbleSortTasks } = await import('../components/productivity/utils/TodoListUtil');
+
+    // Test balanced 1-3-9 day
+    const balancedDay = [
+      { tier: 'critical' },
+      { tier: 'important' },
+      { tier: 'important' },
+      { tier: 'important' },
+      { tier: 'minor' },
+      { tier: 'minor' },
+      { tier: 'minor' }
+    ];
+    const cap1 = calculateOneThreeNineCapacity(balancedDay);
+    expect(cap1.critical).toBe(1);
+    expect(cap1.important).toBe(3);
+    expect(cap1.minor).toBe(3);
+    expect(cap1.total).toBe(7);
+    expect(cap1.isCriticalExceeded).toBe(false);
+    expect(cap1.isImportantExceeded).toBe(false);
+    expect(cap1.isTotalExceeded).toBe(false);
+
+    // Test overloaded day (2 critical, 4 important)
+    const overloadedDay = [
+      { tier: 'critical' },
+      { tier: 'critical' },
+      { tier: 'important' },
+      { tier: 'important' },
+      { tier: 'important' },
+      { tier: 'important' }
+    ];
+    const cap2 = calculateOneThreeNineCapacity(overloadedDay);
+    expect(cap2.critical).toBe(2);
+    expect(cap2.isCriticalExceeded).toBe(true);
+    expect(cap2.isImportantExceeded).toBe(true);
+
+    // Test Bubble Sort pairwise ranking
+    const tasks = [
+      { id: '1', title: 'Task Low', priorityWeight: 10 },
+      { id: '2', title: 'Task Critical', priorityWeight: 90 },
+      { id: '3', title: 'Task High', priorityWeight: 50 }
+    ];
+    const sorted = bubbleSortTasks(tasks);
+    expect(sorted[0].id).toBe('2'); // 90
+    expect(sorted[1].id).toBe('3'); // 50
+    expect(sorted[2].id).toBe('1'); // 10
   });
 
   it('validates Circadian Biological Prime Time curves and DEVOT daily schedule templates', async () => {
