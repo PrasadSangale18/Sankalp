@@ -21,6 +21,76 @@ export interface TimeLog {
   durationSeconds: number;
 }
 
+export interface EverhourTaskConsumptionReport {
+  aTaskHours: number;
+  bTaskHours: number;
+  cTaskHours: number;
+  totalHours: number;
+  cToARatio: number;
+  isStealthConsumptionDetected: boolean;
+  recommendation: string;
+}
+
+export const evaluateEverhourTaskConsumption = (
+  aTaskHours: number,
+  bTaskHours: number,
+  cTaskHours: number
+): EverhourTaskConsumptionReport => {
+  const totalHours = Math.round((aTaskHours + bTaskHours + cTaskHours) * 10) / 10;
+  const cToARatio = aTaskHours > 0 ? Math.round((cTaskHours / aTaskHours) * 100) / 100 : cTaskHours > 0 ? 999 : 0;
+  const isStealthConsumptionDetected = cToARatio >= 1.0 && cTaskHours > 0;
+
+  let recommendation = 'Healthy time distribution: High-impact A-tasks receive dominant focus.';
+  if (isStealthConsumptionDetected) {
+    recommendation = `Stealth Consumption Alert: C-tasks (${cTaskHours}h) consume equal or greater time than A-tasks (${aTaskHours}h). Everhour case studies mandate delegating or eliminating minor edits to protect strategic delivery.`;
+  } else if (cToARatio >= 0.5) {
+    recommendation = `Elevated administrative drag: C-tasks consume ${(cToARatio * 100).toFixed(0)}% of A-task hours. Review minor activities for batching or outsourcing.`;
+  }
+
+  return {
+    aTaskHours,
+    bTaskHours,
+    cTaskHours,
+    totalHours,
+    cToARatio,
+    isStealthConsumptionDetected,
+    recommendation
+  };
+};
+
+export interface EverhourBudgetEvaluation {
+  allocatedHours: number;
+  loggedHours: number;
+  utilizationPercent: number;
+  status: 'safe' | 'warning' | 'over_budget';
+  recommendation: string;
+}
+
+export const evaluateEverhourBudget = (
+  allocatedHours: number,
+  loggedHours: number
+): EverhourBudgetEvaluation => {
+  const utilizationPercent = allocatedHours > 0 ? Math.round((loggedHours / allocatedHours) * 100) : 0;
+  let status: 'safe' | 'warning' | 'over_budget' = 'safe';
+  let recommendation = `Budget on track (${utilizationPercent}% utilized).`;
+
+  if (utilizationPercent >= 100) {
+    status = 'over_budget';
+    recommendation = `Over-budget alert (${utilizationPercent}%): Logged hours exceed allocated budget by ${Math.round((loggedHours - allocatedHours) * 10) / 10}h. Freeze non-essential scope or renegotiate project terms.`;
+  } else if (utilizationPercent >= 80) {
+    status = 'warning';
+    recommendation = `Approaching budget cap (${utilizationPercent}% utilized): Everhour threshold alert triggered. Triage remaining tasks ruthlessly to prevent uncompensated overdelivery.`;
+  }
+
+  return {
+    allocatedHours,
+    loggedHours,
+    utilizationPercent,
+    status,
+    recommendation
+  };
+};
+
 const STORAGE_KEY = 'sankalp_util_time_tracker_logs';
 const RUNNING_TIMER_KEY = 'sankalp_util_running_timer';
 

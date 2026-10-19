@@ -282,6 +282,35 @@ export const RESEARCH_ARTICLES: ResearchArticle[] = [
     directQuote: '82% of people do not use a time management system. They just rely on a to-do list, email inbox, or whatever screams loudest. Prioritization gives you your sanity and control back.'
   },
   {
+    id: 'everhour-maria-guide',
+    indexLetter: 'E',
+    title: 'How Do You Manage Your Time and Prioritize Tasks? 2026 Guide',
+    authors: 'Maria & Everhour Research Team',
+    authorRole: 'Time Tracking, Budgeting & Workflow Analytics Specialist',
+    publication: 'Everhour Productivity Insights',
+    date: 'September 24, 2025 (2026 Guide)',
+    category: 'Time Systems',
+    problemSolved: 'The "End of Week Accomplishment Deficit" & Budget Drift: Professionals spend endless 40-hour weeks in reactive communication, meetings, and quick edits, yet feel nothing meaningful was accomplished. Without continuous time tracking and budget threshold alerts, low-value "C-tasks" stealthily consume equal or greater time than "A-tasks", draining billable hours and inducing chronic stress.',
+    coreFrameworks: [
+      'The Dual Flywheel of Productivity (Empirical Time Tracking + Structured Prioritization)',
+      'The "C-Task Stealth Consumption" Invariant (Hours(C) vs. Hours(A) Ratio Monitoring)',
+      'Project & Task Budget Threshold Alerts (80% Warning, 100% Strict Freeze)',
+      'Hybrid Time-Blocking & Pomodoro Architecture (Macro Calendar Blocks + 25/5 Micro Sprints)',
+      '1-3-5 Daily Task Quota & ABCDE Hierarchy',
+      'Team Capacity Balancing (Preventing Top-Performer Burnout and Overdelivery)'
+    ],
+    keyRulesOrFormulas: [
+      'Dual Flywheel Invariant: Prioritization without time tracking is blind intention; time tracking without prioritization is passive logging. High performance requires both in a closed feedback loop.',
+      'C-Task Stealth Consumption Rule: If C-task hours (minor edits, administrative replies) exceed A-task hours (strategic deliverables), immediately trigger task delegation or ruthless elimination.',
+      '80% Budget Threshold Rule: Trigger an operational warning when a project reaches 80% of allocated hours to re-triage remaining scope and prevent unpaid overdelivery.',
+      'Hybrid Focus Formula: Plan macro project blocks in calendar (1–2 hours) and execute in 25-minute Pomodoro intervals to sustain deep work concentration without fatigue.'
+    ],
+    sankalpToolId: 'time-tracker',
+    sankalpToolName: 'Time Tracker & Budget Console',
+    sankalpFeatureMapping: 'Time Tracker (Tool #10) with Everhour C-Task stealth consumption analysis (evaluateEverhourTaskConsumption) and project budget threshold warnings (evaluateEverhourBudget), Daily Planner (Tool #4) for hybrid time blocking, and TODO List (Tool #1) for ABCDE ranking.',
+    directQuote: 'Every day seems too short. You’re constantly responding to emails, attending meetings, and juggling multiple projects. At the end of the week, you wonder, “What did I actually accomplish?” Time is a finite resource. Managing it effectively—and prioritizing tasks wisely—can transform your productivity and reduce stress.'
+  },
+  {
     id: 'execviva-executive',
     indexLetter: 'E',
     title: 'How to Prioritize Tasks and Manage Your Time at Work: A Comprehensive Guide for Busy Executives',

@@ -273,13 +273,14 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(result2.isOverloaded).toBe(false);
   });
 
-  it('validates the A-Z Empirical Literature & Articles Archive (26 foundational articles)', async () => {
+  it('validates the A-Z Empirical Literature & Articles Archive (27 foundational articles)', async () => {
     const { RESEARCH_ARTICLES, AVAILABLE_LETTERS } = await import('../components/SystemArchitectureView');
 
-    expect(RESEARCH_ARTICLES.length).toBe(26);
+    expect(RESEARCH_ARTICLES.length).toBe(27);
     expect(AVAILABLE_LETTERS).toContain('A');
     expect(AVAILABLE_LETTERS).toContain('C');
     expect(AVAILABLE_LETTERS).toContain('D');
+    expect(AVAILABLE_LETTERS).toContain('E');
     expect(AVAILABLE_LETTERS).toContain('J');
     expect(AVAILABLE_LETTERS).toContain('K');
     expect(AVAILABLE_LETTERS).toContain('L');
@@ -306,6 +307,7 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(authorsList.some(a => a.includes('Karolina Matyska-Soja') || a.includes('TimeTac'))).toBe(true);
     expect(authorsList.some(a => a.includes('Lindsay Kelly'))).toBe(true);
     expect(authorsList.some(a => a.includes('Management Center'))).toBe(true);
+    expect(authorsList.some(a => a.includes('Maria') || a.includes('Everhour'))).toBe(true);
     expect(authorsList.some(a => a.includes('Planfix'))).toBe(true);
     expect(authorsList.some(a => a.includes('Sam Claassen') || a.includes('Reflect'))).toBe(true);
     expect(authorsList.some(a => a.includes('Slack'))).toBe(true);
@@ -807,5 +809,35 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(tightBuffer.bufferPercent).toBe(6);
     expect(tightBuffer.isBufferSafe).toBe(false);
     expect(tightBuffer.recommendation).toContain('Critical schedule compression');
+  });
+
+  it('validates Maria & Everhour C-Task stealth consumption and budget threshold alerts', async () => {
+    const { evaluateEverhourTaskConsumption, evaluateEverhourBudget } = await import('../components/productivity/utils/TimeTrackerUtil');
+
+    // 1. Task consumption analysis (A vs. B vs. C)
+    const healthy = evaluateEverhourTaskConsumption(20, 10, 5);
+    expect(healthy.cToARatio).toBe(0.25);
+    expect(healthy.isStealthConsumptionDetected).toBe(false);
+    expect(healthy.recommendation).toContain('Healthy time distribution');
+
+    const stealth = evaluateEverhourTaskConsumption(10, 8, 15);
+    expect(stealth.cToARatio).toBe(1.5);
+    expect(stealth.isStealthConsumptionDetected).toBe(true);
+    expect(stealth.recommendation).toContain('Stealth Consumption Alert: C-tasks (15h)');
+
+    // 2. Budget threshold alerts
+    const onTrack = evaluateEverhourBudget(40, 24);
+    expect(onTrack.status).toBe('safe');
+    expect(onTrack.utilizationPercent).toBe(60);
+
+    const warningBudget = evaluateEverhourBudget(40, 34); // 85%
+    expect(warningBudget.status).toBe('warning');
+    expect(warningBudget.utilizationPercent).toBe(85);
+    expect(warningBudget.recommendation).toContain('Approaching budget cap');
+
+    const overBudget = evaluateEverhourBudget(40, 44); // 110%
+    expect(overBudget.status).toBe('over_budget');
+    expect(overBudget.utilizationPercent).toBe(110);
+    expect(overBudget.recommendation).toContain('Over-budget alert');
   });
 });
