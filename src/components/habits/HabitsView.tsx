@@ -307,7 +307,7 @@ export const HabitsView: React.FC = () => {
             </span>
           </div>
           <h1 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight mt-1.5 flex items-center gap-2">
-            <Flame className="w-6 h-6 text-amber-500 fill-amber-500/20" />
+            <Flame className="w-6 h-6 text-indigo-500 fill-indigo-500/20" />
             Habits & Routines
           </h1>
           <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
@@ -357,7 +357,7 @@ export const HabitsView: React.FC = () => {
           {/* Progress Bar */}
           <div className="h-2.5 w-full bg-slate-100 dark:bg-white/[0.06] rounded-full overflow-hidden">
             <div 
-              className="h-full bg-gradient-to-r from-amber-500 via-emerald-400 to-emerald-500 transition-all duration-500 rounded-full"
+              className="h-full bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-500 transition-all duration-500 rounded-full"
               style={{ width: `${completionPercent}%` }}
             />
           </div>
@@ -369,10 +369,10 @@ export const HabitsView: React.FC = () => {
 
         <div className="flex items-center gap-2.5 shrink-0 self-end md:self-auto">
           {/* Flame streak */}
-          <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 text-amber-600 dark:text-amber-400">
+          <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400">
             <Flame className="w-5 h-5 fill-current" />
             <div>
-              <span className="text-[10px] font-mono block uppercase font-bold text-amber-600/70 dark:text-amber-400/70">Top Streak</span>
+              <span className="text-[10px] font-mono block uppercase font-bold text-indigo-600/70 dark:text-indigo-400/70">Top Streak</span>
               <span className="text-base font-black font-mono leading-none">{maxStreak}d</span>
             </div>
           </div>
@@ -393,9 +393,9 @@ export const HabitsView: React.FC = () => {
 
       {/* Elastic Mode Alert Banner */}
       {isLowEnergy && (
-        <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-900 dark:text-amber-300 text-xs flex items-center justify-between gap-3 animate-fade-in">
+        <div className="p-3.5 rounded-2xl bg-violet-500/10 border border-violet-500/30 text-violet-900 dark:text-violet-300 text-xs flex items-center justify-between gap-3 animate-fade-in">
           <div className="flex items-center gap-2.5">
-            <Shield className="w-5 h-5 text-amber-500 shrink-0" />
+            <Shield className="w-5 h-5 text-violet-500 shrink-0" />
             <div>
               <span className="font-bold">Elastic Habit Mode Active</span>
               <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">
@@ -403,7 +403,7 @@ export const HabitsView: React.FC = () => {
               </p>
             </div>
           </div>
-          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30 shrink-0">
+          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-violet-500/20 text-violet-700 dark:text-violet-300 border border-violet-500/30 shrink-0">
             Shield Engaged
           </span>
         </div>
@@ -462,7 +462,7 @@ export const HabitsView: React.FC = () => {
       {/* Habits List or Empty Showcase */}
       {habits.length === 0 ? (
         <div className="p-8 sm:p-12 rounded-3xl bg-white dark:bg-[#0D1117] border border-slate-200 dark:border-white/[0.08] flex flex-col items-center justify-center text-center gap-5 shadow-xs">
-          <div className="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center shadow-inner">
+          <div className="w-14 h-14 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center shadow-inner">
             <Flame className="w-7 h-7 fill-current" />
           </div>
 
@@ -546,7 +546,7 @@ export const HabitsView: React.FC = () => {
                       className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all shrink-0 mt-0.5 sm:mt-0 cursor-pointer ${
                         isDoneToday
                           ? isElasticToday
-                            ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/25'
+                            ? 'bg-violet-600 text-white shadow-md shadow-violet-500/25'
                             : 'bg-emerald-500 text-white shadow-md shadow-emerald-500/25'
                           : 'border-2 border-slate-300 dark:border-slate-700 hover:border-emerald-500 text-transparent'
                       }`}
@@ -573,8 +573,8 @@ export const HabitsView: React.FC = () => {
                           </span>
                         )}
                         {isElasticToday && (
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 flex items-center gap-1 font-semibold">
-                            <Shield className="w-3 h-3 text-amber-500" /> 2-Min Save
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/30 flex items-center gap-1 font-semibold">
+                            <Shield className="w-3 h-3 text-violet-500" /> 2-Min Save
                           </span>
                         )}
                         {isTwoDayLapse(habit) && (
@@ -605,21 +605,21 @@ export const HabitsView: React.FC = () => {
                       onClick={() => handleToggleElastic(habit, todayStr)}
                       className={`px-3 py-1.5 rounded-xl text-xs font-mono font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
                         habit.elasticDays?.[todayStr]
-                          ? 'bg-amber-500 text-slate-950 font-bold shadow-xs'
+                          ? 'bg-violet-600 text-white font-bold shadow-xs'
                           : isTwoDayLapse(habit)
                           ? 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/25 border border-cyan-500/40 font-bold'
-                          : 'bg-slate-100 dark:bg-white/[0.04] text-slate-600 dark:text-slate-400 hover:text-amber-600 dark:hover:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-500/10 border border-slate-200 dark:border-white/[0.08]'
+                          : 'bg-slate-100 dark:bg-white/[0.04] text-slate-600 dark:text-slate-400 hover:text-violet-600 dark:hover:text-violet-300 hover:bg-violet-50 dark:hover:bg-violet-500/10 border border-slate-200 dark:border-white/[0.08]'
                       }`}
                       title={isTwoDayLapse(habit) ? "2-day lapse detected! Complete 2-min baseline to shield streak" : "Mark 2-minute Emergency Minimum to protect streak"}
                     >
-                      <Zap className={`w-3.5 h-3.5 ${isTwoDayLapse(habit) ? 'text-cyan-500' : 'text-amber-500'}`} />
+                      <Zap className={`w-3.5 h-3.5 ${isTwoDayLapse(habit) ? 'text-cyan-500' : 'text-violet-500'}`} />
                       <span className="truncate max-w-[130px] sm:max-w-none">
                         {habit.elasticMinimum || PILLAR_DEFAULTS[habit.pillar || 'mental'] || '2-min Baseline'}
                       </span>
                     </button>
 
                     {/* Streak pill */}
-                    <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 text-amber-600 dark:text-amber-400 font-mono text-xs font-bold">
+                    <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 font-mono text-xs font-bold">
                       <Flame className="w-4 h-4 fill-current" />
                       <span>{habit.habitStreak || 0}d</span>
                     </div>
@@ -658,7 +658,7 @@ export const HabitsView: React.FC = () => {
                           onClick={() => handleToggleHabit(habit, day.dateStr)}
                           className={`flex flex-col items-center justify-center py-2 px-1 rounded-xl transition-all border cursor-pointer ${
                             done && isElastic
-                              ? 'bg-amber-500 text-slate-950 border-amber-400 font-bold shadow-xs'
+                              ? 'bg-violet-600 text-white border-violet-500 font-bold shadow-xs'
                               : done
                               ? 'bg-emerald-500 text-white border-emerald-400 font-bold shadow-xs'
                               : day.isToday
@@ -700,7 +700,7 @@ export const HabitsView: React.FC = () => {
                           <span className="w-2 h-2 rounded-xs bg-emerald-500 inline-block" /> Full
                         </span>
                         <span className="flex items-center gap-1">
-                          <span className="w-2 h-2 rounded-xs bg-amber-500 inline-block" /> 2-Min
+                          <span className="w-2 h-2 rounded-xs bg-violet-500 inline-block" /> 2-Min
                         </span>
                         <span className="flex items-center gap-1">
                           <span className="w-2 h-2 rounded-xs bg-slate-200 dark:bg-white/[0.08] inline-block" /> Missed
@@ -720,7 +720,7 @@ export const HabitsView: React.FC = () => {
                             onClick={() => handleToggleHabit(habit, dStr)}
                             className={`w-3.5 h-3.5 rounded-xs transition-all cursor-pointer shrink-0 ${
                               done && isElastic
-                                ? 'bg-amber-500 hover:bg-amber-400 border border-amber-400'
+                                ? 'bg-violet-600 hover:bg-violet-500 border border-violet-400'
                                 : done
                                 ? 'bg-emerald-500 hover:bg-emerald-400 shadow-xs'
                                 : isToday
@@ -746,7 +746,7 @@ export const HabitsView: React.FC = () => {
           <div className="relative w-full max-w-md bg-white dark:bg-[#0D1117] border border-slate-200 dark:border-white/[0.12] rounded-3xl p-6 shadow-2xl flex flex-col gap-4 text-slate-900 dark:text-white animate-fade-in">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-white/[0.08] pb-3">
               <h3 className="text-base font-bold flex items-center gap-2">
-                <Flame className="w-5 h-5 text-amber-500" />
+                <Flame className="w-5 h-5 text-indigo-500" />
                 New Atomic Habit
               </h3>
               <button 
@@ -788,7 +788,7 @@ export const HabitsView: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-[11px] font-mono text-amber-600 dark:text-amber-400 uppercase font-semibold flex items-center gap-1">
+                <label className="text-[11px] font-mono text-violet-600 dark:text-violet-400 uppercase font-semibold flex items-center gap-1">
                   <Shield className="w-3.5 h-3.5" /> Emergency Minimum (2-Min Fallback)
                 </label>
                 <input
@@ -796,7 +796,7 @@ export const HabitsView: React.FC = () => {
                   value={newElasticMin}
                   onChange={e => setNewElasticMin(e.target.value)}
                   placeholder="e.g. 5 pushups or 1 page reading"
-                  className="w-full bg-slate-50 dark:bg-white/[0.04] border border-amber-200 dark:border-amber-500/30 rounded-xl px-3.5 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-amber-500 mt-1"
+                  className="w-full bg-slate-50 dark:bg-white/[0.04] border border-violet-200 dark:border-violet-500/30 rounded-xl px-3.5 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-violet-500 mt-1"
                 />
               </div>
 

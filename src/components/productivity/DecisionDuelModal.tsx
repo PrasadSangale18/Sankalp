@@ -141,25 +141,25 @@ export const DecisionDuelModal: React.FC<DecisionDuelModalProps> = ({
     >
       <div 
         onClick={e => e.stopPropagation()}
-        className="w-full max-w-2xl bg-[#0D1117] border border-white/[0.12] rounded-3xl p-5 sm:p-7 shadow-2xl relative overflow-hidden flex flex-col gap-6"
+        className="w-full max-w-2xl bg-white dark:bg-[#0D1117] border border-slate-200 dark:border-white/[0.12] rounded-3xl p-5 sm:p-7 shadow-2xl relative overflow-hidden flex flex-col gap-6 text-slate-900 dark:text-slate-100"
       >
         {/* Subtle Ambient Glow */}
         <div className="absolute top-0 right-1/4 w-80 h-32 bg-indigo-500/10 blur-3xl pointer-events-none rounded-full" />
 
         {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-white/[0.08] relative z-10">
+        <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/[0.08] relative z-10">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+            <div className="w-10 h-10 rounded-2xl bg-indigo-500/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 dark:border-indigo-500/30 flex items-center justify-center shadow-lg shadow-indigo-500/10">
               <Swords className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-sm sm:text-base font-bold text-white tracking-wide flex items-center gap-2">
+              <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white tracking-wide flex items-center gap-2">
                 <span>The Decision Duel</span>
-                <span className="text-[10px] font-mono font-normal px-2 py-0.5 rounded-full bg-white/[0.06] text-slate-400">
+                <span className="text-[10px] font-mono font-normal px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-400">
                   Choice Engine
                 </span>
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 {champion 
                   ? 'Your highest leverage focus has been determined'
                   : 'Break analysis paralysis: which task matters more before going to sleep?'}
@@ -169,7 +169,7 @@ export const DecisionDuelModal: React.FC<DecisionDuelModalProps> = ({
 
           <button 
             onClick={onClose}
-            className="w-8 h-8 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] text-slate-400 hover:text-white flex items-center justify-center transition-colors"
+            className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/[0.04] hover:bg-slate-200 dark:hover:bg-white/[0.1] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -179,9 +179,9 @@ export const DecisionDuelModal: React.FC<DecisionDuelModalProps> = ({
         {!champion && currentLeft && currentRight ? (
           <div className="flex flex-col gap-5 relative z-10">
             {/* Progress Bar */}
-            <div className="flex items-center justify-between text-xs font-mono text-slate-400">
+            <div className="flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
               <span>Decision {decisionsMade + 1} of {Math.max(1, totalDecisions)}</span>
-              <span>Use keys <kbd className="px-1.5 py-0.5 rounded bg-white/[0.08] text-white">← 1</kbd> or <kbd className="px-1.5 py-0.5 rounded bg-white/[0.08] text-white">→ 2</kbd></span>
+              <span>Use keys <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/[0.08] text-slate-800 dark:text-white">← 1</kbd> or <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/[0.08] text-slate-800 dark:text-white">→ 2</kbd></span>
             </div>
 
             {/* Side-by-side Duel Cards */}
@@ -189,35 +189,35 @@ export const DecisionDuelModal: React.FC<DecisionDuelModalProps> = ({
               {/* Option Left */}
               <button
                 onClick={() => handleChoose(currentLeft)}
-                className="group p-5 rounded-2xl bg-white/[0.02] hover:bg-indigo-500/10 border border-white/[0.08] hover:border-indigo-500/50 text-left transition-all duration-200 flex flex-col justify-between gap-4 cursor-pointer relative"
+                className="group p-5 rounded-2xl bg-slate-50 dark:bg-white/[0.02] hover:bg-indigo-50/80 dark:hover:bg-indigo-500/10 border border-slate-200 dark:border-white/[0.08] hover:border-indigo-400 dark:hover:border-indigo-500/50 text-left transition-all duration-200 flex flex-col justify-between gap-4 cursor-pointer relative"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.06] text-slate-300">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-200/80 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300">
                     Key: [ 1 ] or [ ← ]
                   </span>
                   {currentLeft.pillar && (
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-400">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
                       {currentLeft.pillar}
                     </span>
                   )}
                 </div>
 
                 <div>
-                  <h4 className="text-sm sm:text-base font-bold text-white group-hover:text-indigo-400 transition-colors leading-snug">
+                  <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug">
                     {currentLeft.title}
                   </h4>
                   {currentLeft.body && (
-                    <p className="text-xs text-slate-400 line-clamp-2 mt-2 leading-relaxed">
+                    <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 mt-2 leading-relaxed">
                       {currentLeft.body}
                     </p>
                   )}
                 </div>
 
-                <div className="flex items-center justify-between pt-3 border-t border-white/[0.06] text-xs text-slate-400">
+                <div className="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-white/[0.06] text-xs text-slate-500 dark:text-slate-400">
                   <span className="flex items-center gap-1 font-mono text-[11px]">
                     <Clock className="w-3 h-3" /> {currentLeft.estMinutes || 25}m
                   </span>
-                  <span className="text-xs font-semibold text-white group-hover:translate-x-1 transition-transform flex items-center gap-1">
+                  <span className="text-xs font-semibold text-slate-900 dark:text-white group-hover:translate-x-1 transition-transform flex items-center gap-1">
                     Pick This <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
@@ -226,35 +226,35 @@ export const DecisionDuelModal: React.FC<DecisionDuelModalProps> = ({
               {/* Option Right */}
               <button
                 onClick={() => handleChoose(currentRight)}
-                className="group p-5 rounded-2xl bg-white/[0.02] hover:bg-blue-500/10 border border-white/[0.08] hover:border-blue-500/50 text-left transition-all duration-200 flex flex-col justify-between gap-4 cursor-pointer relative"
+                className="group p-5 rounded-2xl bg-slate-50 dark:bg-white/[0.02] hover:bg-blue-50/80 dark:hover:bg-blue-500/10 border border-slate-200 dark:border-white/[0.08] hover:border-blue-400 dark:hover:border-blue-500/50 text-left transition-all duration-200 flex flex-col justify-between gap-4 cursor-pointer relative"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.06] text-slate-300">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-200/80 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300">
                     Key: [ 2 ] or [ → ]
                   </span>
                   {currentRight.pillar && (
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-blue-400">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
                       {currentRight.pillar}
                     </span>
                   )}
                 </div>
 
                 <div>
-                  <h4 className="text-sm sm:text-base font-bold text-white group-hover:text-blue-400 transition-colors leading-snug">
+                  <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug">
                     {currentRight.title}
                   </h4>
                   {currentRight.body && (
-                    <p className="text-xs text-slate-400 line-clamp-2 mt-2 leading-relaxed">
+                    <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 mt-2 leading-relaxed">
                       {currentRight.body}
                     </p>
                   )}
                 </div>
 
-                <div className="flex items-center justify-between pt-3 border-t border-white/[0.06] text-xs text-slate-400">
+                <div className="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-white/[0.06] text-xs text-slate-500 dark:text-slate-400">
                   <span className="flex items-center gap-1 font-mono text-[11px]">
                     <Clock className="w-3 h-3" /> {currentRight.estMinutes || 25}m
                   </span>
-                  <span className="text-xs font-semibold text-white group-hover:translate-x-1 transition-transform flex items-center gap-1">
+                  <span className="text-xs font-semibold text-slate-900 dark:text-white group-hover:translate-x-1 transition-transform flex items-center gap-1">
                     Pick This <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
@@ -269,13 +269,13 @@ export const DecisionDuelModal: React.FC<DecisionDuelModalProps> = ({
             </div>
 
             <div>
-              <span className="text-xs font-mono font-bold text-indigo-400 uppercase tracking-widest">
+              <span className="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest">
                 Tournament Winner • True North
               </span>
-              <h3 className="text-lg sm:text-2xl font-black text-white mt-1 max-w-lg leading-tight">
+              <h3 className="text-lg sm:text-2xl font-black text-slate-900 dark:text-white mt-1 max-w-lg leading-tight">
                 {champion.title}
               </h3>
-              <p className="text-xs text-slate-400 mt-2 max-w-md mx-auto">
+              <p className="text-xs text-slate-600 dark:text-slate-400 mt-2 max-w-md mx-auto">
                 All competing options eliminated. Your cognitive energy should now be 100% focused on shipping this single deliverable.
               </p>
             </div>
@@ -301,16 +301,16 @@ export const DecisionDuelModal: React.FC<DecisionDuelModalProps> = ({
                     onClose();
                     onBustResistance(champion);
                   }}
-                  className="px-4 py-2.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.1] text-slate-200 text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer"
+                  className="px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/[0.04] hover:bg-cyan-50 dark:hover:bg-cyan-500/10 hover:border-cyan-300 dark:hover:border-cyan-500/30 border border-slate-200 dark:border-white/[0.1] text-slate-700 dark:text-slate-200 text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer"
                 >
-                  <Flame className="w-4 h-4 text-amber-400" />
+                  <Flame className="w-4 h-4 text-cyan-500 dark:text-cyan-400" />
                   <span>Bust Resistance</span>
                 </button>
               )}
 
               <button
                 onClick={handleRestart}
-                className="px-4 py-2.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.1] text-slate-300 text-xs font-semibold transition-all flex items-center gap-1.5"
+                className="px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/[0.04] hover:bg-slate-200 dark:hover:bg-white/[0.08] border border-slate-200 dark:border-white/[0.1] text-slate-700 dark:text-slate-300 text-xs font-semibold transition-all flex items-center gap-1.5"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Duel Again</span>

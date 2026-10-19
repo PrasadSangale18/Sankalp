@@ -36,14 +36,14 @@ const ITEM_TYPES: { id: ItemType; label: string }[] = [
 const STATUS_OPTIONS: { id: TaskStatus; label: string; color: string }[] = [
   { id: 'todo', label: 'To Do', color: '#94a3b8' },
   { id: 'doing', label: 'Doing', color: '#3b82f6' },
-  { id: 'waiting', label: 'Waiting', color: '#f59e0b' },
+  { id: 'waiting', label: 'Waiting', color: '#818cf8' },
   { id: 'done', label: 'Done', color: '#10b981' },
   { id: 'dropped', label: 'Dropped', color: '#ef4444' },
 ];
 
 const PRIORITY_OPTIONS: { id: PriorityLevel; label: string; color: string }[] = [
   { id: 'critical', label: 'Critical', color: '#ef4444' },
-  { id: 'high', label: 'High', color: '#f59e0b' },
+  { id: 'high', label: 'High', color: '#818cf8' },
   { id: 'normal', label: 'Normal', color: '#3b82f6' },
   { id: 'low', label: 'Low', color: '#64748b' },
 ];
@@ -179,7 +179,7 @@ export const TaskModal = ({
         onClick={e => e.stopPropagation()} 
         className="glass-panel-elevated"
         style={{ 
-          background: "#131622",
+          background: "var(--bg-surface)",
           border: "1px solid var(--border-strong)",
           borderRadius: isMobile ? "16px 16px 0 0" : 14, 
           width: "100%", 
@@ -361,15 +361,15 @@ export const TaskModal = ({
                     gap: 5,
                     padding: "3px 8px",
                     borderRadius: 6,
-                    border: `1px solid ${isPriority ? "#f59e0b" : "var(--border-subtle)"}`,
-                    background: isPriority ? "rgba(245,158,11,0.12)" : "transparent",
-                    color: isPriority ? "#f59e0b" : "var(--text-secondary)",
+                    border: `1px solid ${isPriority ? "#6366f1" : "var(--border-subtle)"}`,
+                    background: isPriority ? "rgba(99,102,241,0.12)" : "transparent",
+                    color: isPriority ? "#6366f1" : "var(--text-secondary)",
                     cursor: "pointer",
                     fontSize: 11,
                     fontWeight: isPriority ? 600 : 450
                   }}
                 >
-                  <Star size={11} fill={isPriority ? "#f59e0b" : "none"} />
+                  <Star size={11} fill={isPriority ? "#6366f1" : "none"} />
                   <span>{isPriority ? 'Top Priority' : 'Mark as Priority'}</span>
                 </button>
               </div>

@@ -226,7 +226,7 @@ export const ProjectsView = ({
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <div style={{ width: 28, height: 28, borderRadius: 8, background: "rgba(245,158,11,0.12)", color: "#f59e0b", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div style={{ width: 28, height: 28, borderRadius: 8, background: "rgba(99,102,241,0.12)", color: "#6366f1", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <FolderKanban size={16} />
           </div>
           <div>
@@ -243,7 +243,7 @@ export const ProjectsView = ({
             className="btn-secondary" 
             style={{ gap: 6, fontSize: 12, padding: "7px 12px" }}
           >
-            <Target size={13} color="#f59e0b" />
+            <Target size={13} color="#8b5cf6" />
             <span>New Goal</span>
           </button>
           <button 
@@ -282,7 +282,7 @@ export const ProjectsView = ({
         </div>
         <div className="glass-panel" style={{ padding: "14px 16px" }}>
           <div className="text-meta" style={{ fontSize: 11 }}>Rolling Daily Velocity</div>
-          <div style={{ fontSize: 22, fontWeight: 700, color: "#f59e0b", marginTop: 4 }}>
+          <div style={{ fontSize: 22, fontWeight: 700, color: "#06b6d4", marginTop: 4 }}>
             {stats.avgVelocity}m/d
           </div>
           <div className="text-meta" style={{ fontSize: 10, color: "var(--text-tertiary)", marginTop: 2 }}>
@@ -435,9 +435,9 @@ export const ProjectsView = ({
                           className="ui-pill" 
                           style={{ 
                             fontSize: 10, 
-                            color: "#f59e0b", 
-                            borderColor: "rgba(245,158,11,0.3)", 
-                            background: "rgba(245,158,11,0.08)",
+                            color: "#8b5cf6", 
+                            borderColor: "rgba(139,92,246,0.3)", 
+                            background: "rgba(139,92,246,0.08)",
                             gap: 4
                           }}
                         >
@@ -465,9 +465,9 @@ export const ProjectsView = ({
                           className="ui-pill" 
                           style={{ 
                             fontSize: 10, 
-                            color: isOverdueOrUnrealistic ? "#f59e0b" : "var(--text-secondary)", 
-                            borderColor: isOverdueOrUnrealistic ? "rgba(245,158,11,0.4)" : "var(--border-subtle)", 
-                            background: isOverdueOrUnrealistic ? "rgba(245,158,11,0.1)" : "transparent", 
+                            color: isOverdueOrUnrealistic ? "#f43f5e" : "var(--text-secondary)", 
+                            borderColor: isOverdueOrUnrealistic ? "rgba(244,63,94,0.4)" : "var(--border-subtle)", 
+                            background: isOverdueOrUnrealistic ? "rgba(244,63,94,0.1)" : "transparent", 
                             gap: 4 
                           }}
                         >
@@ -528,8 +528,8 @@ export const ProjectsView = ({
                   style={{
                     padding: "10px 14px",
                     borderRadius: 8,
-                    background: "rgba(245, 158, 11, 0.08)",
-                    border: "1px solid rgba(245, 158, 11, 0.25)",
+                    background: "rgba(244, 63, 94, 0.08)",
+                    border: "1px solid rgba(244, 63, 94, 0.25)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "space-between",
@@ -538,9 +538,9 @@ export const ProjectsView = ({
                   }}
                 >
                   <div style={{ display: "flex", alignItems: "center", gap: 8, flex: 1, minWidth: 240 }}>
-                    <AlertTriangle size={15} color="#f59e0b" style={{ flexShrink: 0 }} />
+                    <AlertTriangle size={15} color="#f43f5e" style={{ flexShrink: 0 }} />
                     <div style={{ fontSize: 12 }}>
-                      <span style={{ fontWeight: 600, color: "#f59e0b" }}>Velocity Reality Check: </span>
+                      <span style={{ fontWeight: 600, color: "#f43f5e" }}>Velocity Reality Check: </span>
                       <span style={{ color: "var(--text-secondary)" }}>
                         {Math.round(totalPendingMinutes / 60)}h remaining work requires ~{daysNeeded}d at your {pillarVelocity}m/d pace in {pillarObj?.name || 'this pillar'}, but only {daysRemaining !== null ? (daysRemaining <= 0 ? '0d (Overdue)' : `${daysRemaining}d`) : 'N/A'} left.
                       </span>
@@ -554,9 +554,9 @@ export const ProjectsView = ({
                         fontSize: 11,
                         padding: "4px 8px",
                         borderRadius: 6,
-                        background: "rgba(245, 158, 11, 0.15)",
-                        color: "#f59e0b",
-                        border: "1px solid rgba(245, 158, 11, 0.3)",
+                        background: "rgba(99, 102, 241, 0.15)",
+                        color: "#6366f1",
+                        border: "1px solid rgba(99, 102, 241, 0.3)",
                         display: "flex",
                         alignItems: "center",
                         gap: 4
@@ -694,7 +694,7 @@ export const ProjectsView = ({
 
         {filteredProjects.length === 0 && (
           <div className="glass-panel" style={{ textAlign: "center", padding: "48px 24px", color: "var(--text-tertiary)", fontSize: 13 }}>
-            <div style={{ width: 40, height: 40, borderRadius: "50%", background: "rgba(245,158,11,0.1)", color: "#f59e0b", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 12px" }}>
+            <div style={{ width: 40, height: 40, borderRadius: "50%", background: "rgba(99,102,241,0.1)", color: "#6366f1", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 12px" }}>
               <FolderKanban size={20} />
             </div>
             <div style={{ color: "var(--text-primary)", fontWeight: 600, fontSize: 15, marginBottom: 4 }}>

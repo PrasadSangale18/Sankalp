@@ -172,9 +172,9 @@ export const CognitiveLoadBalancer: React.FC<CognitiveLoadBalancerProps> = ({
             alignItems: "center", 
             justifyContent: "center", 
             flexShrink: 0,
-            background: isOverloaded ? "rgba(239, 68, 68, 0.12)" : loadPercent >= 80 ? "rgba(245, 158, 11, 0.12)" : "rgba(16, 185, 129, 0.12)",
-            color: isOverloaded ? "#ef4444" : loadPercent >= 80 ? "#f59e0b" : "#10b981",
-            border: `1px solid ${isOverloaded ? "rgba(239, 68, 68, 0.28)" : loadPercent >= 80 ? "rgba(245, 158, 11, 0.28)" : "rgba(16, 185, 129, 0.28)"}`
+            background: isOverloaded ? "rgba(239, 68, 68, 0.12)" : loadPercent >= 80 ? "rgba(99, 102, 241, 0.12)" : "rgba(16, 185, 129, 0.12)",
+            color: isOverloaded ? "#ef4444" : loadPercent >= 80 ? "#818cf8" : "#10b981",
+            border: `1px solid ${isOverloaded ? "rgba(239, 68, 68, 0.28)" : loadPercent >= 80 ? "rgba(99, 102, 241, 0.28)" : "rgba(16, 185, 129, 0.28)"}`
           }}>
             {isOverloaded ? <AlertTriangle size={18} /> : <BatteryCharging size={18} />}
           </div>
@@ -189,9 +189,9 @@ export const CognitiveLoadBalancer: React.FC<CognitiveLoadBalancerProps> = ({
                 fontFamily: "var(--font-mono)", 
                 padding: "2px 8px", 
                 borderRadius: 9999,
-                background: isOverloaded ? "rgba(239, 68, 68, 0.12)" : loadPercent >= 80 ? "rgba(245, 158, 11, 0.12)" : "rgba(16, 185, 129, 0.12)",
-                color: isOverloaded ? "#ef4444" : loadPercent >= 80 ? "#f59e0b" : "#10b981",
-                border: `1px solid ${isOverloaded ? "rgba(239, 68, 68, 0.25)" : loadPercent >= 80 ? "rgba(245, 158, 11, 0.25)" : "rgba(16, 185, 129, 0.25)"}`
+                background: isOverloaded ? "rgba(239, 68, 68, 0.12)" : loadPercent >= 80 ? "rgba(99, 102, 241, 0.12)" : "rgba(16, 185, 129, 0.12)",
+                color: isOverloaded ? "#ef4444" : loadPercent >= 80 ? "#818cf8" : "#10b981",
+                border: `1px solid ${isOverloaded ? "rgba(239, 68, 68, 0.25)" : loadPercent >= 80 ? "rgba(99, 102, 241, 0.25)" : "rgba(16, 185, 129, 0.25)"}`
               }}>
                 {loadPercent}% Capacity ({Math.round(totalPlannedMinutes / 60 * 10) / 10}h / {Math.round(capacityMinutes / 60 * 10) / 10}h)
               </span>
@@ -210,14 +210,14 @@ export const CognitiveLoadBalancer: React.FC<CognitiveLoadBalancerProps> = ({
                     alignItems: "center",
                     gap: 4,
                     cursor: "pointer",
-                    background: applyVelocityCalibration ? "rgba(245, 158, 11, 0.15)" : "var(--bg-surface-elevated)",
-                    color: applyVelocityCalibration ? "#f59e0b" : "var(--text-tertiary)",
-                    border: `1px solid ${applyVelocityCalibration ? "rgba(245, 158, 11, 0.35)" : "var(--border-subtle)"}`,
+                    background: applyVelocityCalibration ? "rgba(6, 182, 212, 0.15)" : "var(--bg-surface-elevated)",
+                    color: applyVelocityCalibration ? "#06b6d4" : "var(--text-tertiary)",
+                    border: `1px solid ${applyVelocityCalibration ? "rgba(6, 182, 212, 0.35)" : "var(--border-subtle)"}`,
                     transition: "all 0.15s ease"
                   }}
                   title="Toggle velocity-calibrated workload estimate"
                 >
-                  <Zap size={11} color="#f59e0b" />
+                  <Zap size={11} color={applyVelocityCalibration ? "#06b6d4" : "var(--text-tertiary)"} />
                   <span>{applyVelocityCalibration ? `Calibrated (${velocityTelemetry.ratio}×)` : 'Raw Estimate'}</span>
                 </button>
               )}
@@ -319,9 +319,9 @@ export const CognitiveLoadBalancer: React.FC<CognitiveLoadBalancerProps> = ({
                 gap: 6,
                 padding: "6px 12px",
                 borderRadius: 8,
-                background: "rgba(245, 158, 11, 0.1)",
-                color: "#f59e0b",
-                border: "1px solid rgba(245, 158, 11, 0.3)",
+                background: "rgba(168, 85, 247, 0.1)",
+                color: "#a855f7",
+                border: "1px solid rgba(168, 85, 247, 0.3)",
                 fontSize: 12,
                 fontWeight: 600,
                 cursor: "pointer",
@@ -329,7 +329,7 @@ export const CognitiveLoadBalancer: React.FC<CognitiveLoadBalancerProps> = ({
               }}
               title="Guilt-free triage for tasks neglected > 14 days"
             >
-              <RotateCcw size={13} color="#f59e0b" />
+              <RotateCcw size={13} color="#a855f7" />
               <span>Backlog Decay ({staleCount})</span>
             </button>
           )}
@@ -354,9 +354,9 @@ export const CognitiveLoadBalancer: React.FC<CognitiveLoadBalancerProps> = ({
               transition: "all 0.4s ease",
               width: `${Math.min(100, loadPercent)}%`,
               background: isOverloaded 
-                ? "linear-gradient(90deg, #f59e0b, #ef4444)" 
+                ? "linear-gradient(90deg, #a855f7, #ef4444)" 
                 : loadPercent >= 80 
-                ? "linear-gradient(90deg, #f59e0b, #eab308)" 
+                ? "linear-gradient(90deg, #06b6d4, #6366f1)" 
                 : "linear-gradient(90deg, #10b981, #06b6d4)",
               boxShadow: isOverloaded ? "0 0 10px rgba(239, 68, 68, 0.35)" : "none"
             }}

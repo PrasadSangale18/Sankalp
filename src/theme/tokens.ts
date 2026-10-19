@@ -5,7 +5,7 @@ export const PILLARS = [
   { id: "mental",     name: "Mental",     subtitle: "The Operating System", icon: "Brain",      color: "#4d9eff", glow: "rgba(77,158,255,0.22)",  bg: "rgba(77,158,255,0.07)", border: "rgba(77,158,255,0.22)" },
   { id: "relational", name: "Relational", subtitle: "The Support Structure", icon: "Heart",      color: "#ff4d7e", glow: "rgba(255,77,126,0.22)",  bg: "rgba(255,77,126,0.07)", border: "rgba(255,77,126,0.22)" },
   { id: "spiritual",  name: "Spiritual",  subtitle: "The Compass",           icon: "Star",       color: "#b57bff", glow: "rgba(181,123,255,0.22)", bg: "rgba(181,123,255,0.07)", border: "rgba(181,123,255,0.22)" },
-  { id: "financial",  name: "Financial",  subtitle: "The Amplifier",         icon: "TrendingUp", color: "#fbbf24", glow: "rgba(251,191,36,0.22)",  bg: "rgba(251,191,36,0.07)",  border: "rgba(251,191,36,0.22)"  },
+  { id: "financial",  name: "Financial",  subtitle: "The Amplifier",         icon: "TrendingUp", color: "#06b6d4", glow: "rgba(6,182,212,0.22)",   bg: "rgba(6,182,212,0.07)",  border: "rgba(6,182,212,0.22)"  },
 ] as const;
 
 export const QUADRANTS = [
@@ -20,7 +20,7 @@ export const NOTE_COLORS = [
   { id: "green",   bg: "rgba(0,217,126,0.08)",  border: "rgba(0,217,126,0.25)",  label: "Emerald" },
   { id: "blue",    bg: "rgba(77,158,255,0.08)",  border: "rgba(77,158,255,0.25)",  label: "Sapphire" },
   { id: "purple",  bg: "rgba(181,123,255,0.08)", border: "rgba(181,123,255,0.25)", label: "Amethyst" },
-  { id: "yellow",  bg: "rgba(251,191,36,0.08)",  border: "rgba(251,191,36,0.25)",  label: "Amber"   },
+  { id: "yellow",  bg: "rgba(99,102,241,0.08)",  border: "rgba(99,102,241,0.25)",  label: "Indigo"   },
   { id: "red",     bg: "rgba(255,77,126,0.08)",  border: "rgba(255,77,126,0.25)",  label: "Rose"    },
 ] as const;
 

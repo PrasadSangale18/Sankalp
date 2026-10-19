@@ -220,9 +220,9 @@ export const SettingsView = () => {
             <span 
               className="ui-pill" 
               style={{ 
-                color: isOnline ? '#10b981' : '#f59e0b',
-                borderColor: isOnline ? 'rgba(16,185,129,0.3)' : 'rgba(245,158,11,0.3)',
-                background: isOnline ? 'rgba(16,185,129,0.08)' : 'rgba(245,158,11,0.08)',
+                color: isOnline ? '#10b981' : '#06b6d4',
+                borderColor: isOnline ? 'rgba(16,185,129,0.3)' : 'rgba(6,182,212,0.3)',
+                background: isOnline ? 'rgba(16,185,129,0.08)' : 'rgba(6,182,212,0.08)',
                 fontWeight: 500,
                 fontSize: 11,
                 gap: 5
@@ -252,7 +252,7 @@ export const SettingsView = () => {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 10, background: "rgba(0,0,0,0.25)", padding: "10px 14px", borderRadius: 8, border: "1px solid var(--border-subtle)" }}>
           <div>
             <div className="text-meta" style={{ fontSize: 11 }}>Outbox Queue</div>
-            <div style={{ fontSize: 13, fontWeight: 550, color: outboxCount > 0 ? "#f59e0b" : "#10b981", marginTop: 2 }}>
+            <div style={{ fontSize: 13, fontWeight: 550, color: outboxCount > 0 ? "#06b6d4" : "#10b981", marginTop: 2 }}>
               {outboxCount === 0 ? "0 pending (up to date)" : `${outboxCount} change${outboxCount === 1 ? '' : 's'} queued`}
             </div>
           </div>
@@ -286,7 +286,7 @@ export const SettingsView = () => {
                 <button type="submit" className="btn-primary" style={{ padding: "9px 16px" }}>
                   Send Magic Link
                 </button>
-                {authStatus && <div style={{ fontSize: 12, color: "#f59e0b" }}>{authStatus}</div>}
+                {authStatus && <div style={{ fontSize: 12, color: "#06b6d4" }}>{authStatus}</div>}
               </form>
             ) : (
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -320,8 +320,8 @@ export const SettingsView = () => {
                 </div>
 
                 {syncState.pendingConflictResolution && (
-                  <div style={{ marginTop: 12, padding: 16, background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.3)", borderRadius: 8 }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 8, color: "#f59e0b", fontWeight: 600, fontSize: 14 }}>
+                  <div style={{ marginTop: 12, padding: 16, background: "rgba(139,92,246,0.08)", border: "1px solid rgba(139,92,246,0.3)", borderRadius: 8 }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8, color: "#8b5cf6", fontWeight: 600, fontSize: 14 }}>
                       <AlertTriangle size={16} />
                       <span>Sync Conflict Detected</span>
                     </div>

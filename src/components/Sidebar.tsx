@@ -21,6 +21,7 @@ import {
   Layers
 } from 'lucide-react';
 import { SidebarToggleButton } from './SidebarToggleButton';
+import { SankalpLogo } from './LifeOSLogo';
 
 interface SidebarProps {
   currentTab: string;
@@ -162,35 +163,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 onTabChange('tasks');
                 if (onClose) onClose();
               }}
-              className="flex items-center gap-3 group text-left cursor-pointer transition-transform"
+              className="flex items-center group text-left cursor-pointer transition-transform"
+              title="SANKALP — Return to Primary Matrix"
             >
-              <div className="relative flex items-center justify-center">
-                <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" className="transform group-hover:scale-105 transition-transform duration-300 drop-shadow-md group-hover:drop-shadow-[0_0_12px_rgba(99,102,241,0.6)] shrink-0">
-                  <defs>
-                    <linearGradient id="sankalpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#6366F1" />
-                      <stop offset="100%" stopColor="#3B82F6" />
-                    </linearGradient>
-                  </defs>
-                  {/* Outer Shield / Emblem */}
-                  <path d="M20 3L35 9.5V22C35 29.5 28.5 35 20 37C11.5 35 5 29.5 5 22V9.5L20 3Z" fill="url(#sankalpGrad)" />
-                  {/* Inner Cutout (adaptive to sidebar) */}
-                  <path d="M20 7L31 11.5V21.5C31 27.5 26 31.5 20 33C14 31.5 9 27.5 9 21.5V11.5L20 7Z" className="fill-white dark:fill-[#191a19] transition-colors" />
-                  {/* Central Core Shield */}
-                  <path d="M20 11L26 13.5V20.5C26 24.5 23.5 27.5 20 29C16.5 27.5 14 24.5 14 20.5V13.5L20 11Z" fill="url(#sankalpGrad)" />
-                  {/* Inner detail (White / Dark mode adaptive) */}
-                  <circle cx="20" cy="18" r="2.5" className="fill-white dark:fill-slate-900 transition-colors" />
-                  <path d="M20 23V25" className="stroke-white dark:stroke-slate-900 transition-colors" strokeWidth="2.5" strokeLinecap="round" />
-                </svg>
-              </div>
-              <div>
-                <span className="text-sm font-extrabold tracking-wider text-slate-900 dark:text-white font-mono block leading-tight uppercase group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                  SANKALP
-                </span>
-                <span className="text-[10px] text-indigo-600 dark:text-indigo-400 font-medium tracking-tight block uppercase">
-                  Autonomous Life OS
-                </span>
-              </div>
+              <SankalpLogo 
+                variant="full" 
+                size={34} 
+                className="group-hover:scale-[1.02] transition-transform" 
+              />
             </button>
 
             <div className="flex items-center gap-1">

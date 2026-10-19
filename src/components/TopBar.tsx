@@ -5,9 +5,13 @@ import {
   LayoutGrid, 
   List, 
   FolderKanban, 
-  Inbox
+  Inbox,
+  Search,
+  Sparkles,
+  Plus
 } from 'lucide-react';
 import { SidebarToggleButton } from './SidebarToggleButton';
+import { SankalpLogo } from './LifeOSLogo';
 
 interface TopBarProps {
   currentView: 'matrix' | 'list' | 'projects' | 'inbox';
@@ -63,9 +67,9 @@ const getPillarGlassGlow = (pillar?: string) => {
       };
     case 'financial':
       return {
-        glow: 'from-amber-500/25 via-yellow-400/20 to-amber-500/20 dark:from-amber-500/30 dark:via-yellow-500/15 dark:to-amber-500/10',
-        sheen: 'bg-gradient-to-b from-amber-500/10 via-yellow-400/4 to-transparent dark:from-amber-500/14 dark:via-transparent dark:to-transparent',
-        line: 'via-amber-400/50 dark:via-amber-400/35'
+        glow: 'from-cyan-500/25 via-teal-400/20 to-cyan-500/20 dark:from-cyan-500/30 dark:via-teal-500/15 dark:to-cyan-500/10',
+        sheen: 'bg-gradient-to-b from-cyan-500/10 via-teal-400/4 to-transparent dark:from-cyan-500/14 dark:via-transparent dark:to-transparent',
+        line: 'via-cyan-400/50 dark:via-cyan-400/35'
       };
     default:
       // Sankalp signature luminous electric indigo & azure liquid glass spread
@@ -85,6 +89,10 @@ export const TopBar: React.FC<TopBarProps> = ({
   isDarkMode,
   onToggleDarkMode,
   activePillar,
+  onQuickCapture,
+  onOpenPromptWise: _onOpenPromptWise,
+  onOpenCopilot,
+  onSearchClick,
   pageTitle = "Shift Radar",
   onToggleSidebar,
   onMenuToggle,
@@ -191,20 +199,68 @@ export const TopBar: React.FC<TopBarProps> = ({
         )}
       </div>
 
-      {/* Center: Big Capital SANKALP Brand Title (Exact PRAHARI Styling & Hover) */}
+      {/* Center: Official SANKALP Brand Emblem & Title */}
       <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center pointer-events-auto z-10">
         <button
           type="button"
           onClick={onLogoClick}
-          className="text-base sm:text-xl md:text-2xl font-black tracking-[0.18em] sm:tracking-[0.25em] text-slate-900 dark:text-white uppercase font-mono select-none hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors drop-shadow-sm whitespace-nowrap cursor-pointer"
+          className="group flex items-center gap-2 sm:gap-2.5 px-2.5 py-1 rounded-xl hover:bg-slate-100/70 dark:hover:bg-white/[0.04] transition-all duration-200 cursor-pointer select-none"
+          title="SANKALP — Return to Primary Matrix"
         >
-          SANKALP
+          <SankalpLogo 
+            variant="icon" 
+            size={24} 
+            className="transform group-hover:scale-110 transition-transform duration-300 drop-shadow-sm group-hover:drop-shadow-[0_0_12px_rgba(99,102,241,0.6)]" 
+          />
+          <span className="text-base sm:text-xl md:text-2xl font-black tracking-[0.18em] sm:tracking-[0.22em] text-slate-900 dark:text-white uppercase font-mono group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors drop-shadow-xs whitespace-nowrap">
+            SANKALP
+          </span>
         </button>
       </div>
 
-      {/* Right Controls: Exact PRAHARI 3-item layout (Theme toggle, Bell badge, Profile pill) */}
-      <div className="relative z-10 flex items-center gap-2 sm:gap-3">
-        {/* Theme Toggle Button - Calm neutral slate by default; glows on hover */}
+      {/* Right Controls: Search, Copilot, Quick Capture, Theme toggle */}
+      <div className="relative z-10 flex items-center gap-1.5 sm:gap-2.5">
+        {/* Search / Command Palette (Ctrl+K) */}
+        {onSearchClick && (
+          <button
+            type="button"
+            onClick={onSearchClick}
+            className="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-100/90 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/[0.08] hover:border-slate-300 dark:hover:border-white/[0.2] text-xs text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition-all cursor-pointer"
+            title="Search & Command Palette (Ctrl+K)"
+          >
+            <Search className="w-3.5 h-3.5" />
+            <span className="hidden md:inline font-medium">Search...</span>
+            <kbd className="hidden lg:inline text-[10px] font-mono px-1 py-0.2 bg-white dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.1] rounded text-slate-400">⌘K</kbd>
+          </button>
+        )}
+
+        {/* AI Copilot Launcher */}
+        {onOpenCopilot && (
+          <button
+            type="button"
+            onClick={onOpenCopilot}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 text-indigo-600 dark:text-indigo-400 text-xs font-bold transition-all shadow-xs hover:scale-105 active:scale-95 cursor-pointer"
+            title="Open Autonomous AI Copilot"
+          >
+            <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 animate-pulse" />
+            <span className="hidden sm:inline">AI Copilot</span>
+          </button>
+        )}
+
+        {/* Quick Capture + Task */}
+        {onQuickCapture && (
+          <button
+            type="button"
+            onClick={onQuickCapture}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-600 text-white text-xs font-bold shadow-[0_0_15px_rgba(99,102,241,0.3)] hover:shadow-[0_0_20px_rgba(99,102,241,0.5)] transition-all hover:scale-105 active:scale-95 cursor-pointer"
+            title="Quick Capture Task (Ctrl+N)"
+          >
+            <Plus className="w-3.5 h-3.5" strokeWidth={2.5} />
+            <span className="hidden sm:inline">Capture</span>
+          </button>
+        )}
+
+        {/* Theme Toggle Button */}
         <button
           type="button"
           onClick={onToggleDarkMode}
@@ -217,23 +273,6 @@ export const TopBar: React.FC<TopBarProps> = ({
             <Moon className="w-4 h-4 text-slate-500 group-hover:text-indigo-600 transition-all duration-200 group-hover:scale-110" />
           )}
         </button>
-
-        {/* Notification Bell with Badge */}
-        <div className="relative">
-          <button
-            type="button"
-            className="w-9 h-9 rounded-xl bg-slate-50 dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer flex items-center justify-center shrink-0"
-            title="12 Active Notifications"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-bell">
-              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
-              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
-            </svg>
-          </button>
-          <span className="absolute -top-1 -right-1 px-1.5 py-0.2 rounded-full text-[9px] font-bold bg-[#EF4444] text-white shadow-xs font-mono">
-            12
-          </span>
-        </div>
 
         {/* Optional Right Action Slot */}
         {children && (

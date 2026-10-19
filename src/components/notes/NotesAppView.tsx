@@ -331,7 +331,7 @@ export const NotesAppView: React.FC<NotesAppViewProps> = ({
                   right: 10, 
                   background: 'rgba(0,0,0,0.65)', 
                   backdropFilter: 'blur(4px)',
-                  color: '#f59e0b',
+                  color: '#6366f1',
                   padding: '4px 8px',
                   borderRadius: 9999,
                   display: 'flex',
@@ -360,8 +360,8 @@ export const NotesAppView: React.FC<NotesAppViewProps> = ({
                     display: 'flex', 
                     alignItems: 'center', 
                     gap: 4, 
-                    color: '#f59e0b',
-                    background: 'rgba(245, 158, 11, 0.14)',
+                    color: '#6366f1',
+                    background: 'rgba(99, 102, 241, 0.14)',
                     padding: '2px 7px',
                     borderRadius: 9999,
                     fontSize: 10,
@@ -417,7 +417,7 @@ export const NotesAppView: React.FC<NotesAppViewProps> = ({
                 background: 'transparent',
                 border: 'none',
                 cursor: 'pointer',
-                color: isPinned ? '#f59e0b' : 'var(--text-tertiary)',
+                color: isPinned ? '#6366f1' : 'var(--text-tertiary)',
                 padding: 4,
                 borderRadius: '50%',
                 display: 'flex',
@@ -427,7 +427,7 @@ export const NotesAppView: React.FC<NotesAppViewProps> = ({
               }}
               title={isPinned ? 'Unpin note' : 'Pin note to top'}
             >
-              <Pin size={15} fill={isPinned ? '#f59e0b' : 'none'} />
+              <Pin size={15} fill={isPinned ? '#6366f1' : 'none'} />
             </button>
           </div>
 
@@ -1009,8 +1009,8 @@ export const NotesAppView: React.FC<NotesAppViewProps> = ({
                 
                 {/* 1. PINNED SECTION */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#f59e0b', fontSize: 11.5, fontWeight: 700, letterSpacing: '0.04em' }}>
-                    <Pin size={13} fill="#f59e0b" />
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#6366f1', fontSize: 11.5, fontWeight: 700, letterSpacing: '0.04em' }}>
+                    <Pin size={13} fill="#6366f1" />
                     <span>PINNED ({pinnedNotes.length})</span>
                   </div>
                   

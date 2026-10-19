@@ -439,13 +439,13 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
             <div className="p-6 sm:p-8 flex flex-col gap-6">
               <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                  <div className="w-10 h-10 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
                     <Sparkles className="w-5 h-5" />
                   </div>
                   <div>
                     <h3 className="text-base font-bold text-white flex items-center gap-2">
                       Post-Flow Distraction Triage
-                      <span className="text-xs px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30 font-mono">
+                      <span className="text-xs px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 font-mono">
                         {sessionParkedItems.length} Remaining
                       </span>
                     </h3>
@@ -487,7 +487,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                       className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-white/[0.15] transition-all"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-2 h-2 rounded-full bg-amber-400 shrink-0" />
+                        <div className="w-2 h-2 rounded-full bg-cyan-400 shrink-0" />
                         <span className="text-sm font-medium text-slate-200">{item.title}</span>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
@@ -580,7 +580,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                   onClick={() => setIsRunning(!isRunning)}
                   className={`px-6 py-2.5 rounded-xl font-medium text-sm flex items-center gap-2 shadow-lg transition-all ${
                     isRunning 
-                      ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30 hover:bg-amber-500/30' 
+                      ? 'bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 hover:bg-cyan-500/30' 
                       : 'bg-indigo-600 text-white hover:bg-indigo-500 shadow-[0_4px_16px_rgba(99,102,241,0.35)]'
                   }`}
                 >
@@ -747,9 +747,9 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
               )}
 
               {/* Park Distraction (Anti-Context Switch Drawer) */}
-              <div className="p-4 rounded-2xl bg-amber-500/[0.04] border border-amber-500/[0.15] flex flex-col gap-2.5">
+              <div className="p-4 rounded-2xl bg-indigo-500/[0.06] border border-indigo-500/[0.2] flex flex-col gap-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-mono text-amber-400 font-semibold flex items-center gap-1.5">
+                  <span className="text-[11px] font-mono text-indigo-400 font-semibold flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5" />
                     Park Distraction
                   </span>
@@ -762,12 +762,12 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                     value={distractionText}
                     onChange={e => setDistractionText(e.target.value)}
                     placeholder="Stray thought that popped up..."
-                    className="w-full bg-black/40 border border-white/[0.1] rounded-xl pl-3 pr-8 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"
+                    className="w-full bg-black/40 border border-white/[0.1] rounded-xl pl-3 pr-8 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400"
                   />
                   <button
                     type="submit"
                     disabled={!distractionText.trim()}
-                    className="absolute right-2 text-amber-400 disabled:opacity-30 hover:scale-110 transition-all"
+                    className="absolute right-2 text-indigo-400 disabled:opacity-30 hover:scale-110 transition-all"
                   >
                     <Send className="w-3.5 h-3.5" />
                   </button>

@@ -545,7 +545,7 @@ export const ProductivityUtilsView: React.FC<{
                 onClick={(e) => toggleFavorite(e, activeUtil.id)}
                 className={`p-2 rounded-xl border transition-colors cursor-pointer ${
                   favorites.includes(activeUtil.id)
-                    ? 'bg-yellow-400/10 border-yellow-400/30 text-yellow-400'
+                    ? 'bg-indigo-500/10 border-indigo-500/30 text-indigo-500 dark:text-indigo-400'
                     : 'bg-slate-50 dark:bg-[#0a0a0a] border-slate-200 dark:border-white/[0.08] text-slate-400 hover:text-slate-200'
                 }`}
                 title={favorites.includes(activeUtil.id) ? 'Favorited' : 'Add to Favorites'}
@@ -854,7 +854,7 @@ export const ProductivityUtilsView: React.FC<{
                       : 'bg-slate-50 dark:bg-[#0a0a0a] border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
-                  <Star size={13} className={showFavoritesOnly ? 'fill-current' : 'text-yellow-400 fill-yellow-400/20'} />
+                  <Star size={13} className={showFavoritesOnly ? 'fill-current' : 'text-indigo-500 fill-indigo-500/20'} />
                   <span>Favorites ({favorites.length})</span>
                 </button>
 
@@ -947,7 +947,7 @@ export const ProductivityUtilsView: React.FC<{
           {!isFiltered && favoriteTools.length > 0 && (
             <div className="space-y-3 pt-1">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
-                <Star size={14} className="text-yellow-400 fill-yellow-400" />
+                <Star size={14} className="text-indigo-500 fill-indigo-500" />
                 <span>Favorite Tools</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -1047,7 +1047,7 @@ export const ProductivityUtilsView: React.FC<{
                               onClick={(e) => toggleFavorite(e, util.id)}
                               className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                                 isFavorited 
-                                  ? 'text-yellow-400 hover:text-yellow-300' 
+                                  ? 'text-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400' 
                                   : 'text-slate-400 hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#2a2b2a]'
                               }`}
                               title={isFavorited ? 'Remove from favorites' : 'Add to favorites'}

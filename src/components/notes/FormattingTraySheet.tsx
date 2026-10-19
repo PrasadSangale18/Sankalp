@@ -38,10 +38,10 @@ export const FormattingTraySheet: React.FC<FormattingTraySheetProps> = ({
   if (!isOpen) return null;
 
   const HIGHLIGHT_COLORS = [
-    { id: 'yellow', hex: '#fef08a', border: '#eab308', label: 'Yellow' },
+    { id: 'yellow', hex: '#e0e7ff', border: '#6366f1', label: 'Indigo' },
     { id: 'purple', hex: '#ede9fe', border: '#8b5cf6', label: 'Purple' },
     { id: 'green', hex: '#bbf7d0', border: '#22c55e', label: 'Green' },
-    { id: 'orange', hex: '#fed7aa', border: '#f97316', label: 'Orange' },
+    { id: 'orange', hex: '#cffafe', border: '#06b6d4', label: 'Cyan' },
   ];
 
   return (

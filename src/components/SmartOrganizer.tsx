@@ -272,7 +272,7 @@ export const SmartOrganizer = () => {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <div style={{ width: 30, height: 30, borderRadius: 8, background: "rgba(245,158,11,0.12)", color: "#f59e0b", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div style={{ width: 30, height: 30, borderRadius: 8, background: "rgba(99,102,241,0.12)", color: "#6366f1", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <Wand2 size={16} />
           </div>
           <div>
@@ -325,7 +325,7 @@ export const SmartOrganizer = () => {
               <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
                 <div>
                   <div style={{ fontSize: 18, fontWeight: 700, color: "var(--text-primary)", display: "flex", alignItems: "center", gap: 8 }}>
-                    <Sparkles size={18} color="#f59e0b" />
+                    <Sparkles size={18} color="#6366f1" />
                     <span>CSV & Text Bulk Intake</span>
                   </div>
                   <div style={{ fontSize: 13, color: "var(--text-secondary)", marginTop: 4, lineHeight: 1.5 }}>
@@ -384,8 +384,8 @@ export const SmartOrganizer = () => {
                 style={{
                   position: 'relative',
                   cursor: 'pointer',
-                  border: `2px dashed ${dragOver ? '#f59e0b' : 'var(--border-strong, #cbd0d8)'}`,
-                  backgroundColor: dragOver ? 'rgba(245, 158, 11, 0.05)' : 'var(--bg-surface-elevated, #f8f9fa)',
+                  border: `2px dashed ${dragOver ? '#6366f1' : 'var(--border-strong, #cbd0d8)'}`,
+                  backgroundColor: dragOver ? 'rgba(99, 102, 241, 0.05)' : 'var(--bg-surface-elevated, #f8f9fa)',
                   borderRadius: 16,
                   padding: '24px 20px',
                   textAlign: 'center',
@@ -403,16 +403,16 @@ export const SmartOrganizer = () => {
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
                   <div 
                     style={{ 
-                      width: 48, 
-                      height: 48, 
-                      borderRadius: 14, 
-                      backgroundColor: dragOver ? 'rgba(245, 158, 11, 0.2)' : 'var(--bg-surface)', 
-                      color: dragOver ? '#f59e0b' : 'var(--text-secondary)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      border: '1px solid var(--border-default)'
-                    }}
+                    width: 48, 
+                    height: 48, 
+                    borderRadius: 14, 
+                    backgroundColor: dragOver ? 'rgba(99, 102, 241, 0.2)' : 'var(--bg-surface)', 
+                    color: dragOver ? '#6366f1' : 'var(--text-secondary)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    border: '1px solid var(--border-default)'
+                  }}
                   >
                     <UploadCloud size={24} />
                   </div>
@@ -421,7 +421,7 @@ export const SmartOrganizer = () => {
                       {dragOver ? 'Drop file here to import' : 'Drag & drop CSV, TXT, or MD file here'}
                     </div>
                     <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 2 }}>
-                      or <span style={{ color: '#f59e0b', fontWeight: 600 }}>click to browse</span> from your computer
+                      or <span style={{ color: '#6366f1', fontWeight: 600 }}>click to browse</span> from your computer
                     </div>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 4 }}>
@@ -490,7 +490,7 @@ export const SmartOrganizer = () => {
           {bulkStage === 'processing' && (
             <div className="glass-panel" style={{ padding: "36px 28px", display: "flex", flexDirection: "column", gap: 20, background: "var(--bg-surface)" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-                <div style={{ width: 44, height: 44, borderRadius: 12, backgroundColor: "rgba(245, 158, 11, 0.12)", color: "#f59e0b", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <div style={{ width: 44, height: 44, borderRadius: 12, backgroundColor: "rgba(99, 102, 241, 0.12)", color: "#6366f1", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   <Loader2 size={24} className="animate-spin" />
                 </div>
                 <div>
@@ -506,15 +506,15 @@ export const SmartOrganizer = () => {
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 12, fontWeight: 700, fontFamily: "var(--font-mono)" }}>
                   <span style={{ color: "var(--text-secondary)" }}>AI Atomization Pipeline</span>
-                  <span style={{ color: "#f59e0b" }}>{progress}%</span>
+                  <span style={{ color: "#6366f1" }}>{progress}%</span>
                 </div>
                 <div style={{ width: "100%", backgroundColor: "var(--bg-surface-elevated)", borderRadius: 9999, height: 8, overflow: "hidden" }}>
                   <div 
                     style={{ 
                       height: 8, 
                       borderRadius: 9999, 
-                      background: "linear-gradient(90deg, #f59e0b, #ef4444)", 
-                      boxShadow: "0 0 12px rgba(245, 158, 11, 0.4)",
+                      background: "linear-gradient(90deg, #6366f1, #06b6d4)", 
+                      boxShadow: "0 0 12px rgba(99, 102, 241, 0.4)",
                       width: `${progress}%`,
                       transition: "width 0.3s ease"
                     }} 
@@ -786,7 +786,7 @@ export const SmartOrganizer = () => {
           {duplicatePairs.map(([a, b], idx) => (
             <div key={idx} className="glass-panel" style={{ padding: "16px 20px", display: "flex", flexDirection: "column", gap: 12 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <span className="ui-pill" style={{ color: "#f59e0b", borderColor: "rgba(245,158,11,0.3)", background: "rgba(245,158,11,0.08)", fontSize: 11 }}>
+                <span className="ui-pill" style={{ color: "#8b5cf6", borderColor: "rgba(139,92,246,0.3)", background: "rgba(139,92,246,0.08)", fontSize: 11 }}>
                   Potential Match #{idx + 1}
                 </span>
               </div>

@@ -82,9 +82,9 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
       label: 'Decision Making',
       sublabel: 'Pairwise Matrix & Pre-Mortem',
       icon: Scale,
-      color: '#f59e0b',
-      bg: 'rgba(245, 158, 11, 0.1)',
-      border: 'rgba(245, 158, 11, 0.3)'
+      color: '#06b6d4',
+      bg: 'rgba(6, 182, 212, 0.1)',
+      border: 'rgba(6, 182, 212, 0.3)'
     }
   ];
 

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { supabase, hasSupabase } from '../utils/supabaseClient';
 import type { User } from '../types';
 import { PillarUniverse } from './PillarUniverse';
+import { SankalpLogo } from './LifeOSLogo';
 import './LoginScreen.css';
 import { 
   Lock, 
@@ -188,10 +189,11 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
         {/* Left Column: Brand & Animated 5-Pillar Constellation */}
         <div className="login-hero-col">
           
-          <div className="reveal-0">
-            <div className="brand-badge">
+          <div className="reveal-0" style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 12, flexWrap: 'wrap' }}>
+            <SankalpLogo variant="full" size={36} />
+            <div className="brand-badge" style={{ margin: 0 }}>
               <span className="brand-badge-dot" />
-              <span>aisankalp • System Ready</span>
+              <span>System Ready</span>
             </div>
           </div>
 

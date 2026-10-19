@@ -358,7 +358,7 @@ export const CommandPalette = ({
                       {item.type === 'task' ? (
                         <CheckCircle2 size={14} color="#3b82f6" />
                       ) : (item.type === 'project' || item.type === 'goal') ? (
-                        <Target size={14} color="#f59e0b" />
+                        <Target size={14} color="#8b5cf6" />
                       ) : (
                         <FileText size={14} color="#10b981" />
                       )}

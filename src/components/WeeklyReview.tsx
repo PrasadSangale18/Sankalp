@@ -344,12 +344,12 @@ export const WeeklyReview = () => {
                   style={{ 
                     fontSize: 12, 
                     padding: "5px 12px", 
-                    color: t.isPriority ? "#f59e0b" : "var(--text-secondary)",
-                    borderColor: t.isPriority ? "rgba(245,158,11,0.4)" : "transparent",
+                    color: t.isPriority ? "#6366f1" : "var(--text-secondary)",
+                    borderColor: t.isPriority ? "rgba(99,102,241,0.4)" : "transparent",
                     gap: 4
                   }}
                 >
-                  <Star size={12} fill={t.isPriority ? "#f59e0b" : "none"} />
+                  <Star size={12} fill={t.isPriority ? "#6366f1" : "none"} />
                   <span>{t.isPriority ? 'Top Priority' : 'Select'}</span>
                 </button>
               </div>
@@ -461,7 +461,7 @@ export const WeeklyReview = () => {
           {/* Summary Checklist Cards */}
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 12 }}>
             <div style={{ padding: "14px 16px", borderRadius: 10, background: "rgba(255,255,255,0.02)", border: "1px solid var(--border-subtle)", display: "flex", flexDirection: "column", gap: 6 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 7, color: inboxItems.length === 0 ? "#10b981" : "#f59e0b", fontSize: 13, fontWeight: 600 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 7, color: inboxItems.length === 0 ? "#10b981" : "#06b6d4", fontSize: 13, fontWeight: 600 }}>
                 <Inbox size={15} />
                 <span>Inbox Status</span>
               </div>
@@ -481,8 +481,8 @@ export const WeeklyReview = () => {
             </div>
 
             <div style={{ padding: "14px 16px", borderRadius: 10, background: "rgba(255,255,255,0.02)", border: "1px solid var(--border-subtle)", display: "flex", flexDirection: "column", gap: 6 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 7, color: "#f59e0b", fontSize: 13, fontWeight: 600 }}>
-                <Star size={15} fill="#f59e0b" />
+              <div style={{ display: "flex", alignItems: "center", gap: 7, color: "#6366f1", fontSize: 13, fontWeight: 600 }}>
+                <Star size={15} fill="#6366f1" />
                 <span>Weekly Priorities ({priorityItems.length}/3)</span>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 4, marginTop: 4 }}>

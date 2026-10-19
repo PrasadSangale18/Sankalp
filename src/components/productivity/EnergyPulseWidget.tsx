@@ -86,9 +86,9 @@ export const EnergyPulseWidget: React.FC = () => {
           alignItems: "center", 
           justifyContent: "center", 
           flexShrink: 0,
-          background: currentEnergy >= 4 ? "rgba(16, 185, 129, 0.12)" : currentEnergy === 3 ? "rgba(59, 130, 246, 0.12)" : currentEnergy > 0 ? "rgba(245, 158, 11, 0.12)" : "var(--bg-surface-elevated)",
-          color: currentEnergy >= 4 ? "#10b981" : currentEnergy === 3 ? "#3b82f6" : currentEnergy > 0 ? "#f59e0b" : "var(--text-tertiary)",
-          border: `1px solid ${currentEnergy >= 4 ? "rgba(16, 185, 129, 0.25)" : currentEnergy === 3 ? "rgba(59, 130, 246, 0.25)" : currentEnergy > 0 ? "rgba(245, 158, 11, 0.25)" : "var(--border-subtle)"}`,
+          background: currentEnergy >= 4 ? "rgba(16, 185, 129, 0.12)" : currentEnergy === 3 ? "rgba(59, 130, 246, 0.12)" : currentEnergy > 0 ? "rgba(139, 92, 246, 0.12)" : "var(--bg-surface-elevated)",
+          color: currentEnergy >= 4 ? "#10b981" : currentEnergy === 3 ? "#3b82f6" : currentEnergy > 0 ? "#8b5cf6" : "var(--text-tertiary)",
+          border: `1px solid ${currentEnergy >= 4 ? "rgba(16, 185, 129, 0.25)" : currentEnergy === 3 ? "rgba(59, 130, 246, 0.25)" : currentEnergy > 0 ? "rgba(139, 92, 246, 0.25)" : "var(--border-subtle)"}`,
           transition: "all 0.2s ease"
         }}>
           <BatteryCharging size={18} />
@@ -122,9 +122,9 @@ export const EnergyPulseWidget: React.FC = () => {
         <div style={{ display: "flex", alignItems: "center", gap: 3, background: "var(--bg-surface-elevated)", padding: 3, borderRadius: 10, border: "1px solid var(--border-subtle)" }}>
           {[1, 2, 3, 4, 5].map(lvl => {
             const isSelected = currentEnergy === lvl;
-            const activeColor = lvl <= 2 ? "#f59e0b" : lvl === 3 ? "#3b82f6" : "#10b981";
-            const activeBg = lvl <= 2 ? "rgba(245, 158, 11, 0.18)" : lvl === 3 ? "rgba(59, 130, 246, 0.18)" : "rgba(16, 185, 129, 0.18)";
-            const activeBorder = lvl <= 2 ? "rgba(245, 158, 11, 0.4)" : lvl === 3 ? "rgba(59, 130, 246, 0.4)" : "rgba(16, 185, 129, 0.4)";
+            const activeColor = lvl <= 2 ? "#8b5cf6" : lvl === 3 ? "#3b82f6" : "#10b981";
+            const activeBg = lvl <= 2 ? "rgba(139, 92, 246, 0.18)" : lvl === 3 ? "rgba(59, 130, 246, 0.18)" : "rgba(16, 185, 129, 0.18)";
+            const activeBorder = lvl <= 2 ? "rgba(139, 92, 246, 0.4)" : lvl === 3 ? "rgba(59, 130, 246, 0.4)" : "rgba(16, 185, 129, 0.4)";
             return (
               <button
                 key={lvl}

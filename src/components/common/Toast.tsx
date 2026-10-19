@@ -43,7 +43,7 @@ export const ToastContainer: React.FC = () => {
 
   const icons = {
     success: <CheckCircle2 size={18} color="#10b981" style={{ flexShrink: 0 }} />,
-    warning: <AlertTriangle size={18} color="#f59e0b" style={{ flexShrink: 0 }} />,
+    warning: <AlertTriangle size={18} color="#8b5cf6" style={{ flexShrink: 0 }} />,
     error: <XCircle size={18} color="#ef4444" style={{ flexShrink: 0 }} />,
     info: <Info size={18} color="#3b82f6" style={{ flexShrink: 0 }} />
   };
@@ -56,10 +56,10 @@ export const ToastContainer: React.FC = () => {
       shadow: '0 8px 30px rgba(16, 185, 129, 0.12)'
     },
     warning: {
-      border: 'rgba(245, 158, 11, 0.3)',
+      border: 'rgba(139, 92, 246, 0.3)',
       bg: 'var(--bg-surface, #ffffff)',
-      accent: '#f59e0b',
-      shadow: '0 8px 30px rgba(245, 158, 11, 0.12)'
+      accent: '#8b5cf6',
+      shadow: '0 8px 30px rgba(139, 92, 246, 0.12)'
     },
     error: {
       border: 'rgba(239, 68, 68, 0.3)',

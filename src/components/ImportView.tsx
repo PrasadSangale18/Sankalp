@@ -120,7 +120,7 @@ export const ImportView = () => {
       <div className="glass-panel" style={{ padding: "24px 28px", display: "flex", flexDirection: "column", gap: 18 }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <div style={{ width: 32, height: 32, borderRadius: 8, background: "rgba(245,158,11,0.12)", color: "#f59e0b", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <div style={{ width: 32, height: 32, borderRadius: 8, background: "rgba(99,102,241,0.12)", color: "#6366f1", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <Download size={16} />
             </div>
             <div>
@@ -259,7 +259,7 @@ Examples:
 
           <div style={{ background: "rgba(255,255,255,0.02)", border: "1px solid var(--border-subtle)", borderRadius: 8, padding: 14 }}>
             <div className="text-label" style={{ fontSize: 10 }}>Needs Review</div>
-            <div className="tabular-nums" style={{ fontSize: 20, fontWeight: 700, color: "#f59e0b", marginTop: 4 }}>{uncertain}</div>
+            <div className="tabular-nums" style={{ fontSize: 20, fontWeight: 700, color: "#8b5cf6", marginTop: 4 }}>{uncertain}</div>
           </div>
 
           {blockedCount > 0 && (
@@ -336,7 +336,7 @@ Examples:
                 padding: "12px 14px", 
                 borderRadius: 8, 
                 opacity: item.status === 'skipped' ? 0.45 : 1, 
-                borderLeft: item.confidence <= 0.5 && item.status === 'pending' ? "3px solid #f59e0b" : "3px solid transparent",
+                borderLeft: item.confidence <= 0.5 && item.status === 'pending' ? "3px solid #8b5cf6" : "3px solid transparent",
                 border: "1px solid var(--border-subtle)"
               }}
             >
@@ -383,7 +383,7 @@ Examples:
               </div>
               
               {item.hasDashChain && (
-                <div style={{ color: "#f59e0b", fontSize: 11.5, marginBottom: 8, display: "flex", justifyContent: "space-between", alignItems: "center", background: "rgba(245,158,11,0.08)", padding: "4px 8px", borderRadius: 6 }}>
+                <div style={{ color: "#06b6d4", fontSize: 11.5, marginBottom: 8, display: "flex", justifyContent: "space-between", alignItems: "center", background: "rgba(6,182,212,0.08)", padding: "4px 8px", borderRadius: 6 }}>
                   <span>Contains dash-delimited sub-items.</span>
                   <button onClick={() => handleSplitDashChain(item.id)} className="btn-secondary" style={{ padding: "2px 8px", fontSize: 11 }}>
                     Split Chain

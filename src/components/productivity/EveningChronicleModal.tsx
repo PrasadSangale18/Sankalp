@@ -188,25 +188,25 @@ export const EveningChronicleModal: React.FC<EveningChronicleModalProps> = ({
     >
       <div 
         onClick={e => e.stopPropagation()}
-        className="w-full max-w-2xl bg-[#0D1117] border border-white/[0.12] rounded-3xl p-5 sm:p-7 shadow-2xl relative overflow-hidden flex flex-col gap-6 max-h-[90vh] overflow-y-auto"
+        className="w-full max-w-2xl bg-white dark:bg-[#0D1117] border border-slate-200 dark:border-white/[0.12] rounded-3xl p-5 sm:p-7 shadow-2xl relative overflow-hidden flex flex-col gap-6 max-h-[90vh] overflow-y-auto text-slate-900 dark:text-slate-100"
       >
         {/* Subtle Ambient Glow */}
         <div className="absolute top-0 left-1/4 w-80 h-32 bg-blue-500/10 blur-3xl pointer-events-none rounded-full" />
 
         {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-white/[0.08] relative z-10">
+        <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/[0.08] relative z-10">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-blue-500/20 text-blue-400 border border-blue-500/30 flex items-center justify-center shadow-lg shadow-blue-500/20">
+            <div className="w-10 h-10 rounded-2xl bg-blue-500/10 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 border border-blue-500/20 dark:border-blue-500/30 flex items-center justify-center shadow-lg shadow-blue-500/10">
               <BookOpen className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-sm sm:text-base font-bold text-white tracking-wide flex items-center gap-2">
+              <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white tracking-wide flex items-center gap-2">
                 <span>Autonomous Daily Chronicle</span>
-                <span className="text-[10px] font-mono font-normal px-2 py-0.5 rounded-full bg-white/[0.06] text-blue-300">
+                <span className="text-[10px] font-mono font-normal px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/[0.06] text-blue-600 dark:text-blue-300">
                   Evening Synthesis
                 </span>
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Auto-compiled debrief of your tasks, habits, energy curves, and cognitive focus
               </p>
             </div>
@@ -214,7 +214,7 @@ export const EveningChronicleModal: React.FC<EveningChronicleModalProps> = ({
 
           <button 
             onClick={onClose}
-            className="w-8 h-8 rounded-xl bg-white/[0.04] hover:bg-white/[0.1] text-slate-400 hover:text-white flex items-center justify-center transition-colors"
+            className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/[0.04] hover:bg-slate-200 dark:hover:bg-white/[0.1] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -222,27 +222,27 @@ export const EveningChronicleModal: React.FC<EveningChronicleModalProps> = ({
 
         {/* Telemetry Snapshot Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 relative z-10">
-          <div className="p-3 rounded-2xl bg-white/[0.02] border border-white/[0.06] flex flex-col gap-1">
+          <div className="p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/[0.06] flex flex-col gap-1">
             <span className="text-[10px] font-mono text-slate-500 uppercase">Tasks Shipped</span>
-            <span className="text-base font-bold text-emerald-400 font-mono flex items-center gap-1.5">
+            <span className="text-base font-bold text-emerald-600 dark:text-emerald-400 font-mono flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4" /> {completedToday.length}
             </span>
           </div>
-          <div className="p-3 rounded-2xl bg-white/[0.02] border border-white/[0.06] flex flex-col gap-1">
+          <div className="p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/[0.06] flex flex-col gap-1">
             <span className="text-[10px] font-mono text-slate-500 uppercase">Habits Maintained</span>
-            <span className="text-base font-bold text-amber-400 font-mono flex items-center gap-1.5">
+            <span className="text-base font-bold text-indigo-600 dark:text-indigo-400 font-mono flex items-center gap-1.5">
               <Flame className="w-4 h-4" /> {habitsDoneToday.length}
             </span>
           </div>
-          <div className="p-3 rounded-2xl bg-white/[0.02] border border-white/[0.06] flex flex-col gap-1">
+          <div className="p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/[0.06] flex flex-col gap-1">
             <span className="text-[10px] font-mono text-slate-500 uppercase">Energy Rating</span>
-            <span className="text-base font-bold text-amber-400 font-mono flex items-center gap-1.5">
+            <span className="text-base font-bold text-sky-600 dark:text-sky-400 font-mono flex items-center gap-1.5">
               <Zap className="w-4 h-4" /> {todayPulse?.energyRating || 3}/5
             </span>
           </div>
-          <div className="p-3 rounded-2xl bg-white/[0.02] border border-white/[0.06] flex flex-col gap-1">
+          <div className="p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/[0.06] flex flex-col gap-1">
             <span className="text-[10px] font-mono text-slate-500 uppercase">Top Dimension</span>
-            <span className="text-xs font-bold text-blue-400 uppercase tracking-wider flex items-center gap-1.5">
+            <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider flex items-center gap-1.5">
               <Layers className="w-3.5 h-3.5" /> {dominantPillar}
             </span>
           </div>
@@ -250,35 +250,35 @@ export const EveningChronicleModal: React.FC<EveningChronicleModalProps> = ({
 
         {/* Narrative Textarea / Editor */}
         <div className="flex flex-col gap-2 relative z-10">
-          <label className="text-xs font-mono text-slate-400 flex items-center justify-between">
-            <span className="flex items-center gap-1.5 text-white font-bold">
-              <Sparkles className="w-3.5 h-3.5 text-indigo-400" /> Synthesized Chronicle
+          <label className="text-xs font-mono text-slate-500 dark:text-slate-400 flex items-center justify-between">
+            <span className="flex items-center gap-1.5 text-slate-900 dark:text-white font-bold">
+              <Sparkles className="w-3.5 h-3.5 text-indigo-500 dark:text-indigo-400" /> Synthesized Chronicle
             </span>
-            <span className="text-[11px] text-slate-500">You can edit or annotate before saving</span>
+            <span className="text-[11px] text-slate-400 dark:text-slate-500">You can edit or annotate before saving</span>
           </label>
           <textarea
             value={chronicleText}
             onChange={e => setChronicleText(e.target.value)}
             rows={8}
-            className="w-full bg-white/[0.02] border border-white/[0.08] focus:border-indigo-500/50 rounded-2xl p-4 text-xs sm:text-sm text-slate-200 leading-relaxed outline-none resize-none font-sans transition-all"
+            className="w-full bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/[0.08] focus:border-indigo-500/50 rounded-2xl p-4 text-xs sm:text-sm text-slate-900 dark:text-slate-200 leading-relaxed outline-none resize-none font-sans transition-all"
             placeholder="Synthesizing daily chronicle..."
           />
         </div>
 
         {/* Footer Actions */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/[0.08] relative z-10">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200 dark:border-white/[0.08] relative z-10">
           <button
             onClick={handleCopy}
-            className="px-3.5 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.1] text-slate-300 text-xs font-semibold transition-all flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-white/[0.04] hover:bg-slate-200 dark:hover:bg-white/[0.08] border border-slate-200 dark:border-white/[0.1] text-slate-700 dark:text-slate-300 text-xs font-semibold transition-all flex items-center gap-1.5"
           >
-            {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+            {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copied ? 'Copied to Clipboard' : 'Copy Text'}</span>
           </button>
 
           <div className="flex items-center gap-2">
             <button
               onClick={onClose}
-              className="px-4 py-2 rounded-xl text-slate-400 hover:text-white text-xs font-semibold transition-colors"
+              className="px-4 py-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-xs font-semibold transition-colors"
             >
               Close
             </button>

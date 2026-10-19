@@ -347,7 +347,7 @@ export const NotesView = ({ onEditTask, onNewNote }: NotesViewProps) => {
               >
                 <div style={{ display: "flex", flexDirection: "column", gap: 4, flex: 1, minWidth: 0 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                    {isPinned && <Pin size={12} color="#f59e0b" fill="#f59e0b" />}
+                    {isPinned && <Pin size={12} color="#6366f1" fill="#6366f1" />}
                     <span style={{ fontSize: 14.5, fontWeight: 600, color: "var(--text-primary)" }}>{note.title}</span>
                     {note.isPrivate && <Lock size={12} color="#f43f5e" />}
                   </div>
@@ -379,10 +379,10 @@ export const NotesView = ({ onEditTask, onNewNote }: NotesViewProps) => {
                   <button 
                     onClick={() => handleTogglePin(note)} 
                     className="btn-ghost" 
-                    style={{ padding: 6, color: isPinned ? "#f59e0b" : "var(--text-tertiary)" }}
+                    style={{ padding: 6, color: isPinned ? "#6366f1" : "var(--text-tertiary)" }}
                     title={isPinned ? "Unpin note" : "Pin note to top"}
                   >
-                    <Pin size={13} fill={isPinned ? "#f59e0b" : "none"} />
+                    <Pin size={13} fill={isPinned ? "#6366f1" : "none"} />
                   </button>
                   <button 
                     onClick={() => onEditTask(note)} 
@@ -447,10 +447,10 @@ export const NotesView = ({ onEditTask, onNewNote }: NotesViewProps) => {
                   <button 
                     onClick={() => handleTogglePin(note)} 
                     className="btn-ghost" 
-                    style={{ padding: 4, color: isPinned ? "#f59e0b" : "var(--text-tertiary)" }}
+                    style={{ padding: 4, color: isPinned ? "#6366f1" : "var(--text-tertiary)" }}
                     title={isPinned ? "Unpin" : "Pin note"}
                   >
-                    <Pin size={13} fill={isPinned ? "#f59e0b" : "none"} />
+                    <Pin size={13} fill={isPinned ? "#6366f1" : "none"} />
                   </button>
                 </div>
 

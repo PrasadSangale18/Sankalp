@@ -128,7 +128,7 @@ export const TaskBreakdownModal = ({
           flexDirection: "column", 
           borderRadius: 14, 
           border: "1px solid var(--border-strong)", 
-          background: "#0e111a", 
+          background: "var(--bg-surface)", 
           overflow: "hidden" 
         }}
       >

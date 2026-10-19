@@ -509,7 +509,7 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = () => {
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 4px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <div style={{ width: 28, height: 28, borderRadius: 8, background: "rgba(245, 158, 11, 0.15)", color: "#f59e0b", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <div style={{ width: 28, height: 28, borderRadius: 8, background: "rgba(99, 102, 241, 0.15)", color: "#6366f1", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   <FileText size={16} />
                 </div>
                 <span style={{ fontSize: 14, fontWeight: 700, color: "var(--text-primary)", letterSpacing: "-0.01em" }}>Notes</span>
@@ -568,8 +568,8 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = () => {
 
             {[
               { id: 'all', label: 'All Notes', icon: FileText, count: viewCounts.all },
-              { id: 'pinned', label: 'Pinned', icon: Pin, count: viewCounts.pinned, color: '#f59e0b' },
-              { id: 'favorites', label: 'Favorites', icon: Star, count: viewCounts.favorites, color: '#eab308' },
+              { id: 'pinned', label: 'Pinned', icon: Pin, count: viewCounts.pinned, color: '#6366f1' },
+              { id: 'favorites', label: 'Favorites', icon: Star, count: viewCounts.favorites, color: '#a855f7' },
               { id: 'archived', label: 'Archived', icon: Archive, count: viewCounts.archived },
               { id: 'trash', label: 'Trash', icon: Trash2, count: viewCounts.trash, color: '#ef4444' }
             ].map(v => {
@@ -817,8 +817,8 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = () => {
                   {/* Title & Status Badges */}
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6 }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 6, overflow: "hidden" }}>
-                      {note.pinned && <Pin size={11} color="#f59e0b" fill="#f59e0b" />}
-                      {note.isFavorite && <Star size={11} color="#eab308" fill="#eab308" />}
+                      {note.pinned && <Pin size={11} color="#6366f1" fill="#6366f1" />}
+                      {note.isFavorite && <Star size={11} color="#a855f7" fill="#a855f7" />}
                       <span style={{ 
                         fontSize: 13.5, 
                         fontWeight: 650, 
@@ -936,11 +936,11 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = () => {
                       gap: 6, 
                       fontSize: 11.5, 
                       fontFamily: "var(--font-mono)",
-                      color: saveStatus === 'saving' ? "#f59e0b" : "#10b981",
-                      background: saveStatus === 'saving' ? "rgba(245, 158, 11, 0.1)" : "rgba(16, 185, 129, 0.1)",
+                      color: saveStatus === 'saving' ? "#0ea5e9" : "#10b981",
+                      background: saveStatus === 'saving' ? "rgba(14, 165, 233, 0.1)" : "rgba(16, 185, 129, 0.1)",
                       padding: "3px 8px",
                       borderRadius: 6,
-                      border: `1px solid ${saveStatus === 'saving' ? "rgba(245, 158, 11, 0.25)" : "rgba(16, 185, 129, 0.25)"}`
+                      border: `1px solid ${saveStatus === 'saving' ? "rgba(14, 165, 233, 0.25)" : "rgba(16, 185, 129, 0.25)"}`
                     }}
                   >
                     <span 
@@ -948,8 +948,8 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = () => {
                         width: 6, 
                         height: 6, 
                         borderRadius: "50%", 
-                        background: saveStatus === 'saving' ? "#f59e0b" : "#10b981",
-                        boxShadow: saveStatus === 'saving' ? "0 0 8px #f59e0b" : "none"
+                        background: saveStatus === 'saving' ? "#0ea5e9" : "#10b981",
+                        boxShadow: saveStatus === 'saving' ? "0 0 8px #0ea5e9" : "none"
                       }} 
                     />
                     <span>{saveStatus === 'saving' ? 'Saving…' : 'Saved'}</span>
@@ -1036,20 +1036,20 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = () => {
                   <button
                     onClick={() => updateItem(activeNote.id, { pinned: !activeNote.pinned })}
                     className="btn-ghost"
-                    style={{ padding: 6, color: activeNote.pinned ? "#f59e0b" : "var(--text-tertiary)" }}
+                    style={{ padding: 6, color: activeNote.pinned ? "#6366f1" : "var(--text-tertiary)" }}
                     title={activeNote.pinned ? "Unpin note" : "Pin note to top"}
                   >
-                    <Pin size={15} fill={activeNote.pinned ? "#f59e0b" : "none"} />
+                    <Pin size={15} fill={activeNote.pinned ? "#6366f1" : "none"} />
                   </button>
 
                   {/* Favorite Star Button */}
                   <button
                     onClick={() => updateItem(activeNote.id, { isFavorite: !activeNote.isFavorite })}
                     className="btn-ghost"
-                    style={{ padding: 6, color: activeNote.isFavorite ? "#eab308" : "var(--text-tertiary)" }}
+                    style={{ padding: 6, color: activeNote.isFavorite ? "#a855f7" : "var(--text-tertiary)" }}
                     title={activeNote.isFavorite ? "Remove from Favorites" : "Add to Favorites"}
                   >
-                    <Star size={15} fill={activeNote.isFavorite ? "#eab308" : "none"} />
+                    <Star size={15} fill={activeNote.isFavorite ? "#a855f7" : "none"} />
                   </button>
 
                   {/* Focus Mode Button */}

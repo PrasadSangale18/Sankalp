@@ -448,11 +448,11 @@ export const NoteDetailView: React.FC<NoteDetailViewProps> = ({
               alignItems: 'center',
               justifyContent: 'center',
               cursor: 'pointer',
-              color: note.pinned ? '#f59e0b' : 'var(--text-tertiary)'
+              color: note.pinned ? '#6366f1' : 'var(--text-tertiary)'
             }}
             title={note.pinned ? 'Unpin Note' : 'Pin Note'}
           >
-            <Pin size={16} fill={note.pinned ? '#f59e0b' : 'none'} />
+            <Pin size={16} fill={note.pinned ? '#6366f1' : 'none'} />
           </button>
 
           <button
