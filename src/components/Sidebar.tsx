@@ -149,7 +149,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <aside
         onMouseEnter={onMouseEnter}
         onMouseLeave={onMouseLeave}
-        className={`fixed top-0 bottom-0 left-0 z-50 w-64 bg-white/95 lg:bg-white/90 dark:bg-[#0a0a0a]/95 lg:dark:bg-[#0a0a0a]/90 backdrop-blur-xl border-r border-slate-200 dark:border-[#414441] flex flex-col justify-between transition-all duration-300 ease-in-out ${
+        className={`fixed top-0 bottom-0 left-0 z-50 w-64 lg:w-[272px] bg-white/95 lg:bg-white/90 dark:bg-[#0a0a0a]/95 lg:dark:bg-[#0a0a0a]/90 backdrop-blur-xl border-r border-slate-200 dark:border-[#414441] flex flex-col justify-between transition-all duration-300 ease-in-out ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         } ${isDesktopOpen ? 'lg:translate-x-0 shadow-2xl' : 'lg:-translate-x-full'}`}
       >
@@ -240,9 +240,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
                           onTabChange(item.id);
                           if (isMobile && onClose) onClose();
                         }}
-                        className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all group cursor-pointer ${
+                        className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-semibold transition-all group cursor-pointer ${
                           isActive
-                            ? 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 shadow-[0_0_15px_rgba(99,102,241,0.12)]'
+                            ? 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 shadow-[0_0_15px_rgba(99,102,241,0.15)] font-bold'
                             : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/60 border border-transparent'
                         }`}
                       >
@@ -251,12 +251,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         }`} />
                         <span className="flex-1 text-left truncate">{item.name}</span>
                         {item.count !== undefined && (
-                          <span className="text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 tabular-nums">
+                          <span className="text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 tabular-nums shrink-0">
                             {item.count}
                           </span>
                         )}
                         {item.badge && (
-                          <span className="text-[9px] font-bold tracking-tight px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
+                          <span className="text-[9px] font-mono font-bold tracking-tight px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/25 shrink-0 shadow-xs">
                             {item.badge}
                           </span>
                         )}

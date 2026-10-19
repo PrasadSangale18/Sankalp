@@ -47,34 +47,39 @@ const QUADRANT_STYLES: Record<QuadrantId, {
   badgeBg: string;
   badgeText: string;
   badgeBorder: string;
+  glow: string;
 }> = {
   do: {
     accent: '#10B981', // Emerald-500
     topBorder: 'border-t-2 border-t-emerald-500',
-    badgeBg: 'rgba(16, 185, 129, 0.1)',
+    badgeBg: 'rgba(16, 185, 129, 0.12)',
     badgeText: '#10B981',
-    badgeBorder: 'rgba(16, 185, 129, 0.25)'
+    badgeBorder: 'rgba(16, 185, 129, 0.28)',
+    glow: 'rgba(16, 185, 129, 0.15)'
   },
   decide: {
     accent: '#0EA5E9', // Sky-500
     topBorder: 'border-t-2 border-t-sky-500',
-    badgeBg: 'rgba(14, 165, 233, 0.1)',
+    badgeBg: 'rgba(14, 165, 233, 0.12)',
     badgeText: '#0EA5E9',
-    badgeBorder: 'rgba(14, 165, 233, 0.25)'
+    badgeBorder: 'rgba(14, 165, 233, 0.28)',
+    glow: 'rgba(14, 165, 233, 0.15)'
   },
   delegate: {
     accent: '#818CF8', // Indigo-400
     topBorder: 'border-t-2 border-t-indigo-500',
-    badgeBg: 'rgba(129, 140, 248, 0.1)',
+    badgeBg: 'rgba(129, 140, 248, 0.12)',
     badgeText: '#818CF8',
-    badgeBorder: 'rgba(129, 140, 248, 0.25)'
+    badgeBorder: 'rgba(129, 140, 248, 0.28)',
+    glow: 'rgba(129, 140, 248, 0.15)'
   },
   delete: {
     accent: '#F43F5E', // Rose-500
     topBorder: 'border-t-2 border-t-rose-500',
-    badgeBg: 'rgba(244, 63, 94, 0.1)',
+    badgeBg: 'rgba(244, 63, 94, 0.12)',
     badgeText: '#F43F5E',
-    badgeBorder: 'rgba(244, 63, 94, 0.25)'
+    badgeBorder: 'rgba(244, 63, 94, 0.28)',
+    glow: 'rgba(244, 63, 94, 0.15)'
   }
 };
 
@@ -115,7 +120,7 @@ const SortableTaskItem = ({
       className={`group/task relative flex items-start gap-2.5 p-3 rounded-xl transition-all duration-200 cursor-pointer ${
         isDone 
           ? 'bg-slate-100/60 dark:bg-white/[0.02] border border-slate-200/50 dark:border-white/[0.04]' 
-          : 'bg-white dark:bg-[#2a2b2a] border border-slate-200 dark:border-[#414441] shadow-xs hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-md hover:-translate-y-[1px]'
+          : 'bg-white dark:bg-[#19222c]/90 border border-slate-200/80 dark:border-white/[0.08] shadow-xs hover:border-slate-300 dark:hover:border-white/[0.22] hover:shadow-[0_8px_24px_rgba(0,0,0,0.35)] hover:-translate-y-[1px]'
       }`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -143,7 +148,7 @@ const SortableTaskItem = ({
         className={`w-4 h-4 rounded-full flex items-center justify-center mt-0.5 flex-shrink-0 transition-all duration-200 ${
           isDone 
             ? 'border-transparent shadow-sm' 
-            : 'border border-slate-300 dark:border-white/25 hover:border-slate-500 dark:hover:border-white/60 bg-white dark:bg-white/[0.03]'
+            : 'border border-slate-300 dark:border-white/30 hover:border-indigo-500 dark:hover:border-indigo-400 bg-white dark:bg-white/[0.03] hover:shadow-[0_0_8px_rgba(99,102,241,0.3)]'
         }`}
         style={{
           backgroundColor: isDone ? qColor : undefined
@@ -313,28 +318,39 @@ export const QuadrantCard = ({
   });
 
   const qDone = qTasks.filter(t => t.status === 'done').length;
+  const percent = qTasks.length > 0 ? Math.round((qDone / qTasks.length) * 100) : 0;
 
   return (
     <div 
       ref={setNodeRef} 
-      className={`group/quadrant relative flex flex-col rounded-2xl bg-white dark:bg-[#191a19] border transition-all duration-300 overflow-hidden ${
+      className={`group/quadrant relative flex flex-col rounded-2xl bg-white/95 dark:bg-[#141A22]/95 backdrop-blur-xl border transition-all duration-300 overflow-hidden ${
         isOver 
           ? 'border-indigo-500 ring-2 ring-indigo-500/30 shadow-lg' 
-          : 'border-slate-200 dark:border-[#414441] shadow-[0_4px_24px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)] hover:border-slate-300 dark:hover:border-slate-700'
+          : 'border-slate-200/90 dark:border-white/[0.08] shadow-[0_4px_24px_rgba(0,0,0,0.04)] dark:shadow-[0_12px_40px_rgba(0,0,0,0.5)] hover:border-slate-300 dark:hover:border-white/[0.18]'
       } ${themeStyle.topBorder}`}
       style={{ 
         height: isMobile ? 'auto' : '100%',
         minHeight: isMobile ? 320 : 280,
       }}
     >
+      {/* Top Specular Micro-Highlight Line */}
+      <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-slate-300/60 dark:via-white/20 to-transparent pointer-events-none" />
+
+      {/* Ambient Radial Accent Corner Glow */}
+      <div 
+        className="absolute -top-16 -right-16 w-44 h-44 rounded-full pointer-events-none opacity-25 dark:opacity-15 blur-3xl transition-opacity duration-300 group-hover/quadrant:opacity-40"
+        style={{ backgroundColor: themeStyle.accent }}
+      />
+
       {/* Header */}
       <div className="relative z-10 flex items-center justify-between px-4 py-3.5 border-b border-slate-100 dark:border-white/[0.06] bg-slate-50/50 dark:bg-white/[0.01]">
         <div className="flex items-center gap-2.5">
-          {/* Crisp dot indicator */}
+          {/* Crisp dot indicator with luminous glow */}
           <div 
-            className="w-2 h-2 rounded-full"
+            className="w-2.5 h-2.5 rounded-full shadow-[0_0_8px_currentColor]"
             style={{ 
-              backgroundColor: themeStyle.accent
+              backgroundColor: themeStyle.accent,
+              color: themeStyle.accent
             }} 
           />
           <div>
@@ -342,7 +358,7 @@ export const QuadrantCard = ({
               <span className="text-[13.5px] font-semibold text-slate-900 dark:text-[#F8FAFC] tracking-tight">
                 {q.name}
               </span>
-              <span className="text-[10px] uppercase font-bold tracking-wider text-slate-500 dark:text-slate-400">
+              <span className="text-[10px] uppercase font-bold tracking-wider text-slate-500 dark:text-slate-400 font-mono">
                 {q.label}
               </span>
             </div>
@@ -355,7 +371,7 @@ export const QuadrantCard = ({
         {/* Counter Badge & Add Button */}
         <div className="flex items-center gap-2">
           <span 
-            className="font-mono text-xs px-2 py-0.5 rounded-md border tabular-nums transition-colors"
+            className="font-mono text-xs px-2.5 py-0.5 rounded-md border tabular-nums transition-colors font-bold shadow-xs"
             style={{
               backgroundColor: themeStyle.badgeBg,
               color: themeStyle.badgeText,
@@ -372,6 +388,18 @@ export const QuadrantCard = ({
           >
             <Plus size={14} strokeWidth={1.75} />
           </button>
+        </div>
+
+        {/* Quadrant Progress Micro-Bar */}
+        <div className="absolute inset-x-0 bottom-0 h-[2px] bg-slate-100 dark:bg-white/[0.04] overflow-hidden">
+          <div 
+            className="h-full transition-all duration-500 ease-out" 
+            style={{ 
+              width: `${percent}%`, 
+              backgroundColor: themeStyle.accent,
+              boxShadow: percent > 0 ? `0 0 8px ${themeStyle.accent}` : 'none'
+            }} 
+          />
         </div>
       </div>
 

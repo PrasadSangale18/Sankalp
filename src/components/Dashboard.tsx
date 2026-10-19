@@ -183,43 +183,51 @@ export const Dashboard: React.FC<DashboardProps> = ({
             subtitle="Completed this week"
           />
           <MetricCard 
-            title={`${activePillar} Pillar`} 
+            title={`${activePillar.charAt(0).toUpperCase() + activePillar.slice(1)} Stream`} 
             value={stats.pillarActive} 
             icon={Target} 
             colorScheme="purple" 
-            subtitle={`Active in ${activePillar}`}
+            subtitle={`${stats.pillarActive} tasks in focus`}
           />
         </div>
  
-        {/* Highest-Leverage Priority Task (Brian Tracy's MIT) */}
+        {/* Highest-Leverage Priority Task (Brian Tracy's MIT) - Executive Cockpit */}
         {morningFrog && (
-          <div className="px-4 py-3 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200/80 dark:border-[#414441] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center justify-center shrink-0">
-                <Target size={16} />
+          <div className="relative overflow-hidden p-4 rounded-2xl bg-gradient-to-r from-emerald-500/[0.08] via-white/95 to-indigo-500/[0.04] dark:from-emerald-950/40 dark:via-[#141A22]/95 dark:to-indigo-950/25 backdrop-blur-xl border border-emerald-500/30 dark:border-emerald-500/25 shadow-[0_12px_36px_rgba(16,185,129,0.08)] dark:shadow-[0_16px_48px_rgba(0,0,0,0.5)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
+            {/* Specular Top Micro-Highlight Line */}
+            <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-emerald-400/40 dark:via-emerald-400/25 to-transparent pointer-events-none" />
+
+            <div className="relative z-10 flex items-center gap-3.5 min-w-0">
+              <div className="relative w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(16,185,129,0.25)]">
+                {/* Pulsing Active Radar Beacon */}
+                <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                </span>
+                <Target size={18} strokeWidth={2.2} />
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
                     Priority Focus (MIT)
                   </span>
-                  <span className="text-[11px] text-slate-400 hidden md:inline">
-                    • Brian Tracy: Complete your hardest task first
+                  <span className="text-[11px] text-slate-400 dark:text-slate-500 hidden md:inline font-mono">
+                    • Brian Tracy: Complete hardest task first
                   </span>
                 </div>
-                <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white truncate mt-0.5 tracking-tight">
                   {morningFrog.title}
                 </h3>
               </div>
             </div>
-            <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
+            <div className="relative z-10 flex items-center gap-2 shrink-0 self-end sm:self-center">
               <button
                 type="button"
                 onClick={() => {
                   setFlowTask(morningFrog);
                   setShowFlowCockpit(true);
                 }}
-                className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-xs transition-colors"
+                className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-600 text-white font-bold text-xs flex items-center gap-2 cursor-pointer shadow-[0_0_20px_rgba(99,102,241,0.35)] hover:shadow-[0_0_25px_rgba(99,102,241,0.5)] transition-all hover:scale-[1.02] active:scale-[0.98]"
               >
                 <Play size={12} className="fill-current" />
                 <span>Launch Flow Session</span>
@@ -227,10 +235,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <button
                 type="button"
                 onClick={() => toggleTaskStatus(morningFrog.id)}
-                className="p-1.5 rounded-xl bg-slate-100 dark:bg-[#0a0a0a] hover:bg-emerald-500/10 text-slate-500 hover:text-emerald-500 border border-slate-200 dark:border-white/[0.08] cursor-pointer transition-colors"
+                className="p-2 rounded-xl bg-white/80 dark:bg-white/[0.06] hover:bg-emerald-500/15 text-slate-500 hover:text-emerald-400 border border-slate-200 dark:border-white/[0.1] hover:border-emerald-500/30 transition-all hover:scale-105 cursor-pointer"
                 title="Mark Done"
               >
-                <CheckCircle2 size={15} />
+                <CheckCircle2 size={16} />
               </button>
             </div>
           </div>
