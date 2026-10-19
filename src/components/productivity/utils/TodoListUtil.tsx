@@ -78,6 +78,31 @@ export const bubbleSortTasks = <T extends { priorityWeight: number }>(tasks: T[]
   return arr;
 };
 
+export interface TimeMultiplierImpact {
+  delegationHoursSaved: number;
+  automationHoursSaved: number;
+  batchingHoursSaved: number;
+  totalHoursMultiplied: number;
+  cognitiveLoadReliefPercent: number;
+}
+
+export const calculateTimeMultiplierImpact = (
+  delegatedHours: number,
+  automatedHours: number,
+  batchedHours: number,
+  totalWorkHours: number = 8
+): TimeMultiplierImpact => {
+  const totalHoursMultiplied = Math.round((delegatedHours + automatedHours + batchedHours * 0.25) * 10) / 10;
+  const reliefPercent = Math.min(100, Math.round((totalHoursMultiplied / Math.max(1, totalWorkHours)) * 100));
+  return {
+    delegationHoursSaved: delegatedHours,
+    automationHoursSaved: automatedHours,
+    batchingHoursSaved: Math.round(batchedHours * 0.25 * 10) / 10,
+    totalHoursMultiplied,
+    cognitiveLoadReliefPercent: reliefPercent
+  };
+};
+
 const STORAGE_KEY = 'sankalp_util_simple_todo';
 
 export const TodoListUtil: React.FC = () => {

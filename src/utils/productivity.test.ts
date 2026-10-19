@@ -273,15 +273,16 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(result2.isOverloaded).toBe(false);
   });
 
-  it('validates the A-Z Empirical Literature & Articles Archive (16 foundational articles)', async () => {
+  it('validates the A-Z Empirical Literature & Articles Archive (17 foundational articles)', async () => {
     const { RESEARCH_ARTICLES, AVAILABLE_LETTERS } = await import('../components/SystemArchitectureView');
 
-    expect(RESEARCH_ARTICLES.length).toBe(16);
+    expect(RESEARCH_ARTICLES.length).toBe(17);
     expect(AVAILABLE_LETTERS).toContain('A');
     expect(AVAILABLE_LETTERS).toContain('C');
     expect(AVAILABLE_LETTERS).toContain('K');
     expect(AVAILABLE_LETTERS).toContain('L');
     expect(AVAILABLE_LETTERS).toContain('S');
+    expect(AVAILABLE_LETTERS).toContain('T');
     expect(AVAILABLE_LETTERS).toContain('U');
 
     // Verify key authors and publications
@@ -296,6 +297,7 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(authorsList.some(a => a.includes('Lindsay Kelly'))).toBe(true);
     expect(authorsList.some(a => a.includes('Slack'))).toBe(true);
     expect(authorsList.some(a => a.includes('ProofHub'))).toBe(true);
+    expect(authorsList.some(a => a.includes('Tasin Ahmed') || a.includes('Onethread'))).toBe(true);
     expect(authorsList.some(a => a.includes('Upwork'))).toBe(true);
     expect(authorsList.some(a => a.includes('Muhammad Suhail'))).toBe(true);
     expect(authorsList.some(a => a.includes('John Cook'))).toBe(true);
@@ -311,6 +313,18 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
       expect(art.sankalpFeatureMapping).toBeTruthy();
       expect(art.problemSolved).toBeTruthy();
     });
+  });
+
+  it('validates Tasin Ahmed & Onethread Time Multiplier calculations and cognitive relief', async () => {
+    const { calculateTimeMultiplierImpact } = await import('../components/productivity/utils/TodoListUtil');
+
+    // Scenario: 2 hours delegated, 1.5 hours automated, 2 hours batched (saving 0.5h context overhead)
+    const multiplier = calculateTimeMultiplierImpact(2, 1.5, 2, 8);
+    expect(multiplier.delegationHoursSaved).toBe(2);
+    expect(multiplier.automationHoursSaved).toBe(1.5);
+    expect(multiplier.batchingHoursSaved).toBe(0.5);
+    expect(multiplier.totalHoursMultiplied).toBe(4); // 2 + 1.5 + 0.5 = 4
+    expect(multiplier.cognitiveLoadReliefPercent).toBe(50); // 4 / 8 = 50%
   });
 
   it('validates CFI Team pre-allocation capacity deficit model and PERT estimates', async () => {

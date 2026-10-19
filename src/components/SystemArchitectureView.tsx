@@ -40,7 +40,7 @@ export interface ResearchArticle {
   directQuote: string;
 }
 
-export const AVAILABLE_LETTERS = ['A', 'C', 'D', 'E', 'F', 'J', 'K', 'L', 'M', 'P', 'S', 'U'];
+export const AVAILABLE_LETTERS = ['A', 'C', 'D', 'E', 'F', 'J', 'K', 'L', 'M', 'P', 'S', 'T', 'U'];
 
 export const RESEARCH_ARTICLES: ResearchArticle[] = [
   {
@@ -479,6 +479,37 @@ export const RESEARCH_ARTICLES: ResearchArticle[] = [
     sankalpToolName: 'Action Priority & Value vs. Effort Matrix',
     sankalpFeatureMapping: 'Action Priority Matrix (Tool #11) with Value vs. Effort 4-quadrant scoring, Daily Command Center (Today View) morning check-in invariant, and Weekly Review retrospectives.',
     directQuote: 'Employees who end up having to work extra hours to get things done say they feel their daily productivity is blocked because of competing priorities. Prioritization means intentionally organizing tasks based on their importance, time requirements, and deadlines so you can get more done and feel less stressed.'
+  },
+  {
+    id: 'tasin-ahmed-onethread',
+    indexLetter: 'T',
+    title: 'How to Prioritize Tasks to Boost Productivity and Efficiency',
+    authors: 'Tasin Ahmed & Onethread Research',
+    authorRole: 'Project Governance & Collaborative Workflow Architect',
+    publication: 'Onethread Project Management & Agency Workflows',
+    date: 'December 18, 2025',
+    category: 'Prioritization Frameworks',
+    problemSolved: 'The Agency & Collaborative Overload Maze: Agency project managers and multi-disciplinary teams face a tidal wave of competing deadlines and disorganized task intake. High cognitive load strains focus, leading to missed deadlines, elevated stress, and the Sunk Cost trap.',
+    coreFrameworks: [
+      'The 7-Step Workplace Prioritization Protocol (Urgency/Importance → Centralize in Tool → SMART Objectives → Transparent Team Comm → Energy Scheduling → Strength Delegation → Continuous Review)',
+      'Cognitive Load Minimization in Workflow Design',
+      'The Time Multipliers Triad (Delegation + Automation + Task Batching)',
+      'Master List 3-Tier Temporal Cascade (Monthly Goals → Weekly Milestones → Daily Action Queue)',
+      'Strength-Based Task Allocation & Bandwidth Balancing',
+      'Sunk Cost Fallacy Immunization (Divorcing task priority from past sunk effort)',
+      'Circadian Energy Rhythms for Peak Cognitive Delivery'
+    ],
+    keyRulesOrFormulas: [
+      'Cognitive Load Invariant: When too many unprioritized tasks compete for attention, cognitive strain degrades focus; centralizing in a single dashboard restores clarity.',
+      'The Time Multiplier Formula: Leverage = Automation (eliminate manual reporting) + Delegation (match tasks to teammate strengths) + Batching (group identical contexts).',
+      'Sunk Cost Defense: Never prioritize an initiative based on hours already invested; evaluate strictly on forward-looking ROI and objective alignment.',
+      'Strength-Based Delegation Rule: Assign high-consequence deliverables to individuals with proven capability while balancing team bandwidth to prevent burnout.',
+      'Temporal Cascade Rule: Deconstruct high-level monthly milestones into weekly checkpoints before allocating daily time blocks.'
+    ],
+    sankalpToolId: 'todo-list',
+    sankalpToolName: 'TODO List & Time Multipliers Engine',
+    sankalpFeatureMapping: 'TODO List (Tool #1) with Master List 3-tier cascade and strength-based tags, Daily Planner (Tool #4) for energy scheduling, and Kanban Board (Tool #5) with automated bottleneck flags.',
+    directQuote: 'In today’s lightning-paced work arena, nailing task prioritization is your turbo boost. Think of it as your toolkit for streamlined success – trimming the excess and honing in on what truly matters. Poor task prioritization strains cognitive resources, leading to missed deadlines and burnout.'
   },
   {
     id: 'upwork-18-methods',
