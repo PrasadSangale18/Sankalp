@@ -158,8 +158,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
       onDragEnd={handleDragEnd}
     >
       <div className="flex flex-col gap-4 w-full">
-        {/* Executive Hero Greeting Banner (Prahari Front Standard) */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 py-1.5 px-1">
+        {/* Executive Hero Greeting Banner */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 py-2 px-1">
           <div>
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white font-sans">
               Hello, Prasad Sangale.
@@ -172,10 +172,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
             <button
               type="button"
               onClick={() => onOpenDailyBriefing ? onOpenDailyBriefing() : onNavigateToUtils ? onNavigateToUtils() : null}
-              className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-indigo-600 hover:from-indigo-500 hover:to-indigo-500 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-[0_4px_20px_rgba(99,102,241,0.35)] hover:shadow-[0_6px_25px_rgba(99,102,241,0.5)] transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+              className="px-5 py-2.5 rounded-full bg-slate-900 text-white dark:bg-white dark:text-slate-950 hover:bg-black dark:hover:bg-slate-100 font-bold text-xs sm:text-sm flex items-center gap-2 shadow-xs hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
             >
-              <Sparkles size={16} className="animate-pulse" />
-              <span>⚡ Executive Daily Briefing</span>
+              <Sparkles size={15} />
+              <span>Executive Daily Briefing ↗</span>
             </button>
           </div>
         </div>
@@ -191,7 +191,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
         )}
 
         {/* Productivity Telemetry Strip (Boardless Glass Tiles) */}
-        <div className={`grid gap-3 ${isMobile ? 'grid-cols-2' : 'grid-cols-4'}`}>
+        <div className={`grid gap-3.5 ${isMobile ? 'grid-cols-2' : 'grid-cols-4'}`}>
           <MetricCard 
             title="Active Queue" 
             value={stats.totalActive} 
@@ -204,11 +204,11 @@ export const Dashboard: React.FC<DashboardProps> = ({
           <MetricCard 
             title="Q1 Do First" 
             value={stats.q1DoTasks} 
-            trend={stats.q1DoTasks > 6 ? 'Cap 5–7 (HBS)' : stats.q1DoTasks > 0 ? 'Urgent' : 'Clear'} 
+            trend={stats.q1DoTasks > 6 ? 'Cap 5–7' : stats.q1DoTasks > 0 ? 'Urgent' : 'Clear'} 
             trendLabel={stats.q1DoTasks > 6 ? 'alert' : undefined}
             icon={Flame} 
             colorScheme={stats.q1DoTasks > 6 ? 'red' : 'red'} 
-            subtitle={stats.q1DoTasks > 6 ? 'Urgency bias warning (HBS)' : 'Urgent & High Impact'}
+            subtitle={stats.q1DoTasks > 6 ? 'Urgency bias warning' : 'Urgent & High Impact'}
           />
           <MetricCard 
             title="7D Velocity" 
@@ -228,15 +228,14 @@ export const Dashboard: React.FC<DashboardProps> = ({
           />
         </div>
  
-        {/* Highest-Leverage Priority Task (Brian Tracy's MIT) - Boardless Executive Cockpit */}
+        {/* Highest-Leverage Priority Task (Brian Tracy's MIT) - Cirrus Spotlight Card */}
         {morningFrog && (
-          <div className="relative overflow-hidden p-4 rounded-2xl bg-white/90 dark:bg-[#111720]/90 backdrop-blur-md border border-slate-200/50 dark:border-white/[0.05] shadow-[0_4px_20px_rgba(0,0,0,0.03)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.3)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
-            {/* Specular Top Micro-Highlight Line */}
-            <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-emerald-400/40 dark:via-emerald-400/25 to-transparent pointer-events-none" />
+          <div className="relative overflow-hidden p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#151921] border border-slate-200/80 dark:border-white/[0.08] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.25)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
+            {/* Top Specular Micro-Highlight Line */}
+            <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-slate-200 dark:via-white/10 to-transparent pointer-events-none" />
 
             <div className="relative z-10 flex items-center gap-3.5 min-w-0">
-              <div className="relative w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(16,185,129,0.25)]">
-                {/* Pulsing Active Radar Beacon */}
+              <div className="relative w-11 h-11 rounded-full bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/60 flex items-center justify-center shrink-0 shadow-xs">
                 <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
@@ -245,34 +244,34 @@ export const Dashboard: React.FC<DashboardProps> = ({
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                    Priority Focus (MIT)
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                    Priority Spotlight (MIT)
                   </span>
-                  <span className="text-[11px] text-slate-400 dark:text-slate-500 hidden md:inline font-mono">
-                    • Brian Tracy: Complete hardest task first
+                  <span className="text-[11px] text-slate-400 dark:text-slate-500 hidden md:inline">
+                    • Complete hardest task first
                   </span>
                 </div>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white truncate mt-0.5 tracking-tight">
+                <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white truncate mt-0.5 tracking-tight font-sans">
                   {morningFrog.title}
                 </h3>
               </div>
             </div>
-            <div className="relative z-10 flex items-center gap-2 shrink-0 self-end sm:self-center">
+            <div className="relative z-10 flex items-center gap-2.5 shrink-0 self-end sm:self-center">
               <button
                 type="button"
                 onClick={() => {
                   setFlowTask(morningFrog);
                   setShowFlowCockpit(true);
                 }}
-                className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-600 text-white font-bold text-xs flex items-center gap-2 cursor-pointer shadow-[0_0_20px_rgba(99,102,241,0.35)] hover:shadow-[0_0_25px_rgba(99,102,241,0.5)] transition-all hover:scale-[1.02] active:scale-[0.98]"
+                className="px-5 py-2.5 rounded-full bg-slate-900 text-white dark:bg-white dark:text-slate-950 hover:bg-black dark:hover:bg-slate-100 font-bold text-xs flex items-center gap-2 cursor-pointer shadow-xs transition-all hover:scale-[1.02] active:scale-[0.98]"
               >
-                <Play size={12} className="fill-current" />
+                <Play size={11} className="fill-current" />
                 <span>Launch Flow Session</span>
               </button>
               <button
                 type="button"
                 onClick={() => toggleTaskStatus(morningFrog.id)}
-                className="p-2 rounded-xl bg-white/80 dark:bg-white/[0.06] hover:bg-emerald-500/15 text-slate-500 hover:text-emerald-400 border border-slate-200 dark:border-white/[0.1] hover:border-emerald-500/30 transition-all hover:scale-105 cursor-pointer"
+                className="w-9 h-9 rounded-full bg-white dark:bg-[#151921] hover:bg-emerald-50 hover:text-emerald-600 text-slate-500 border border-slate-200/80 dark:border-white/[0.1] hover:border-emerald-300 transition-all flex items-center justify-center cursor-pointer shadow-2xs"
                 title="Mark Done"
               >
                 <CheckCircle2 size={16} />
@@ -282,7 +281,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
         )}
 
         {/* Action bar with Prioritization Methods, Decision Duel & Hub Shortcut */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5 px-1">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 px-1 pt-1">
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold text-slate-500 dark:text-slate-400 font-mono uppercase tracking-wider">
               Eisenhower Action Matrix
@@ -296,11 +295,21 @@ export const Dashboard: React.FC<DashboardProps> = ({
             <button
               type="button"
               onClick={() => setShowPlaybook(true)}
-              className="px-3 py-1.5 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 text-indigo-600 dark:text-indigo-400 text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer"
+              className="px-3.5 py-1.5 rounded-full bg-white dark:bg-[#151921] hover:bg-slate-50 dark:hover:bg-white/[0.04] border border-slate-200/90 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 text-xs font-bold flex items-center gap-1.5 transition-all shadow-2xs cursor-pointer"
               title={`${PRODUCTIVITY_METHODS.length} Science-Backed Prioritization Frameworks`}
             >
-              <BookOpen size={13} className="text-indigo-500 dark:text-indigo-400" />
-              <span>Methods & Rules ({PRODUCTIVITY_METHODS.length})</span>
+              <BookOpen size={13} className="text-slate-500" />
+              <span>Methods ({PRODUCTIVITY_METHODS.length})</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowDecisionDuel(true)}
+              className="px-3.5 py-1.5 rounded-full bg-white dark:bg-[#151921] hover:bg-slate-50 dark:hover:bg-white/[0.04] border border-slate-200/90 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 text-xs font-bold flex items-center gap-1.5 transition-all shadow-2xs cursor-pointer"
+              title="Compare tasks side-by-side (Duel)"
+            >
+              <Swords size={13} className="text-slate-500" />
+              <span>Decision Duel</span>
             </button>
 
             {onNavigateToUtils && (

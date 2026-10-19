@@ -117,10 +117,10 @@ const SortableTaskItem = ({
       exit={{ opacity: 0, scale: 0.95 }}
       transition={{ type: "spring", stiffness: 400, damping: 25 }}
       style={{ ...style }}
-      className={`group/task relative flex items-start gap-2.5 p-3 rounded-xl transition-all duration-200 cursor-pointer ${
+      className={`group/task relative flex items-start gap-2.5 p-3.5 rounded-2xl transition-all duration-200 cursor-pointer ${
         isDone 
           ? 'bg-slate-100/60 dark:bg-white/[0.02] border border-slate-200/50 dark:border-white/[0.04]' 
-          : 'bg-white dark:bg-[#19222c]/90 border border-slate-200/80 dark:border-white/[0.08] shadow-xs hover:border-slate-300 dark:hover:border-white/[0.22] hover:shadow-[0_8px_24px_rgba(0,0,0,0.35)] hover:-translate-y-[1px]'
+          : 'bg-white dark:bg-[#19222c]/90 border border-slate-200/80 dark:border-white/[0.08] shadow-2xs hover:border-slate-300 dark:hover:border-white/[0.22] hover:shadow-xs hover:-translate-y-[1px]'
       }`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -145,10 +145,10 @@ const SortableTaskItem = ({
           onToggle();
         }} 
         aria-label="Toggle task status"
-        className={`w-4 h-4 rounded-full flex items-center justify-center mt-0.5 flex-shrink-0 transition-all duration-200 ${
+        className={`w-4.5 h-4.5 rounded-full flex items-center justify-center mt-0.5 flex-shrink-0 transition-all duration-200 ${
           isDone 
-            ? 'border-transparent shadow-sm' 
-            : 'border border-slate-300 dark:border-white/30 hover:border-indigo-500 dark:hover:border-indigo-400 bg-white dark:bg-white/[0.03] hover:shadow-[0_0_8px_rgba(99,102,241,0.3)]'
+            ? 'border-transparent shadow-2xs' 
+            : 'border-2 border-slate-300 dark:border-white/30 hover:border-slate-900 dark:hover:border-white bg-white dark:bg-white/[0.03]'
         }`}
         style={{
           backgroundColor: isDone ? qColor : undefined
@@ -323,31 +323,25 @@ export const QuadrantCard = ({
   return (
     <div 
       ref={setNodeRef} 
-      className={`group/quadrant relative flex flex-col rounded-2xl bg-white/95 dark:bg-[#141A22]/95 backdrop-blur-xl border transition-all duration-300 overflow-hidden ${
+      className={`group/quadrant relative flex flex-col rounded-3xl bg-white dark:bg-[#151921] border transition-all duration-300 overflow-hidden ${
         isOver 
           ? 'border-indigo-500 ring-2 ring-indigo-500/30 shadow-lg' 
-          : 'border-slate-200/90 dark:border-white/[0.08] shadow-[0_4px_24px_rgba(0,0,0,0.04)] dark:shadow-[0_12px_40px_rgba(0,0,0,0.5)] hover:border-slate-300 dark:hover:border-white/[0.18]'
-      } ${themeStyle.topBorder}`}
+          : 'border-slate-200/80 dark:border-white/[0.08] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.25)] hover:border-slate-300 dark:hover:border-white/[0.18]'
+      }`}
       style={{ 
         height: isMobile ? 'auto' : '100%',
         minHeight: isMobile ? 320 : 280,
       }}
     >
       {/* Top Specular Micro-Highlight Line */}
-      <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-slate-300/60 dark:via-white/20 to-transparent pointer-events-none" />
-
-      {/* Ambient Radial Accent Corner Glow */}
-      <div 
-        className="absolute -top-16 -right-16 w-44 h-44 rounded-full pointer-events-none opacity-25 dark:opacity-15 blur-3xl transition-opacity duration-300 group-hover/quadrant:opacity-40"
-        style={{ backgroundColor: themeStyle.accent }}
-      />
+      <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-slate-200 dark:via-white/10 to-transparent pointer-events-none" />
 
       {/* Header */}
-      <div className="relative z-10 flex items-center justify-between px-4 py-3.5 border-b border-slate-100 dark:border-white/[0.06] bg-slate-50/50 dark:bg-white/[0.01]">
+      <div className="relative z-10 flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-white/[0.06] bg-slate-50/40 dark:bg-white/[0.01]">
         <div className="flex items-center gap-2.5">
           {/* Crisp dot indicator with luminous glow */}
           <div 
-            className="w-2.5 h-2.5 rounded-full shadow-[0_0_8px_currentColor]"
+            className="w-2.5 h-2.5 rounded-full"
             style={{ 
               backgroundColor: themeStyle.accent,
               color: themeStyle.accent
@@ -355,14 +349,14 @@ export const QuadrantCard = ({
           />
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[13.5px] font-semibold text-slate-900 dark:text-[#F8FAFC] tracking-tight">
+              <span className="text-sm font-bold text-slate-900 dark:text-white tracking-tight">
                 {q.name}
               </span>
-              <span className="text-[10px] uppercase font-bold tracking-wider text-slate-500 dark:text-slate-400 font-mono">
+              <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 dark:text-slate-500 font-mono">
                 {q.label}
               </span>
             </div>
-            <div className="text-[11px] text-slate-500 dark:text-slate-400 tracking-tight mt-0.5">
+            <div className="text-xs text-slate-500 dark:text-slate-400 tracking-tight mt-0.5">
               {q.hint}
             </div>
           </div>
@@ -371,7 +365,7 @@ export const QuadrantCard = ({
         {/* Counter Badge & Add Button */}
         <div className="flex items-center gap-2">
           <span 
-            className="font-mono text-xs px-2.5 py-0.5 rounded-md border tabular-nums transition-colors font-bold shadow-xs"
+            className="font-mono text-xs px-2.5 py-0.5 rounded-full border tabular-nums transition-colors font-bold shadow-2xs"
             style={{
               backgroundColor: themeStyle.badgeBg,
               color: themeStyle.badgeText,
@@ -383,10 +377,10 @@ export const QuadrantCard = ({
           <button 
             type="button"
             onClick={onAddTaskClick}
-            className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.04] dark:hover:bg-white/[0.1] border border-slate-200 dark:border-white/[0.06] flex items-center justify-center text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all hover:scale-105 active:scale-95 cursor-pointer"
+            className="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] border border-slate-200/80 dark:border-white/[0.08] flex items-center justify-center text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
             title="Add task to this quadrant"
           >
-            <Plus size={14} strokeWidth={1.75} />
+            <Plus size={14} strokeWidth={2} />
           </button>
         </div>
 

@@ -61,57 +61,66 @@ export const MetricCard: React.FC<MetricCardProps> = ({
   return (
     <Component
       onClick={onClick}
-      className={`group relative flex flex-col justify-between p-5 rounded-2xl text-left transition-all duration-300 outline-none overflow-hidden bg-white/90 dark:bg-[#111720]/90 backdrop-blur-md border border-slate-200/50 dark:border-white/[0.05] hover:bg-slate-50/90 dark:hover:bg-[#161e2a] hover:border-slate-300/60 dark:hover:border-white/[0.15] shadow-[0_4px_20px_rgba(0,0,0,0.03)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.3)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.07)] dark:hover:shadow-[0_12px_32px_rgba(0,0,0,0.5)] hover:-translate-y-0.5 ${className}`}
+      className={`group relative flex flex-col justify-between p-5 sm:p-6 rounded-3xl text-left transition-all duration-300 outline-none overflow-hidden bg-white dark:bg-[#151921] border border-slate-200/80 dark:border-white/[0.08] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.25)] hover:shadow-[0_14px_40px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_14px_40px_rgba(0,0,0,0.4)] hover:-translate-y-0.5 cursor-pointer ${className}`}
       style={style}
     >
-      {/* Ambient Radial Accent Glow */}
-      <div className={`absolute inset-0 pointer-events-none transition-opacity duration-300 opacity-60 group-hover:opacity-100 ${colors.glow}`} />
-
       {/* Top Specular Micro-Highlight Line */}
-      <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-slate-300/60 dark:via-white/20 to-transparent pointer-events-none" />
+      <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-slate-200 dark:via-white/10 to-transparent pointer-events-none" />
 
-      {/* Header */}
-      <div className="relative z-10 flex items-center justify-between mb-3">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 font-mono">
-          {title}
-        </span>
-        <div 
-          className={`p-2.5 rounded-xl border flex items-center justify-center transition-all duration-300 group-hover:scale-110 ${colors.iconBadge}`}
-        >
-          <Icon size={16} strokeWidth={2.2} />
-        </div>
-      </div>
-
-      {/* Main Stat & Trend */}
-      <div className="relative z-10 flex items-baseline justify-between gap-2 flex-wrap mt-1">
-        <div className="text-3xl sm:text-4xl font-extrabold font-mono tracking-tight text-slate-900 dark:text-white leading-none tabular-nums drop-shadow-xs">
-          {loading ? '...' : value}
-        </div>
-
-        {trend && (
+      {/* Header with Title and Icon */}
+      <div className="relative z-10 flex items-center justify-between mb-2">
+        <div className="flex items-center gap-2">
           <div 
-            className={`inline-flex items-center gap-1 text-[11px] font-mono font-bold px-2 py-0.5 rounded-md border tabular-nums transition-all ${
-              isUp ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 shadow-[0_0_12px_rgba(16,185,129,0.2)]' :
-              isDown ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30 shadow-[0_0_12px_rgba(244,63,94,0.2)]' :
-              trendLabel === 'alert' ? 'bg-rose-500/15 text-rose-400 border-rose-500/30 shadow-[0_0_12px_rgba(244,63,94,0.25)]' :
-              'bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-200 border-slate-200 dark:border-white/[0.1]'
-            }`}
+            className={`w-7 h-7 rounded-full flex items-center justify-center border transition-all duration-300 group-hover:scale-105 ${colors.iconBadge}`}
           >
-            {isUp && <TrendingUp size={12} strokeWidth={2.4} />}
-            {isDown && <TrendingDown size={12} strokeWidth={2.4} />}
-            <span>{trend}</span>
-            {trendLabel && <span className="text-[10px] opacity-80 font-normal ml-0.5">{trendLabel}</span>}
+            <Icon size={14} strokeWidth={2.2} />
           </div>
+          <span className="text-xs font-bold text-slate-500 dark:text-slate-400 tracking-tight">
+            {title}
+          </span>
+        </div>
+
+        {subtitle && (
+          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400 border border-slate-200/60 dark:border-white/[0.06] truncate max-w-[110px]">
+            {subtitle}
+          </span>
         )}
       </div>
 
-      {/* Subtitle */}
-      {subtitle && (
-        <div className="relative z-10 text-xs text-slate-500 dark:text-slate-400 tracking-tight mt-2.5 flex items-center gap-1.5 truncate">
-          <span className="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 shrink-0" />
-          <span className="truncate">{subtitle}</span>
+      {/* Main Big Bold Stat */}
+      <div className="relative z-10 mt-1">
+        <div className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white leading-none tabular-nums font-sans">
+          {loading ? '...' : value}
         </div>
-      )}
+      </div>
+
+      {/* Trend Pill (Cirrus Signature Green / Neutral Pill) */}
+      <div className="relative z-10 flex items-center justify-between gap-2 mt-3 pt-1">
+        {trend ? (
+          <div 
+            className={`inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full border tabular-nums transition-all ${
+              isUp ? 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400 border-emerald-200/80 dark:border-emerald-800/60' :
+              isDown ? 'bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-400 border-rose-200/80 dark:border-rose-800/60' :
+              trendLabel === 'alert' ? 'bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-400 border-rose-200/80 dark:border-rose-800/60' :
+              'bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/[0.08]'
+            }`}
+          >
+            {isUp && <TrendingUp size={11} strokeWidth={2.5} />}
+            {isDown && <TrendingDown size={11} strokeWidth={2.5} />}
+            <span>{trend}</span>
+            {trendLabel && <span className="opacity-75 font-normal ml-0.5">{trendLabel}</span>}
+          </div>
+        ) : (
+          <div className="h-5" />
+        )}
+
+        {/* Cirrus Micro Segmented Indicator Bar */}
+        <div className="flex items-center gap-1">
+          <span className="w-1.5 h-1.5 rounded-full bg-sky-500" />
+          <span className="w-1.5 h-1.5 rounded-full bg-orange-400" />
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+        </div>
+      </div>
     </Component>
   );
 };
