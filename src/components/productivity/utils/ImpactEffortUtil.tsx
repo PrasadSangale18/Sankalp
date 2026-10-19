@@ -42,6 +42,63 @@ export const classifyQuadrant = (impact: number, effort: number): QuadrantType =
   }
 };
 
+export interface CognitiveLoadDiagnosis {
+  totalTasks: number;
+  quickWinCount: number;
+  majorProjectCount: number;
+  fillInCount: number;
+  timeSinkCount: number;
+  decisionFatigueRisk: 'Low' | 'Moderate' | 'Severe';
+  immediateAction: string;
+  energyManagementTip: string;
+  projectedFeedbackGainPercent: number;
+}
+
+export const evaluateCognitiveLoad = (
+  items: Array<{ impact: number; effort: number }>
+): CognitiveLoadDiagnosis => {
+  let quickWins = 0;
+  let majorProjects = 0;
+  let fillIns = 0;
+  let timeSinks = 0;
+
+  items.forEach(it => {
+    const q = classifyQuadrant(it.impact, it.effort);
+    if (q === 'quick-wins') quickWins++;
+    else if (q === 'major-projects') majorProjects++;
+    else if (q === 'fill-ins') fillIns++;
+    else timeSinks++;
+  });
+
+  const total = items.length;
+  let risk: 'Low' | 'Moderate' | 'Severe' = 'Low';
+  if (total > 15 || timeSinks >= 3 || (majorProjects > 4 && quickWins === 0)) {
+    risk = 'Severe';
+  } else if (total > 8 || timeSinks > 0) {
+    risk = 'Moderate';
+  }
+
+  const immediateAction = quickWins > 0
+    ? `Execute ${quickWins} Quick Win${quickWins > 1 ? 's' : ''} first to generate dopamine momentum and clear cognitive bandwidth.`
+    : majorProjects > 0
+    ? `Block 2-hour uninterrupted deep work window for ${majorProjects} Major Project${majorProjects > 1 ? 's' : ''}.`
+    : 'Capture and define next physical actions for all vague tasks.';
+
+  const energyManagementTip = 'Align demanding work with prefrontal glucose peak (morning) and batch fill-ins into circadian slumps.';
+
+  return {
+    totalTasks: total,
+    quickWinCount: quickWins,
+    majorProjectCount: majorProjects,
+    fillInCount: fillIns,
+    timeSinkCount: timeSinks,
+    decisionFatigueRisk: risk,
+    immediateAction,
+    energyManagementTip,
+    projectedFeedbackGainPercent: 25
+  };
+};
+
 export const QUADRANT_CONFIG: Record<QuadrantType, {
   label: string;
   tagline: string;

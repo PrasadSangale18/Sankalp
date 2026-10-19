@@ -273,15 +273,16 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(result2.isOverloaded).toBe(false);
   });
 
-  it('validates the A-Z Empirical Literature & Articles Archive (20 foundational articles)', async () => {
+  it('validates the A-Z Empirical Literature & Articles Archive (22 foundational articles)', async () => {
     const { RESEARCH_ARTICLES, AVAILABLE_LETTERS } = await import('../components/SystemArchitectureView');
 
-    expect(RESEARCH_ARTICLES.length).toBe(20);
+    expect(RESEARCH_ARTICLES.length).toBe(22);
     expect(AVAILABLE_LETTERS).toContain('A');
     expect(AVAILABLE_LETTERS).toContain('C');
     expect(AVAILABLE_LETTERS).toContain('J');
     expect(AVAILABLE_LETTERS).toContain('K');
     expect(AVAILABLE_LETTERS).toContain('L');
+    expect(AVAILABLE_LETTERS).toContain('M');
     expect(AVAILABLE_LETTERS).toContain('P');
     expect(AVAILABLE_LETTERS).toContain('R');
     expect(AVAILABLE_LETTERS).toContain('S');
@@ -297,8 +298,10 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(authorsList.some(a => a.includes('CFI') || a.includes('Corporate Finance Institute'))).toBe(true);
     expect(authorsList.some(a => a.includes('Franchesca Tan'))).toBe(true);
     expect(authorsList.some(a => a.includes('Jacob') || a.includes('Daily Checklist'))).toBe(true);
+    expect(authorsList.some(a => a.includes('Jeremy Jarvis') || a.includes('Mind Clarity'))).toBe(true);
     expect(authorsList.some(a => a.includes('Kamalnath Ravi'))).toBe(true);
     expect(authorsList.some(a => a.includes('Lindsay Kelly'))).toBe(true);
+    expect(authorsList.some(a => a.includes('Management Center'))).toBe(true);
     expect(authorsList.some(a => a.includes('Planfix'))).toBe(true);
     expect(authorsList.some(a => a.includes('Sam Claassen') || a.includes('Reflect'))).toBe(true);
     expect(authorsList.some(a => a.includes('Slack'))).toBe(true);
@@ -319,6 +322,38 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
       expect(art.sankalpFeatureMapping).toBeTruthy();
       expect(art.problemSolved).toBeTruthy();
     });
+  });
+
+  it('validates Jeremy Jarvis & Mind Clarity cognitive load diagnosis and prefrontal fatigue risk', async () => {
+    const { evaluateCognitiveLoad } = await import('../components/productivity/utils/ImpactEffortUtil');
+
+    // Case 1: Healthy distribution (2 Quick Wins, 1 Major Project, 1 Fill-in)
+    const healthy = evaluateCognitiveLoad([
+      { impact: 8, effort: 2 }, // Quick Win
+      { impact: 9, effort: 3 }, // Quick Win
+      { impact: 8, effort: 7 }, // Major Project
+      { impact: 3, effort: 2 }  // Fill-in
+    ]);
+
+    expect(healthy.totalTasks).toBe(4);
+    expect(healthy.quickWinCount).toBe(2);
+    expect(healthy.majorProjectCount).toBe(1);
+    expect(healthy.fillInCount).toBe(1);
+    expect(healthy.timeSinkCount).toBe(0);
+    expect(healthy.decisionFatigueRisk).toBe('Low');
+    expect(healthy.immediateAction).toContain('Quick Win');
+    expect(healthy.projectedFeedbackGainPercent).toBe(25);
+
+    // Case 2: Severe fatigue scenario (Excessive time sinks and cognitive overwhelm)
+    const severe = evaluateCognitiveLoad([
+      { impact: 2, effort: 8 }, // Time Sink
+      { impact: 3, effort: 9 }, // Time Sink
+      { impact: 1, effort: 7 }, // Time Sink
+      { impact: 8, effort: 8 }  // Major Project
+    ]);
+
+    expect(severe.timeSinkCount).toBe(3);
+    expect(severe.decisionFatigueRisk).toBe('Severe');
   });
 
   it('validates Sam Claassen & Reflect POSEC method distribution and shutdown review checklist', async () => {

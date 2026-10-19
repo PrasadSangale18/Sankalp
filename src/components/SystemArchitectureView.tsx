@@ -311,6 +311,38 @@ export const RESEARCH_ARTICLES: ResearchArticle[] = [
     directQuote: 'Ever stared at your daily to-do list and felt like you were drowning in tasks? You’re not alone. The average person spends nearly an hour every day just deciding what to tackle next—time that could be better spent actually getting things done. Studies show multitasking reduces productivity by up to 40%. Focus on one prioritized task at a time.'
   },
   {
+    id: 'jeremy-jarvis-mindclarity',
+    indexLetter: 'J',
+    title: 'How to Prioritize Tasks Effectively: A Science-Backed Guide',
+    authors: 'Jeremy Jarvis & Mind Clarity Hub Research',
+    authorRole: 'Cognitive Neuroscience & Habit Systems Specialist',
+    publication: 'Mind Clarity Hub Productivity & Habit Architecture',
+    date: 'February 13, 2026',
+    category: 'Prioritization Frameworks',
+    problemSolved: 'The Prefrontal Cortex Energy Deficit & Chronic Decision Fatigue: 98.2% of professionals struggle with prioritization, and over 75% face severe decision fatigue during fragmented workdays (Reclaim.ai). The human brain is a terrible storage cabinet; unexternalized to-do lists drain prefrontal cortex energy reserves, producing brain fog, analysis paralysis, and reactive fire-fighting.',
+    coreFrameworks: [
+      'The 4-Step Cognitive Triage Protocol (Single-Source Capture → Outcome Clarification → Impact vs. Effort Scoring → Calendar Time Blocking)',
+      'Prefrontal Cortex Energy Economics (Energy Management vs. Time Management)',
+      'The Impact vs. Effort 2x2 Matrix (Quick Wins [Do First], Major Projects [Schedule], Fill-in Tasks [Batch], Time Sinks [Eliminate])',
+      'Cognitive Cockpit Workspace Architecture (Physical boundaries, noise isolation, screen ergonomics, lock-box phone barriers)',
+      'Immediate Feedback Loop Acceleration (Instant task feedback yields 20–30% performance boost in multi-task switching environments)',
+      'The 5-Minute Evening Shutdown Ritual (Accomplishment review → new intake capture → lock top 1–2 priorities for tomorrow)',
+      'AI-Assisted Task Extraction & Triage (Generative AI drives 66%+ knowledge worker efficiency gains)',
+      'Dual Fast-Heuristics (Two-Minute Rule for immediate small tasks & One-Touch Rule [OHIO] for email)'
+    ],
+    keyRulesOrFormulas: [
+      'Neuroscience Energy Invariant: The prefrontal cortex possesses a strictly finite daily glycogen reserve; offload memory to an external trusted system to preserve executive decision-making.',
+      'Impact vs. Effort Leverage Rule: Prioritize Quick Wins (High Impact / Low Effort) first to ignite dopamine momentum; lock uninterrupted calendar blocks for Major Projects (High Impact / High Effort); ruthlessly eliminate Time Sinks.',
+      'Immediate Feedback Invariant: Instant visual feedback on task status reduces switching friction, improving focus and multitasking performance by 20–30%.',
+      'Outcome Definition Rule: A task cannot be prioritized until what "done" actually looks like is concretely defined as an atomic physical action.',
+      '5-Minute Shutdown Ritual Rule: Formally conclude the workday with a 5-minute review and define 1–2 priorities for tomorrow to enable mental disengagement and psychological recovery.'
+    ],
+    sankalpToolId: 'impact-effort',
+    sankalpToolName: 'Action Priority Matrix & Cognitive Cockpit',
+    sankalpFeatureMapping: 'Action Priority Matrix (Tool #11) with 4-quadrant Quick Wins/Major Projects plotting, Flow Cockpit (Modal #6) with 40Hz audio & distraction barriers, Focus Timer (Tool #8) with Pomodoro intervals, and Today View Evening Chronicle.',
+    directQuote: 'Feeling paralyzed by a massive to-do list? It’s a modern work epidemic. The answer isn’t about finding more willpower or just working longer hours. It’s about building a smart, simple system to take the load off your brain and make clear choices. Stop using your brain as a storage unit. It’s brilliant at coming up with ideas, but it’s a terrible filing cabinet.'
+  },
+  {
     id: 'john-cook-smallbiz',
     indexLetter: 'J',
     title: '7 Essential Tips for Prioritizing Tasks and Time Management',
@@ -395,6 +427,37 @@ export const RESEARCH_ARTICLES: ResearchArticle[] = [
     sankalpToolName: 'Daily Planner & 3-3-3 Focus Scheduler',
     sankalpFeatureMapping: 'Hourly Daily Planner (Tool #4) with 3-3-3 method allocation, Focus Timer (Tool #8) with Pomodoro & Time Chunking presets, Eisenhower Matrix (Tool #6) for triage, and Goal Tracker (Tool #7) for RPM outcome-oriented roadmaps.',
     directQuote: 'There is never enough time to get everything done. Everyone feels this problem, but part of the issue is that people don’t properly plan their day to complete important tasks. What works for one person may not work for the next, so you need to find what works best for your brain. Work smarter, not harder!'
+  },
+  {
+    id: 'management-center-guide',
+    indexLetter: 'M',
+    title: 'How to Prioritize Work: A Step-by-Step Guide',
+    authors: 'The Management Center Research & Advisory Team',
+    authorRole: 'Social Sector Governance & Executive Leadership Specialists',
+    publication: 'The Management Center (TMC) Leadership Resources',
+    date: 'September 23, 2025',
+    category: 'Executive Strategy',
+    problemSolved: 'The Mission-Driven Capacity Overload Trap: Leaders and teams in education, governance, and social change confuse busyness with impact, filling their capacity jar with "pebbles" (minor administrative checkboxes) until "Big Rocks" (strategic, transformative goals) don’t fit. Without explicit North Star purpose grounding and manager-staff capacity alignment, teams face unsustainable workloads, perfectionism paralysis, and burnout.',
+    coreFrameworks: [
+      'The 4-Step Purpose-Driven Prioritization Architecture (Define a North Star → Identify Big Rocks → Assess Urgency & Importance via Eisenhower → Plan for the Unexpected)',
+      'The "Russian Nesting Doll" Horizon Cascade (Annual Goal → Quarterly Milestone → Weekly Campaign → Daily Big Rock Tasks)',
+      'The "Big Rocks First in the Jar" Capacity Invariant (Stephen Covey & TMC jar allocation model)',
+      'The "Good Enough" Mode Protocol (Perfectionism Dissolution: executing non-strategic Q3 tasks at 70–80% functional fidelity to preserve cognitive reserves)',
+      'Manager-Staff Capacity Check-In Alignment (Sphere of control negotiation and equity bias checks)',
+      '15% Open Buffer Capacity Rule (Reserving unscheduled buffer for unexpected emergent shifts)',
+      'The Backburner Quarantine Queue (Isolating non-urgent initiatives from daily action queues)'
+    ],
+    keyRulesOrFormulas: [
+      'The Big Rock Success Axiom: "Even if I do nothing else in [timeframe], I will be successful if I accomplish [Big Rock #1]."',
+      'Jar Capacity Invariant: Place Big Rocks into the schedule first; pebbles (minor tasks) naturally settle into remaining crevices. Inverting this sequence causes strategic derailment.',
+      '"Good Enough" Mode Rule: For urgent but non-strategic tasks, cap effort at functional completion (70–80%) rather than over-polishing to 100%.',
+      'Open Buffer Rule: Build a 15–20% open buffer into project and daily schedules to absorb unexpected emergent disruptions without blowing deadlines.',
+      'Personal Sustainability Invariant: Non-work personal care (lunch breaks, restorative rest) is a foundational non-negotiable Big Rock required for sustained performance.'
+    ],
+    sankalpToolId: 'eisenhower-matrix',
+    sankalpToolName: 'Eisenhower Matrix & Big Rocks Engine',
+    sankalpFeatureMapping: 'Eisenhower Matrix (Tool #6) with "Good Enough" mode execution and Backburner quarantine, Goal Tracker (Tool #7) with North Star Russian nesting doll cascade, and Daily Planner (Tool #4) with Big Rocks scheduling.',
+    directQuote: 'As a leader in social change, education, or governance, you need strong prioritization skills to identify what truly deserves your “yes.” If you start filling the jar with pebbles, by the time you get to the larger rocks, they don’t fit. But if you put the largest rocks in the jar first, not only do they all fit, there’s still space for the small pebbles to fill in the cracks.'
   },
   {
     id: 'muhammad-suhail-hr',
