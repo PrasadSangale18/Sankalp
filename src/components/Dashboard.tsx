@@ -29,10 +29,11 @@ import {
   ChevronRight,
   X
 } from 'lucide-react';
-import { FlowCockpitModal } from './focus/FlowCockpitModal';
-import { ResistanceBusterModal } from './productivity/ResistanceBusterModal';
-import { DecisionDuelModal } from './productivity/DecisionDuelModal';
-import { PRODUCTIVITY_METHODS, type UtilityId } from './productivity/ProductivityUtilsView';
+import { PRODUCTIVITY_METHODS, type UtilityId } from './productivity/productivityMethodsData';
+
+const FlowCockpitModal = React.lazy(() => import('./focus/FlowCockpitModal').then(m => ({ default: m.FlowCockpitModal })));
+const ResistanceBusterModal = React.lazy(() => import('./productivity/ResistanceBusterModal').then(m => ({ default: m.ResistanceBusterModal })));
+const DecisionDuelModal = React.lazy(() => import('./productivity/DecisionDuelModal').then(m => ({ default: m.DecisionDuelModal })));
 
 interface DashboardProps {
   activePillar: PillarId;
@@ -323,41 +324,47 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
       {/* Deep Work Flow State Cockpit */}
       {showFlowCockpit && flowTask && (
-        <FlowCockpitModal
-          task={flowTask}
-          isOpen={showFlowCockpit}
-          onClose={() => setShowFlowCockpit(false)}
-        />
+        <React.Suspense fallback={null}>
+          <FlowCockpitModal
+            task={flowTask}
+            isOpen={showFlowCockpit}
+            onClose={() => setShowFlowCockpit(false)}
+          />
+        </React.Suspense>
       )}
 
       {/* Task Resistance & Procrastination Buster */}
       {showResistanceBuster && resistanceTask && (
-        <ResistanceBusterModal
-          task={resistanceTask}
-          isOpen={showResistanceBuster}
-          onClose={() => setShowResistanceBuster(false)}
-          onStartFocus={(t) => {
-            setFlowTask(t);
-            setShowFlowCockpit(true);
-          }}
-        />
+        <React.Suspense fallback={null}>
+          <ResistanceBusterModal
+            task={resistanceTask}
+            isOpen={showResistanceBuster}
+            onClose={() => setShowResistanceBuster(false)}
+            onStartFocus={(t) => {
+              setFlowTask(t);
+              setShowFlowCockpit(true);
+            }}
+          />
+        </React.Suspense>
       )}
 
       {/* Binary Decision Duel Modal */}
       {showDecisionDuel && (
-        <DecisionDuelModal
-          tasks={items.filter(i => (i.type === 'task' || !i.type) && !i.deletedAt && !i.isArchived)}
-          isOpen={showDecisionDuel}
-          onClose={() => setShowDecisionDuel(false)}
-          onStartFocus={(t) => {
-            setFlowTask(t);
-            setShowFlowCockpit(true);
-          }}
-          onBustResistance={(t) => {
-            setResistanceTask(t);
-            setShowResistanceBuster(true);
-          }}
-        />
+        <React.Suspense fallback={null}>
+          <DecisionDuelModal
+            tasks={items.filter(i => (i.type === 'task' || !i.type) && !i.deletedAt && !i.isArchived)}
+            isOpen={showDecisionDuel}
+            onClose={() => setShowDecisionDuel(false)}
+            onStartFocus={(t) => {
+              setFlowTask(t);
+              setShowFlowCockpit(true);
+            }}
+            onBustResistance={(t) => {
+              setResistanceTask(t);
+              setShowResistanceBuster(true);
+            }}
+          />
+        </React.Suspense>
       )}
 
       {/* PRODUCTIVITY METHODS & RULES PLAYBOOK MODAL */}

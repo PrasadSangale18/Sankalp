@@ -1,33 +1,40 @@
 import { useEffect, useState, useMemo, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useStore } from './store';
+import { lazy, Suspense } from 'react';
+import { SankalpLoadingFallback } from './components/common/SankalpLoadingFallback';
+
+// Primary eagerly-loaded modules (critical dashboard path)
 import { Dashboard } from './components/Dashboard';
 import { TaskModal } from './components/TaskModal';
-import { lazy, Suspense } from 'react';
 import { ListView, TrashView, InboxView } from './components/Views';
-import { NotesView } from './components/NotesView';
-import { ImportView } from './components/ImportView';
-import { SettingsView } from './components/SettingsView';
-import { TodayView } from './components/TodayView';
-import { ProjectsView } from './components/ProjectsView';
-import { CommandPalette } from './components/CommandPalette';
-import { SmartOrganizer } from './components/SmartOrganizer';
-import { WeeklyReview } from './components/WeeklyReview';
-import { LoginScreen } from './components/LoginScreen';
-import { ExportModal } from './components/ExportModal';
-import { PromptWiseModal } from './components/PromptWiseModal';
 import { TopBar } from './components/TopBar';
 import { Sidebar } from './components/Sidebar';
 import { DimensionFilter } from './components/DimensionFilter';
-import { HabitsView } from './components/habits/HabitsView';
-import { PrahariCopilotChat } from './components/chat/PrahariCopilotChat';
-import { DayTimeline } from './components/productivity/DayTimeline';
-import { FlowCockpitModal } from './components/focus/FlowCockpitModal';
-import { EveningChronicleModal } from './components/productivity/EveningChronicleModal';
-import { ProductivityUtilsView } from './components/productivity/ProductivityUtilsView';
-import { SystemArchitectureView } from './components/SystemArchitectureView';
 
+// Secondary workspaces & tools loaded on demand via code-splitting
+const NotesView = lazy(() => import('./components/NotesView').then(m => ({ default: m.NotesView })));
+const ImportView = lazy(() => import('./components/ImportView').then(m => ({ default: m.ImportView })));
+const SettingsView = lazy(() => import('./components/SettingsView').then(m => ({ default: m.SettingsView })));
+const TodayView = lazy(() => import('./components/TodayView').then(m => ({ default: m.TodayView })));
+const ProjectsView = lazy(() => import('./components/ProjectsView').then(m => ({ default: m.ProjectsView })));
+const SmartOrganizer = lazy(() => import('./components/SmartOrganizer').then(m => ({ default: m.SmartOrganizer })));
+const WeeklyReview = lazy(() => import('./components/WeeklyReview').then(m => ({ default: m.WeeklyReview })));
+const LoginScreen = lazy(() => import('./components/LoginScreen').then(m => ({ default: m.LoginScreen })));
+const HabitsView = lazy(() => import('./components/habits/HabitsView').then(m => ({ default: m.HabitsView })));
+const DayTimeline = lazy(() => import('./components/productivity/DayTimeline').then(m => ({ default: m.DayTimeline })));
+const ProductivityUtilsView = lazy(() => import('./components/productivity/ProductivityUtilsView').then(m => ({ default: m.ProductivityUtilsView })));
+const SystemArchitectureView = lazy(() => import('./components/SystemArchitectureView').then(m => ({ default: m.SystemArchitectureView })));
 const MindMap = lazy(() => import('./components/MindMap').then(m => ({ default: m.MindMap })));
+
+// On-demand Modals & Slide-out Panels (deferred until invoked)
+const CommandPalette = lazy(() => import('./components/CommandPalette').then(m => ({ default: m.CommandPalette })));
+const ExportModal = lazy(() => import('./components/ExportModal').then(m => ({ default: m.ExportModal })));
+const PromptWiseModal = lazy(() => import('./components/PromptWiseModal').then(m => ({ default: m.PromptWiseModal })));
+const PrahariCopilotChat = lazy(() => import('./components/chat/PrahariCopilotChat').then(m => ({ default: m.PrahariCopilotChat })));
+const FlowCockpitModal = lazy(() => import('./components/focus/FlowCockpitModal').then(m => ({ default: m.FlowCockpitModal })));
+const EveningChronicleModal = lazy(() => import('./components/productivity/EveningChronicleModal').then(m => ({ default: m.EveningChronicleModal })));
+
 import { FONT_URL } from './theme/tokens';
 import type { PillarId } from './theme/tokens';
 import type { Item, ItemType } from './types';
@@ -348,7 +355,11 @@ export default function App() {
   }
 
   if (!user) {
-    return <LoginScreen onSuccess={setUser} />;
+    return (
+      <Suspense fallback={<SankalpLoadingFallback message="Initializing secure workspace..." />}>
+        <LoginScreen onSuccess={setUser} />
+      </Suspense>
+    );
   }
 
   const handleSaveTask = (data: Partial<Item>) => {
@@ -538,40 +549,42 @@ export default function App() {
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.18, ease: "easeOut" }}
                 >
-                  <ProjectsView 
-                    onEditTask={(task) => { 
-                      setEditingTask(task); 
-                      setTaskModalType(task.type);
-                      setTaskModalProjectId(task.projectId);
-                      setTaskModalGoalId(task.goalId);
-                      setShowTaskModal(true); 
-                    }}
-                    onNewGoal={() => {
-                      setEditingTask(undefined);
-                      setTaskModalType('goal');
-                      setTaskModalProjectId(undefined);
-                      setTaskModalGoalId(undefined);
-                      setCaptureTarget('quadrant');
-                      setShowTaskModal(true);
-                    }}
-                    onNewProject={(goalId) => {
-                      setEditingTask(undefined);
-                      setTaskModalType('project');
-                      setTaskModalProjectId(undefined);
-                      setTaskModalGoalId(goalId);
-                      setCaptureTarget('quadrant');
-                      setShowTaskModal(true);
-                    }}
-                    onNewTaskInProject={(projId, pil) => {
-                      setEditingTask(undefined);
-                      setTaskModalType('task');
-                      setTaskModalProjectId(projId);
-                      setTaskModalGoalId(undefined);
-                      if (pil) setActivePillar(pil as PillarId);
-                      setCaptureTarget('quadrant');
-                      setShowTaskModal(true);
-                    }}
-                  />
+                  <Suspense fallback={<SankalpLoadingFallback message="Loading Projects Workspace..." />}>
+                    <ProjectsView 
+                      onEditTask={(task) => { 
+                        setEditingTask(task); 
+                        setTaskModalType(task.type);
+                        setTaskModalProjectId(task.projectId);
+                        setTaskModalGoalId(task.goalId);
+                        setShowTaskModal(true); 
+                      }}
+                      onNewGoal={() => {
+                        setEditingTask(undefined);
+                        setTaskModalType('goal');
+                        setTaskModalProjectId(undefined);
+                        setTaskModalGoalId(undefined);
+                        setCaptureTarget('quadrant');
+                        setShowTaskModal(true);
+                      }}
+                      onNewProject={(goalId) => {
+                        setEditingTask(undefined);
+                        setTaskModalType('project');
+                        setTaskModalProjectId(undefined);
+                        setTaskModalGoalId(goalId);
+                        setCaptureTarget('quadrant');
+                        setShowTaskModal(true);
+                      }}
+                      onNewTaskInProject={(projId, pil) => {
+                        setEditingTask(undefined);
+                        setTaskModalType('task');
+                        setTaskModalProjectId(projId);
+                        setTaskModalGoalId(undefined);
+                        if (pil) setActivePillar(pil as PillarId);
+                        setCaptureTarget('quadrant');
+                        setShowTaskModal(true);
+                      }}
+                    />
+                  </Suspense>
                 </motion.div>
               )}
 
@@ -591,12 +604,14 @@ export default function App() {
 
           {/* 2. NOTES FOR THOUGHT WORKSPACE */}
           {activeSection === "notes" && (
-            <NotesView onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }} />
+            <Suspense fallback={<SankalpLoadingFallback message="Loading Notes & Knowledge Graph..." />}>
+              <NotesView onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }} />
+            </Suspense>
           )}
 
           {/* 3. MIND MAP & GRAPH WORKSPACE */}
           {activeSection === "mindmap" && (
-            <Suspense fallback={<div style={{ color: "var(--text-tertiary)", padding: 24, fontSize: 13 }}>Loading Mind Map visualizer...</div>}>
+            <Suspense fallback={<SankalpLoadingFallback message="Loading Mind Map & Spatial Canvas..." />}>
               <MindMap 
                 onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }} 
                 onNewItem={(pillar) => {
@@ -611,12 +626,16 @@ export default function App() {
 
           {/* 4. SMART AI ORGANIZER WORKSPACE */}
           {activeSection === "organizer" && (
-            <SmartOrganizer />
+            <Suspense fallback={<SankalpLoadingFallback message="Loading Smart AI Organizer..." />}>
+              <SmartOrganizer />
+            </Suspense>
           )}
 
           {/* 5. ATOMIC HABITS & ROUTINES WORKSPACE */}
           {activeSection === "habits" && (
-            <HabitsView />
+            <Suspense fallback={<SankalpLoadingFallback message="Loading Atomic Habits & Streaks..." />}>
+              <HabitsView />
+            </Suspense>
           )}
 
           {/* 6. CALENDAR & CIRCADIAN TIME BLOCKING */}
@@ -639,17 +658,19 @@ export default function App() {
                   + Schedule Task
                 </button>
               </div>
-              <DayTimeline 
-                tasks={pt}
-                onStartFocus={(task) => {
-                  setFlowFocusTask(task);
-                  setShowFlowModal(true);
-                }}
-                onEditTask={(task) => {
-                  setEditingTask(task);
-                  setShowTaskModal(true);
-                }}
-              />
+              <Suspense fallback={<SankalpLoadingFallback message="Loading Circadian Timeline..." />}>
+                <DayTimeline 
+                  tasks={pt}
+                  onStartFocus={(task) => {
+                    setFlowFocusTask(task);
+                    setShowFlowModal(true);
+                  }}
+                  onEditTask={(task) => {
+                    setEditingTask(task);
+                    setShowTaskModal(true);
+                  }}
+                />
+              </Suspense>
             </div>
           )}
 
@@ -733,42 +754,62 @@ export default function App() {
 
           {/* PRAHARI DASHBOARD: Unified Command Center & Daily Focus */}
           {(activeSection === "dashboard" || activeSection === "today") && (
-            <TodayView 
-              onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }}
-              onAddTask={() => { setEditingTask(undefined); setCaptureTarget('inbox'); setNewTaskQuadrant('do'); setShowTaskModal(true); }}
-              onGoToInbox={() => { setActiveSection('tasks'); setTaskViewMode('inbox'); }}
-              onGoToMatrix={() => { setActiveSection('tasks'); setTaskViewMode('matrix'); }}
-              onNavigateSection={(sec) => setActiveSection(sec)}
-              onOpenCopilot={(prompt) => {
-                setCopilotPrompt(prompt);
-                setShowCopilot(true);
-              }}
-            />
+            <Suspense fallback={<SankalpLoadingFallback message="Loading Daily Command Center..." />}>
+              <TodayView 
+                onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }}
+                onAddTask={() => { setEditingTask(undefined); setCaptureTarget('inbox'); setNewTaskQuadrant('do'); setShowTaskModal(true); }}
+                onGoToInbox={() => { setActiveSection('tasks'); setTaskViewMode('inbox'); }}
+                onGoToMatrix={() => { setActiveSection('tasks'); setTaskViewMode('matrix'); }}
+                onNavigateSection={(sec) => setActiveSection(sec)}
+                onOpenCopilot={(prompt) => {
+                  setCopilotPrompt(prompt);
+                  setShowCopilot(true);
+                }}
+              />
+            </Suspense>
           )}
           {activeSection === "inbox" && <InboxView onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }} />}
           {(activeSection === "projects" || activeSection === "goals") && (
-            <ProjectsView 
-              onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }}
-              onNewGoal={() => { setEditingTask(undefined); setTaskModalType('goal'); setShowTaskModal(true); }}
-              onNewProject={() => { setEditingTask(undefined); setTaskModalType('project'); setShowTaskModal(true); }}
-              onNewTaskInProject={() => { setEditingTask(undefined); setTaskModalType('task'); setShowTaskModal(true); }}
-            />
+            <Suspense fallback={<SankalpLoadingFallback message="Loading Projects & Goals..." />}>
+              <ProjectsView 
+                onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }}
+                onNewGoal={() => { setEditingTask(undefined); setTaskModalType('goal'); setShowTaskModal(true); }}
+                onNewProject={() => { setEditingTask(undefined); setTaskModalType('project'); setShowTaskModal(true); }}
+                onNewTaskInProject={() => { setEditingTask(undefined); setTaskModalType('task'); setShowTaskModal(true); }}
+              />
+            </Suspense>
           )}
-          {activeSection === "import" && <ImportView />}
-          {activeSection === "settings" && <SettingsView />}
-          {(activeSection === "analytics" || activeSection === "review") && <WeeklyReview />}
+          {activeSection === "import" && (
+            <Suspense fallback={<SankalpLoadingFallback message="Loading Data Importer..." />}>
+              <ImportView />
+            </Suspense>
+          )}
+          {activeSection === "settings" && (
+            <Suspense fallback={<SankalpLoadingFallback message="Loading Settings & Sync..." />}>
+              <SettingsView />
+            </Suspense>
+          )}
+          {(activeSection === "analytics" || activeSection === "review") && (
+            <Suspense fallback={<SankalpLoadingFallback message="Loading Weekly Review & Analytics..." />}>
+              <WeeklyReview />
+            </Suspense>
+          )}
           {activeSection === "trash" && <TrashView />}
           {activeSection === "utils" && (
-            <ProductivityUtilsView onNavigateBack={() => setActiveSection('tasks')} />
+            <Suspense fallback={<SankalpLoadingFallback message="Loading Productivity Suite..." />}>
+              <ProductivityUtilsView onNavigateBack={() => setActiveSection('tasks')} />
+            </Suspense>
           )}
           {activeSection === "architecture" && (
-            <SystemArchitectureView 
-              onNavigateSection={(sec) => setActiveSection(sec)}
-              onOpenCopilot={(prompt) => {
-                setCopilotPrompt(prompt);
-                setShowCopilot(true);
-              }}
-            />
+            <Suspense fallback={<SankalpLoadingFallback message="Loading System Architecture & Literature Archive..." />}>
+              <SystemArchitectureView 
+                onNavigateSection={(sec) => setActiveSection(sec)}
+                onOpenCopilot={(prompt) => {
+                  setCopilotPrompt(prompt);
+                  setShowCopilot(true);
+                }}
+              />
+            </Suspense>
           )}
         </div>
         </div>
@@ -874,52 +915,64 @@ export default function App() {
       )}
 
       {/* Global Command Palette */}
-      <CommandPalette 
-        isOpen={showCommandPalette}
-        onClose={() => setShowCommandPalette(false)}
-        onNavigate={(sec) => { 
-          if (sec === 'tasks') {
-            setActiveSection('tasks');
-            setTaskViewMode('matrix');
-          } else if (sec === 'list') {
-            setActiveSection('tasks');
-            setTaskViewMode('list');
-          } else if (sec === 'projects') {
-            setActiveSection('tasks');
-            setTaskViewMode('projects');
-          } else if (sec === 'inbox') {
-            setActiveSection('tasks');
-            setTaskViewMode('inbox');
-          } else {
-            setActiveSection(sec);
-          }
-          setShowCommandPalette(false); 
-        }}
-        onOpenCapture={() => {
-          setShowCommandPalette(false);
-          setEditingTask(undefined);
-          setCaptureTarget('inbox');
-          setNewTaskQuadrant('do');
-          setShowTaskModal(true);
-        }}
-        onEditItem={(item) => {
-          setShowCommandPalette(false);
-          setEditingTask(item);
-          setShowTaskModal(true);
-        }}
-      />
+      {showCommandPalette && (
+        <Suspense fallback={null}>
+          <CommandPalette 
+            isOpen={showCommandPalette}
+            onClose={() => setShowCommandPalette(false)}
+            onNavigate={(sec) => { 
+              if (sec === 'tasks') {
+                setActiveSection('tasks');
+                setTaskViewMode('matrix');
+              } else if (sec === 'list') {
+                setActiveSection('tasks');
+                setTaskViewMode('list');
+              } else if (sec === 'projects') {
+                setActiveSection('tasks');
+                setTaskViewMode('projects');
+              } else if (sec === 'inbox') {
+                setActiveSection('tasks');
+                setTaskViewMode('inbox');
+              } else {
+                setActiveSection(sec);
+              }
+              setShowCommandPalette(false); 
+            }}
+            onOpenCapture={() => {
+              setShowCommandPalette(false);
+              setEditingTask(undefined);
+              setCaptureTarget('inbox');
+              setNewTaskQuadrant('do');
+              setShowTaskModal(true);
+            }}
+            onEditItem={(item) => {
+              setShowCommandPalette(false);
+              setEditingTask(item);
+              setShowTaskModal(true);
+            }}
+          />
+        </Suspense>
+      )}
 
       {/* Export & Backup Modal */}
-      <ExportModal 
-        isOpen={showExportModal}
-        onClose={() => setShowExportModal(false)}
-      />
+      {showExportModal && (
+        <Suspense fallback={null}>
+          <ExportModal 
+            isOpen={showExportModal}
+            onClose={() => setShowExportModal(false)}
+          />
+        </Suspense>
+      )}
 
       {/* Prompt-Wise External AI Decomposition Modal */}
-      <PromptWiseModal 
-        isOpen={showPromptModal}
-        onClose={() => setShowPromptModal(false)}
-      />
+      {showPromptModal && (
+        <Suspense fallback={null}>
+          <PromptWiseModal 
+            isOpen={showPromptModal}
+            onClose={() => setShowPromptModal(false)}
+          />
+        </Suspense>
+      )}
 
       {/* Utilities & Settings Modal */}
       {showUtilitiesModal && (
@@ -1142,29 +1195,37 @@ export default function App() {
       </button>
 
       {/* Prahari Antigravity AI Copilot Dock / Slide-out Chat */}
-      <PrahariCopilotChat
-        isOpen={showCopilot}
-        onClose={() => setShowCopilot(false)}
-        initialPrompt={copilotPrompt}
-        isDocked={copilotDocked}
-        onToggleDock={() => setCopilotDocked(prev => !prev)}
-      />
+      {showCopilot && (
+        <Suspense fallback={null}>
+          <PrahariCopilotChat
+            isOpen={showCopilot}
+            onClose={() => setShowCopilot(false)}
+            initialPrompt={copilotPrompt}
+            isDocked={copilotDocked}
+            onToggleDock={() => setCopilotDocked(prev => !prev)}
+          />
+        </Suspense>
+      )}
 
       {/* Global Focus Flow Cockpit Modal */}
       {showFlowModal && (
-        <FlowCockpitModal
-          task={flowFocusTask}
-          isOpen={showFlowModal}
-          onClose={() => setShowFlowModal(false)}
-        />
+        <Suspense fallback={null}>
+          <FlowCockpitModal
+            task={flowFocusTask}
+            isOpen={showFlowModal}
+            onClose={() => setShowFlowModal(false)}
+          />
+        </Suspense>
       )}
 
       {/* Global Evening Chronicle Modal */}
       {showJournalModal && (
-        <EveningChronicleModal
-          isOpen={showJournalModal}
-          onClose={() => setShowJournalModal(false)}
-        />
+        <Suspense fallback={null}>
+          <EveningChronicleModal
+            isOpen={showJournalModal}
+            onClose={() => setShowJournalModal(false)}
+          />
+        </Suspense>
       )}
     </div>
   );

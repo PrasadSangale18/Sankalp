@@ -1,11 +1,12 @@
-import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import { useState, useEffect, useRef, useCallback, useMemo, lazy, Suspense } from 'react';
 import { X, Lock, Inbox, Sparkles, Star, Brain, Download } from 'lucide-react';
 import { QUADRANTS, PILLARS } from '../theme/tokens';
 import { useStore } from '../store';
 import type { Item, QuadrantId, PillarId, Difficulty, ItemType, TaskStatus, PriorityLevel } from '../types';
-import { TaskBreakdownModal } from './TaskBreakdownModal';
-import { PromptWiseModal } from './PromptWiseModal';
 import { triggerFileDownload } from '../utils/exportPrompt';
+
+const TaskBreakdownModal = lazy(() => import('./TaskBreakdownModal').then(m => ({ default: m.TaskBreakdownModal })));
+const PromptWiseModal = lazy(() => import('./PromptWiseModal').then(m => ({ default: m.PromptWiseModal })));
 
 interface TaskModalProps {
   initialTask?: Item;
@@ -755,64 +756,68 @@ export const TaskModal = ({
       </div>
 
       {showBreakdownModal && (
-        <TaskBreakdownModal 
-          task={{
-            id: initialTask?.id,
-            type: 'task',
-            title: title.trim(),
-            body: body.trim(),
-            pillar,
-            quadrant,
-            estMinutes: estMinutes ? parseInt(estMinutes, 10) : undefined,
-          }}
-          isOpen={showBreakdownModal}
-          onClose={() => setShowBreakdownModal(false)}
-          onCommitSubtasks={async (subtasksToCommit, batchId) => {
-            if (initialTask?.id) {
-              await commitSubtasks(initialTask.id, subtasksToCommit, batchId);
-            } else {
-              const parentId = await useStore.getState().addItem({
-                title: title.trim(),
-                type: 'task',
-                quadrant: destination === 'direct' ? quadrant : undefined,
-                pillar: destination === 'direct' ? pillar : undefined,
-                status,
-                priority,
-                isPriority: isPriority || priority === 'critical' || priority === 'high',
-                difficulty,
-                estMinutes: estMinutes ? parseInt(estMinutes, 10) : undefined,
-                deadline: deadline ? new Date(deadline).getTime() : undefined,
-                projectId: projectId.trim() || undefined,
-                goalId: goalId.trim() || undefined,
-                body: body.trim() || undefined,
-                tags,
-                isPrivate
-              });
-              await commitSubtasks(parentId, subtasksToCommit, batchId);
-              onClose();
-            }
-          }}
-          onUndoBatch={undoSubtasks}
-        />
+        <Suspense fallback={null}>
+          <TaskBreakdownModal 
+            task={{
+              id: initialTask?.id,
+              type: 'task',
+              title: title.trim(),
+              body: body.trim(),
+              pillar,
+              quadrant,
+              estMinutes: estMinutes ? parseInt(estMinutes, 10) : undefined,
+            }}
+            isOpen={showBreakdownModal}
+            onClose={() => setShowBreakdownModal(false)}
+            onCommitSubtasks={async (subtasksToCommit, batchId) => {
+              if (initialTask?.id) {
+                await commitSubtasks(initialTask.id, subtasksToCommit, batchId);
+              } else {
+                const parentId = await useStore.getState().addItem({
+                  title: title.trim(),
+                  type: 'task',
+                  quadrant: destination === 'direct' ? quadrant : undefined,
+                  pillar: destination === 'direct' ? pillar : undefined,
+                  status,
+                  priority,
+                  isPriority: isPriority || priority === 'critical' || priority === 'high',
+                  difficulty,
+                  estMinutes: estMinutes ? parseInt(estMinutes, 10) : undefined,
+                  deadline: deadline ? new Date(deadline).getTime() : undefined,
+                  projectId: projectId.trim() || undefined,
+                  goalId: goalId.trim() || undefined,
+                  body: body.trim() || undefined,
+                  tags,
+                  isPrivate
+                });
+                await commitSubtasks(parentId, subtasksToCommit, batchId);
+                onClose();
+              }
+            }}
+            onUndoBatch={undoSubtasks}
+          />
+        </Suspense>
       )}
 
       {showTaskPromptModal && (
-        <PromptWiseModal 
-          isOpen={showTaskPromptModal}
-          onClose={() => setShowTaskPromptModal(false)}
-          initialTask={{
-            id: initialTask?.id || 'temp-task',
-            type,
-            title: title.trim(),
-            body: body.trim(),
-            pillar,
-            quadrant,
-            priority,
-            status,
-            createdAt: initialTask?.createdAt || 0,
-            updatedAt: initialTask?.updatedAt || 0
-          } as Item}
-        />
+        <Suspense fallback={null}>
+          <PromptWiseModal 
+            isOpen={showTaskPromptModal}
+            onClose={() => setShowTaskPromptModal(false)}
+            initialTask={{
+              id: initialTask?.id || 'temp-task',
+              type,
+              title: title.trim(),
+              body: body.trim(),
+              pillar,
+              quadrant,
+              priority,
+              status,
+              createdAt: initialTask?.createdAt || 0,
+              updatedAt: initialTask?.updatedAt || 0
+            } as Item}
+          />
+        </Suspense>
       )}
     </div>
   );

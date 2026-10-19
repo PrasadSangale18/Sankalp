@@ -20,13 +20,14 @@ import {
   TrendingDown,
   Clock
 } from 'lucide-react';
-import { PromptWiseModal } from './PromptWiseModal';
-import { FlowCockpitModal } from './focus/FlowCockpitModal';
-import { ResistanceBusterModal } from './productivity/ResistanceBusterModal';
 import { EnergyPulseWidget } from './productivity/EnergyPulseWidget';
-import { DecisionDuelModal } from './productivity/DecisionDuelModal';
-import { EveningChronicleModal } from './productivity/EveningChronicleModal';
-import { BacklogDecayModal } from './productivity/BacklogDecayModal';
+
+const PromptWiseModal = React.lazy(() => import('./PromptWiseModal').then(m => ({ default: m.PromptWiseModal })));
+const FlowCockpitModal = React.lazy(() => import('./focus/FlowCockpitModal').then(m => ({ default: m.FlowCockpitModal })));
+const ResistanceBusterModal = React.lazy(() => import('./productivity/ResistanceBusterModal').then(m => ({ default: m.ResistanceBusterModal })));
+const DecisionDuelModal = React.lazy(() => import('./productivity/DecisionDuelModal').then(m => ({ default: m.DecisionDuelModal })));
+const EveningChronicleModal = React.lazy(() => import('./productivity/EveningChronicleModal').then(m => ({ default: m.EveningChronicleModal })));
+const BacklogDecayModal = React.lazy(() => import('./productivity/BacklogDecayModal').then(m => ({ default: m.BacklogDecayModal })));
 
 interface TodayViewProps {
   onEditTask: (task: Item) => void;
@@ -891,64 +892,76 @@ export const TodayView = ({
 
       {/* Modals */}
       {showTodayPromptModal && (
-        <PromptWiseModal 
-          isOpen={showTodayPromptModal}
-          onClose={() => setShowTodayPromptModal(false)}
-        />
+        <React.Suspense fallback={null}>
+          <PromptWiseModal 
+            isOpen={showTodayPromptModal}
+            onClose={() => setShowTodayPromptModal(false)}
+          />
+        </React.Suspense>
       )}
 
       {showFlowCockpit && flowTask && (
-        <FlowCockpitModal
-          task={flowTask}
-          isOpen={showFlowCockpit}
-          onClose={() => setShowFlowCockpit(false)}
-        />
+        <React.Suspense fallback={null}>
+          <FlowCockpitModal
+            task={flowTask}
+            isOpen={showFlowCockpit}
+            onClose={() => setShowFlowCockpit(false)}
+          />
+        </React.Suspense>
       )}
 
       {showResistanceBuster && resistanceTask && (
-        <ResistanceBusterModal
-          task={resistanceTask}
-          isOpen={showResistanceBuster}
-          onClose={() => setShowResistanceBuster(false)}
-          onStartFocus={(t) => {
-            setFlowTask(t);
-            setShowFlowCockpit(true);
-          }}
-        />
+        <React.Suspense fallback={null}>
+          <ResistanceBusterModal
+            task={resistanceTask}
+            isOpen={showResistanceBuster}
+            onClose={() => setShowResistanceBuster(false)}
+            onStartFocus={(t) => {
+              setFlowTask(t);
+              setShowFlowCockpit(true);
+            }}
+          />
+        </React.Suspense>
       )}
 
       {showDecisionDuel && (
-        <DecisionDuelModal
-          tasks={activeTasks}
-          isOpen={showDecisionDuel}
-          onClose={() => setShowDecisionDuel(false)}
-          onStartFocus={(t) => {
-            setFlowTask(t);
-            setShowFlowCockpit(true);
-          }}
-          onBustResistance={(t) => {
-            setResistanceTask(t);
-            setShowResistanceBuster(true);
-          }}
-        />
+        <React.Suspense fallback={null}>
+          <DecisionDuelModal
+            tasks={activeTasks}
+            isOpen={showDecisionDuel}
+            onClose={() => setShowDecisionDuel(false)}
+            onStartFocus={(t) => {
+              setFlowTask(t);
+              setShowFlowCockpit(true);
+            }}
+            onBustResistance={(t) => {
+              setResistanceTask(t);
+              setShowResistanceBuster(true);
+            }}
+          />
+        </React.Suspense>
       )}
 
       {showEveningChronicle && (
-        <EveningChronicleModal
-          isOpen={showEveningChronicle}
-          onClose={() => setShowEveningChronicle(false)}
-        />
+        <React.Suspense fallback={null}>
+          <EveningChronicleModal
+            isOpen={showEveningChronicle}
+            onClose={() => setShowEveningChronicle(false)}
+          />
+        </React.Suspense>
       )}
 
       {showDecayRadar && (
-        <BacklogDecayModal
-          isOpen={showDecayRadar}
-          onClose={() => setShowDecayRadar(false)}
-          onBustResistance={(t) => {
-            setResistanceTask(t);
-            setShowResistanceBuster(true);
-          }}
-        />
+        <React.Suspense fallback={null}>
+          <BacklogDecayModal
+            isOpen={showDecayRadar}
+            onClose={() => setShowDecayRadar(false)}
+            onBustResistance={(t) => {
+              setResistanceTask(t);
+              setShowResistanceBuster(true);
+            }}
+          />
+        </React.Suspense>
       )}
     </div>
   );
