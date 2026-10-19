@@ -28,6 +28,34 @@ const EXAMPLE_TASKS: TaskEstimate[] = [
   { id: '6', name: 'Deployment & launch', optimistic: 1, likely: 2, pessimistic: 5 }
 ];
 
+export interface CfiCapacityCheck {
+  totalEstimatedHours: number;
+  availableHours: number;
+  deficitHours: number;
+  isOverCapacity: boolean;
+  delegationRecommended: boolean;
+}
+
+export const calculateCfiCapacityDeficit = (
+  taskEstimatedHours: number[],
+  availableHours: number
+): CfiCapacityCheck => {
+  const totalEstimatedHours = taskEstimatedHours.reduce((sum, h) => sum + h, 0);
+  const deficitHours = Math.max(0, Math.round((totalEstimatedHours - availableHours) * 10) / 10);
+  const isOverCapacity = totalEstimatedHours > availableHours;
+  return {
+    totalEstimatedHours: Math.round(totalEstimatedHours * 10) / 10,
+    availableHours,
+    deficitHours,
+    isOverCapacity,
+    delegationRecommended: isOverCapacity
+  };
+};
+
+export const calculatePertExpected = (optimistic: number, likely: number, pessimistic: number): number => {
+  return Math.round(((optimistic + 4 * likely + pessimistic) / 6) * 10) / 10;
+};
+
 export const TaskEstimatorUtil: React.FC = () => {
   const [tasks, setTasks] = useState<TaskEstimate[]>(() => {
     try {

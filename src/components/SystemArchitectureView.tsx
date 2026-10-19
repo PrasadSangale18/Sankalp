@@ -40,7 +40,7 @@ export interface ResearchArticle {
   directQuote: string;
 }
 
-export const AVAILABLE_LETTERS = ['A', 'D', 'E', 'F', 'J', 'K', 'L', 'M', 'P', 'S', 'U'];
+export const AVAILABLE_LETTERS = ['A', 'C', 'D', 'E', 'F', 'J', 'K', 'L', 'M', 'P', 'S', 'U'];
 
 export const RESEARCH_ARTICLES: ResearchArticle[] = [
   {
@@ -161,6 +161,37 @@ export const RESEARCH_ARTICLES: ResearchArticle[] = [
     sankalpToolName: 'Eisenhower Matrix',
     sankalpFeatureMapping: 'Eisenhower Action Matrix (Tool #6) with automated Q1 capacity cap alert (crisis badge at >7), Work vs Personal domain isolation switch, and real-time Q1 firefighting vs Q2 strategic investment telemetry.',
     directQuote: 'When managers spot a problem, an inefficiency, or a risk, the instinct is to intervene immediately. Action feels productive, but without differentiating urgency from importance, it is often misguided.'
+  },
+  {
+    id: 'cfi-team-time-management',
+    indexLetter: 'C',
+    title: 'Time Management: Planning and Controlling How Much Time to Spend on Specific Activities',
+    authors: 'CFI Team (Corporate Finance Institute)',
+    authorRole: 'Financial Modeling, Corporate Strategy & Executive Management Analysts',
+    publication: 'Corporate Finance Institute (CFI) Management Resources',
+    date: 'May 21, 2019',
+    category: 'Executive Strategy',
+    problemSolved: 'The Cost of Poor Time Management & Loss of Control: In corporate and financial environments, poor time management leads directly to compromised work quality, rushed deliverables, lost career opportunities, and damaged organizational reputation. Without upfront time-capacity constraints and forward planning, leaders suffer from loss of control and reactive backtracking.',
+    coreFrameworks: [
+      'Pre-Allocation Capacity Check & Proactive Delegation Invariant',
+      'SMART Goal Method (Specific, Measurable, Attainable, Relevant, Timely)',
+      'Eisenhower Urgent/Important Financial Triage',
+      'Sequential Task Consolidation (Batching related workflows to eradicate backtracking)',
+      'Evening "Hit the Ground Running" Invariant',
+      'Cognitive Decompression Intervals (Scheduled pauses to sustain analytical precision)',
+      'Ruthless Elimination of Non-Essential Tasks'
+    ],
+    keyRulesOrFormulas: [
+      'CFI Pre-Allocation Capacity Rule: Calculate Capacity Deficit = Sum(Estimated Time) - Available Time well before deadlines; if deficit > 0, proactively delegate surplus work immediately rather than panicking 1 hour before delivery.',
+      'Sequential Execution Invariant: Consolidate related tasks sequentially to eliminate the cognitive backtracking penalty and preserve analytical focus.',
+      'The 5 Downside Costs of Poor Time Management: (1) Workflow fragmentation, (2) Wasted distraction hours, (3) Loss of operational control, (4) Degraded deliverable quality, and (5) Client reputational damage.',
+      'Evening Planning Invariant: Write tomorrow’s complete task agenda at the end of each workday to ensure immediate execution with zero morning activation lag.',
+      'Downtime Reset Rule: Schedule deliberate decompression intervals between high-intensity cognitive sprints to sustain analytical endurance.'
+    ],
+    sankalpToolId: 'task-estimator',
+    sankalpToolName: 'Task Estimator & Capacity Planner',
+    sankalpFeatureMapping: 'Task Estimator (Tool #16) with PERT 3-point estimation and CFI capacity deficit calculator, Daily Planner (Tool #4) for sequential batching, and Goal Tracker (Tool #7) for SMART criteria evaluation.',
+    directQuote: 'Time management is the process of planning and controlling how much time to spend on specific activities. Good time management enables an individual to complete more in a shorter period of time, lowers stress, and leads to career success. If clients cannot rely on you to get something done on time, they will likely take their business elsewhere.'
   },
   {
     id: 'devot-iva-p',

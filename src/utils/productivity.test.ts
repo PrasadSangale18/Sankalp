@@ -273,11 +273,12 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(result2.isOverloaded).toBe(false);
   });
 
-  it('validates the A-Z Empirical Literature & Articles Archive (15 foundational articles)', async () => {
+  it('validates the A-Z Empirical Literature & Articles Archive (16 foundational articles)', async () => {
     const { RESEARCH_ARTICLES, AVAILABLE_LETTERS } = await import('../components/SystemArchitectureView');
 
-    expect(RESEARCH_ARTICLES.length).toBe(15);
+    expect(RESEARCH_ARTICLES.length).toBe(16);
     expect(AVAILABLE_LETTERS).toContain('A');
+    expect(AVAILABLE_LETTERS).toContain('C');
     expect(AVAILABLE_LETTERS).toContain('K');
     expect(AVAILABLE_LETTERS).toContain('L');
     expect(AVAILABLE_LETTERS).toContain('S');
@@ -289,6 +290,7 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(authorsList.some(a => a.includes('actiTIME'))).toBe(true);
     expect(authorsList.some(a => a.includes('Akiflow') || a.includes('Francesco'))).toBe(true);
     expect(authorsList.some(a => a.includes('Joseph Fuller') || a.includes('Ally Heinrich'))).toBe(true);
+    expect(authorsList.some(a => a.includes('CFI') || a.includes('Corporate Finance Institute'))).toBe(true);
     expect(authorsList.some(a => a.includes('Franchesca Tan'))).toBe(true);
     expect(authorsList.some(a => a.includes('Kamalnath Ravi'))).toBe(true);
     expect(authorsList.some(a => a.includes('Lindsay Kelly'))).toBe(true);
@@ -309,6 +311,31 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
       expect(art.sankalpFeatureMapping).toBeTruthy();
       expect(art.problemSolved).toBeTruthy();
     });
+  });
+
+  it('validates CFI Team pre-allocation capacity deficit model and PERT estimates', async () => {
+    const { calculateCfiCapacityDeficit, calculatePertExpected } = await import('../components/productivity/utils/TaskEstimatorUtil');
+
+    // Scenario 1: Balanced capacity (Tasks total 6h, available is 8h)
+    const balanced = calculateCfiCapacityDeficit([2, 1.5, 2.5], 8);
+    expect(balanced.totalEstimatedHours).toBe(6);
+    expect(balanced.availableHours).toBe(8);
+    expect(balanced.deficitHours).toBe(0);
+    expect(balanced.isOverCapacity).toBe(false);
+    expect(balanced.delegationRecommended).toBe(false);
+
+    // Scenario 2: Deficit scenario (5 reviews requiring 2.5h each = 12.5h, available is 10h)
+    const overCapacity = calculateCfiCapacityDeficit([2.5, 2.5, 2.5, 2.5, 2.5], 10);
+    expect(overCapacity.totalEstimatedHours).toBe(12.5);
+    expect(overCapacity.deficitHours).toBe(2.5);
+    expect(overCapacity.isOverCapacity).toBe(true);
+    expect(overCapacity.delegationRecommended).toBe(true);
+
+    // Test PERT Expected Time: (O + 4M + P) / 6
+    // e.g. optimistic=2, likely=4, pessimistic=8 -> (2 + 16 + 8) / 6 = 26 / 6 = 4.333... -> 4.3
+    expect(calculatePertExpected(2, 4, 8)).toBe(4.3);
+    // e.g. optimistic=1, likely=2, pessimistic=3 -> (1 + 8 + 3) / 6 = 12 / 6 = 2.0
+    expect(calculatePertExpected(1, 2, 3)).toBe(2);
   });
 
   it('validates Lindsay Kelly 3-3-3 productivity method capacity and schedule templates', async () => {
