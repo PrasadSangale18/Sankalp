@@ -1054,7 +1054,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
       {/* =========================================================================
           1. HERO HEADER: PRAHARI MISSION-GRADE ARCHITECTURE BANNER
          ========================================================================= */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm relative overflow-hidden">
+      <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-indigo-500/10 via-purple-500/5 to-transparent rounded-full blur-3xl pointer-events-none" />
         
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -1100,7 +1100,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigateSection('utils')}
-                className="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-[#0a0a0a] hover:bg-slate-200 dark:hover:bg-[#2a2b2a] text-slate-700 dark:text-slate-300 font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer border border-slate-200 dark:border-white/[0.08]"
+                className="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-[#090d16] hover:bg-slate-200 dark:hover:bg-[#2a2b2a] text-slate-700 dark:text-slate-300 font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer border border-slate-200 dark:border-white/[0.08]"
               >
                 <Layers size={14} className="text-indigo-400" />
                 <span>Open Productivity Hub (17 Tools)</span>
@@ -1164,7 +1164,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
               className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
                 isActive
                   ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'bg-white dark:bg-[#191a19] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#414441]'
+                  : 'bg-white dark:bg-[#111827] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-white/[0.08]'
               }`}
             >
               <Icon size={14} />
@@ -1181,7 +1181,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
         <div className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {/* Mission Pillar 1 */}
-            <div className="p-6 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm space-y-3">
+            <div className="p-6 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm space-y-3">
               <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center border border-indigo-500/20">
                 <Target size={20} />
               </div>
@@ -1194,7 +1194,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             </div>
 
             {/* Mission Pillar 2 */}
-            <div className="p-6 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm space-y-3">
+            <div className="p-6 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm space-y-3">
               <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 flex items-center justify-center border border-emerald-500/20">
                 <Lock size={20} />
               </div>
@@ -1207,7 +1207,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             </div>
 
             {/* Mission Pillar 3 */}
-            <div className="p-6 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm space-y-3">
+            <div className="p-6 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm space-y-3">
               <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-500 dark:text-indigo-400 flex items-center justify-center border border-indigo-500/20">
                 <Cpu size={20} />
               </div>
@@ -1221,7 +1221,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           </div>
 
           {/* Quick Problem-Solution Matrix */}
-          <div className="p-6 rounded-3xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm space-y-4">
+          <div className="p-6 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/[0.06]">
               <div>
                 <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -1255,7 +1255,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {problemsSolved.slice(0, 4).map(p => (
-                <div key={p.id} className="p-4 rounded-2xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200/80 dark:border-white/[0.06] space-y-2">
+                <div key={p.id} className="p-4 rounded-2xl bg-slate-50 dark:bg-[#090d16] border border-slate-200/80 dark:border-white/[0.06] space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-mono font-bold uppercase text-slate-400">
                       Issue {p.number}
@@ -1285,11 +1285,11 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           {problemsSolved.map((item) => (
             <div
               key={item.id}
-              className="p-6 rounded-3xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm space-y-4 transition-all"
+              className="p-6 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm space-y-4 transition-all"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-white/[0.06]">
                 <div className="flex items-center gap-3">
-                  <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                  <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-[#090d16] border border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 font-mono font-bold text-xs flex items-center justify-center shrink-0">
                     {item.number}
                   </span>
                   <h3 className="text-base font-bold text-slate-900 dark:text-white">
@@ -1338,7 +1338,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
       {activeTab === 'articles' && (
         <div className="space-y-6">
           {/* Section Hero Banner */}
-          <div className="p-6 rounded-3xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm space-y-4">
+          <div className="p-6 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1 max-w-3xl">
                 <div className="flex items-center gap-2">
@@ -1361,15 +1361,15 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
 
               {/* Research Metrics */}
               <div className="flex items-center gap-2 sm:gap-4 shrink-0">
-                <div className="px-3 py-2 rounded-2xl bg-[#141A22] border border-[#414441] text-center">
+                <div className="px-3 py-2 rounded-2xl bg-white dark:bg-[#111827] border dark:border-white/[0.08] text-center">
                   <span className="text-[10px] font-mono text-slate-400 uppercase block">Articles</span>
                   <span className="text-base font-bold text-white font-mono">{RESEARCH_ARTICLES.length}</span>
                 </div>
-                <div className="px-3 py-2 rounded-2xl bg-[#141A22] border border-[#414441] text-center">
+                <div className="px-3 py-2 rounded-2xl bg-white dark:bg-[#111827] border dark:border-white/[0.08] text-center">
                   <span className="text-[10px] font-mono text-slate-400 uppercase block">Frameworks</span>
                   <span className="text-base font-bold text-indigo-400 font-mono">17</span>
                 </div>
-                <div className="px-3 py-2 rounded-2xl bg-[#141A22] border border-[#414441] text-center">
+                <div className="px-3 py-2 rounded-2xl bg-white dark:bg-[#111827] border dark:border-white/[0.08] text-center">
                   <span className="text-[10px] font-mono text-slate-400 uppercase block">Implementation</span>
                   <span className="text-base font-bold text-emerald-400 font-mono">100% Local</span>
                 </div>
@@ -1386,7 +1386,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   value={articleSearch}
                   onChange={(e) => setArticleSearch(e.target.value)}
                   placeholder="Search articles by title, author, keyword, or framework..."
-                  className="w-full bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-[#414441] rounded-xl pl-9 pr-3.5 py-2 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors"
+                  className="w-full bg-slate-50 dark:bg-[#090d16] border border-slate-200 dark:border-white/[0.08] rounded-xl pl-9 pr-3.5 py-2 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors"
                 />
               </div>
 
@@ -1406,7 +1406,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                     className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap ${
                       articleCategory === cat.id
                         ? 'bg-indigo-600 text-white'
-                        : 'bg-slate-100 dark:bg-[#0a0a0a] border border-slate-200 dark:border-[#414441] text-slate-600 dark:text-slate-400 hover:text-white'
+                        : 'bg-slate-100 dark:bg-[#090d16] border border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-400 hover:text-white'
                     }`}
                   >
                     {cat.label}
@@ -1424,7 +1424,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold cursor-pointer transition-colors ${
                   selectedLetter === 'all'
                     ? 'bg-indigo-600 text-white'
-                    : 'bg-[#141A22] text-slate-400 border border-[#414441] hover:text-white'
+                    : 'bg-white dark:bg-[#111827] text-slate-400 border dark:border-white/[0.08] hover:text-white'
                 }`}
               >
                 All
@@ -1437,7 +1437,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   className={`w-6 h-6 rounded flex items-center justify-center text-[10px] font-mono font-bold cursor-pointer transition-colors ${
                     selectedLetter === letter
                       ? 'bg-indigo-600 text-white'
-                      : 'bg-[#141A22] text-slate-400 border border-[#414441] hover:text-white'
+                      : 'bg-white dark:bg-[#111827] text-slate-400 border dark:border-white/[0.08] hover:text-white'
                   }`}
                 >
                   {letter}
@@ -1449,14 +1449,14 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           {/* Articles List */}
           <div className="space-y-5">
             {filteredArticles.length === 0 ? (
-              <div className="p-12 rounded-3xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] text-center text-slate-400 text-xs font-mono">
+              <div className="p-12 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] text-center text-slate-400 text-xs font-mono">
                 No articles match your search or filter criteria.
               </div>
             ) : (
               filteredArticles.map(article => (
                 <div
                   key={article.id}
-                  className="p-6 rounded-3xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm space-y-4 hover:border-indigo-500/40 transition-colors"
+                  className="p-6 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm space-y-4 hover:border-indigo-500/40 transition-colors"
                 >
                   {/* Article Header */}
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
@@ -1465,7 +1465,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                         <span className="w-6 h-6 rounded-lg bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 flex items-center justify-center text-xs font-mono font-bold">
                           {article.indexLetter}
                         </span>
-                        <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#141A22] text-slate-300 border border-[#414441]">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-white dark:bg-[#111827] text-slate-300 border dark:border-white/[0.08]">
                           {article.publication} • {article.date}
                         </span>
                         <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
@@ -1508,7 +1508,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   {/* Frameworks & Mathematical Formulas Grid */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {/* Core Frameworks */}
-                    <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200/80 dark:border-white/[0.06] space-y-2">
+                    <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#090d16] border border-slate-200/80 dark:border-white/[0.06] space-y-2">
                       <span className="text-[10px] font-mono font-bold text-indigo-400 uppercase tracking-wider block">
                         Scientific Frameworks Extracted:
                       </span>
@@ -1523,13 +1523,13 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                     </div>
 
                     {/* Rules & Formulas */}
-                    <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200/80 dark:border-white/[0.06] space-y-2">
+                    <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#090d16] border border-slate-200/80 dark:border-white/[0.06] space-y-2">
                       <span className="text-[10px] font-mono font-bold text-cyan-400 uppercase tracking-wider block">
                         Mathematical & Operational Rules:
                       </span>
                       <div className="space-y-2 font-mono text-xs text-slate-300">
                         {article.keyRulesOrFormulas.map((rule, idx) => (
-                          <div key={idx} className="p-2 rounded-xl bg-[#141A22] border border-[#414441] text-[11px] leading-relaxed">
+                          <div key={idx} className="p-2 rounded-xl bg-white dark:bg-[#111827] border dark:border-white/[0.08] text-[11px] leading-relaxed">
                             {rule}
                           </div>
                         ))}
@@ -1553,7 +1553,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   </div>
 
                   {/* Direct Quote Callout */}
-                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#141A22] border border-slate-200/80 dark:border-[#414441] text-xs text-slate-400 italic flex items-start gap-2">
+                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-white/[0.08] text-xs text-slate-400 italic flex items-start gap-2">
                     <Quote size={14} className="text-indigo-400 shrink-0 mt-0.5 not-italic" />
                     <span>&ldquo;{article.directQuote}&rdquo;</span>
                   </div>
@@ -1572,7 +1572,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           {architectureLayers.map((layer, index) => (
             <div
               key={layer.level}
-              className="p-6 rounded-3xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm space-y-4 relative overflow-hidden"
+              className="p-6 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm space-y-4 relative overflow-hidden"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-white/[0.06]">
                 <div className="flex items-center gap-3">
@@ -1582,7 +1582,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   <div>
                     <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                       <span>{layer.name}</span>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-[#0a0a0a] text-slate-400 border border-slate-200 dark:border-white/[0.08]">
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-[#090d16] text-slate-400 border border-slate-200 dark:border-white/[0.08]">
                         {layer.level}
                       </span>
                     </h3>
@@ -1601,7 +1601,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 {layer.components.map((comp, i) => (
                   <div
                     key={i}
-                    className="p-3 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200/80 dark:border-white/[0.06] text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-2"
+                    className="p-3 rounded-xl bg-slate-50 dark:bg-[#090d16] border border-slate-200/80 dark:border-white/[0.06] text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-2"
                   >
                     <CheckCircle2 size={13} className="text-emerald-500 shrink-0" />
                     <span className="truncate">{comp}</span>
@@ -1617,7 +1617,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           6. TAB 4: DATA FLOW PIPELINE
          ========================================================================= */}
       {activeTab === 'data-flow' && (
-        <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm space-y-6">
+        <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm space-y-6">
           <div className="space-y-1">
             <h3 className="text-lg font-bold text-slate-900 dark:text-white">
               Sankalp End-to-End Execution Pipeline
@@ -1663,7 +1663,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             ].map((node, i) => (
               <div
                 key={i}
-                className="p-4 rounded-2xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200/80 dark:border-white/[0.08] flex flex-col justify-between space-y-3"
+                className="p-4 rounded-2xl bg-slate-50 dark:bg-[#090d16] border border-slate-200/80 dark:border-white/[0.08] flex flex-col justify-between space-y-3"
               >
                 <div>
                   <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${node.color}`}>
@@ -1719,25 +1719,25 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
         <div className="space-y-6">
           {/* Live Store Stats Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm">
+            <div className="p-5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm">
               <span className="text-[10px] font-mono font-bold uppercase text-slate-400 block mb-1">Total Items in DB</span>
               <span className="text-3xl font-black text-slate-900 dark:text-white font-mono">{metrics.totalItems}</span>
               <span className="text-[11px] text-slate-400 block mt-1">IndexedDB entries</span>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm">
+            <div className="p-5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm">
               <span className="text-[10px] font-mono font-bold uppercase text-slate-400 block mb-1">Active Tasks</span>
               <span className="text-3xl font-black text-indigo-600 dark:text-indigo-400 font-mono">{metrics.activeTasksCount}</span>
               <span className="text-[11px] text-slate-400 block mt-1">{metrics.doneTasksCount} marked completed</span>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm">
+            <div className="p-5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm">
               <span className="text-[10px] font-mono font-bold uppercase text-slate-400 block mb-1">Habits & Streaks</span>
               <span className="text-3xl font-black text-cyan-400 font-mono">{metrics.habitsCount}</span>
               <span className="text-[11px] text-slate-400 block mt-1">66-day tracking active</span>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm">
+            <div className="p-5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm">
               <span className="text-[10px] font-mono font-bold uppercase text-slate-400 block mb-1">Goals & Projects</span>
               <span className="text-3xl font-black text-emerald-500 font-mono">{metrics.goalsCount + metrics.projectsCount}</span>
               <span className="text-[11px] text-slate-400 block mt-1">Horizon OKRs</span>
@@ -1745,7 +1745,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           </div>
 
           {/* Storage Diagnostics */}
-          <div className="p-6 rounded-3xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm space-y-4">
+          <div className="p-6 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm space-y-4">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <Database size={16} className="text-indigo-500" />
               <span>Browser Storage Quota & Footprint</span>

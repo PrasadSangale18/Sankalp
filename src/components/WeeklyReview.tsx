@@ -139,8 +139,8 @@ export const WeeklyReview = () => {
                 onClick={() => setStep(s.num)}
                 className={`flex items-center gap-2 px-3 py-2.5 rounded-xl border transition-all cursor-pointer text-left shrink-0 min-w-[130px] sm:min-w-0 ${
                   isActive
-                    ? 'bg-slate-100 dark:bg-[#2a2b2a] border-indigo-500/40 text-slate-900 dark:text-white shadow-xs'
-                    : 'bg-white dark:bg-[#191a19] border-slate-200 dark:border-[#414441] text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-slate-100 dark:bg-[#151d2e] border-indigo-500/40 text-slate-900 dark:text-white shadow-xs'
+                    : 'bg-white dark:bg-[#111827] border-slate-200/80 dark:border-white/[0.08] text-slate-500 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 <div 
@@ -175,7 +175,7 @@ export const WeeklyReview = () => {
             {inboxItems.map(i => (
               <div 
                 key={i.id} 
-                className="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] gap-3"
+                className="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-white/[0.08] gap-3"
               >
                 <div className="flex flex-col gap-1.5 flex-1 min-w-0">
                   <span className="text-sm font-semibold text-slate-900 dark:text-white break-words">{i.title}</span>
@@ -188,7 +188,7 @@ export const WeeklyReview = () => {
                   <select
                     value={i.pillar || ''}
                     onChange={e => updateItem(i.id, { pillar: (e.target.value as PillarId) || undefined })}
-                    className="flex-1 sm:w-36 h-9 px-2.5 py-1 text-xs rounded-xl border border-slate-200 dark:border-[#414441] bg-slate-50 dark:bg-[#2a2b2a] text-slate-800 dark:text-slate-200 font-medium cursor-pointer"
+                    className="flex-1 sm:w-36 h-9 px-2.5 py-1 text-xs rounded-xl border border-slate-200/80 dark:border-white/[0.08] bg-slate-50 dark:bg-[#151d2e] text-slate-800 dark:text-slate-200 font-medium cursor-pointer"
                   >
                     <option value="">Select Pillar...</option>
                     {PILLARS.map(p => (
@@ -200,7 +200,7 @@ export const WeeklyReview = () => {
                   <select
                     value={i.quadrant || ''}
                     onChange={e => updateItem(i.id, { quadrant: (e.target.value as QuadrantId) || undefined })}
-                    className="flex-1 sm:w-40 h-9 px-2.5 py-1 text-xs rounded-xl border border-slate-200 dark:border-[#414441] bg-slate-50 dark:bg-[#2a2b2a] text-slate-800 dark:text-slate-200 font-medium cursor-pointer"
+                    className="flex-1 sm:w-40 h-9 px-2.5 py-1 text-xs rounded-xl border border-slate-200/80 dark:border-white/[0.08] bg-slate-50 dark:bg-[#151d2e] text-slate-800 dark:text-slate-200 font-medium cursor-pointer"
                   >
                     <option value="">Assign Quadrant...</option>
                     {QUADRANTS.map(q => (
@@ -211,7 +211,7 @@ export const WeeklyReview = () => {
                   {/* Trash button */}
                   <button
                     onClick={() => trashItem(i.id)}
-                    className="w-9 h-9 rounded-xl border border-slate-200 dark:border-[#414441] bg-slate-50 dark:bg-[#2a2b2a] text-slate-400 hover:text-red-500 transition-colors flex items-center justify-center shrink-0 cursor-pointer"
+                    className="w-9 h-9 rounded-xl border border-slate-200/80 dark:border-white/[0.08] bg-slate-50 dark:bg-[#151d2e] text-slate-400 hover:text-red-500 transition-colors flex items-center justify-center shrink-0 cursor-pointer"
                     title="Move to Trash"
                   >
                     <Trash2 size={14} />

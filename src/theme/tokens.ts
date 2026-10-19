@@ -43,40 +43,40 @@ export const TYPOGRAPHY = {
 } as const;
 
 export const MINE_SHAFT = {
-  50: '#fafafa',
-  100: '#f4f5f4',
-  200: '#e5e6e5',
-  300: '#d5d7d5',
-  400: '#a4a7a4',
-  500: '#747774',
-  600: '#555855',
-  700: '#414441',
-  800: '#2a2b2a',
-  900: '#191a19',
-  950: '#0a0a0a',
+  50: '#f8fafc',
+  100: '#f1f5f9',
+  200: '#e2e8f0',
+  300: '#cbd5e1',
+  400: '#94a3b8',
+  500: '#64748b',
+  600: '#475569',
+  700: '#334155',
+  800: '#1e293b',
+  900: '#0f172a',
+  950: '#020617',
 } as const;
 
 export const PRIMARY_COLOR = MINE_SHAFT;
 
 export const THEME = {
   colors: {
-    bgBase: '#fafafa',
+    bgBase: '#f8fafc',
     bgSubtle: '#ffffff',
     bgSurface: '#ffffff',
-    bgSurfaceElevated: '#f4f5f4',
-    bgSurfaceHover: '#e5e6e5',
-    borderSubtle: '#f4f5f4',
-    borderDefault: '#e5e6e5',
-    borderStrong: '#d5d7d5',
-    borderFocus: '#191a19',
-    textPrimary: '#191a19',
-    textSecondary: '#555855',
-    textTertiary: '#747774',
-    textMuted: '#a4a7a4',
-    accentPrimary: '#191a19',
-    accentHover: '#2a2b2a',
-    accentBg: '#f4f5f4',
-    accentBorder: '#d5d7d5',
+    bgSurfaceElevated: '#f8fafc',
+    bgSurfaceHover: '#f1f5f9',
+    borderSubtle: '#f1f5f9',
+    borderDefault: '#e2e8f0',
+    borderStrong: '#cbd5e1',
+    borderFocus: '#0f172a',
+    textPrimary: '#0f172a',
+    textSecondary: '#475569',
+    textTertiary: '#64748b',
+    textMuted: '#94a3b8',
+    accentPrimary: '#0f172a',
+    accentHover: '#1e293b',
+    accentBg: '#f1f5f9',
+    accentBorder: '#e2e8f0',
   }
 } as const;
 

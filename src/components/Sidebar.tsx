@@ -254,12 +254,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         {/* User Profile Footer (Exact Prahari / Linear Standard) */}
-        <div className="p-3 border-t border-slate-200 dark:border-[#414441] bg-slate-50/60 dark:bg-[#191a19]/80 relative shrink-0" ref={userMenuRef}>
+        <div className="p-3 border-t border-slate-200/80 dark:border-white/[0.08] bg-slate-50/60 dark:bg-white/[0.02] relative shrink-0" ref={userMenuRef}>
           {/* Popover Menu (Upward) */}
           {showUserMenu && (
-            <div className="absolute bottom-full left-3 right-3 mb-2 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-[0_20px_50px_rgba(0,0,0,0.18)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.6)] p-2 z-50 animate-in fade-in slide-in-from-bottom-2 duration-150">
+            <div className="absolute bottom-full left-3 right-3 mb-2 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-white/[0.1] shadow-[0_20px_50px_rgba(0,0,0,0.18)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.6)] p-2 z-50 animate-in fade-in slide-in-from-bottom-2 duration-150">
               {/* User Bio Header */}
-              <div className="p-2.5 flex items-center gap-2.5 border-b border-slate-200 dark:border-[#414441]">
+              <div className="p-2.5 flex items-center gap-2.5 border-b border-slate-200/80 dark:border-white/[0.08]">
                 <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center font-bold text-xs shadow-inner shrink-0">
                   {user?.name ? user.name.slice(0, 2).toUpperCase() : 'PS'}
                 </div>
@@ -349,7 +349,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   <span>Productivity Analytics</span>
                 </button>
 
-                <div className="h-px bg-slate-200 dark:bg-[#414441] my-1 mx-1" />
+                <div className="h-px bg-slate-200/80 dark:bg-white/[0.08] my-1 mx-1" />
 
                 <button
                   type="button"
@@ -373,8 +373,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
             onClick={() => setShowUserMenu(!showUserMenu)}
             className={`w-full flex items-center gap-2.5 p-2 rounded-xl text-left transition-all group cursor-pointer ${
               showUserMenu 
-                ? 'bg-slate-200/70 dark:bg-[#414441] shadow-xs' 
-                : 'hover:bg-slate-200/50 dark:hover:bg-[#414441]/70'
+                ? 'bg-slate-200/70 dark:bg-white/[0.1] shadow-xs' 
+                : 'hover:bg-slate-200/50 dark:hover:bg-white/[0.06]'
             }`}
           >
             <div className="w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-600/30 text-blue-700 dark:text-blue-400 border border-blue-200 dark:border-blue-500/40 flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">

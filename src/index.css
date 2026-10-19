@@ -5,46 +5,46 @@
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
 @theme {
-  --color-mine-shaft-50: #fafafa;
-  --color-mine-shaft-100: #f4f5f4;
-  --color-mine-shaft-200: #e5e6e5;
-  --color-mine-shaft-300: #d5d7d5;
-  --color-mine-shaft-400: #a4a7a4;
-  --color-mine-shaft-500: #747774;
-  --color-mine-shaft-600: #555855;
-  --color-mine-shaft-700: #414441;
-  --color-mine-shaft-800: #2a2b2a;
-  --color-mine-shaft-900: #191a19;
-  --color-mine-shaft-950: #0a0a0a;
+  --color-mine-shaft-50: #f8fafc;
+  --color-mine-shaft-100: #f1f5f9;
+  --color-mine-shaft-200: #e2e8f0;
+  --color-mine-shaft-300: #cbd5e1;
+  --color-mine-shaft-400: #94a3b8;
+  --color-mine-shaft-500: #64748b;
+  --color-mine-shaft-600: #475569;
+  --color-mine-shaft-700: #334155;
+  --color-mine-shaft-800: #1e293b;
+  --color-mine-shaft-900: #0f172a;
+  --color-mine-shaft-950: #020617;
 
-  --color-primary-50: #fafafa;
-  --color-primary-100: #f4f5f4;
-  --color-primary-200: #e5e6e5;
-  --color-primary-300: #d5d7d5;
-  --color-primary-400: #a4a7a4;
-  --color-primary-500: #747774;
-  --color-primary-600: #555855;
-  --color-primary-700: #414441;
-  --color-primary-800: #2a2b2a;
-  --color-primary-900: #191a19;
-  --color-primary-950: #0a0a0a;
-  --color-primary: #191a19;
+  --color-primary-50: #f8fafc;
+  --color-primary-100: #f1f5f9;
+  --color-primary-200: #e2e8f0;
+  --color-primary-300: #cbd5e1;
+  --color-primary-400: #94a3b8;
+  --color-primary-500: #64748b;
+  --color-primary-600: #475569;
+  --color-primary-700: #334155;
+  --color-primary-800: #1e293b;
+  --color-primary-900: #0f172a;
+  --color-primary-950: #020617;
+  --color-primary: #0f172a;
 
-  --color-prahari-orange: #191a19;
-  --color-prahari-orangeHover: #2a2b2a;
-  --color-prahari-peach: #f4f5f4;
-  --color-prahari-peachBorder: #d5d7d5;
-  --color-prahari-peachText: #191a19;
+  --color-prahari-orange: #0f172a;
+  --color-prahari-orangeHover: #1e293b;
+  --color-prahari-peach: #f8fafc;
+  --color-prahari-peachBorder: #e2e8f0;
+  --color-prahari-peachText: #0f172a;
 
-  --color-dark-canvas: #0a0a0a;
-  --color-dark-sidebar: #191a19;
-  --color-dark-card: #191a19;
-  --color-dark-cardHover: #2a2b2a;
-  --color-dark-border: #414441;
+  --color-dark-canvas: #090d16;
+  --color-dark-sidebar: #0c1017;
+  --color-dark-card: #111827;
+  --color-dark-cardHover: #151d2e;
+  --color-dark-border: rgba(255, 255, 255, 0.08);
 
   --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.04);
   --shadow-cardDark: 0 8px 32px rgba(0, 0, 0, 0.35);
-  --shadow-glowOrange: 0 0 20px rgba(25, 26, 25, 0.25);
+  --shadow-glowOrange: 0 0 20px rgba(15, 23, 42, 0.25);
 }
 
 :root,
@@ -54,35 +54,35 @@
   --font-serif: 'DM Serif Display', Georgia, serif;
   --font-mono: 'JetBrains Mono', 'IBM Plex Mono', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Surfaces (Mine Shaft Clean Enterprise & Blueprint Grid) */
-  --bg-base: #fafafa;
+  /* Surfaces (Clean Crisp Slate) */
+  --bg-base: #f8fafc;
   --bg-sidebar: #ffffff;
   --bg-surface: #ffffff;
-  --bg-surface-elevated: #f4f5f4;
-  --bg-surface-hover: #e5e6e5;
-  --bg-surface-active: #d5d7d5;
-  --bg-overlay: rgba(10, 10, 10, 0.4);
+  --bg-surface-elevated: #f8fafc;
+  --bg-surface-hover: #f1f5f9;
+  --bg-surface-active: #e2e8f0;
+  --bg-overlay: rgba(15, 23, 42, 0.4);
 
   /* Borders */
-  --border-subtle: #f4f5f4;
-  --border-default: #e5e6e5;
-  --border-strong: #d5d7d5;
-  --border-focus: #191a19;
+  --border-subtle: #f1f5f9;
+  --border-default: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-focus: #0f172a;
 
   /* Text Colors */
-  --text-primary: #191a19;
-  --text-secondary: #555855;
-  --text-tertiary: #747774;
-  --text-muted: #a4a7a4;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-tertiary: #64748b;
+  --text-muted: #94a3b8;
 
-  /* Accents (Mine Shaft Primary) */
-  --accent-primary: #191a19;
-  --accent-hover: #2a2b2a;
-  --accent-bg: #f4f5f4;
-  --accent-border: #d5d7d5;
-  --accent-warm: #414441;
+  /* Accents */
+  --accent-primary: #0f172a;
+  --accent-hover: #1e293b;
+  --accent-bg: #f1f5f9;
+  --accent-border: #e2e8f0;
+  --accent-warm: #475569;
 
-  /* Signature Highlights from Mockup */
+  /* Signature Highlights */
   --hl-lilac: #ede9fe;
   --hl-lilac-text: #6d28d9;
   --hl-green: #dcfce7;
@@ -94,14 +94,14 @@
   --hl-coral: #ffe4e6;
   --hl-coral-text: #be123c;
 
-  /* Shadows matching Mine Shaft soft elevated card */
-  --shadow-sm: 0 1px 3px rgba(10, 10, 10, 0.04), 0 1px 2px rgba(10, 10, 10, 0.02);
-  --shadow-md: 0 4px 20px rgba(10, 10, 10, 0.06), 0 1px 3px rgba(10, 10, 10, 0.03);
-  --shadow-lg: 0 12px 32px rgba(10, 10, 10, 0.08), 0 4px 8px rgba(10, 10, 10, 0.04);
-  --shadow-modal: 0 24px 60px rgba(10, 10, 10, 0.15), 0 0 0 1px rgba(10, 10, 10, 0.06);
+  /* Shadows matching clean elevated card */
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+  --shadow-md: 0 4px 20px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.03);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.08), 0 4px 8px rgba(15, 23, 42, 0.04);
+  --shadow-modal: 0 24px 60px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.06);
 
-  /* Grid Line matching canvas technical blueprint */
-  --grid-line: rgba(25, 26, 25, 0.035);
+  /* Grid Line */
+  --grid-line: rgba(15, 23, 42, 0.035);
 
   color-scheme: light;
 }
@@ -112,45 +112,45 @@
   --font-serif: 'DM Serif Display', Georgia, serif;
   --font-mono: 'IBM Plex Mono', 'JetBrains Mono', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Surfaces (Mine Shaft Dark Enterprise Canvas) */
-  --bg-base: #0a0a0a;
-  --bg-sidebar: #191a19;
-  --bg-surface: #191a19;
-  --bg-surface-elevated: #2a2b2a;
-  --bg-surface-hover: #414441;
-  --bg-surface-active: #555855;
-  --bg-overlay: rgba(10, 10, 10, 0.85);
+  /* Surfaces (Deep Obsidian Slate) */
+  --bg-base: #090d16;
+  --bg-sidebar: #0c1017;
+  --bg-surface: #111827;
+  --bg-surface-elevated: #151d2e;
+  --bg-surface-hover: #1e293b;
+  --bg-surface-active: #283548;
+  --bg-overlay: rgba(3, 7, 18, 0.85);
 
   /* Borders */
-  --border-subtle: #2a2b2a;
-  --border-default: #414441;
-  --border-strong: #555855;
-  --border-focus: #fafafa;
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --border-default: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-focus: #f8fafc;
 
   /* Text Colors */
-  --text-primary: #fafafa;
-  --text-secondary: #d5d7d5;
-  --text-tertiary: #a4a7a4;
-  --text-muted: #747774;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-tertiary: #94a3b8;
+  --text-muted: #64748b;
 
-  /* Accents (Mine Shaft Primary) */
-  --accent-primary: #fafafa;
-  --accent-hover: #f4f5f4;
-  --accent-bg: rgba(250, 250, 250, 0.12);
-  --accent-border: rgba(250, 250, 250, 0.24);
-  --accent-warm: #a4a7a4;
+  /* Accents */
+  --accent-primary: #f8fafc;
+  --accent-hover: #ffffff;
+  --accent-bg: rgba(255, 255, 255, 0.08);
+  --accent-border: rgba(255, 255, 255, 0.16);
+  --accent-warm: #94a3b8;
 
-  /* Signature Highlights from Mockup */
+  /* Signature Highlights */
   --hl-lilac: #ddd6fe;
-  --hl-lilac-text: #4c1d95;
+  --hl-lilac-text: #c4b5fd;
   --hl-green: #bbf7d0;
-  --hl-green-text: #14532d;
+  --hl-green-text: #86efac;
   --hl-yellow: #fef08a;
-  --hl-yellow-text: #713f12;
+  --hl-yellow-text: #fde047;
   --hl-blue: #bfdbfe;
-  --hl-blue-text: #1e3a8a;
+  --hl-blue-text: #93c5fd;
   --hl-coral: #fecdd3;
-  --hl-coral-text: #881337;
+  --hl-coral-text: #fda4af;
 
   /* Shadows */
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
@@ -159,7 +159,7 @@
   --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08);
 
   /* Grid Line */
-  --grid-line: rgba(250, 250, 250, 0.03);
+  --grid-line: rgba(255, 255, 255, 0.03);
 
   color-scheme: dark;
 }
@@ -179,20 +179,6 @@ html, body {
   text-rendering: optimizeLegibility;
   overflow: hidden;
   height: 100%;
-
-  /* Prahari Technical Blueprint Grid Overlay */
-  background-image: 
-    linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-[data-theme="dark"] body,
-.dark body {
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-  background-size: 24px 24px;
 }
 
 /* Typography Scale Classes */
@@ -465,4 +451,78 @@ button:active {
   opacity: 1 !important;
   filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.4));
 }
+
+/* =========================================================================
+   ADAPTIVE THEME HARMONIZATION FOR LEGACY HEX CLASSES
+   ========================================================================= */
+
+/* Dark Mode Obsidian-Slate Mappings */
+.dark [class*="bg-[#191a19]"],
+[data-theme="dark"] [class*="bg-[#191a19]"] {
+  background-color: #111827 !important;
+}
+
+.dark [class*="bg-[#2a2b2a]"],
+[data-theme="dark"] [class*="bg-[#2a2b2a]"] {
+  background-color: #151d2e !important;
+}
+
+.dark [class*="hover:bg-[#2a2b2a]"]:hover,
+[data-theme="dark"] [class*="hover:bg-[#2a2b2a]"]:hover {
+  background-color: #1e293b !important;
+}
+
+.dark [class*="border-[#414441]"],
+[data-theme="dark"] [class*="border-[#414441]"] {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.dark [class*="bg-[#141A22]"],
+.dark [class*="bg-[#141a22]"],
+[data-theme="dark"] [class*="bg-[#141A22]"],
+[data-theme="dark"] [class*="bg-[#141a22]"] {
+  background-color: #111827 !important;
+}
+
+.dark [class*="bg-[#0a0a0a]"],
+[data-theme="dark"] [class*="bg-[#0a0a0a]"] {
+  background-color: #090d16 !important;
+}
+
+/* Light Mode Crisp Clean Surfaces for Legacy Hexes */
+[data-theme="light"] [class*="bg-[#191a19]"],
+.light [class*="bg-[#191a19]"] {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+[data-theme="light"] [class*="bg-[#2a2b2a]"],
+.light [class*="bg-[#2a2b2a]"] {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+[data-theme="light"] [class*="hover:bg-[#2a2b2a]"]:hover,
+.light [class*="hover:bg-[#2a2b2a]"]:hover {
+  background-color: #f1f5f9 !important;
+}
+
+[data-theme="light"] [class*="border-[#414441]"],
+.light [class*="border-[#414441]"] {
+  border-color: #e2e8f0 !important;
+}
+
+[data-theme="light"] [class*="bg-[#141A22]"],
+[data-theme="light"] [class*="bg-[#141a22]"],
+.light [class*="bg-[#141A22]"],
+.light [class*="bg-[#141a22]"] {
+  background-color: #ffffff !important;
+}
+
+[data-theme="light"] [class*="bg-[#0a0a0a]"],
+.light [class*="bg-[#0a0a0a]"] {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
 

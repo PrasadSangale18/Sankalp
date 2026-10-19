@@ -61,7 +61,7 @@ export const UserProfileMenu = ({
       <button
         type="button"
         onClick={() => setIsOpen(prev => !prev)}
-        className="flex items-center gap-2 p-0.5 xl:px-2.5 xl:py-1 rounded-xl bg-transparent xl:bg-white xl:dark:bg-[#191a19] xl:border xl:border-slate-200 xl:dark:border-white/10 shadow-none xl:shadow-xs hover:border-slate-300 dark:hover:border-white/20 transition-all cursor-pointer outline-none"
+        className="flex items-center gap-2 p-0.5 xl:px-2.5 xl:py-1 rounded-xl bg-transparent xl:bg-white xl:dark:bg-[#111827] xl:border xl:border-slate-200 xl:dark:border-white/10 shadow-none xl:shadow-xs hover:border-slate-300 dark:hover:border-white/20 transition-all cursor-pointer outline-none"
         title="Account & System Profile"
       >
         {/* Avatar Badge matching Prahari (media_1791975292645.png) */}

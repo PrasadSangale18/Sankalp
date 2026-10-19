@@ -311,3 +311,38 @@
   z-index: 3;
   pointer-events: none;
 }
+
+/* Dark theme styling for SocialGridWidget */
+[data-theme="dark"] .uiverse-social-root .text,
+.dark .uiverse-social-root .text {
+  color: #ffffff;
+}
+
+[data-theme="dark"] .uiverse-social-root .main_back,
+.dark .uiverse-social-root .main_back {
+  box-shadow: inset 0px 0px 180px 5px rgba(11, 15, 25, 0.85);
+  background: linear-gradient(270deg, #0284c7, #a21caf, #ec4899);
+}
+
+[data-theme="dark"] .uiverse-social-root .card,
+.dark .uiverse-social-root .card {
+  background: rgba(17, 24, 39, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .uiverse-social-root .card:nth-child(4) .codepen,
+.dark .uiverse-social-root .card:nth-child(4) .codepen {
+  fill: #f8fafc;
+}
+
+[data-theme="dark"] .uiverse-social-root .card:nth-child(7) .github,
+.dark .uiverse-social-root .card:nth-child(7) .github {
+  fill: #f8fafc;
+}
+
+[data-theme="dark"] .uiverse-social-root .main:hover .card,
+.dark .uiverse-social-root .main:hover .card {
+  background: rgba(30, 41, 59, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+

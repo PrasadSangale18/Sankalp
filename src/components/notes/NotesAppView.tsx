@@ -46,7 +46,7 @@ export const NotesAppView: React.FC<NotesAppViewProps> = ({
     if (typeof document !== 'undefined') {
       return document.documentElement.classList.contains('dark') || document.documentElement.getAttribute('data-theme') === 'dark';
     }
-    return true;
+    return false;
   });
 
   useEffect(() => {
