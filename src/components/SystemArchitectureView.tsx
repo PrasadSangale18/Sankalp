@@ -40,7 +40,7 @@ export interface ResearchArticle {
   directQuote: string;
 }
 
-export const AVAILABLE_LETTERS = ['A', 'C', 'D', 'E', 'F', 'J', 'K', 'L', 'M', 'P', 'S', 'T', 'U'];
+export const AVAILABLE_LETTERS = ['A', 'C', 'D', 'E', 'F', 'J', 'K', 'L', 'M', 'P', 'R', 'S', 'T', 'U'];
 
 export const RESEARCH_ARTICLES: ResearchArticle[] = [
   {
@@ -511,6 +511,37 @@ export const RESEARCH_ARTICLES: ResearchArticle[] = [
     sankalpToolName: 'Eisenhower Matrix',
     sankalpFeatureMapping: 'Eisenhower Matrix (Tool #6) with raw Brain-Dump intake queue, Scrum/PM sprint templates, and real-time Q1 firefighting vs Q2 strategic growth telemetry.',
     directQuote: 'The Eisenhower Matrix is a game changer. It breaks the cycle of reactive firefighting and allows leaders to take back control of their time and projects.'
+  },
+  {
+    id: 'sam-claassen-reflect',
+    indexLetter: 'R',
+    title: 'How to Prioritize Tasks: A Productivity Expert’s Guide',
+    authors: 'Sam Claassen & Reflect Research Team',
+    authorRole: 'Head of Growth & Knowledge Architecture Specialist',
+    publication: 'Reflect App Productivity & Knowledge Systems',
+    date: 'November 12, 2024',
+    category: 'Time Systems',
+    problemSolved: 'The Unprocessed Cognitive Intake & Incomplete Critical Path Trap: Professionals complete frantic 10-hour days only to realize their most critical goals remain untouched. Mental clutter from uncaptured tasks, vague to-dos, unmapped prerequisite dependencies, and neglect of physiological self-care lead to chronic decision fatigue, reactive firefights, and burnout.',
+    coreFrameworks: [
+      'The 4-Step Prioritization Protocol (Unfiltered Brain Dump → Actionable Task Conversion → Hierarchical Sequencing → Execution & Strikethrough Audit Tracking)',
+      'The POSEC Method (Prioritize, Organize, Streamline, Economize, Contribute — Maslow’s Hierarchy of Needs for Time Management)',
+      'Prerequisite Dependency Sequencing (Strict verification that prerequisites precede dependents)',
+      'Strikethrough Audit Retention Invariant (Striking through obsolete tasks rather than deleting to preserve decision records)',
+      'The 10–15 Minute Daily Shutdown Review & Retrospective Protocol',
+      'The Self-Care & Recovery Invariant (Scheduled mindfulness and rest as non-negotiable mental bandwidth fuel)',
+      '11 Prioritization Methods Survey (Eisenhower, ABCDE, Pareto, MoSCoW, Ivy Lee, Eat The Frog, RPM, Kanban, Time Blocking, GTD, POSEC)'
+    ],
+    keyRulesOrFormulas: [
+      'POSEC Hierarchy Rule: Prioritize immediate obligations before Organizing mechanisms; Streamline routines before Economizing upkeep; Contribute outward only when core foundation is stable.',
+      'Prerequisite Sequencing Invariant: Dependent tasks must never be scheduled or executed before prerequisite completion is validated.',
+      'Strikethrough Audit Invariant: When an item is deprioritized or rendered obsolete, strike it through rather than deleting it; preserving decision history prevents circular re-evaluation.',
+      '10–15 Minute Shutdown Invariant: Conclude every workday with a 10–15 minute audit to log wins, reschedule incomplete items, and prime tomorrow’s focus.',
+      'Self-Care Bandwidth Invariant: Unscheduled cognitive breaks lead to involuntary system crashes; protect rest intervals to sustain peak executive bandwidth.'
+    ],
+    sankalpToolId: 'daily-journal',
+    sankalpToolName: 'Daily Journal & Shutdown Chronicle',
+    sankalpFeatureMapping: 'Daily Journal (Tool #9) with 10–15 min shutdown review checklist and POSEC reflection prompts, TODO List (Tool #1) with strikethrough audit trail, and Today View (Evening Chronicle Modal).',
+    directQuote: 'Have you ever reached the end of a busy day only to realize that the most critical tasks and goals remain unfinished? When you know how to prioritize tasks, you ensure that your time and energy are invested where they matter most, leading to a more organized and fulfilling life. If you decide a task no longer needs attention, strike it through instead of deleting it to maintain a record of your decisions.'
   },
   {
     id: 'team-slack-prioritization',

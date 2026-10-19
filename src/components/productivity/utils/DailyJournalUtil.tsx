@@ -28,6 +28,56 @@ export interface JournalEntry {
   updatedAt: number;
 }
 
+export type PosecCategory = 'prioritize' | 'organize' | 'streamline' | 'economize' | 'contribute';
+
+export interface PosecBreakdown {
+  prioritizeCount: number;
+  organizeCount: number;
+  streamlineCount: number;
+  economizeCount: number;
+  contributeCount: number;
+  isBalanced: boolean;
+  shutdownChecklist: string[];
+}
+
+export const evaluatePosecDistribution = (
+  tasks: Array<{ category: PosecCategory }>
+): PosecBreakdown => {
+  const counts: Record<PosecCategory, number> = {
+    prioritize: 0,
+    organize: 0,
+    streamline: 0,
+    economize: 0,
+    contribute: 0
+  };
+
+  tasks.forEach(t => {
+    if (counts[t.category] !== undefined) {
+      counts[t.category]++;
+    }
+  });
+
+  const isBalanced = counts.prioritize > 0 && (counts.prioritize + counts.organize >= counts.economize);
+
+  const shutdownChecklist = [
+    'Log completed tasks & celebrate micro-wins for dopamine momentum',
+    'Strike through obsolete items instead of deleting to retain decision audit log',
+    'Reschedule incomplete tasks to tomorrow with updated priority weights',
+    'Verify self-care and recovery breaks are protected for tomorrow',
+    '10–15 minute planning ritual complete: mind cleared for deep sleep'
+  ];
+
+  return {
+    prioritizeCount: counts.prioritize,
+    organizeCount: counts.organize,
+    streamlineCount: counts.streamline,
+    economizeCount: counts.economize,
+    contributeCount: counts.contribute,
+    isBalanced,
+    shutdownChecklist
+  };
+};
+
 export const DailyJournalUtil: React.FC = () => {
   // Persistence with backward compatibility
   const [entries, setEntries] = useState<JournalEntry[]>(() => {

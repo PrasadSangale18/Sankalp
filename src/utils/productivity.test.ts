@@ -273,16 +273,17 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(result2.isOverloaded).toBe(false);
   });
 
-  it('validates the A-Z Empirical Literature & Articles Archive (19 foundational articles)', async () => {
+  it('validates the A-Z Empirical Literature & Articles Archive (20 foundational articles)', async () => {
     const { RESEARCH_ARTICLES, AVAILABLE_LETTERS } = await import('../components/SystemArchitectureView');
 
-    expect(RESEARCH_ARTICLES.length).toBe(19);
+    expect(RESEARCH_ARTICLES.length).toBe(20);
     expect(AVAILABLE_LETTERS).toContain('A');
     expect(AVAILABLE_LETTERS).toContain('C');
     expect(AVAILABLE_LETTERS).toContain('J');
     expect(AVAILABLE_LETTERS).toContain('K');
     expect(AVAILABLE_LETTERS).toContain('L');
     expect(AVAILABLE_LETTERS).toContain('P');
+    expect(AVAILABLE_LETTERS).toContain('R');
     expect(AVAILABLE_LETTERS).toContain('S');
     expect(AVAILABLE_LETTERS).toContain('T');
     expect(AVAILABLE_LETTERS).toContain('U');
@@ -299,6 +300,7 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(authorsList.some(a => a.includes('Kamalnath Ravi'))).toBe(true);
     expect(authorsList.some(a => a.includes('Lindsay Kelly'))).toBe(true);
     expect(authorsList.some(a => a.includes('Planfix'))).toBe(true);
+    expect(authorsList.some(a => a.includes('Sam Claassen') || a.includes('Reflect'))).toBe(true);
     expect(authorsList.some(a => a.includes('Slack'))).toBe(true);
     expect(authorsList.some(a => a.includes('ProofHub'))).toBe(true);
     expect(authorsList.some(a => a.includes('Tasin Ahmed') || a.includes('Onethread'))).toBe(true);
@@ -317,6 +319,37 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
       expect(art.sankalpFeatureMapping).toBeTruthy();
       expect(art.problemSolved).toBeTruthy();
     });
+  });
+
+  it('validates Sam Claassen & Reflect POSEC method distribution and shutdown review checklist', async () => {
+    const { evaluatePosecDistribution } = await import('../components/productivity/utils/DailyJournalUtil');
+
+    // Balanced day: 2 Prioritize, 2 Organize, 1 Streamline, 1 Economize, 1 Contribute
+    const balanced = evaluatePosecDistribution([
+      { category: 'prioritize' },
+      { category: 'prioritize' },
+      { category: 'organize' },
+      { category: 'organize' },
+      { category: 'streamline' },
+      { category: 'economize' },
+      { category: 'contribute' }
+    ]);
+
+    expect(balanced.prioritizeCount).toBe(2);
+    expect(balanced.organizeCount).toBe(2);
+    expect(balanced.streamlineCount).toBe(1);
+    expect(balanced.economizeCount).toBe(1);
+    expect(balanced.contributeCount).toBe(1);
+    expect(balanced.isBalanced).toBe(true);
+    expect(balanced.shutdownChecklist.length).toBe(5);
+    expect(balanced.shutdownChecklist.some(item => item.includes('Strike through'))).toBe(true);
+
+    // Unbalanced day: 0 prioritize, only economize
+    const unbalanced = evaluatePosecDistribution([
+      { category: 'economize' },
+      { category: 'economize' }
+    ]);
+    expect(unbalanced.isBalanced).toBe(false);
   });
 
   it('validates Planfix WSJF (Weighted Shortest Job First) economic scoring and 1-3-5 capacity', async () => {
