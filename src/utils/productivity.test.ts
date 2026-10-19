@@ -273,10 +273,10 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(result2.isOverloaded).toBe(false);
   });
 
-  it('validates the A-Z Empirical Literature & Articles Archive (23 foundational articles)', async () => {
+  it('validates the A-Z Empirical Literature & Articles Archive (24 foundational articles)', async () => {
     const { RESEARCH_ARTICLES, AVAILABLE_LETTERS } = await import('../components/SystemArchitectureView');
 
-    expect(RESEARCH_ARTICLES.length).toBe(23);
+    expect(RESEARCH_ARTICLES.length).toBe(24);
     expect(AVAILABLE_LETTERS).toContain('A');
     expect(AVAILABLE_LETTERS).toContain('C');
     expect(AVAILABLE_LETTERS).toContain('D');
@@ -302,6 +302,7 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(authorsList.some(a => a.includes('Jacob') || a.includes('Daily Checklist'))).toBe(true);
     expect(authorsList.some(a => a.includes('Jeremy Jarvis') || a.includes('Mind Clarity'))).toBe(true);
     expect(authorsList.some(a => a.includes('Kamalnath Ravi'))).toBe(true);
+    expect(authorsList.some(a => a.includes('Karolina Matyska-Soja') || a.includes('TimeTac'))).toBe(true);
     expect(authorsList.some(a => a.includes('Lindsay Kelly'))).toBe(true);
     expect(authorsList.some(a => a.includes('Management Center'))).toBe(true);
     expect(authorsList.some(a => a.includes('Planfix'))).toBe(true);
@@ -669,5 +670,49 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
 
     // Time Wasters (Impact < 6, Effort >= 6) -> Low (Complete Later / Eliminate)
     expect(getKamalnathActionLevel(2, 8)).toBe('low');
+  });
+
+  it('validates Karolina Matyska-Soja & TimeTac 4Ds triage and completion bias detection', async () => {
+    const { evaluateFourDTriage } = await import('../components/productivity/utils/EisenhowerUtil');
+
+    // 1. Balanced distribution
+    const balancedTasks = [
+      { action: 'do' as const, strategicValueScore: 9 },
+      { action: 'defer' as const, strategicValueScore: 8 },
+      { action: 'delegate' as const, strategicValueScore: 6 },
+      { action: 'delete' as const, strategicValueScore: 2 },
+    ];
+    const balancedRes = evaluateFourDTriage(balancedTasks);
+    expect(balancedRes.doCount).toBe(1);
+    expect(balancedRes.deferCount).toBe(1);
+    expect(balancedRes.delegateCount).toBe(1);
+    expect(balancedRes.deleteCount).toBe(1);
+    expect(balancedRes.total).toBe(4);
+    expect(balancedRes.completionBiasDetected).toBe(false);
+    expect(balancedRes.recommendation).toContain('Well-balanced');
+
+    // 2. Completion bias detected (started >24h ago with low forward strategic value <=3 and not deleted)
+    const biasedTasks = [
+      { action: 'do' as const, startedHoursAgo: 36, strategicValueScore: 2 },
+      { action: 'defer' as const, startedHoursAgo: 48, strategicValueScore: 3 },
+      { action: 'delete' as const, startedHoursAgo: 50, strategicValueScore: 1 }, // already deleted, not counted as biased
+    ];
+    const biasRes = evaluateFourDTriage(biasedTasks);
+    expect(biasRes.completionBiasDetected).toBe(true);
+    expect(biasRes.recommendation).toContain('Completion Bias Alert: 2 task(s)');
+
+    // 3. Zero tasks deleted alert when total > 5
+    const crowdedTasks = [
+      { action: 'do' as const },
+      { action: 'do' as const },
+      { action: 'defer' as const },
+      { action: 'defer' as const },
+      { action: 'delegate' as const },
+      { action: 'delegate' as const },
+    ];
+    const crowdedRes = evaluateFourDTriage(crowdedTasks);
+    expect(crowdedRes.completionBiasDetected).toBe(false);
+    expect(crowdedRes.deleteCount).toBe(0);
+    expect(crowdedRes.recommendation).toContain('Zero tasks deleted');
   });
 });

@@ -97,6 +97,65 @@ export const QUADRANT_CONFIGS: Record<MatrixQuadrantId, {
   }
 };
 
+export type FourDAction = 'do' | 'defer' | 'delegate' | 'delete';
+
+export interface FourDTriageDiagnosis {
+  doCount: number;
+  deferCount: number;
+  delegateCount: number;
+  deleteCount: number;
+  total: number;
+  completionBiasDetected: boolean;
+  recommendation: string;
+}
+
+export const evaluateFourDTriage = (
+  tasks: Array<{
+    action: FourDAction;
+    startedHoursAgo?: number;
+    strategicValueScore?: number;
+  }>
+): FourDTriageDiagnosis => {
+  let doCount = 0;
+  let deferCount = 0;
+  let delegateCount = 0;
+  let deleteCount = 0;
+  let completionBiasCount = 0;
+
+  tasks.forEach(t => {
+    if (t.action === 'do') doCount++;
+    else if (t.action === 'defer') deferCount++;
+    else if (t.action === 'delegate') delegateCount++;
+    else if (t.action === 'delete') deleteCount++;
+
+    if (t.startedHoursAgo && t.startedHoursAgo > 24 && t.strategicValueScore && t.strategicValueScore <= 3 && t.action !== 'delete') {
+      completionBiasCount++;
+    }
+  });
+
+  const total = tasks.length;
+  const completionBiasDetected = completionBiasCount > 0;
+
+  let recommendation = 'Well-balanced 4Ds operational distribution.';
+  if (completionBiasDetected) {
+    recommendation = `Completion Bias Alert: ${completionBiasCount} task(s) have low forward strategic value (≤3/10) but are being retained because work was already started. TimeTac recommends immediately moving them to Delete.`;
+  } else if (deleteCount === 0 && total > 5) {
+    recommendation = 'Zero tasks deleted. Review backlog to actively purge obsolete or low-outcome activities.';
+  } else if (doCount > 4) {
+    recommendation = 'Excessive Do items (>4). Defer non-critical items or delegate to protect core focus.';
+  }
+
+  return {
+    doCount,
+    deferCount,
+    delegateCount,
+    deleteCount,
+    total,
+    completionBiasDetected,
+    recommendation
+  };
+};
+
 const PROJECT_MANAGER_PRESET: MatrixTask[] = [
   { id: 'pm-1', title: 'Resolve major client SLA escalation & incident report', quadrant: 'q1', isCompleted: false, domain: 'work', isParetoLever: true, estMinutes: 60, createdAt: Date.now() - 5000 },
   { id: 'pm-2', title: 'Approve production release candidate changes', quadrant: 'q1', isCompleted: false, domain: 'work', isParetoLever: false, estMinutes: 30, createdAt: Date.now() - 4000 },
@@ -115,6 +174,52 @@ const SCRUM_MANAGER_PRESET: MatrixTask[] = [
   { id: 'sm-4', title: 'Delegate calendar coordination for sprint review to coordinator', quadrant: 'q3', isCompleted: false, domain: 'work', isParetoLever: false, estMinutes: 15, createdAt: Date.now() - 1500 },
   { id: 'sm-5', title: 'Drop unnecessary daily 30m status check when async board is updated', quadrant: 'q4', isCompleted: false, domain: 'work', isParetoLever: false, estMinutes: 30, createdAt: Date.now() - 1000 },
 ];
+
+export interface TmcCapacityEvaluation {
+  bigRockHours: number;
+  pebbleHours: number;
+  bufferHours: number;
+  totalCommittedHours: number;
+  goodEnoughHoursSaved: number;
+  isJarOverfilled: boolean;
+  recommendations: string[];
+}
+
+export const evaluateTmcWorkloadCapacity = (
+  bigRockEstimatedHours: number[],
+  pebbleEstimatedHours: number[],
+  availableWorkHours: number = 8,
+  goodEnoughModeCount: number = 0
+): TmcCapacityEvaluation => {
+  const sum = (arr: number[]) => arr.reduce((acc, curr) => acc + curr, 0);
+  const bigRockHours = sum(bigRockEstimatedHours);
+  const rawPebbleHours = sum(pebbleEstimatedHours);
+  const goodEnoughHoursSaved = Math.round(goodEnoughModeCount * 0.5 * 10) / 10;
+  const pebbleHours = Math.max(0, Math.round((rawPebbleHours - goodEnoughHoursSaved) * 10) / 10);
+
+  const bufferHours = Math.round(availableWorkHours * 0.15 * 10) / 10;
+  const effectiveCapacity = availableWorkHours - bufferHours;
+  const totalCommittedHours = Math.round((bigRockHours + pebbleHours) * 10) / 10;
+  const isJarOverfilled = totalCommittedHours > effectiveCapacity;
+
+  const recommendations: string[] = [];
+  if (isJarOverfilled) {
+    recommendations.push(`Jar overfilled: committed ${totalCommittedHours}h exceeds effective ${effectiveCapacity}h capacity (accounting for 15% buffer).`);
+    recommendations.push('Move low-impact pebbles to the Backburner queue or negotiate "Good Enough" mode with manager.');
+  } else {
+    recommendations.push('Optimal Big Rocks allocation: high-impact strategic priorities fit cleanly in the jar with protected open buffer.');
+  }
+
+  return {
+    bigRockHours,
+    pebbleHours,
+    bufferHours,
+    totalCommittedHours,
+    goodEnoughHoursSaved,
+    isJarOverfilled,
+    recommendations
+  };
+};
 
 export const EisenhowerUtil: React.FC = () => {
   // Tasks state

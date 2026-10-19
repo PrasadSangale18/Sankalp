@@ -430,6 +430,36 @@ export const RESEARCH_ARTICLES: ResearchArticle[] = [
     directQuote: 'In 2026, productivity is not measured by how busy your team looks. It is measured by how effectively they focus on the work that creates the greatest value. The challenge is not effort—it is clarity of priorities.'
   },
   {
+    id: 'karolina-matyska-soja-timetac',
+    indexLetter: 'K',
+    title: 'How to Prioritize Tasks in 7 Steps',
+    authors: 'Karolina Matyska-Soja & TimeTac Research Team',
+    authorRole: 'People, Culture & Productivity Research Specialist',
+    publication: 'TimeTac (HR & New Work)',
+    date: 'September 18, 2025',
+    category: 'Prioritization Frameworks',
+    problemSolved: 'The "Never-Ending To-Do List Nightmare" & Completion Bias Trap: Modern professionals drown under mounting unsegmented to-dos with looming deadlines, confusing busyness with progress. They fall into completion bias—insisting on finishing initiated tasks regardless of diminished strategic value—and suffer from severe planning fallacy where unmeasured daily tasks overrun planned windows by 30–50%.',
+    coreFrameworks: [
+      'The 7-Step Outcomes-First Prioritization Protocol (1. Outcome Clarity → 2. Master Brain Dump → 3. 3-Tier Categorization [Daily/Weekly/Monthly] → 4. 4Ds Triage [Do, Defer, Delegate, Delete] → 5. Schedule in Calendar → 6. Focus Blocks → 7. Review & Radiography)',
+      'The 4Ds of Task Management (Do [Single-touch / urgent], Defer [High value, scheduled for later], Delegate [Reallocated ownership], Delete [Ruthless elimination of obsolete/low-outcome work])',
+      'Completion Bias Immunization (Active psychological and systemic defense against finishing tasks solely because effort was already invested; prioritizing forward value over sunk cost)',
+      'Master List 3-Tier Horizon Taxonomy (Tier 1: Daily quick calls/urgent errands, Tier 2: Weekly tactical deliverables & milestones, Tier 3: Monthly strategic objectives)',
+      'Objective Time Radiography (Empirical time tracking to uncover the 30–50% planning fallacy drift between estimated and actual task duration)',
+      'Distraction-Free Focused Deep Work Architecture (Shutting off notifications, asynchronous batched communication, and dedicated single-task execution blocks)'
+    ],
+    keyRulesOrFormulas: [
+      'The Outcomes-First Invariant: Prioritization is an outcome-defining discipline, not just task management. Never organize a list without first specifying the target business or personal outcomes.',
+      'The 4Ds Triage Formula: Every incoming work item must be filtered into Do (immediate high priority), Defer (calendar scheduled), Delegate (empower others), or Delete (eliminate).',
+      'Completion Bias Invariant: If a started task’s forward strategic value drops below threshold (≤3/10), immediately purge or delete it. Completion bias is a sunk cost fallacy that consumes valuable cognitive bandwidth.',
+      'Master List Tiering Rule: Distinguish Daily execution items from Weekly deliverables and Monthly strategic horizon goals; mixing horizons leads to operational myopia.',
+      'Empirical Time Radiography Rule: Actively record actual vs. estimated time. Calibration reduces planning error from typical ~40% overconfidence down to <10%.'
+    ],
+    sankalpToolId: 'eisenhower-matrix',
+    sankalpToolName: 'Eisenhower Matrix & 4Ds Triage Console',
+    sankalpFeatureMapping: 'Eisenhower Matrix (Tool #6) with 4Ds triage evaluation & Completion Bias detection (evaluateFourDTriage), Time Tracker (Tool #10) for empirical time radiography vs estimates, and TODO List (Tool #1) for 3-tier master list horizon management.',
+    directQuote: 'Prioritization determines almost all your outcomes. The first step in starting to prioritize tasks is understanding what you’re really working towards—the outcomes. Once you’ve identified those pertinent tasks contributing to your future outcomes, you’ll be equipped to regain control of your day.'
+  },
+  {
     id: 'lindsay-kelly-organize-online-biz',
     indexLetter: 'L',
     title: '15 Time Management and Task Prioritization Techniques For Easy Planning',
