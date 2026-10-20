@@ -18,11 +18,11 @@ export interface MetricCardProps {
 
 const COLOR_CLASSES: Record<MetricCardProps['colorScheme'], { iconBadge: string; glow: string }> = {
   red: {
-    iconBadge: 'bg-rose-500/10 text-rose-500 dark:text-rose-400 border-rose-500/25 shadow-[0_0_15px_rgba(244,63,94,0.15)]',
+    iconBadge: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/25 shadow-[0_0_15px_rgba(244,63,94,0.15)]',
     glow: 'bg-[radial-gradient(ellipse_at_top_right,rgba(244,63,94,0.14),transparent_70%)]'
   },
   amber: {
-    iconBadge: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/25 shadow-[0_0_15px_rgba(99,102,241,0.15)]',
+    iconBadge: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/25 shadow-[0_0_15px_rgba(99,102,241,0.15)]',
     glow: 'bg-[radial-gradient(ellipse_at_top_right,rgba(99,102,241,0.14),transparent_70%)]'
   },
   green: {

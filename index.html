@@ -30,7 +30,7 @@
       (function() {
         try {
           // Starting mode is always light mode unless explicitly toggled in active session
-          var sessionTheme = sessionStorage.getItem('lifeos_theme_mode');
+          var sessionTheme = sessionStorage.getItem('lifeos_theme_mode') || localStorage.getItem('lifeos_theme_mode');
           var t = (sessionTheme === 'dark' || sessionTheme === 'light') ? sessionTheme : 'light';
           document.documentElement.setAttribute('data-theme', t);
           if (t === 'dark') {

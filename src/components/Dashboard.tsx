@@ -316,24 +316,13 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigateToUtils()}
-                className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#191a19] hover:bg-slate-200 dark:hover:bg-[#2a2b2a] border border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer"
+                className="px-3.5 py-1.5 rounded-full bg-white dark:bg-[#161B22] hover:bg-slate-50 dark:hover:bg-white/[0.04] border border-slate-200/90 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 text-xs font-bold flex items-center gap-1.5 transition-all shadow-2xs cursor-pointer"
                 title="Open full 17-tool offline Productivity Hub"
               >
-                <Sparkles size={13} className="text-indigo-500 dark:text-indigo-400" />
+                <Sparkles size={13} className="text-[#3978F6]" />
                 <span>Hub (17 Tools)</span>
               </button>
             )}
-
-            <button
-              type="button"
-              onClick={() => setShowDecisionDuel(true)}
-              className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#191a19] hover:bg-indigo-500/10 border border-slate-200 dark:border-white/[0.08] hover:border-indigo-500/30 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition-all shadow-xs group cursor-pointer"
-              title="When paralyzed by choices, use tournament choice to find your #1 priority"
-            >
-              <Swords className="w-3.5 h-3.5 text-indigo-500 dark:text-indigo-400 group-hover:scale-110 transition-transform" />
-              <span className="hidden sm:inline">Decide For Me</span>
-              <span className="sm:hidden">Duel</span>
-            </button>
           </div>
         </div>
 

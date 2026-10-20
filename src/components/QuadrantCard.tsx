@@ -120,7 +120,7 @@ const SortableTaskItem = ({
       className={`group/task relative flex items-start gap-2.5 p-3.5 rounded-2xl transition-all duration-200 cursor-pointer ${
         isDone 
           ? 'bg-slate-100/60 dark:bg-white/[0.02] border border-slate-200/50 dark:border-white/[0.04]' 
-          : 'bg-white dark:bg-[#19222c]/90 border border-slate-200/80 dark:border-white/[0.08] shadow-2xs hover:border-slate-300 dark:hover:border-white/[0.22] hover:shadow-xs hover:-translate-y-[1px]'
+          : 'bg-white dark:bg-[#1E2530] border border-slate-200/80 dark:border-white/[0.08] shadow-2xs hover:border-slate-300 dark:hover:border-white/[0.22] hover:shadow-xs hover:-translate-y-[1px]'
       }`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}

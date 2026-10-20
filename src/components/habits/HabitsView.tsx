@@ -338,7 +338,7 @@ export const HabitsView: React.FC = () => {
       </div>
 
       {/* Daily Momentum & Progress Card */}
-      <div className="p-5 rounded-2xl bg-white dark:bg-[#0D1117] border border-slate-200 dark:border-white/[0.08] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-5">
+      <div className="p-5 rounded-2xl bg-white dark:bg-[#161B22] border border-slate-200 dark:border-white/[0.08] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-5">
         <div className="flex-1 space-y-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -435,7 +435,7 @@ export const HabitsView: React.FC = () => {
           className={`px-3 py-1.5 rounded-xl text-xs font-mono font-medium transition-all shrink-0 cursor-pointer flex items-center gap-1.5 ${
             filterPillar === 'all'
               ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-bold shadow-xs'
-              : 'bg-white dark:bg-[#111827] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-white/[0.08]'
+              : 'bg-white dark:bg-[#161B22] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-white/[0.08]'
           }`}
         >
           <span>All Pillars</span>
@@ -449,7 +449,7 @@ export const HabitsView: React.FC = () => {
             className={`px-3 py-1.5 rounded-xl text-xs font-mono font-medium transition-all shrink-0 cursor-pointer flex items-center gap-1.5 ${
               filterPillar === p.id
                 ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-bold shadow-xs'
-                : 'bg-white dark:bg-[#111827] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-white/[0.08]'
+                : 'bg-white dark:bg-[#161B22] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-white/[0.08]'
             }`}
           >
             <span className="w-2 h-2 rounded-full" style={{ backgroundColor: p.color }} />
@@ -461,7 +461,7 @@ export const HabitsView: React.FC = () => {
 
       {/* Habits List or Empty Showcase */}
       {habits.length === 0 ? (
-        <div className="p-8 sm:p-12 rounded-3xl bg-white dark:bg-[#0D1117] border border-slate-200 dark:border-white/[0.08] flex flex-col items-center justify-center text-center gap-5 shadow-xs">
+        <div className="p-8 sm:p-12 rounded-3xl bg-white dark:bg-[#161B22] border border-slate-200 dark:border-white/[0.08] flex flex-col items-center justify-center text-center gap-5 shadow-xs">
           <div className="w-14 h-14 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center shadow-inner">
             <Flame className="w-7 h-7 fill-current" />
           </div>
@@ -534,7 +534,7 @@ export const HabitsView: React.FC = () => {
             return (
               <div
                 key={habit.id}
-                className="p-5 rounded-2xl bg-white dark:bg-[#0D1117] border border-slate-200 dark:border-white/[0.08] hover:border-slate-300 dark:hover:border-white/[0.16] shadow-xs hover:shadow-sm transition-all flex flex-col gap-4"
+                className="p-5 rounded-2xl bg-white dark:bg-[#161B22] border border-slate-200 dark:border-white/[0.08] hover:border-slate-300 dark:hover:border-white/[0.16] shadow-xs hover:shadow-sm transition-all flex flex-col gap-4"
               >
                 {/* Top Row: Checkbox, Habit Title, Pillar Badge, Streak, Actions */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -743,7 +743,7 @@ export const HabitsView: React.FC = () => {
       {/* Add Habit Modal */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <div className="relative w-full max-w-md bg-white dark:bg-[#0D1117] border border-slate-200 dark:border-white/[0.12] rounded-3xl p-6 shadow-2xl flex flex-col gap-4 text-slate-900 dark:text-white animate-fade-in">
+          <div className="relative w-full max-w-md bg-white dark:bg-[#161B22] border border-slate-200 dark:border-white/[0.12] rounded-3xl p-6 shadow-2xl flex flex-col gap-4 text-slate-900 dark:text-white animate-fade-in">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-white/[0.08] pb-3">
               <h3 className="text-base font-bold flex items-center gap-2">
                 <Flame className="w-5 h-5 text-indigo-500" />

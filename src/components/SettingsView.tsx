@@ -250,7 +250,7 @@ export const SettingsView = () => {
         </div>
 
         {/* Sync Telemetry Bar */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 10, background: "rgba(0,0,0,0.25)", padding: "10px 14px", borderRadius: 8, border: "1px solid var(--border-subtle)" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 10, background: "var(--bg-surface-elevated)", padding: "10px 14px", borderRadius: 8, border: "1px solid var(--border-subtle)" }}>
           <div>
             <div className="text-meta" style={{ fontSize: 11 }}>Outbox Queue</div>
             <div style={{ fontSize: 13, fontWeight: 550, color: outboxCount > 0 ? "#06b6d4" : "#10b981", marginTop: 2 }}>
@@ -402,17 +402,17 @@ export const SettingsView = () => {
               Restoring will replace current items. A safety snapshot will be created automatically prior to wiping.
             </p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8, marginBottom: 14 }}>
-              <div style={{ background: "rgba(0,0,0,0.3)", padding: "6px 10px", borderRadius: 6, fontSize: 12 }}>
-                <span className="text-tertiary">Total Items:</span> <strong style={{ color: "#fff" }}>{pendingRestore.fileItems}</strong>
+              <div style={{ background: "var(--bg-surface-elevated)", border: "1px solid var(--border-subtle)", padding: "6px 10px", borderRadius: 6, fontSize: 12 }}>
+                <span className="text-tertiary">Total Items:</span> <strong style={{ color: "var(--text-primary)" }}>{pendingRestore.fileItems}</strong>
               </div>
-              <div style={{ background: "rgba(0,0,0,0.3)", padding: "6px 10px", borderRadius: 6, fontSize: 12 }}>
-                <span className="text-tertiary">Tasks:</span> <strong style={{ color: "#fff" }}>{pendingRestore.fileTasks}</strong>
+              <div style={{ background: "var(--bg-surface-elevated)", border: "1px solid var(--border-subtle)", padding: "6px 10px", borderRadius: 6, fontSize: 12 }}>
+                <span className="text-tertiary">Tasks:</span> <strong style={{ color: "var(--text-primary)" }}>{pendingRestore.fileTasks}</strong>
               </div>
-              <div style={{ background: "rgba(0,0,0,0.3)", padding: "6px 10px", borderRadius: 6, fontSize: 12 }}>
-                <span className="text-tertiary">Notes:</span> <strong style={{ color: "#fff" }}>{pendingRestore.fileNotes}</strong>
+              <div style={{ background: "var(--bg-surface-elevated)", border: "1px solid var(--border-subtle)", padding: "6px 10px", borderRadius: 6, fontSize: 12 }}>
+                <span className="text-tertiary">Notes:</span> <strong style={{ color: "var(--text-primary)" }}>{pendingRestore.fileNotes}</strong>
               </div>
-              <div style={{ background: "rgba(0,0,0,0.3)", padding: "6px 10px", borderRadius: 6, fontSize: 12 }}>
-                <span className="text-tertiary">Batches:</span> <strong style={{ color: "#fff" }}>{pendingRestore.fileBatches}</strong>
+              <div style={{ background: "var(--bg-surface-elevated)", border: "1px solid var(--border-subtle)", padding: "6px 10px", borderRadius: 6, fontSize: 12 }}>
+                <span className="text-tertiary">Batches:</span> <strong style={{ color: "var(--text-primary)" }}>{pendingRestore.fileBatches}</strong>
               </div>
             </div>
             <div style={{ display: "flex", gap: 8 }}>

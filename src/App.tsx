@@ -230,8 +230,8 @@ export default function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     if (typeof window !== 'undefined') {
       try {
-        const sessionStored = sessionStorage.getItem('lifeos_theme_mode');
-        if (sessionStored === 'light' || sessionStored === 'dark') return sessionStored;
+        const stored = sessionStorage.getItem('lifeos_theme_mode') || localStorage.getItem('lifeos_theme_mode');
+        if (stored === 'light' || stored === 'dark') return stored;
       } catch (e) {}
     }
     return 'light'; // Always starts in light mode by default
@@ -380,13 +380,13 @@ export default function App() {
   };
 
   return (
-    <div className="flex h-screen bg-gradient-to-b from-[#e3f0fc] via-[#edf5fc] to-[#f8fafc] dark:bg-gradient-to-b dark:from-[#101318] dark:via-[#13171F] dark:to-[#101318] text-slate-900 dark:text-slate-100 font-sans overflow-hidden relative">
-      {/* Cirrus Calm Cloud & Sky Atmosphere Backdrop */}
+    <div className="flex h-screen bg-gradient-to-b from-[#f8fafc] via-[#f1f5f9] to-[#f8fafc] dark:bg-gradient-to-b dark:from-[#101318] dark:via-[#13171F] dark:to-[#101318] text-slate-900 dark:text-slate-100 font-sans overflow-hidden relative">
+      {/* Cirrus Calm Atmosphere Backdrop */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        {/* Serene Ethereal Cloud Radiance */}
-        <div className="absolute -top-[15%] left-[10%] w-[55rem] h-[35rem] bg-sky-200/50 dark:bg-[#3978F6]/10 rounded-full blur-[120px] pointer-events-none" />
+        {/* Serene Ethereal Ambient Radiance */}
+        <div className="absolute -top-[15%] left-[10%] w-[55rem] h-[35rem] bg-blue-100/40 dark:bg-[#3978F6]/10 rounded-full blur-[120px] pointer-events-none" />
         <div className="absolute top-[20%] right-[-5%] w-[45rem] h-[45rem] bg-white/80 dark:bg-[#39845A]/10 rounded-full blur-[130px] pointer-events-none" />
-        <div className="absolute -bottom-[10%] left-[25%] w-[50rem] h-[30rem] bg-blue-100/60 dark:bg-[#3978F6]/10 rounded-full blur-[140px] pointer-events-none" />
+        <div className="absolute -bottom-[10%] left-[25%] w-[50rem] h-[30rem] bg-emerald-50/40 dark:bg-[#3978F6]/10 rounded-full blur-[140px] pointer-events-none" />
       </div>
 
       {/* SANKALP Sliding Sidebar */}

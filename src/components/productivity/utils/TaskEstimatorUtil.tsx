@@ -166,7 +166,7 @@ export const TaskEstimatorUtil: React.FC = () => {
             <div className="w-10 h-10 rounded-xl bg-slate-800/80 border border-slate-700/60 flex items-center justify-center shrink-0 shadow-sm">
               <Hourglass className="w-6 h-6 text-slate-200" />
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
               Task Time Estimator
             </h1>
           </div>

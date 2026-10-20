@@ -438,7 +438,7 @@ export const TodoListUtil: React.FC = () => {
           <div className="space-y-1">
             <div className="flex items-center gap-2.5">
               <CheckSquare className="w-7 h-7 text-slate-200" />
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
                 TODO List
               </h1>
             </div>

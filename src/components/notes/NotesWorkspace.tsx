@@ -108,6 +108,23 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = () => {
   const titleInputRef = useRef<HTMLInputElement>(null);
   const saveTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  // Realtime dark mode detection
+  const [isDark, setIsDark] = useState(() => {
+    if (typeof document !== 'undefined') {
+      return document.documentElement.classList.contains('dark') || document.documentElement.getAttribute('data-theme') === 'dark';
+    }
+    return false;
+  });
+
+  useEffect(() => {
+    const observer = new MutationObserver(() => {
+      const dark = document.documentElement.classList.contains('dark') || document.documentElement.getAttribute('data-theme') === 'dark';
+      setIsDark(dark);
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
+    return () => observer.disconnect();
+  }, []);
+
   // Detect mobile screen width
   useEffect(() => {
     const handleResize = () => {
@@ -593,7 +610,7 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = () => {
                     fontSize: 12.5,
                     border: "none",
                     cursor: "pointer",
-                    background: isActive ? "rgba(255,255,255,0.08)" : "transparent",
+                    background: isActive ? (isDark ? "rgba(255,255,255,0.08)" : "var(--bg-surface-active)") : "transparent",
                     color: isActive ? "var(--text-primary)" : "var(--text-secondary)",
                     fontWeight: isActive ? 600 : 450,
                     transition: "all 0.12s ease"
@@ -646,7 +663,7 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = () => {
                     fontSize: 12.5,
                     border: "none",
                     cursor: "pointer",
-                    background: isActive ? "rgba(255,255,255,0.08)" : "transparent",
+                    background: isActive ? (isDark ? "rgba(255,255,255,0.08)" : "var(--bg-surface-active)") : "transparent",
                     color: isActive ? "var(--text-primary)" : "var(--text-secondary)",
                     fontWeight: isActive ? 600 : 450,
                     transition: "all 0.12s ease"
@@ -799,9 +816,9 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = () => {
                     flexDirection: "column",
                     gap: 6,
                     background: isSelected 
-                      ? "rgba(255,255,255,0.08)" 
+                      ? (isDark ? "rgba(255,255,255,0.08)" : "rgba(57, 120, 246, 0.08)")
                       : note.color && note.color !== 'default' 
-                        ? palette.bgDark 
+                        ? (isDark ? palette.bgDark : palette.bgLight)
                         : "transparent",
                     border: isSelected 
                       ? "1px solid var(--border-default)" 
@@ -1407,7 +1424,7 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = () => {
                               gap: 10,
                               padding: "6px 8px",
                               borderRadius: 6,
-                              background: isSelected ? "rgba(255,255,255,0.08)" : "transparent",
+                              background: isSelected ? (isDark ? "rgba(255,255,255,0.08)" : "var(--bg-surface-active)") : "transparent",
                               border: "none",
                               cursor: "pointer",
                               textAlign: "left",
@@ -1458,7 +1475,7 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = () => {
                             justifyContent: "space-between",
                             padding: "6px 8px",
                             borderRadius: 6,
-                            background: idx === wikiMenuIndex ? "rgba(255,255,255,0.08)" : "transparent",
+                            background: idx === wikiMenuIndex ? (isDark ? "rgba(255,255,255,0.08)" : "var(--bg-surface-active)") : "transparent",
                             border: "none",
                             cursor: "pointer",
                             textAlign: "left",

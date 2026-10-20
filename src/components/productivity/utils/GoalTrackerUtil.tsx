@@ -196,7 +196,7 @@ export const GoalTrackerUtil: React.FC = () => {
                 <circle cx="12" cy="12" r="2" />
               </svg>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
               Goal Tracker
             </h1>
           </div>

@@ -331,7 +331,7 @@ export const TimeTrackerUtil: React.FC = () => {
           <div className="space-y-1">
             <div className="flex items-center gap-2.5">
               <Clock className="w-7 h-7 text-slate-200" />
-              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+              <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
                 Time Tracker
               </h1>
             </div>

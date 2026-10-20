@@ -321,7 +321,7 @@ export const DailyJournalUtil: React.FC = () => {
                 <line x1="9" y1="16" x2="14" y2="16" />
               </svg>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
               Daily Journal
             </h1>
           </div>
