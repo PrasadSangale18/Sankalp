@@ -483,20 +483,20 @@ button:active {
    ADAPTIVE THEME HARMONIZATION FOR LEGACY HEX CLASSES
    ========================================================================= */
 
-/* Dark Mode Obsidian-Slate Mappings */
+/* Dark Mode Charcoal Palette Mappings (#101318 Canvas, #161B22 Card, #1E2530 Elevated) */
 .dark [class*="bg-[#191a19]"],
 [data-theme="dark"] [class*="bg-[#191a19]"] {
-  background-color: #111827 !important;
+  background-color: #161B22 !important;
 }
 
 .dark [class*="bg-[#2a2b2a]"],
 [data-theme="dark"] [class*="bg-[#2a2b2a]"] {
-  background-color: #151d2e !important;
+  background-color: #1E2530 !important;
 }
 
 .dark [class*="hover:bg-[#2a2b2a]"]:hover,
 [data-theme="dark"] [class*="hover:bg-[#2a2b2a]"]:hover {
-  background-color: #1e293b !important;
+  background-color: #26303E !important;
 }
 
 .dark [class*="border-[#414441]"],
@@ -508,25 +508,25 @@ button:active {
 .dark [class*="bg-[#141a22]"],
 [data-theme="dark"] [class*="bg-[#141A22]"],
 [data-theme="dark"] [class*="bg-[#141a22]"] {
-  background-color: #111827 !important;
+  background-color: #161B22 !important;
 }
 
 .dark [class*="bg-[#0a0a0a]"],
 [data-theme="dark"] [class*="bg-[#0a0a0a]"] {
-  background-color: #090d16 !important;
+  background-color: #101318 !important;
 }
 
 /* Light Mode Crisp Clean Surfaces for Legacy Hexes */
 [data-theme="light"] [class*="bg-[#191a19]"],
 .light [class*="bg-[#191a19]"] {
   background-color: #ffffff !important;
-  color: #0f172a !important;
+  color: #101318 !important;
 }
 
 [data-theme="light"] [class*="bg-[#2a2b2a]"],
 .light [class*="bg-[#2a2b2a]"] {
   background-color: #f8fafc !important;
-  color: #0f172a !important;
+  color: #101318 !important;
 }
 
 [data-theme="light"] [class*="hover:bg-[#2a2b2a]"]:hover,
@@ -544,12 +544,42 @@ button:active {
 .light [class*="bg-[#141A22]"],
 .light [class*="bg-[#141a22]"] {
   background-color: #ffffff !important;
+  color: #101318 !important;
 }
 
 [data-theme="light"] [class*="bg-[#0a0a0a]"],
 .light [class*="bg-[#0a0a0a]"] {
   background-color: #f8fafc !important;
-  color: #0f172a !important;
+  color: #101318 !important;
+}
+
+/* High-contrast text protection in Light Mode */
+[data-theme="light"] [class*="bg-[#141A22]"] .text-slate-100,
+[data-theme="light"] [class*="bg-[#141A22]"] .text-slate-200,
+[data-theme="light"] [class*="bg-[#141A22]"] .text-slate-300,
+[data-theme="light"] [class*="bg-[#191a19]"] .text-slate-100,
+[data-theme="light"] [class*="bg-[#191a19]"] .text-slate-200,
+[data-theme="light"] [class*="bg-[#191a19]"] .text-slate-300,
+.light [class*="bg-[#141A22]"] .text-slate-100,
+.light [class*="bg-[#141A22]"] .text-slate-200,
+.light [class*="bg-[#141A22]"] .text-slate-300,
+.light [class*="bg-[#191a19]"] .text-slate-100,
+.light [class*="bg-[#191a19]"] .text-slate-200,
+.light [class*="bg-[#191a19]"] .text-slate-300 {
+  color: #101318 !important;
+}
+
+[data-theme="light"] input[class*="bg-[#0a0a0a]"],
+[data-theme="light"] textarea[class*="bg-[#0a0a0a]"],
+[data-theme="light"] input[class*="bg-[#141A22]"],
+[data-theme="light"] textarea[class*="bg-[#141A22]"],
+.light input[class*="bg-[#0a0a0a]"],
+.light textarea[class*="bg-[#0a0a0a]"],
+.light input[class*="bg-[#141A22]"],
+.light textarea[class*="bg-[#141A22]"] {
+  background-color: #ffffff !important;
+  color: #101318 !important;
+  border-color: #cbd5e1 !important;
 }
 
 

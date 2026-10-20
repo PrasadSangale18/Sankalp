@@ -430,8 +430,8 @@ export const TodoListUtil: React.FC = () => {
   };
 
   return (
-    <div className={`w-full max-w-4xl mx-auto space-y-6 text-slate-100 ${
-      isFullscreen ? 'fixed inset-0 z-50 p-6 bg-[#0E1318] overflow-y-auto max-w-none' : ''
+    <div className={`w-full max-w-4xl mx-auto space-y-6 text-slate-900 dark:text-slate-100 ${
+      isFullscreen ? 'fixed inset-0 z-50 p-6 bg-white dark:bg-[#0E1318] overflow-y-auto max-w-none' : ''
     }`}>
       {/* HEADER SECTION */}
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
@@ -512,14 +512,14 @@ export const TodoListUtil: React.FC = () => {
       </div>
 
       {/* ADD TASK INPUT ROW WITH ABCDE & BLOCKER SELECTOR */}
-      <form onSubmit={handleAdd} className="p-3 rounded-xl bg-[#141A22] border border-[#414441] space-y-2.5">
+      <form onSubmit={handleAdd} className="p-3 rounded-xl bg-white dark:bg-[#161B22] border border-slate-200 dark:border-white/[0.08] shadow-xs space-y-2.5">
         <div className="flex items-center gap-2">
           <input
             type="text"
             value={inputTitle}
             onChange={(e) => setInputTitle(e.target.value)}
             placeholder="Add a new task (e.g. Unblock staging environment, Review PR)..."
-            className="flex-1 bg-[#0a0a0a] border border-[#414441] rounded-lg px-3.5 py-2 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors font-sans"
+            className="flex-1 bg-slate-50 dark:bg-[#101318] border border-slate-200 dark:border-white/[0.08] rounded-lg px-3.5 py-2 text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors font-sans"
           />
           <button
             type="submit"
@@ -598,7 +598,7 @@ export const TodoListUtil: React.FC = () => {
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors whitespace-nowrap ${
                   isActive
                     ? 'bg-indigo-600 text-white font-semibold shadow-xs'
-                    : 'bg-[#191a19] border border-[#414441] text-slate-300 hover:bg-[#2a2b2a]'
+                    : 'bg-white dark:bg-[#1E2530] border border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#26303E]'
                 }`}
               >
                 {labels[mode]}
@@ -637,10 +637,10 @@ export const TodoListUtil: React.FC = () => {
                 onDragStart={(e) => handleDragStart(e, idx)}
                 onDragOver={(e) => handleDragOver(e, idx)}
                 onDragEnd={handleDragEnd}
-                className={`p-3 rounded-lg bg-[#141A22] border ${
-                  todo.isBlocker ? 'border-rose-500/40 bg-rose-950/10' : 'border-[#414441]'
-                } flex items-center justify-between gap-3 text-xs sm:text-sm transition-all group ${
-                  draggedIndex === idx ? 'opacity-50 ring-1 ring-indigo-500' : 'hover:border-slate-500'
+                className={`p-3 rounded-lg bg-white dark:bg-[#161B22] border ${
+                  todo.isBlocker ? 'border-rose-500/40 bg-rose-50 dark:bg-rose-950/20' : 'border-slate-200 dark:border-white/[0.08]'
+                } shadow-2xs flex items-center justify-between gap-3 text-xs sm:text-sm transition-all group ${
+                  draggedIndex === idx ? 'opacity-50 ring-1 ring-indigo-500' : 'hover:border-slate-300 dark:hover:border-white/[0.18]'
                 }`}
               >
                 {/* Drag Handle & Checkbox & Title */}
@@ -692,15 +692,15 @@ export const TodoListUtil: React.FC = () => {
                         if (e.key === 'Escape') cancelEdit();
                       }}
                       autoFocus
-                      className="flex-1 bg-[#1A222D] px-2.5 py-1 rounded border border-indigo-500 outline-none text-xs sm:text-sm text-white"
+                      className="flex-1 bg-white dark:bg-[#1A222D] px-2.5 py-1 rounded border border-indigo-500 outline-none text-xs sm:text-sm text-slate-900 dark:text-white"
                     />
                   ) : (
                     <span 
                       onClick={() => startEdit(todo)}
                       className={`flex-1 truncate cursor-pointer transition-colors ${
                         todo.isCompleted 
-                          ? 'line-through text-slate-500' 
-                          : 'text-slate-200 hover:text-white'
+                          ? 'line-through text-slate-400 dark:text-slate-500' 
+                          : 'text-slate-800 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white'
                       }`}
                       title="Click text to edit inline"
                     >
