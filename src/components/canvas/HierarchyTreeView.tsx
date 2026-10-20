@@ -133,7 +133,7 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
   };
 
   return (
-    <div className="w-full h-full overflow-y-auto p-4 md:p-6 bg-[#0a0a0a] select-none font-sans">
+    <div className="w-full h-full overflow-y-auto p-4 md:p-6 bg-slate-50 dark:bg-[#0a0a0a] select-none font-sans transition-colors">
       <div className="max-w-5xl mx-auto space-y-4">
         
         {/* 5 Strategic Pillars Cards */}
@@ -153,14 +153,14 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
               key={pillar.id}
               className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
                 isExpanded 
-                  ? 'bg-[#191a19] border-[#414441] shadow-lg' 
-                  : 'bg-[#0D1219] border-white/[0.06] hover:border-white/[0.12]'
+                  ? 'bg-white dark:bg-[#191a19] border-slate-300 dark:border-[#414441] shadow-md dark:shadow-lg' 
+                  : 'bg-white/80 dark:bg-[#0D1219] border-slate-200 dark:border-white/[0.06] hover:border-slate-300 dark:hover:border-white/[0.12]'
               }`}
             >
               {/* Pillar Header Accordion Toggle */}
               <div 
                 onClick={() => togglePillar(pillar.id)}
-                className="p-3.5 md:p-4 flex items-center justify-between cursor-pointer select-none transition-colors hover:bg-white/[0.02]"
+                className="p-3.5 md:p-4 flex items-center justify-between cursor-pointer select-none transition-colors hover:bg-slate-50 dark:hover:bg-white/[0.02]"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="text-slate-400">
@@ -183,11 +183,11 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
                       <span className="text-sm font-bold tracking-tight" style={{ color: pillar.color }}>
                         {pillar.name}
                       </span>
-                      <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-white/[0.06] text-slate-300 font-semibold border border-white/[0.08]">
+                      <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300 font-semibold border border-slate-200 dark:border-white/[0.08]">
                         {pillarItems.length}
                       </span>
                     </div>
-                    <div className="text-xs text-slate-400 hidden sm:block truncate">
+                    <div className="text-xs text-slate-500 dark:text-slate-400 hidden sm:block truncate">
                       {pillar.subtitle}
                     </div>
                   </div>
@@ -231,7 +231,7 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
 
               {/* Pillar Expanded Items List */}
               {isExpanded && (
-                <div className="border-t border-[#414441] bg-[#0A0E15] p-2.5 sm:p-3 space-y-1.5">
+                <div className="border-t border-slate-200 dark:border-[#414441] bg-slate-50/70 dark:bg-[#0A0E15] p-2.5 sm:p-3 space-y-1.5">
                   {pillarItems.length === 0 ? (
                     <div className="py-6 text-center text-xs text-slate-500">
                       No matching items in {pillar.name}. Click "Add" above to create one.
@@ -245,7 +245,7 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
                         <div
                           key={item.id}
                           onClick={() => onEditTask?.(item)}
-                          className="group flex items-center justify-between p-2.5 rounded-xl border border-white/[0.04] hover:border-white/[0.14] bg-white/[0.015] hover:bg-white/[0.04] transition-all cursor-pointer gap-3"
+                          className="group flex items-center justify-between p-2.5 rounded-xl border border-slate-200 dark:border-white/[0.04] hover:border-slate-300 dark:hover:border-white/[0.14] bg-white dark:bg-white/[0.015] hover:bg-slate-100/80 dark:hover:bg-white/[0.04] transition-all cursor-pointer gap-3"
                         >
                           <div className="flex items-center gap-2.5 min-w-0 flex-1">
                             {isTask ? (
@@ -258,20 +258,20 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
                                 {isDone ? (
                                   <CheckCircle2 size={16} className="text-[#10B981]" />
                                 ) : (
-                                  <Circle size={16} className="text-slate-500 hover:text-[#10B981]" />
+                                  <Circle size={16} className="text-slate-400 hover:text-[#10B981]" />
                                 )}
                               </button>
                             ) : (
-                              <div className="text-slate-500 shrink-0">
-                                {item.type === 'project' ? <Folder size={15} className="text-indigo-400" /> :
-                                 item.type === 'goal' ? <Target size={15} className="text-purple-400" /> :
-                                 item.type === 'idea' ? <Sparkles size={15} className="text-cyan-400" /> :
-                                 <FileText size={15} className="text-blue-400" />}
+                              <div className="text-slate-400 shrink-0">
+                                {item.type === 'project' ? <Folder size={15} className="text-indigo-500 dark:text-indigo-400" /> :
+                                 item.type === 'goal' ? <Target size={15} className="text-purple-500 dark:text-purple-400" /> :
+                                 item.type === 'idea' ? <Sparkles size={15} className="text-cyan-500 dark:text-cyan-400" /> :
+                                 <FileText size={15} className="text-blue-500 dark:text-blue-400" />}
                               </div>
                             )}
 
                             <span className={`text-xs font-medium truncate ${
-                              isDone ? 'line-through text-slate-500' : 'text-slate-200 group-hover:text-white'
+                              isDone ? 'line-through text-slate-400 dark:text-slate-500' : 'text-slate-800 dark:text-slate-200 group-hover:text-slate-900 dark:group-hover:text-white'
                             }`}>
                               {item.title || 'Untitled'}
                             </span>
@@ -281,22 +281,22 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
                           <div className="flex items-center gap-2 shrink-0">
                             {item.priority && item.priority !== 'normal' && (
                               <span className={`px-1.5 py-0.5 rounded text-[9.5px] font-bold uppercase tracking-wider font-mono ${
-                                item.priority === 'critical' ? 'bg-red-500/15 text-red-400 border border-red-500/30' :
-                                item.priority === 'high' ? 'bg-indigo-500/15 text-indigo-400 border border-indigo-500/30' :
-                                'bg-slate-500/15 text-slate-400'
+                                item.priority === 'critical' ? 'bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/30' :
+                                item.priority === 'high' ? 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30' :
+                                'bg-slate-200 dark:bg-slate-500/15 text-slate-600 dark:text-slate-400'
                               }`}>
                                 {item.priority}
                               </span>
                             )}
 
                             {item.deadline && (
-                              <span className="hidden md:flex items-center gap-1 text-[10.5px] text-slate-400 font-mono">
+                              <span className="hidden md:flex items-center gap-1 text-[10.5px] text-slate-500 dark:text-slate-400 font-mono">
                                 <Calendar size={11} />
                                 <span>{new Date(item.deadline).toISOString().split('T')[0]}</span>
                               </span>
                             )}
 
-                            <span className="px-1.5 py-0.5 rounded text-[9.5px] font-mono text-slate-400 bg-white/[0.04] border border-white/[0.06] uppercase">
+                            <span className="px-1.5 py-0.5 rounded text-[9.5px] font-mono text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.06] uppercase">
                               {item.type || 'note'}
                             </span>
                           </div>
@@ -312,10 +312,10 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
 
         {/* Unassigned / General Thoughts Section */}
         {unassignedItems.length > 0 && !selectedPillarFilter && (
-          <div className="rounded-2xl border border-white/[0.06] bg-[#0D1219] overflow-hidden">
+          <div className="rounded-2xl border border-slate-200 dark:border-white/[0.06] bg-white/80 dark:bg-[#0D1219] overflow-hidden">
             <div 
               onClick={() => togglePillar('unassigned')}
-              className="p-3.5 md:p-4 flex items-center justify-between cursor-pointer select-none hover:bg-white/[0.02]"
+              className="p-3.5 md:p-4 flex items-center justify-between cursor-pointer select-none hover:bg-slate-50 dark:hover:bg-white/[0.02]"
             >
               <div className="flex items-center gap-3">
                 <div className="text-slate-400">

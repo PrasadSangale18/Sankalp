@@ -83,6 +83,7 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
 
     const width = dimensions.width;
     const height = dimensions.height;
+    const isDark = typeof document !== 'undefined' && document.documentElement.classList.contains('dark');
 
     const svg = select(svgRef.current);
     svg.selectAll('*').remove();
@@ -100,13 +101,13 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
       .attr('cx', 16)
       .attr('cy', 16)
       .attr('r', 1)
-      .attr('fill', 'rgba(255, 255, 255, 0.12)');
+      .attr('fill', isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.12)');
 
     // Background rect
     svg.append('rect')
       .attr('width', '100%')
       .attr('height', '100%')
-      .attr('fill', showGrid ? 'url(#force-grid-dots)' : '#0a0a0a')
+      .attr('fill', showGrid ? 'url(#force-grid-dots)' : (isDark ? '#0a0a0a' : '#f8fafc'))
       .style('pointer-events', 'all');
 
     const g = svg.append('g');
@@ -206,7 +207,7 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
       .attr('y', 4)
       .attr('font-size', (d: any) => d.isRoot ? 13 : d.isPillar ? 11.5 : 10.5)
       .attr('font-weight', (d: any) => (d.isRoot || d.isPillar) ? 700 : 500)
-      .attr('fill', (d: any) => (d.isRoot || d.isPillar) ? '#FFFFFF' : '#CBD5E1')
+      .attr('fill', (d: any) => (d.isRoot || d.isPillar) ? (isDark ? '#FFFFFF' : '#0F172A') : (isDark ? '#CBD5E1' : '#334155'))
       .attr('pointer-events', 'none');
 
     // Subtext for Pillar count
@@ -216,7 +217,7 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
       .attr('x', 18)
       .attr('y', 17)
       .attr('font-size', 9)
-      .attr('fill', '#94A3B8')
+      .attr('fill', isDark ? '#94A3B8' : '#64748B')
       .attr('pointer-events', 'none');
 
     // Tick update loop
@@ -270,14 +271,14 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
   };
 
   return (
-    <div ref={containerRef} className="w-full h-full relative overflow-hidden select-none bg-[#0a0a0a]">
+    <div ref={containerRef} className="w-full h-full relative overflow-hidden select-none bg-slate-50 dark:bg-[#0a0a0a] transition-colors">
       {/* SVG Container */}
       <svg ref={svgRef} className="w-full h-full block cursor-grab active:cursor-grabbing" />
 
       {/* Floating Node Tooltip */}
       {hoveredNode && tooltipPos && (
         <div
-          className="absolute z-30 pointer-events-none p-3 rounded-xl bg-[#0C121D]/95 border border-[#38BDF8]/40 shadow-2xl backdrop-blur-md text-white max-w-xs animate-fade-in"
+          className="absolute z-30 pointer-events-none p-3 rounded-xl bg-white/95 dark:bg-[#0C121D]/95 border border-slate-200 dark:border-[#38BDF8]/40 shadow-2xl backdrop-blur-md text-slate-800 dark:text-white max-w-xs animate-fade-in"
           style={{ left: tooltipPos.x, top: tooltipPos.y }}
         >
           <div className="flex items-center gap-1.5 mb-1">
@@ -285,20 +286,20 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
               className="w-2 h-2 rounded-full"
               style={{ backgroundColor: hoveredNode.color || '#38BDF8' }}
             />
-            <span className="text-[10px] font-mono uppercase text-slate-400 font-bold tracking-wider">
+            <span className="text-[10px] font-mono uppercase text-slate-500 dark:text-slate-400 font-bold tracking-wider">
               {hoveredNode.isRoot ? 'System Core' : hoveredNode.isPillar ? 'Life Pillar' : (hoveredNode.itemType || 'Item')}
             </span>
             {hoveredNode.pillarName && !hoveredNode.isPillar && !hoveredNode.isRoot && (
-              <span className="text-[10px] text-slate-400">
+              <span className="text-[10px] text-slate-500 dark:text-slate-400">
                 • {hoveredNode.pillarName}
               </span>
             )}
           </div>
-          <div className="text-xs font-bold text-slate-100 leading-snug">
+          <div className="text-xs font-bold text-slate-900 dark:text-slate-100 leading-snug">
             {hoveredNode.title}
           </div>
           {hoveredNode.original && (
-            <div className="mt-1.5 flex items-center gap-1 text-[10.5px] text-[#38BDF8] font-medium">
+            <div className="mt-1.5 flex items-center gap-1 text-[10.5px] text-[#3978F6] font-medium">
               <ExternalLink size={11} />
               <span>Click to view & edit details</span>
             </div>
@@ -307,51 +308,51 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
       )}
 
       {/* Floating Mini-Legend Bar (Bottom Left) */}
-      <div className="absolute bottom-3 left-4 z-20 flex items-center gap-3 px-3 py-1.5 rounded-xl bg-[#191a19]/90 border border-white/[0.08] backdrop-blur-md text-[11px] text-slate-400 shadow-xl pointer-events-auto">
+      <div className="absolute bottom-3 left-4 z-20 flex items-center gap-3 px-3 py-1.5 rounded-xl bg-white/95 dark:bg-[#191a19]/90 border border-slate-200 dark:border-white/[0.08] backdrop-blur-md text-[11px] text-slate-600 dark:text-slate-400 shadow-xl pointer-events-auto">
         <div className="flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-full bg-[#6366F1]" />
-          <span className="text-slate-300 font-medium">SANKALP Core</span>
+          <span className="text-slate-700 dark:text-slate-300 font-medium">SANKALP Core</span>
         </div>
         <div className="flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-full bg-[#38BDF8]" />
-          <span className="text-slate-300 font-medium">5 Pillars</span>
+          <span className="text-slate-700 dark:text-slate-300 font-medium">5 Pillars</span>
         </div>
         <div className="flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-full bg-[#10B981]" />
-          <span className="text-slate-300 font-medium">Tasks &amp; Notes</span>
+          <span className="text-slate-700 dark:text-slate-300 font-medium">Tasks &amp; Notes</span>
         </div>
         <div className="flex items-center gap-1.5">
           <span className="w-3 h-0.5 border-t border-dashed border-[#38BDF8]" />
-          <span className="text-slate-300 font-medium">Wiki-Links</span>
+          <span className="text-slate-700 dark:text-slate-300 font-medium">Wiki-Links</span>
         </div>
       </div>
 
       {/* Floating Bottom-Right Zoom Dock */}
-      <div className="absolute bottom-3 right-4 z-20 flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#191a19]/90 border border-white/[0.08] backdrop-blur-md text-xs shadow-xl pointer-events-auto">
+      <div className="absolute bottom-3 right-4 z-20 flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/95 dark:bg-[#191a19]/90 border border-slate-200 dark:border-white/[0.08] backdrop-blur-md text-xs shadow-xl pointer-events-auto">
         <button
           type="button"
           onClick={handleZoomOut}
-          className="p-1 text-slate-400 hover:text-white rounded hover:bg-white/[0.08] transition-colors cursor-pointer"
+          className="p-1 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-colors cursor-pointer"
           title="Zoom Out"
         >
           <ZoomOut size={13} />
         </button>
-        <span className="text-[11px] font-mono text-slate-300 min-w-[34px] text-center">
+        <span className="text-[11px] font-mono text-slate-700 dark:text-slate-300 min-w-[34px] text-center">
           {Math.round(zoomLevel * 100)}%
         </span>
         <button
           type="button"
           onClick={handleZoomIn}
-          className="p-1 text-slate-400 hover:text-white rounded hover:bg-white/[0.08] transition-colors cursor-pointer"
+          className="p-1 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-colors cursor-pointer"
           title="Zoom In"
         >
           <ZoomIn size={13} />
         </button>
-        <div className="w-[1px] h-3 bg-white/[0.1] mx-1" />
+        <div className="w-[1px] h-3 bg-slate-200 dark:bg-white/[0.1] mx-1" />
         <button
           type="button"
           onClick={handleResetCenter}
-          className="p-1 text-slate-400 hover:text-white rounded hover:bg-white/[0.08] transition-colors cursor-pointer"
+          className="p-1 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-colors cursor-pointer"
           title="Reset View & Center"
         >
           <RotateCcw size={13} />

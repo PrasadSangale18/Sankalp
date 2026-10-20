@@ -459,7 +459,7 @@ export default function App() {
               activeSection === "calendar" ? "Calendar & Schedule" :
               activeSection === "focus" ? "Flow Cockpit" :
               activeSection === "habits" ? "Habits & Routines" :
-              activeSection === "notes" ? "My Notes" :
+              activeSection === "notes" ? "Notes & Knowledge" :
               activeSection === "projects" || activeSection === "goals" ? "Projects & Goals" :
               activeSection === "organizer" ? "Smart Organizer" :
               activeSection === "mindmap" ? "Mind Map" :
@@ -601,24 +601,23 @@ export default function App() {
 
           {/* 2. NOTES FOR THOUGHT WORKSPACE */}
           {activeSection === "notes" && (
-            <Suspense fallback={<SankalpLoadingFallback message="Loading Notes & Knowledge Graph..." />}>
-              <NotesView onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }} />
-            </Suspense>
+            <NotesView 
+              onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }} 
+              onNavigateToMindMap={() => setActiveSection("mindmap")}
+            />
           )}
 
           {/* 3. MIND MAP & GRAPH WORKSPACE */}
           {activeSection === "mindmap" && (
-            <Suspense fallback={<SankalpLoadingFallback message="Loading Mind Map & Spatial Canvas..." />}>
-              <MindMap 
-                onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }} 
-                onNewItem={(pillar) => {
-                  setEditingTask(undefined);
-                  if (pillar) setActivePillar(pillar);
-                  setCaptureTarget('quadrant');
-                  setShowTaskModal(true);
-                }}
-              />
-            </Suspense>
+            <MindMap 
+              onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }} 
+              onNewItem={(pillar) => {
+                setEditingTask(undefined);
+                if (pillar) setActivePillar(pillar);
+                setCaptureTarget('quadrant');
+                setShowTaskModal(true);
+              }}
+            />
           )}
 
           {/* 4. SMART ORGANIZER WORKSPACE */}
@@ -841,7 +840,7 @@ export default function App() {
               }`}
             >
               <BookOpen size={19} strokeWidth={activeSection === "notes" ? 2.5 : 1.8} />
-              <span className="text-[10px] tracking-tight">My Notes</span>
+              <span className="text-[10px] tracking-tight">Notes</span>
             </button>
 
             {/* 3. Central Elevated Quick Capture */}
