@@ -400,7 +400,7 @@ export const TaskEstimatorUtil: React.FC = () => {
                 </div>
                 <div className="w-full h-4 bg-[#141A22] rounded-md overflow-hidden border border-[#414441]">
                   <div 
-                    className="h-full bg-blue-500 rounded-sm transition-all duration-300" 
+                    className="h-full bg-[#2E7D5B] dark:bg-[#72C68B] rounded-sm transition-all duration-300" 
                     style={{ width: `${Math.max(4, pct)}%` }} 
                   />
                 </div>

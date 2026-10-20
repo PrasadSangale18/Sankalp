@@ -191,18 +191,18 @@ export const EveningChronicleModal: React.FC<EveningChronicleModalProps> = ({
         className="w-full max-w-2xl bg-white dark:bg-[#0D1117] border border-slate-200 dark:border-white/[0.12] rounded-3xl p-5 sm:p-7 shadow-2xl relative overflow-hidden flex flex-col gap-6 max-h-[90vh] overflow-y-auto text-slate-900 dark:text-slate-100"
       >
         {/* Subtle Ambient Glow */}
-        <div className="absolute top-0 left-1/4 w-80 h-32 bg-blue-500/10 blur-3xl pointer-events-none rounded-full" />
+        <div className="absolute top-0 left-1/4 w-80 h-32 bg-[#2E7D5B]/15 blur-3xl pointer-events-none rounded-full" />
 
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/[0.08] relative z-10">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-blue-500/10 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 border border-blue-500/20 dark:border-blue-500/30 flex items-center justify-center shadow-lg shadow-blue-500/10">
+            <div className="w-10 h-10 rounded-2xl bg-[#2E7D5B]/15 dark:bg-[#2E7D5B]/25 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/25 dark:border-[#2E7D5B]/35 flex items-center justify-center shadow-lg shadow-[#2E7D5B]/10">
               <BookOpen className="w-5 h-5" />
             </div>
             <div>
               <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white tracking-wide flex items-center gap-2">
                 <span>Autonomous Daily Chronicle</span>
-                <span className="text-[10px] font-mono font-normal px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/[0.06] text-blue-600 dark:text-blue-300">
+                <span className="text-[10px] font-mono font-normal px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/[0.06] text-[#2E7D5B] dark:text-[#72C68B]">
                   Evening Synthesis
                 </span>
               </h2>

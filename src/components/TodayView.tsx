@@ -399,7 +399,7 @@ export const TodayView = ({
                 setShowTodayPromptModal(true);
               }
             }}
-            className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer tracking-wide"
+            className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-sm shadow-lg shadow-[#2E7D5B]/25 hover:shadow-[#2E7D5B]/40 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer tracking-wide"
           >
             <Sparkles className="w-5 h-5" />
             <span>Generate Daily Briefing</span>
@@ -468,7 +468,7 @@ export const TodayView = ({
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 font-mono">
               TOTAL KNOWLEDGE ASSETS
             </span>
-            <div className="w-9 h-9 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-600 dark:text-blue-400">
+            <div className="w-9 h-9 rounded-xl bg-[#2E7D5B]/10 border border-[#2E7D5B]/20 flex items-center justify-center text-[#2E7D5B] dark:text-[#72C68B]">
               <FileText className="w-5 h-5" strokeWidth={2} />
             </div>
           </div>
@@ -477,7 +477,7 @@ export const TodayView = ({
             <span className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white font-mono tracking-tight leading-none">
               {totalAssetsCount}
             </span>
-            <div className="flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-lg border bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20 font-mono shrink-0">
+            <div className="flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-lg border bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border-[#2E7D5B]/20 font-mono shrink-0">
               <TrendingUp className="w-3.5 h-3.5" />
               <span>+15.7%</span>
             </div>

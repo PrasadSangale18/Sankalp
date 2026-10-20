@@ -73,7 +73,7 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     rule: 'Work stops when the countdown timer rings. Constrain work duration.',
     targetUtilId: 'daily-planner',
     targetUtilName: 'Daily Planner',
-    badgeColor: 'bg-blue-500/10 text-blue-400 border-blue-500/30'
+    badgeColor: 'bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B] border-[#2E7D5B]/30'
   },
   {
     id: '1-3-5-rule',

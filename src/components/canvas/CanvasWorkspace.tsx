@@ -1511,7 +1511,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                               <span>{node.type}</span>
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-blue-500/15 text-blue-600 dark:text-blue-300 border border-blue-500/30">
+                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/30">
                               <FileText size={10} />
                               <span>Note</span>
                             </span>
@@ -1868,7 +1868,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                     <div className="min-w-0 pr-2">
                       <div className="flex items-center gap-2">
                         <span className={`text-[10px] font-bold uppercase px-1.5 py-0.5 rounded ${
-                          item.type === 'task' ? 'bg-indigo-500/20 text-indigo-300' : 'bg-blue-500/20 text-blue-300'
+                          item.type === 'task' ? 'bg-[#2E7D5B]/20 text-[#72C68B]' : 'bg-[#39845A]/20 text-[#72C68B]'
                         }`}>
                           {item.type}
                         </span>

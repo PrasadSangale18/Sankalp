@@ -226,7 +226,7 @@ export const DecisionDuelModal: React.FC<DecisionDuelModalProps> = ({
               {/* Option Right */}
               <button
                 onClick={() => handleChoose(currentRight)}
-                className="group p-5 rounded-2xl bg-slate-50 dark:bg-white/[0.02] hover:bg-blue-50/80 dark:hover:bg-blue-500/10 border border-slate-200 dark:border-white/[0.08] hover:border-blue-400 dark:hover:border-blue-500/50 text-left transition-all duration-200 flex flex-col justify-between gap-4 cursor-pointer relative"
+                className="group p-5 rounded-2xl bg-slate-50 dark:bg-white/[0.02] hover:bg-emerald-50/80 dark:hover:bg-[#2E7D5B]/15 border border-slate-200 dark:border-white/[0.08] hover:border-[#2E7D5B]/40 dark:hover:border-[#72C68B]/50 text-left transition-all duration-200 flex flex-col justify-between gap-4 cursor-pointer relative"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-200/80 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300">
