@@ -151,7 +151,7 @@ export default function App() {
     return true;
   });
 
-  const [_isHovered, setIsHovered] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
   const hoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const handleMouseEnter = () => {
@@ -166,7 +166,7 @@ export default function App() {
     if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
     hoverTimeoutRef.current = setTimeout(() => {
       setIsHovered(false);
-    }, 250);
+    }, 280);
   };
 
   const togglePin = () => {
@@ -179,8 +179,8 @@ export default function App() {
     });
   };
 
-  // Desktop visibility directly tracks pinned state to ensure smooth, non-overlapping layout
-  const isDesktopVisible = isPinned;
+  // Desktop visibility shows when pinned OR when hovered over slide button / left edge
+  const isDesktopVisible = isPinned || isHovered;
 
   const [activeSection, setActiveSectionState] = useState<string>(getInitialSection);
 
@@ -230,11 +230,12 @@ export default function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     if (typeof window !== 'undefined') {
       try {
-        const stored = sessionStorage.getItem('lifeos_user_theme');
-        if (stored === 'dark') return 'dark';
+        const stored = sessionStorage.getItem('lifeos_user_theme') || localStorage.getItem('lifeos_theme_mode');
+        if (stored === 'light') return 'light';
+        return 'dark';
       } catch (e) {}
     }
-    return 'light'; // Cold boot / initial page load must strictly default to light mode
+    return 'dark'; // Default initial page load strictly defaults to dark mode
   });
 
   const [showExportModal, setShowExportModal] = useState(false);
@@ -391,6 +392,16 @@ export default function App() {
         <div className="absolute top-[20%] right-[-5%] w-[45rem] h-[45rem] bg-white/80 dark:bg-[#39845A]/10 rounded-full blur-[130px] pointer-events-none" />
         <div className="absolute -bottom-[10%] left-[25%] w-[50rem] h-[30rem] bg-emerald-50/40 dark:bg-[#2E7D5B]/10 rounded-full blur-[140px] pointer-events-none" />
       </div>
+
+      {/* Left Edge & Slide Trigger Proximity Strip (Smooth slide peek when unpinned) */}
+      {!isPinned && (
+        <div 
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
+          className="hidden lg:block fixed left-0 top-0 bottom-0 w-6 z-40 cursor-e-resize"
+          title="Hover to peek sidebar"
+        />
+      )}
 
       {/* SANKALP Sliding Sidebar */}
       <Sidebar 

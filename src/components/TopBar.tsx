@@ -50,8 +50,8 @@ export const TopBar: React.FC<TopBarProps> = ({
   onToggleSidebar,
   onMenuToggle,
   onDesktopMenuToggle,
-  onDesktopMouseEnter: _onDesktopMouseEnter,
-  onDesktopMouseLeave: _onDesktopMouseLeave,
+  onDesktopMouseEnter,
+  onDesktopMouseLeave,
   isDesktopOpen,
   isPinned,
   isMobile: _isMobile,
@@ -77,9 +77,15 @@ export const TopBar: React.FC<TopBarProps> = ({
         )}
 
         {(onDesktopMenuToggle || onToggleSidebar) && !isPinned && (
-          <div className="hidden lg:flex">
+          <div 
+            className="hidden lg:flex items-center -ml-1 p-1 cursor-pointer"
+            onMouseEnter={onDesktopMouseEnter}
+            onMouseLeave={onDesktopMouseLeave}
+          >
             <SidebarToggleButton 
               onClick={onDesktopMenuToggle || onToggleSidebar} 
+              onMouseEnter={onDesktopMouseEnter}
+              onMouseLeave={onDesktopMouseLeave}
               isOpen={isDesktopOpen}
               isPinned={isPinned}
               variant="panel"

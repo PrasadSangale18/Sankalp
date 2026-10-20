@@ -29,16 +29,16 @@
     <script>
       (function() {
         try {
-          // Cold boot / opening link MUST start in light mode
-          var sessionTheme = sessionStorage.getItem('lifeos_user_theme');
-          var t = (sessionTheme === 'dark') ? 'dark' : 'light';
+          // Default initial load must start in dark mode unless user explicitly selected light
+          var sessionTheme = sessionStorage.getItem('lifeos_user_theme') || localStorage.getItem('lifeos_theme_mode');
+          var t = (sessionTheme === 'light') ? 'light' : 'dark';
           document.documentElement.setAttribute('data-theme', t);
-          if (t === 'dark') {
+          if (t === 'light') {
+            document.documentElement.classList.add('light');
+            document.documentElement.classList.remove('dark');
+          } else {
             document.documentElement.classList.add('dark');
             document.documentElement.classList.remove('light');
-          } else {
-            document.documentElement.classList.remove('dark');
-            document.documentElement.classList.add('light');
           }
         } catch (e) {}
       })();
