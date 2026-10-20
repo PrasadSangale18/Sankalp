@@ -222,7 +222,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         }}
                         className={`w-full flex items-center gap-3 px-3.5 py-2 rounded-full text-xs font-semibold transition-all group cursor-pointer ${
                           isActive
-                            ? 'bg-[#3978F6] text-white font-bold shadow-xs'
+                            ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white font-bold shadow-xs'
                             : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-white/[0.05] border border-transparent'
                         }`}
                       >
@@ -260,7 +260,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <div className="absolute bottom-full left-3 right-3 mb-2 rounded-2xl bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.1] shadow-[0_20px_50px_rgba(0,0,0,0.18)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.6)] p-2 z-50 animate-in fade-in slide-in-from-bottom-2 duration-150">
               {/* User Bio Header */}
               <div className="p-2.5 flex items-center gap-2.5 border-b border-slate-200/80 dark:border-white/[0.08]">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center font-bold text-xs shadow-inner shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-[#2E7D5B] text-white flex items-center justify-center font-bold text-xs shadow-inner shrink-0">
                   {user?.name ? user.name.slice(0, 2).toUpperCase() : 'PS'}
                 </div>
                 <div className="text-left overflow-hidden min-w-0">
@@ -270,7 +270,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   <p className="text-[10px] font-medium text-slate-500 dark:text-slate-400 mb-1 truncate">
                     {user?.email || 'prasad@lifeos.internal'}
                   </p>
-                  <span className="inline-flex items-center gap-1 text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 uppercase tracking-wider">
+                  <span className="inline-flex items-center gap-1 text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20 uppercase tracking-wider">
                     ID: LIFEOS-EXECUTIVE
                   </span>
                 </div>
@@ -288,7 +288,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     }}
                     className="w-full text-left px-2.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors flex items-center gap-2.5 group cursor-pointer"
                   >
-                    <Download className="w-4 h-4 text-blue-500 group-hover:scale-110 transition-transform" />
+                    <Download className="w-4 h-4 text-[#2E7D5B] dark:text-[#72C68B] group-hover:scale-110 transition-transform" />
                     <span>Export & Data Backup</span>
                   </button>
                 )}
@@ -377,7 +377,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 : 'hover:bg-slate-200/50 dark:hover:bg-white/[0.06]'
             }`}
           >
-            <div className="w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-600/30 text-blue-700 dark:text-blue-400 border border-blue-200 dark:border-blue-500/40 flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
+            <div className="w-8 h-8 rounded-lg bg-[#EAF2E8] dark:bg-[#202A21] text-[#2E7D5B] dark:text-[#72C68B] border border-[#DCE5D8] dark:border-[#303B30] flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
               {user?.name ? user.name.slice(0, 2).toUpperCase() : 'PS'}
             </div>
             <div className="flex-1 min-w-0">

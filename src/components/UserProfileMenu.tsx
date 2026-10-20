@@ -64,9 +64,9 @@ export const UserProfileMenu = ({
         className="flex items-center gap-2 p-0.5 xl:px-2.5 xl:py-1 rounded-xl bg-transparent xl:bg-white xl:dark:bg-[#111827] xl:border xl:border-slate-200 xl:dark:border-white/10 shadow-none xl:shadow-xs hover:border-slate-300 dark:hover:border-white/20 transition-all cursor-pointer outline-none"
         title="Account & System Profile"
       >
-        {/* Avatar Badge matching Prahari (media_1791975292645.png) */}
+        {/* Avatar Badge Nature Green Theme */}
         <div 
-          className="w-9 h-9 rounded-xl bg-[#DBEAFE] dark:bg-blue-950/80 border border-[#BFDBFE] dark:border-blue-800 text-[#1D4ED8] dark:text-blue-300 text-xs font-bold flex items-center justify-center shrink-0 shadow-xs hover:scale-105 transition-transform"
+          className="w-9 h-9 rounded-xl bg-[#EAF2E8] dark:bg-[#202A21] border border-[#DCE5D8] dark:border-[#303B30] text-[#2E7D5B] dark:text-[#72C68B] text-xs font-bold flex items-center justify-center shrink-0 shadow-xs hover:scale-105 transition-transform"
         >
           {initials}
         </div>

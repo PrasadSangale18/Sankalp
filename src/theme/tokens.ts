@@ -1,14 +1,18 @@
 export const FONT_URL = "https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap";
 
-// Prescribed Ergonomic Productivity Color System
-export const CHARCOAL = '#101318';
-export const BLUE_ACCENT = '#3978F6';
-export const BLUE_HOVER = '#2563EB';
-export const SUCCESS_GREEN = '#39845A';
+// Prescribed Ergonomic Productivity Nature-Inspired Green Color System
+export const CHARCOAL = '#202820';
 export const FOREST_GREEN = '#2E7D5B';
-export const SAGE_GREEN = '#A3B89B';
+export const DEEP_FOREST_GREEN = '#205C43';
 export const FRESH_GREEN = '#4CAF50';
+export const SAGE_GREEN = '#A3B89B';
 export const PALE_GREEN = '#DCE5D8';
+export const SUCCESS_GREEN = '#39845A';
+export const SUCCESS_GREEN_DARK = '#72C68B';
+
+// Aliases for backward compatibility
+export const BLUE_ACCENT = FOREST_GREEN;
+export const BLUE_HOVER = DEEP_FOREST_GREEN;
 
 export const PILLARS = [
   { id: "physical",   name: "Physical",   subtitle: "The Foundation",       icon: "Flame",      color: "#00d97e", glow: "rgba(0,217,126,0.22)",  bg: "rgba(0,217,126,0.07)",  border: "rgba(0,217,126,0.22)"  },
@@ -20,9 +24,9 @@ export const PILLARS = [
 
 export const QUADRANTS = [
   { id: "do",       name: "DO",       label: "Urgent & Important",         hint: "Tackle immediately", color: SUCCESS_GREEN, bg: "rgba(57,132,90,0.08)",  border: "rgba(57,132,90,0.25)"  },
-  { id: "decide",   name: "DECIDE",   label: "Important, Not Urgent",      hint: "Schedule for later",  color: BLUE_ACCENT, bg: "rgba(57,120,246,0.08)", border: "rgba(57,120,246,0.25)" },
-  { id: "delegate", name: "DELEGATE", label: "Urgent, Not Important",      hint: "Assign to others",    color: "#818CF8", bg: "rgba(129,140,248,0.08)", border: "rgba(129,140,248,0.25)" },
-  { id: "delete",   name: "DELETE",   label: "Not Urgent & Not Important", hint: "Eliminate entirely",  color: "#FB7185", bg: "rgba(251,113,133,0.08)", border: "rgba(251,113,133,0.25)" },
+  { id: "decide",   name: "DECIDE",   label: "Important, Not Urgent",      hint: "Schedule for later",  color: FOREST_GREEN, bg: "rgba(46,125,91,0.08)", border: "rgba(46,125,91,0.25)" },
+  { id: "delegate", name: "DELEGATE", label: "Urgent, Not Important",      hint: "Assign to others",    color: "#6B9080", bg: "rgba(107,144,128,0.08)", border: "rgba(107,144,128,0.25)" },
+  { id: "delete",   name: "DELETE",   label: "Not Urgent & Not Important", hint: "Eliminate entirely",  color: "#E07A5F", bg: "rgba(224,122,95,0.08)", border: "rgba(224,122,95,0.25)" },
 ] as const;
 
 export const NOTE_COLORS = [
@@ -70,23 +74,23 @@ export const PRIMARY_COLOR = MINE_SHAFT;
 
 export const THEME = {
   colors: {
-    bgBase: '#f8fafc',
-    bgSubtle: '#ffffff',
-    bgSurface: '#ffffff',
-    bgSurfaceElevated: '#f8fafc',
-    bgSurfaceHover: '#f1f5f9',
-    borderSubtle: '#f1f5f9',
-    borderDefault: '#e2e8f0',
-    borderStrong: '#cbd5e1',
-    borderFocus: BLUE_ACCENT,
-    textPrimary: CHARCOAL,
-    textSecondary: '#475569',
-    textTertiary: '#64748b',
-    textMuted: '#94a3b8',
-    accentPrimary: BLUE_ACCENT,
-    accentHover: BLUE_HOVER,
-    accentBg: 'rgba(57,120,246,0.08)',
-    accentBorder: 'rgba(57,120,246,0.25)',
+    bgBase: '#F7F9F6',
+    bgSubtle: '#FFFFFF',
+    bgSurface: '#FFFFFF',
+    bgSurfaceElevated: '#EAF2E8',
+    bgSurfaceHover: '#DCE5D8',
+    borderSubtle: '#EDF2EC',
+    borderDefault: '#E1E8DF',
+    borderStrong: '#A3B89B',
+    borderFocus: FOREST_GREEN,
+    textPrimary: '#202820',
+    textSecondary: '#667166',
+    textTertiary: '#8A9789',
+    textMuted: '#A5B0A3',
+    accentPrimary: FOREST_GREEN,
+    accentHover: DEEP_FOREST_GREEN,
+    accentBg: '#EAF2E8',
+    accentBorder: '#A3B89B',
   }
 } as const;
 

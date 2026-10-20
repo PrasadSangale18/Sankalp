@@ -179,7 +179,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             <button
               type="button"
               onClick={() => onOpenDailyBriefing ? onOpenDailyBriefing() : onNavigateToUtils ? onNavigateToUtils() : null}
-              className="px-5 py-2.5 rounded-full bg-[#3978F6] text-white hover:bg-[#2563EB] font-bold text-xs sm:text-sm flex items-center gap-2 shadow-xs hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+              className="px-5 py-2.5 rounded-full bg-[#2E7D5B] text-white hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] font-bold text-xs sm:text-sm flex items-center gap-2 shadow-xs hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
             >
               <Sparkles size={15} />
               <span>Executive Daily Briefing ↗</span>

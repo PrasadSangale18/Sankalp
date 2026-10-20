@@ -6,9 +6,9 @@ import {
   injectSankalpItemsIntoPrompt
 } from './productivityPromptsData';
 
-describe('Productivity Prompts Data Catalog (140 Prompts)', () => {
-  it('contains exactly 140 prompts with sequential IDs 1 to 140', () => {
-    expect(PRODUCTIVITY_PROMPTS_DATA).toHaveLength(140);
+describe('Productivity Prompts Data Catalog (146 Prompts)', () => {
+  it('contains exactly 146 prompts with sequential IDs 1 to 146', () => {
+    expect(PRODUCTIVITY_PROMPTS_DATA).toHaveLength(146);
     PRODUCTIVITY_PROMPTS_DATA.forEach((item, index) => {
       expect(item.id).toBe(index + 1);
       expect(item.title).toBeTruthy();
@@ -21,7 +21,7 @@ describe('Productivity Prompts Data Catalog (140 Prompts)', () => {
 
   it('matches all category counts specified in PROMPT_CATEGORIES', () => {
     const allCat = PROMPT_CATEGORIES.find(c => c.id === 'all');
-    expect(allCat?.count).toBe(140);
+    expect(allCat?.count).toBe(146);
 
     const categoryCounts: Record<string, number> = {};
     PRODUCTIVITY_PROMPTS_DATA.forEach(item => {
@@ -36,7 +36,7 @@ describe('Productivity Prompts Data Catalog (140 Prompts)', () => {
   });
 
   it('contains the 30 Chat Smith productivity prompts (IDs 111-140)', () => {
-    const chatSmithPrompts = PRODUCTIVITY_PROMPTS_DATA.slice(110);
+    const chatSmithPrompts = PRODUCTIVITY_PROMPTS_DATA.slice(110, 140);
     expect(chatSmithPrompts).toHaveLength(30);
 
     // Verify key Chat Smith prompts
@@ -55,6 +55,49 @@ describe('Productivity Prompts Data Catalog (140 Prompts)', () => {
     const weeklyReview = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 136);
     expect(weeklyReview?.title).toContain('Weekly Review');
     expect(weeklyReview?.category).toBe('systems_audit');
+  });
+
+  it('contains the 6 GreatPrompts AI library prompts (IDs 141-146) with levels and compatible models', () => {
+    const greatPrompts = PRODUCTIVITY_PROMPTS_DATA.slice(140);
+    expect(greatPrompts).toHaveLength(6);
+
+    // 141: Weekly Planning Template
+    const weeklyPlanning = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 141);
+    expect(weeklyPlanning?.title).toBe('Weekly Planning Template');
+    expect(weeklyPlanning?.category).toBe('planning');
+    expect(weeklyPlanning?.level).toBe('Beginner');
+    expect(weeklyPlanning?.compatibleModels).toContain('ChatGPT');
+    expect(weeklyPlanning?.compatibleModels).toContain('Claude');
+
+    // 142: SMART Goal Framework
+    const smartGoals = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 142);
+    expect(smartGoals?.title).toBe('SMART Goal Framework');
+    expect(smartGoals?.category).toBe('planning');
+    expect(smartGoals?.level).toBe('Beginner');
+
+    // 143: Decision-Making Matrix
+    const decisionMatrix = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 143);
+    expect(decisionMatrix?.title).toBe('Decision-Making Matrix');
+    expect(decisionMatrix?.category).toBe('systems_audit');
+    expect(decisionMatrix?.level).toBe('Advanced');
+    expect(decisionMatrix?.compatibleModels).toContain('GPT-4');
+
+    // 144: Habit Building System
+    const habitBuilding = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 144);
+    expect(habitBuilding?.title).toBe('Habit Building System');
+    expect(habitBuilding?.category).toBe('systems_audit');
+
+    // 145: Time Audit Analysis
+    const timeAudit = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 145);
+    expect(timeAudit?.title).toBe('Time Audit Analysis');
+    expect(timeAudit?.category).toBe('time_management');
+    expect(timeAudit?.level).toBe('Advanced');
+
+    // 146: Professional Email Templates
+    const emailTemplates = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 146);
+    expect(emailTemplates?.title).toBe('Professional Email Templates');
+    expect(emailTemplates?.category).toBe('email_comms');
+    expect(emailTemplates?.level).toBe('Beginner');
   });
 
   it('correctly builds formula prompts using the universal 7-factor formula', () => {
@@ -101,5 +144,13 @@ describe('Productivity Prompts Data Catalog (140 Prompts)', () => {
     );
     expect(injected3).toContain('SANKALP FOCUS ITEM:');
     expect(injected3).toContain('Refactor Database Schema');
+
+    // Testing [LIST MAIN AREAS] (from GreatPrompts AI prompts)
+    const injected4 = injectSankalpItemsIntoPrompt(
+      'My role: [YOUR JOB/SITUATION] Key responsibilities: [LIST MAIN AREAS]',
+      sampleWorkload
+    );
+    expect(injected4).toContain('ACTIVE SANKALP WORKLOAD:');
+    expect(injected4).toContain('Complete Q3 Financial Forecast');
   });
 });

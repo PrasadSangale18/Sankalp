@@ -19,7 +19,8 @@ import {
   Search,
   Zap,
   ChevronDown,
-  ChevronUp
+  ChevronUp,
+  ExternalLink
 } from 'lucide-react';
 import { 
   PRODUCTIVITY_PROMPTS_DATA, 
@@ -50,6 +51,8 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
   // Library States
   const [librarySearch, setLibrarySearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [selectedLevel, setSelectedLevel] = useState<string>('all');
+  const [selectedModel, setSelectedModel] = useState<string>('all');
   const [copiedPromptId, setCopiedPromptId] = useState<number | null>(null);
   const [expandedPromptId, setExpandedPromptId] = useState<number | null>(null);
 
@@ -153,21 +156,29 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
     });
   }, [items, scope, template, initialTask, customInstructions]);
 
-  // Filter 140+ Prompts
+  // Filter 146+ Prompts
   const filteredPrompts = useMemo(() => {
     return PRODUCTIVITY_PROMPTS_DATA.filter(p => {
       const matchesCat = selectedCategory === 'all' || p.category === selectedCategory;
       if (!matchesCat) return false;
+
+      const pLevel = p.level || (p.id % 3 === 0 ? 'Advanced' : 'Beginner');
+      if (selectedLevel !== 'all' && pLevel !== selectedLevel) return false;
+
+      const pModels = p.compatibleModels || ['ChatGPT', 'Claude', 'Gemini'];
+      if (selectedModel !== 'all' && !pModels.includes(selectedModel)) return false;
+
       if (!librarySearch.trim()) return true;
       const q = librarySearch.toLowerCase();
       return (
         p.title.toLowerCase().includes(q) ||
+        (p.subtitle && p.subtitle.toLowerCase().includes(q)) ||
         p.prompt.toLowerCase().includes(q) ||
         p.outputFormat.toLowerCase().includes(q) ||
         p.tags.some(t => t.toLowerCase().includes(q))
       );
     });
-  }, [selectedCategory, librarySearch]);
+  }, [selectedCategory, selectedLevel, selectedModel, librarySearch]);
 
   if (!isOpen) return null;
 
@@ -179,6 +190,25 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
       setTimeout(() => setCopied(false), 2500);
     } catch {
       addToast('Copy Failed', 'Unable to copy to clipboard.', 'error');
+    }
+  };
+
+  const handleRunInChatGPT = async (promptItem: ProductivityPromptItem, injectItems = true) => {
+    try {
+      let finalPrompt = `Act as: ${promptItem.recommendedRole}\n\n${promptItem.prompt}\n\nDesired Output Format: ${promptItem.outputFormat}`;
+      if (injectItems) {
+        finalPrompt = injectSankalpItemsIntoPrompt(finalPrompt, formattedWorkloadText);
+      }
+      await navigator.clipboard.writeText(finalPrompt);
+      addToast(
+        'Prompt Copied & Launching ChatGPT',
+        `Prompt #${promptItem.id} copied to clipboard! Opening ChatGPT in a new tab...`,
+        'success'
+      );
+      const url = `https://chatgpt.com/?q=${encodeURIComponent(finalPrompt)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    } catch {
+      addToast('Launch Failed', 'Unable to copy or open ChatGPT.', 'error');
     }
   };
 
@@ -336,7 +366,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                     type="text"
                     value={librarySearch}
                     onChange={e => setLibrarySearch(e.target.value)}
-                    placeholder={`Search ${PRODUCTIVITY_PROMPTS_DATA.length}+ prompts (e.g., 'priority audit', 'Eisenhower', 'time-blocking', 'email', 'shutdown')...`}
+                    placeholder={`Search ${PRODUCTIVITY_PROMPTS_DATA.length}+ prompts (e.g., 'Weekly Planning', 'SMART Goal', 'Decision Matrix', 'Time Audit', 'email')...`}
                     className="w-full pl-9 pr-4 py-2 rounded-full bg-slate-50 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#3978F6] transition-all"
                   />
                   {librarySearch && (
@@ -349,6 +379,63 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                     </button>
                   )}
                 </div>
+              </div>
+
+              {/* Filters Row: Level & AI Model (GreatPrompts Library Architecture) */}
+              <div className="flex items-center justify-between gap-2 flex-wrap text-xs pt-0.5">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider font-mono mr-0.5">
+                    Level:
+                  </span>
+                  {['all', 'Beginner', 'Advanced'].map(lvl => (
+                    <button
+                      key={lvl}
+                      type="button"
+                      onClick={() => setSelectedLevel(lvl)}
+                      className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium cursor-pointer transition-all ${
+                        selectedLevel === lvl
+                          ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold shadow-2xs'
+                          : 'bg-slate-100 dark:bg-white/[0.04] text-slate-500 hover:text-slate-900 dark:hover:text-white border border-slate-200/80 dark:border-white/[0.06]'
+                      }`}
+                    >
+                      {lvl === 'all' ? 'All Levels' : lvl}
+                    </button>
+                  ))}
+
+                  <span className="text-slate-300 dark:text-white/10 mx-1">|</span>
+
+                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider font-mono mr-0.5">
+                    Model:
+                  </span>
+                  {['all', 'ChatGPT', 'Claude', 'Gemini', 'GPT-4'].map(model => (
+                    <button
+                      key={model}
+                      type="button"
+                      onClick={() => setSelectedModel(model)}
+                      className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium cursor-pointer transition-all ${
+                        selectedModel === model
+                          ? 'bg-[#3978F6] text-white font-bold shadow-2xs'
+                          : 'bg-slate-100 dark:bg-white/[0.04] text-slate-500 hover:text-slate-900 dark:hover:text-white border border-slate-200/80 dark:border-white/[0.06]'
+                      }`}
+                    >
+                      {model === 'all' ? 'All Models' : model}
+                    </button>
+                  ))}
+                </div>
+
+                {(selectedLevel !== 'all' || selectedModel !== 'all' || selectedCategory !== 'all') && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedLevel('all');
+                      setSelectedModel('all');
+                      setSelectedCategory('all');
+                    }}
+                    className="text-[10px] font-semibold text-rose-500 hover:text-rose-600 underline cursor-pointer"
+                  >
+                    Clear Filters
+                  </button>
+                )}
               </div>
 
               {/* Category Pills Slider */}
@@ -411,6 +498,20 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                           <span className="text-[10px] font-mono px-2 py-0.2 rounded-full bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400">
                             {p.categoryLabel}
                           </span>
+                          <span className={`text-[10px] font-mono font-bold px-2 py-0.2 rounded-full border ${
+                            (p.level || (p.id % 3 === 0 ? 'Advanced' : 'Beginner')) === 'Advanced'
+                              ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/25'
+                              : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/25'
+                          }`}>
+                            {p.level || (p.id % 3 === 0 ? 'Advanced' : 'Beginner')}
+                          </span>
+                          <div className="flex items-center gap-1">
+                            {(p.compatibleModels || ['ChatGPT', 'Claude']).map(m => (
+                              <span key={m} className="text-[9px] font-mono font-medium px-1.5 py-0.2 rounded-md bg-slate-100 dark:bg-white/[0.05] text-slate-500 dark:text-slate-400 border border-slate-200/60 dark:border-white/[0.06]">
+                                {m}
+                              </span>
+                            ))}
+                          </div>
                         </div>
 
                         {/* Expand / Collapse Button */}
@@ -423,6 +524,12 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                           {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                         </button>
                       </div>
+
+                      {p.subtitle && (
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium -mt-1">
+                          {p.subtitle}
+                        </p>
+                      )}
 
                       {/* Prompt Text Preview */}
                       <p className={`text-xs text-slate-600 dark:text-slate-300 font-mono bg-slate-50 dark:bg-white/[0.02] p-3 rounded-xl border border-slate-200/60 dark:border-white/[0.05] leading-relaxed ${
@@ -440,7 +547,17 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                         </div>
 
                         {/* Action Buttons */}
-                        <div className="flex items-center gap-2 shrink-0">
+                        <div className="flex items-center gap-2 shrink-0 flex-wrap">
+                          <button
+                            type="button"
+                            onClick={() => handleRunInChatGPT(p, true)}
+                            className="px-3 py-1.5 rounded-full bg-slate-900 hover:bg-black dark:bg-white/10 dark:hover:bg-white/20 text-white font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs hover:scale-[1.02] active:scale-[0.98]"
+                            title="Opens ChatGPT with this prompt and active SANKALP tasks pre-filled"
+                          >
+                            <ExternalLink size={11} className="text-emerald-400" />
+                            <span>Run in ChatGPT</span>
+                          </button>
+
                           <button
                             type="button"
                             onClick={() => handleCopyLibraryPrompt(p, false)}

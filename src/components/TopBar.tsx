@@ -60,7 +60,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   children
 }) => {
   return (
-    <header className="relative sticky top-0 z-30 h-16 bg-white/95 dark:bg-[#101318]/90 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/[0.08] px-3 sm:px-4 md:px-8 flex items-center justify-between transition-colors shadow-2xs select-none">
+    <header className="relative sticky top-0 z-30 h-16 bg-[#F7F9F6]/95 dark:bg-[#101510]/90 backdrop-blur-xl border-b border-[#E1E8DF] dark:border-[#303B30] px-3 sm:px-4 md:px-8 flex items-center justify-between transition-colors shadow-2xs select-none">
       {/* Specular top highlight line */}
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-slate-200/60 dark:via-white/10 to-transparent pointer-events-none" />
 
@@ -123,12 +123,12 @@ export const TopBar: React.FC<TopBarProps> = ({
 
       {/* Right Controls: Quick Capture, Theme Toggle, Bell (12) - Borderless like slide button */}
       <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 justify-end">
-        {/* Cirrus Quick Capture Pill Button (Recommended Blue Accent #3978F6) */}
+        {/* Cirrus Quick Capture Pill Button (Nature-Inspired Forest Green) */}
         {onQuickCapture && (
           <button
             type="button"
             onClick={onQuickCapture}
-            className="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#3978F6] hover:bg-[#2563EB] text-white text-xs font-bold shadow-xs transition-all cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
+            className="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white text-xs font-bold shadow-xs transition-all cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
             title="Quick Capture Task (Q)"
           >
             <Plus size={13} strokeWidth={2.5} />
@@ -158,7 +158,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           title="Executive Alerts (12 active notifications)"
         >
           <Bell className="w-5 h-5" strokeWidth={2} />
-          <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white dark:ring-[#101318]" />
+          <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white dark:ring-[#101510]" />
         </button>
 
         {/* Optional Right Action Slot */}

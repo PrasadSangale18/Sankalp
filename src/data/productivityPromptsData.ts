@@ -13,24 +13,27 @@ export interface ProductivityPromptItem {
     | 'systems_audit';
   categoryLabel: string;
   title: string;
+  subtitle?: string;
   prompt: string;
   outputFormat: string;
   recommendedRole: string;
   tags: string[];
+  level?: 'Beginner' | 'Advanced' | 'All Levels';
+  compatibleModels?: string[];
 }
 
 export const PROMPT_CATEGORIES = [
-  { id: 'all', label: 'All Prompts', count: 140 },
-  { id: 'planning', label: 'Day Planning', count: 13 },
+  { id: 'all', label: 'All Prompts', count: 146 },
+  { id: 'planning', label: 'Day Planning', count: 15 },
   { id: 'prioritization', label: 'Task Prioritization', count: 14 },
-  { id: 'time_management', label: 'Time Management', count: 13 },
+  { id: 'time_management', label: 'Time Management', count: 14 },
   { id: 'anti_procrastination', label: 'Beating Procrastination', count: 13 },
   { id: 'work_execution', label: 'Work & Projects', count: 24 },
-  { id: 'email_comms', label: 'Email & Comms', count: 15 },
+  { id: 'email_comms', label: 'Email & Comms', count: 16 },
   { id: 'writing_content', label: 'Writing Faster', count: 10 },
   { id: 'research_analysis', label: 'Research & Analysis', count: 10 },
   { id: 'learning_mastery', label: 'Learning Faster', count: 10 },
-  { id: 'systems_audit', label: 'Systems & Reviews', count: 18 }
+  { id: 'systems_audit', label: 'Systems & Reviews', count: 20 }
 ] as const;
 
 export const PRODUCTIVITY_PROMPTS_DATA: ProductivityPromptItem[] = [
@@ -1464,6 +1467,86 @@ export const PRODUCTIVITY_PROMPTS_DATA: ProductivityPromptItem[] = [
     outputFormat: '5-step shutdown checklist with clear mental closure ritual to prevent after-hours cognitive leak',
     recommendedRole: 'Work-Life Boundary Architect',
     tags: ['shutdown routine', 'end of day', 'deep work closure', 'evening routine']
+  },
+
+  // 16. GreatPrompts AI Library (141–146)
+  {
+    id: 141,
+    category: 'planning',
+    categoryLabel: 'Day Planning',
+    title: 'Weekly Planning Template',
+    subtitle: 'Plan productive weeks with clear priorities and daily focus areas.',
+    prompt: `You are a productivity coach. **Task:** Create a weekly planning framework. **Include:** 1. **Weekly review** (last week's wins and lessons) 2. **Top 3 priorities** for the week 3. **Daily focus areas** (Mon-Fri) 4. **Time blocks** for deep work 5. **Meetings and commitments** 6. **Self-care activities** scheduled 7. **Weekly theme** or intention **Provide:** - Template structure - Example filled out - Tips for staying on track **My role:** [YOUR JOB/SITUATION] **Key responsibilities:** [LIST MAIN AREAS]`,
+    outputFormat: 'Comprehensive 7-part weekly planning framework with filled example and execution guidelines',
+    recommendedRole: 'Productivity Coach & Time Strategist',
+    tags: ['weekly planning', 'focus areas', 'time blocks', 'greatprompts', 'review'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude']
+  },
+  {
+    id: 142,
+    category: 'planning',
+    categoryLabel: 'Day Planning',
+    title: 'SMART Goal Framework',
+    subtitle: 'Set and track achievable goals with milestones and obstacle mitigation.',
+    prompt: `You are a goal-setting expert. **Task:** Help me create SMART goals. **For each goal, provide:** 1. **Specific** - Exactly what to achieve 2. **Measurable** - How to track progress 3. **Achievable** - Required resources/steps 4. **Relevant** - Why this matters 5. **Time-bound** - Deadline and milestones **Also include:** - Potential obstacles - Accountability measures - Weekly action items - Success metrics **Goal area:** [DESCRIBE] **Timeframe:** [3 months/6 months/1 year] **Current situation:** [WHERE YOU ARE NOW]`,
+    outputFormat: '5-pillar SMART Goal breakdown with obstacle preemptions, accountability levers, and milestones',
+    recommendedRole: 'Goal Setting & OKR Specialist',
+    tags: ['smart goals', 'milestones', 'accountability', 'greatprompts', 'okrs'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude']
+  },
+  {
+    id: 143,
+    category: 'systems_audit',
+    categoryLabel: 'Systems & Reviews',
+    title: 'Decision-Making Matrix',
+    subtitle: 'Make better decisions with structured weighted analysis and sensitivity scoring.',
+    prompt: `You are a decision-making consultant. **Task:** Create a decision matrix. **Steps:** 1. **Define criteria** (5-7 factors that matter) 2. **Weight criteria** (importance 1-10) 3. **Score options** against each criterion 4. **Calculate weighted scores** 5. **Sensitivity analysis** (what if weights change) **Output:** - Completed matrix table - Clear recommendation - Risk assessment for top choice - Implementation next steps **Decision to make:** [DESCRIBE] **Options being considered:** [LIST OPTIONS] **Key constraints:** [TIME/BUDGET/OTHER]`,
+    outputFormat: 'Weighted decision matrix table with sensitivity analysis, top choice risk evaluation, and implementation steps',
+    recommendedRole: 'Decision-Making Consultant',
+    tags: ['decision matrix', 'weighted scoring', 'sensitivity analysis', 'greatprompts'],
+    level: 'Advanced',
+    compatibleModels: ['Claude', 'GPT-4']
+  },
+  {
+    id: 144,
+    category: 'systems_audit',
+    categoryLabel: 'Systems & Reviews',
+    title: 'Habit Building System',
+    subtitle: 'Design habits that stick using behavioral science and habit stacking.',
+    prompt: `You are a behavioral psychologist specializing in habit formation. **Task:** Create a habit-building plan. **Include:** 1. **Habit stacking** - Link to existing habits 2. **Cue design** - Environmental triggers 3. **2-minute version** - Smallest starting point 4. **Reward system** - Immediate reinforcement 5. **Tracking method** - Simple measurement 6. **Failure protocol** - How to recover 7. **Escalation plan** - How to level up **Habit to build:** [DESCRIBE] **Current routine:** [DAILY SCHEDULE] **Past attempts:** [WHAT HASN'T WORKED]`,
+    outputFormat: '7-phase behavioral habit blueprint: Habit stacking, 2-minute starter, failure recovery, escalation ramp',
+    recommendedRole: 'Behavioral Psychologist & Habit Formation Coach',
+    tags: ['habit building', 'habit stacking', 'behavioral science', 'greatprompts', 'failure protocol'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude']
+  },
+  {
+    id: 145,
+    category: 'time_management',
+    categoryLabel: 'Time Management',
+    title: 'Time Audit Analysis',
+    subtitle: 'Analyze how you spend time and optimize with ROI activity mapping.',
+    prompt: `You are a time management consultant. **Task:** Conduct a time audit analysis. **Analyze:** 1. **Time categories** (work, meetings, admin, etc.) 2. **Energy patterns** (high/low energy times) 3. **Time wasters** identified 4. **ROI activities** (highest value tasks) 5. **Delegation candidates** **Provide:** - Ideal schedule template - Time blocking recommendations - Meeting optimization tips - Automation opportunities **Current schedule:** [DESCRIBE TYPICAL DAY] **Pain points:** [WHAT'S NOT WORKING] **Goals:** [WHAT YOU WANT MORE TIME FOR]`,
+    outputFormat: 'Categorical time audit breakdown, ROI prioritization analysis, and optimized schedule template',
+    recommendedRole: 'Executive Time Management Consultant',
+    tags: ['time audit', 'energy patterns', 'roi activities', 'greatprompts', 'delegation'],
+    level: 'Advanced',
+    compatibleModels: ['Claude', 'ChatGPT']
+  },
+  {
+    id: 146,
+    category: 'email_comms',
+    categoryLabel: 'Email & Comms',
+    title: 'Professional Email Templates',
+    subtitle: 'Write emails faster with proven templates for follow-ups, declines, and introductions.',
+    prompt: `You are a business communication expert. **Task:** Create 5 professional email templates. **Templates needed:** 1. **Follow-up** after meeting 2. **Request** for information 3. **Decline** politely 4. **Introduction** to new contact 5. **Thank you** for opportunity **For each template include:** - Subject line options - Email body - [PLACEHOLDER] for customization - Professional sign-off **Tone:** [Professional/Friendly/Formal] **Industry:** [YOUR INDUSTRY]`,
+    outputFormat: 'Suite of 5 modular business email templates with subject line variations and placeholder tags',
+    recommendedRole: 'Business Communication Expert',
+    tags: ['email templates', 'professional email', 'follow-up', 'greatprompts', 'outreach'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude']
   }
 ];
 
@@ -1508,8 +1591,8 @@ export function injectSankalpItemsIntoPrompt(
 ): string {
   const target = itemsFormatted.trim() ? itemsFormatted : 'No active items selected.';
   
-  // Replace tokens like [tasks], [commitments], [goals], [details], [paste], etc.
+  // Replace tokens like [tasks], [commitments], [goals], [details], [paste], [LIST MAIN AREAS], etc.
   return promptText
-    .replace(/\[tasks\]|\[list tasks\]|\[list tasks, projects and commitments\]|\[details\]|\[workload\]|\[items\]|\[list\]|\[responsibilities\]|\[notes\]|\[paste\]/gi, `\n\n### ACTIVE SANKALP WORKLOAD:\n${target}\n\n`)
-    .replace(/\[task\]|\[demanding task\]|\[goal\]|\[project\]|\[process\]|\[workflow\]|\[description\]/gi, `\n\n### SANKALP FOCUS ITEM:\n${target}\n\n`);
+    .replace(/\[tasks\]|\[list tasks\]|\[list tasks, projects and commitments\]|\[details\]|\[workload\]|\[items\]|\[list\]|\[responsibilities\]|\[notes\]|\[paste\]|\[LIST MAIN AREAS\]|\[LIST OPTIONS\]/gi, `\n\n### ACTIVE SANKALP WORKLOAD:\n${target}\n\n`)
+    .replace(/\[task\]|\[demanding task\]|\[goal\]|\[project\]|\[process\]|\[workflow\]|\[description\]|\[DESCRIBE\]|\[Habit to build\]/gi, `\n\n### SANKALP FOCUS ITEM:\n${target}\n\n`);
 }
