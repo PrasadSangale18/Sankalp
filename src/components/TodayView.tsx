@@ -402,7 +402,7 @@ export const TodayView = ({
             className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer tracking-wide"
           >
             <Sparkles className="w-5 h-5" />
-            <span>Generate AI Daily Briefing</span>
+            <span>Generate Daily Briefing</span>
           </button>
         </div>
       </div>

@@ -101,7 +101,7 @@ export const SmartOrganizer = () => {
     } else {
       setBulkText(`- Principle: Focus precedes success, eliminate low-value obligations [principle]\n- Idea: Interactive dot grid canvas for freeform sketching on notes [idea]\n- Note on systems thinking: feedback loops govern long-term behavior [knowledge]\n- Call parents this weekend to catch up [relational]\n- Plan monthly financial budget and savings targets [financial]`);
     }
-    addToast('Preset Loaded', 'Sample bulk input ready for AI atomization.', 'info');
+    addToast('Preset Loaded', 'Sample bulk input ready for atomization.', 'info');
   };
 
   const handleDownloadTemplate = () => {
@@ -170,7 +170,7 @@ export const SmartOrganizer = () => {
       setParsedBulkItems(result.items);
       setSelectedItemIds(new Set(result.items.map(i => i.id)));
       setBulkStage('preview');
-      addToast('AI Atomization Complete', `${result.items.length} items parsed & categorized.`, 'success');
+      addToast('Atomization Complete', `${result.items.length} items parsed & categorized.`, 'success');
     }, 350);
   };
 
@@ -276,7 +276,7 @@ export const SmartOrganizer = () => {
             <Wand2 size={16} />
           </div>
           <div>
-            <div className="card-title" style={{ fontSize: 16 }}>Smart AI Organizer</div>
+            <div className="card-title" style={{ fontSize: 16 }}>Smart Organizer</div>
             <div className="text-secondary" style={{ fontSize: 12 }}>Bulk intake, automated task/thought categorization, and formatting hygiene.</div>
           </div>
         </div>
@@ -480,7 +480,7 @@ export const SmartOrganizer = () => {
                   style={{ gap: 8, padding: "10px 22px", fontSize: 13.5, fontWeight: 650, opacity: bulkText.trim() ? 1 : 0.5 }}
                 >
                   <Wand2 size={15} />
-                  <span>⚡ AI Parse & Atomize Bulk Input</span>
+                  <span>⚡ Parse & Atomize Bulk Input</span>
                 </button>
               </div>
             </div>
@@ -498,14 +498,14 @@ export const SmartOrganizer = () => {
                     Processing: {uploadedFileName || 'Bulk Input Queue'}
                   </div>
                   <div style={{ fontSize: 12.5, color: "var(--text-secondary)", marginTop: 2 }}>
-                    SANKALP AI engine is analyzing items, classifying pillars, and determining execution quadrants...
+                    SANKALP engine is analyzing items, classifying pillars, and determining execution quadrants...
                   </div>
                 </div>
               </div>
 
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 12, fontWeight: 700, fontFamily: "var(--font-mono)" }}>
-                  <span style={{ color: "var(--text-secondary)" }}>AI Atomization Pipeline</span>
+                  <span style={{ color: "var(--text-secondary)" }}>Atomization Pipeline</span>
                   <span style={{ color: "#6366f1" }}>{progress}%</span>
                 </div>
                 <div style={{ width: "100%", backgroundColor: "var(--bg-surface-elevated)", borderRadius: 9999, height: 8, overflow: "hidden" }}>

@@ -178,14 +178,14 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
             <div>
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                 <h2 style={{ fontSize: 16, fontWeight: 750, margin: 0, color: "var(--text-primary)", letterSpacing: "-0.01em" }}>
-                  Productivity Intelligence AI Hub
+                  Productivity Intelligence Hub
                 </h2>
                 <span style={{ fontSize: 10, fontWeight: 700, padding: "2px 7px", borderRadius: 9999, background: "rgba(168, 85, 247, 0.15)", color: "#c084fc", border: "1px solid rgba(168, 85, 247, 0.3)" }}>
                   PROMPT-WISE V2
                 </span>
               </div>
               <p style={{ margin: "2px 0 0", fontSize: 12, color: "var(--text-secondary)" }}>
-                Solve Task, Goal, Time, Brainstorming & Decision bottlenecks with executive-grade AI frameworks
+                Solve Task, Goal, Time, Brainstorming & Decision bottlenecks with executive-grade frameworks
               </p>
             </div>
           </div>
@@ -331,7 +331,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <span className="text-label" style={{ fontSize: 10.5, display: "flex", alignItems: "center", gap: 5 }}>
                 <FileCode2 size={13} color={activeCategory.color} />
-                <span>Generated Executive AI Prompt Preview</span>
+                <span>Generated Executive Prompt Preview</span>
               </span>
               <span style={{ fontSize: 11, color: "var(--text-tertiary)", fontFamily: "var(--font-mono)" }}>
                 {generatedPrompt.length} characters

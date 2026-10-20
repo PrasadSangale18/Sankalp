@@ -165,7 +165,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               Hello, Prasad Sangale.
             </h1>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-2xl leading-relaxed">
-              SANKALP Autonomous AI Life OS is active. Synchronizing 5 Life Pillars, Eisenhower priority execution, and cognitive flow to maximize high-leverage focus.
+              SANKALP Autonomous Life OS is active. Synchronizing 5 Life Pillars, Eisenhower priority execution, and cognitive flow to maximize high-leverage focus.
             </p>
           </div>
           <div className="flex items-center gap-2.5 shrink-0">

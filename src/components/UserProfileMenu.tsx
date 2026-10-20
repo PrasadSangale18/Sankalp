@@ -218,7 +218,7 @@ export const UserProfileMenu = ({
             }}
           >
             <Sparkles size={14} color="#6366f1" />
-            <span>Prompt-Wise AI Decomposition</span>
+            <span>Prompt-Wise Decomposition</span>
           </button>
 
           {onOpenUtilities && (

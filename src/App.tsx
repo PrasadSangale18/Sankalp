@@ -106,8 +106,8 @@ const SECTION_TO_PATH: Record<string, string> = {
 };
 
 const SECTION_TITLES: Record<string, string> = {
-  tasks: 'Autonomous AI Life OS',
-  dashboard: 'Autonomous AI Life OS',
+  tasks: 'Autonomous Life OS',
+  dashboard: 'Autonomous Life OS',
   today: 'Executive Daily Briefing',
   calendar: 'Calendar & Schedule',
   focus: 'Flow Cockpit',
@@ -115,7 +115,7 @@ const SECTION_TITLES: Record<string, string> = {
   notes: 'My Notes',
   projects: 'Projects & Goals',
   goals: 'Projects & Goals',
-  organizer: 'Smart AI Organizer',
+  organizer: 'Smart Organizer',
   mindmap: 'Mind Map',
   journal: 'Daily Journal',
   analytics: 'Productivity Analytics',
@@ -209,9 +209,9 @@ export default function App() {
 
   useEffect(() => {
     if (activeSection === 'tasks' || activeSection === 'dashboard') {
-      document.title = 'SANKALP | Autonomous AI Life OS';
+      document.title = 'SANKALP | Autonomous Life OS';
     } else {
-      const pageTitle = SECTION_TITLES[activeSection] || 'Autonomous AI Life OS';
+      const pageTitle = SECTION_TITLES[activeSection] || 'Autonomous Life OS';
       document.title = `${pageTitle} | SANKALP`;
     }
   }, [activeSection]);
@@ -461,7 +461,7 @@ export default function App() {
               activeSection === "habits" ? "Habits & Routines" :
               activeSection === "notes" ? "My Notes" :
               activeSection === "projects" || activeSection === "goals" ? "Projects & Goals" :
-              activeSection === "organizer" ? "Smart AI Organizer" :
+              activeSection === "organizer" ? "Smart Organizer" :
               activeSection === "mindmap" ? "Mind Map" :
               activeSection === "journal" ? "Daily Journal" :
               activeSection === "analytics" ? "Productivity Analytics" :
@@ -621,9 +621,9 @@ export default function App() {
             </Suspense>
           )}
 
-          {/* 4. SMART AI ORGANIZER WORKSPACE */}
+          {/* 4. SMART ORGANIZER WORKSPACE */}
           {activeSection === "organizer" && (
-            <Suspense fallback={<SankalpLoadingFallback message="Loading Smart AI Organizer..." />}>
+            <Suspense fallback={<SankalpLoadingFallback message="Loading Smart Organizer..." />}>
               <SmartOrganizer />
             </Suspense>
           )}
@@ -1176,7 +1176,7 @@ export default function App() {
         </div>
       )}
 
-      {/* Floating SANKALP AI Copilot Toggle Pill */}
+      {/* Floating SANKALP Copilot Toggle Pill */}
       <button
         type="button"
         onClick={() => {
@@ -1184,10 +1184,10 @@ export default function App() {
           setShowCopilot(prev => !prev);
         }}
         className="fixed bottom-[74px] sm:bottom-6 right-4 sm:right-6 z-40 flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full bg-linear-to-r from-indigo-500 to-blue-600 text-white text-xs font-black shadow-[0_4px_20px_rgba(99,102,241,0.4)] hover:shadow-[0_6px_28px_rgba(99,102,241,0.55)] active:scale-95 transition-all cursor-pointer border border-white/20 select-none"
-        title="Toggle SANKALP AI Copilot"
+        title="Toggle SANKALP Copilot"
       >
         <Sparkles size={15} />
-        <span className="hidden sm:inline font-mono">SANKALP AI</span>
+        <span className="hidden sm:inline font-mono">SANKALP</span>
         <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
       </button>
 
