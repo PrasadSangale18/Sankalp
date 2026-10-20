@@ -272,12 +272,12 @@ export const PrahariCopilotChat: React.FC<PrahariCopilotChatProps> = ({
 
   return (
     <aside 
-      className={`fixed top-0 right-0 h-screen z-50 flex flex-col bg-white dark:bg-[#0c1017] border-l border-slate-200 dark:border-white/[0.08] shadow-2xl transition-all duration-300 font-sans ${
+      className={`fixed top-0 right-0 h-screen z-50 flex flex-col bg-white dark:bg-[#101318] border-l border-slate-200 dark:border-white/[0.08] shadow-2xl transition-all duration-300 font-sans ${
         isDocked ? 'w-full md:w-[500px]' : 'w-full md:w-[440px]'
       }`}
     >
       {/* 1. Header Bar (Matching Antigravity / Prahari Executive Aesthetic) */}
-      <div className="h-16 px-4 md:px-5 border-b border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between shrink-0 bg-white/90 dark:bg-[#0c1017]/90 backdrop-blur-md">
+      <div className="h-16 px-4 md:px-5 border-b border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between shrink-0 bg-white/90 dark:bg-[#101318]/90 backdrop-blur-md">
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-xl bg-linear-to-br from-indigo-500 to-blue-600 flex items-center justify-center shadow-[0_2px_12px_rgba(99,102,241,0.35)] shrink-0">
             <Sparkles className="w-4 h-4 text-white" />
@@ -392,7 +392,7 @@ export const PrahariCopilotChat: React.FC<PrahariCopilotChatProps> = ({
                 className={`rounded-2xl p-4 max-w-[92%] transition-all ${
                   isUser 
                     ? 'bg-gradient-to-r from-indigo-500 to-blue-600 text-white shadow-md rounded-tr-xs' 
-                    : 'bg-slate-50 dark:bg-[#0c1017] border border-slate-200/90 dark:border-white/[0.08] text-slate-900 dark:text-slate-100 shadow-xs rounded-tl-xs'
+                    : 'bg-slate-50 dark:bg-[#161B22] border border-slate-200/90 dark:border-white/[0.08] text-slate-900 dark:text-slate-100 shadow-xs rounded-tl-xs'
                 }`}
               >
                 {/* Antigravity Processed Badge & Knowledge Sources Dropdown (for AI messages) */}
@@ -413,7 +413,7 @@ export const PrahariCopilotChat: React.FC<PrahariCopilotChatProps> = ({
                     </div>
 
                     {isExpanded && (
-                      <div className="mt-2.5 p-2.5 rounded-xl bg-white dark:bg-[#0c1017] border border-slate-200 dark:border-white/[0.06] space-y-1.5 text-[11px] font-mono text-slate-600 dark:text-slate-300">
+                      <div className="mt-2.5 p-2.5 rounded-xl bg-white dark:bg-[#101318] border border-slate-200 dark:border-white/[0.06] space-y-1.5 text-[11px] font-mono text-slate-600 dark:text-slate-300">
                         {msg.knowledgeSources.map((src, idx) => (
                           <div key={idx} className="flex items-start gap-1.5">
                             <span className="text-indigo-500 font-bold">•</span>
@@ -447,7 +447,7 @@ export const PrahariCopilotChat: React.FC<PrahariCopilotChatProps> = ({
                             className={`flex items-start gap-2.5 p-2 rounded-lg cursor-pointer transition-colors text-xs ${
                               isDone 
                                 ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 line-through' 
-                                : 'bg-white dark:bg-[#0c1017] hover:bg-slate-100 dark:hover:bg-white/[0.04] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-white/[0.06]'
+                                : 'bg-white dark:bg-[#161B22] hover:bg-slate-100 dark:hover:bg-white/[0.04] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-white/[0.06]'
                             }`}
                           >
                             <div className={`w-4 h-4 rounded mt-0.5 flex items-center justify-center shrink-0 border ${
@@ -503,7 +503,7 @@ export const PrahariCopilotChat: React.FC<PrahariCopilotChatProps> = ({
 
         {/* Processing Indicator */}
         {isProcessing && (
-          <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-slate-50 dark:bg-[#0c1017] border border-slate-200 dark:border-white/[0.08] w-fit">
+          <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-slate-50 dark:bg-[#161B22] border border-slate-200 dark:border-white/[0.08] w-fit">
             <Sparkles className="w-4 h-4 text-indigo-500 animate-spin" />
             <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
               Correlating telemetry & synthesizing AI guidance...
@@ -515,7 +515,7 @@ export const PrahariCopilotChat: React.FC<PrahariCopilotChatProps> = ({
       </div>
 
       {/* 3. Starter Prompt Chips */}
-      <div className="px-4 py-2 border-t border-slate-200/80 dark:border-white/[0.06] bg-slate-50/50 dark:bg-[#0c1017]/50 flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <div className="px-4 py-2 border-t border-slate-200/80 dark:border-white/[0.06] bg-slate-50/50 dark:bg-[#101318]/50 flex items-center gap-2 overflow-x-auto no-scrollbar">
         {[
           { label: '✨ Daily Briefing', text: 'Generate a comprehensive executive daily briefing and 80/20 prioritization plan for today across my 5 Life Pillars and active tasks.' },
           { label: '🎯 80/20 Priority', text: 'Prioritize today\'s high-leverage P0 tasks using the 80/20 rule and circadian energy windows.' },
@@ -534,7 +534,7 @@ export const PrahariCopilotChat: React.FC<PrahariCopilotChatProps> = ({
       </div>
 
       {/* 4. Bottom Input Bar */}
-      <div className="p-3 md:p-4 border-t border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#0c1017]">
+      <div className="p-3 md:p-4 border-t border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#101318]">
         <form 
           onSubmit={(e) => {
             e.preventDefault();
@@ -542,7 +542,7 @@ export const PrahariCopilotChat: React.FC<PrahariCopilotChatProps> = ({
           }}
           className="flex flex-col gap-2"
         >
-          <div className="relative rounded-2xl bg-slate-100 dark:bg-[#0c1017] border border-slate-200 dark:border-white/[0.1] focus-within:border-indigo-500 dark:focus-within:border-indigo-500 transition-all p-2 flex flex-col justify-between">
+          <div className="relative rounded-2xl bg-slate-100 dark:bg-[#161B22] border border-slate-200 dark:border-white/[0.1] focus-within:border-indigo-500 dark:focus-within:border-indigo-500 transition-all p-2 flex flex-col justify-between">
             <textarea
               value={input}
               onChange={(e) => setInput(e.target.value)}

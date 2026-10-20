@@ -50,20 +50,20 @@ const QUADRANT_STYLES: Record<QuadrantId, {
   glow: string;
 }> = {
   do: {
-    accent: '#10B981', // Emerald-500
-    topBorder: 'border-t-2 border-t-emerald-500',
-    badgeBg: 'rgba(16, 185, 129, 0.12)',
-    badgeText: '#10B981',
-    badgeBorder: 'rgba(16, 185, 129, 0.28)',
-    glow: 'rgba(16, 185, 129, 0.15)'
+    accent: '#39845A', // Success Green
+    topBorder: 'border-t-2 border-t-[#39845A]',
+    badgeBg: 'rgba(57, 132, 90, 0.12)',
+    badgeText: '#39845A',
+    badgeBorder: 'rgba(57, 132, 90, 0.28)',
+    glow: 'rgba(57, 132, 90, 0.15)'
   },
   decide: {
-    accent: '#0EA5E9', // Sky-500
-    topBorder: 'border-t-2 border-t-sky-500',
-    badgeBg: 'rgba(14, 165, 233, 0.12)',
-    badgeText: '#0EA5E9',
-    badgeBorder: 'rgba(14, 165, 233, 0.28)',
-    glow: 'rgba(14, 165, 233, 0.15)'
+    accent: '#3978F6', // Blue Accent
+    topBorder: 'border-t-2 border-t-[#3978F6]',
+    badgeBg: 'rgba(57, 120, 246, 0.12)',
+    badgeText: '#3978F6',
+    badgeBorder: 'rgba(57, 120, 246, 0.28)',
+    glow: 'rgba(57, 120, 246, 0.15)'
   },
   delegate: {
     accent: '#818CF8', // Indigo-400
@@ -323,7 +323,7 @@ export const QuadrantCard = ({
   return (
     <div 
       ref={setNodeRef} 
-      className={`group/quadrant relative flex flex-col rounded-3xl bg-white dark:bg-[#151921] border transition-all duration-300 overflow-hidden ${
+      className={`group/quadrant relative flex flex-col rounded-3xl bg-white dark:bg-[#161B22] border transition-all duration-300 overflow-hidden ${
         isOver 
           ? 'border-indigo-500 ring-2 ring-indigo-500/30 shadow-lg' 
           : 'border-slate-200/80 dark:border-white/[0.08] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.25)] hover:border-slate-300 dark:hover:border-white/[0.18]'

@@ -1,5 +1,15 @@
 export const FONT_URL = "https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap";
 
+// Prescribed Ergonomic Productivity Color System
+export const CHARCOAL = '#101318';
+export const BLUE_ACCENT = '#3978F6';
+export const BLUE_HOVER = '#2563EB';
+export const SUCCESS_GREEN = '#39845A';
+export const FOREST_GREEN = '#2E7D5B';
+export const SAGE_GREEN = '#A3B89B';
+export const FRESH_GREEN = '#4CAF50';
+export const PALE_GREEN = '#DCE5D8';
+
 export const PILLARS = [
   { id: "physical",   name: "Physical",   subtitle: "The Foundation",       icon: "Flame",      color: "#00d97e", glow: "rgba(0,217,126,0.22)",  bg: "rgba(0,217,126,0.07)",  border: "rgba(0,217,126,0.22)"  },
   { id: "mental",     name: "Mental",     subtitle: "The Operating System", icon: "Brain",      color: "#4d9eff", glow: "rgba(77,158,255,0.22)",  bg: "rgba(77,158,255,0.07)", border: "rgba(77,158,255,0.22)" },
@@ -9,16 +19,16 @@ export const PILLARS = [
 ] as const;
 
 export const QUADRANTS = [
-  { id: "do",       name: "DO",       label: "Urgent & Important",         hint: "Tackle immediately", color: "#34D399", bg: "rgba(52,211,153,0.06)",  border: "rgba(52,211,153,0.22)"  },
-  { id: "decide",   name: "DECIDE",   label: "Important, Not Urgent",      hint: "Schedule for later",  color: "#38BDF8", bg: "rgba(56,189,248,0.06)", border: "rgba(56,189,248,0.22)" },
-  { id: "delegate", name: "DELEGATE", label: "Urgent, Not Important",      hint: "Assign to others",    color: "#818CF8", bg: "rgba(129,140,248,0.06)", border: "rgba(129,140,248,0.22)" },
-  { id: "delete",   name: "DELETE",   label: "Not Urgent & Not Important", hint: "Eliminate entirely",  color: "#FB7185", bg: "rgba(251,113,133,0.06)", border: "rgba(251,113,133,0.22)" },
+  { id: "do",       name: "DO",       label: "Urgent & Important",         hint: "Tackle immediately", color: SUCCESS_GREEN, bg: "rgba(57,132,90,0.08)",  border: "rgba(57,132,90,0.25)"  },
+  { id: "decide",   name: "DECIDE",   label: "Important, Not Urgent",      hint: "Schedule for later",  color: BLUE_ACCENT, bg: "rgba(57,120,246,0.08)", border: "rgba(57,120,246,0.25)" },
+  { id: "delegate", name: "DELEGATE", label: "Urgent, Not Important",      hint: "Assign to others",    color: "#818CF8", bg: "rgba(129,140,248,0.08)", border: "rgba(129,140,248,0.25)" },
+  { id: "delete",   name: "DELETE",   label: "Not Urgent & Not Important", hint: "Eliminate entirely",  color: "#FB7185", bg: "rgba(251,113,133,0.08)", border: "rgba(251,113,133,0.25)" },
 ] as const;
 
 export const NOTE_COLORS = [
   { id: "default", bg: "rgba(255,255,255,0.03)", border: "rgba(255,255,255,0.08)", label: "Default" },
-  { id: "green",   bg: "rgba(0,217,126,0.08)",  border: "rgba(0,217,126,0.25)",  label: "Emerald" },
-  { id: "blue",    bg: "rgba(77,158,255,0.08)",  border: "rgba(77,158,255,0.25)",  label: "Sapphire" },
+  { id: "green",   bg: "rgba(57,132,90,0.08)",  border: "rgba(57,132,90,0.25)",  label: "Sage / Forest" },
+  { id: "blue",    bg: "rgba(57,120,246,0.08)",  border: "rgba(57,120,246,0.25)",  label: "Blue Accent" },
   { id: "purple",  bg: "rgba(181,123,255,0.08)", border: "rgba(181,123,255,0.25)", label: "Amethyst" },
   { id: "yellow",  bg: "rgba(99,102,241,0.08)",  border: "rgba(99,102,241,0.25)",  label: "Indigo"   },
   { id: "red",     bg: "rgba(255,77,126,0.08)",  border: "rgba(255,77,126,0.25)",  label: "Rose"    },
@@ -68,15 +78,15 @@ export const THEME = {
     borderSubtle: '#f1f5f9',
     borderDefault: '#e2e8f0',
     borderStrong: '#cbd5e1',
-    borderFocus: '#0f172a',
-    textPrimary: '#0f172a',
+    borderFocus: BLUE_ACCENT,
+    textPrimary: CHARCOAL,
     textSecondary: '#475569',
     textTertiary: '#64748b',
     textMuted: '#94a3b8',
-    accentPrimary: '#0f172a',
-    accentHover: '#1e293b',
-    accentBg: '#f1f5f9',
-    accentBorder: '#e2e8f0',
+    accentPrimary: BLUE_ACCENT,
+    accentHover: BLUE_HOVER,
+    accentBg: 'rgba(57,120,246,0.08)',
+    accentBorder: 'rgba(57,120,246,0.25)',
   }
 } as const;
 

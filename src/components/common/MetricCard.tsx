@@ -26,12 +26,12 @@ const COLOR_CLASSES: Record<MetricCardProps['colorScheme'], { iconBadge: string;
     glow: 'bg-[radial-gradient(ellipse_at_top_right,rgba(99,102,241,0.14),transparent_70%)]'
   },
   green: {
-    iconBadge: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/25 shadow-[0_0_15px_rgba(16,185,129,0.15)]',
-    glow: 'bg-[radial-gradient(ellipse_at_top_right,rgba(16,185,129,0.14),transparent_70%)]'
+    iconBadge: 'bg-[#39845A]/10 text-[#2E7D5B] dark:text-[#4CAF50] border-[#39845A]/25 shadow-[0_0_15px_rgba(57,132,90,0.15)]',
+    glow: 'bg-[radial-gradient(ellipse_at_top_right,rgba(57,132,90,0.14),transparent_70%)]'
   },
   blue: {
-    iconBadge: 'bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/25 shadow-[0_0_15px_rgba(14,165,233,0.15)]',
-    glow: 'bg-[radial-gradient(ellipse_at_top_right,rgba(14,165,233,0.14),transparent_70%)]'
+    iconBadge: 'bg-[#3978F6]/10 text-[#3978F6] dark:text-[#60a5fa] border-[#3978F6]/25 shadow-[0_0_15px_rgba(57,120,246,0.15)]',
+    glow: 'bg-[radial-gradient(ellipse_at_top_right,rgba(57,120,246,0.14),transparent_70%)]'
   },
   purple: {
     iconBadge: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/25 shadow-[0_0_15px_rgba(168,85,247,0.15)]',
@@ -61,7 +61,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
   return (
     <Component
       onClick={onClick}
-      className={`group relative flex flex-col justify-between p-5 sm:p-6 rounded-3xl text-left transition-all duration-300 outline-none overflow-hidden bg-white dark:bg-[#151921] border border-slate-200/80 dark:border-white/[0.08] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.25)] hover:shadow-[0_14px_40px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_14px_40px_rgba(0,0,0,0.4)] hover:-translate-y-0.5 cursor-pointer ${className}`}
+      className={`group relative flex flex-col justify-between p-5 sm:p-6 rounded-3xl text-left transition-all duration-300 outline-none overflow-hidden bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.08] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.25)] hover:shadow-[0_14px_40px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_14px_40px_rgba(0,0,0,0.4)] hover:-translate-y-0.5 cursor-pointer ${className}`}
       style={style}
     >
       {/* Top Specular Micro-Highlight Line */}

@@ -380,13 +380,13 @@ export default function App() {
   };
 
   return (
-    <div className="flex h-screen bg-gradient-to-b from-[#e3f0fc] via-[#edf5fc] to-[#f8fafc] dark:bg-gradient-to-b dark:from-[#090e17] dark:via-[#0c121e] dark:to-[#080b12] text-slate-900 dark:text-slate-100 font-sans overflow-hidden relative">
+    <div className="flex h-screen bg-gradient-to-b from-[#e3f0fc] via-[#edf5fc] to-[#f8fafc] dark:bg-gradient-to-b dark:from-[#101318] dark:via-[#13171F] dark:to-[#101318] text-slate-900 dark:text-slate-100 font-sans overflow-hidden relative">
       {/* Cirrus Calm Cloud & Sky Atmosphere Backdrop */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
         {/* Serene Ethereal Cloud Radiance */}
-        <div className="absolute -top-[15%] left-[10%] w-[55rem] h-[35rem] bg-sky-200/50 dark:bg-sky-900/15 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute top-[20%] right-[-5%] w-[45rem] h-[45rem] bg-white/80 dark:bg-indigo-950/20 rounded-full blur-[130px] pointer-events-none" />
-        <div className="absolute -bottom-[10%] left-[25%] w-[50rem] h-[30rem] bg-blue-100/60 dark:bg-blue-950/15 rounded-full blur-[140px] pointer-events-none" />
+        <div className="absolute -top-[15%] left-[10%] w-[55rem] h-[35rem] bg-sky-200/50 dark:bg-[#3978F6]/10 rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute top-[20%] right-[-5%] w-[45rem] h-[45rem] bg-white/80 dark:bg-[#39845A]/10 rounded-full blur-[130px] pointer-events-none" />
+        <div className="absolute -bottom-[10%] left-[25%] w-[50rem] h-[30rem] bg-blue-100/60 dark:bg-[#3978F6]/10 rounded-full blur-[140px] pointer-events-none" />
       </div>
 
       {/* SANKALP Sliding Sidebar */}
@@ -811,7 +811,7 @@ export default function App() {
         {/* Mobile Fixed Bottom Navigation Bar - Exactly 4 Core Workspaces + Central Capture */}
         {isMobile && (
           <nav 
-            className="fixed bottom-0 left-0 right-0 h-16 bg-white/90 dark:bg-[#0c1017]/90 backdrop-blur-xl border-t border-slate-200/80 dark:border-white/[0.08] flex items-center justify-around z-35 px-2 pb-[env(safe-area-inset-bottom,0px)] shadow-lg"
+            className="fixed bottom-0 left-0 right-0 h-16 bg-white/90 dark:bg-[#101318]/90 backdrop-blur-xl border-t border-slate-200/80 dark:border-white/[0.08] flex items-center justify-around z-35 px-2 pb-[env(safe-area-inset-bottom,0px)] shadow-lg"
           >
             {/* 1. To-do list */}
             <button
@@ -819,7 +819,7 @@ export default function App() {
               onClick={() => setActiveSection("tasks")}
               className={`flex flex-col items-center gap-1 bg-transparent border-0 cursor-pointer p-1.5 min-w-[52px] transition-colors ${
                 activeSection === "tasks" 
-                  ? "text-indigo-600 dark:text-indigo-400 font-bold" 
+                  ? "text-[#3978F6] font-bold" 
                   : "text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-medium"
               }`}
             >
@@ -833,7 +833,7 @@ export default function App() {
               onClick={() => setActiveSection("notes")}
               className={`flex flex-col items-center gap-1 bg-transparent border-0 cursor-pointer p-1.5 min-w-[52px] transition-colors ${
                 activeSection === "notes" 
-                  ? "text-indigo-600 dark:text-indigo-400 font-bold" 
+                  ? "text-[#3978F6] font-bold" 
                   : "text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-medium"
               }`}
             >
@@ -851,7 +851,7 @@ export default function App() {
                 setShowTaskModal(true); 
               }}
               aria-label="Quick Capture"
-              className="w-12 h-12 rounded-full -translate-y-3 bg-linear-to-r from-indigo-500 to-blue-600 text-white flex items-center justify-center shadow-lg shadow-indigo-500/35 hover:scale-105 active:scale-95 transition-all cursor-pointer border-2 border-white dark:border-[#0a0a0a] shrink-0"
+              className="w-12 h-12 rounded-full -translate-y-3 bg-[#3978F6] hover:bg-[#2563EB] text-white flex items-center justify-center shadow-lg shadow-[#3978F6]/35 hover:scale-105 active:scale-95 transition-all cursor-pointer border-2 border-white dark:border-[#101318] shrink-0"
             >
               <Plus size={22} strokeWidth={2.8} />
             </button>
@@ -862,7 +862,7 @@ export default function App() {
               onClick={() => setActiveSection("mindmap")}
               className={`flex flex-col items-center gap-1 bg-transparent border-0 cursor-pointer p-1.5 min-w-[52px] transition-colors ${
                 activeSection === "mindmap" 
-                  ? "text-indigo-600 dark:text-indigo-400 font-bold" 
+                  ? "text-[#3978F6] font-bold" 
                   : "text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-medium"
               }`}
             >
@@ -876,7 +876,7 @@ export default function App() {
               onClick={() => setActiveSection("organizer")}
               className={`flex flex-col items-center gap-1 bg-transparent border-0 cursor-pointer p-1.5 min-w-[52px] transition-colors ${
                 activeSection === "organizer" 
-                  ? "text-indigo-600 dark:text-indigo-400 font-bold" 
+                  ? "text-[#3978F6] font-bold" 
                   : "text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-medium"
               }`}
             >

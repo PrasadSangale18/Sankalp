@@ -150,7 +150,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <aside
         onMouseEnter={onMouseEnter}
         onMouseLeave={onMouseLeave}
-        className={`fixed top-0 bottom-0 left-0 z-50 w-64 lg:w-[272px] bg-white/95 lg:bg-white/90 dark:bg-[#0c1017]/95 lg:dark:bg-[#0c1017]/90 backdrop-blur-xl border-r border-slate-200/80 dark:border-white/[0.08] flex flex-col justify-between transition-all duration-300 ease-in-out ${
+        className={`fixed top-0 bottom-0 left-0 z-50 w-64 lg:w-[272px] bg-white/95 lg:bg-white/90 dark:bg-[#101318]/95 lg:dark:bg-[#101318]/90 backdrop-blur-xl border-r border-slate-200/80 dark:border-white/[0.08] flex flex-col justify-between transition-all duration-300 ease-in-out ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         } ${isDesktopOpen ? 'lg:translate-x-0 shadow-2xl' : 'lg:-translate-x-full'}`}
       >
@@ -222,24 +222,24 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         }}
                         className={`w-full flex items-center gap-3 px-3.5 py-2 rounded-full text-xs font-semibold transition-all group cursor-pointer ${
                           isActive
-                            ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-950 font-bold shadow-xs'
+                            ? 'bg-[#3978F6] text-white font-bold shadow-xs'
                             : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-white/[0.05] border border-transparent'
                         }`}
                       >
                         <Icon className={`w-4 h-4 transition-colors shrink-0 ${
-                          isActive ? 'text-white dark:text-slate-950' : 'text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-300'
+                          isActive ? 'text-white' : 'text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-300'
                         }`} />
                         <span className="flex-1 text-left truncate">{item.name}</span>
                         {item.count !== undefined && (
                           <span className={`text-[10px] font-mono font-bold px-2 py-0.2 rounded-full tabular-nums shrink-0 ${
-                            isActive ? 'bg-white/20 text-white dark:bg-slate-900/20 dark:text-slate-950' : 'bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400'
+                            isActive ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400'
                           }`}>
                             {item.count}
                           </span>
                         )}
                         {item.badge && (
                           <span className={`text-[9px] font-mono font-bold tracking-tight px-1.5 py-0.2 rounded-full shrink-0 shadow-2xs ${
-                            isActive ? 'bg-white/20 text-white dark:bg-slate-900/20 dark:text-slate-950' : 'bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/[0.08]'
+                            isActive ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/[0.08]'
                           }`}>
                             {item.badge}
                           </span>
@@ -257,7 +257,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div className="p-3 border-t border-slate-200/80 dark:border-white/[0.08] bg-slate-50/60 dark:bg-white/[0.02] relative shrink-0" ref={userMenuRef}>
           {/* Popover Menu (Upward) */}
           {showUserMenu && (
-            <div className="absolute bottom-full left-3 right-3 mb-2 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-white/[0.1] shadow-[0_20px_50px_rgba(0,0,0,0.18)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.6)] p-2 z-50 animate-in fade-in slide-in-from-bottom-2 duration-150">
+            <div className="absolute bottom-full left-3 right-3 mb-2 rounded-2xl bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.1] shadow-[0_20px_50px_rgba(0,0,0,0.18)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.6)] p-2 z-50 animate-in fade-in slide-in-from-bottom-2 duration-150">
               {/* User Bio Header */}
               <div className="p-2.5 flex items-center gap-2.5 border-b border-slate-200/80 dark:border-white/[0.08]">
                 <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center font-bold text-xs shadow-inner shrink-0">

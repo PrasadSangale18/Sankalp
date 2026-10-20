@@ -61,7 +61,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   children
 }) => {
   return (
-    <header className="relative sticky top-0 z-30 h-16 bg-white/95 dark:bg-[#0c1017]/90 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/[0.08] px-3 sm:px-4 md:px-8 flex items-center justify-between transition-colors shadow-2xs select-none">
+    <header className="relative sticky top-0 z-30 h-16 bg-white/95 dark:bg-[#101318]/90 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/[0.08] px-3 sm:px-4 md:px-8 flex items-center justify-between transition-colors shadow-2xs select-none">
       {/* Specular top highlight line */}
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-slate-200/60 dark:via-white/10 to-transparent pointer-events-none" />
 
@@ -117,7 +117,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           <button
             type="button"
             onClick={onSearchClick}
-            className="hidden xl:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-[#151921] border border-slate-200/80 dark:border-white/[0.08] text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 shadow-2xs hover:border-slate-300 dark:hover:border-white/[0.18] transition-all cursor-pointer group"
+            className="hidden xl:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.08] text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 shadow-2xs hover:border-slate-300 dark:hover:border-white/[0.18] transition-all cursor-pointer group"
           >
             <Search size={13} className="text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200 transition-colors" />
             <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Search threads, tasks...</span>
@@ -130,12 +130,12 @@ export const TopBar: React.FC<TopBarProps> = ({
 
       {/* Right Controls: Quick Capture, Theme Toggle, Bell (12), Workspace Pill, Avatar */}
       <div className="flex items-center gap-2 sm:gap-2.5 shrink-0 justify-end">
-        {/* Cirrus Quick Capture Pill Button */}
+        {/* Cirrus Quick Capture Pill Button (Recommended Blue Accent #3978F6) */}
         {onQuickCapture && (
           <button
             type="button"
             onClick={onQuickCapture}
-            className="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-900 text-white dark:bg-white dark:text-slate-950 hover:bg-black dark:hover:bg-slate-100 text-xs font-bold shadow-xs transition-all cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
+            className="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#3978F6] hover:bg-[#2563EB] text-white text-xs font-bold shadow-xs transition-all cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
             title="Quick Capture Task (Q)"
           >
             <Plus size={13} strokeWidth={2.5} />
@@ -147,7 +147,7 @@ export const TopBar: React.FC<TopBarProps> = ({
         <button
           type="button"
           onClick={onToggleDarkMode}
-          className="group w-8 h-8 rounded-full bg-white dark:bg-[#151921] border border-slate-200/80 dark:border-white/[0.08] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-white/[0.2] transition-all duration-200 cursor-pointer flex items-center justify-center shrink-0 shadow-2xs"
+          className="group w-8 h-8 rounded-full bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.08] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-white/[0.2] transition-all duration-200 cursor-pointer flex items-center justify-center shrink-0 shadow-2xs"
           title={isDarkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
         >
           {isDarkMode ? (
@@ -161,18 +161,18 @@ export const TopBar: React.FC<TopBarProps> = ({
         <button
           type="button"
           onClick={() => alert("12 Executive Alerts Active:\n• 1 Critical Eat-the-Frog MIT pending\n• 3 High-Impact Decision items scheduled\n• 8 Habit routines primed for completion")}
-          className="relative w-8 h-8 rounded-full flex items-center justify-center text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white bg-white dark:bg-[#151921] border border-slate-200/80 dark:border-white/[0.08] hover:border-slate-300 dark:hover:border-white/[0.2] transition-colors cursor-pointer select-none shadow-2xs"
+          className="relative w-8 h-8 rounded-full flex items-center justify-center text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.08] hover:border-slate-300 dark:hover:border-white/[0.2] transition-colors cursor-pointer select-none shadow-2xs"
           title="Executive Alerts (12 active notifications)"
         >
           <Bell className="w-3.5 h-3.5" />
-          <span className="absolute -top-1 -right-1 px-1.5 py-0.2 text-[9px] font-bold font-mono bg-rose-500 text-white rounded-full ring-2 ring-white dark:ring-[#0c1017] shadow-xs">
+          <span className="absolute -top-1 -right-1 px-1.5 py-0.2 text-[9px] font-bold font-mono bg-rose-500 text-white rounded-full ring-2 ring-white dark:ring-[#101318] shadow-xs">
             12
           </span>
         </button>
 
         {/* Cirrus Organization / Workspace Capsule */}
-        <div className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-[#151921] border border-slate-200/80 dark:border-white/[0.08] text-xs font-semibold select-none shadow-2xs">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+        <div className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.08] text-xs font-semibold select-none shadow-2xs">
+          <span className="w-2 h-2 rounded-full bg-[#39845A] animate-pulse" />
           <span className="font-mono tracking-wider text-[10px] uppercase font-bold text-slate-700 dark:text-slate-200">
             SANKALP WORKSPACE
           </span>
