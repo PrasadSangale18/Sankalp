@@ -453,12 +453,12 @@ export const HabitTrackerUtil: React.FC = () => {
                       key={col.dateStr}
                       className={`py-2 px-1 text-center font-mono transition-colors ${
                         col.isToday 
-                          ? 'bg-blue-900/30 text-blue-200 border-x border-blue-500/30' 
+                          ? 'bg-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] border-x border-[#2E7D5B]/30' 
                           : 'text-slate-400'
                       } ${viewMode === 'week' ? 'w-14' : 'w-8'}`}
                     >
                       <div className="text-[10px] uppercase opacity-75">{col.dayName}</div>
-                      <div className={`text-xs font-semibold ${col.isToday ? 'text-blue-300 font-bold' : 'text-slate-200'}`}>
+                      <div className={`text-xs font-semibold ${col.isToday ? 'text-[#2E7D5B] dark:text-[#72C68B] font-bold' : 'text-slate-200'}`}>
                         {col.dayNum}
                       </div>
                     </th>
@@ -534,7 +534,7 @@ export const HabitTrackerUtil: React.FC = () => {
                           <td 
                             key={col.dateStr} 
                             className={`py-2 px-1 text-center align-middle ${
-                              col.isToday ? 'bg-blue-900/15 border-x border-blue-500/30' : ''
+                              col.isToday ? 'bg-[#2E7D5B]/15 border-x border-[#2E7D5B]/30' : ''
                             }`}
                           >
                             <button
@@ -544,7 +544,7 @@ export const HabitTrackerUtil: React.FC = () => {
                                 viewMode === 'week' ? 'w-7 h-7' : 'w-6 h-6'
                               } ${
                                 isDone
-                                  ? 'bg-slate-200 text-slate-900 font-bold shadow-xs hover:bg-white'
+                                  ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white font-bold shadow-xs hover:bg-[#205C43]'
                                   : 'bg-[#141A22] border border-[#414441] text-transparent hover:border-slate-500'
                               }`}
                               title={`${habit.name} (${col.dateStr}): ${isDone ? 'Completed' : 'Pending'}`}

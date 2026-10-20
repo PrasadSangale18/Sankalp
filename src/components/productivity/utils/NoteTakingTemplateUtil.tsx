@@ -405,12 +405,12 @@ export const NoteTakingTemplateUtil: React.FC = () => {
                 value={renameValue}
                 onChange={(e) => setRenameValue(e.target.value)}
                 autoFocus
-                className="flex-1 px-3 py-2 rounded-lg bg-[#2a2b2a] border border-blue-500 text-xs text-slate-100 outline-none"
+                className="flex-1 px-3 py-2 rounded-lg bg-[#2a2b2a] border border-[#2E7D5B] dark:border-[#72C68B] text-xs text-slate-100 outline-none"
               />
               <button
                 type="button"
                 onClick={handleRenameClass}
-                className="px-3 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold cursor-pointer"
+                className="px-3 py-2 rounded-lg bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white text-xs font-semibold cursor-pointer"
               >
                 Save
               </button>

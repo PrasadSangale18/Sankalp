@@ -45,8 +45,8 @@ const DEFAULT_CARDS: KanbanCardItem[] = [
 
 const COLUMNS: { id: KanbanColumnId; title: string; dotColor: string }[] = [
   { id: 'todo', title: 'To Do', dotColor: 'bg-slate-400' },
-  { id: 'in_progress', title: 'In Progress', dotColor: 'bg-blue-500' },
-  { id: 'done', title: 'Done', dotColor: 'bg-emerald-500' }
+  { id: 'in_progress', title: 'In Progress', dotColor: 'bg-[#2E7D5B] dark:bg-[#72C68B]' },
+  { id: 'done', title: 'Done', dotColor: 'bg-[#39845A]' }
 ];
 
 export const calculateMoscowCapacity = (cards: Array<{ column: string; label?: string }>) => {
@@ -505,7 +505,7 @@ export const KanbanBoardUtil: React.FC = () => {
                               onChange={(e) => setEditingText(e.target.value)}
                               placeholder="Task text..."
                               autoFocus
-                              className="w-full px-2.5 py-1.5 rounded bg-[#12161A] border border-[#414441] text-xs text-slate-100 outline-none focus:border-blue-500"
+                              className="w-full px-2.5 py-1.5 rounded bg-[#12161A] border border-[#414441] text-xs text-slate-100 outline-none focus:border-[#2E7D5B] dark:focus:border-[#72C68B]"
                             />
                             <div className="flex items-center gap-2">
                               <input
@@ -518,7 +518,7 @@ export const KanbanBoardUtil: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => handleSaveEdit(card.id)}
-                                className="p-1 rounded bg-blue-600 hover:bg-blue-500 text-white cursor-pointer"
+                                className="p-1 rounded bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white cursor-pointer"
                                 title="Save"
                               >
                                 <Check size={13} />
@@ -614,7 +614,7 @@ export const KanbanBoardUtil: React.FC = () => {
                     }}
                     placeholder="Task description..."
                     autoFocus
-                    className="w-full px-2.5 py-1.5 rounded bg-[#12161A] border border-[#414441] text-xs text-slate-100 outline-none focus:border-blue-500"
+                    className="w-full px-2.5 py-1.5 rounded bg-[#12161A] border border-[#414441] text-xs text-slate-100 outline-none focus:border-[#2E7D5B] dark:focus:border-[#72C68B]"
                   />
                   <div className="flex items-center gap-2">
                     <input
@@ -627,7 +627,7 @@ export const KanbanBoardUtil: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleAddCard(col.id)}
-                      className="px-2.5 py-1 rounded bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer"
+                      className="px-2.5 py-1 rounded bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white text-xs font-semibold cursor-pointer"
                     >
                       Add
                     </button>

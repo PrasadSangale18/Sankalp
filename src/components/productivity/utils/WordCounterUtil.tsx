@@ -411,7 +411,7 @@ export const WordCounterUtil: React.FC = () => {
               type="button"
               onClick={handleCopyText}
               disabled={!text}
-              className="px-3 py-1.5 rounded-lg bg-[#3978F6] hover:bg-[#2563EB] text-white font-medium text-xs flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-40 shadow-xs"
+              className="px-3 py-1.5 rounded-lg bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-medium text-xs flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-40 shadow-xs"
             >
               {copiedText ? <Check size={13} className="text-white" /> : <Copy size={13} />}
               <span>{copiedText ? 'Copied' : 'Copy Text'}</span>

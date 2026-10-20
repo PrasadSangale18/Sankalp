@@ -265,7 +265,7 @@ export const GoalTrackerUtil: React.FC = () => {
         <button
           type="submit"
           disabled={!inputTitle.trim()}
-          className="px-4 py-2.5 rounded-lg bg-[#323D4D] hover:bg-[#3D4B5D] disabled:opacity-50 text-white font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 shadow-sm"
+          className="px-4 py-2.5 rounded-lg bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] disabled:opacity-50 text-white font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 shadow-sm"
         >
           <Plus size={15} />
           <span>Add</span>
@@ -282,7 +282,7 @@ export const GoalTrackerUtil: React.FC = () => {
               onClick={() => setFilter(tab)}
               className={`px-3 py-1 rounded-md text-xs font-medium cursor-pointer transition-colors ${
                 filter === tab
-                  ? 'bg-[#1E2632] border border-[#414441] text-white shadow-xs'
+                  ? 'bg-[#2E7D5B] dark:bg-[#39845A] border border-[#2E7D5B] dark:border-[#39845A] text-white shadow-xs'
                   : 'text-slate-400 hover:text-slate-200 border border-transparent'
               }`}
             >
@@ -334,8 +334,8 @@ export const GoalTrackerUtil: React.FC = () => {
                         </span>
 
                         <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${
-                          status === 'Completed' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' :
-                          status === 'In Progress' ? 'bg-blue-500/10 text-blue-400 border border-blue-500/20' :
+                          status === 'Completed' ? 'bg-[#39845A]/15 text-[#39845A] dark:text-[#72C68B] border border-[#39845A]/30' :
+                          status === 'In Progress' ? 'bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/30' :
                           status === 'Overdue' ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20' :
                           'bg-slate-500/10 text-slate-400 border border-slate-500/20'
                         }`}>
@@ -354,7 +354,7 @@ export const GoalTrackerUtil: React.FC = () => {
                         <div className="flex-1 h-2 bg-[#2a2b2a] rounded-full overflow-hidden border border-[#414441]">
                           <div
                             className={`h-full rounded-full transition-all duration-300 ${
-                              status === 'Completed' ? 'bg-emerald-500' : 'bg-blue-500'
+                              status === 'Completed' ? 'bg-[#39845A]' : 'bg-[#2E7D5B]'
                             }`}
                             style={{ width: `${pct}%` }}
                           />
@@ -406,7 +406,7 @@ export const GoalTrackerUtil: React.FC = () => {
                                 type="checkbox"
                                 checked={m.isDone}
                                 onChange={() => toggleMilestone(goal.id, m.id)}
-                                className="w-4 h-4 rounded accent-blue-600 cursor-pointer shrink-0"
+                                className="w-4 h-4 rounded accent-[#2E7D5B] dark:accent-[#72C68B] cursor-pointer shrink-0"
                               />
                               <span className={`truncate ${m.isDone ? 'line-through text-slate-500' : 'text-slate-200'}`}>
                                 {m.title}
@@ -439,7 +439,7 @@ export const GoalTrackerUtil: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleAddMilestone(goal.id)}
-                        className="px-3 py-1.5 rounded-md bg-[#323D4D] hover:bg-[#3D4B5D] text-white text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer"
+                        className="px-3 py-1.5 rounded-md bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer"
                       >
                         <Plus size={13} />
                         <span>Add</span>

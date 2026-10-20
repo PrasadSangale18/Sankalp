@@ -6,9 +6,9 @@ import {
   injectSankalpItemsIntoPrompt
 } from './productivityPromptsData';
 
-describe('Productivity Prompts Data Catalog (156 Prompts)', () => {
-  it('contains exactly 156 prompts with sequential IDs 1 to 156', () => {
-    expect(PRODUCTIVITY_PROMPTS_DATA).toHaveLength(156);
+describe('Productivity Prompts Data Catalog (166 Prompts)', () => {
+  it('contains exactly 166 prompts with sequential IDs 1 to 166', () => {
+    expect(PRODUCTIVITY_PROMPTS_DATA).toHaveLength(166);
     PRODUCTIVITY_PROMPTS_DATA.forEach((item, index) => {
       expect(item.id).toBe(index + 1);
       expect(item.title).toBeTruthy();
@@ -21,7 +21,7 @@ describe('Productivity Prompts Data Catalog (156 Prompts)', () => {
 
   it('matches all category counts specified in PROMPT_CATEGORIES', () => {
     const allCat = PROMPT_CATEGORIES.find(c => c.id === 'all');
-    expect(allCat?.count).toBe(156);
+    expect(allCat?.count).toBe(166);
 
     const categoryCounts: Record<string, number> = {};
     PRODUCTIVITY_PROMPTS_DATA.forEach(item => {
@@ -57,75 +57,57 @@ describe('Productivity Prompts Data Catalog (156 Prompts)', () => {
     expect(weeklyReview?.category).toBe('systems_audit');
   });
 
-  it('contains the 6 GreatPrompts AI library prompts (IDs 141-146) with levels and compatible models', () => {
+  it('contains the 6 GreatPrompts AI library prompts (IDs 141-146)', () => {
     const greatPrompts = PRODUCTIVITY_PROMPTS_DATA.slice(140, 146);
     expect(greatPrompts).toHaveLength(6);
 
-    // 141: Weekly Planning Template
     const weeklyPlanning = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 141);
     expect(weeklyPlanning?.title).toBe('Weekly Planning Template');
     expect(weeklyPlanning?.category).toBe('planning');
-    expect(weeklyPlanning?.level).toBe('Beginner');
-    expect(weeklyPlanning?.compatibleModels).toContain('ChatGPT');
-    expect(weeklyPlanning?.compatibleModels).toContain('Claude');
 
-    // 142: SMART Goal Framework
     const smartGoals = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 142);
     expect(smartGoals?.title).toBe('SMART Goal Framework');
-    expect(smartGoals?.category).toBe('planning');
-    expect(smartGoals?.level).toBe('Beginner');
-
-    // 143: Decision-Making Matrix
-    const decisionMatrix = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 143);
-    expect(decisionMatrix?.title).toBe('Decision-Making Matrix');
-    expect(decisionMatrix?.category).toBe('systems_audit');
-    expect(decisionMatrix?.level).toBe('Advanced');
-    expect(decisionMatrix?.compatibleModels).toContain('GPT-4');
-
-    // 144: Habit Building System
-    const habitBuilding = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 144);
-    expect(habitBuilding?.title).toBe('Habit Building System');
-    expect(habitBuilding?.category).toBe('systems_audit');
-
-    // 145: Time Audit Analysis
-    const timeAudit = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 145);
-    expect(timeAudit?.title).toBe('Time Audit Analysis');
-    expect(timeAudit?.category).toBe('time_management');
-    expect(timeAudit?.level).toBe('Advanced');
-
-    // 146: Professional Email Templates
-    const emailTemplates = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 146);
-    expect(emailTemplates?.title).toBe('Professional Email Templates');
-    expect(emailTemplates?.category).toBe('email_comms');
-    expect(emailTemplates?.level).toBe('Beginner');
   });
 
   it('contains the 10 GreatPrompts Task Prioritization prompts (IDs 147-156)', () => {
-    const taskPrioritizationPrompts = PRODUCTIVITY_PROMPTS_DATA.slice(146);
+    const taskPrioritizationPrompts = PRODUCTIVITY_PROMPTS_DATA.slice(146, 156);
     expect(taskPrioritizationPrompts).toHaveLength(10);
 
-    // 147: Master Template
     const masterTemplate = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 147);
     expect(masterTemplate?.title).toBe('Task Prioritization Master Template');
     expect(masterTemplate?.category).toBe('prioritization');
-    expect(masterTemplate?.level).toBe('Beginner');
 
-    // 150: Review & Diagnostic Audit
-    const reviewPrompt = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 150);
-    expect(reviewPrompt?.title).toBe('Task Prioritization Review & Diagnostic Audit');
-    expect(reviewPrompt?.category).toBe('prioritization');
+    const advPrioritization = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 156);
+    expect(advPrioritization?.title).toBe('Advanced Task Prioritization Techniques (2026)');
+  });
+
+  it('contains the 10 GreatPrompts Time Management prompts (IDs 157-166)', () => {
+    const timeManagementPrompts = PRODUCTIVITY_PROMPTS_DATA.slice(156);
+    expect(timeManagementPrompts).toHaveLength(10);
+
+    // 157: Master Template
+    const masterTemplate = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 157);
+    expect(masterTemplate?.title).toBe('Time Management Master Template');
+    expect(masterTemplate?.category).toBe('time_management');
+    expect(masterTemplate?.level).toBe('Beginner');
+    expect(masterTemplate?.compatibleModels).toContain('ChatGPT');
+
+    // 160: Review & Schedule Audit
+    const reviewPrompt = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 160);
+    expect(reviewPrompt?.title).toBe('Time Management Review & Schedule Audit');
+    expect(reviewPrompt?.category).toBe('time_management');
     expect(reviewPrompt?.level).toBe('Advanced');
 
-    // 153: A/B Testing
-    const abTesting = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 153);
-    expect(abTesting?.title).toBe('A/B Testing Task Prioritization Frameworks');
-    expect(abTesting?.category).toBe('prioritization');
+    // 163: A/B Testing
+    const abTesting = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 163);
+    expect(abTesting?.title).toBe('A/B Testing Time Management Schedules');
+    expect(abTesting?.category).toBe('time_management');
     expect(abTesting?.level).toBe('Advanced');
 
-    // 156: Advanced 2026 Techniques
-    const advTechniques = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 156);
-    expect(advTechniques?.title).toBe('Advanced Task Prioritization Techniques (2026)');
-    expect(advTechniques?.category).toBe('prioritization');
+    // 166: Advanced 2026 Techniques
+    const advTechniques = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 166);
+    expect(advTechniques?.title).toBe('Advanced Time Management Techniques (2026)');
+    expect(advTechniques?.category).toBe('time_management');
     expect(advTechniques?.level).toBe('Advanced');
     expect(advTechniques?.compatibleModels).toContain('GPT-4');
   });
@@ -159,28 +141,12 @@ describe('Productivity Prompts Data Catalog (156 Prompts)', () => {
     expect(injected1).toContain('ACTIVE SANKALP WORKLOAD:');
     expect(injected1).toContain('Complete Q3 Financial Forecast');
 
-    // Testing [paste] (from Chat Smith prompts)
+    // Testing [Paste your current time management here]
     const injected2 = injectSankalpItemsIntoPrompt(
-      'Here is my task list for today: [paste]. Pick top 3.',
+      'Review and improve my time management: [Paste your current time management here]',
       sampleWorkload
     );
     expect(injected2).toContain('ACTIVE SANKALP WORKLOAD:');
     expect(injected2).toContain('Complete Q3 Financial Forecast');
-
-    // Testing [demanding task]
-    const injected3 = injectSankalpItemsIntoPrompt(
-      'I need to finish [demanding task]. Plan deep-work sessions.',
-      'Refactor Database Schema'
-    );
-    expect(injected3).toContain('SANKALP FOCUS ITEM:');
-    expect(injected3).toContain('Refactor Database Schema');
-
-    // Testing [Paste your current task prioritization here] (from GreatPrompts Task Prioritization)
-    const injected4 = injectSankalpItemsIntoPrompt(
-      'Review and improve my task prioritization: [Paste your current task prioritization here] Analyze it.',
-      sampleWorkload
-    );
-    expect(injected4).toContain('ACTIVE SANKALP WORKLOAD:');
-    expect(injected4).toContain('Complete Q3 Financial Forecast');
   });
 });

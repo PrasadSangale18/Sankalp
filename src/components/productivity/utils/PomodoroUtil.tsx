@@ -358,7 +358,7 @@ export const PomodoroUtil: React.FC = () => {
             onClick={() => switchMode('focus', false)}
             className={`px-3.5 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
               mode === 'focus'
-                ? 'bg-blue-600 text-white shadow-xs'
+                ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -369,7 +369,7 @@ export const PomodoroUtil: React.FC = () => {
             onClick={() => switchMode('shortBreak', false)}
             className={`px-3.5 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
               mode === 'shortBreak'
-                ? 'bg-blue-600 text-white shadow-xs'
+                ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -380,7 +380,7 @@ export const PomodoroUtil: React.FC = () => {
             onClick={() => switchMode('longBreak', false)}
             className={`px-3.5 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
               mode === 'longBreak'
-                ? 'bg-blue-600 text-white shadow-xs'
+                ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -402,12 +402,12 @@ export const PomodoroUtil: React.FC = () => {
               strokeWidth="4"
               fill="transparent"
             />
-            {/* Blue Progress Ring */}
+            {/* Nature Green Progress Ring */}
             <circle
               cx="50"
               cy="50"
               r="44"
-              className="stroke-[#3B82F6] transition-all duration-300"
+              className="stroke-[#2E7D5B] dark:stroke-[#72C68B] transition-all duration-300"
               strokeWidth="4"
               strokeDasharray={276.46}
               strokeDashoffset={276.46 - (276.46 * progressPercent) / 100}
@@ -437,9 +437,9 @@ export const PomodoroUtil: React.FC = () => {
                 key={idx}
                 className={`w-2 h-2 rounded-full transition-all ${
                   isCompletedInCycle
-                    ? 'bg-[#3B82F6]'
+                    ? 'bg-[#2E7D5B] dark:bg-[#72C68B]'
                     : isCurrent
-                      ? 'border border-[#3B82F6] bg-transparent'
+                      ? 'border border-[#2E7D5B] dark:border-[#72C68B] bg-transparent'
                       : 'border border-[#414441] bg-transparent'
                 }`}
                 title={`Pomodoro ${idx + 1} of ${settings.perCycle}`}
@@ -490,7 +490,7 @@ export const PomodoroUtil: React.FC = () => {
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="p-3.5 rounded-xl bg-[#141A22] border border-[#414441] text-center space-y-1">
-            <span className="text-xl sm:text-2xl font-bold font-mono text-[#3B82F6] block">
+            <span className="text-xl sm:text-2xl font-bold font-mono text-[#2E7D5B] dark:text-[#72C68B] block">
               {stats.pomodoros}
             </span>
             <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block">
@@ -499,7 +499,7 @@ export const PomodoroUtil: React.FC = () => {
           </div>
 
           <div className="p-3.5 rounded-xl bg-[#141A22] border border-[#414441] text-center space-y-1">
-            <span className="text-xl sm:text-2xl font-bold font-mono text-[#3B82F6] block">
+            <span className="text-xl sm:text-2xl font-bold font-mono text-[#2E7D5B] dark:text-[#72C68B] block">
               {stats.focusMinutes}m
             </span>
             <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block">
@@ -508,7 +508,7 @@ export const PomodoroUtil: React.FC = () => {
           </div>
 
           <div className="p-3.5 rounded-xl bg-[#141A22] border border-[#414441] text-center space-y-1">
-            <span className="text-xl sm:text-2xl font-bold font-mono text-[#3B82F6] block">
+            <span className="text-xl sm:text-2xl font-bold font-mono text-[#2E7D5B] dark:text-[#72C68B] block">
               {stats.breakMinutes}m
             </span>
             <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block">
@@ -517,7 +517,7 @@ export const PomodoroUtil: React.FC = () => {
           </div>
 
           <div className="p-3.5 rounded-xl bg-[#141A22] border border-[#414441] text-center space-y-1">
-            <span className="text-xl sm:text-2xl font-bold font-mono text-[#3B82F6] block">
+            <span className="text-xl sm:text-2xl font-bold font-mono text-[#2E7D5B] dark:text-[#72C68B] block">
               {stats.fullCycles}
             </span>
             <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block">
@@ -656,7 +656,7 @@ export const PomodoroUtil: React.FC = () => {
               type="checkbox"
               checked={settings.autoStartBreaks}
               onChange={(e) => updateSettings({ autoStartBreaks: e.target.checked })}
-              className="rounded border-[#414441] bg-[#2a2b2a] text-blue-600 focus:ring-0 cursor-pointer"
+              className="rounded border-[#414441] bg-[#2a2b2a] text-[#2E7D5B] focus:ring-0 cursor-pointer accent-[#2E7D5B]"
             />
             <span>Auto-start breaks after focus sessions</span>
           </label>
@@ -666,7 +666,7 @@ export const PomodoroUtil: React.FC = () => {
               type="checkbox"
               checked={settings.autoStartFocus}
               onChange={(e) => updateSettings({ autoStartFocus: e.target.checked })}
-              className="rounded border-[#414441] bg-[#2a2b2a] text-blue-600 focus:ring-0 cursor-pointer"
+              className="rounded border-[#414441] bg-[#2a2b2a] text-[#2E7D5B] focus:ring-0 cursor-pointer accent-[#2E7D5B]"
             />
             <span>Auto-start focus after breaks</span>
           </label>
@@ -676,7 +676,7 @@ export const PomodoroUtil: React.FC = () => {
               type="checkbox"
               checked={settings.playSound}
               onChange={(e) => updateSettings({ playSound: e.target.checked })}
-              className="rounded border-[#414441] bg-[#2a2b2a] text-blue-600 focus:ring-0 cursor-pointer"
+              className="rounded border-[#414441] bg-[#2a2b2a] text-[#2E7D5B] focus:ring-0 cursor-pointer accent-[#2E7D5B]"
             />
             <span>Play sound when session ends</span>
           </label>
