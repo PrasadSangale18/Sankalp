@@ -965,7 +965,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
       consequence: 'Attention residue, lost context, subscription fatigue, and broken focus loops.',
       sankalpSolution: 'Single-Pane 6-Tier Architecture: Consolidates planning, focus, habit compounding, and knowledge into one unified browser workspace with 17 integrated offline utilities.',
       scienceCitation: 'Gloria Mark (UC Irvine) on Attention Residue & Context-Switching Penalties',
-      accentColor: 'indigo'
+      accentColor: 'emerald'
     },
     {
       id: 'urgency-trap',
@@ -1055,13 +1055,13 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           1. HERO HEADER: PRAHARI MISSION-GRADE ARCHITECTURE BANNER
          ========================================================================= */}
       <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-indigo-500/10 via-purple-500/5 to-transparent rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-[#2E7D5B]/10 via-[#4CAF50]/5 to-transparent rounded-full blur-3xl pointer-events-none" />
         
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-3 max-w-3xl">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 flex items-center gap-1.5">
-                <ShieldCheck size={13} className="text-indigo-500" />
+              <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20 flex items-center gap-1.5">
+                <ShieldCheck size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
                 PRAHARI KERNEL SPECIFICATION • v2.4
               </span>
               <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center gap-1.5">
@@ -1090,7 +1090,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   onOpenCopilot('Analyze the Sankalp system architecture and explain how it solves context switching and urgency bias in my current workflow.');
                 }
               }}
-              className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md shadow-indigo-500/20 active:scale-95"
+              className="px-4 py-2.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md shadow-[#2E7D5B]/20 active:scale-95"
             >
               <Sparkles size={14} />
               <span>Ask Prahari Copilot</span>
@@ -1102,7 +1102,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 onClick={() => onNavigateSection('utils')}
                 className="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-[#090d16] hover:bg-slate-200 dark:hover:bg-[#2a2b2a] text-slate-700 dark:text-slate-300 font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer border border-slate-200 dark:border-white/[0.08]"
               >
-                <Layers size={14} className="text-indigo-400" />
+                <Layers size={14} className="text-[#2E7D5B] dark:text-[#72C68B]" />
                 <span>Open Productivity Hub (17 Tools)</span>
               </button>
             )}
@@ -1121,7 +1121,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           <div>
             <span className="text-slate-400 block text-[10px] uppercase">Storage Engine</span>
             <span className="text-slate-900 dark:text-white font-bold flex items-center gap-1.5 mt-0.5">
-              <Database size={12} className="text-indigo-400" />
+              <Database size={12} className="text-[#2E7D5B] dark:text-[#72C68B]" />
               Dexie.js IndexedDB
             </span>
           </div>
@@ -1163,7 +1163,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
               onClick={() => setActiveTab(tab.id as any)}
               className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
                 isActive
-                  ? 'bg-indigo-600 text-white shadow-xs'
+                  ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs'
                   : 'bg-white dark:bg-[#111827] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-white/[0.08]'
               }`}
             >
@@ -1182,7 +1182,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {/* Mission Pillar 1 */}
             <div className="p-6 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center border border-indigo-500/20">
+              <div className="w-10 h-10 rounded-xl bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] flex items-center justify-center border border-[#2E7D5B]/20">
                 <Target size={20} />
               </div>
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
@@ -1208,7 +1208,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
 
             {/* Mission Pillar 3 */}
             <div className="p-6 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-500 dark:text-indigo-400 flex items-center justify-center border border-indigo-500/20">
+              <div className="w-10 h-10 rounded-xl bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] flex items-center justify-center border border-[#2E7D5B]/20">
                 <Cpu size={20} />
               </div>
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
@@ -1226,7 +1226,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
               <div>
                 <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                   <span>How Sankalp Transformed Industry Literature Into Software</span>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-500/10 text-indigo-400">Verified Research</span>
+                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B]">Verified Research</span>
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                   Direct translation of research papers from ProofHub, HBS, Upwork, and cognitive science into production algorithms.
@@ -1236,7 +1236,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveTab('articles')}
-                  className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                  className="px-3 py-1.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
                 >
                   <BookOpen size={13} />
                   <span>Explore A–Z Articles Archive ({RESEARCH_ARTICLES.length})</span>
@@ -1260,7 +1260,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                     <span className="text-[10px] font-mono font-bold uppercase text-slate-400">
                       Issue {p.number}
                     </span>
-                    <span className="text-[10px] font-mono text-indigo-400 font-bold truncate max-w-[200px]">
+                    <span className="text-[10px] font-mono text-[#2E7D5B] dark:text-[#72C68B] font-bold truncate max-w-[200px]">
                       {p.scienceCitation.split('(')[0]}
                     </span>
                   </div>
@@ -1296,7 +1296,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                     {item.title}
                   </h3>
                 </div>
-                <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 self-start sm:self-auto">
+                <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20 self-start sm:self-auto">
                   Grounding: {item.scienceCitation}
                 </span>
               </div>
@@ -1342,13 +1342,13 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1 max-w-3xl">
                 <div className="flex items-center gap-2">
-                  <div className="p-2 rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                  <div className="p-2 rounded-xl bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20">
                     <BookOpen size={20} />
                   </div>
                   <div>
                     <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
                       <span>Empirical Literature & Articles Archive</span>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20">
                         A–Z DIRECTORY
                       </span>
                     </h2>
@@ -1367,7 +1367,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 </div>
                 <div className="px-3 py-2 rounded-2xl bg-white dark:bg-[#111827] border dark:border-white/[0.08] text-center">
                   <span className="text-[10px] font-mono text-slate-400 uppercase block">Frameworks</span>
-                  <span className="text-base font-bold text-indigo-400 font-mono">17</span>
+                  <span className="text-base font-bold text-[#2E7D5B] dark:text-[#72C68B] font-mono">17</span>
                 </div>
                 <div className="px-3 py-2 rounded-2xl bg-white dark:bg-[#111827] border dark:border-white/[0.08] text-center">
                   <span className="text-[10px] font-mono text-slate-400 uppercase block">Implementation</span>
@@ -1386,7 +1386,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   value={articleSearch}
                   onChange={(e) => setArticleSearch(e.target.value)}
                   placeholder="Search articles by title, author, keyword, or framework..."
-                  className="w-full bg-slate-50 dark:bg-[#090d16] border border-slate-200 dark:border-white/[0.08] rounded-xl pl-9 pr-3.5 py-2 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors"
+                  className="w-full bg-slate-50 dark:bg-[#090d16] border border-slate-200 dark:border-white/[0.08] rounded-xl pl-9 pr-3.5 py-2 text-xs text-slate-900 dark:text-slate-100 placeholder-slate-500 focus:outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A] transition-colors"
                 />
               </div>
 
@@ -1405,7 +1405,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                     onClick={() => setArticleCategory(cat.id)}
                     className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap ${
                       articleCategory === cat.id
-                        ? 'bg-indigo-600 text-white'
+                        ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white'
                         : 'bg-slate-100 dark:bg-[#090d16] border border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-400 hover:text-white'
                     }`}
                   >
@@ -1423,7 +1423,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 onClick={() => setSelectedLetter('all')}
                 className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold cursor-pointer transition-colors ${
                   selectedLetter === 'all'
-                    ? 'bg-indigo-600 text-white'
+                    ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white'
                     : 'bg-white dark:bg-[#111827] text-slate-400 border dark:border-white/[0.08] hover:text-white'
                 }`}
               >
@@ -1436,7 +1436,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   onClick={() => setSelectedLetter(letter)}
                   className={`w-6 h-6 rounded flex items-center justify-center text-[10px] font-mono font-bold cursor-pointer transition-colors ${
                     selectedLetter === letter
-                      ? 'bg-indigo-600 text-white'
+                      ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white'
                       : 'bg-white dark:bg-[#111827] text-slate-400 border dark:border-white/[0.08] hover:text-white'
                   }`}
                 >
@@ -1456,19 +1456,19 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
               filteredArticles.map(article => (
                 <div
                   key={article.id}
-                  className="p-6 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm space-y-4 hover:border-indigo-500/40 transition-colors"
+                  className="p-6 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm space-y-4 hover:border-[#2E7D5B]/40 dark:hover:border-[#39845A]/40 transition-colors"
                 >
                   {/* Article Header */}
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                     <div className="space-y-1.5 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="w-6 h-6 rounded-lg bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 flex items-center justify-center text-xs font-mono font-bold">
+                        <span className="w-6 h-6 rounded-lg bg-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/30 flex items-center justify-center text-xs font-mono font-bold">
                           {article.indexLetter}
                         </span>
                         <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-white dark:bg-[#111827] text-slate-300 border dark:border-white/[0.08]">
                           {article.publication} • {article.date}
                         </span>
-                        <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20">
                           {article.category}
                         </span>
                       </div>
@@ -1486,7 +1486,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                     <button
                       type="button"
                       onClick={() => handleLaunchTool(article.sankalpToolId)}
-                      className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center gap-2 transition-colors cursor-pointer shrink-0 shadow-xs self-start sm:self-auto"
+                      className="px-3.5 py-2 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-xs flex items-center gap-2 transition-colors cursor-pointer shrink-0 shadow-xs self-start sm:self-auto"
                       title={`Launch ${article.sankalpToolName} in Productivity Hub`}
                     >
                       <Sparkles size={13} />
@@ -1509,7 +1509,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {/* Core Frameworks */}
                     <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#090d16] border border-slate-200/80 dark:border-white/[0.06] space-y-2">
-                      <span className="text-[10px] font-mono font-bold text-indigo-400 uppercase tracking-wider block">
+                      <span className="text-[10px] font-mono font-bold text-[#2E7D5B] dark:text-[#72C68B] uppercase tracking-wider block">
                         Scientific Frameworks Extracted:
                       </span>
                       <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300 font-medium">

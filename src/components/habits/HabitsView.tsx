@@ -302,12 +302,12 @@ export const HabitsView: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-500/10 px-2.5 py-0.5 rounded-full border border-indigo-200 dark:border-indigo-500/20">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#2E7D5B] dark:text-[#72C68B] bg-[#EAF2E8] dark:bg-[#243528] px-2.5 py-0.5 rounded-full border border-[#A3B89B]/50 dark:border-[#39845A]/30">
               Identity-Based Habit Engine
             </span>
           </div>
           <h1 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight mt-1.5 flex items-center gap-2">
-            <Flame className="w-6 h-6 text-indigo-500 fill-indigo-500/20" />
+            <Flame className="w-6 h-6 text-[#2E7D5B] fill-[#2E7D5B]/20 dark:text-[#72C68B] dark:fill-[#72C68B]/20" />
             Habits & Routines
           </h1>
           <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
@@ -319,17 +319,17 @@ export const HabitsView: React.FC = () => {
           <button
             type="button"
             onClick={handleAdoptStarterRoutine}
-            className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-[#151d2e] hover:bg-slate-200 dark:hover:bg-[#1E2736] text-slate-700 dark:text-slate-300 border border-slate-300/80 dark:border-slate-700 font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+            className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-[#202A21] hover:bg-slate-200 dark:hover:bg-[#243528] text-slate-700 dark:text-slate-300 border border-slate-300/80 dark:border-[#303B30] font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
             title="Install 5 recommended atomic habits across all life pillars"
           >
-            <Sparkles className="w-3.5 h-3.5 text-indigo-500" />
+            <Sparkles className="w-3.5 h-3.5 text-[#2E7D5B] dark:text-[#72C68B]" />
             Adopt Starter Stack
           </button>
 
           <button
             type="button"
             onClick={() => setShowAddModal(true)}
-            className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-blue-600 hover:from-indigo-600 hover:to-blue-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-md shadow-indigo-500/20 transition-all cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-xs flex items-center gap-1.5 shadow-md shadow-[#2E7D5B]/20 transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             New Habit
@@ -338,7 +338,7 @@ export const HabitsView: React.FC = () => {
       </div>
 
       {/* Daily Momentum & Progress Card */}
-      <div className="p-5 rounded-2xl bg-white dark:bg-[#161B22] border border-slate-200 dark:border-white/[0.08] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-5">
+      <div className="p-5 rounded-2xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-5">
         <div className="flex-1 space-y-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -357,7 +357,7 @@ export const HabitsView: React.FC = () => {
           {/* Progress Bar */}
           <div className="h-2.5 w-full bg-slate-100 dark:bg-white/[0.06] rounded-full overflow-hidden">
             <div 
-              className="h-full bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-500 transition-all duration-500 rounded-full"
+              className="h-full bg-gradient-to-r from-[#2E7D5B] via-[#4CAF50] to-[#72C68B] transition-all duration-500 rounded-full"
               style={{ width: `${completionPercent}%` }}
             />
           </div>
@@ -369,10 +369,10 @@ export const HabitsView: React.FC = () => {
 
         <div className="flex items-center gap-2.5 shrink-0 self-end md:self-auto">
           {/* Flame streak */}
-          <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400">
+          <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#EAF2E8] dark:bg-[#243528] border border-[#A3B89B]/50 dark:border-[#39845A]/30 text-[#2E7D5B] dark:text-[#72C68B]">
             <Flame className="w-5 h-5 fill-current" />
             <div>
-              <span className="text-[10px] font-mono block uppercase font-bold text-indigo-600/70 dark:text-indigo-400/70">Top Streak</span>
+              <span className="text-[10px] font-mono block uppercase font-bold text-[#2E7D5B]/70 dark:text-[#72C68B]/70">Top Streak</span>
               <span className="text-base font-black font-mono leading-none">{maxStreak}d</span>
             </div>
           </div>
@@ -462,7 +462,7 @@ export const HabitsView: React.FC = () => {
       {/* Habits List or Empty Showcase */}
       {habits.length === 0 ? (
         <div className="p-8 sm:p-12 rounded-3xl bg-white dark:bg-[#161B22] border border-slate-200 dark:border-white/[0.08] flex flex-col items-center justify-center text-center gap-5 shadow-xs">
-          <div className="w-14 h-14 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center shadow-inner">
+          <div className="w-14 h-14 rounded-2xl bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] flex items-center justify-center shadow-inner">
             <Flame className="w-7 h-7 fill-current" />
           </div>
 
@@ -510,7 +510,7 @@ export const HabitsView: React.FC = () => {
             <button
               type="button"
               onClick={handleAdoptStarterRoutine}
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-blue-600 hover:from-indigo-600 hover:to-blue-700 text-white font-bold text-xs flex items-center gap-2 shadow-md shadow-indigo-500/25 transition-all cursor-pointer"
+              className="px-5 py-2.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-xs flex items-center gap-2 shadow-md shadow-[#2E7D5B]/25 transition-all cursor-pointer"
             >
               <Sparkles className="w-4 h-4" />
               Adopt 5-Pillar Routine Stack
@@ -619,7 +619,7 @@ export const HabitsView: React.FC = () => {
                     </button>
 
                     {/* Streak pill */}
-                    <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 font-mono text-xs font-bold">
+                    <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#EAF2E8] dark:bg-[#243528] border border-[#A3B89B]/50 dark:border-[#39845A]/30 text-[#2E7D5B] dark:text-[#72C68B] font-mono text-xs font-bold">
                       <Flame className="w-4 h-4 fill-current" />
                       <span>{habit.habitStreak || 0}d</span>
                     </div>
@@ -662,7 +662,7 @@ export const HabitsView: React.FC = () => {
                               : done
                               ? 'bg-emerald-500 text-white border-emerald-400 font-bold shadow-xs'
                               : day.isToday
-                              ? 'bg-slate-50 dark:bg-white/[0.06] border-indigo-500/80 text-indigo-600 dark:text-indigo-400 font-bold'
+                              ? 'bg-slate-50 dark:bg-white/[0.06] border-[#2E7D5B]/80 text-[#2E7D5B] dark:text-[#72C68B] font-bold'
                               : 'bg-slate-50/70 dark:bg-white/[0.02] border-slate-200 dark:border-white/[0.06] text-slate-400 hover:bg-slate-100 dark:hover:bg-white/[0.05]'
                           }`}
                           title={`${day.dateStr}: ${done ? (isElastic ? 'Saved via 2-min minimum' : 'Completed') : 'Not completed'}`}
@@ -681,7 +681,7 @@ export const HabitsView: React.FC = () => {
                                 <Check className="w-3 h-3 stroke-[3]" />
                               )
                             ) : (
-                              <div className={`w-1.5 h-1.5 rounded-full ${day.isToday ? 'bg-indigo-500' : 'bg-slate-300 dark:bg-slate-700'}`} />
+                              <div className={`w-1.5 h-1.5 rounded-full ${day.isToday ? 'bg-[#2E7D5B] dark:bg-[#4CAF50]' : 'bg-slate-300 dark:bg-slate-700'}`} />
                             )}
                           </div>
                         </button>
@@ -724,7 +724,7 @@ export const HabitsView: React.FC = () => {
                                 : done
                                 ? 'bg-emerald-500 hover:bg-emerald-400 shadow-xs'
                                 : isToday
-                                ? 'bg-slate-200 dark:bg-white/[0.15] border border-indigo-500 hover:bg-slate-300'
+                                ? 'bg-slate-200 dark:bg-white/[0.15] border border-[#2E7D5B] hover:bg-slate-300'
                                 : 'bg-slate-100 dark:bg-white/[0.04] hover:bg-slate-200 dark:hover:bg-white/[0.1]'
                             }`}
                             title={`${dStr}: ${done ? (isElastic ? `Saved with 2-min minimum (${habit.elasticMinimum || 'baseline'})` : 'Completed') : 'Missed'}`}
@@ -746,7 +746,7 @@ export const HabitsView: React.FC = () => {
           <div className="relative w-full max-w-md bg-white dark:bg-[#161B22] border border-slate-200 dark:border-white/[0.12] rounded-3xl p-6 shadow-2xl flex flex-col gap-4 text-slate-900 dark:text-white animate-fade-in">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-white/[0.08] pb-3">
               <h3 className="text-base font-bold flex items-center gap-2">
-                <Flame className="w-5 h-5 text-indigo-500" />
+                <Flame className="w-5 h-5 text-[#2E7D5B] dark:text-[#72C68B]" />
                 New Atomic Habit
               </h3>
               <button 
@@ -768,7 +768,7 @@ export const HabitsView: React.FC = () => {
                   value={newTitle}
                   onChange={e => setNewTitle(e.target.value)}
                   placeholder="e.g. 20-Minute Core Workout"
-                  className="w-full bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.1] rounded-xl px-3.5 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500 mt-1"
+                  className="w-full bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.1] rounded-xl px-3.5 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A] mt-1"
                   required
                 />
               </div>
@@ -783,7 +783,7 @@ export const HabitsView: React.FC = () => {
                   value={newAnchor}
                   onChange={e => setNewAnchor(e.target.value)}
                   placeholder="e.g. After I pour morning coffee..."
-                  className="w-full bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.1] rounded-xl px-3.5 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500 mt-1"
+                  className="w-full bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.1] rounded-xl px-3.5 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A] mt-1"
                 />
               </div>
 
@@ -833,7 +833,7 @@ export const HabitsView: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-blue-600 hover:from-indigo-600 hover:to-blue-700 text-xs font-bold text-white transition-all shadow-md shadow-indigo-500/25 cursor-pointer"
+                  className="flex-1 py-2.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-xs font-bold text-white transition-all shadow-md shadow-[#2E7D5B]/25 cursor-pointer"
                 >
                   Create Habit
                 </button>

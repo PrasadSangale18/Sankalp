@@ -567,7 +567,7 @@ export const SmartOrganizer = () => {
                   title="Total Parsed" 
                   value={parsedBulkItems.length} 
                   icon={FileSpreadsheet} 
-                  colorScheme="blue" 
+                  colorScheme="green" 
                   subtitle="Atomized from input"
                 />
                 <MetricCard 

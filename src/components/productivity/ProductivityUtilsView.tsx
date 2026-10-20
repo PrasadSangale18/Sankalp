@@ -789,15 +789,15 @@ export const ProductivityUtilsView: React.FC<{
           {/* =========================================================================
               METHODS & RULES PLAYBOOK BANNER STRIP (12 Science-Backed Frameworks)
              ========================================================================= */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-indigo-500/15 via-blue-500/10 to-emerald-500/10 border border-indigo-500/20 dark:border-indigo-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+          <div className="p-4 sm:p-5 rounded-2xl bg-[#EAF2E8] dark:bg-[#202A21] border border-[#A3B89B]/40 dark:border-[#303B30] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-500 dark:text-indigo-400 flex items-center justify-center shrink-0 border border-indigo-500/30">
+              <div className="w-10 h-10 rounded-xl bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B] flex items-center justify-center shrink-0 border border-[#2E7D5B]/20">
                 <BookOpen size={20} />
               </div>
               <div>
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                   <span>Productivity Methods & Rules Playbook</span>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30">
+                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20">
                     {PRODUCTIVITY_METHODS.length} Frameworks
                   </span>
                 </h3>

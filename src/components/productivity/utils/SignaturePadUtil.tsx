@@ -483,7 +483,7 @@ export const SignaturePadUtil: React.FC = () => {
               step={0.5}
               value={thickness}
               onChange={(e) => setThickness(Number(e.target.value))}
-              className="flex-1 accent-blue-500 cursor-pointer h-1.5 rounded-lg bg-[#1E2530]"
+              className="flex-1 accent-[#2E7D5B] cursor-pointer h-1.5 rounded-lg bg-[#202A21]"
             />
             <span className="text-xs font-mono font-bold text-slate-300 w-8 text-right">
               {thickness.toFixed(1)}
@@ -500,7 +500,7 @@ export const SignaturePadUtil: React.FC = () => {
               step={0.05}
               value={smoothing}
               onChange={(e) => setSmoothing(Number(e.target.value))}
-              className="flex-1 accent-blue-500 cursor-pointer h-1.5 rounded-lg bg-[#1E2530]"
+              className="flex-1 accent-[#2E7D5B] cursor-pointer h-1.5 rounded-lg bg-[#202A21]"
             />
             <span className="text-xs font-mono font-bold text-slate-300 w-8 text-right">
               {smoothing.toFixed(2)}
@@ -587,7 +587,7 @@ export const SignaturePadUtil: React.FC = () => {
               type="checkbox"
               checked={trimEdges}
               onChange={(e) => setTrimEdges(e.target.checked)}
-              className="rounded border-[#414441] bg-[#2a2b2a] text-blue-600 focus:ring-0 cursor-pointer"
+              className="rounded border-[#303B30] bg-[#202A21] text-[#2E7D5B] focus:ring-[#2E7D5B]/30 cursor-pointer"
             />
             <span>Trim empty edges</span>
           </label>

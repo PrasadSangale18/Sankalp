@@ -33,20 +33,20 @@ export const SankalpLogo: React.FC<SankalpLogoProps> = ({
           >
             <defs>
               <linearGradient id="sankalpShieldGrad" x1="4" y1="3" x2="36" y2="38" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#6366F1" />
-                <stop offset="55%" stopColor="#4F46E5" />
-                <stop offset="100%" stopColor="#06B6D4" />
+                <stop offset="0%" stopColor="#2E7D5B" />
+                <stop offset="55%" stopColor="#205C43" />
+                <stop offset="100%" stopColor="#4CAF50" />
               </linearGradient>
               <linearGradient id="sankalpCoreGrad" x1="13.5" y1="13.5" x2="26.5" y2="29.5" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#818CF8" />
-                <stop offset="100%" stopColor="#3B82F6" />
+                <stop offset="0%" stopColor="#39845A" />
+                <stop offset="100%" stopColor="#2E7D5B" />
               </linearGradient>
               <linearGradient id="sankalpSpecular" x1="20" y1="3" x2="36" y2="18" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.8" />
                 <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
               </linearGradient>
               <filter id="sankalpShieldGlow" x="-20%" y="-20%" width="140%" height="140%">
-                <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" floodColor="#6366F1" floodOpacity="0.4" />
+                <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" floodColor="#2E7D5B" floodOpacity="0.4" />
               </filter>
             </defs>
 
@@ -74,10 +74,10 @@ export const SankalpLogo: React.FC<SankalpLogoProps> = ({
             />
 
             {/* Precision Focal Center Beacon (Laser-focus node) */}
-            <circle cx="20" cy="21" r="2.2" fill="#38BDF8" />
+            <circle cx="20" cy="21" r="2.2" fill="#4CAF50" />
 
             {/* Top Alignment Apex Marker */}
-            <path d="M 20 8.5 V 11.5" stroke="#38BDF8" strokeWidth="1.8" strokeLinecap="round" />
+            <path d="M 20 8.5 V 11.5" stroke="#4CAF50" strokeWidth="1.8" strokeLinecap="round" />
           </svg>
         </div>
       )}
@@ -92,7 +92,7 @@ export const SankalpLogo: React.FC<SankalpLogoProps> = ({
           </span>
           {variant === 'full' && showTagline && (
             <span 
-              className="font-mono text-[9px] tracking-[0.16em] text-indigo-600 dark:text-indigo-400 font-bold uppercase mt-0.5 leading-none"
+              className="font-mono text-[9px] tracking-[0.16em] text-[#2E7D5B] dark:text-[#72C68B] font-bold uppercase mt-0.5 leading-none"
             >
               AUTONOMOUS LIFE OS
             </span>

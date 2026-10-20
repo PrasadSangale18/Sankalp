@@ -311,7 +311,7 @@ export const KanbanBoardUtil: React.FC = () => {
   };
 
   return (
-    <div className={`w-full max-w-5xl mx-auto space-y-6 ${isFullscreen ? 'fixed inset-0 z-50 bg-[#141A22] p-6 overflow-y-auto max-w-none' : ''}`}>
+    <div className={`w-full max-w-5xl mx-auto space-y-6 ${isFullscreen ? 'fixed inset-0 z-50 bg-[#101510] p-6 overflow-y-auto max-w-none' : ''}`}>
       {/* Hidden file input for importing JSON */}
       <input
         ref={fileInputRef}
@@ -376,7 +376,7 @@ export const KanbanBoardUtil: React.FC = () => {
         <div className={`p-3 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono transition-colors ${
           moscowStats.isOverloaded 
             ? 'bg-rose-950/20 border-rose-500/40 text-rose-300' 
-            : 'bg-[#141A22] border-[#414441] text-slate-300'
+            : 'bg-[#181F19] border-[#303B30] text-slate-300'
         }`}>
           <div className="flex items-center gap-2">
             <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
@@ -463,12 +463,12 @@ export const KanbanBoardUtil: React.FC = () => {
               onDragOver={(e) => handleDragOver(e, col.id)}
               onDragLeave={handleDragLeave}
               onDrop={(e) => handleDrop(e, col.id)}
-              className={`rounded-xl border bg-[#141A22] p-3 flex flex-col min-h-[460px] transition-colors ${
-                isOver ? 'border-blue-500/80 bg-[#172230]' : 'border-[#414441]'
+              className={`rounded-xl border bg-[#181F19] p-3 flex flex-col min-h-[460px] transition-colors ${
+                isOver ? 'border-[#2E7D5B]/80 bg-[#243528]' : 'border-[#303B30]'
               }`}
             >
               {/* Column Header */}
-              <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#414441]">
+              <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#303B30]">
                 <div className="flex items-center gap-2">
                   <span className={`w-2 h-2 rounded-full ${col.dotColor}`} />
                   <h3 className="text-sm font-semibold text-slate-100">

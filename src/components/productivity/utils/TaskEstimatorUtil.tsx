@@ -335,8 +335,8 @@ export const TaskEstimatorUtil: React.FC = () => {
       <div className="space-y-3 pt-2">
         <h2 className="text-sm font-semibold text-slate-200">Estimate Summary</h2>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center">
-            <div className="text-2xl font-bold text-blue-400 font-mono">
+          <div className="p-4 rounded-xl bg-[#181F19] border border-[#303B30] text-center">
+            <div className="text-2xl font-bold text-[#72C68B] font-mono">
               {calculations.bestCase.toFixed(1)} {unitShort}
             </div>
             <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1">
@@ -344,8 +344,8 @@ export const TaskEstimatorUtil: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center">
-            <div className="text-2xl font-bold text-blue-400 font-mono">
+          <div className="p-4 rounded-xl bg-[#181F19] border border-[#303B30] text-center">
+            <div className="text-2xl font-bold text-[#72C68B] font-mono">
               {calculations.totalPert.toFixed(1)} {unitShort}
             </div>
             <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1">
@@ -353,8 +353,8 @@ export const TaskEstimatorUtil: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center">
-            <div className="text-2xl font-bold text-blue-400 font-mono">
+          <div className="p-4 rounded-xl bg-[#181F19] border border-[#303B30] text-center">
+            <div className="text-2xl font-bold text-[#72C68B] font-mono">
               {calculations.worstCase.toFixed(1)} {unitShort}
             </div>
             <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1">
@@ -362,8 +362,8 @@ export const TaskEstimatorUtil: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center">
-            <div className="text-2xl font-bold text-blue-400 font-mono">
+          <div className="p-4 rounded-xl bg-[#181F19] border border-[#303B30] text-center">
+            <div className="text-2xl font-bold text-[#72C68B] font-mono">
               {calculations.withBuffer20.toFixed(1)} {unitShort}
             </div>
             <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1">

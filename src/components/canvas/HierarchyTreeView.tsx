@@ -263,10 +263,10 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
                               </button>
                             ) : (
                               <div className="text-slate-400 shrink-0">
-                                {item.type === 'project' ? <Folder size={15} className="text-indigo-500 dark:text-indigo-400" /> :
+                                {item.type === 'project' ? <Folder size={15} className="text-[#2E7D5B] dark:text-[#72C68B]" /> :
                                  item.type === 'goal' ? <Target size={15} className="text-purple-500 dark:text-purple-400" /> :
-                                 item.type === 'idea' ? <Sparkles size={15} className="text-cyan-500 dark:text-cyan-400" /> :
-                                 <FileText size={15} className="text-blue-500 dark:text-blue-400" />}
+                                 item.type === 'idea' ? <Sparkles size={15} className="text-[#4CAF50] dark:text-[#72C68B]" /> :
+                                 <FileText size={15} className="text-[#2E7D5B] dark:text-[#72C68B]" />}
                               </div>
                             )}
 
@@ -282,7 +282,7 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
                             {item.priority && item.priority !== 'normal' && (
                               <span className={`px-1.5 py-0.5 rounded text-[9.5px] font-bold uppercase tracking-wider font-mono ${
                                 item.priority === 'critical' ? 'bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/30' :
-                                item.priority === 'high' ? 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30' :
+                                item.priority === 'high' ? 'bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/30' :
                                 'bg-slate-200 dark:bg-slate-500/15 text-slate-600 dark:text-slate-400'
                               }`}>
                                 {item.priority}

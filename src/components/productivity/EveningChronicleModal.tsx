@@ -242,7 +242,7 @@ export const EveningChronicleModal: React.FC<EveningChronicleModalProps> = ({
           </div>
           <div className="p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/[0.06] flex flex-col gap-1">
             <span className="text-[10px] font-mono text-slate-500 uppercase">Top Dimension</span>
-            <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider flex items-center gap-1.5">
+            <span className="text-xs font-bold text-[#2E7D5B] dark:text-[#72C68B] uppercase tracking-wider flex items-center gap-1.5">
               <Layers className="w-3.5 h-3.5" /> {dominantPillar}
             </span>
           </div>
@@ -252,7 +252,7 @@ export const EveningChronicleModal: React.FC<EveningChronicleModalProps> = ({
         <div className="flex flex-col gap-2 relative z-10">
           <label className="text-xs font-mono text-slate-500 dark:text-slate-400 flex items-center justify-between">
             <span className="flex items-center gap-1.5 text-slate-900 dark:text-white font-bold">
-              <Sparkles className="w-3.5 h-3.5 text-indigo-500 dark:text-indigo-400" /> Synthesized Chronicle
+              <Sparkles className="w-3.5 h-3.5 text-[#2E7D5B] dark:text-[#72C68B]" /> Synthesized Chronicle
             </span>
             <span className="text-[11px] text-slate-400 dark:text-slate-500">You can edit or annotate before saving</span>
           </label>
@@ -260,7 +260,7 @@ export const EveningChronicleModal: React.FC<EveningChronicleModalProps> = ({
             value={chronicleText}
             onChange={e => setChronicleText(e.target.value)}
             rows={8}
-            className="w-full bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/[0.08] focus:border-indigo-500/50 rounded-2xl p-4 text-xs sm:text-sm text-slate-900 dark:text-slate-200 leading-relaxed outline-none resize-none font-sans transition-all"
+            className="w-full bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/[0.08] focus:border-[#2E7D5B] rounded-2xl p-4 text-xs sm:text-sm text-slate-900 dark:text-slate-200 leading-relaxed outline-none resize-none font-sans transition-all"
             placeholder="Synthesizing daily chronicle..."
           />
         </div>
@@ -285,7 +285,7 @@ export const EveningChronicleModal: React.FC<EveningChronicleModalProps> = ({
             <button
               onClick={handleSaveToJournal}
               disabled={savedToJournal}
-              className="px-5 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-xs shadow-lg shadow-blue-500/20 hover:opacity-95 transition-all flex items-center gap-2"
+              className="px-5 py-2 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-xs shadow-lg shadow-[#2E7D5B]/20 transition-all flex items-center gap-2"
             >
               {savedToJournal ? <Check className="w-3.5 h-3.5" /> : <Send className="w-3.5 h-3.5" />}
               <span>{savedToJournal ? 'Saved to Life Journal!' : 'Commit to Life Journal'}</span>

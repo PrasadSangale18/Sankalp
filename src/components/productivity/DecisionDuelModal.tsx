@@ -233,14 +233,14 @@ export const DecisionDuelModal: React.FC<DecisionDuelModalProps> = ({
                     Key: [ 2 ] or [ → ]
                   </span>
                   {currentRight.pillar && (
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#2E7D5B] dark:text-[#72C68B]">
                       {currentRight.pillar}
                     </span>
                   )}
                 </div>
 
                 <div>
-                  <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug">
+                  <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white group-hover:text-[#2E7D5B] dark:group-hover:text-[#72C68B] transition-colors leading-snug">
                     {currentRight.title}
                   </h4>
                   {currentRight.body && (
@@ -264,12 +264,12 @@ export const DecisionDuelModal: React.FC<DecisionDuelModalProps> = ({
         ) : champion ? (
           /* Champion Showcase Podium */
           <div className="flex flex-col items-center text-center gap-5 py-4 relative z-10 animate-fade-in">
-            <div className="w-16 h-16 rounded-3xl bg-gradient-to-tr from-indigo-500 to-blue-500 text-white flex items-center justify-center shadow-xl shadow-indigo-500/30 animate-bounce">
+            <div className="w-16 h-16 rounded-3xl bg-[#2E7D5B] dark:bg-[#39845A] text-white flex items-center justify-center shadow-xl shadow-[#2E7D5B]/30 animate-bounce">
               <Trophy className="w-8 h-8" />
             </div>
 
             <div>
-              <span className="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest">
+              <span className="text-xs font-mono font-bold text-[#2E7D5B] dark:text-[#72C68B] uppercase tracking-widest">
                 Tournament Winner • True North
               </span>
               <h3 className="text-lg sm:text-2xl font-black text-slate-900 dark:text-white mt-1 max-w-lg leading-tight">
@@ -288,7 +288,7 @@ export const DecisionDuelModal: React.FC<DecisionDuelModalProps> = ({
                     onClose();
                     onStartFocus(champion);
                   }}
-                  className="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-500 to-blue-600 text-white font-bold text-sm shadow-xl shadow-indigo-500/30 hover:opacity-95 transition-all flex items-center gap-2 cursor-pointer"
+                  className="px-5 py-2.5 rounded-2xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-sm shadow-xl shadow-[#2E7D5B]/30 hover:opacity-95 transition-all flex items-center gap-2 cursor-pointer"
                 >
                   <Radio className="w-4 h-4" />
                   <span>Launch Deep Work Cockpit</span>

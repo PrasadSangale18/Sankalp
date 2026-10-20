@@ -1501,7 +1501,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                       <div className="flex items-center justify-between mb-2 pl-1.5">
                         <div className="flex items-center gap-1.5">
                           {node.type === 'task' ? (
-                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-indigo-500/15 text-indigo-500 dark:text-indigo-300 border border-indigo-500/30">
+                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/30">
                               <CheckSquare size={10} />
                               <span>Task</span>
                             </span>

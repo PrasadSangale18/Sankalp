@@ -318,10 +318,10 @@ export const TodayView = ({
                 setFlowTask(task);
                 setShowFlowCockpit(true);
               }}
-              className="px-2.5 py-1 rounded-lg text-xs font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 flex items-center gap-1.5 cursor-pointer"
+              className="px-2.5 py-1 rounded-lg text-xs font-semibold text-[#2E7D5B] dark:text-[#72C68B] bg-[#2E7D5B]/10 hover:bg-[#2E7D5B]/20 border border-[#2E7D5B]/30 flex items-center gap-1.5 cursor-pointer"
               title="Launch Flow Cockpit"
             >
-              <Radio size={11} className="text-indigo-600 dark:text-indigo-400" />
+              <Radio size={11} className="text-[#2E7D5B] dark:text-[#72C68B]" />
               <span>Flow</span>
             </button>
           )}
@@ -497,7 +497,7 @@ export const TodayView = ({
           <div className="flex items-start justify-between flex-wrap gap-2 mb-4">
             <div>
               <div className="flex items-center gap-2">
-                <BarChart2 size={16} className="text-indigo-600 dark:text-indigo-400" />
+                <BarChart2 size={16} className="text-[#2E7D5B] dark:text-[#72C68B]" />
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white font-mono">
                   PILLAR EXECUTION DENSITY
                 </h3>
@@ -644,11 +644,11 @@ export const TodayView = ({
       <div className="rounded-2xl p-5 bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.08] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] dark:shadow-none hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-all">
         <div className="flex items-center justify-between flex-wrap gap-2 mb-3">
           <div className="flex items-center gap-2">
-            <ShieldCheck size={16} className="text-indigo-500 dark:text-indigo-400" />
+            <ShieldCheck size={16} className="text-[#2E7D5B] dark:text-[#72C68B]" />
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white font-mono">
               TOP PRODUCTIVITY BOTTLENECKS
             </h3>
-            <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 font-mono">
+            <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20 font-mono">
               COGNITIVE FRICTION DEFECTS
             </span>
           </div>
@@ -657,7 +657,7 @@ export const TodayView = ({
             <button
               type="button"
               onClick={() => onNavigateSection('analytics')}
-              className="text-xs font-bold text-indigo-500 dark:text-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-300 flex items-center gap-1 cursor-pointer transition-colors"
+              className="text-xs font-bold text-[#2E7D5B] dark:text-[#72C68B] hover:text-[#205C43] dark:hover:text-[#4CAF50] flex items-center gap-1 cursor-pointer transition-colors"
             >
               <span>Productivity Analytics Deep Dive</span>
               <ArrowRight size={13} />
@@ -741,7 +741,7 @@ export const TodayView = ({
         <div className="flex items-center justify-between flex-wrap gap-3 pb-3 border-b border-slate-200 dark:border-white/[0.06]">
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2">
-              <Activity size={16} className="text-indigo-600 dark:text-indigo-400" />
+              <Activity size={16} className="text-[#2E7D5B] dark:text-[#72C68B]" />
               <h3 className="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white font-mono">
                 OPERATIONAL EXECUTION QUEUE
               </h3>
@@ -752,7 +752,7 @@ export const TodayView = ({
                 <button
                   type="button"
                   onClick={onGoToMatrix}
-                  className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer"
+                  className="hover:text-[#2E7D5B] dark:hover:text-[#72C68B] transition-colors cursor-pointer"
                 >
                   Matrix →
                 </button>
@@ -761,7 +761,7 @@ export const TodayView = ({
                 <button
                   type="button"
                   onClick={onGoToInbox}
-                  className="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors cursor-pointer"
+                  className="hover:text-[#2E7D5B] dark:hover:text-[#72C68B] transition-colors cursor-pointer"
                 >
                   Inbox →
                 </button>
@@ -774,7 +774,7 @@ export const TodayView = ({
               <button
                 type="button"
                 onClick={onAddTask}
-                className="px-2.5 py-1 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-xs font-bold transition-colors cursor-pointer mr-1"
+                className="px-2.5 py-1 rounded-lg bg-[#2E7D5B]/10 hover:bg-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] text-xs font-bold transition-colors cursor-pointer mr-1"
                 title="Open detailed task modal"
               >
                 + Modal
@@ -791,7 +791,7 @@ export const TodayView = ({
                 onClick={() => setActiveTab(tab.id as any)}
                 className={`px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
                   activeTab === tab.id
-                    ? 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/40'
+                    ? 'bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/40'
                     : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.04]'
                 }`}
               >
@@ -805,7 +805,7 @@ export const TodayView = ({
         <div className="p-3 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.05] space-y-2">
           <div className="flex items-center justify-between text-xs">
             <div className="flex items-center gap-1.5 font-medium text-slate-700 dark:text-slate-300">
-              <Clock size={13} className="text-indigo-600 dark:text-indigo-400" />
+              <Clock size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
               <span>Planned Focus Capacity</span>
               <span className="text-[11px] text-slate-400 font-mono">
                 ({focusStats.plannedHours}h / 6.0h target)
@@ -815,7 +815,7 @@ export const TodayView = ({
               focusStats.isOverloaded 
                 ? 'text-rose-500' 
                 : focusStats.percentLoaded > 80 
-                ? 'text-indigo-400' 
+                ? 'text-[#2E7D5B] dark:text-[#72C68B]' 
                 : 'text-emerald-500'
             }`}>
               {focusStats.percentLoaded}% allocated {focusStats.isOverloaded && '(Overloaded)'}
@@ -827,7 +827,7 @@ export const TodayView = ({
                 focusStats.isOverloaded 
                   ? 'bg-rose-500' 
                   : focusStats.percentLoaded > 80 
-                  ? 'bg-indigo-500' 
+                  ? 'bg-[#2E7D5B] dark:bg-[#39845A]' 
                   : 'bg-emerald-500'
               }`}
               style={{ width: `${Math.min(focusStats.percentLoaded, 100)}%` }}
@@ -842,12 +842,12 @@ export const TodayView = ({
             placeholder="Type task or deliverable and press Enter..."
             value={quickTaskTitle}
             onChange={(e) => setQuickTaskTitle(e.target.value)}
-            className="flex-1 p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white placeholder:text-slate-400 outline-none focus:border-indigo-500"
+            className="flex-1 p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white placeholder:text-slate-400 outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A]"
           />
           <button
             type="submit"
             disabled={!quickTaskTitle.trim()}
-            className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold disabled:opacity-40 cursor-pointer shadow-xs"
+            className="px-4 py-2.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white text-xs font-bold disabled:opacity-40 cursor-pointer shadow-xs"
           >
             Add Task
           </button>

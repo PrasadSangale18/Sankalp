@@ -159,9 +159,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
     >
       <div className="flex flex-col gap-4 w-full">
         {/* Executive Hero Greeting Banner — Architectural Curved Alcove */}
-        <div className="relative overflow-hidden arch-alcove cove-lighting p-5 sm:p-6 md:p-7 bg-white/90 dark:bg-[#161B22]/90 backdrop-blur-md border border-slate-200/80 dark:border-white/[0.08] flex flex-col md:flex-row md:items-center justify-between gap-5 group">
+        <div className="relative overflow-hidden arch-alcove cove-lighting p-5 sm:p-6 md:p-7 bg-white/90 dark:bg-[#181F19]/90 backdrop-blur-md border border-slate-200/80 dark:border-[#303B30] flex flex-col md:flex-row md:items-center justify-between gap-5 group">
           {/* Subtle Ambient Recessed Light Aura mimicking cove illumination */}
-          <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-blue-500/10 via-emerald-500/5 to-transparent rounded-full blur-3xl pointer-events-none -mr-16 -mt-16" />
+          <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-[#2E7D5B]/10 via-[#4CAF50]/5 to-transparent rounded-full blur-3xl pointer-events-none -mr-16 -mt-16" />
 
           <div className="relative z-10">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100/90 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 text-xs font-semibold mb-2.5 shadow-2xs">
@@ -205,7 +205,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             trend={stats.completionRate} 
             trendLabel="done"
             icon={CheckSquare} 
-            colorScheme="blue" 
+            colorScheme="green" 
             subtitle="Pending execution"
           />
           <MetricCard 
@@ -422,15 +422,15 @@ export const Dashboard: React.FC<DashboardProps> = ({
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
           <div className="w-full max-w-4xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] rounded-3xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150 max-h-[90vh] flex flex-col my-auto">
             {/* Header */}
-            <div className="p-5 sm:p-6 border-b border-slate-200 dark:border-[#414441] flex items-center justify-between gap-4 shrink-0 bg-slate-50/50 dark:bg-[#0a0a0a]/50">
+            <div className="p-5 sm:p-6 border-b border-slate-200 dark:border-[#303B30] flex items-center justify-between gap-4 shrink-0 bg-slate-50/50 dark:bg-[#101510]/50">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-2xl bg-[#2E7D5B]/10 border border-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] flex items-center justify-center shrink-0">
                   <BookOpen size={20} />
                 </div>
                 <div>
                   <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <span>Productivity Methods & Rules Playbook</span>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20">
                       {PRODUCTIVITY_METHODS.length} Science-Backed Frameworks
                     </span>
                   </h3>
@@ -442,7 +442,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <button
                 type="button"
                 onClick={() => setShowPlaybook(false)}
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-white p-2 rounded-xl bg-slate-100 dark:bg-[#191a19] border border-slate-200 dark:border-white/[0.08] cursor-pointer transition-colors shrink-0"
+                className="text-slate-400 hover:text-slate-600 dark:hover:text-white p-2 rounded-xl bg-slate-100 dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] cursor-pointer transition-colors shrink-0"
               >
                 <X size={16} />
               </button>
@@ -454,15 +454,15 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 {PRODUCTIVITY_METHODS.map((method, index) => (
                   <div
                     key={method.id}
-                    className="p-4 rounded-2xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200/80 dark:border-white/[0.06] hover:border-indigo-500/40 transition-all flex flex-col justify-between group"
+                    className="p-4 rounded-2xl bg-slate-50 dark:bg-[#202A21] border border-slate-200/80 dark:border-[#303B30] hover:border-[#2E7D5B]/60 transition-all flex flex-col justify-between group"
                   >
                     <div className="space-y-2">
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <span className="w-5 h-5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-[10px] font-mono font-bold flex items-center justify-center shrink-0">
+                          <span className="w-5 h-5 rounded-full bg-slate-200 dark:bg-[#181F19] text-slate-600 dark:text-[#A5B0A3] text-[10px] font-mono font-bold flex items-center justify-center shrink-0">
                             {index + 1}
                           </span>
-                          <h4 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-indigo-400 transition-colors">
+                          <h4 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-[#2E7D5B] dark:group-hover:text-[#72C68B] transition-colors">
                             {method.name}
                           </h4>
                         </div>
@@ -475,9 +475,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
                         {method.tagline}
                       </p>
 
-                      <div className="p-2.5 rounded-xl bg-white dark:bg-[#191a19] border border-slate-200/60 dark:border-white/[0.04] space-y-1">
+                      <div className="p-2.5 rounded-xl bg-white dark:bg-[#181F19] border border-slate-200/60 dark:border-[#303B30] space-y-1">
                         <div className="flex items-center gap-1.5 text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
-                          <Sparkles size={11} className="text-indigo-400" />
+                          <Sparkles size={11} className="text-[#2E7D5B] dark:text-[#72C68B]" />
                           <span>Origin: {method.origin}</span>
                         </div>
                         <p className="text-[11px] text-slate-700 dark:text-slate-300 font-mono italic leading-snug">
@@ -486,7 +486,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                       </div>
                     </div>
 
-                    <div className="pt-3 mt-3 border-t border-slate-200/60 dark:border-white/[0.04] flex items-center justify-between">
+                    <div className="pt-3 mt-3 border-t border-slate-200/60 dark:border-[#303B30] flex items-center justify-between">
                       <span className="text-[10px] text-slate-400 font-mono">
                         Rule #{index + 1}
                       </span>
@@ -500,7 +500,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                             window.location.href = `/productivity?util=${method.targetUtilId}`;
                           }
                         }}
-                        className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                        className="px-3 py-1.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
                       >
                         <span>Apply & Open {method.targetUtilName}</span>
                         <ChevronRight size={13} />

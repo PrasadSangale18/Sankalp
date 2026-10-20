@@ -139,15 +139,15 @@ export const WeeklyReview = () => {
                 onClick={() => setStep(s.num)}
                 className={`flex items-center gap-2 px-3 py-2.5 rounded-xl border transition-all cursor-pointer text-left shrink-0 min-w-[130px] sm:min-w-0 ${
                   isActive
-                    ? 'bg-slate-100 dark:bg-[#151d2e] border-indigo-500/40 text-slate-900 dark:text-white shadow-xs'
-                    : 'bg-white dark:bg-[#111827] border-slate-200/80 dark:border-white/[0.08] text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-slate-100 dark:bg-[#202A21] border-[#2E7D5B]/40 text-slate-900 dark:text-white shadow-xs'
+                    : 'bg-white dark:bg-[#181F19] border-slate-200/80 dark:border-[#303B30] text-slate-500 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 <div 
                   className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 font-mono ${
                     isActive 
-                      ? 'bg-gradient-to-r from-indigo-500 to-blue-600 text-white' 
-                      : (isCompleted ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-500')
+                      ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white' 
+                      : (isCompleted ? 'bg-[#39845A] dark:bg-[#72C68B] text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-500')
                   }`}
                 >
                   {isCompleted ? <Check size={11} strokeWidth={3} /> : s.num}
@@ -175,11 +175,11 @@ export const WeeklyReview = () => {
             {inboxItems.map(i => (
               <div 
                 key={i.id} 
-                className="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-white/[0.08] gap-3"
+                className="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-xl bg-white dark:bg-[#181F19] border border-slate-200/80 dark:border-[#303B30] gap-3"
               >
                 <div className="flex flex-col gap-1.5 flex-1 min-w-0">
                   <span className="text-sm font-semibold text-slate-900 dark:text-white break-words">{i.title}</span>
-                  <span className="self-start text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 font-mono">Needs Classification</span>
+                  <span className="self-start text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20 font-mono">Needs Classification</span>
                 </div>
 
                 {/* 1-Click Triage Controls */}
@@ -188,7 +188,7 @@ export const WeeklyReview = () => {
                   <select
                     value={i.pillar || ''}
                     onChange={e => updateItem(i.id, { pillar: (e.target.value as PillarId) || undefined })}
-                    className="flex-1 sm:w-36 h-9 px-2.5 py-1 text-xs rounded-xl border border-slate-200/80 dark:border-white/[0.08] bg-slate-50 dark:bg-[#151d2e] text-slate-800 dark:text-slate-200 font-medium cursor-pointer"
+                    className="flex-1 sm:w-36 h-9 px-2.5 py-1 text-xs rounded-xl border border-slate-200/80 dark:border-[#303B30] bg-slate-50 dark:bg-[#202A21] text-slate-800 dark:text-slate-200 font-medium cursor-pointer"
                   >
                     <option value="">Select Pillar...</option>
                     {PILLARS.map(p => (
@@ -200,7 +200,7 @@ export const WeeklyReview = () => {
                   <select
                     value={i.quadrant || ''}
                     onChange={e => updateItem(i.id, { quadrant: (e.target.value as QuadrantId) || undefined })}
-                    className="flex-1 sm:w-40 h-9 px-2.5 py-1 text-xs rounded-xl border border-slate-200/80 dark:border-white/[0.08] bg-slate-50 dark:bg-[#151d2e] text-slate-800 dark:text-slate-200 font-medium cursor-pointer"
+                    className="flex-1 sm:w-40 h-9 px-2.5 py-1 text-xs rounded-xl border border-slate-200/80 dark:border-[#303B30] bg-slate-50 dark:bg-[#202A21] text-slate-800 dark:text-slate-200 font-medium cursor-pointer"
                   >
                     <option value="">Assign Quadrant...</option>
                     {QUADRANTS.map(q => (
@@ -211,7 +211,7 @@ export const WeeklyReview = () => {
                   {/* Trash button */}
                   <button
                     onClick={() => trashItem(i.id)}
-                    className="w-9 h-9 rounded-xl border border-slate-200/80 dark:border-white/[0.08] bg-slate-50 dark:bg-[#151d2e] text-slate-400 hover:text-red-500 transition-colors flex items-center justify-center shrink-0 cursor-pointer"
+                    className="w-9 h-9 rounded-xl border border-slate-200/80 dark:border-[#303B30] bg-slate-50 dark:bg-[#202A21] text-slate-400 hover:text-red-500 transition-colors flex items-center justify-center shrink-0 cursor-pointer"
                     title="Move to Trash"
                   >
                     <Trash2 size={14} />
@@ -344,12 +344,12 @@ export const WeeklyReview = () => {
                   style={{ 
                     fontSize: 12, 
                     padding: "5px 12px", 
-                    color: t.isPriority ? "#6366f1" : "var(--text-secondary)",
-                    borderColor: t.isPriority ? "rgba(99,102,241,0.4)" : "transparent",
+                    color: t.isPriority ? "#2E7D5B" : "var(--text-secondary)",
+                    borderColor: t.isPriority ? "rgba(46,125,91,0.4)" : "transparent",
                     gap: 4
                   }}
                 >
-                  <Star size={12} fill={t.isPriority ? "#6366f1" : "none"} />
+                  <Star size={12} fill={t.isPriority ? "#2E7D5B" : "none"} />
                   <span>{t.isPriority ? 'Top Priority' : 'Select'}</span>
                 </button>
               </div>
@@ -481,8 +481,8 @@ export const WeeklyReview = () => {
             </div>
 
             <div style={{ padding: "14px 16px", borderRadius: 10, background: "rgba(255,255,255,0.02)", border: "1px solid var(--border-subtle)", display: "flex", flexDirection: "column", gap: 6 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 7, color: "#6366f1", fontSize: 13, fontWeight: 600 }}>
-                <Star size={15} fill="#6366f1" />
+              <div style={{ display: "flex", alignItems: "center", gap: 7, color: "#2E7D5B", fontSize: 13, fontWeight: 600 }}>
+                <Star size={15} fill="#2E7D5B" />
                 <span>Weekly Priorities ({priorityItems.length}/3)</span>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 4, marginTop: 4 }}>

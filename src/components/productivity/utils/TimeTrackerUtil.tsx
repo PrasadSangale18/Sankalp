@@ -431,8 +431,8 @@ export const TimeTrackerUtil: React.FC = () => {
       {/* 4 STAT METRIC CARDS */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {/* Entries Today */}
-        <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center flex flex-col justify-center min-h-[92px]">
-          <div className="text-2xl font-bold text-blue-500 font-sans tracking-tight">
+        <div className="p-4 rounded-xl bg-[#181F19] border border-[#303B30] text-center flex flex-col justify-center min-h-[92px]">
+          <div className="text-2xl font-bold text-[#2E7D5B] dark:text-[#72C68B] font-sans tracking-tight">
             {entriesToday}
           </div>
           <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1 select-none">
@@ -441,7 +441,7 @@ export const TimeTrackerUtil: React.FC = () => {
         </div>
 
         {/* Total Today */}
-        <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center flex flex-col justify-center min-h-[92px]">
+        <div className="p-4 rounded-xl bg-[#181F19] border border-[#303B30] text-center flex flex-col justify-center min-h-[92px]">
           <div className="text-2xl font-bold text-[#2E7D5B] dark:text-[#72C68B] font-sans tracking-tight">
             {formatDuration(totalTodaySeconds)}
           </div>
@@ -451,7 +451,7 @@ export const TimeTrackerUtil: React.FC = () => {
         </div>
 
         {/* Projects */}
-        <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center flex flex-col justify-center min-h-[92px]">
+        <div className="p-4 rounded-xl bg-[#181F19] border border-[#303B30] text-center flex flex-col justify-center min-h-[92px]">
           <div className="text-2xl font-bold text-[#2E7D5B] dark:text-[#72C68B] font-sans tracking-tight">
             {projectsCount}
           </div>
@@ -461,7 +461,7 @@ export const TimeTrackerUtil: React.FC = () => {
         </div>
 
         {/* Longest Entry */}
-        <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center flex flex-col justify-center min-h-[92px]">
+        <div className="p-4 rounded-xl bg-[#181F19] border border-[#303B30] text-center flex flex-col justify-center min-h-[92px]">
           <div className="text-2xl font-bold text-[#2E7D5B] dark:text-[#72C68B] font-sans tracking-tight">
             {formatDuration(longestEntrySeconds)}
           </div>

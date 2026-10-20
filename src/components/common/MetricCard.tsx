@@ -22,15 +22,15 @@ const COLOR_CLASSES: Record<MetricCardProps['colorScheme'], { iconBadge: string;
     glow: 'bg-[radial-gradient(ellipse_at_top_right,rgba(244,63,94,0.14),transparent_70%)]'
   },
   amber: {
-    iconBadge: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/25 shadow-[0_0_15px_rgba(99,102,241,0.15)]',
-    glow: 'bg-[radial-gradient(ellipse_at_top_right,rgba(99,102,241,0.14),transparent_70%)]'
+    iconBadge: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/25 shadow-[0_0_15px_rgba(245,158,11,0.15)]',
+    glow: 'bg-[radial-gradient(ellipse_at_top_right,rgba(245,158,11,0.14),transparent_70%)]'
   },
   green: {
-    iconBadge: 'bg-[#39845A]/10 text-[#2E7D5B] dark:text-[#4CAF50] border-[#39845A]/25 shadow-[0_0_15px_rgba(57,132,90,0.15)]',
-    glow: 'bg-[radial-gradient(ellipse_at_top_right,rgba(57,132,90,0.14),transparent_70%)]'
+    iconBadge: 'bg-[#EAF2E8] dark:bg-[#243528] text-[#2E7D5B] dark:text-[#72C68B] border-[#A3B89B]/30 dark:border-[#39845A]/30 shadow-[0_0_15px_rgba(46,125,91,0.15)]',
+    glow: 'bg-[radial-gradient(ellipse_at_top_right,rgba(46,125,91,0.14),transparent_70%)]'
   },
   blue: {
-    iconBadge: 'bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border-[#2E7D5B]/25 shadow-[0_0_15px_rgba(46,125,91,0.15)]',
+    iconBadge: 'bg-[#EAF2E8] dark:bg-[#243528] text-[#2E7D5B] dark:text-[#72C68B] border-[#A3B89B]/30 dark:border-[#39845A]/30 shadow-[0_0_15px_rgba(46,125,91,0.15)]',
     glow: 'bg-[radial-gradient(ellipse_at_top_right,rgba(46,125,91,0.14),transparent_70%)]'
   },
   purple: {
@@ -61,7 +61,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
   return (
     <Component
       onClick={onClick}
-      className={`group relative flex flex-col justify-between p-5 sm:p-6 arch-alcove cove-lighting rounded-[26px] sm:rounded-[30px] text-left transition-all duration-300 outline-none overflow-hidden bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.08] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.25)] hover:shadow-[0_14px_40px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_14px_40px_rgba(0,0,0,0.4)] hover:-translate-y-0.5 cursor-pointer ${className}`}
+      className={`group relative flex flex-col justify-between p-5 sm:p-6 arch-alcove cove-lighting rounded-[26px] sm:rounded-[30px] text-left transition-all duration-300 outline-none overflow-hidden bg-white dark:bg-[#181F19] border border-slate-200/80 dark:border-[#303B30] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.25)] hover:shadow-[0_14px_40px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_14px_40px_rgba(0,0,0,0.4)] hover:-translate-y-0.5 cursor-pointer ${className}`}
       style={style}
     >
       {/* Top Specular Micro-Highlight Line */}

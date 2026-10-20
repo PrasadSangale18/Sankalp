@@ -32,9 +32,9 @@ export const QUADRANTS = [
 export const NOTE_COLORS = [
   { id: "default", bg: "rgba(255,255,255,0.03)", border: "rgba(255,255,255,0.08)", label: "Default" },
   { id: "green",   bg: "rgba(57,132,90,0.08)",  border: "rgba(57,132,90,0.25)",  label: "Sage / Forest" },
-  { id: "blue",    bg: "rgba(57,120,246,0.08)",  border: "rgba(57,120,246,0.25)",  label: "Blue Accent" },
-  { id: "purple",  bg: "rgba(181,123,255,0.08)", border: "rgba(181,123,255,0.25)", label: "Amethyst" },
-  { id: "yellow",  bg: "rgba(99,102,241,0.08)",  border: "rgba(99,102,241,0.25)",  label: "Indigo"   },
+  { id: "blue",    bg: "rgba(46,125,91,0.08)",   border: "rgba(46,125,91,0.25)",   label: "Forest Green" },
+  { id: "purple",  bg: "rgba(163,184,155,0.12)", border: "rgba(163,184,155,0.3)", label: "Sage" },
+  { id: "yellow",  bg: "rgba(76,175,80,0.08)",   border: "rgba(76,175,80,0.25)",   label: "Fresh Green" },
   { id: "red",     bg: "rgba(255,77,126,0.08)",  border: "rgba(255,77,126,0.25)",  label: "Rose"    },
 ] as const;
 
@@ -57,17 +57,17 @@ export const TYPOGRAPHY = {
 } as const;
 
 export const MINE_SHAFT = {
-  50: '#f8fafc',
-  100: '#f1f5f9',
-  200: '#e2e8f0',
-  300: '#cbd5e1',
-  400: '#94a3b8',
-  500: '#64748b',
-  600: '#475569',
-  700: '#334155',
-  800: '#1e293b',
-  900: '#0f172a',
-  950: '#020617',
+  50: '#F7F9F6',
+  100: '#EAF2E8',
+  200: '#DCE5D8',
+  300: '#A3B89B',
+  400: '#667166',
+  500: '#2E7D5B',
+  600: '#205C43',
+  700: '#202820',
+  800: '#181F19',
+  900: '#101510',
+  950: '#0A0E0A',
 } as const;
 
 export const PRIMARY_COLOR = MINE_SHAFT;
@@ -91,6 +91,25 @@ export const THEME = {
     accentHover: DEEP_FOREST_GREEN,
     accentBg: '#EAF2E8',
     accentBorder: '#A3B89B',
+  },
+  dark: {
+    bgBase: '#101510',
+    bgSurface: '#181F19',
+    bgSurfaceElevated: '#202A21',
+    bgSurfaceHover: '#243528',
+    borderSubtle: '#243024',
+    borderDefault: '#303B30',
+    borderStrong: '#425242',
+    borderFocus: SUCCESS_GREEN,
+    textPrimary: '#F1F5EF',
+    textSecondary: '#A5B0A3',
+    textTertiary: '#7D8B7B',
+    textMuted: '#586557',
+    accentPrimary: SUCCESS_GREEN,
+    accentHover: FRESH_GREEN,
+    accentBg: '#243528',
+    accentBorder: '#3A5540',
+    progress: SUCCESS_GREEN_DARK,
   }
 } as const;
 

@@ -183,7 +183,7 @@ export const ResistanceBusterModal: React.FC<ResistanceBusterModalProps> = ({
             <div className="flex items-center gap-3 pt-2">
               <button
                 onClick={() => handleApplyMicroStarter(proposal.starter)}
-                className="flex-1 py-3 rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(6,182,212,0.3)] transition-all cursor-pointer"
+                className="flex-1 py-3 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(46,125,91,0.3)] transition-all cursor-pointer"
               >
                 <Zap className="w-4 h-4 fill-current" />
                 Shrink Boulder to 2-Min Action

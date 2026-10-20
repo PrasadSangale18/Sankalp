@@ -649,7 +649,7 @@ export default function App() {
                     setCaptureTarget('quadrant');
                     setShowTaskModal(true);
                   }}
-                  className="px-3.5 py-1.5 rounded-xl bg-linear-to-r from-indigo-500 to-blue-600 text-white text-xs font-bold shadow-xs cursor-pointer hover:opacity-90"
+                  className="px-3.5 py-1.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white text-xs font-bold shadow-xs cursor-pointer transition-all active:scale-95"
                 >
                   + Schedule Task
                 </button>
@@ -673,8 +673,8 @@ export default function App() {
           {/* 7. FOCUS TIMER & DEEP WORK FLOW COCKPIT */}
           {activeSection === "focus" && (
             <div className="max-w-3xl mx-auto w-full py-6">
-              <div className="rounded-3xl p-8 bg-white dark:bg-[#111622] border border-slate-200 dark:border-white/[0.08] shadow-lg text-center space-y-5">
-                <div className="w-14 h-14 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto shadow-inner">
+              <div className="rounded-3xl p-8 bg-white dark:bg-[#181F19] border border-slate-200/80 dark:border-[#303B30] shadow-lg text-center space-y-5">
+                <div className="w-14 h-14 rounded-2xl bg-[#EAF2E8] dark:bg-[#243528] text-[#2E7D5B] dark:text-[#72C68B] flex items-center justify-center mx-auto shadow-inner">
                   <Clock size={28} />
                 </div>
                 <div>
@@ -684,10 +684,10 @@ export default function App() {
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] max-w-md mx-auto text-left space-y-2 text-xs">
+                <div className="p-4 rounded-2xl bg-[#F7F9F6] dark:bg-[#202A21] border border-slate-200/80 dark:border-[#303B30] max-w-md mx-auto text-left space-y-2 text-xs">
                   <div className="flex items-center justify-between text-slate-700 dark:text-slate-300 font-bold">
                     <span>Active Focus Candidate:</span>
-                    <span className="font-mono text-indigo-600 dark:text-indigo-400">{pt[0]?.title || 'Operational Briefing'}</span>
+                    <span className="font-mono text-[#2E7D5B] dark:text-[#72C68B]">{pt[0]?.title || 'Operational Briefing'}</span>
                   </div>
                   <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
                     <span>Estimated Duration:</span>
@@ -701,7 +701,7 @@ export default function App() {
                     setFlowFocusTask(pt[0] || null);
                     setShowFlowModal(true);
                   }}
-                  className="px-8 py-3.5 rounded-2xl bg-linear-to-r from-indigo-500 to-blue-600 hover:from-indigo-600 hover:to-blue-700 text-white font-black text-sm shadow-[0_4px_20px_rgba(99,102,241,0.35)] cursor-pointer active:scale-95 transition-all"
+                  className="px-8 py-3.5 rounded-2xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-black text-sm shadow-[0_4px_20px_rgba(46,125,91,0.35)] cursor-pointer active:scale-95 transition-all"
                 >
                   Launch Flow Session Now
                 </button>
@@ -712,8 +712,8 @@ export default function App() {
           {/* 8. DAILY JOURNAL & EVENING CHRONICLE */}
           {activeSection === "journal" && (
             <div className="max-w-4xl mx-auto w-full py-4 space-y-4">
-              <div className="rounded-2xl p-6 bg-white dark:bg-[#111622] border border-slate-200 dark:border-white/[0.08] shadow-xs space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/[0.08]">
+              <div className="rounded-2xl p-6 bg-white dark:bg-[#181F19] border border-slate-200/80 dark:border-[#303B30] shadow-xs space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-200/80 dark:border-[#303B30]">
                   <div>
                     <h2 className="text-xl font-black text-slate-900 dark:text-white">Daily Journal & Evening Chronicle</h2>
                     <p className="text-xs text-slate-500 dark:text-slate-400">Daily win reflection, energy pulse calibration, and closing ritual</p>
@@ -721,26 +721,26 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setShowJournalModal(true)}
-                    className="px-4 py-2 rounded-xl bg-linear-to-r from-indigo-500 to-blue-600 text-white text-xs font-bold cursor-pointer shadow-xs hover:opacity-90 active:scale-95 transition-all"
+                    className="px-4 py-2 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white text-xs font-bold cursor-pointer shadow-xs active:scale-95 transition-all"
                   >
                     Open Evening Chronicle
                   </button>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#151d2e] border border-slate-200/80 dark:border-white/[0.06]">
+                  <div className="p-4 rounded-xl bg-[#F7F9F6] dark:bg-[#202A21] border border-slate-200/80 dark:border-[#303B30]">
                     <span className="text-[10px] font-mono font-bold uppercase text-slate-400 block">Completed Today</span>
-                    <span className="text-2xl font-black text-emerald-500 font-mono mt-1 block">{doneTasks}</span>
+                    <span className="text-2xl font-black text-[#39845A] dark:text-[#72C68B] font-mono mt-1 block">{doneTasks}</span>
                     <span className="text-[11px] text-slate-500">Tasks closed</span>
                   </div>
-                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#151d2e] border border-slate-200/80 dark:border-white/[0.06]">
+                  <div className="p-4 rounded-xl bg-[#F7F9F6] dark:bg-[#202A21] border border-slate-200/80 dark:border-[#303B30]">
                     <span className="text-[10px] font-mono font-bold uppercase text-slate-400 block">Active Notes</span>
-                    <span className="text-2xl font-black text-purple-500 font-mono mt-1 block">{totalNotesCount}</span>
+                    <span className="text-2xl font-black text-[#2E7D5B] dark:text-[#A3B89B] font-mono mt-1 block">{totalNotesCount}</span>
                     <span className="text-[11px] text-slate-500">Captured insights</span>
                   </div>
-                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#151d2e] border border-slate-200/80 dark:border-white/[0.06]">
+                  <div className="p-4 rounded-xl bg-[#F7F9F6] dark:bg-[#202A21] border border-slate-200/80 dark:border-[#303B30]">
                     <span className="text-[10px] font-mono font-bold uppercase text-slate-400 block">Focus Momentum</span>
-                    <span className="text-2xl font-black text-indigo-600 dark:text-indigo-400 font-mono mt-1 block">94%</span>
+                    <span className="text-2xl font-black text-[#2E7D5B] dark:text-[#72C68B] font-mono mt-1 block">94%</span>
                     <span className="text-[11px] text-slate-500">Cognitive clarity</span>
                   </div>
                 </div>
@@ -1003,7 +1003,7 @@ export default function App() {
           >
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <div style={{ width: 32, height: 32, borderRadius: 8, background: "rgba(99,102,241,0.12)", display: "flex", alignItems: "center", justifyContent: "center", color: "#6366f1" }}>
+                <div style={{ width: 32, height: 32, borderRadius: 8, background: "rgba(46,125,91,0.12)", display: "flex", alignItems: "center", justifyContent: "center", color: "#2E7D5B" }}>
                   <Settings size={18} />
                 </div>
                 <div>
@@ -1032,7 +1032,7 @@ export default function App() {
                   cursor: "pointer"
                 }}
               >
-                <CalendarCheck size={18} color="#a855f7" />
+                <CalendarCheck size={18} color="#2E7D5B" />
                 <div>
                   <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-primary)" }}>Weekly Review</div>
                   <div style={{ fontSize: 11, color: "var(--text-tertiary)" }}>Reflect on habits & tasks</div>
@@ -1054,7 +1054,7 @@ export default function App() {
                   cursor: "pointer"
                 }}
               >
-                <Settings size={18} color="#3b82f6" />
+                <Settings size={18} color="#2E7D5B" />
                 <div>
                   <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-primary)" }}>Settings & Sync</div>
                   <div style={{ fontSize: 11, color: "var(--text-tertiary)" }}>Supabase, keys & themes</div>
@@ -1076,7 +1076,7 @@ export default function App() {
                   cursor: "pointer"
                 }}
               >
-                <Download size={18} color="#10b981" />
+                <Download size={18} color="#39845A" />
                 <div>
                   <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-primary)" }}>Backup & Export</div>
                   <div style={{ fontSize: 11, color: "var(--text-tertiary)" }}>JSON, Markdown, CSV</div>
@@ -1098,7 +1098,7 @@ export default function App() {
                   cursor: "pointer"
                 }}
               >
-                <Sparkles size={18} color="#6366f1" />
+                <Sparkles size={18} color="#2E7D5B" />
                 <div>
                   <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-primary)" }}>AI Prompt Engine</div>
                   <div style={{ fontSize: 11, color: "var(--text-tertiary)" }}>Format tasks for external AI</div>
@@ -1136,13 +1136,13 @@ export default function App() {
                   gap: 10,
                   padding: "12px 14px",
                   borderRadius: 10,
-                  border: "1px solid rgba(99,102,241,0.3)",
-                  background: "rgba(99,102,241,0.06)",
+                  border: "1px solid rgba(46,125,91,0.3)",
+                  background: "rgba(46,125,91,0.06)",
                   textAlign: "left",
                   cursor: "pointer"
                 }}
               >
-                <Wrench size={18} color="#6366f1" />
+                <Wrench size={18} color="#2E7D5B" />
                 <div>
                   <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text-primary)" }}>Productivity Suite (24)</div>
                   <div style={{ fontSize: 11, color: "var(--text-tertiary)" }}>Timers, planners, canvas, decisions</div>
@@ -1164,10 +1164,10 @@ export default function App() {
                   cursor: "pointer"
                 }}
               >
-                <Lock size={18} color={showPrivate ? "#10b981" : "var(--text-tertiary)"} />
+                <Lock size={18} color={showPrivate ? "#39845A" : "var(--text-tertiary)"} />
                 <div>
                   <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-primary)" }}>Private Items</div>
-                  <div style={{ fontSize: 11, color: showPrivate ? "#10b981" : "var(--text-tertiary)" }}>{showPrivate ? "Visible" : "Hidden"}</div>
+                  <div style={{ fontSize: 11, color: showPrivate ? "#39845A" : "var(--text-tertiary)" }}>{showPrivate ? "Visible" : "Hidden"}</div>
                 </div>
               </button>
             </div>
@@ -1182,12 +1182,12 @@ export default function App() {
           setCopilotPrompt(undefined);
           setShowCopilot(prev => !prev);
         }}
-        className="fixed bottom-[74px] sm:bottom-6 right-4 sm:right-6 z-40 flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full bg-linear-to-r from-indigo-500 to-blue-600 text-white text-xs font-black shadow-[0_4px_20px_rgba(99,102,241,0.4)] hover:shadow-[0_6px_28px_rgba(99,102,241,0.55)] active:scale-95 transition-all cursor-pointer border border-white/20 select-none"
+        className="fixed bottom-[74px] sm:bottom-6 right-4 sm:right-6 z-40 flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white text-xs font-black shadow-[0_4px_20px_rgba(46,125,91,0.4)] hover:shadow-[0_6px_28px_rgba(46,125,91,0.55)] active:scale-95 transition-all cursor-pointer border border-white/20 select-none"
         title="Toggle SANKALP Copilot"
       >
         <Sparkles size={15} />
         <span className="hidden sm:inline font-mono">SANKALP</span>
-        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+        <span className="w-2 h-2 rounded-full bg-[#72C68B] animate-pulse" />
       </button>
 
       {/* Prahari Antigravity AI Copilot Dock / Slide-out Chat */}

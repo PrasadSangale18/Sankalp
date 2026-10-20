@@ -405,16 +405,16 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.94 }}
           transition={{ duration: 0.2 }}
-          className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-[#0A0D14] border border-white/[0.12] rounded-3xl shadow-[0_24px_64px_rgba(0,0,0,0.85)] flex flex-col text-slate-100"
+          className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-[#101510] border border-[#303B30] rounded-3xl shadow-[0_24px_64px_rgba(0,0,0,0.85)] flex flex-col text-slate-100"
         >
           {/* Top Control Bar */}
           <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.08] shrink-0">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center shadow-[0_0_15px_rgba(99,102,241,0.4)]">
+              <div className="w-8 h-8 rounded-xl bg-[#2E7D5B] dark:bg-[#39845A] flex items-center justify-center shadow-[0_0_15px_rgba(46,125,91,0.4)]">
                 <Radio className="w-4 h-4 text-white animate-pulse" />
               </div>
               <div>
-                <span className="text-[11px] font-mono tracking-widest text-indigo-400 uppercase font-bold">
+                <span className="text-[11px] font-mono tracking-widest text-[#72C68B] uppercase font-bold">
                   Deep Work Flow State
                 </span>
                 <h3 className="text-sm font-semibold text-slate-200 truncate max-w-md">
@@ -474,7 +474,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                   </p>
                   <button
                     onClick={handleFinishDebrief}
-                    className="mt-2 px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-xs shadow-lg shadow-indigo-500/20 transition-all"
+                    className="mt-2 px-6 py-2.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-medium text-xs shadow-lg shadow-[#2E7D5B]/20 transition-all"
                   >
                     Complete Deep Work Session
                   </button>
@@ -487,7 +487,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                       className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:border-white/[0.15] transition-all"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-2 h-2 rounded-full bg-cyan-400 shrink-0" />
+                        <div className="w-2 h-2 rounded-full bg-[#4CAF50] shrink-0" />
                         <span className="text-sm font-medium text-slate-200">{item.title}</span>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
@@ -525,7 +525,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                 <div className="pt-4 border-t border-white/[0.08] flex items-center justify-end">
                   <button
                     onClick={handleFinishDebrief}
-                    className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs shadow-lg shadow-indigo-500/25 flex items-center gap-2 transition-all"
+                    className="px-6 py-2.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-semibold text-xs shadow-lg shadow-[#2E7D5B]/25 flex items-center gap-2 transition-all"
                   >
                     <span>Done Triaging</span>
                     <ArrowRight className="w-4 h-4" />
@@ -554,7 +554,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                     cx="112"
                     cy="112"
                     r={radius}
-                    stroke={isCompleted ? "#10B981" : "#6366F1"}
+                    stroke={isCompleted ? "#4CAF50" : "#2E7D5B"}
                     strokeWidth="8"
                     fill="transparent"
                     strokeDasharray={circumference}
@@ -565,7 +565,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                 </svg>
 
                 <div className="absolute flex flex-col items-center justify-center">
-                  <span className="text-4xl sm:text-5xl font-mono font-bold tracking-tight text-white drop-shadow-[0_2px_12px_rgba(99,102,241,0.25)]">
+                  <span className="text-4xl sm:text-5xl font-mono font-bold tracking-tight text-white drop-shadow-[0_2px_12px_rgba(46,125,91,0.25)]">
                     {formatTime(remainingSeconds)}
                   </span>
                   <span className="text-xs uppercase tracking-wider font-mono text-slate-400 mt-1">
@@ -580,8 +580,8 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                   onClick={() => setIsRunning(!isRunning)}
                   className={`px-6 py-2.5 rounded-xl font-medium text-sm flex items-center gap-2 shadow-lg transition-all ${
                     isRunning 
-                      ? 'bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 hover:bg-cyan-500/30' 
-                      : 'bg-indigo-600 text-white hover:bg-indigo-500 shadow-[0_4px_16px_rgba(99,102,241,0.35)]'
+                      ? 'bg-emerald-500/20 text-[#4CAF50] border border-emerald-500/30 hover:bg-emerald-500/30' 
+                      : 'bg-[#2E7D5B] text-white hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] shadow-[0_4px_16px_rgba(46,125,91,0.35)]'
                   }`}
                 >
                   {isRunning ? <Pause className="w-4 h-4 fill-current" /> : <Play className="w-4 h-4 fill-current" />}
@@ -613,7 +613,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
               <div className="w-full max-w-sm pt-4 border-t border-white/[0.08] flex flex-col gap-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 text-xs font-medium text-slate-300">
-                    <Headphones className="w-3.5 h-3.5 text-indigo-400" />
+                    <Headphones className="w-3.5 h-3.5 text-[#72C68B]" />
                     <span>Focus Ambient Noise</span>
                   </div>
                   <button 
@@ -631,7 +631,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                       onClick={() => handleSelectSound(type)}
                       className={`px-2 py-1.5 rounded-lg text-[11px] font-mono capitalize transition-all ${
                         selectedSound === type 
-                          ? 'bg-indigo-500/20 text-indigo-400 border border-indigo-500/40 font-bold' 
+                          ? 'bg-[#2E7D5B]/20 text-[#72C68B] border border-[#2E7D5B]/40 font-bold' 
                           : 'bg-white/[0.04] text-slate-400 hover:bg-white/[0.08] border border-white/[0.06]'
                       }`}
                     >
@@ -650,7 +650,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                       step="0.05"
                       value={volume}
                       onChange={e => setVolume(parseFloat(e.target.value))}
-                      className="w-full accent-[#6366F1] h-1.5 bg-white/[0.1] rounded-lg cursor-pointer"
+                      className="w-full accent-[#2E7D5B] h-1.5 bg-white/[0.1] rounded-lg cursor-pointer"
                     />
                   </div>
                 )}
@@ -701,7 +701,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                     value={newSubtaskText}
                     onChange={e => setNewSubtaskText(e.target.value)}
                     placeholder="Add step..."
-                    className="flex-1 bg-white/[0.04] border border-white/[0.08] rounded-xl px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+                    className="flex-1 bg-white/[0.04] border border-white/[0.08] rounded-xl px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#2E7D5B]"
                   />
                   <button
                     type="submit"
@@ -714,9 +714,9 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
 
               {/* Contextual Knowledge Co-Pilot (Second Brain Tray) */}
               {contextualKnowledge.length > 0 && (
-                <div className="p-3.5 rounded-2xl bg-indigo-500/[0.04] border border-indigo-500/[0.2] flex flex-col gap-2">
+                <div className="p-3.5 rounded-2xl bg-[#2E7D5B]/[0.05] border border-[#2E7D5B]/[0.2] flex flex-col gap-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-mono text-indigo-400 font-semibold flex items-center gap-1.5">
+                    <span className="text-[11px] font-mono text-[#72C68B] font-semibold flex items-center gap-1.5">
                       <BookOpen className="w-3.5 h-3.5" />
                       Second Brain Intelligence ({contextualKnowledge.length})
                     </span>
@@ -731,7 +731,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-xs font-semibold text-slate-200 truncate">{k.title}</span>
-                          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 uppercase shrink-0">
+                          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#2E7D5B]/20 text-[#72C68B] border border-[#2E7D5B]/30 uppercase shrink-0">
                             {k.type}
                           </span>
                         </div>
@@ -747,9 +747,9 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
               )}
 
               {/* Park Distraction (Anti-Context Switch Drawer) */}
-              <div className="p-4 rounded-2xl bg-indigo-500/[0.06] border border-indigo-500/[0.2] flex flex-col gap-2.5">
+              <div className="p-4 rounded-2xl bg-[#2E7D5B]/[0.06] border border-[#2E7D5B]/[0.2] flex flex-col gap-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-mono text-indigo-400 font-semibold flex items-center gap-1.5">
+                  <span className="text-[11px] font-mono text-[#72C68B] font-semibold flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5" />
                     Park Distraction
                   </span>
@@ -762,12 +762,12 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                     value={distractionText}
                     onChange={e => setDistractionText(e.target.value)}
                     placeholder="Stray thought that popped up..."
-                    className="w-full bg-black/40 border border-white/[0.1] rounded-xl pl-3 pr-8 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400"
+                    className="w-full bg-black/40 border border-white/[0.1] rounded-xl pl-3 pr-8 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#4CAF50]"
                   />
                   <button
                     type="submit"
                     disabled={!distractionText.trim()}
-                    className="absolute right-2 text-indigo-400 disabled:opacity-30 hover:scale-110 transition-all"
+                    className="absolute right-2 text-[#72C68B] disabled:opacity-30 hover:scale-110 transition-all"
                   >
                     <Send className="w-3.5 h-3.5" />
                   </button>
