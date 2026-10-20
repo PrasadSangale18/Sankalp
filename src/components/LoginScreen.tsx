@@ -378,7 +378,7 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
                   ) : (
                     <>
                       <span>
-                        {mode === 'signin' && 'Sign in to aisankalp'}
+                        {mode === 'signin' && 'Sign in to Sankalp'}
                         {mode === 'signup' && 'Create Your Workspace'}
                         {mode === 'magic' && 'Send Magic Link'}
                         {mode === 'forgot' && 'Send Reset Email'}

@@ -1293,11 +1293,11 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                 </div>
 
                 {/* Bottom Drawer Actions */}
-                <div className="p-3 border-t border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#111827] flex items-center justify-between">
+                <div className="p-3 border-t border-slate-200 dark:border-[#303B30] bg-slate-50 dark:bg-[#181F19] flex items-center justify-between">
                   <button
                     type="button"
                     onClick={() => setShowNewBoardModal(true)}
-                    className="flex items-center gap-1.5 text-xs text-[#38BDF8] hover:underline font-semibold cursor-pointer"
+                    className="flex items-center gap-1.5 text-xs text-[#2E7D5B] dark:text-[#72C68B] hover:underline font-semibold cursor-pointer"
                   >
                     <FolderPlus size={13} />
                     <span>New Board</span>
@@ -1377,7 +1377,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                   })}
                 </div>
 
-                <div className="p-3 border-t border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-[#111827]">
+                <div className="p-3 border-t border-slate-200 dark:border-[#303B30] bg-slate-50 dark:bg-[#181F19]">
                   <div className="text-[10.5px] text-slate-500 dark:text-slate-400 leading-snug">
                     Filter nodes or tree sections by tapping any core pillar above.
                   </div>
@@ -1397,7 +1397,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
           onDoubleClick={handleDoubleClickCanvas}
           onClick={handleCanvasClick}
           onWheel={handleWheel}
-          className={`flex-1 relative overflow-hidden select-none bg-slate-100 dark:bg-[#090d16] transition-colors ${
+          className={`flex-1 relative overflow-hidden select-none bg-[#F7F9F6] dark:bg-[#101510] transition-colors ${
             activeTool === 'pointer' ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') :
             activeTool === 'link' ? 'cursor-crosshair' : 'cursor-crosshair'
           }`}
@@ -1640,8 +1640,8 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
 
           {/* Bottom Floating Status Bar */}
           <div className="absolute bottom-3 left-4 right-4 z-20 flex items-center justify-between pointer-events-none">
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/95 dark:bg-[#111827]/90 border border-slate-200 dark:border-white/[0.08] backdrop-blur-md text-xs text-slate-600 dark:text-slate-400 pointer-events-auto shadow-xl">
-              <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/95 dark:bg-[#181F19]/90 border border-slate-200 dark:border-[#303B30] backdrop-blur-md text-xs text-slate-600 dark:text-slate-400 pointer-events-auto shadow-xl">
+              <span className="w-2 h-2 rounded-full bg-[#4CAF50] animate-pulse" />
               <span className="font-semibold text-slate-800 dark:text-white">{activeCanvas.title}</span>
               <span>•</span>
               <span>{canvasSummary.total} cards</span>
@@ -1649,7 +1649,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
               <span>{canvasSummary.edges} connections</span>
             </div>
 
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/95 dark:bg-[#111827]/90 border border-slate-200 dark:border-white/[0.08] backdrop-blur-md text-xs pointer-events-auto shadow-xl">
+            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/95 dark:bg-[#181F19]/90 border border-slate-200 dark:border-[#303B30] backdrop-blur-md text-xs pointer-events-auto shadow-xl">
               <button 
                 type="button" 
                 onClick={() => setShowGrid(prev => !prev)}
@@ -1688,7 +1688,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
 
         {/* PANEL B: FORCE GRAPH VIEW */}
         {activeView === 'graph' && (
-          <div className="flex-1 relative overflow-hidden bg-slate-50 dark:bg-[#090d16]">
+          <div className="flex-1 relative overflow-hidden bg-[#F7F9F6] dark:bg-[#101510]">
             <ForceGraphView 
               items={items}
               searchQuery={graphSearch}
@@ -1702,7 +1702,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
 
         {/* PANEL B: HIERARCHY TREE VIEW */}
         {activeView === 'tree' && (
-          <div className="flex-1 relative overflow-hidden bg-slate-50 dark:bg-[#090d16]">
+          <div className="flex-1 relative overflow-hidden bg-[#F7F9F6] dark:bg-[#101510]">
             <HierarchyTreeView 
               items={items}
               searchQuery={treeSearch}
@@ -1718,7 +1718,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
 
         {/* PANEL C: RIGHT BOARD OUTLINE & CARD INSPECTOR (NO FAKE CHAT) */}
         {activeView === 'canvas' && showDocPanel && (
-          <aside className="w-80 md:w-88 border-l border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#111827] flex flex-col shrink-0 z-20 overflow-hidden shadow-2xl">
+          <aside className="w-80 md:w-88 border-l border-slate-200 dark:border-[#303B30] bg-white dark:bg-[#181F19] flex flex-col shrink-0 z-20 overflow-hidden shadow-2xl">
             {/* Header */}
             <div className="p-3.5 border-b border-white/[0.08] flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -1738,14 +1738,14 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
             </div>
 
             {/* Quick Actions */}
-            <div className="p-2.5 border-b border-white/[0.08] bg-[#090d16]/80 flex items-center gap-2">
+            <div className="p-2.5 border-b border-white/[0.08] bg-[#101510]/80 flex items-center gap-2">
               <button
                 type="button"
                 onClick={handleAutoTidyLayout}
                 className="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] text-xs text-slate-200 cursor-pointer transition-colors"
                 title="Auto-Tidy Layout"
               >
-                <Sliders size={12} className="text-[#38BDF8]" />
+                <Sliders size={12} className="text-[#72C68B]" />
                 <span>Auto-Tidy</span>
               </button>
               <button
@@ -1754,13 +1754,13 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                 className="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] text-xs text-slate-200 cursor-pointer transition-colors"
                 title="Auto-Link Related Cards"
               >
-                <Link2 size={12} className="text-pink-400" />
+                <Link2 size={12} className="text-[#A3B89B]" />
                 <span>Auto-Link</span>
               </button>
               <button
                 type="button"
                 onClick={handleExportAsNote}
-                className="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg bg-[#38BDF8]/15 hover:bg-[#38BDF8]/25 border border-[#38BDF8]/30 text-xs text-[#38BDF8] font-semibold cursor-pointer transition-colors"
+                className="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg bg-[#2E7D5B]/15 hover:bg-[#2E7D5B]/25 border border-[#2E7D5B]/30 text-xs text-[#72C68B] font-semibold cursor-pointer transition-colors"
                 title="Save as Note"
               >
                 <BookOpen size={12} />
@@ -1831,7 +1831,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
       {/* 3. MODAL: ADD ITEM FROM LIFE OS LIBRARY */}
       {showLibraryModal && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-lg rounded-2xl bg-[#111827] border border-white/[0.12] shadow-2xl overflow-hidden flex flex-col max-h-[80vh]">
+          <div className="w-full max-w-lg rounded-2xl bg-[#181F19] border border-[#303B30] shadow-2xl overflow-hidden flex flex-col max-h-[80vh]">
             <div className="p-4 border-b border-white/[0.08] flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Database size={16} className="text-[#38BDF8]" />
@@ -1923,7 +1923,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
       {/* 4. MODAL: CREATE NEW BOARD */}
       {showNewBoardModal && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-sm rounded-2xl bg-[#111827] border border-white/[0.12] shadow-2xl p-5 space-y-4">
+          <div className="w-full max-w-sm rounded-2xl bg-[#181F19] border border-[#303B30] shadow-2xl p-5 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-bold text-white">Create New Canvas Board</h3>
               <button 

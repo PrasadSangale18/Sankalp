@@ -33,7 +33,7 @@ const validTypes = ['note', 'idea', 'knowledge', 'reference', 'principle', 'jour
 
 type NoteViewMode = 'workspace' | 'app' | 'board' | 'quick' | 'mindmap';
 
-export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavigateToMindMap }: NotesViewProps) => {
+export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap }: NotesViewProps) => {
   const items = useStore(state => state.items);
   const trashItem = useStore(state => state.trashItem);
   const updateItem = useStore(state => state.updateItem);
@@ -428,14 +428,20 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
       {viewMode === 'workspace' && (
         <NotesWorkspace 
           onOpenGlobalCapture={onNewNote} 
-          onOpenMindMap={() => setViewMode('mindmap')}
+          onOpenMindMap={() => {
+            if (onNavigateToMindMap) {
+              onNavigateToMindMap();
+            } else {
+              setViewMode('mindmap');
+            }
+          }}
         />
       )}
 
       {/* MODE 4: Interactive Knowledge Mind Map */}
       {viewMode === 'mindmap' && (
-        <div className="w-full h-[calc(100vh-140px)] min-h-[540px] rounded-2xl overflow-hidden border border-slate-200 dark:border-white/[0.08] shadow-sm">
-          <MindMap onEditTask={onEditTask} />
+        <div className="w-full h-[calc(100vh-140px)] min-h-[540px] rounded-2xl overflow-hidden border border-[#E1E8DF] dark:border-[#303B30] shadow-sm">
+          <MindMap onEditTask={onEditTask} initialBoardId="second-brain" />
         </div>
       )}
 

@@ -1078,7 +1078,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             </h1>
 
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
-              The engineering blueprint, problem manifesto, and operational design of <strong>AISankalp</strong>. Built to eradicate cognitive fragmentation, urgency bias, and starting resistance through an autonomous, local-first operating system.
+              The engineering blueprint, problem manifesto, and operational design of <strong>Sankalp</strong>. Built to eradicate cognitive fragmentation, urgency bias, and starting resistance through an autonomous, local-first operating system.
             </p>
           </div>
 

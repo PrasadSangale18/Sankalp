@@ -385,7 +385,7 @@ export const TodayView = ({
             Hello, {user?.name || "Prasad Sangale"}.
           </h1>
           <p className="mt-2 text-sm text-slate-500 dark:text-slate-400 leading-relaxed max-w-4xl">
-            AISankalp Autonomous Intelligence is online. Continuously calibrating your 5 Life Pillars, Eisenhower priority execution, and personal knowledge workspace to maximize cognitive momentum.
+            Sankalp Autonomous Engine is online. Continuously calibrating your 5 Life Pillars, Eisenhower priority execution, and personal knowledge workspace to maximize cognitive momentum.
           </p>
         </div>
 

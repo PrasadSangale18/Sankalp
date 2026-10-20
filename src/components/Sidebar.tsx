@@ -150,13 +150,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <aside
         onMouseEnter={onMouseEnter}
         onMouseLeave={onMouseLeave}
-        className={`fixed top-0 bottom-0 left-0 z-50 w-64 lg:w-[272px] bg-white/95 lg:bg-white/90 dark:bg-[#101318]/95 lg:dark:bg-[#101318]/90 backdrop-blur-xl border-r border-slate-200/80 dark:border-white/[0.08] flex flex-col justify-between transition-all duration-300 ease-in-out ${
+        className={`fixed top-0 bottom-0 left-0 z-50 w-64 lg:w-[272px] bg-white/95 lg:bg-white/90 dark:bg-[#181F19]/95 lg:dark:bg-[#181F19]/90 backdrop-blur-xl border-r border-[#E1E8DF] dark:border-[#303B30] flex flex-col justify-between transition-all duration-300 ease-in-out ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         } ${isDesktopOpen ? 'lg:translate-x-0 shadow-2xl' : 'lg:-translate-x-full'}`}
       >
         <div className="flex flex-col flex-1 overflow-y-auto custom-scrollbar">
           {/* Brand Header */}
-          <div className="h-16 flex items-center justify-between px-5 border-b border-slate-200/80 dark:border-white/[0.08] bg-transparent shrink-0">
+          <div className="h-16 flex items-center justify-between px-5 border-b border-[#E1E8DF] dark:border-[#303B30] bg-transparent shrink-0">
             <button 
               type="button"
               onClick={() => {
