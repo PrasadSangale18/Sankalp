@@ -33,7 +33,8 @@ import {
   LayoutGrid, 
   Layers, 
   Lock,
-  ArrowUpRight
+  ArrowUpRight,
+  GitBranch
 } from 'lucide-react';
 import { NOTE_COLOR_PALETTES } from './noteTheme';
 import { 
@@ -49,12 +50,13 @@ import { calculateBacklinks } from '../../utils/wikiLinks';
 
 interface NotesWorkspaceProps {
   onOpenGlobalCapture?: () => void;
+  onOpenMindMap?: () => void;
 }
 
 type MainViewType = 'all' | 'pinned' | 'favorites' | 'archived' | 'trash';
 type SortOption = 'updated' | 'created' | 'title';
 
-export const NotesWorkspace: React.FC<NotesWorkspaceProps> = () => {
+export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapture: _onOpenGlobalCapture, onOpenMindMap }) => {
   const { 
     items, 
     addItem, 
@@ -626,6 +628,37 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = () => {
                 </button>
               );
             })}
+
+            {onOpenMindMap && (
+              <button
+                type="button"
+                onClick={onOpenMindMap}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  padding: "6px 10px",
+                  borderRadius: 7,
+                  fontSize: 12.5,
+                  border: "none",
+                  cursor: "pointer",
+                  background: "rgba(57, 120, 246, 0.08)",
+                  color: "#3978F6",
+                  fontWeight: 600,
+                  transition: "all 0.12s ease",
+                  marginTop: 4
+                }}
+                title="View notes connected visually in Knowledge Mind Map"
+              >
+                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <GitBranch size={14} color="#3978F6" />
+                  <span>Knowledge Mind Map</span>
+                </div>
+                <span style={{ fontSize: 9.5, padding: "2px 6px", borderRadius: 4, background: "rgba(57, 120, 246, 0.15)", fontFamily: "var(--font-mono)", fontWeight: 700 }}>
+                  GRAPH
+                </span>
+              </button>
+            )}
           </div>
 
           {/* Notebooks / Folders */}
@@ -1078,6 +1111,29 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = () => {
                   >
                     {isFocusMode ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
                   </button>
+
+                  {/* Mind Map Visual Link */}
+                  {onOpenMindMap && (
+                    <button
+                      type="button"
+                      onClick={onOpenMindMap}
+                      className="btn-ghost"
+                      style={{ 
+                        padding: "5px 8px", 
+                        display: "inline-flex", 
+                        alignItems: "center", 
+                        gap: 5, 
+                        color: "var(--accent-hover)",
+                        fontSize: 12,
+                        fontWeight: 500,
+                        borderRadius: 6
+                      }}
+                      title="View connected notes in Mind Map & Knowledge Graph"
+                    >
+                      <GitBranch size={14} />
+                      <span className="hidden sm:inline">Mind Map</span>
+                    </button>
+                  )}
 
                   {/* Export Dropdown */}
                   <div style={{ position: "relative" }}>

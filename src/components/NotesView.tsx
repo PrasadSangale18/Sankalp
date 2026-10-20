@@ -13,24 +13,27 @@ import {
   Plus, 
   FileText, 
   LayoutGrid, 
-  Layers
+  Layers,
+  GitBranch
 } from 'lucide-react';
 import { findItemByTitle } from '../utils/wikiLinks';
 import { selectNotes } from '../utils/selectors';
 import { PILLARS, NOTE_COLORS } from '../theme/tokens';
 import { NotesAppView } from './notes/NotesAppView';
 import { NotesWorkspace } from './notes/NotesWorkspace';
+import { MindMap } from './MindMap';
 
 interface NotesViewProps {
   onEditTask: (item: Item) => void;
   onNewNote?: () => void;
+  onNavigateToMindMap?: () => void;
 }
 
 const validTypes = ['note', 'idea', 'knowledge', 'reference', 'principle', 'journal'];
 
-type NoteViewMode = 'workspace' | 'app' | 'board' | 'quick';
+type NoteViewMode = 'workspace' | 'app' | 'board' | 'quick' | 'mindmap';
 
-export const NotesView = ({ onEditTask, onNewNote }: NotesViewProps) => {
+export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavigateToMindMap }: NotesViewProps) => {
   const items = useStore(state => state.items);
   const trashItem = useStore(state => state.trashItem);
   const updateItem = useStore(state => state.updateItem);
@@ -192,11 +195,19 @@ export const NotesView = ({ onEditTask, onNewNote }: NotesViewProps) => {
               <Layers size={13} />
               <span>List</span>
             </button>
+            <button 
+              onClick={() => setViewMode('mindmap')}
+              className={`segmented-nav-btn ${viewMode === 'mindmap' ? 'active' : ''}`}
+              title="Interactive Knowledge Mind Map"
+            >
+              <GitBranch size={13} />
+              <span>Mind Map</span>
+            </button>
           </div>
         </div>
 
         {/* Search & Actions for secondary views (Cards/Board/List) */}
-        {viewMode !== 'workspace' && (
+        {viewMode !== 'workspace' && viewMode !== 'mindmap' && (
           <div style={{ display: "flex", alignItems: "center", gap: 10, flex: 1, justifyContent: "flex-end", maxWidth: 440 }}>
             <div style={{ position: "relative", width: "100%" }}>
               <Search size={14} color="var(--text-tertiary)" style={{ position: "absolute", left: 10, top: "50%", transform: "translateY(-50%)" }} />
@@ -415,7 +426,17 @@ export const NotesView = ({ onEditTask, onNewNote }: NotesViewProps) => {
 
       {/* MODE 1: Modern 3-Panel Notes Workspace */}
       {viewMode === 'workspace' && (
-        <NotesWorkspace onOpenGlobalCapture={onNewNote} />
+        <NotesWorkspace 
+          onOpenGlobalCapture={onNewNote} 
+          onOpenMindMap={() => setViewMode('mindmap')}
+        />
+      )}
+
+      {/* MODE 4: Interactive Knowledge Mind Map */}
+      {viewMode === 'mindmap' && (
+        <div className="w-full h-[calc(100vh-140px)] min-h-[540px] rounded-2xl overflow-hidden border border-slate-200 dark:border-white/[0.08] shadow-sm">
+          <MindMap onEditTask={onEditTask} />
+        </div>
       )}
 
       {/* MODE 3: Visual Note Board (Google Keep style pinned multi-column cards & color accents) */}

@@ -55,7 +55,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   isDesktopOpen,
   isPinned,
   isMobile: _isMobile,
-  onLogoClick: _onLogoClick,
+  onLogoClick,
   user: _user,
   children
 }) => {
@@ -93,8 +93,19 @@ export const TopBar: React.FC<TopBarProps> = ({
         </h1>
       </div>
 
-      {/* Center: Cirrus Search Capsule (No Logo) */}
-      <div className="flex items-center gap-4 shrink-0">
+      {/* Center: Official Website Name SANKALP ONLY (NO LOGO) & Search Capsule */}
+      <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+        <button
+          type="button"
+          onClick={onLogoClick}
+          className="px-2.5 py-1 rounded-full hover:bg-slate-100/80 dark:hover:bg-white/[0.06] transition-all duration-200 cursor-pointer select-none"
+          title="SANKALP — Return to Primary Matrix"
+        >
+          <span className="text-base sm:text-lg md:text-xl font-black tracking-[0.25em] text-slate-900 dark:text-white uppercase font-mono transition-colors whitespace-nowrap">
+            SANKALP
+          </span>
+        </button>
+
         {onSearchClick && (
           <button
             type="button"
