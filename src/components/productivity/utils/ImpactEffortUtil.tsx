@@ -162,10 +162,10 @@ export const QUADRANT_CONFIG: Record<QuadrantType, {
     label: 'Major Projects',
     tagline: 'High Impact · High Effort',
     strategy: 'Strategic Scheduling — Plan and break down',
-    badgeClass: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30',
-    borderClass: 'border-indigo-500/30',
-    cardBgClass: 'bg-indigo-950/10',
-    accentHex: '#6366f1'
+    badgeClass: 'bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border-[#2E7D5B]/30 dark:border-[#39845A]/30',
+    borderClass: 'border-[#2E7D5B]/30 dark:border-[#39845A]/30',
+    cardBgClass: 'bg-[#2E7D5B]/10',
+    accentHex: '#2E7D5B'
   },
   'fill-ins': {
     label: 'Fill-Ins',
@@ -205,7 +205,7 @@ export const KAMALNATH_ACTION_LEVELS: Record<KamalnathActionLevel, {
     label: 'High',
     action: 'Schedule Today',
     meaning: 'Important with upcoming deadline',
-    badgeClass: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30'
+    badgeClass: 'bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border-[#2E7D5B]/30 dark:border-[#39845A]/30'
   },
   medium: {
     label: 'Medium',
@@ -422,7 +422,7 @@ export const ImpactEffortUtil: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400">
+            <div className="p-2 rounded-xl bg-[#2E7D5B]/10 border border-[#2E7D5B]/20 dark:border-[#39845A]/20 text-[#2E7D5B] dark:text-[#72C68B]">
               <Grid className="w-6 h-6" />
             </div>
             <div>
@@ -485,7 +485,7 @@ export const ImpactEffortUtil: React.FC = () => {
       <form onSubmit={handleAddItem} className="p-4 sm:p-5 rounded-2xl bg-[#141A22] border border-[#414441] space-y-4 shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-white/[0.06]">
           <div className="flex items-center gap-2">
-            <Sparkles size={16} className="text-indigo-400" />
+            <Sparkles size={16} className="text-[#2E7D5B] dark:text-[#72C68B]" />
             <span className="text-xs font-bold text-white uppercase tracking-wider font-mono">
               Score & Slot New Task
             </span>
@@ -511,7 +511,7 @@ export const ImpactEffortUtil: React.FC = () => {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g., Fix database connection pool leak, Launch pilot onboarding..."
-              className="w-full bg-[#0a0a0a] border border-[#414441] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors font-sans"
+              className="w-full bg-[#0a0a0a] border border-[#414441] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A] transition-colors font-sans"
             />
           </div>
           <div className="space-y-1">
@@ -523,7 +523,7 @@ export const ImpactEffortUtil: React.FC = () => {
               value={category}
               onChange={(e) => setCategory(e.target.value)}
               placeholder="Engineering, Ops..."
-              className="w-full bg-[#0a0a0a] border border-[#414441] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors font-sans"
+              className="w-full bg-[#0a0a0a] border border-[#414441] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A] transition-colors font-sans"
             />
           </div>
         </div>
@@ -536,7 +536,7 @@ export const ImpactEffortUtil: React.FC = () => {
               <span className="text-xs font-bold text-slate-300 flex items-center gap-1.5">
                 <span>Expected Impact (Value / Return)</span>
               </span>
-              <span className="text-xs font-mono font-bold text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/20">
+              <span className="text-xs font-mono font-bold text-[#2E7D5B] dark:text-[#72C68B] bg-[#2E7D5B]/10 px-2 py-0.5 rounded border border-[#2E7D5B]/20 dark:border-[#39845A]/20">
                 {impact.toFixed(1)} / 10
               </span>
             </div>
@@ -547,7 +547,7 @@ export const ImpactEffortUtil: React.FC = () => {
               step="0.5"
               value={impact}
               onChange={(e) => setImpact(parseFloat(e.target.value))}
-              className="w-full accent-indigo-500 cursor-pointer"
+              className="w-full accent-[#2E7D5B] dark:accent-[#39845A] cursor-pointer"
             />
             <div className="flex justify-between text-[10px] text-slate-500 font-mono">
               <span>1.0 (Marginal)</span>
@@ -587,7 +587,7 @@ export const ImpactEffortUtil: React.FC = () => {
           <button
             type="submit"
             disabled={!title.trim()}
-            className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition-colors cursor-pointer shadow-sm"
+            className="px-5 py-2.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] disabled:opacity-40 text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition-colors cursor-pointer shadow-sm"
           >
             <Plus size={16} />
             <span>Add to Action Priority Matrix</span>
@@ -613,7 +613,7 @@ export const ImpactEffortUtil: React.FC = () => {
                 onClick={() => setViewMode(tab.id as any)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors ${
                   isActive
-                    ? 'bg-indigo-600 text-white shadow-xs'
+                    ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs'
                     : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
@@ -705,7 +705,7 @@ export const ImpactEffortUtil: React.FC = () => {
                                   onClick={() => toggleComplete(item.id)}
                                   className={`mt-0.5 w-4 h-4 rounded border flex items-center justify-center transition-all cursor-pointer shrink-0 ${
                                     item.isCompleted
-                                      ? 'bg-indigo-600 border-indigo-600 text-white'
+                                      ? 'bg-[#2E7D5B] dark:bg-[#39845A] border-[#2E7D5B] dark:border-[#39845A] text-white'
                                       : 'border-slate-600 hover:border-slate-400 bg-transparent'
                                   }`}
                                   title={item.isCompleted ? 'Mark incomplete' : 'Mark complete'}
@@ -745,7 +745,7 @@ export const ImpactEffortUtil: React.FC = () => {
                               </div>
 
                               <div className="flex items-center gap-2">
-                                <span className="text-indigo-400 font-bold">
+                                <span className="text-[#2E7D5B] dark:text-[#72C68B] font-bold">
                                   I: {item.impact.toFixed(1)}
                                 </span>
                                 <span className="text-slate-600">|</span>
@@ -766,7 +766,7 @@ export const ImpactEffortUtil: React.FC = () => {
                 </div>
 
                 <div className="pt-2 text-[11px] text-slate-400 font-mono flex items-center gap-1.5">
-                  <ArrowUpRight size={13} className="text-indigo-400" />
+                  <ArrowUpRight size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
                   <span>Rule: {conf.strategy}</span>
                 </div>
               </div>
@@ -782,7 +782,7 @@ export const ImpactEffortUtil: React.FC = () => {
             <div>
               <h3 className="text-base font-bold text-white flex items-center gap-2">
                 <span>Leverage Leaderboard (Impact ÷ Effort)</span>
-                <span className="text-xs font-mono text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/20">
+                <span className="text-xs font-mono text-[#2E7D5B] dark:text-[#72C68B] bg-[#2E7D5B]/10 px-2 py-0.5 rounded border border-[#2E7D5B]/20 dark:border-[#39845A]/20">
                   Sorted by ROI
                 </span>
               </h3>
@@ -816,7 +816,7 @@ export const ImpactEffortUtil: React.FC = () => {
                       onClick={() => toggleComplete(item.id)}
                       className={`w-4 h-4 rounded border flex items-center justify-center transition-all cursor-pointer shrink-0 ${
                         item.isCompleted
-                          ? 'bg-indigo-600 border-indigo-600 text-white'
+                          ? 'bg-[#2E7D5B] dark:bg-[#39845A] border-[#2E7D5B] dark:border-[#39845A] text-white'
                           : 'border-slate-600 hover:border-slate-400 bg-transparent'
                       }`}
                     >
@@ -850,12 +850,12 @@ export const ImpactEffortUtil: React.FC = () => {
                     </span>
 
                     <div className="flex items-center gap-2 font-mono text-xs">
-                      <span className="text-indigo-400">I: {item.impact.toFixed(1)}</span>
+                      <span className="text-[#2E7D5B] dark:text-[#72C68B]">I: {item.impact.toFixed(1)}</span>
                       <span className="text-slate-600">/</span>
                       <span className="text-cyan-400">E: {item.effort.toFixed(1)}</span>
                     </div>
 
-                    <div className="px-2.5 py-1 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 font-mono font-bold text-xs">
+                    <div className="px-2.5 py-1 rounded-lg bg-[#2E7D5B]/10 border border-[#2E7D5B]/20 dark:border-[#39845A]/20 text-[#2E7D5B] dark:text-[#72C68B] font-mono font-bold text-xs">
                       {leverage}x
                     </div>
 
@@ -894,7 +894,7 @@ export const ImpactEffortUtil: React.FC = () => {
               <div className="border-r border-b border-white/[0.06] p-2 text-[10px] font-mono text-emerald-400/50">
                 QUICK WINS (High Impact, Low Effort)
               </div>
-              <div className="border-b border-white/[0.06] p-2 text-[10px] font-mono text-indigo-400/50 text-right">
+              <div className="border-b border-white/[0.06] p-2 text-[10px] font-mono text-[#2E7D5B] dark:text-[#72C68B]/50 text-right">
                 MAJOR PROJECTS (High Impact, High Effort)
               </div>
               <div className="border-r border-white/[0.06] p-2 text-[10px] font-mono text-sky-400/50 flex items-end">

@@ -361,7 +361,7 @@ export const TimeTrackerUtil: React.FC = () => {
               type="button"
               onClick={() => setIsBookmarked(!isBookmarked)}
               className={`p-1.5 rounded-lg hover:bg-[#1E2530] transition-colors cursor-pointer ${
-                isBookmarked ? 'text-indigo-400' : 'hover:text-slate-200'
+                isBookmarked ? 'text-[#2E7D5B] dark:text-[#72C68B]' : 'hover:text-slate-200'
               }`}
               title="Bookmark"
             >
@@ -371,7 +371,7 @@ export const TimeTrackerUtil: React.FC = () => {
               type="button"
               onClick={() => setIsStarred(!isStarred)}
               className={`p-1.5 rounded-lg hover:bg-[#1E2530] transition-colors cursor-pointer ${
-                isStarred ? 'text-indigo-400' : 'hover:text-slate-200'
+                isStarred ? 'text-[#2E7D5B] dark:text-[#72C68B]' : 'hover:text-slate-200'
               }`}
               title="Star"
             >

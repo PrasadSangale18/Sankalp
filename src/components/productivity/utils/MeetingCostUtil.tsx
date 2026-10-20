@@ -101,7 +101,7 @@ export const MeetingCostUtil: React.FC = () => {
                 onClick={() => applyPreset(p)}
                 className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
                   attendees === p.attendees && hourlyRate === p.rate
-                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
+                    ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white border-[#2E7D5B] dark:border-[#39845A] shadow-xs'
                     : 'bg-slate-50 dark:bg-white/[0.03] text-slate-600 dark:text-slate-400 border-slate-200 dark:border-white/[0.06] hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -116,10 +116,10 @@ export const MeetingCostUtil: React.FC = () => {
           <div>
             <div className="flex justify-between text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
               <span className="flex items-center gap-1">
-                <Users size={13} className="text-indigo-600 dark:text-indigo-400" />
+                <Users size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
                 Attendees:
               </span>
-              <span className="font-mono text-indigo-600 dark:text-indigo-400 font-bold">{attendees} people</span>
+              <span className="font-mono text-[#2E7D5B] dark:text-[#72C68B] font-bold">{attendees} people</span>
             </div>
             <input
               type="range"
@@ -127,7 +127,7 @@ export const MeetingCostUtil: React.FC = () => {
               max={60}
               value={attendees}
               onChange={(e) => setAttendees(Number(e.target.value))}
-              className="w-full accent-indigo-600 cursor-pointer"
+              className="w-full accent-[#2E7D5B] dark:accent-[#39845A] cursor-pointer"
             />
           </div>
 

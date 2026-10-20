@@ -315,18 +315,18 @@ export const HabitTrackerUtil: React.FC = () => {
           <button 
             type="button"
             onClick={() => setIsBookmarked(!isBookmarked)}
-            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isBookmarked ? 'text-indigo-400' : 'hover:text-slate-200'}`}
+            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isBookmarked ? 'text-[#2E7D5B] dark:text-[#72C68B]' : 'hover:text-slate-200'}`}
             title="Bookmark"
           >
-            <Bookmark size={16} className={isBookmarked ? 'fill-indigo-400' : ''} />
+            <Bookmark size={16} className={isBookmarked ? 'fill-[#2E7D5B] dark:fill-[#72C68B]' : ''} />
           </button>
           <button 
             type="button"
             onClick={() => setIsStarred(!isStarred)}
-            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isStarred ? 'text-indigo-400' : 'hover:text-slate-200'}`}
+            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isStarred ? 'text-[#2E7D5B] dark:text-[#72C68B]' : 'hover:text-slate-200'}`}
             title="Star"
           >
-            <Star size={16} className={isStarred ? 'fill-indigo-400' : ''} />
+            <Star size={16} className={isStarred ? 'fill-[#2E7D5B] dark:fill-[#72C68B]' : ''} />
           </button>
         </div>
       </div>

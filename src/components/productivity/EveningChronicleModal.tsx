@@ -230,7 +230,7 @@ export const EveningChronicleModal: React.FC<EveningChronicleModalProps> = ({
           </div>
           <div className="p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/[0.06] flex flex-col gap-1">
             <span className="text-[10px] font-mono text-slate-500 uppercase">Habits Maintained</span>
-            <span className="text-base font-bold text-indigo-600 dark:text-indigo-400 font-mono flex items-center gap-1.5">
+            <span className="text-base font-bold text-[#2E7D5B] dark:text-[#72C68B] font-mono flex items-center gap-1.5">
               <Flame className="w-4 h-4" /> {habitsDoneToday.length}
             </span>
           </div>

@@ -94,7 +94,7 @@ export const RandomDecisionUtil: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
           <div>
             <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Shuffle className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+              <Shuffle className="w-5 h-5 text-[#2E7D5B] dark:text-[#72C68B]" />
               <span>Random Decision Deadlock Breaker</span>
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">Fair randomization with animated shuffle reveal for tie-breaking</p>
@@ -132,7 +132,7 @@ export const RandomDecisionUtil: React.FC = () => {
             </div>
           ) : isShuffling ? (
             <div className="space-y-2">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 animate-pulse">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#2E7D5B] dark:text-[#72C68B] animate-pulse">
                 Evaluating Candidate Options...
               </span>
               <div className="text-xl sm:text-2xl font-bold text-slate-600 dark:text-slate-300 font-mono">
@@ -153,7 +153,7 @@ export const RandomDecisionUtil: React.FC = () => {
             type="button"
             onClick={pickRandom}
             disabled={options.length < 2 || isShuffling}
-            className="px-8 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-600/25 flex items-center gap-2 cursor-pointer transition-all active:scale-95 disabled:opacity-40"
+            className="px-8 py-3.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-sm shadow-md shadow-[#2E7D5B]/25 flex items-center gap-2 cursor-pointer transition-all active:scale-95 disabled:opacity-40"
           >
             <Shuffle size={18} className={isShuffling ? 'animate-spin' : ''} />
             <span>{isShuffling ? 'Shuffling...' : 'Break Deadlock & Decide'}</span>
@@ -167,12 +167,12 @@ export const RandomDecisionUtil: React.FC = () => {
             value={inputOption}
             onChange={(e) => setInputOption(e.target.value)}
             placeholder="Type another choice or candidate..."
-            className="flex-1 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-indigo-500"
+            className="flex-1 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A]"
           />
           <button
             type="submit"
             disabled={!inputOption.trim()}
-            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center gap-1 cursor-pointer disabled:opacity-50"
+            className="px-4 py-2 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-xs flex items-center gap-1 cursor-pointer disabled:opacity-50"
           >
             <Plus size={14} />
             <span>Add</span>
@@ -211,7 +211,7 @@ export const RandomDecisionUtil: React.FC = () => {
         <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441]">
           <div className="flex items-center justify-between mb-3">
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white font-mono flex items-center gap-1.5">
-              <History size={14} className="text-indigo-600 dark:text-indigo-400" />
+              <History size={14} className="text-[#2E7D5B] dark:text-[#72C68B]" />
               <span>Decision Log ({history.length})</span>
             </h3>
             <button
@@ -232,7 +232,7 @@ export const RandomDecisionUtil: React.FC = () => {
                 className="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-100 dark:border-white/[0.04] flex items-center justify-between text-xs"
               >
                 <div className="flex items-center gap-2">
-                  <Trophy size={13} className="text-indigo-400 shrink-0" />
+                  <Trophy size={13} className="text-[#2E7D5B] dark:text-[#72C68B] shrink-0" />
                   <span className="font-bold text-slate-900 dark:text-white">{item.winner}</span>
                 </div>
                 <span className="text-[11px] text-slate-400 font-mono">

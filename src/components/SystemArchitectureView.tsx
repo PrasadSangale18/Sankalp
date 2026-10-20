@@ -1538,9 +1538,9 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   </div>
 
                   {/* Sankalp Engineering Implementation */}
-                  <div className="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 space-y-1.5">
+                  <div className="p-4 rounded-2xl bg-[#2E7D5B]/10 border border-[#2E7D5B]/20 space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-mono font-bold text-indigo-400 uppercase tracking-wider">
+                      <span className="text-[10px] font-mono font-bold text-[#2E7D5B] dark:text-[#72C68B] uppercase tracking-wider">
                         Sankalp Production Implementation
                       </span>
                       <span className="text-[10px] font-mono text-emerald-400 font-bold">
@@ -1554,7 +1554,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
 
                   {/* Direct Quote Callout */}
                   <div className="p-3 rounded-xl bg-slate-50 dark:bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-white/[0.08] text-xs text-slate-400 italic flex items-start gap-2">
-                    <Quote size={14} className="text-indigo-400 shrink-0 mt-0.5 not-italic" />
+                    <Quote size={14} className="text-[#2E7D5B] dark:text-[#72C68B] shrink-0 mt-0.5 not-italic" />
                     <span>&ldquo;{article.directQuote}&rdquo;</span>
                   </div>
                 </div>
@@ -1576,7 +1576,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-white/[0.06]">
                 <div className="flex items-center gap-3">
-                  <span className="w-8 h-8 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                  <span className="w-8 h-8 rounded-xl bg-[#2E7D5B]/10 border border-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] font-mono font-bold text-xs flex items-center justify-center shrink-0">
                     {index + 1}
                   </span>
                   <div>
@@ -1586,7 +1586,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                         {layer.level}
                       </span>
                     </h3>
-                    <p className="text-[11px] text-indigo-500 dark:text-indigo-400 font-mono mt-0.5">
+                    <p className="text-[11px] text-[#2E7D5B] dark:text-[#72C68B] font-mono mt-0.5">
                       {layer.tech}
                     </p>
                   </div>
@@ -1634,7 +1634,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 step: '1. Intake',
                 title: 'Capture & Ingest',
                 desc: 'Quick Add, AI Copilot, CSV bulk import, voice prompts',
-                color: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30'
+                color: 'bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border-[#2E7D5B]/30'
               },
               {
                 step: '2. Triage',
@@ -1685,9 +1685,9 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           </div>
 
           {/* Zero Cloud Dependency Statement */}
-          <div className="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="p-4 rounded-2xl bg-[#2E7D5B]/10 border border-[#2E7D5B]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] flex items-center justify-center shrink-0">
                 <ShieldCheck size={20} />
               </div>
               <div>
@@ -1703,7 +1703,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigateSection('settings')}
-                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs cursor-pointer shrink-0 transition-colors shadow-xs"
+                className="px-4 py-2 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-xs cursor-pointer shrink-0 transition-colors shadow-xs"
               >
                 Inspect Storage & Backup
               </button>
@@ -1727,7 +1727,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
 
             <div className="p-5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm">
               <span className="text-[10px] font-mono font-bold uppercase text-slate-400 block mb-1">Active Tasks</span>
-              <span className="text-3xl font-black text-indigo-600 dark:text-indigo-400 font-mono">{metrics.activeTasksCount}</span>
+              <span className="text-3xl font-black text-[#2E7D5B] dark:text-[#72C68B] font-mono">{metrics.activeTasksCount}</span>
               <span className="text-[11px] text-slate-400 block mt-1">{metrics.doneTasksCount} marked completed</span>
             </div>
 
@@ -1747,7 +1747,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           {/* Storage Diagnostics */}
           <div className="p-6 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm space-y-4">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Database size={16} className="text-indigo-500" />
+              <Database size={16} className="text-[#2E7D5B] dark:text-[#72C68B]" />
               <span>Browser Storage Quota & Footprint</span>
             </h3>
 
@@ -1758,7 +1758,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
               </div>
               <div className="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
                 <div
-                  className="bg-indigo-600 h-full rounded-full transition-all duration-300"
+                  className="bg-[#2E7D5B] dark:bg-[#39845A] h-full rounded-full transition-all duration-300"
                   style={{ width: `${Math.max(storageEstimate.percent, 1)}%` }}
                 />
               </div>

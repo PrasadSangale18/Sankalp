@@ -144,12 +144,12 @@ export const DecisionDuelModal: React.FC<DecisionDuelModalProps> = ({
         className="w-full max-w-2xl bg-white dark:bg-[#0D1117] border border-slate-200 dark:border-white/[0.12] rounded-3xl p-5 sm:p-7 shadow-2xl relative overflow-hidden flex flex-col gap-6 text-slate-900 dark:text-slate-100"
       >
         {/* Subtle Ambient Glow */}
-        <div className="absolute top-0 right-1/4 w-80 h-32 bg-indigo-500/10 blur-3xl pointer-events-none rounded-full" />
+        <div className="absolute top-0 right-1/4 w-80 h-32 bg-[#2E7D5B]/10 blur-3xl pointer-events-none rounded-full" />
 
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/[0.08] relative z-10">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-500/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 dark:border-indigo-500/30 flex items-center justify-center shadow-lg shadow-indigo-500/10">
+            <div className="w-10 h-10 rounded-2xl bg-[#2E7D5B]/10 dark:bg-[#39845A]/20 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20 dark:border-[#39845A]/30 flex items-center justify-center shadow-lg shadow-[#2E7D5B]/10">
               <Swords className="w-5 h-5" />
             </div>
             <div>
@@ -189,21 +189,21 @@ export const DecisionDuelModal: React.FC<DecisionDuelModalProps> = ({
               {/* Option Left */}
               <button
                 onClick={() => handleChoose(currentLeft)}
-                className="group p-5 rounded-2xl bg-slate-50 dark:bg-white/[0.02] hover:bg-indigo-50/80 dark:hover:bg-indigo-500/10 border border-slate-200 dark:border-white/[0.08] hover:border-indigo-400 dark:hover:border-indigo-500/50 text-left transition-all duration-200 flex flex-col justify-between gap-4 cursor-pointer relative"
+                className="group p-5 rounded-2xl bg-slate-50 dark:bg-white/[0.02] hover:bg-[#EAF2E8]/80 dark:hover:bg-[#2E7D5B]/15 border border-slate-200 dark:border-white/[0.08] hover:border-[#2E7D5B]/40 dark:hover:border-[#72C68B]/50 text-left transition-all duration-200 flex flex-col justify-between gap-4 cursor-pointer relative"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-200/80 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300">
                     Key: [ 1 ] or [ ← ]
                   </span>
                   {currentLeft.pillar && (
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#2E7D5B] dark:text-[#72C68B]">
                       {currentLeft.pillar}
                     </span>
                   )}
                 </div>
 
                 <div>
-                  <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug">
+                  <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white group-hover:text-[#2E7D5B] dark:group-hover:text-[#72C68B] transition-colors leading-snug">
                     {currentLeft.title}
                   </h4>
                   {currentLeft.body && (

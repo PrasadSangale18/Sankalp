@@ -80,6 +80,7 @@ export interface CanvasWorkspaceProps {
   onNewItem?: () => void;
   currentView?: 'canvas' | 'tree' | 'graph';
   onViewChange?: (view: 'canvas' | 'tree' | 'graph') => void;
+  initialBoardId?: string;
 }
 
 const PILLAR_COLORS: Record<string, { bg: string; text: string; border: string; accent: string }> = {
@@ -143,7 +144,7 @@ const generateLifeOSCanvases = (items: Item[]): CanvasBoard[] => {
     ] : [],
     docTitle: 'Daily Execution & Focus Matrix',
     docContent: {
-      summary: `Active execution stream connecting ${taskNodes.length} key tasks across your AISANKALP quadrants.`,
+      summary: `Active execution stream connecting ${taskNodes.length} key tasks across your SANKALP quadrants.`,
       quote: 'Action produces clarity. Focus on the single highest-leverage deliverable.',
       bullets: taskNodes.map(t => `${t.title} (${t.priority || 'Normal'})`),
       tableRows: taskNodes.map((t, i) => ({
@@ -331,7 +332,8 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
   onEditTask, 
   onNewItem: _onNewItem,
   currentView: _currentView = 'canvas',
-  onViewChange
+  onViewChange,
+  initialBoardId
 }) => {
   const items = useStore(state => state.items);
   const addItemToStore = useStore(state => state.addItem);
@@ -351,8 +353,33 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
   });
 
   const [activeCanvasId, setActiveCanvasId] = useState<string>(() => {
+    if (initialBoardId && canvases.some(c => c.id === initialBoardId)) {
+      return initialBoardId;
+    }
     return canvases[0]?.id || 'execution-matrix';
   });
+
+  // Keep live system canvases (Second Brain & Daily Tasks) dynamically connected to user items
+  useEffect(() => {
+    const liveCanvases = generateLifeOSCanvases(items);
+    setCanvases(prevCanvases => {
+      return liveCanvases.map(live => {
+        const existing = prevCanvases.find(p => p.id === live.id);
+        if (!existing) return live;
+        return {
+          ...live,
+          edges: existing.edges.length > live.edges.length ? existing.edges : live.edges
+        };
+      });
+    });
+  }, [items]);
+
+  // If initialBoardId changes, switch to that canvas
+  useEffect(() => {
+    if (initialBoardId) {
+      setActiveCanvasId(initialBoardId);
+    }
+  }, [initialBoardId]);
 
   // Save to localStorage on change
   useEffect(() => {
@@ -912,10 +939,10 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
   }, [items, libraryFilter, librarySearch]);
 
   return (
-    <div className="flex flex-col h-full w-full bg-slate-50 dark:bg-[#101318] text-slate-800 dark:text-slate-100 select-none overflow-hidden relative font-sans transition-colors">
+    <div className="flex flex-col h-full w-full bg-[#F7F9F6] dark:bg-[#101510] text-slate-800 dark:text-[#F1F5EF] select-none overflow-hidden relative font-sans transition-colors">
       
       {/* 1. TOP COMMAND BAR & FIRST-CLASS VIEW SWITCHER */}
-      <div className="h-13 border-b border-slate-200 dark:border-white/[0.08] bg-white/95 dark:bg-[#101318]/95 backdrop-blur-md px-4 flex items-center justify-between shrink-0 z-30 gap-3">
+      <div className="h-13 border-b border-slate-200 dark:border-[#303B30] bg-white/95 dark:bg-[#101510]/95 backdrop-blur-md px-4 flex items-center justify-between shrink-0 z-30 gap-3">
         
         {/* Left: View Switcher (Canvas / Force Graph / Tree) & Drawer Toggle */}
         <div className="flex items-center gap-2.5 shrink-0">

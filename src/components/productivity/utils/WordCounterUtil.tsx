@@ -207,7 +207,7 @@ export const WordCounterUtil: React.FC = () => {
               type="button"
               onClick={() => setIsBookmarked(!isBookmarked)}
               className={`p-1.5 rounded-lg hover:bg-[#1E2530] transition-colors cursor-pointer ${
-                isBookmarked ? 'text-indigo-400' : 'hover:text-slate-200'
+                isBookmarked ? 'text-[#2E7D5B] dark:text-[#72C68B]' : 'hover:text-slate-200'
               }`}
               title="Bookmark"
             >
@@ -217,7 +217,7 @@ export const WordCounterUtil: React.FC = () => {
               type="button"
               onClick={() => setIsStarred(!isStarred)}
               className={`p-1.5 rounded-lg hover:bg-[#1E2530] transition-colors cursor-pointer ${
-                isStarred ? 'text-indigo-400' : 'hover:text-slate-200'
+                isStarred ? 'text-[#2E7D5B] dark:text-[#72C68B]' : 'hover:text-slate-200'
               }`}
               title="Star"
             >
@@ -229,7 +229,7 @@ export const WordCounterUtil: React.FC = () => {
       {/* 4 PRIMARY METRIC CARDS */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div className="p-4 rounded-xl bg-white dark:bg-[#161B22] border border-slate-200 dark:border-white/[0.08] shadow-2xs text-center flex flex-col justify-center min-h-[92px]">
-          <div className="text-2xl sm:text-3xl font-bold text-indigo-600 dark:text-indigo-400 font-sans tracking-tight">
+          <div className="text-2xl sm:text-3xl font-bold text-[#2E7D5B] dark:text-[#72C68B] font-sans tracking-tight">
             {metrics.words.toLocaleString()}
           </div>
           <div className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mt-1 select-none">
@@ -256,7 +256,7 @@ export const WordCounterUtil: React.FC = () => {
         </div>
 
         <div className="p-4 rounded-xl bg-white dark:bg-[#161B22] border border-slate-200 dark:border-white/[0.08] shadow-2xs text-center flex flex-col justify-center min-h-[92px]">
-          <div className="text-2xl sm:text-3xl font-bold text-indigo-500 dark:text-indigo-300 font-sans tracking-tight">
+          <div className="text-2xl sm:text-3xl font-bold text-[#2E7D5B] dark:text-[#72C68B] dark:text-[#2E7D5B] dark:text-[#72C68B] font-sans tracking-tight">
             {metrics.paragraphs.toLocaleString()}
           </div>
           <div className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mt-1 select-none">
@@ -273,7 +273,7 @@ export const WordCounterUtil: React.FC = () => {
           </span>
           <span>•</span>
           <span className="flex items-center gap-1.5">
-            <Clock size={13} className="text-indigo-400" />
+            <Clock size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
             Reading time: <strong className="text-slate-200">~{metrics.readingTimeMinutes} min</strong>
           </span>
           <span>•</span>
@@ -295,7 +295,7 @@ export const WordCounterUtil: React.FC = () => {
           value={text}
           onChange={(e) => handleTextChange(e.target.value)}
           placeholder="Type or paste your text here to analyze and format..."
-          className="w-full h-64 sm:h-72 p-4 rounded-xl bg-white dark:bg-[#161B22] border border-slate-200 dark:border-white/[0.08] focus:border-indigo-500 outline-none text-slate-900 dark:text-slate-100 text-xs sm:text-sm font-sans leading-relaxed resize-y placeholder-slate-400 dark:placeholder-slate-500 shadow-2xs transition-colors"
+          className="w-full h-64 sm:h-72 p-4 rounded-xl bg-white dark:bg-[#161B22] border border-slate-200 dark:border-white/[0.08] focus:border-[#2E7D5B] dark:focus:border-[#39845A] outline-none text-slate-900 dark:text-slate-100 text-xs sm:text-sm font-sans leading-relaxed resize-y placeholder-slate-400 dark:placeholder-slate-500 shadow-2xs transition-colors"
         />
       </div>
 

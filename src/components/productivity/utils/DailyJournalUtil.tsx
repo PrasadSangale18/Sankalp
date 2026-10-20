@@ -331,7 +331,7 @@ export const DailyJournalUtil: React.FC = () => {
             <button 
               type="button" 
               onClick={() => setViewMode(v => v === 'split' ? 'stacked' : 'split')} 
-              className={`p-1.5 rounded-lg hover:bg-slate-800 hover:text-slate-200 transition-colors ${viewMode === 'split' ? 'text-indigo-400 bg-slate-800/60' : ''}`}
+              className={`p-1.5 rounded-lg hover:bg-slate-800 hover:text-slate-200 transition-colors ${viewMode === 'split' ? 'text-[#2E7D5B] dark:text-[#72C68B] bg-slate-800/60' : ''}`}
               title="Toggle split/side view"
             >
               <Columns2 size={18} />
@@ -350,7 +350,7 @@ export const DailyJournalUtil: React.FC = () => {
               className="p-1.5 rounded-lg hover:bg-slate-800 hover:text-slate-200 transition-colors"
               title="Bookmark tool"
             >
-              <Bookmark size={18} className={isBookmarked ? 'fill-indigo-500 text-indigo-500' : ''} />
+              <Bookmark size={18} className={isBookmarked ? 'fill-[#2E7D5B] dark:fill-[#72C68B] text-[#2E7D5B] dark:text-[#72C68B]' : ''} />
             </button>
             <button 
               type="button" 
@@ -358,7 +358,7 @@ export const DailyJournalUtil: React.FC = () => {
               className="p-1.5 rounded-lg hover:bg-slate-800 hover:text-slate-200 transition-colors"
               title="Star tool"
             >
-              <Star size={18} className={isStarred ? 'fill-indigo-400 text-indigo-400' : ''} />
+              <Star size={18} className={isStarred ? 'fill-[#2E7D5B] dark:fill-[#72C68B] text-[#2E7D5B] dark:text-[#72C68B]' : ''} />
             </button>
           </div>
         </div>
@@ -467,11 +467,11 @@ export const DailyJournalUtil: React.FC = () => {
                 }}
                 className={`group px-3 py-1.5 rounded-lg text-xs font-mono shrink-0 transition-all cursor-pointer flex items-center gap-2 border ${
                   isSelected
-                    ? 'bg-[#1E2632] border-indigo-500/50 text-white shadow-sm'
+                    ? 'bg-[#1E2632] border-[#2E7D5B]/50 dark:border-[#39845A]/50 text-white shadow-sm'
                     : 'bg-[#141A22] border-[#414441] text-slate-400 hover:text-slate-200 hover:border-slate-600'
                 }`}
               >
-                <CalendarIcon size={12} className={isSelected ? 'text-indigo-400' : 'text-slate-500'} />
+                <CalendarIcon size={12} className={isSelected ? 'text-[#2E7D5B] dark:text-[#72C68B]' : 'text-slate-500'} />
                 <span>{entry.date}</span>
                 {isSelected && (
                   <span
@@ -508,7 +508,7 @@ export const DailyJournalUtil: React.FC = () => {
           <button
             type="button"
             onClick={handleNewEntry}
-            className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm"
+            className="px-4 py-2 rounded-lg bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm"
           >
             <Plus size={14} />
             <span>Create Today's Entry</span>
@@ -543,7 +543,7 @@ export const DailyJournalUtil: React.FC = () => {
                   onClick={() => setActiveTab('write')}
                   className={`px-3 py-1 rounded-md text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${
                     activeTab === 'write'
-                      ? 'bg-indigo-600 text-white shadow-sm'
+                      ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-sm'
                       : 'text-slate-400 hover:text-slate-200'
                   }`}
                 >
@@ -555,7 +555,7 @@ export const DailyJournalUtil: React.FC = () => {
                   onClick={() => setActiveTab('preview')}
                   className={`px-3 py-1 rounded-md text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${
                     activeTab === 'preview'
-                      ? 'bg-indigo-600 text-white shadow-sm'
+                      ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-sm'
                       : 'text-slate-400 hover:text-slate-200'
                   }`}
                 >

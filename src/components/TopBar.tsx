@@ -143,7 +143,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           {isDarkMode ? (
             <Sun className="w-5 h-5 text-slate-400 hover:text-amber-400 transition-colors" strokeWidth={2} />
           ) : (
-            <Moon className="w-5 h-5 text-slate-600 hover:text-indigo-600 transition-colors" strokeWidth={2} />
+            <Moon className="w-5 h-5 text-slate-600 hover:text-[#2E7D5B] transition-colors" strokeWidth={2} />
           )}
         </button>
 

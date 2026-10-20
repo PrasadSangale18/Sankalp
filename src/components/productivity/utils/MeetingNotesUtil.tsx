@@ -15,7 +15,7 @@ export const MeetingNotesUtil: React.FC = () => {
   const [attendees, setAttendees] = useState('Prasad (Engineering Lead), System Architect, Frontend Core');
   const [objectives, setObjectives] = useState('Finalize v2.5 production release criteria and verify zero-friction local-first sync.');
   const [agenda, setAgenda] = useState(`1. Review Dexie schema migration stability
-2. Verify removal of legacy orange theme in favor of Linear Electric Indigo
+2. Verify Nature-Inspired Green Productivity Theme
 3. Roll out the 24 Productivity Utilities suite`);
   const [decisions, setDecisions] = useState(`- Approved deployment of 24 standalone browser-native productivity utilities
 - Preserved 100% offline-first Dexie local storage architecture`);
@@ -92,7 +92,7 @@ ${actions.map(a => `| ${a.isDone ? '✅ Done' : '⏳ Pending'} | ${a.assignee} |
       <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <FileText className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+            <FileText className="w-5 h-5 text-[#2E7D5B] dark:text-[#72C68B]" />
             <span>Structured Meeting Notes Template</span>
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">Capture attendees, decisions, and action items with 1-click Markdown or PDF export</p>
@@ -102,7 +102,7 @@ ${actions.map(a => `| ${a.isDone ? '✅ Done' : '⏳ Pending'} | ${a.assignee} |
           <button
             type="button"
             onClick={handleDownloadMarkdown}
-            className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
+            className="px-3.5 py-1.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-colors"
           >
             <Download size={14} />
             <span>Export Markdown</span>
@@ -153,7 +153,7 @@ ${actions.map(a => `| ${a.isDone ? '✅ Done' : '⏳ Pending'} | ${a.assignee} |
             value={attendees}
             onChange={(e) => setAttendees(e.target.value)}
             placeholder="e.g. Alice, Bob, Charlie (PM)"
-            className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-indigo-500"
+            className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A]"
           />
         </div>
 
@@ -167,7 +167,7 @@ ${actions.map(a => `| ${a.isDone ? '✅ Done' : '⏳ Pending'} | ${a.assignee} |
             value={objectives}
             onChange={(e) => setObjectives(e.target.value)}
             placeholder="Primary goal of this meeting session..."
-            className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-indigo-500"
+            className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A]"
           />
         </div>
 
@@ -181,7 +181,7 @@ ${actions.map(a => `| ${a.isDone ? '✅ Done' : '⏳ Pending'} | ${a.assignee} |
             value={agenda}
             onChange={(e) => setAgenda(e.target.value)}
             placeholder="Record discussion points, trade-offs, and perspectives..."
-            className="w-full p-3 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs font-mono text-slate-900 dark:text-white outline-none focus:border-indigo-500 leading-relaxed"
+            className="w-full p-3 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs font-mono text-slate-900 dark:text-white outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A] leading-relaxed"
           />
         </div>
 
@@ -201,7 +201,7 @@ ${actions.map(a => `| ${a.isDone ? '✅ Done' : '⏳ Pending'} | ${a.assignee} |
 
         {/* Action Items Table */}
         <div className="space-y-3 pt-2">
-          <label className="block text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 font-mono">
+          <label className="block text-xs font-bold uppercase tracking-wider text-[#2E7D5B] dark:text-[#72C68B] font-mono">
             Action Items & Ownership ({actions.length})
           </label>
 
@@ -211,26 +211,26 @@ ${actions.map(a => `| ${a.isDone ? '✅ Done' : '⏳ Pending'} | ${a.assignee} |
               value={newAssignee}
               onChange={(e) => setNewAssignee(e.target.value)}
               placeholder="Assignee"
-              className="sm:col-span-3 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-indigo-500"
+              className="sm:col-span-3 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A]"
             />
             <input
               type="text"
               value={newTask}
               onChange={(e) => setNewTask(e.target.value)}
               placeholder="Action deliverable task..."
-              className="sm:col-span-6 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-indigo-500"
+              className="sm:col-span-6 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A]"
             />
             <input
               type="text"
               value={newDueDate}
               onChange={(e) => setNewDueDate(e.target.value)}
               placeholder="Due Date"
-              className="sm:col-span-2 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-indigo-500"
+              className="sm:col-span-2 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A]"
             />
             <button
               type="submit"
               disabled={!newTask.trim()}
-              className="sm:col-span-1 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center justify-center cursor-pointer disabled:opacity-50"
+              className="sm:col-span-1 py-1.5 rounded-lg bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-xs flex items-center justify-center cursor-pointer disabled:opacity-50"
             >
               <Plus size={14} />
             </button>

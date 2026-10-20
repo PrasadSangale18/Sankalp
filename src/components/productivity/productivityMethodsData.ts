@@ -83,7 +83,7 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     rule: 'Never work on a B or C task while an A task remains unfinished.',
     targetUtilId: 'todo-list',
     targetUtilName: 'TODO List',
-    badgeColor: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30'
+    badgeColor: 'bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border-[#2E7D5B]/30'
   },
   {
     id: 'ivy-lee',
@@ -173,7 +173,7 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     rule: 'Never greenlight a major task or feature without calculating its RICE score against existing backlog.',
     targetUtilId: 'rice-scorer',
     targetUtilName: 'RICE Prioritizer',
-    badgeColor: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30'
+    badgeColor: 'bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border-[#2E7D5B]/30'
   },
   {
     id: 'moscow-method',
@@ -203,7 +203,7 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     rule: 'Never rank tasks by urgency alone. A 10-minute task unblocking 3 teammates takes immediate precedence.',
     targetUtilId: 'todo-list',
     targetUtilName: 'TODO List',
-    badgeColor: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30'
+    badgeColor: 'bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border-[#2E7D5B]/30'
   },
   {
     id: 'deadline-buffer-planning',
@@ -213,6 +213,6 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     rule: 'Never plan work up to the deadline. Schedule backward with 20–30% buffer and lock strictly 3 daily priorities.',
     targetUtilId: 'deadline-buffer-planner',
     targetUtilName: 'Deadline & Buffer Planner',
-    badgeColor: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30'
+    badgeColor: 'bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border-[#2E7D5B]/30'
   }
 ];

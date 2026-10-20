@@ -101,13 +101,13 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
       .attr('cx', 16)
       .attr('cy', 16)
       .attr('r', 1)
-      .attr('fill', isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.12)');
+      .attr('fill', isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(46, 125, 91, 0.2)');
 
     // Background rect
     svg.append('rect')
       .attr('width', '100%')
       .attr('height', '100%')
-      .attr('fill', showGrid ? 'url(#force-grid-dots)' : (isDark ? '#0a0a0a' : '#f8fafc'))
+      .attr('fill', showGrid ? 'url(#force-grid-dots)' : (isDark ? '#101510' : '#F7F9F6'))
       .style('pointer-events', 'all');
 
     const g = svg.append('g');
@@ -137,14 +137,19 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
       .force('center', forceCenter(width / 2, height / 2))
       .force('collide', forceCollide().radius((d: any) => d.isRoot ? 46 : d.isPillar ? 34 : 22));
 
-    // Links Rendering
+    // Links Rendering - Dynamic high-contrast stroke for both light and dark modes
     const link = g.append('g')
       .selectAll('line')
       .data(links)
       .enter().append('line')
-      .attr('stroke', (d: any) => d.type === 'reference' ? 'rgba(56, 189, 248, 0.45)' : 'rgba(255, 255, 255, 0.15)')
-      .attr('stroke-width', (d: any) => d.type === 'hierarchy' ? 1.5 : 1.2)
-      .attr('stroke-dasharray', (d: any) => d.type === 'reference' ? '4 3' : 'none');
+      .attr('stroke', (d: any) => {
+        if (d.type === 'reference') {
+          return isDark ? '#72C68B' : '#2E7D5B';
+        }
+        return isDark ? 'rgba(255, 255, 255, 0.25)' : 'rgba(32, 40, 32, 0.32)';
+      })
+      .attr('stroke-width', (d: any) => d.type === 'reference' ? 1.8 : 1.3)
+      .attr('stroke-dasharray', (d: any) => d.type === 'reference' ? '5 3' : 'none');
 
     // Nodes Rendering
     const node = g.append('g')
@@ -171,29 +176,39 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
           });
         }
         link.attr('stroke-opacity', (l: any) => (l.source.id === d.id || l.target.id === d.id) ? 1 : 0.2)
-            .attr('stroke', (l: any) => (l.source.id === d.id || l.target.id === d.id) ? '#38BDF8' : 'rgba(255,255,255,0.12)')
-            .attr('stroke-width', (l: any) => (l.source.id === d.id || l.target.id === d.id) ? 2.2 : 1.2);
+            .attr('stroke', (l: any) => {
+              if (l.source.id === d.id || l.target.id === d.id) {
+                return isDark ? '#72C68B' : '#2E7D5B';
+              }
+              return isDark ? 'rgba(255,255,255,0.12)' : 'rgba(32,40,32,0.15)';
+            })
+            .attr('stroke-width', (l: any) => (l.source.id === d.id || l.target.id === d.id) ? 2.5 : 1.2);
       })
       .on('mouseleave', () => {
         setHoveredNode(null);
         setTooltipPos(null);
-        link.attr('stroke-opacity', 0.8)
-            .attr('stroke', (d: any) => d.type === 'reference' ? 'rgba(56, 189, 248, 0.45)' : 'rgba(255, 255, 255, 0.15)')
-            .attr('stroke-width', (d: any) => d.type === 'hierarchy' ? 1.5 : 1.2);
+        link.attr('stroke-opacity', 0.85)
+            .attr('stroke', (d: any) => {
+              if (d.type === 'reference') {
+                return isDark ? '#72C68B' : '#2E7D5B';
+              }
+              return isDark ? 'rgba(255, 255, 255, 0.25)' : 'rgba(32, 40, 32, 0.32)';
+            })
+            .attr('stroke-width', (d: any) => d.type === 'reference' ? 1.8 : 1.3);
       });
 
     // Outer glow ring
     node.filter((d: any) => d.isRoot || d.isPillar)
       .append('circle')
       .attr('r', (d: any) => d.isRoot ? 28 : 20)
-      .attr('fill', (d: any) => d.color || '#3b82f6')
+      .attr('fill', (d: any) => d.isRoot ? '#2E7D5B' : (d.color || '#4CAF50'))
       .attr('opacity', 0.2);
 
     // Node main circle
     node.append('circle')
       .attr('r', (d: any) => d.isRoot ? 18 : d.isPillar ? 13 : 7)
-      .attr('fill', (d: any) => d.isRoot ? '#6366F1' : d.color || '#38BDF8')
-      .attr('stroke', '#0a0a0a')
+      .attr('fill', (d: any) => d.isRoot ? '#2E7D5B' : (d.color || '#4CAF50'))
+      .attr('stroke', isDark ? '#101510' : '#FFFFFF')
       .attr('stroke-width', 2);
 
     // Node Title Text
@@ -207,7 +222,7 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
       .attr('y', 4)
       .attr('font-size', (d: any) => d.isRoot ? 13 : d.isPillar ? 11.5 : 10.5)
       .attr('font-weight', (d: any) => (d.isRoot || d.isPillar) ? 700 : 500)
-      .attr('fill', (d: any) => (d.isRoot || d.isPillar) ? (isDark ? '#FFFFFF' : '#0F172A') : (isDark ? '#CBD5E1' : '#334155'))
+      .attr('fill', (d: any) => (d.isRoot || d.isPillar) ? (isDark ? '#F1F5EF' : '#202820') : (isDark ? '#A5B0A3' : '#667166'))
       .attr('pointer-events', 'none');
 
     // Subtext for Pillar count
@@ -217,7 +232,7 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
       .attr('x', 18)
       .attr('y', 17)
       .attr('font-size', 9)
-      .attr('fill', isDark ? '#94A3B8' : '#64748B')
+      .attr('fill', isDark ? '#A5B0A3' : '#667166')
       .attr('pointer-events', 'none');
 
     // Tick update loop
@@ -271,20 +286,20 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
   };
 
   return (
-    <div ref={containerRef} className="w-full h-full relative overflow-hidden select-none bg-slate-50 dark:bg-[#0a0a0a] transition-colors">
+    <div ref={containerRef} className="w-full h-full relative overflow-hidden select-none bg-[#F7F9F6] dark:bg-[#101510] transition-colors">
       {/* SVG Container */}
       <svg ref={svgRef} className="w-full h-full block cursor-grab active:cursor-grabbing" />
 
       {/* Floating Node Tooltip */}
       {hoveredNode && tooltipPos && (
         <div
-          className="absolute z-30 pointer-events-none p-3 rounded-xl bg-white/95 dark:bg-[#0C121D]/95 border border-slate-200 dark:border-[#38BDF8]/40 shadow-2xl backdrop-blur-md text-slate-800 dark:text-white max-w-xs animate-fade-in"
+          className="absolute z-30 pointer-events-none p-3 rounded-xl bg-white/95 dark:bg-[#181F19]/95 border border-slate-200 dark:border-[#303B30] shadow-2xl backdrop-blur-md text-slate-800 dark:text-white max-w-xs animate-fade-in"
           style={{ left: tooltipPos.x, top: tooltipPos.y }}
         >
           <div className="flex items-center gap-1.5 mb-1">
             <span
               className="w-2 h-2 rounded-full"
-              style={{ backgroundColor: hoveredNode.color || '#38BDF8' }}
+              style={{ backgroundColor: hoveredNode.color || '#2E7D5B' }}
             />
             <span className="text-[10px] font-mono uppercase text-slate-500 dark:text-slate-400 font-bold tracking-wider">
               {hoveredNode.isRoot ? 'System Core' : hoveredNode.isPillar ? 'Life Pillar' : (hoveredNode.itemType || 'Item')}
@@ -308,27 +323,27 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
       )}
 
       {/* Floating Mini-Legend Bar (Bottom Left) */}
-      <div className="absolute bottom-3 left-4 z-20 flex items-center gap-3 px-3 py-1.5 rounded-xl bg-white/95 dark:bg-[#191a19]/90 border border-slate-200 dark:border-white/[0.08] backdrop-blur-md text-[11px] text-slate-600 dark:text-slate-400 shadow-xl pointer-events-auto">
+      <div className="absolute bottom-3 left-4 z-20 flex items-center gap-3 px-3 py-1.5 rounded-xl bg-white/95 dark:bg-[#181F19]/90 border border-slate-200 dark:border-[#303B30] backdrop-blur-md text-[11px] text-slate-600 dark:text-slate-400 shadow-xl pointer-events-auto">
         <div className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-[#6366F1]" />
+          <span className="w-2 h-2 rounded-full bg-[#2E7D5B]" />
           <span className="text-slate-700 dark:text-slate-300 font-medium">SANKALP Core</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-[#38BDF8]" />
+          <span className="w-2 h-2 rounded-full bg-[#A3B89B]" />
           <span className="text-slate-700 dark:text-slate-300 font-medium">5 Pillars</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-[#10B981]" />
+          <span className="w-2 h-2 rounded-full bg-[#4CAF50]" />
           <span className="text-slate-700 dark:text-slate-300 font-medium">Tasks &amp; Notes</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="w-3 h-0.5 border-t border-dashed border-[#38BDF8]" />
+          <span className="w-3 h-0.5 border-t border-dashed border-[#2E7D5B] dark:border-[#72C68B]" />
           <span className="text-slate-700 dark:text-slate-300 font-medium">Wiki-Links</span>
         </div>
       </div>
 
       {/* Floating Bottom-Right Zoom Dock */}
-      <div className="absolute bottom-3 right-4 z-20 flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/95 dark:bg-[#191a19]/90 border border-slate-200 dark:border-white/[0.08] backdrop-blur-md text-xs shadow-xl pointer-events-auto">
+      <div className="absolute bottom-3 right-4 z-20 flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/95 dark:bg-[#181F19]/90 border border-slate-200 dark:border-[#303B30] backdrop-blur-md text-xs shadow-xl pointer-events-auto">
         <button
           type="button"
           onClick={handleZoomOut}

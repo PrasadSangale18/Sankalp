@@ -17,7 +17,7 @@ export function generateMindMapData(items: Item[], showPrivate: boolean) {
     isRoot: true, 
     group: 'root',
     type: 'root',
-    color: '#6366F1'
+    color: '#2E7D5B'
   });
 
   // 5 Strategic Pillars

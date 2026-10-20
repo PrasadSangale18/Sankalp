@@ -48,7 +48,7 @@ Drop ideas, code snippets, temporary clipboard fragments, or draft notes here.
       <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <FileEdit className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+            <FileEdit className="w-5 h-5 text-[#2E7D5B] dark:text-[#72C68B]" />
             <span>Ephemeral Scratchpad</span>
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">Instant autosaving buffer with live word count and Markdown export</p>
@@ -60,7 +60,7 @@ Drop ideas, code snippets, temporary clipboard fragments, or draft notes here.
             onClick={() => setShowPreview(!showPreview)}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all flex items-center gap-1.5 cursor-pointer ${
               showPreview
-                ? 'bg-indigo-600 text-white border-indigo-600'
+                ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white border-[#2E7D5B] dark:border-[#39845A]'
                 : 'bg-slate-100 dark:bg-[#0a0a0a] border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-300'
             }`}
           >

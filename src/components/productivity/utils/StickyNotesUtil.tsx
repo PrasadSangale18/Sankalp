@@ -42,16 +42,16 @@ interface ColorConfig {
 const COLOR_CONFIGS: ColorConfig[] = [
   {
     id: 'indigo',
-    name: 'Indigo',
+    name: 'Forest Green',
     dot: '#6366f1',
     darkBg: 'bg-[#1E1B4B]',
     darkBorder: 'border-[#3730A3]',
-    darkText: 'text-indigo-100',
-    darkPlaceholder: 'placeholder-indigo-200/35',
-    lightBg: 'bg-indigo-100',
-    lightBorder: 'border-indigo-300',
-    lightText: 'text-indigo-950',
-    lightPlaceholder: 'placeholder-indigo-800/40'
+    darkText: 'text-[#EAF2E8]',
+    darkPlaceholder: 'placeholder-[#A3B89B]/40',
+    lightBg: 'bg-[#EAF2E8]',
+    lightBorder: 'border-[#A3B89B]',
+    lightText: 'text-[#202820]',
+    lightPlaceholder: 'placeholder-[#667166]/50'
   },
   {
     id: 'green',
@@ -430,7 +430,7 @@ export const StickyNotesUtil: React.FC = () => {
               type="button"
               onClick={() => setIsBookmarked(!isBookmarked)}
               className={`p-1.5 rounded-lg hover:bg-[#1E2530] transition-colors cursor-pointer ${
-                isBookmarked ? 'text-indigo-400' : 'hover:text-slate-200'
+                isBookmarked ? 'text-[#2E7D5B] dark:text-[#72C68B]' : 'hover:text-slate-200'
               }`}
               title="Bookmark"
             >
@@ -440,7 +440,7 @@ export const StickyNotesUtil: React.FC = () => {
               type="button"
               onClick={() => setIsStarred(!isStarred)}
               className={`p-1.5 rounded-lg hover:bg-[#1E2530] transition-colors cursor-pointer ${
-                isStarred ? 'text-indigo-400' : 'hover:text-slate-200'
+                isStarred ? 'text-[#2E7D5B] dark:text-[#72C68B]' : 'hover:text-slate-200'
               }`}
               title="Star"
             >

@@ -421,7 +421,7 @@ export const TodoListUtil: React.FC = () => {
   const getPriorityBadgeClass = (priority?: AbcdePriority) => {
     switch (priority) {
       case 'A': return 'bg-rose-500/20 text-rose-400 border-rose-500/30';
-      case 'B': return 'bg-indigo-500/20 text-indigo-400 border-indigo-500/30';
+      case 'B': return 'bg-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] border-[#2E7D5B]/30 dark:border-[#39845A]/30';
       case 'C': return 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30';
       case 'D': return 'bg-purple-500/20 text-purple-400 border-purple-500/30';
       case 'E': return 'bg-slate-500/20 text-slate-400 border-slate-500/30';
@@ -468,7 +468,7 @@ export const TodoListUtil: React.FC = () => {
               type="button"
               onClick={() => setIsBookmarked(!isBookmarked)}
               className={`p-1.5 rounded-lg hover:bg-[#1E2530] transition-colors cursor-pointer ${
-                isBookmarked ? 'text-indigo-400' : 'hover:text-slate-200'
+                isBookmarked ? 'text-[#2E7D5B] dark:text-[#72C68B]' : 'hover:text-slate-200'
               }`}
               title="Bookmark"
             >
@@ -490,7 +490,7 @@ export const TodoListUtil: React.FC = () => {
       {/* IVY LEE PROTOCOL & DEPENDENCY BANNER */}
       <div className="p-3.5 rounded-xl bg-slate-900/60 border border-[#414441] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div className="flex items-center gap-2">
-          <Award size={16} className="text-indigo-400 shrink-0" />
+          <Award size={16} className="text-[#2E7D5B] dark:text-[#72C68B] shrink-0" />
           <span className="text-xs font-semibold text-slate-300">
             Ivy Lee Protocol: Execute Task #1 fully before looking at #2. Daily limit: strictly 6 tasks.
           </span>
@@ -519,12 +519,12 @@ export const TodoListUtil: React.FC = () => {
             value={inputTitle}
             onChange={(e) => setInputTitle(e.target.value)}
             placeholder="Add a new task (e.g. Unblock staging environment, Review PR)..."
-            className="flex-1 bg-slate-50 dark:bg-[#101318] border border-slate-200 dark:border-white/[0.08] rounded-lg px-3.5 py-2 text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors font-sans"
+            className="flex-1 bg-slate-50 dark:bg-[#101318] border border-slate-200 dark:border-white/[0.08] rounded-lg px-3.5 py-2 text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A] transition-colors font-sans"
           />
           <button
             type="submit"
             disabled={!inputTitle.trim()}
-            className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white font-medium text-xs sm:text-sm flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 shadow-sm"
+            className="px-4 py-2 rounded-lg bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] disabled:opacity-40 text-white font-medium text-xs sm:text-sm flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 shadow-sm"
           >
             <Plus size={15} />
             <span>Add Task</span>
@@ -597,7 +597,7 @@ export const TodoListUtil: React.FC = () => {
                 onClick={() => setFilter(mode)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors whitespace-nowrap ${
                   isActive
-                    ? 'bg-indigo-600 text-white font-semibold shadow-xs'
+                    ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white font-semibold shadow-xs'
                     : 'bg-white dark:bg-[#1E2530] border border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#26303E]'
                 }`}
               >
@@ -640,7 +640,7 @@ export const TodoListUtil: React.FC = () => {
                 className={`p-3 rounded-lg bg-white dark:bg-[#161B22] border ${
                   todo.isBlocker ? 'border-rose-500/40 bg-rose-50 dark:bg-rose-950/20' : 'border-slate-200 dark:border-white/[0.08]'
                 } shadow-2xs flex items-center justify-between gap-3 text-xs sm:text-sm transition-all group ${
-                  draggedIndex === idx ? 'opacity-50 ring-1 ring-indigo-500' : 'hover:border-slate-300 dark:hover:border-white/[0.18]'
+                  draggedIndex === idx ? 'opacity-50 ring-1 ring-[#2E7D5B]' : 'hover:border-slate-300 dark:hover:border-white/[0.18]'
                 }`}
               >
                 {/* Drag Handle & Checkbox & Title */}
@@ -659,7 +659,7 @@ export const TodoListUtil: React.FC = () => {
                         idx === 0 
                           ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' 
                           : idx < 6
-                          ? 'bg-indigo-500/20 text-indigo-400 border-indigo-500/30'
+                          ? 'bg-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] border-[#2E7D5B]/30 dark:border-[#39845A]/30'
                           : 'bg-slate-800 text-slate-500 border-slate-700'
                       }`}
                       title={idx === 0 ? 'Ivy Lee Focus #1 (Execute First)' : `Ivy Lee #${idx + 1}`}
@@ -673,7 +673,7 @@ export const TodoListUtil: React.FC = () => {
                     onClick={() => toggleComplete(todo.id)}
                     className={`w-4 h-4 rounded border flex items-center justify-center transition-all cursor-pointer shrink-0 ${
                       todo.isCompleted
-                        ? 'bg-indigo-600 border-indigo-600 text-white'
+                        ? 'bg-[#2E7D5B] dark:bg-[#39845A] border-[#2E7D5B] dark:border-[#39845A] text-white'
                         : 'border-slate-600 hover:border-slate-400 bg-transparent'
                     }`}
                     title={todo.isCompleted ? 'Mark incomplete' : 'Mark complete'}
@@ -692,7 +692,7 @@ export const TodoListUtil: React.FC = () => {
                         if (e.key === 'Escape') cancelEdit();
                       }}
                       autoFocus
-                      className="flex-1 bg-white dark:bg-[#1A222D] px-2.5 py-1 rounded border border-indigo-500 outline-none text-xs sm:text-sm text-slate-900 dark:text-white"
+                      className="flex-1 bg-white dark:bg-[#1A222D] px-2.5 py-1 rounded border border-[#2E7D5B] dark:border-[#39845A] outline-none text-xs sm:text-sm text-slate-900 dark:text-white"
                     />
                   ) : (
                     <span 
