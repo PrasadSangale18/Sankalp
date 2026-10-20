@@ -28,7 +28,7 @@ export const SidebarToggleButton: React.FC<SidebarToggleButtonProps> = ({
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
       aria-label={ariaLabel}
-      className={`p-2 rounded-xl text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] border border-transparent hover:border-slate-200 dark:hover:border-white/[0.1] transition-all active:scale-95 flex items-center justify-center cursor-pointer ${className}`}
+      className={`w-10 h-10 rounded-full text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0 ${className}`}
     >
       {/* Mobile: 3 horizontal lines (Classic Hamburger Menu) */}
       {(variant === 'auto' || variant === 'menu') && (

@@ -6,9 +6,9 @@ import {
   injectSankalpItemsIntoPrompt
 } from './productivityPromptsData';
 
-describe('Productivity Prompts Data Catalog (166 Prompts)', () => {
-  it('contains exactly 166 prompts with sequential IDs 1 to 166', () => {
-    expect(PRODUCTIVITY_PROMPTS_DATA).toHaveLength(166);
+describe('Productivity Prompts Data Catalog (196 Prompts)', () => {
+  it('contains exactly 196 prompts with sequential IDs 1 to 196', () => {
+    expect(PRODUCTIVITY_PROMPTS_DATA).toHaveLength(196);
     PRODUCTIVITY_PROMPTS_DATA.forEach((item, index) => {
       expect(item.id).toBe(index + 1);
       expect(item.title).toBeTruthy();
@@ -21,7 +21,7 @@ describe('Productivity Prompts Data Catalog (166 Prompts)', () => {
 
   it('matches all category counts specified in PROMPT_CATEGORIES', () => {
     const allCat = PROMPT_CATEGORIES.find(c => c.id === 'all');
-    expect(allCat?.count).toBe(166);
+    expect(allCat?.count).toBe(196);
 
     const categoryCounts: Record<string, number> = {};
     PRODUCTIVITY_PROMPTS_DATA.forEach(item => {
@@ -82,7 +82,7 @@ describe('Productivity Prompts Data Catalog (166 Prompts)', () => {
   });
 
   it('contains the 10 GreatPrompts Time Management prompts (IDs 157-166)', () => {
-    const timeManagementPrompts = PRODUCTIVITY_PROMPTS_DATA.slice(156);
+    const timeManagementPrompts = PRODUCTIVITY_PROMPTS_DATA.slice(156, 166);
     expect(timeManagementPrompts).toHaveLength(10);
 
     // 157: Master Template
@@ -110,6 +110,23 @@ describe('Productivity Prompts Data Catalog (166 Prompts)', () => {
     expect(advTechniques?.category).toBe('time_management');
     expect(advTechniques?.level).toBe('Advanced');
     expect(advTechniques?.compatibleModels).toContain('GPT-4');
+  });
+
+  it('contains the 30 AI Productivity Prompts Suite (IDs 167-196)', () => {
+    const aiProductivityPrompts = PRODUCTIVITY_PROMPTS_DATA.slice(166, 196);
+    expect(aiProductivityPrompts).toHaveLength(30);
+
+    const weeklyMatrix = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 167);
+    expect(weeklyMatrix?.title).toBe('Weekly Priority Matrix & Time Allocation');
+    expect(weeklyMatrix?.category).toBe('prioritization');
+
+    const personalOS = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 195);
+    expect(personalOS?.title).toBe('Personal Energy Management Operating System');
+    expect(personalOS?.category).toBe('anti_procrastination');
+
+    const retrospective = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 196);
+    expect(retrospective?.title).toBe('Team Weekly Review & Retrospective Planning Ritual');
+    expect(retrospective?.category).toBe('systems_audit');
   });
 
   it('correctly builds formula prompts using the universal 7-factor formula', () => {

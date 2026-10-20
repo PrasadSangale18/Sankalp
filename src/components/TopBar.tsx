@@ -93,36 +93,46 @@ export const TopBar: React.FC<TopBarProps> = ({
         </h1>
       </div>
 
-      {/* Center: Official Website Name SANKALP ONLY (NO LOGO) & Search Capsule */}
-      <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+      {/* Center: Big Capital SANKALP Brand Title (Centered absolute like Prahari, hover color change, NO logo, NO pill) */}
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center pointer-events-auto z-10">
         <button
           type="button"
           onClick={onLogoClick}
-          className="px-2.5 py-1 rounded-full hover:bg-slate-100/80 dark:hover:bg-white/[0.06] transition-all duration-200 cursor-pointer select-none"
+          className="text-base sm:text-xl md:text-2xl font-black tracking-[0.18em] sm:tracking-[0.25em] text-slate-900 dark:text-white uppercase font-mono select-none hover:text-orange-500 dark:hover:text-orange-400 transition-colors drop-shadow-xs whitespace-nowrap cursor-pointer bg-transparent border-0 p-0 focus:outline-none"
           title="SANKALP — Return to Primary Matrix"
         >
-          <span className="text-base sm:text-lg md:text-xl font-black tracking-[0.25em] text-slate-900 dark:text-white uppercase font-mono transition-colors whitespace-nowrap">
-            SANKALP
-          </span>
+          SANKALP
         </button>
-
-        {onSearchClick && (
-          <button
-            type="button"
-            onClick={onSearchClick}
-            className="hidden md:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100/70 hover:bg-slate-100 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] border border-slate-200/60 dark:border-white/[0.08] text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 shadow-2xs hover:border-slate-300 dark:hover:border-white/[0.18] transition-all cursor-pointer group"
-          >
-            <Search size={13} className="text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200 transition-colors" />
-            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Search threads, tasks...</span>
-            <span className="ml-1 px-1.5 py-0.2 rounded-full bg-white dark:bg-white/[0.08] text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 border border-slate-200/60 dark:border-white/[0.06]">
-              ⌘ K
-            </span>
-          </button>
-        )}
       </div>
 
-      {/* Right Controls: Quick Capture, Theme Toggle, Bell (12) - Borderless like slide button */}
-      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 justify-end">
+      {/* Right Controls: Quick Capture, Search, Theme Toggle, Bell (Circular buttons like YouTube) */}
+      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 justify-end z-20">
+        {onSearchClick && (
+          <>
+            {/* Expanded Search pill on xl screens */}
+            <button
+              type="button"
+              onClick={onSearchClick}
+              className="hidden xl:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100/70 hover:bg-slate-100 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] border border-slate-200/60 dark:border-white/[0.08] text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 shadow-2xs hover:border-slate-300 dark:hover:border-white/[0.18] transition-all cursor-pointer group mr-1"
+            >
+              <Search size={13} className="text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200 transition-colors" />
+              <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Search threads, tasks...</span>
+              <span className="ml-1 px-1.5 py-0.2 rounded-full bg-white dark:bg-white/[0.08] text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 border border-slate-200/60 dark:border-white/[0.06]">
+                ⌘ K
+              </span>
+            </button>
+            {/* Circular Search icon button on md-lg screens */}
+            <button
+              type="button"
+              onClick={onSearchClick}
+              className="hidden md:flex xl:hidden w-10 h-10 rounded-full text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-all active:scale-95 items-center justify-center cursor-pointer shrink-0"
+              title="Search (⌘ K)"
+            >
+              <Search size={18} />
+            </button>
+          </>
+        )}
+
         {/* Cirrus Quick Capture Pill Button (Nature-Inspired Forest Green) */}
         {onQuickCapture && (
           <button
@@ -136,11 +146,11 @@ export const TopBar: React.FC<TopBarProps> = ({
           </button>
         )}
 
-        {/* Theme Toggle Button - Borderless (Same style as Sidebar Toggle Button) */}
+        {/* Theme Toggle Button - Circular button (like YouTube) */}
         <button
           type="button"
           onClick={onToggleDarkMode}
-          className="p-2 rounded-xl text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] border border-transparent hover:border-slate-200 dark:hover:border-white/[0.1] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0"
+          className="w-10 h-10 rounded-full text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0"
           title={isDarkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
         >
           {isDarkMode ? (
@@ -150,15 +160,15 @@ export const TopBar: React.FC<TopBarProps> = ({
           )}
         </button>
 
-        {/* Executive Notification Bell - Borderless (Same style as Sidebar Toggle Button) */}
+        {/* Executive Notification Bell - Circular button (like YouTube) */}
         <button
           type="button"
           onClick={() => alert("12 Executive Alerts Active:\n• 1 Critical Eat-the-Frog MIT pending\n• 3 High-Impact Decision items scheduled\n• 8 Habit routines primed for completion")}
-          className="relative p-2 rounded-xl text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] border border-transparent hover:border-slate-200 dark:hover:border-white/[0.1] transition-all active:scale-95 flex items-center justify-center cursor-pointer select-none shrink-0"
+          className="relative w-10 h-10 rounded-full text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-all active:scale-95 flex items-center justify-center cursor-pointer select-none shrink-0"
           title="Executive Alerts (12 active notifications)"
         >
           <Bell className="w-5 h-5" strokeWidth={2} />
-          <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white dark:ring-[#101510]" />
+          <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white dark:ring-[#101510]" />
         </button>
 
         {/* Optional Right Action Slot */}

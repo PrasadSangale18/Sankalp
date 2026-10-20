@@ -23,17 +23,17 @@ export interface ProductivityPromptItem {
 }
 
 export const PROMPT_CATEGORIES = [
-  { id: 'all', label: 'All Prompts', count: 166 },
-  { id: 'planning', label: 'Day Planning', count: 15 },
-  { id: 'prioritization', label: 'Task Prioritization', count: 24 },
-  { id: 'time_management', label: 'Time Management', count: 24 },
-  { id: 'anti_procrastination', label: 'Beating Procrastination', count: 13 },
-  { id: 'work_execution', label: 'Work & Projects', count: 24 },
-  { id: 'email_comms', label: 'Email & Comms', count: 16 },
+  { id: 'all', label: 'All Prompts', count: 196 },
+  { id: 'planning', label: 'Day Planning', count: 16 },
+  { id: 'prioritization', label: 'Task Prioritization', count: 30 },
+  { id: 'time_management', label: 'Time Management', count: 30 },
+  { id: 'anti_procrastination', label: 'Beating Procrastination', count: 16 },
+  { id: 'work_execution', label: 'Work & Projects', count: 30 },
+  { id: 'email_comms', label: 'Email & Comms', count: 22 },
   { id: 'writing_content', label: 'Writing Faster', count: 10 },
   { id: 'research_analysis', label: 'Research & Analysis', count: 10 },
   { id: 'learning_mastery', label: 'Learning Faster', count: 10 },
-  { id: 'systems_audit', label: 'Systems & Reviews', count: 20 }
+  { id: 'systems_audit', label: 'Systems & Reviews', count: 22 }
 ] as const;
 
 export const PRODUCTIVITY_PROMPTS_DATA: ProductivityPromptItem[] = [
@@ -1811,6 +1811,411 @@ export const PRODUCTIVITY_PROMPTS_DATA: ProductivityPromptItem[] = [
     tags: ['advanced techniques', 'expert level', '2026 strategies', 'chrono-blocking', 'greatprompts'],
     level: 'Advanced',
     compatibleModels: ['GPT-4', 'Claude', 'ChatGPT']
+  },
+
+  // =========================================================================
+  // 17. GPT Prompts: AI Productivity Prompts Suite (167–196)
+  // Source: gptprompts.ai/ai-productivity-prompts
+  // =========================================================================
+
+  // --- Task Management & Prioritization (167–172) ---
+  {
+    id: 167,
+    category: 'prioritization',
+    categoryLabel: 'Task Prioritization',
+    title: 'Weekly Priority Matrix & Time Allocation',
+    subtitle: 'Constructs an Eisenhower-style priority matrix weighing deadlines, impact, dependencies, and effort.',
+    prompt: `You are an expert project management assistant. Help me create a weekly priority matrix for these tasks: [list tasks]. Consider deadlines, impact, dependencies, and effort required. Provide a structured prioritization with reasoning and recommended time allocation.`,
+    outputFormat: 'Four-tier priority matrix table (Task, Priority Tier, Dependencies, Effort, Recommended Hours Allocation, Strategic Reasoning)',
+    recommendedRole: 'Senior Project Management Director',
+    tags: ['weekly priority', 'priority matrix', 'time allocation', 'dependencies', 'gptprompts'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 168,
+    category: 'prioritization',
+    categoryLabel: 'Task Prioritization',
+    title: 'Large Project Subtask & Milestone Breakdown',
+    subtitle: 'Deconstructs complex, overwhelming projects into sequenced milestones, acceptance criteria, and blocker alerts.',
+    prompt: `I need to break down this large project into manageable subtasks: [project description]. Create a detailed task breakdown with milestones, dependencies, and realistic time estimates. Include success criteria for each task and any potential blockers to anticipate.`,
+    outputFormat: 'Work Breakdown Structure (WBS): Milestones 1-4, Atomic Subtasks, Time Estimates, Pre-requisites, Success Criteria, Risk Mitigation Matrix',
+    recommendedRole: 'Technical Program Manager (TPM)',
+    tags: ['project breakdown', 'subtasks', 'wbs', 'milestones', 'blockers', 'gptprompts'],
+    level: 'Advanced',
+    compatibleModels: ['ChatGPT', 'Claude', 'GPT-4']
+  },
+  {
+    id: 169,
+    category: 'prioritization',
+    categoryLabel: 'Task Prioritization',
+    title: '4-Way Task Audit & Daily Schedule Optimizer',
+    subtitle: 'Sorts task lists into quick wins (<30 min), high-leverage tasks, delegation candidates, and batched clusters.',
+    prompt: `Act as my productivity coach. Analyze this task list and identify: (1) quick wins under 30 minutes, (2) high-impact tasks, (3) tasks that could be delegated or automated, (4) tasks that can be batched together. Provide a recommended daily schedule.`,
+    outputFormat: '4-Way Categorization Table (Quick Wins, High-Impact, Delegation/Automation, Batch Clusters) plus Chrono-aligned Daily Schedule',
+    recommendedRole: 'Executive Productivity Coach',
+    tags: ['task audit', 'quick wins', 'high impact', 'batching', 'delegation', 'gptprompts'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 170,
+    category: 'prioritization',
+    categoryLabel: 'Task Prioritization',
+    title: 'Task Management System Architecture Designer',
+    subtitle: 'Architects an end-to-end task taxonomy, workflow statuses, priority ladders, and review cadences for your tool.',
+    prompt: `Help me implement a task management system using [tool name]. I currently have [number] of tasks across [areas]. Design a system with categories, priority levels, status workflows, and review cadence that matches my team size and project complexity.`,
+    outputFormat: 'Complete Operating System Blueprint: Category Taxonomy, 4-Stage Status Pipeline, Priority Matrix, and Daily/Weekly Review Cadences',
+    recommendedRole: 'Enterprise Workflow Solutions Architect',
+    tags: ['task system', 'workflow design', 'categories', 'review cadence', 'gptprompts'],
+    level: 'Advanced',
+    compatibleModels: ['GPT-4', 'Claude', 'ChatGPT']
+  },
+  {
+    id: 171,
+    category: 'prioritization',
+    categoryLabel: 'Task Prioritization',
+    title: 'Quarterly Task Backlog & Initiative Roadmap',
+    subtitle: 'Builds a balanced 3-month roadmap balancing maintenance, strategic OKRs, learning, and unplanned buffer.',
+    prompt: `Create a task backlog for my [role/team] covering the next quarter. Include: routine maintenance tasks, strategic initiatives, skill development activities, and buffer time for unexpected priorities. Organize by month and flag dependencies between tasks.`,
+    outputFormat: 'Quarterly OKR Gantt-style Backlog: Month-by-Month Schedule (Maintenance, Strategic, Growth, Buffer) with Dependency Flags',
+    recommendedRole: 'Strategic Operations Planner',
+    tags: ['quarterly backlog', 'roadmap', 'strategic initiatives', 'buffer time', 'gptprompts'],
+    level: 'Advanced',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 172,
+    category: 'prioritization',
+    categoryLabel: 'Task Prioritization',
+    title: 'Task Overload Triage (4D Audit: Delegate, Defer, Delete, Redesign)',
+    subtitle: 'Emergency cognitive reset for overwhelming workloads using rigorous 4D triage criteria.',
+    prompt: `I struggle with task overload. My current workload includes: [describe tasks]. Help me audit these tasks and recommend which to: delegate, defer, delete, or redesign. Include criteria for each category and implementation steps.`,
+    outputFormat: '4D Triage Action Matrix (Delegate, Defer, Delete, Redesign) with Decision Criteria and Immediate 48-Hour Unburdening Steps',
+    recommendedRole: 'Workload De-escalation & Triage Specialist',
+    tags: ['task overload', 'triage', 'delegate', 'defer', 'delete', 'redesign', 'gptprompts'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+
+  // --- Time Optimization & Schedule Management (173–178) ---
+  {
+    id: 173,
+    category: 'time_management',
+    categoryLabel: 'Time Management',
+    title: 'Daily Schedule Diagnostic & Friction Eliminator',
+    subtitle: 'Dissects your current calendar to eliminate context switches, meetings traps, and reclaim uninterrupted deep work.',
+    prompt: `Analyze my typical day: [describe schedule and activities]. Identify time wasters, context switches, and inefficiencies. Provide a redesigned schedule that blocks focus time, reduces interruptions, and builds in review and planning time.`,
+    outputFormat: 'Schedule Diagnostic: Friction & Context-Switch Audit, Heatmap Inefficiencies, and Restructured Hour-by-Hour Ideal Schedule',
+    recommendedRole: 'Cognitive Ergonomics & Time-Blocking Consultant',
+    tags: ['schedule diagnostic', 'context switches', 'time wasters', 'focus blocks', 'gptprompts'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 174,
+    category: 'time_management',
+    categoryLabel: 'Time Management',
+    title: 'Weekly Meeting Audit & Async Consolidation Evaluator',
+    subtitle: 'Audits weekly calendar meetings, determining what should be cancelled, async memoized, or consolidated.',
+    prompt: `I have [number] of meetings scheduled this week. Help me evaluate which meetings are necessary, which could be async updates, and which should be consolidated. Provide agenda recommendations and decision-making criteria for each meeting.`,
+    outputFormat: 'Meeting Triage Matrix: Essential Sync vs Async Memo vs Eliminate, Decision Criteria, and Consolidated Agenda Templates',
+    recommendedRole: 'Chief of Staff & Calendar Hygiene Officer',
+    tags: ['meeting audit', 'async updates', 'meeting reduction', 'time optimization', 'gptprompts'],
+    level: 'Advanced',
+    compatibleModels: ['ChatGPT', 'Claude', 'GPT-4']
+  },
+  {
+    id: 175,
+    category: 'time_management',
+    categoryLabel: 'Time Management',
+    title: 'Team Deep Work Operating Schedule',
+    subtitle: 'Designs organizational focus windows, silent mornings, async office hours, and collaborative sync slots.',
+    prompt: `Create a deep work schedule for my team of [size]. We work on [type of work] and need sustained focus blocks. Design a system that: protects focus time, minimizes meetings, accommodates async collaboration, and includes review cycles.`,
+    outputFormat: 'Team Temporal Protocol: Synchronous vs Asynchronous Windows, No-Meeting Days/Blocks, SLA Response Expectations',
+    recommendedRole: 'Organizational Design & Deep Work Strategist',
+    tags: ['deep work schedule', 'team focus', 'async collaboration', 'no-meeting blocks', 'gptprompts'],
+    level: 'Advanced',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 176,
+    category: 'time_management',
+    categoryLabel: 'Time Management',
+    title: 'Zero-Inbox Email Management & Automation Architecture',
+    subtitle: 'Transforms chaotic inboxes into disciplined batch-processing workflows with triage rules and templates.',
+    prompt: `I spend too much time on email. My current process: [describe process]. Design an email management system with: time blocks, triage rules, response templates, and delegation guidelines. Include automation suggestions.`,
+    outputFormat: 'Email OS: 2x Daily Batch Timeblocks, 4-Folder Triage Rules (Action, Read, Waiting, Archive), 5 Snippet Templates, Filter Rules',
+    recommendedRole: 'Executive Communications Systems Architect',
+    tags: ['email management', 'zero inbox', 'triage rules', 'email templates', 'automation', 'gptprompts'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 177,
+    category: 'time_management',
+    categoryLabel: 'Time Management',
+    title: 'Customized Pomodoro Interval System for Deep Work',
+    subtitle: 'Tailors Pomodoro ratios (e.g. 50/10, 90/20) to cognitive task complexity with physical reset protocols.',
+    prompt: `Help me implement the Pomodoro technique for [specific work]. My typical tasks take [duration]. Design a customized interval system with: work blocks, break activities, weekly review structure, and productivity tracking.`,
+    outputFormat: 'Calibrated Pomodoro Framework: Work/Break Durations, Cognitive Reset Activities, Tally Tracker, and Fatigue Mitigation Rules',
+    recommendedRole: 'Cognitive Endurance & Pacing Coach',
+    tags: ['pomodoro technique', 'custom intervals', 'break activities', 'focus tracking', 'gptprompts'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 178,
+    category: 'time_management',
+    categoryLabel: 'Time Management',
+    title: 'Time Allocation Audit & High-Impact Transition Plan',
+    subtitle: 'Calculates the delta between current hours and optimal high-ROI allocation, creating a stepped transition plan.',
+    prompt: `Audit my time allocation across: [list major work areas]. I currently spend [approximate hours] on each. What should my ideal allocation be to maximize impact? Provide a transition plan to shift from current to ideal state.`,
+    outputFormat: 'Strategic Time Reallocation Plan: Current vs Ideal Breakdown, High-Leverage Shift Analysis, and 30-Day Transition Roadmap',
+    recommendedRole: 'Executive Time Allocation Analyst',
+    tags: ['time audit', 'ideal allocation', 'high impact', 'transition plan', 'gptprompts'],
+    level: 'Advanced',
+    compatibleModels: ['GPT-4', 'Claude', 'ChatGPT']
+  },
+
+  // --- Meeting Efficiency & Communication (179–184) ---
+  {
+    id: 179,
+    category: 'email_comms',
+    categoryLabel: 'Email & Comms',
+    title: 'Complete Team Meeting Architecture & Decision Framework',
+    subtitle: 'Structures standups, 1-on-1s, sprint planning, and client calls with strict time allotments and decision gates.',
+    prompt: `Design an efficient meeting system for my [team size] team. We need: daily sync-ups, weekly planning, one-on-ones, and client calls. Create agendas, time allocations, attendee lists, and decision-making frameworks for each meeting type.`,
+    outputFormat: 'Comprehensive Meeting Operating Manual: 4 Meeting Typologies, Standard Timeboxes, Attendee Criteria, and DACI Decision Rubric',
+    recommendedRole: 'VP of Agile Operations & Team Enablement',
+    tags: ['meeting system', 'agendas', 'decision frameworks', 'one-on-ones', 'gptprompts'],
+    level: 'Advanced',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 180,
+    category: 'email_comms',
+    categoryLabel: 'Email & Comms',
+    title: 'Recurring Meeting Agenda & Pre-Work Decision Templates',
+    subtitle: 'Standardized templates enforcing asynchronous pre-reads, decision goals, and action-item ownership.',
+    prompt: `Create meeting agenda templates for these recurring meetings: [list meetings]. Include: time allocations, required decisions, participant roles, pre-work required, and follow-up actions to track.`,
+    outputFormat: 'Modular Agenda Playbook: Pre-Work Checklist (Sent 24h prior), Timed Section Breakdown, Decision Mandates, and Action Log',
+    recommendedRole: 'Executive Facilitator & Scrum Master',
+    tags: ['agenda templates', 'recurring meetings', 'pre-work', 'action items', 'gptprompts'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 181,
+    category: 'email_comms',
+    categoryLabel: 'Email & Comms',
+    title: 'Async-First Communication Protocol & Channel Taxonomy',
+    subtitle: 'Builds a culture of asynchronous documentation, specifying channel use cases, latency rules, and escalation paths.',
+    prompt: `Help me implement async-first communication for my [distributed/co-located] team. We currently rely on: [describe current communication]. Propose: communication channels by use case, response time expectations, synchronous meeting criteria, and knowledge management systems.`,
+    outputFormat: 'Async-First Team Charter: Channel Matrix (Slack, Notion, Loom, Email), SLA Response Time Windows, Sync Escalation Triggers',
+    recommendedRole: 'Distributed Work & Remote Culture Strategist',
+    tags: ['async first', 'communication protocol', 'remote work', 'knowledge management', 'gptprompts'],
+    level: 'Advanced',
+    compatibleModels: ['GPT-4', 'Claude', 'ChatGPT']
+  },
+  {
+    id: 182,
+    category: 'email_comms',
+    categoryLabel: 'Email & Comms',
+    title: 'Meeting Excellence & Over-Time Elimination Framework',
+    subtitle: 'Solves endless rambling meetings through structured time-checks, silent reading, and strict accountability logs.',
+    prompt: `My meetings consistently run over time and lack clear decisions. Design a meeting excellence framework including: agenda structure, decision-making process, note-taking system, action item tracking, and accountability measures.`,
+    outputFormat: '5-Pillar Meeting Excellence Standard: 5-Minute Warning Rule, Silent Reading Protocol, Single Decision Maker, 48-Hour Accountability Checks',
+    recommendedRole: 'High-Performance Meeting Coach',
+    tags: ['meeting excellence', 'over-time', 'decision making', 'action tracking', 'accountability', 'gptprompts'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 183,
+    category: 'email_comms',
+    categoryLabel: 'Email & Comms',
+    title: 'Team Communication SLA & Escalation Hierarchy',
+    subtitle: 'Defines how information moves across the organization for standups, emergencies, feedback, and celebration.',
+    prompt: `Create a communication protocol for my team covering: [areas like standups, escalations, feedback, celebrations]. Include: preferred channels, response time expectations, escalation paths, and documentation requirements.`,
+    outputFormat: 'Multi-Tier Communication Playbook: Category, Channel, Expected SLA Window, Escalation Contacts, and Documentation Repository',
+    recommendedRole: 'Organizational Communication Director',
+    tags: ['communication protocol', 'escalation path', 'sla', 'feedback loops', 'gptprompts'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 184,
+    category: 'email_comms',
+    categoryLabel: 'Email & Comms',
+    title: 'Meeting Load Reduction & Asynchronous Migration Audit',
+    subtitle: 'Systematically halves calendar meeting load through async loom updates, shared memos, and optional attendance tags.',
+    prompt: `I need to reduce meeting load. I currently have [number] of meetings weekly. Help me redesign this with: asynchronous alternatives, consolidated meetings, optional attendance criteria, and decision frameworks.`,
+    outputFormat: 'Calendar Decarbonization Plan: Meeting-to-Async Conversion Table, Optional Attendance Criteria, and 50% Time Recovery Roadmap',
+    recommendedRole: 'Executive Time & Focus Strategist',
+    tags: ['meeting reduction', 'calendar cleanup', 'async alternatives', 'time recovery', 'gptprompts'],
+    level: 'Advanced',
+    compatibleModels: ['ChatGPT', 'Claude', 'GPT-4']
+  },
+
+  // --- Workflow Automation & Process Improvement (185–190) ---
+  {
+    id: 185,
+    category: 'work_execution',
+    categoryLabel: 'Work & Projects',
+    title: 'Workflow Automation Opportunity Audit & ROI Matrix',
+    subtitle: 'Evaluates your daily operations to identify high-ROI no-code automations, webhook handoffs, and process simplifications.',
+    prompt: `Identify automation opportunities in my workflow. I currently handle: [describe processes and tools]. Recommend: (1) quick wins with no-code tools, (2) workflow integrations, (3) process redesigns, (4) implementation priority based on time savings and complexity.`,
+    outputFormat: 'Automation Opportunity Matrix (Effort vs Time Saved vs Tool), Tier 1 Quick Wins (Zapier/Make), and Phased Implementation Roadmap',
+    recommendedRole: 'No-Code Automation & Process Architect',
+    tags: ['automation audit', 'no-code', 'zapier', 'make', 'process improvement', 'gptprompts'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 186,
+    category: 'work_execution',
+    categoryLabel: 'Work & Projects',
+    title: 'End-to-End Automated Workflow Architecture Blueprint',
+    subtitle: 'Designs robust multi-tool integration logic with triggers, webhooks, error handling, and monitoring.',
+    prompt: `Design an automated workflow for [process]. I use these tools: [list tools]. Create: integration architecture, trigger points, conditional logic, error handling, and monitoring. Include implementation steps and success metrics.`,
+    outputFormat: 'Integration Architecture Spec: Trigger Points, Conditional Branching Rules, Error Fallbacks, Webhook Payload Shapes, and KPIs',
+    recommendedRole: 'Principal Systems Integration Engineer',
+    tags: ['automated workflow', 'integration architecture', 'triggers', 'conditional logic', 'error handling', 'gptprompts'],
+    level: 'Advanced',
+    compatibleModels: ['GPT-4', 'Claude', 'ChatGPT']
+  },
+  {
+    id: 187,
+    category: 'work_execution',
+    categoryLabel: 'Work & Projects',
+    title: 'SOP & Standard Operating Procedure Generator',
+    subtitle: 'Turns recurring team tasks into crystal-clear step-by-step SOPs, decision trees, checklists, and quality controls.',
+    prompt: `Create templates and standard operating procedures for these recurring tasks: [list tasks]. For each include: step-by-step instructions, decision trees, quality checks, estimated time, and automation potential.`,
+    outputFormat: 'Industrial-Strength SOP Playbook: Objective, Step-by-Step Procedure, Decision Tree Logic, QA Checklist, and Automation Flags',
+    recommendedRole: 'Quality Assurance & Operations Standardizer',
+    tags: ['sop', 'standard operating procedure', 'checklists', 'quality control', 'delegation', 'gptprompts'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 188,
+    category: 'work_execution',
+    categoryLabel: 'Work & Projects',
+    title: 'Process Friction Audit & Scalability Redesign',
+    subtitle: 'Audits broken, slow, or manual business processes to eliminate bottlenecks, rework, and latency.',
+    prompt: `Help me audit and improve my [specific process]. Currently: [describe steps and pain points]. Redesign for: efficiency, consistency, quality, and scalability. Include technology recommendations and transition plan.`,
+    outputFormat: 'Process Re-engineering Blueprint: Current Bottleneck Analysis, Streamlined Future-State Workflow, Tech Stack, and Migration Steps',
+    recommendedRole: 'Lean Six Sigma & Business Process Consultant',
+    tags: ['process audit', 'lean', 'bottlenecks', 'scalability', 'redesign', 'gptprompts'],
+    level: 'Advanced',
+    compatibleModels: ['ChatGPT', 'Claude', 'GPT-4']
+  },
+  {
+    id: 189,
+    category: 'work_execution',
+    categoryLabel: 'Work & Projects',
+    title: 'Content Production Pipeline & Batch Processing Engine',
+    subtitle: 'Builds an assembly-line content creation workflow from idea backlog to drafting, reviews, multi-channel distribution, and analytics.',
+    prompt: `I want to implement a content production pipeline. Current workflow: [describe process]. Design an optimized workflow including: content calendar, batch processing, approval workflows, distribution automation, and performance tracking.`,
+    outputFormat: 'Content Engine Architecture: Ideation Pipeline, Batch Production Stages, Review/Approval Gates, Multi-Channel Repurposing, Analytics Loop',
+    recommendedRole: 'Content Operations & Media Director',
+    tags: ['content pipeline', 'batch processing', 'content calendar', 'distribution automation', 'gptprompts'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 190,
+    category: 'work_execution',
+    categoryLabel: 'Work & Projects',
+    title: 'Customer-Facing Process Automation & Support Escalation',
+    subtitle: 'Designs frictionless customer touchpoint automations with instant responses, ticket routing, and human escalation safeguards.',
+    prompt: `Create a customer-facing process automation system for [function]. I need to: [describe goals]. Design: user experience, backend workflows, integration points, error handling, and support escalation paths.`,
+    outputFormat: 'Customer Journey Automation Spec: Front-End UX Touchpoints, Backend Automation Flow, CRM Integrations, and Escalation Safeguards',
+    recommendedRole: 'Customer Experience & Automation Lead',
+    tags: ['customer automation', 'crm', 'support escalation', 'ux workflows', 'gptprompts'],
+    level: 'Advanced',
+    compatibleModels: ['GPT-4', 'Claude', 'ChatGPT']
+  },
+
+  // --- Focus & Mental Wellbeing (191–196) ---
+  {
+    id: 191,
+    category: 'anti_procrastination',
+    categoryLabel: 'Beating Procrastination',
+    title: 'Personalized Focus Environment & Distraction Shield',
+    subtitle: 'Combats notification leaks, physical clutter, and digital interruptions with environmental barriers and recovery rituals.',
+    prompt: `I struggle with focus and distractions. My main interruptions are: [list sources]. Design a personalized focus system including: environmental changes, technology setup, schedule adjustments, accountability measures, and recovery strategies.`,
+    outputFormat: '5-Layer Distraction Defense: Physical Workspace Setup, Digital Lockdown Tools, Interruption Buffers, and Mindset Re-centering Rituals',
+    recommendedRole: 'Attention Management & Deep Work Coach',
+    tags: ['focus system', 'distractions', 'digital minimalism', 'deep work', 'mental clarity', 'gptprompts'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 192,
+    category: 'anti_procrastination',
+    categoryLabel: 'Beating Procrastination',
+    title: 'Role-Specific Burnout Prevention & Capacity Shield',
+    subtitle: 'Diagnoses early cognitive fatigue warning signs and enforces hard boundary contracts, workload caps, and recovery blocks.',
+    prompt: `Create a burnout prevention plan for my [role]. I notice: [symptoms/warning signs]. Design: workload management, boundary setting, recovery time, support systems, and warning sign tracking to implement proactively.`,
+    outputFormat: 'Proactive Burnout Defense Plan: Early Warning Symptom Matrix, Non-Negotiable Boundary Rules, Cognitive Recovery Protocols, and Delegation Triggers',
+    recommendedRole: 'Executive Wellness & Cognitive Resilience Coach',
+    tags: ['burnout prevention', 'boundaries', 'workload management', 'cognitive recovery', 'mental health', 'gptprompts'],
+    level: 'Advanced',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 193,
+    category: 'planning',
+    categoryLabel: 'Day Planning',
+    title: 'Sustainable Work Schedule & Output Designer',
+    subtitle: 'Redesigns punishing work weeks into sustainable, high-output rhythms protecting health, family, and deep work.',
+    prompt: `Help me design a sustainable work schedule. I currently work: [describe hours and pattern]. I want to: [goal]. Create a transition plan that improves [metric] while maintaining [constraints].`,
+    outputFormat: 'Sustainable Schedule Blueprint: Target Workweek Rhythm, 4-Week Phased Transition Plan, Output Preservation Strategies, and Constraint Auditing',
+    recommendedRole: 'Work-Life Architecture & Performance Consultant',
+    tags: ['sustainable schedule', 'work-life balance', 'output optimization', 'schedule transition', 'gptprompts'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 194,
+    category: 'systems_audit',
+    categoryLabel: 'Systems & Reviews',
+    title: 'Team Productivity Decline Diagnostic & Reset Protocol',
+    subtitle: 'Diagnoses systemic causes of team slowdown, low morale, and missed milestones with an actionable recovery intervention.',
+    prompt: `My team shows signs of productivity decline. Current situation: [describe context]. Design an intervention including: workload assessment, work-life balance improvements, motivation strategies, and team wellbeing tracking.`,
+    outputFormat: '30-Day Team Turnaround Playbook: Root Cause Diagnostic, Workload De-bottlenecking, Motivation Re-ignition, and Weekly Wellbeing Pulse Tracker',
+    recommendedRole: 'Organizational Psychologist & Agile Transformation Lead',
+    tags: ['team productivity', 'turnaround', 'workload reset', 'motivation', 'wellbeing tracking', 'gptprompts'],
+    level: 'Advanced',
+    compatibleModels: ['GPT-4', 'Claude', 'ChatGPT']
+  },
+  {
+    id: 195,
+    category: 'anti_procrastination',
+    categoryLabel: 'Beating Procrastination',
+    title: 'Personal Energy Management Operating System',
+    subtitle: 'Aligns cognitive task intensity with circadian energy peaks, nutrition, movement, and mental defragmentation.',
+    prompt: `Create a personal operating system for maintaining energy throughout the day. I typically work [hours] with focus on: [work types]. Include: meal timing, movement, breaks, mental reset practices, and energy tracking.`,
+    outputFormat: 'Circadian Energy Operating Manual: Peak Energy Matching (Deep vs Admin), 90-Minute Ultradian Cycles, Movement/Fuel Rituals, Evening Decompression',
+    recommendedRole: 'Human Performance & Chronobiology Specialist',
+    tags: ['energy management', 'circadian rhythms', 'ultradian cycles', 'mental energy', 'stamina', 'gptprompts'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 196,
+    category: 'systems_audit',
+    categoryLabel: 'Systems & Reviews',
+    title: 'Team Weekly Review & Retrospective Planning Ritual',
+    subtitle: 'Facilitates a psychologically safe, high-leverage weekly retrospective that celebrates wins, audits slips, and plans priorities.',
+    prompt: `Design a weekly review and planning ritual for my team. This should: assess the past week, celebrate wins, identify learnings, plan next week, adjust priorities, and build in feedback. Include timing and facilitation guidelines.`,
+    outputFormat: 'Facilitation Guide: 45-Minute Team Ritual (10m Wins & Gratitude, 15m Blockers & Learnings, 15m Next Week Keystone Goals, 5m Feedback Round)',
+    recommendedRole: 'Master Agile Facilitator & Team Coach',
+    tags: ['weekly review', 'retrospective', 'team ritual', 'planning', 'feedback loops', 'gptprompts'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
   }
 ];
 
@@ -1857,6 +2262,6 @@ export function injectSankalpItemsIntoPrompt(
   
   // Replace tokens like [tasks], [commitments], [goals], [details], [paste], [LIST MAIN AREAS], etc.
   return promptText
-    .replace(/\[tasks\]|\[list tasks\]|\[list tasks, projects and commitments\]|\[details\]|\[workload\]|\[items\]|\[list\]|\[responsibilities\]|\[notes\]|\[paste\]|\[LIST MAIN AREAS\]|\[LIST OPTIONS\]|\[Paste your current task prioritization here\]|\[Paste your current time management here\]|\[paste example\]|\[Current approach: describe what you have\]/gi, `\n\n### ACTIVE SANKALP WORKLOAD:\n${target}\n\n`)
-    .replace(/\[task\]|\[demanding task\]|\[goal\]|\[project\]|\[process\]|\[workflow\]|\[description\]|\[DESCRIBE\]|\[Habit to build\]|\[your specific use case\]|\[Describe your situation, goals, and constraints\]/gi, `\n\n### SANKALP FOCUS ITEM:\n${target}\n\n`);
+    .replace(/\[tasks\]|\[list tasks\]|\[list tasks, projects and commitments\]|\[details\]|\[workload\]|\[items\]|\[list\]|\[responsibilities\]|\[notes\]|\[paste\]|\[LIST MAIN AREAS\]|\[LIST OPTIONS\]|\[Paste your current task prioritization here\]|\[Paste your current time management here\]|\[paste example\]|\[Current approach: describe what you have\]|\[list major work areas\]|\[describe tasks\]|\[describe schedule and activities\]|\[list meetings\]|\[describe current communication\]|\[describe processes and tools\]|\[describe steps and pain points\]|\[describe process\]|\[list sources\]|\[describe hours and pattern\]|\[describe context\]/gi, `\n\n### ACTIVE SANKALP WORKLOAD:\n${target}\n\n`)
+    .replace(/\[task\]|\[demanding task\]|\[goal\]|\[project\]|\[process\]|\[workflow\]|\[description\]|\[DESCRIBE\]|\[Habit to build\]|\[your specific use case\]|\[Describe your situation, goals, and constraints\]|\[project description\]/gi, `\n\n### SANKALP FOCUS ITEM:\n${target}\n\n`);
 }
