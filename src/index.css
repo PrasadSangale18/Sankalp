@@ -460,13 +460,13 @@ button:active {
 }
 
 .mindmap-link-reference {
-  stroke: #3b82f6;
+  stroke: var(--accent-primary);
   stroke-opacity: 0.75;
   stroke-dasharray: 4 4;
 }
 
 .mindmap-link-highlighted {
-  stroke: #3b82f6 !important;
+  stroke: var(--accent-primary) !important;
   stroke-opacity: 1 !important;
   stroke-width: 2.5px !important;
 }
