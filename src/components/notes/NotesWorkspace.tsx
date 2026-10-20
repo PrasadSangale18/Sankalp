@@ -642,8 +642,8 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
                   fontSize: 12.5,
                   border: "none",
                   cursor: "pointer",
-                  background: "rgba(57, 120, 246, 0.08)",
-                  color: "#3978F6",
+                  background: "var(--accent-bg)",
+                  color: "var(--accent-primary)",
                   fontWeight: 600,
                   transition: "all 0.12s ease",
                   marginTop: 4
@@ -651,10 +651,10 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
                 title="View notes connected visually in Knowledge Mind Map"
               >
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                  <GitBranch size={14} color="#3978F6" />
+                  <GitBranch size={14} color="var(--accent-primary)" />
                   <span>Knowledge Mind Map</span>
                 </div>
-                <span style={{ fontSize: 9.5, padding: "2px 6px", borderRadius: 4, background: "rgba(57, 120, 246, 0.15)", fontFamily: "var(--font-mono)", fontWeight: 700 }}>
+                <span style={{ fontSize: 9.5, padding: "2px 6px", borderRadius: 4, background: "rgba(46, 125, 91, 0.15)", fontFamily: "var(--font-mono)", fontWeight: 700 }}>
                   GRAPH
                 </span>
               </button>

@@ -23,9 +23,9 @@ export interface ProductivityPromptItem {
 }
 
 export const PROMPT_CATEGORIES = [
-  { id: 'all', label: 'All Prompts', count: 146 },
+  { id: 'all', label: 'All Prompts', count: 156 },
   { id: 'planning', label: 'Day Planning', count: 15 },
-  { id: 'prioritization', label: 'Task Prioritization', count: 14 },
+  { id: 'prioritization', label: 'Task Prioritization', count: 24 },
   { id: 'time_management', label: 'Time Management', count: 14 },
   { id: 'anti_procrastination', label: 'Beating Procrastination', count: 13 },
   { id: 'work_execution', label: 'Work & Projects', count: 24 },
@@ -1547,6 +1547,138 @@ export const PRODUCTIVITY_PROMPTS_DATA: ProductivityPromptItem[] = [
     tags: ['email templates', 'professional email', 'follow-up', 'greatprompts', 'outreach'],
     level: 'Beginner',
     compatibleModels: ['ChatGPT', 'Claude']
+  },
+
+  // 17. GreatPrompts Task Prioritization Mastery (147–156)
+  {
+    id: 147,
+    category: 'prioritization',
+    categoryLabel: 'Task Prioritization',
+    title: 'Task Prioritization Master Template',
+    subtitle: 'Comprehensive situational analysis, tailored recommendations, and action items.',
+    prompt: `You are an expert productivity specialist. I need help with task prioritization. Context: [Describe your situation, goals, and constraints] Please provide: 1. A detailed analysis of the current situation 2. Specific recommendations tailored to my needs 3. Step-by-step action items 4. Potential challenges and how to address them Additional requirements: - Make it actionable and specific - Include realistic time estimates - Focus on high-impact, high-leverage activities first`,
+    outputFormat: 'Structured executive briefing: Situation Analysis, Tailored Recommendations, Action Items with Checkboxes, Challenge Mitigation',
+    recommendedRole: 'Executive Productivity Specialist',
+    tags: ['task prioritization', 'situational analysis', 'action items', 'leverage', 'greatprompts'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 148,
+    category: 'prioritization',
+    categoryLabel: 'Task Prioritization',
+    title: 'Quick Task Prioritization Generator',
+    subtitle: 'Fast-start prompt tailored for specific audience, tone, and delivery length.',
+    prompt: `Generate a task prioritization for [your specific use case]. Details: - Target audience: [describe] - Goal: [what you want to achieve] - Tone: [professional/casual/persuasive] - Length: [short/medium/detailed] Make it compelling, clear, and ready to use.`,
+    outputFormat: 'Ready-to-use task priority matrix customized by audience, tone, and scope',
+    recommendedRole: 'Rapid Workflow Specialist',
+    tags: ['quick generator', 'use case', 'fast start', 'audience alignment', 'greatprompts'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude']
+  },
+  {
+    id: 149,
+    category: 'prioritization',
+    categoryLabel: 'Task Prioritization',
+    title: 'Task Prioritization Best Practices (2026)',
+    subtitle: 'Top 5 modern strategies, common pitfalls to avoid, and industry benchmarks.',
+    prompt: `As a productivity expert, explain the best practices for task prioritization. Include: - Top 5 strategies that work in 2026 - Common mistakes to avoid - Industry benchmarks and standards - Tools and resources to use - Real-world examples Make this actionable for someone who wants to improve their task prioritization results.`,
+    outputFormat: 'Comprehensive educational guide: Top 5 Strategies, Failure Modes, Tool Stack, Case Examples',
+    recommendedRole: 'Productivity Systems Researcher',
+    tags: ['best practices', '2026 trends', 'benchmarks', 'mistakes to avoid', 'greatprompts'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 150,
+    category: 'prioritization',
+    categoryLabel: 'Task Prioritization',
+    title: 'Task Prioritization Review & Diagnostic Audit',
+    subtitle: 'Expert feedback, impact scoring, and an improved rewrite of your active prioritization.',
+    prompt: `Review and improve my task prioritization: [Paste your current task prioritization here] Analyze it for: - Effectiveness and impact - Clarity and structure - Target audience alignment - Areas for improvement Then provide an improved version with explanations for each change.`,
+    outputFormat: 'Diagnostic scorecard (Strengths, Weaknesses, Gap Analysis) followed by an Optimized Revised Plan',
+    recommendedRole: 'Productivity Quality Assurance Lead',
+    tags: ['review', 'diagnostic', 'feedback', 'improved version', 'greatprompts'],
+    level: 'Advanced',
+    compatibleModels: ['ChatGPT', 'Claude', 'GPT-4']
+  },
+  {
+    id: 151,
+    category: 'prioritization',
+    categoryLabel: 'Task Prioritization',
+    title: 'Task Prioritization for High-Impact Productivity',
+    subtitle: 'Tailored specifically for your industry, recurring bottlenecks, and critical deadlines.',
+    prompt: `Create a task prioritization specifically for productivity purposes. My situation: - Industry/niche: [specify] - Current challenge: [describe] - Desired outcome: [explain] - Timeline: [when needed] Provide a complete, ready-to-implement task prioritization that addresses my specific needs.`,
+    outputFormat: 'Implementation-ready tactical task schedule tailored to industry constraints and key deadlines',
+    recommendedRole: 'Industry Productivity Architect',
+    tags: ['industry specific', 'bottlenecks', 'deadlines', 'implementation', 'greatprompts'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 152,
+    category: 'prioritization',
+    categoryLabel: 'Task Prioritization',
+    title: 'Task Prioritization Reusable Checklist',
+    subtitle: 'Practical checklist covering pre-work, execution, quality checks, and final reviews.',
+    prompt: `Create a comprehensive task prioritization checklist that I can use repeatedly. The checklist should cover: - Pre-work preparation steps - Core elements to include - Quality checks to perform - Final review criteria - Optimization opportunities Format as a practical, reusable checklist with checkboxes.`,
+    outputFormat: 'Standardized SOP checklist with operational checkboxes and quality assurance gates',
+    recommendedRole: 'Process Quality Coordinator',
+    tags: ['checklist', 'reusable', 'sop', 'quality control', 'greatprompts'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude']
+  },
+  {
+    id: 153,
+    category: 'prioritization',
+    categoryLabel: 'Task Prioritization',
+    title: 'A/B Testing Task Prioritization Frameworks',
+    subtitle: 'Create two testable priority models to empirically evaluate focus and velocity.',
+    prompt: `Help me create two versions of my task prioritization for A/B testing. Current approach: [describe what you have] Goal: [what you're trying to improve] Audience: [who will see this] Create: - Version A: [optimization focus 1] - Version B: [optimization focus 2] - Key differences to track - Success metrics to measure`,
+    outputFormat: 'Comparative A/B testing architecture: Control vs Variant, tracking metrics, evaluation rubric',
+    recommendedRole: 'Empirical Workflow Scientist',
+    tags: ['a/b testing', 'experimental productivity', 'metrics', 'variant comparison', 'greatprompts'],
+    level: 'Advanced',
+    compatibleModels: ['Claude', 'GPT-4', 'ChatGPT']
+  },
+  {
+    id: 154,
+    category: 'prioritization',
+    categoryLabel: 'Task Prioritization',
+    title: 'Task Prioritization Examples & Critical Analysis',
+    subtitle: 'Comparative dissection of two prioritization examples to extract tactical lessons.',
+    prompt: `Analyze these task prioritization examples and explain what makes each effective or ineffective: Example 1: [paste example] Example 2: [paste example] For each example, identify: - What works well - What could be improved - Key takeaways for my own task prioritization - Specific techniques I can apply`,
+    outputFormat: 'Critical case study breakdown: Side-by-side analysis, pros/cons, and tactical implementation checklist',
+    recommendedRole: 'Comparative Case Analyst',
+    tags: ['case analysis', 'examples', 'comparative evaluation', 'tactics', 'greatprompts'],
+    level: 'Advanced',
+    compatibleModels: ['Claude', 'GPT-4']
+  },
+  {
+    id: 155,
+    category: 'prioritization',
+    categoryLabel: 'Task Prioritization',
+    title: 'Beginner\'s Guide to Task Prioritization',
+    subtitle: 'Accessible starter guide with key terminology, step-by-step process, and rookie mistakes.',
+    prompt: `Create a beginner-friendly guide to task prioritization for someone who's new to productivity. Include: - What task prioritization is and why it matters - Key terminology explained simply - Step-by-step starter process - Common beginner mistakes - Resources for learning more Keep it accessible but comprehensive.`,
+    outputFormat: 'Foundational 5-part primer: Definition, Core Terms, 4-Step Starter Protocol, Beginner Mistakes, Tool Guide',
+    recommendedRole: 'Productivity Educator & Onboarding Coach',
+    tags: ['beginner guide', 'fundamentals', 'terminology', 'onboarding', 'greatprompts'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 156,
+    category: 'prioritization',
+    categoryLabel: 'Task Prioritization',
+    title: 'Advanced Task Prioritization Techniques (2026)',
+    subtitle: 'Expert-level optimization tactics, high-leverage frameworks, and competitive metrics.',
+    prompt: `Share advanced task prioritization techniques used by top productivity professionals. I'm already familiar with the basics. I want to learn: - Advanced strategies most people don't know - Cutting-edge approaches for 2026 - Expert-level optimization tactics - How to stand out from competitors - Metrics that matter for measuring success`,
+    outputFormat: 'Executive Masterclass: Unconventional 2026 Prioritization Frameworks, Second-Order Thinking, High-ROI Metrics',
+    recommendedRole: 'High-Performance Executive Coach',
+    tags: ['advanced techniques', 'expert level', '2026 strategies', 'second order thinking', 'greatprompts'],
+    level: 'Advanced',
+    compatibleModels: ['GPT-4', 'Claude', 'ChatGPT']
   }
 ];
 
@@ -1593,6 +1725,6 @@ export function injectSankalpItemsIntoPrompt(
   
   // Replace tokens like [tasks], [commitments], [goals], [details], [paste], [LIST MAIN AREAS], etc.
   return promptText
-    .replace(/\[tasks\]|\[list tasks\]|\[list tasks, projects and commitments\]|\[details\]|\[workload\]|\[items\]|\[list\]|\[responsibilities\]|\[notes\]|\[paste\]|\[LIST MAIN AREAS\]|\[LIST OPTIONS\]/gi, `\n\n### ACTIVE SANKALP WORKLOAD:\n${target}\n\n`)
-    .replace(/\[task\]|\[demanding task\]|\[goal\]|\[project\]|\[process\]|\[workflow\]|\[description\]|\[DESCRIBE\]|\[Habit to build\]/gi, `\n\n### SANKALP FOCUS ITEM:\n${target}\n\n`);
+    .replace(/\[tasks\]|\[list tasks\]|\[list tasks, projects and commitments\]|\[details\]|\[workload\]|\[items\]|\[list\]|\[responsibilities\]|\[notes\]|\[paste\]|\[LIST MAIN AREAS\]|\[LIST OPTIONS\]|\[Paste your current task prioritization here\]|\[paste example\]|\[Current approach: describe what you have\]/gi, `\n\n### ACTIVE SANKALP WORKLOAD:\n${target}\n\n`)
+    .replace(/\[task\]|\[demanding task\]|\[goal\]|\[project\]|\[process\]|\[workflow\]|\[description\]|\[DESCRIBE\]|\[Habit to build\]|\[your specific use case\]|\[Describe your situation, goals, and constraints\]/gi, `\n\n### SANKALP FOCUS ITEM:\n${target}\n\n`);
 }

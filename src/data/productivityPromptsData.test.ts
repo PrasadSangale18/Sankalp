@@ -6,9 +6,9 @@ import {
   injectSankalpItemsIntoPrompt
 } from './productivityPromptsData';
 
-describe('Productivity Prompts Data Catalog (146 Prompts)', () => {
-  it('contains exactly 146 prompts with sequential IDs 1 to 146', () => {
-    expect(PRODUCTIVITY_PROMPTS_DATA).toHaveLength(146);
+describe('Productivity Prompts Data Catalog (156 Prompts)', () => {
+  it('contains exactly 156 prompts with sequential IDs 1 to 156', () => {
+    expect(PRODUCTIVITY_PROMPTS_DATA).toHaveLength(156);
     PRODUCTIVITY_PROMPTS_DATA.forEach((item, index) => {
       expect(item.id).toBe(index + 1);
       expect(item.title).toBeTruthy();
@@ -21,7 +21,7 @@ describe('Productivity Prompts Data Catalog (146 Prompts)', () => {
 
   it('matches all category counts specified in PROMPT_CATEGORIES', () => {
     const allCat = PROMPT_CATEGORIES.find(c => c.id === 'all');
-    expect(allCat?.count).toBe(146);
+    expect(allCat?.count).toBe(156);
 
     const categoryCounts: Record<string, number> = {};
     PRODUCTIVITY_PROMPTS_DATA.forEach(item => {
@@ -58,7 +58,7 @@ describe('Productivity Prompts Data Catalog (146 Prompts)', () => {
   });
 
   it('contains the 6 GreatPrompts AI library prompts (IDs 141-146) with levels and compatible models', () => {
-    const greatPrompts = PRODUCTIVITY_PROMPTS_DATA.slice(140);
+    const greatPrompts = PRODUCTIVITY_PROMPTS_DATA.slice(140, 146);
     expect(greatPrompts).toHaveLength(6);
 
     // 141: Weekly Planning Template
@@ -98,6 +98,36 @@ describe('Productivity Prompts Data Catalog (146 Prompts)', () => {
     expect(emailTemplates?.title).toBe('Professional Email Templates');
     expect(emailTemplates?.category).toBe('email_comms');
     expect(emailTemplates?.level).toBe('Beginner');
+  });
+
+  it('contains the 10 GreatPrompts Task Prioritization prompts (IDs 147-156)', () => {
+    const taskPrioritizationPrompts = PRODUCTIVITY_PROMPTS_DATA.slice(146);
+    expect(taskPrioritizationPrompts).toHaveLength(10);
+
+    // 147: Master Template
+    const masterTemplate = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 147);
+    expect(masterTemplate?.title).toBe('Task Prioritization Master Template');
+    expect(masterTemplate?.category).toBe('prioritization');
+    expect(masterTemplate?.level).toBe('Beginner');
+
+    // 150: Review & Diagnostic Audit
+    const reviewPrompt = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 150);
+    expect(reviewPrompt?.title).toBe('Task Prioritization Review & Diagnostic Audit');
+    expect(reviewPrompt?.category).toBe('prioritization');
+    expect(reviewPrompt?.level).toBe('Advanced');
+
+    // 153: A/B Testing
+    const abTesting = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 153);
+    expect(abTesting?.title).toBe('A/B Testing Task Prioritization Frameworks');
+    expect(abTesting?.category).toBe('prioritization');
+    expect(abTesting?.level).toBe('Advanced');
+
+    // 156: Advanced 2026 Techniques
+    const advTechniques = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 156);
+    expect(advTechniques?.title).toBe('Advanced Task Prioritization Techniques (2026)');
+    expect(advTechniques?.category).toBe('prioritization');
+    expect(advTechniques?.level).toBe('Advanced');
+    expect(advTechniques?.compatibleModels).toContain('GPT-4');
   });
 
   it('correctly builds formula prompts using the universal 7-factor formula', () => {
@@ -145,9 +175,9 @@ describe('Productivity Prompts Data Catalog (146 Prompts)', () => {
     expect(injected3).toContain('SANKALP FOCUS ITEM:');
     expect(injected3).toContain('Refactor Database Schema');
 
-    // Testing [LIST MAIN AREAS] (from GreatPrompts AI prompts)
+    // Testing [Paste your current task prioritization here] (from GreatPrompts Task Prioritization)
     const injected4 = injectSankalpItemsIntoPrompt(
-      'My role: [YOUR JOB/SITUATION] Key responsibilities: [LIST MAIN AREAS]',
+      'Review and improve my task prioritization: [Paste your current task prioritization here] Analyze it.',
       sampleWorkload
     );
     expect(injected4).toContain('ACTIVE SANKALP WORKLOAD:');

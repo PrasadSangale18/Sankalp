@@ -299,7 +299,7 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
             {hoveredNode.title}
           </div>
           {hoveredNode.original && (
-            <div className="mt-1.5 flex items-center gap-1 text-[10.5px] text-[#3978F6] font-medium">
+            <div className="mt-1.5 flex items-center gap-1 text-[10.5px] text-[#2E7D5B] dark:text-[#72C68B] font-medium">
               <ExternalLink size={11} />
               <span>Click to view & edit details</span>
             </div>

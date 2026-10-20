@@ -30,8 +30,8 @@ const COLOR_CLASSES: Record<MetricCardProps['colorScheme'], { iconBadge: string;
     glow: 'bg-[radial-gradient(ellipse_at_top_right,rgba(57,132,90,0.14),transparent_70%)]'
   },
   blue: {
-    iconBadge: 'bg-[#3978F6]/10 text-[#3978F6] dark:text-[#60a5fa] border-[#3978F6]/25 shadow-[0_0_15px_rgba(57,120,246,0.15)]',
-    glow: 'bg-[radial-gradient(ellipse_at_top_right,rgba(57,120,246,0.14),transparent_70%)]'
+    iconBadge: 'bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border-[#2E7D5B]/25 shadow-[0_0_15px_rgba(46,125,91,0.15)]',
+    glow: 'bg-[radial-gradient(ellipse_at_top_right,rgba(46,125,91,0.14),transparent_70%)]'
   },
   purple: {
     iconBadge: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/25 shadow-[0_0_15px_rgba(168,85,247,0.15)]',

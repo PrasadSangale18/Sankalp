@@ -33,7 +33,7 @@ export const DimensionFilter: React.FC<DimensionFilterProps> = ({
               onClick={() => onSelectDimension(dim.id)}
               className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
                 isActive
-                  ? 'bg-[#3978F6] text-white font-bold shadow-xs scale-[1.02]'
+                  ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white font-bold shadow-xs scale-[1.02]'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-white/[0.06] font-medium'
               }`}
             >

@@ -58,12 +58,12 @@ const QUADRANT_STYLES: Record<QuadrantId, {
     glow: 'rgba(57, 132, 90, 0.15)'
   },
   decide: {
-    accent: '#3978F6', // Blue Accent
-    topBorder: 'border-t-2 border-t-[#3978F6]',
-    badgeBg: 'rgba(57, 120, 246, 0.12)',
-    badgeText: '#3978F6',
-    badgeBorder: 'rgba(57, 120, 246, 0.28)',
-    glow: 'rgba(57, 120, 246, 0.15)'
+    accent: '#2E7D5B', // Forest Green
+    topBorder: 'border-t-2 border-t-[#2E7D5B]',
+    badgeBg: 'rgba(46, 125, 91, 0.12)',
+    badgeText: '#2E7D5B',
+    badgeBorder: 'rgba(46, 125, 91, 0.28)',
+    glow: 'rgba(46, 125, 91, 0.15)'
   },
   delegate: {
     accent: '#818CF8', // Indigo-400

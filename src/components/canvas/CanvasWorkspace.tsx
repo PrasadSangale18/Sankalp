@@ -925,7 +925,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
               onClick={() => handleViewChange('canvas')}
               className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
                 activeView === 'canvas'
-                  ? 'bg-[#3978F6]/15 text-[#3978F6] border border-[#3978F6]/30 shadow-xs'
+                  ? 'bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/30 shadow-xs'
                   : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-white/[0.06]'
               }`}
               title="Infinite 2D Spatial Mind Map"
@@ -938,7 +938,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
               onClick={() => handleViewChange('graph')}
               className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
                 activeView === 'graph'
-                  ? 'bg-[#3978F6]/15 text-[#3978F6] border border-[#3978F6]/30 shadow-xs'
+                  ? 'bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/30 shadow-xs'
                   : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-white/[0.06]'
               }`}
               title="Interactive D3 Force Graph"
@@ -951,7 +951,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
               onClick={() => handleViewChange('tree')}
               className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
                 activeView === 'tree'
-                  ? 'bg-[#3978F6]/15 text-[#3978F6] border border-[#3978F6]/30 shadow-xs'
+                  ? 'bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/30 shadow-xs'
                   : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-white/[0.06]'
               }`}
               title="Pillar Hierarchy Tree"
@@ -989,11 +989,11 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                     }}
                     className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs transition-all cursor-pointer whitespace-nowrap shrink-0 border ${
                       isActive
-                        ? 'bg-slate-100 dark:bg-white/[0.12] text-slate-900 dark:text-white font-semibold border-[#3978F6] dark:border-[#38BDF8]/60 shadow-xs'
+                        ? 'bg-slate-100 dark:bg-white/[0.12] text-slate-900 dark:text-white font-semibold border-[#2E7D5B] dark:border-[#72C68B]/60 shadow-xs'
                         : 'bg-white dark:bg-white/[0.02] border-slate-200 dark:border-white/[0.05] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.05]'
                     }`}
                   >
-                    <FileText size={12} className={isActive ? 'text-[#3978F6]' : 'text-slate-400'} />
+                    <FileText size={12} className={isActive ? 'text-[#2E7D5B] dark:text-[#72C68B]' : 'text-slate-400'} />
                     <span className="max-w-[140px] truncate">{c.title}</span>
                     <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-slate-200 dark:bg-black/40 text-slate-600 dark:text-slate-400 font-mono">
                       {c.nodes.length}
@@ -1243,12 +1243,12 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                         }}
                         className={`w-full text-left p-2.5 rounded-xl border transition-all cursor-pointer group ${
                           isActive
-                            ? 'bg-slate-100 dark:bg-white/[0.08] border-[#3978F6] dark:border-[#38BDF8]/60 shadow-sm ring-1 ring-[#3978F6]/40'
+                            ? 'bg-slate-100 dark:bg-white/[0.08] border-[#2E7D5B] dark:border-[#72C68B]/60 shadow-sm ring-1 ring-[#2E7D5B]/40'
                             : 'bg-slate-50 dark:bg-white/[0.02] border-slate-200 dark:border-white/[0.06] hover:border-slate-300 dark:hover:border-white/[0.14] hover:bg-slate-100 dark:hover:bg-white/[0.04]'
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-slate-800 dark:text-white group-hover:text-[#3978F6] transition-colors truncate">
+                          <span className="text-xs font-bold text-slate-800 dark:text-white group-hover:text-[#2E7D5B] dark:group-hover:text-[#72C68B] transition-colors truncate">
                             {c.title}
                           </span>
                           <span className="text-[10px] text-slate-400 font-mono">
@@ -1389,8 +1389,8 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
 
           {/* Linking Mode Banner */}
           {activeTool === 'link' && (
-            <div className="absolute top-4 inset-x-0 mx-auto w-fit z-30 px-4 py-2 rounded-xl bg-white/95 dark:bg-[#111827]/90 border border-[#3978F6]/50 text-slate-800 dark:text-white text-xs shadow-2xl flex items-center gap-2 backdrop-blur-md animate-fade-in">
-              <Link2 size={14} className="text-[#3978F6] animate-pulse" />
+            <div className="absolute top-4 inset-x-0 mx-auto w-fit z-30 px-4 py-2 rounded-xl bg-white/95 dark:bg-[#181F19]/90 border border-[#2E7D5B]/50 text-slate-800 dark:text-white text-xs shadow-2xl flex items-center gap-2 backdrop-blur-md animate-fade-in">
+              <Link2 size={14} className="text-[#2E7D5B] dark:text-[#72C68B] animate-pulse" />
               <span>{linkNotification || 'Connecting Mode: Click first card, then click second card.'}</span>
               {linkSourceNodeId && (
                 <button 
@@ -1405,7 +1405,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
           )}
 
           {/* Floating Left Tools Palette */}
-          <div className="absolute left-4 top-4 z-20 flex flex-col gap-1.5 p-1.5 rounded-2xl bg-white/95 dark:bg-[#111827]/90 border border-slate-200 dark:border-white/[0.1] backdrop-blur-md shadow-2xl">
+          <div className="absolute left-4 top-4 z-20 flex flex-col gap-1.5 p-1.5 rounded-2xl bg-white/95 dark:bg-[#181F19]/90 border border-slate-200 dark:border-white/[0.1] backdrop-blur-md shadow-2xl">
             {[
               { id: 'pointer', icon: Move, label: 'Move & Pan' },
               { id: 'text', icon: Type, label: 'Drop Note Card (Click canvas)' },
@@ -1420,7 +1420,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                 }}
                 className={`p-2 rounded-xl transition-all cursor-pointer ${
                   activeTool === tool.id
-                    ? 'bg-[#3978F6] text-white shadow-lg font-bold'
+                    ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-lg font-bold'
                     : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08]'
                 }`}
                 title={tool.label}

@@ -326,7 +326,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 className="px-3.5 py-1.5 rounded-full bg-white dark:bg-[#161B22] hover:bg-slate-50 dark:hover:bg-white/[0.04] border border-slate-200/90 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 text-xs font-bold flex items-center gap-1.5 transition-all shadow-2xs cursor-pointer"
                 title="Open full 17-tool offline Productivity Hub"
               >
-                <Sparkles size={13} className="text-[#3978F6]" />
+                <Sparkles size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
                 <span>Hub (17 Tools)</span>
               </button>
             )}

@@ -55,14 +55,14 @@ export const NOTE_COLOR_PALETTES: Record<string, NoteColorConfig> = {
   blue: {
     id: 'blue',
     label: 'Blue Accent',
-    dotColor: '#3978F6',
+    dotColor: '#2E7D5B',
     bgLight: '#eff6ff',
     borderLight: '#bfdbfe',
     headerLight: '#dbeafe',
     bgDark: 'rgba(57, 120, 246, 0.12)',
     borderDark: 'rgba(57, 120, 246, 0.3)',
     headerDark: 'rgba(57, 120, 246, 0.2)',
-    accent: '#3978F6',
+    accent: '#2E7D5B',
   },
   purple: {
     id: 'purple',
