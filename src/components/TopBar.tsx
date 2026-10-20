@@ -436,21 +436,6 @@ export const TopBar: React.FC<TopBarProps> = ({
           )}
         </div>
 
-        {/* YouTube-style Profile Avatar */}
-        <div className="relative group ml-0.5 sm:ml-1">
-          <button
-            type="button"
-            onClick={onLogoClick}
-            className="w-8 h-8 rounded-full bg-gradient-to-tr from-amber-500 to-orange-500 flex items-center justify-center text-white font-bold text-xs ring-2 ring-white/80 dark:ring-white/[0.1] shadow-2xs hover:scale-105 active:scale-95 transition-all cursor-pointer select-none"
-            aria-label="User Account"
-          >
-            {_user?.name ? _user.name.charAt(0).toUpperCase() : 'P'}
-          </button>
-          <span className="absolute top-full mt-2.5 right-0 px-2.5 py-1 bg-neutral-800/95 dark:bg-neutral-700/95 text-white text-[11px] font-medium rounded shadow-md pointer-events-none whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-150 z-50">
-            {_user?.name || 'Prasad Sangale'}
-          </span>
-        </div>
-
         {/* Optional Right Action Slot */}
         {children && (
           <div className="hidden md:flex items-center">
