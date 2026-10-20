@@ -6,9 +6,9 @@ import {
   injectSankalpItemsIntoPrompt
 } from './productivityPromptsData';
 
-describe('Productivity Prompts Data Catalog (196 Prompts)', () => {
-  it('contains exactly 196 prompts with sequential IDs 1 to 196', () => {
-    expect(PRODUCTIVITY_PROMPTS_DATA).toHaveLength(196);
+describe('Productivity Prompts Data Catalog (236 Prompts)', () => {
+  it('contains exactly 236 prompts with sequential IDs 1 to 236', () => {
+    expect(PRODUCTIVITY_PROMPTS_DATA).toHaveLength(236);
     PRODUCTIVITY_PROMPTS_DATA.forEach((item, index) => {
       expect(item.id).toBe(index + 1);
       expect(item.title).toBeTruthy();
@@ -21,7 +21,7 @@ describe('Productivity Prompts Data Catalog (196 Prompts)', () => {
 
   it('matches all category counts specified in PROMPT_CATEGORIES', () => {
     const allCat = PROMPT_CATEGORIES.find(c => c.id === 'all');
-    expect(allCat?.count).toBe(196);
+    expect(allCat?.count).toBe(236);
 
     const categoryCounts: Record<string, number> = {};
     PRODUCTIVITY_PROMPTS_DATA.forEach(item => {
@@ -129,6 +129,63 @@ describe('Productivity Prompts Data Catalog (196 Prompts)', () => {
     expect(retrospective?.category).toBe('systems_audit');
   });
 
+  it('contains the 40 Best ChatGPT Prompts for Productivity 2026 (IDs 197-236)', () => {
+    const techDailyPrompts = PRODUCTIVITY_PROMPTS_DATA.slice(196, 236);
+    expect(techDailyPrompts).toHaveLength(40);
+
+    // Section 1: Plan your day
+    const brainDump = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 197);
+    expect(brainDump?.title).toBe('Turn a Brain Dump into a Plan');
+    expect(brainDump?.category).toBe('planning');
+
+    // Section 2: Prioritise what matters
+    const eisenhower = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 202);
+    expect(eisenhower?.title).toBe('Sort with the Eisenhower Matrix');
+    expect(eisenhower?.category).toBe('prioritization');
+
+    // Section 3: Time-block and protect your focus
+    const timeBlocked = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 207);
+    expect(timeBlocked?.title).toBe('Build a Time-Blocked Day');
+    expect(timeBlocked?.category).toBe('time_management');
+
+    // Section 4: Beat procrastination and overwhelm
+    const avoiding = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 212);
+    expect(avoiding?.title).toBe("Find Why You're Avoiding It");
+    expect(avoiding?.category).toBe('anti_procrastination');
+
+    // Section 5: Plan and review your week
+    const planWeek = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 217);
+    expect(planWeek?.title).toBe('Plan Your Week (With Slip Buffer)');
+    expect(planWeek?.category).toBe('planning');
+
+    // Section 6: Make better decisions
+    const decisionMatrix = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 222);
+    expect(decisionMatrix?.title).toBe('Work Through a Decision');
+    expect(decisionMatrix?.category).toBe('work_execution');
+
+    // Section 7: Summarise, digest, and declutter
+    const summariseDoc = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 227);
+    expect(summariseDoc?.title).toBe('Summarise a Long Document');
+    expect(summariseDoc?.category).toBe('research_analysis');
+
+    const triageInbox = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 230);
+    expect(triageInbox?.title).toBe('Triage Your Inbox');
+    expect(triageInbox?.category).toBe('email_comms');
+
+    const feynman = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 231);
+    expect(feynman?.title).toBe('Understand It with Feynman');
+    expect(feynman?.category).toBe('learning_mastery');
+
+    // Section 8: Build habits and reach goals
+    const buildHabit = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 234);
+    expect(buildHabit?.title).toBe('Build a Habit');
+    expect(buildHabit?.category).toBe('systems_audit');
+
+    const breakHabit = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 236);
+    expect(breakHabit?.title).toBe('Break a Bad Habit');
+    expect(breakHabit?.category).toBe('anti_procrastination');
+  });
+
   it('correctly builds formula prompts using the universal 7-factor formula', () => {
     const formulaPrompt = buildFormulaPrompt({
       role: 'Staff Systems Architect',
@@ -158,12 +215,20 @@ describe('Productivity Prompts Data Catalog (196 Prompts)', () => {
     expect(injected1).toContain('ACTIVE SANKALP WORKLOAD:');
     expect(injected1).toContain('Complete Q3 Financial Forecast');
 
-    // Testing [Paste your current time management here]
+    // Testing [paste]
     const injected2 = injectSankalpItemsIntoPrompt(
-      'Review and improve my time management: [Paste your current time management here]',
+      "Here's everything on my mind for today: [paste]. Turn it into a clear plan",
       sampleWorkload
     );
     expect(injected2).toContain('ACTIVE SANKALP WORKLOAD:');
     expect(injected2).toContain('Complete Q3 Financial Forecast');
+
+    // Testing [task]
+    const injected3 = injectSankalpItemsIntoPrompt(
+      'This task feels too big to start: [task]. Break it down.',
+      sampleWorkload
+    );
+    expect(injected3).toContain('SANKALP FOCUS ITEM:');
+    expect(injected3).toContain('Complete Q3 Financial Forecast');
   });
 });

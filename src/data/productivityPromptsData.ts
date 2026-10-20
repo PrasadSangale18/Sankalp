@@ -23,17 +23,17 @@ export interface ProductivityPromptItem {
 }
 
 export const PROMPT_CATEGORIES = [
-  { id: 'all', label: 'All Prompts', count: 196 },
-  { id: 'planning', label: 'Day Planning', count: 16 },
-  { id: 'prioritization', label: 'Task Prioritization', count: 30 },
-  { id: 'time_management', label: 'Time Management', count: 30 },
-  { id: 'anti_procrastination', label: 'Beating Procrastination', count: 16 },
-  { id: 'work_execution', label: 'Work & Projects', count: 30 },
-  { id: 'email_comms', label: 'Email & Comms', count: 22 },
+  { id: 'all', label: 'All Prompts', count: 236 },
+  { id: 'planning', label: 'Day Planning', count: 25 },
+  { id: 'prioritization', label: 'Task Prioritization', count: 35 },
+  { id: 'time_management', label: 'Time Management', count: 35 },
+  { id: 'anti_procrastination', label: 'Beating Procrastination', count: 22 },
+  { id: 'work_execution', label: 'Work & Projects', count: 37 },
+  { id: 'email_comms', label: 'Email & Comms', count: 23 },
   { id: 'writing_content', label: 'Writing Faster', count: 10 },
-  { id: 'research_analysis', label: 'Research & Analysis', count: 10 },
-  { id: 'learning_mastery', label: 'Learning Faster', count: 10 },
-  { id: 'systems_audit', label: 'Systems & Reviews', count: 22 }
+  { id: 'research_analysis', label: 'Research & Analysis', count: 11 },
+  { id: 'learning_mastery', label: 'Learning Faster', count: 11 },
+  { id: 'systems_audit', label: 'Systems & Reviews', count: 27 }
 ] as const;
 
 export const PRODUCTIVITY_PROMPTS_DATA: ProductivityPromptItem[] = [
@@ -2216,6 +2216,542 @@ export const PRODUCTIVITY_PROMPTS_DATA: ProductivityPromptItem[] = [
     tags: ['weekly review', 'retrospective', 'team ritual', 'planning', 'feedback loops', 'gptprompts'],
     level: 'Beginner',
     compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  // 18. TechDailyAI: 40 Best ChatGPT Prompts for Productivity (2026) (197–236)
+  // --- Section 1: Plan your day (197–201) ---
+  {
+    id: 197,
+    category: 'planning',
+    categoryLabel: 'Day Planning',
+    title: 'Turn a Brain Dump into a Plan',
+    subtitle: 'Scattered thoughts, sorted',
+    prompt: `Here's everything on my mind for today: [paste]. Turn it into a clear plan: group related items, flag anything time-sensitive, and tell me the three things that matter most.`,
+    outputFormat: 'Grouped action list with urgency flags and Top 3 highlight',
+    recommendedRole: 'Daily Planning Strategist',
+    tags: ['brain dump', 'daily plan', 'priorities', 'clarity', 'techdailyai'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini', 'GPT-4']
+  },
+  {
+    id: 198,
+    category: 'planning',
+    categoryLabel: 'Day Planning',
+    title: 'Pick Your Top 3 for Today',
+    subtitle: 'What makes today a win',
+    prompt: `From this to-do list, [paste], pick the three tasks that would make today a win, and tell me why each one matters more than the rest.`,
+    outputFormat: 'Top 3 high-leverage tasks with strategic justification for each',
+    recommendedRole: 'Executive Focus Coach',
+    tags: ['top 3', 'daily win', 'focus', 'high leverage', 'techdailyai'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 199,
+    category: 'planning',
+    categoryLabel: 'Day Planning',
+    title: 'Set Up Tomorrow with Ivy Lee',
+    subtitle: 'Six tasks, ranked, in order',
+    prompt: `Help me set up tomorrow with the Ivy Lee method: from this list, [paste], choose the six most important tasks, rank them in order, and tell me to do them one at a time.`,
+    outputFormat: 'Numbered 1-6 strict sequential task schedule with single-tasking guidance',
+    recommendedRole: 'Ivy Lee Productivity Consultant',
+    tags: ['ivy lee', 'sequential focus', 'tomorrow setup', 'single-tasking', 'techdailyai'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini', 'GPT-4']
+  },
+  {
+    id: 200,
+    category: 'planning',
+    categoryLabel: 'Day Planning',
+    title: 'Eat the Frog (First Thing Action)',
+    subtitle: 'Do the hard thing first',
+    prompt: `Look at my tasks for today: [paste]. Which one is my 'frog', the important task I'm most likely to avoid, and how can I get it done first thing?`,
+    outputFormat: 'Identified frog task with psychological unblocking breakdown and first 15-minute start protocol',
+    recommendedRole: 'Deep Work Performance Coach',
+    tags: ['eat the frog', 'high friction', 'morning momentum', 'frictionless start', 'techdailyai'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 201,
+    category: 'planning',
+    categoryLabel: 'Day Planning',
+    title: 'Set a Morning Intention',
+    subtitle: 'Three questions to focus your day',
+    prompt: `Ask me three short questions to set my focus for the day, then turn my answers into one clear intention and the single most important task to protect.`,
+    outputFormat: '3 targeted diagnostic questions followed by synthesised day intention statement and MIT shield',
+    recommendedRole: 'Mindful Productivity Coach',
+    tags: ['morning intention', 'daily reflection', 'focus protection', 'clarity', 'techdailyai'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+
+  // --- Section 2: Prioritise what matters (202–206) ---
+  {
+    id: 202,
+    category: 'prioritization',
+    categoryLabel: 'Task Prioritization',
+    title: 'Sort with the Eisenhower Matrix',
+    subtitle: 'Urgent versus important',
+    prompt: `Sort this to-do list into an Eisenhower matrix (urgent and important): [paste]. Tell me what to do now, what to schedule, what to delegate, and what to drop.`,
+    outputFormat: '4-quadrant structured matrix (Do Now, Schedule, Delegate, Drop) with immediate starting action',
+    recommendedRole: 'Eisenhower Strategy Advisor',
+    tags: ['eisenhower matrix', 'urgency vs importance', 'delegation', 'prioritization', 'techdailyai'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini', 'GPT-4']
+  },
+  {
+    id: 203,
+    category: 'prioritization',
+    categoryLabel: 'Task Prioritization',
+    title: 'Decide What to Drop',
+    subtitle: 'Less, on purpose',
+    prompt: `I have too much on. Here's my list: [paste]. Tell me which two or three things I could drop or postpone with the least consequence, and why.`,
+    outputFormat: 'Ranked list of 2-3 de-prioritised items with low-consequence rationale and postponement timeline',
+    recommendedRole: 'Workload Rationalization Specialist',
+    tags: ['drop tasks', 'workload relief', 'de-prioritize', 'guilt-free pruning', 'techdailyai'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 204,
+    category: 'prioritization',
+    categoryLabel: 'Task Prioritization',
+    title: 'Find the 80/20 on Your List',
+    subtitle: 'The few tasks that matter most',
+    prompt: `Here's my workload: [paste]. Which 20 percent of these tasks will produce 80 percent of the results, and what does that mean I should do first?`,
+    outputFormat: 'Pareto principle 20% core task breakdown with expected ROI impact and immediate starting order',
+    recommendedRole: 'Pareto Efficiency Analyst',
+    tags: ['80/20 rule', 'pareto principle', 'high impact', 'roi', 'techdailyai'],
+    level: 'Advanced',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini', 'GPT-4']
+  },
+  {
+    id: 205,
+    category: 'prioritization',
+    categoryLabel: 'Task Prioritization',
+    title: 'Choose Between Two Tasks',
+    subtitle: 'When you can only do one well',
+    prompt: `I'm stuck between [task A] and [task B] and can only do one well today. Ask me what matters, help me pick, then tell me when I'll do the other.`,
+    outputFormat: 'Diagnostic comparison questions, winner selection criteria, and realistic scheduling plan for the secondary task',
+    recommendedRole: 'Decision Friction Arbitrator',
+    tags: ['tradeoffs', 'task duel', 'single focus', 'scheduling', 'techdailyai'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 206,
+    category: 'prioritization',
+    categoryLabel: 'Task Prioritization',
+    title: 'Help Me Say No (Boundaries Shield)',
+    subtitle: 'Protect your time, politely',
+    prompt: `I've been asked to [request] but I'm already stretched. Help me decide if I should take it on, and if not, draft a polite, clear way to say no.`,
+    outputFormat: 'Decision criteria checklist + 3 distinct polite email/Slack rejection scripts (Firm, Alternative, Refer-Out)',
+    recommendedRole: 'Executive Communications & Boundaries Coach',
+    tags: ['saying no', 'boundaries', 'email templates', 'protect time', 'techdailyai'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini', 'GPT-4']
+  },
+
+  // --- Section 3: Time-block and protect your focus (207–211) ---
+  {
+    id: 207,
+    category: 'time_management',
+    categoryLabel: 'Time Management',
+    title: 'Build a Time-Blocked Day',
+    subtitle: 'A realistic hour-by-hour plan',
+    prompt: `Build me a realistic time-blocked schedule for today from this list: [paste]. Block deep work in the morning, group small tasks, and leave buffer time. I work [hours].`,
+    outputFormat: 'Hour-by-hour time blocks table with designated deep focus, shallow batching, and buffer windows',
+    recommendedRole: 'Time-Blocking Architect',
+    tags: ['time blocking', 'schedule', 'buffers', 'deep work', 'techdailyai'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini', 'GPT-4']
+  },
+  {
+    id: 208,
+    category: 'time_management',
+    categoryLabel: 'Time Management',
+    title: 'Schedule Around Your Energy',
+    subtitle: 'Hard work in your best hours',
+    prompt: `I'm sharp in the [morning or afternoon] and foggy [when]. Build a daily schedule that puts my hardest work in my best hours and easy admin in the low ones.`,
+    outputFormat: 'Energy-matched daily schedule matching cognitive peak hours to deep creative work and troughs to admin',
+    recommendedRole: 'Chronotype & Energy Management Specialist',
+    tags: ['energy matching', 'chronotype', 'cognitive peak', 'sustainable pace', 'techdailyai'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 209,
+    category: 'time_management',
+    categoryLabel: 'Time Management',
+    title: 'Protect Deep-Work Time',
+    subtitle: 'Guard two hours of focus',
+    prompt: `Help me find two hours of deep-work time in this schedule, [paste], and suggest how to protect it from meetings, messages, and interruptions.`,
+    outputFormat: 'Identified 2-hour focus block + anti-interruption defensive protocol (status messages, calendar hold title, Slack pause rules)',
+    recommendedRole: 'Deep Work Defense Strategist',
+    tags: ['deep work', 'interruption defense', 'calendar defense', 'focus block', 'techdailyai'],
+    level: 'Advanced',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini', 'GPT-4']
+  },
+  {
+    id: 210,
+    category: 'time_management',
+    categoryLabel: 'Time Management',
+    title: 'Get Realistic Time Estimates',
+    subtitle: 'Stop overloading your day',
+    prompt: `Here are today's tasks: [paste]. Estimate how long each really takes (I tend to underestimate), and tell me if my day is overloaded.`,
+    outputFormat: 'Table of tasks with optimistic vs realistic durations, total required hours vs standard capacity, and overload warning',
+    recommendedRole: 'Cognitive Load Estimator',
+    tags: ['time estimates', 'overload prevention', 'planning fallacy', 'capacity', 'techdailyai'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 211,
+    category: 'time_management',
+    categoryLabel: 'Time Management',
+    title: 'Audit Your Calendar',
+    subtitle: 'Find where time leaks',
+    prompt: `Here's my typical week: [paste or describe]. Point out where my time is leaking, which meetings could be shorter or skipped, and one change that would free up real focus time.`,
+    outputFormat: 'Time leakage breakdown, candidate meetings for async shortening/cancellation, and high-impact structural adjustment',
+    recommendedRole: 'Calendar Optimization Auditor',
+    tags: ['calendar audit', 'meeting reduction', 'time leaks', 'focus reclamation', 'techdailyai'],
+    level: 'Advanced',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini', 'GPT-4']
+  },
+
+  // --- Section 4: Beat procrastination and overwhelm (212–216) ---
+  {
+    id: 212,
+    category: 'anti_procrastination',
+    categoryLabel: 'Beating Procrastination',
+    title: "Find Why You're Avoiding It",
+    subtitle: 'The reason under the resistance',
+    prompt: `I keep putting off [task]. Ask me a few questions to work out why I'm really avoiding it, then give me one small way to get started.`,
+    outputFormat: '3 targeted psychological friction questions followed by micro-entry friction reduction action',
+    recommendedRole: 'Behavioral Psychology Coach',
+    tags: ['resistance', 'avoidance', 'psychological friction', 'micro-start', 'techdailyai'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 213,
+    category: 'anti_procrastination',
+    categoryLabel: 'Beating Procrastination',
+    title: 'Brain Dump to a Parking Lot',
+    subtitle: 'Empty your head, keep the actions',
+    prompt: `I'm about to brain-dump everything stressing me out. When I'm done, pull out the hard deadlines, list the actions I can do today, and put the rest in a 'later' parking lot. [paste].`,
+    outputFormat: 'Triaged 3-tier view: Hard Deadlines, Do-Today Actions, and Safe Parking Lot with review trigger',
+    recommendedRole: 'Cognitive Decompression Architect',
+    tags: ['parking lot', 'stress relief', 'brain dump', 'cognitive load', 'techdailyai'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 214,
+    category: 'anti_procrastination',
+    categoryLabel: 'Beating Procrastination',
+    title: 'When Everything Feels Urgent',
+    subtitle: 'Cut overwhelm down to two things',
+    prompt: `Everything feels urgent and I'm overwhelmed. Here's my list: [paste]. Sort it into must-do-today, nice-to-do, and can-wait, then pick two things that would give me the most relief.`,
+    outputFormat: 'Must-Do / Nice-to-Do / Can-Wait breakdown + Two Maximum-Relief items to execute immediately',
+    recommendedRole: 'Acute Overwhelm Triage Specialist',
+    tags: ['overwhelm', 'emergency triage', 'relief', 'decompression', 'techdailyai'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 215,
+    category: 'anti_procrastination',
+    categoryLabel: 'Beating Procrastination',
+    title: 'Find the Tiny First Step',
+    subtitle: 'Two minutes to momentum',
+    prompt: `This task feels too big to start: [task]. Break it into the smallest possible first step, one I could do in two minutes, then the next, so I can build momentum.`,
+    outputFormat: '2-minute entry-level physical action, followed by 3 incremental momentum steps',
+    recommendedRole: 'Micro-Habits & Kinetic Momentum Specialist',
+    tags: ['micro steps', '2-minute rule', 'activation energy', 'momentum', 'techdailyai'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 216,
+    category: 'anti_procrastination',
+    categoryLabel: 'Beating Procrastination',
+    title: 'Run a Focus Sprint',
+    subtitle: '25 minutes, one clear target',
+    prompt: `Set me up for a 25-minute focus sprint on [task]: tell me exactly what to aim to finish, what to ignore, and one thing to do if I get stuck.`,
+    outputFormat: 'Target objective, explicitly excluded distraction scope, countdown checklist, and unsticking contingency',
+    recommendedRole: 'Pomodoro Tactical Sprint Officer',
+    tags: ['focus sprint', 'pomodoro', 'single task', '25 minutes', 'techdailyai'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+
+  // --- Section 5: Plan and review your week (217–221) ---
+  {
+    id: 217,
+    category: 'planning',
+    categoryLabel: 'Day Planning',
+    title: 'Plan Your Week (With Slip Buffer)',
+    subtitle: 'Realistic, with room to slip',
+    prompt: `Help me plan my week. Here's what's on: [paste]. Spread it across the days realistically, protect time for my top priority, and don't pack it so tight that one slip ruins it.`,
+    outputFormat: 'Monday-to-Friday schedule outline with flagship priority protected and 20% slack buffer built-in',
+    recommendedRole: 'Weekly Cadence Planner',
+    tags: ['weekly planning', 'slack buffer', 'realistic pacing', 'resilience', 'techdailyai'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini', 'GPT-4']
+  },
+  {
+    id: 218,
+    category: 'planning',
+    categoryLabel: 'Day Planning',
+    title: 'Plan Backwards from the Result',
+    subtitle: 'Start from Friday, work back',
+    prompt: `Here's what needs to exist by Friday: [paste]. Work backwards and tell me what I need to do each day to get there, starting from the end.`,
+    outputFormat: 'Reverse chronological daily milestones (Friday deliverable -> Thursday review -> Wednesday draft -> Tuesday prep -> Monday kickoff)',
+    recommendedRole: 'Backward Design Systems Architect',
+    tags: ['backward planning', 'friday deadline', 'reverse engineering', 'milestones', 'techdailyai'],
+    level: 'Advanced',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini', 'GPT-4']
+  },
+  {
+    id: 219,
+    category: 'systems_audit',
+    categoryLabel: 'Systems & Reviews',
+    title: 'Run a Weekly Review',
+    subtitle: 'Wins, misses, next week',
+    prompt: `Walk me through a weekly review. Ask me what went well, what didn't, and what I learned, then help me set the three priorities for next week.`,
+    outputFormat: 'Facilitated review prompts, retrospective summary template, and Top 3 Next Week priorities',
+    recommendedRole: 'Retrospective & Continuous Improvement Facilitator',
+    tags: ['weekly review', 'retrospective', 'continuous improvement', 'wins and misses', 'techdailyai'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 220,
+    category: 'planning',
+    categoryLabel: 'Day Planning',
+    title: "Set the Week's Focus",
+    subtitle: 'Move the big goal forward',
+    prompt: `Here's my big goal this month: [goal]. Help me choose two or three things to focus on this week that move it forward, and what to deliberately ignore.`,
+    outputFormat: '2-3 high-impact needle-moving weekly actions + Explicit "Not-To-Do" list for the week',
+    recommendedRole: 'Strategic Alignment Advisor',
+    tags: ['monthly goal', 'focus alignment', 'not to do list', 'needle mover', 'techdailyai'],
+    level: 'Advanced',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 221,
+    category: 'systems_audit',
+    categoryLabel: 'Systems & Reviews',
+    title: 'Reset After a Bad Week',
+    subtitle: 'Carry on without the guilt',
+    prompt: `This week got away from me: [what happened]. Help me reset without the guilt: what to let go of, what to carry over, and one small win to aim for tomorrow.`,
+    outputFormat: 'Compassionate triage breakdown: Let Go list, Carry Over list, and single immediate small win protocol',
+    recommendedRole: 'Productivity Recovery & Reset Counselor',
+    tags: ['reset', 'recovery', 'guilt-free', 'fresh start', 'techdailyai'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+
+  // --- Section 6: Make better decisions (222–226) ---
+  {
+    id: 222,
+    category: 'work_execution',
+    categoryLabel: 'Work & Projects',
+    title: 'Work Through a Decision',
+    subtitle: 'Upside, downside, regret',
+    prompt: `I need to decide whether to [decision]. Walk me through it: the upside, the downside, the cost of doing nothing, and what I'd regret most, then tell me what the answer points to.`,
+    outputFormat: 'Comprehensive 4-part decision matrix (Upside, Downside, Inaction Cost, Regret Minimization) and synthetic recommendation',
+    recommendedRole: 'Executive Decision Strategist',
+    tags: ['decision making', 'regret minimization', 'tradeoffs', 'cost of inaction', 'techdailyai'],
+    level: 'Advanced',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini', 'GPT-4']
+  },
+  {
+    id: 223,
+    category: 'work_execution',
+    categoryLabel: 'Work & Projects',
+    title: 'Weight Your Pros and Cons',
+    subtitle: 'By what actually matters',
+    prompt: `Help me decide between [options]. List the pros and cons, then weight them by what actually matters to me, [what matters], and show me which comes out ahead.`,
+    outputFormat: 'Weighted decision scorecard with personal priority multipliers and clear numerical ranking',
+    recommendedRole: 'Multi-Criteria Decision Analyst',
+    tags: ['weighted criteria', 'pros and cons', 'scorecard', 'values', 'techdailyai'],
+    level: 'Advanced',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini', 'GPT-4']
+  },
+  {
+    id: 224,
+    category: 'work_execution',
+    categoryLabel: 'Work & Projects',
+    title: 'Argue the Other Side',
+    subtitle: 'Stress-test before you commit',
+    prompt: `I'm leaning toward [decision]. Argue the opposite case as hard as you can, so I can see what I might be missing before I commit.`,
+    outputFormat: 'Rigorous counter-arguments, hidden blind spots, worst-case risks, and mitigations',
+    recommendedRole: "Devil's Advocate & Risk Auditor",
+    tags: ["devil's advocate", 'stress test', 'blind spots', 'risk management', 'techdailyai'],
+    level: 'Advanced',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini', 'GPT-4']
+  },
+  {
+    id: 225,
+    category: 'work_execution',
+    categoryLabel: 'Work & Projects',
+    title: 'Think a Problem Through',
+    subtitle: 'One question at a time',
+    prompt: `I'm stuck on [problem]. Ask me one question at a time to help me think it through, instead of giving me the answer straight away.`,
+    outputFormat: 'Single probing Socratic question designed to uncover core assumptions and root causes',
+    recommendedRole: 'Socratic Thinking Facilitator',
+    tags: ['socratic method', 'first principles', 'problem solving', 'inquiry', 'techdailyai'],
+    level: 'All Levels',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 226,
+    category: 'work_execution',
+    categoryLabel: 'Work & Projects',
+    title: 'Separate Facts from Feelings',
+    subtitle: 'Should this wait until tomorrow?',
+    prompt: `I'm about to decide [decision] while I'm [stressed, rushed, or emotional]. Help me separate the facts from the feelings, and tell me whether this can wait until tomorrow.`,
+    outputFormat: 'Side-by-side Facts vs Emotional Interpretations audit + Overnight incubation verdict',
+    recommendedRole: 'Rational Emotion Arbitrator',
+    tags: ['emotional clarity', 'facts vs feelings', 'sleep on it', 'decision hygiene', 'techdailyai'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+
+  // --- Section 7: Summarise, digest, and declutter (227–231) ---
+  {
+    id: 227,
+    category: 'research_analysis',
+    categoryLabel: 'Research & Analysis',
+    title: 'Summarise a Long Document',
+    subtitle: 'Key points and what to act on',
+    prompt: `Summarise this into the key points and anything I need to act on: [paste]. Keep it short, and put any deadlines or decisions at the top.`,
+    outputFormat: 'Top-line Deadlines & Required Decisions box, followed by 3-5 bullet core summary',
+    recommendedRole: 'Chief of Staff Briefing Specialist',
+    tags: ['document summary', 'action items', 'executive brief', 'deadlines', 'techdailyai'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini', 'GPT-4']
+  },
+  {
+    id: 228,
+    category: 'work_execution',
+    categoryLabel: 'Work & Projects',
+    title: 'Turn Notes into Actions',
+    subtitle: 'Decisions, owners, open questions',
+    prompt: `Here are my messy notes from [meeting, call, or idea]: [paste]. Pull out the decisions, the action items with owners, and the open questions.`,
+    outputFormat: 'Structured Markdown table: Decisions Made | Action Items & Owners | Unresolved Questions',
+    recommendedRole: 'Meeting Operations Synthesizer',
+    tags: ['meeting notes', 'action items', 'owners', 'decisions', 'techdailyai'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 229,
+    category: 'systems_audit',
+    categoryLabel: 'Systems & Reviews',
+    title: 'Declutter Your To-Do List',
+    subtitle: 'Clear the graveyard',
+    prompt: `My to-do list has become a graveyard: [paste]. Help me clean it up: what's actually still relevant, what to delete, and what to schedule for real.`,
+    outputFormat: 'Triaged action report: Definite Deletions | Rescheduled Commitments | Someday/Maybe Archive',
+    recommendedRole: 'GTD System Decluttering Specialist',
+    tags: ['declutter', 'to-do list purge', 'gtd', 'backlog cleanup', 'techdailyai'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 230,
+    category: 'email_comms',
+    categoryLabel: 'Email & Comms',
+    title: 'Triage Your Inbox',
+    subtitle: "What needs you, what doesn't",
+    prompt: `I'm overwhelmed by my inbox. Here's a list of what's waiting: [paste subjects and senders]. Help me decide what needs a reply today, what can wait, and what to ignore. I'll write the replies myself.`,
+    outputFormat: 'Reply Today | Can Wait (Batch Next Day) | Ignore/Archive list with reasoning',
+    recommendedRole: 'Inbox Zero Operations Assistant',
+    tags: ['inbox zero', 'email triage', 'communication filter', 'overwhelm', 'techdailyai'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 231,
+    category: 'learning_mastery',
+    categoryLabel: 'Learning Faster',
+    title: 'Understand It with Feynman',
+    subtitle: 'Learn it by teaching it',
+    prompt: `Explain this dense thing I need to understand, [paste], in plain language as if teaching me, then check what I got by asking me to say it back.`,
+    outputFormat: 'Jargon-free analogy-rich explanation followed by 2 comprehension validation questions',
+    recommendedRole: 'Feynman Learning Specialist',
+    tags: ['feynman technique', 'learning', 'plain language', 'mental models', 'techdailyai'],
+    level: 'All Levels',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini', 'GPT-4']
+  },
+
+  // --- Section 8: Build habits and reach goals (232–236) ---
+  {
+    id: 232,
+    category: 'planning',
+    categoryLabel: 'Day Planning',
+    title: 'Set a SMART Goal',
+    subtitle: 'Vague wish to clear target',
+    prompt: `Help me turn this vague goal, [goal], into a SMART one: specific, measurable, achievable, relevant, and time-bound, with the first step I'd take this week.`,
+    outputFormat: 'SMART parameter breakdown with defined weekly leading metric and immediate step',
+    recommendedRole: 'Goal Architecture Specialist',
+    tags: ['smart goals', 'goal setting', 'metrics', 'actionable target', 'techdailyai'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 233,
+    category: 'work_execution',
+    categoryLabel: 'Work & Projects',
+    title: 'Break a Goal into Milestones',
+    subtitle: 'Always know the next thing',
+    prompt: `I want to [goal] by [date]. Break it into monthly milestones and a weekly action, so I always know the next thing to do.`,
+    outputFormat: 'Timeline breakdown with monthly checkpoints, key dependencies, and week-1 focus sprint',
+    recommendedRole: 'Program Manager & Milestone Planner',
+    tags: ['milestones', 'long-term goals', 'project roadmap', 'timeline', 'techdailyai'],
+    level: 'Advanced',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini', 'GPT-4']
+  },
+  {
+    id: 234,
+    category: 'systems_audit',
+    categoryLabel: 'Systems & Reviews',
+    title: 'Build a Habit',
+    subtitle: 'Tiny start, clear trigger',
+    prompt: `I want to build the habit of [habit]. Help me design it: a tiny version to start, when and where I'll do it, what triggers it, and how to get back on track after I miss.`,
+    outputFormat: 'Implementation intention formula (When X, I will Y), 2-minute starter version, and never-miss-twice rule',
+    recommendedRole: 'Atomic Habits System Designer',
+    tags: ['habit building', 'atomic habits', 'triggers', 'habit loop', 'techdailyai'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 235,
+    category: 'systems_audit',
+    categoryLabel: 'Systems & Reviews',
+    title: 'Track Your Progress',
+    subtitle: 'Five minutes, real motivation',
+    prompt: `I'm working toward [goal]. Suggest a simple way to track my progress each week that takes under five minutes and actually keeps me motivated.`,
+    outputFormat: 'Low-friction tracking ritual (visual streak, lead vs lag metric, weekly check-in trigger)',
+    recommendedRole: 'Gamification & Motivation Architect',
+    tags: ['progress tracking', 'motivation', 'streaks', 'habit tracking', 'techdailyai'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
+  },
+  {
+    id: 236,
+    category: 'anti_procrastination',
+    categoryLabel: 'Beating Procrastination',
+    title: 'Break a Bad Habit',
+    subtitle: 'Find the trigger, make a swap',
+    prompt: `I want to stop [habit]. Help me understand what triggers it, what need it's meeting, and one realistic swap I could make instead.`,
+    outputFormat: 'Cue diagnosis, underlying psychological payoff, and replacement habit friction design',
+    recommendedRole: 'Behavioral Modification Consultant',
+    tags: ['break bad habits', 'cue swap', 'friction design', 'self-regulation', 'techdailyai'],
+    level: 'Beginner',
+    compatibleModels: ['ChatGPT', 'Claude', 'Gemini']
   }
 ];
 
@@ -2262,6 +2798,6 @@ export function injectSankalpItemsIntoPrompt(
   
   // Replace tokens like [tasks], [commitments], [goals], [details], [paste], [LIST MAIN AREAS], etc.
   return promptText
-    .replace(/\[tasks\]|\[list tasks\]|\[list tasks, projects and commitments\]|\[details\]|\[workload\]|\[items\]|\[list\]|\[responsibilities\]|\[notes\]|\[paste\]|\[LIST MAIN AREAS\]|\[LIST OPTIONS\]|\[Paste your current task prioritization here\]|\[Paste your current time management here\]|\[paste example\]|\[Current approach: describe what you have\]|\[list major work areas\]|\[describe tasks\]|\[describe schedule and activities\]|\[list meetings\]|\[describe current communication\]|\[describe processes and tools\]|\[describe steps and pain points\]|\[describe process\]|\[list sources\]|\[describe hours and pattern\]|\[describe context\]/gi, `\n\n### ACTIVE SANKALP WORKLOAD:\n${target}\n\n`)
-    .replace(/\[task\]|\[demanding task\]|\[goal\]|\[project\]|\[process\]|\[workflow\]|\[description\]|\[DESCRIBE\]|\[Habit to build\]|\[your specific use case\]|\[Describe your situation, goals, and constraints\]|\[project description\]/gi, `\n\n### SANKALP FOCUS ITEM:\n${target}\n\n`);
+    .replace(/\[tasks\]|\[list tasks\]|\[list tasks, projects and commitments\]|\[details\]|\[workload\]|\[items\]|\[list\]|\[responsibilities\]|\[notes\]|\[paste\]|\[paste or describe\]|\[paste subjects and senders\]|\[what happened\]|\[LIST MAIN AREAS\]|\[LIST OPTIONS\]|\[Paste your current task prioritization here\]|\[Paste your current time management here\]|\[paste example\]|\[Current approach: describe what you have\]|\[list major work areas\]|\[describe tasks\]|\[describe schedule and activities\]|\[list meetings\]|\[describe current communication\]|\[describe processes and tools\]|\[describe steps and pain points\]|\[describe process\]|\[list sources\]|\[describe hours and pattern\]|\[describe context\]/gi, `\n\n### ACTIVE SANKALP WORKLOAD:\n${target}\n\n`)
+    .replace(/\[task\]|\[task A\]|\[task B\]|\[demanding task\]|\[goal\]|\[project\]|\[process\]|\[workflow\]|\[description\]|\[DESCRIBE\]|\[Habit to build\]|\[habit\]|\[your specific use case\]|\[Describe your situation, goals, and constraints\]|\[project description\]/gi, `\n\n### SANKALP FOCUS ITEM:\n${target}\n\n`);
 }
