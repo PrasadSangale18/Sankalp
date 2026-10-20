@@ -20,17 +20,17 @@ export interface ProductivityPromptItem {
 }
 
 export const PROMPT_CATEGORIES = [
-  { id: 'all', label: 'All Prompts', count: 110 },
-  { id: 'planning', label: 'Day Planning', count: 10 },
-  { id: 'prioritization', label: 'Task Prioritization', count: 10 },
-  { id: 'time_management', label: 'Time Management', count: 10 },
-  { id: 'anti_procrastination', label: 'Beating Procrastination', count: 10 },
-  { id: 'work_execution', label: 'Work & Projects', count: 10 },
-  { id: 'email_comms', label: 'Email & Comms', count: 10 },
+  { id: 'all', label: 'All Prompts', count: 140 },
+  { id: 'planning', label: 'Day Planning', count: 13 },
+  { id: 'prioritization', label: 'Task Prioritization', count: 14 },
+  { id: 'time_management', label: 'Time Management', count: 13 },
+  { id: 'anti_procrastination', label: 'Beating Procrastination', count: 13 },
+  { id: 'work_execution', label: 'Work & Projects', count: 24 },
+  { id: 'email_comms', label: 'Email & Comms', count: 15 },
   { id: 'writing_content', label: 'Writing Faster', count: 10 },
   { id: 'research_analysis', label: 'Research & Analysis', count: 10 },
   { id: 'learning_mastery', label: 'Learning Faster', count: 10 },
-  { id: 'systems_audit', label: 'Systems & Reviews', count: 10 }
+  { id: 'systems_audit', label: 'Systems & Reviews', count: 18 }
 ] as const;
 
 export const PRODUCTIVITY_PROMPTS_DATA: ProductivityPromptItem[] = [
@@ -952,7 +952,109 @@ export const PRODUCTIVITY_PROMPTS_DATA: ProductivityPromptItem[] = [
     tags: ['skill acquisition', 'roadmap', 'competence']
   },
 
-  // 10. Systems, Strategic Reviews & Meta-Productivity (101–110)
+  // 10. Project Management & Work Execution (91–100)
+  {
+    id: 91,
+    category: 'work_execution',
+    categoryLabel: 'Work & Projects',
+    title: 'Create a Project Roadmap',
+    prompt: 'Create a project roadmap for [project]. Include phases, milestones, dependencies, deliverables, risks, and suggested deadlines.',
+    outputFormat: 'Multi-phase roadmap with Gantt milestones and risk mitigations',
+    recommendedRole: 'Technical Program Manager',
+    tags: ['roadmap', 'milestones', 'deliverables', 'dependencies']
+  },
+  {
+    id: 92,
+    category: 'work_execution',
+    categoryLabel: 'Work & Projects',
+    title: 'Break a Project into Actionable Tasks',
+    prompt: 'Break this project into tasks that can be assigned to individuals and tracked independently: [project].',
+    outputFormat: 'Decomposed task inventory with granular work packages',
+    recommendedRole: 'Scrum Master / Agile Delivery Lead',
+    tags: ['breakdown', 'work packages', 'independent tasks']
+  },
+  {
+    id: 93,
+    category: 'work_execution',
+    categoryLabel: 'Work & Projects',
+    title: 'Identify Project Risks & Early Warning Signs',
+    prompt: 'Analyze this project and identify potential risks, their likelihood, potential impact, early warning signs, and possible mitigation strategies: [project].',
+    outputFormat: 'Risk assessment matrix: Likelihood | Impact | Early Warning | Mitigation',
+    recommendedRole: 'Risk Management Specialist',
+    tags: ['risks', 'mitigation', 'early warning', 'impact']
+  },
+  {
+    id: 94,
+    category: 'work_execution',
+    categoryLabel: 'Work & Projects',
+    title: 'Create an Executive Project Status Report',
+    prompt: 'Turn these project updates into a concise status report covering completed work, current work, upcoming tasks, blockers, risks, and decisions required: [updates].',
+    outputFormat: 'Executive status briefing: Completed | In Progress | Blockers | Decisions',
+    recommendedRole: 'Executive Communications Director',
+    tags: ['status report', 'blockers', 'progress', 'decisions']
+  },
+  {
+    id: 95,
+    category: 'work_execution',
+    categoryLabel: 'Work & Projects',
+    title: 'Find Project Bottlenecks & Critical Path Constraints',
+    prompt: 'Review this project plan and identify tasks that could become bottlenecks because of dependencies, limited resources, uncertainty, or deadlines: [plan].',
+    outputFormat: 'Theory of Constraints analysis with critical path protection plan',
+    recommendedRole: 'Operations Research Analyst',
+    tags: ['bottlenecks', 'critical path', 'constraints', 'dependencies']
+  },
+  {
+    id: 96,
+    category: 'work_execution',
+    categoryLabel: 'Work & Projects',
+    title: 'Comprehensive Project Launch Checklist',
+    prompt: 'Create a comprehensive launch checklist for [project/product/event]. Divide it into preparation, launch day, quality checks, communication, and post-launch tasks.',
+    outputFormat: 'T-Minus chronological launch runbook with verification gates',
+    recommendedRole: 'Product Launch Coordinator',
+    tags: ['launch checklist', 'runbook', 'go-live', 'verification']
+  },
+  {
+    id: 97,
+    category: 'work_execution',
+    categoryLabel: 'Work & Projects',
+    title: 'Conduct a Project Retrospective',
+    prompt: 'Create a project retrospective based on these notes. Identify what worked, what didn’t, why, and what should change next time: [notes].',
+    outputFormat: 'Agile retrospective matrix: Glad | Sad | Mad | Action Items',
+    recommendedRole: 'Continuous Improvement Facilitator',
+    tags: ['retrospective', 'lessons learned', 'post-mortem', 'improvements']
+  },
+  {
+    id: 98,
+    category: 'work_execution',
+    categoryLabel: 'Work & Projects',
+    title: 'Create a Project Delegation Plan',
+    prompt: 'Analyze these project tasks and suggest which tasks could reasonably be delegated based on complexity, required expertise, urgency, and ownership: [tasks].',
+    outputFormat: 'Delegation matrix: Task | Skill Level | Autonomy Level | Review Cadence',
+    recommendedRole: 'Organizational Leadership Coach',
+    tags: ['delegation', 'ownership', 'task assignment', 'leverage']
+  },
+  {
+    id: 99,
+    category: 'work_execution',
+    categoryLabel: 'Work & Projects',
+    title: 'Project Tracking Framework',
+    prompt: 'Create a simple project tracking framework for these tasks: [tasks]. Include status, owner, deadline, dependencies, blockers, and next action.',
+    outputFormat: 'Kanban-aligned tracking table with clear WIP limits',
+    recommendedRole: 'Project Operations Manager',
+    tags: ['project tracking', 'kanban', 'wip', 'accountability']
+  },
+  {
+    id: 100,
+    category: 'work_execution',
+    categoryLabel: 'Work & Projects',
+    title: 'Create a Project Handoff Document',
+    prompt: 'Turn these project notes into a handoff document that another person could use to continue the work: [notes].',
+    outputFormat: 'Turnkey handoff brief: Context, Repositories, Active Credentials, Next 3 Actions',
+    recommendedRole: 'Technical Knowledge Manager',
+    tags: ['handoff', 'documentation', 'knowledge transfer', 'onboarding']
+  },
+
+  // 11. Systems, Strategic Reviews & Meta-Productivity (101–110)
   {
     id: 101,
     category: 'systems_audit',
@@ -1052,6 +1154,316 @@ export const PRODUCTIVITY_PROMPTS_DATA: ProductivityPromptItem[] = [
     outputFormat: 'Before-and-After process blueprint with streamlined flowchart',
     recommendedRole: 'Systems Re-Engineering Consultant',
     tags: ['workflow redesign', 'bpr', 'streamline']
+  },
+
+  // 11. Chat Smith: Prioritisation and Planning (111–116)
+  {
+    id: 111,
+    category: 'prioritization',
+    categoryLabel: 'Task Prioritization',
+    title: 'Priority Audit (High-Leverage vs Maintenance vs Noise)',
+    prompt: 'Here is everything on my plate: [list tasks, projects and commitments]. Sort each item into high-leverage (directly advances my main goal), maintenance (necessary but not growth-driving) or noise (could be dropped, delegated or deferred). Then name the one high-leverage item that would make everything else easier if I finished it this week.',
+    outputFormat: 'Three-tiered triage table (High-Leverage, Maintenance, Noise) plus Keystone Task spotlight',
+    recommendedRole: 'Strategic Prioritization Consultant',
+    tags: ['priority', 'audit', 'leverage', 'keystone', 'triage']
+  },
+  {
+    id: 112,
+    category: 'prioritization',
+    categoryLabel: 'Task Prioritization',
+    title: 'Urgent vs Important Sort & Pressure Filter',
+    prompt: 'Sort these tasks into an urgent/important matrix: [list]. For each quadrant, tell me what to do — do now, schedule, delegate or drop — and flag anything that only feels urgent because someone else is pushing it.',
+    outputFormat: 'Eisenhower matrix breakdown with false-urgency pressure flags',
+    recommendedRole: 'Executive Time & Focus Strategist',
+    tags: ['urgent', 'important', 'eisenhower', 'pressure', 'matrix']
+  },
+  {
+    id: 113,
+    category: 'planning',
+    categoryLabel: 'Day Planning',
+    title: 'Ideal Week Designer',
+    prompt: 'Design an ideal weekly schedule for me. My role: [describe]. Fixed commitments: [list]. I focus best at [time of day]. Include protected deep-work blocks, time for admin and email, buffer time and a weekly planning slot. Show it as a simple day-by-day table.',
+    outputFormat: 'Day-by-day time-blocked schedule table with energy alignment',
+    recommendedRole: 'Workflow Architecture Coach',
+    tags: ['ideal week', 'calendar', 'time-blocking', 'schedule']
+  },
+  {
+    id: 114,
+    category: 'prioritization',
+    categoryLabel: 'Task Prioritization',
+    title: 'Daily Top Three & Energy Matching',
+    prompt: 'Here is my task list for today: [paste]. I have [hours] of available time. Pick the three tasks that matter most, estimate how long each will take, order them by the energy they need, and tell me what to move to tomorrow.',
+    outputFormat: 'Ranked Top 3 tasks with duration estimates, energy sequencing, and deferral list',
+    recommendedRole: 'High-Performance Daily Planner',
+    tags: ['daily top 3', 'energy matching', 'duration', 'defer']
+  },
+  {
+    id: 115,
+    category: 'planning',
+    categoryLabel: 'Day Planning',
+    title: 'Goal to Milestones & Friday Metric',
+    prompt: 'Break this goal into a realistic plan: [goal and deadline]. Give me 4–6 milestones, the first three concrete actions for this week, the biggest risk to the timeline and one metric I can check every Friday.',
+    outputFormat: 'Milestone roadmap with weekly kickstarters, risk mitigation, and Friday KPI',
+    recommendedRole: 'Project Milestone Strategist',
+    tags: ['goal', 'milestones', 'roadmap', 'friday metric', 'risk']
+  },
+  {
+    id: 116,
+    category: 'work_execution',
+    categoryLabel: 'Work & Projects',
+    title: 'Project Kickoff Plan & Definition of Done',
+    prompt: 'I am starting a project: [goal, deadline, people involved]. Create a one-page kickoff plan with scope, key deliverables, owners, timeline, dependencies and what ‘done’ looks like. Flag anything I have not decided yet.',
+    outputFormat: 'One-page project charter with scope, RACI table, dependencies, and Definition of Done',
+    recommendedRole: 'Senior Technical Project Director',
+    tags: ['project kickoff', 'charter', 'definition of done', 'dependencies']
+  },
+
+  // 12. Chat Smith: Focus and Deep Work (117–122)
+  {
+    id: 117,
+    category: 'anti_procrastination',
+    categoryLabel: 'Beating Procrastination',
+    title: 'Distraction Diagnosis & Environment Restructuring',
+    prompt: 'Here is how my typical workday goes: [describe]. Identify my biggest sources of distraction and interruption, which ones are within my control, and three specific changes to my environment or habits that would give me back the most focused time.',
+    outputFormat: 'Distraction friction audit and 3 environmental intervention protocols',
+    recommendedRole: 'Behavioral Productivity Auditor',
+    tags: ['distraction', 'environment', 'habits', 'focus', 'interruption']
+  },
+  {
+    id: 118,
+    category: 'time_management',
+    categoryLabel: 'Time Management',
+    title: 'Deep Work Planner & Session Boundaries',
+    prompt: 'I need to finish [demanding task], which needs about [hours] of focused work. Plan deep-work sessions around my schedule: [describe]. Include session length, what to prepare beforehand, how to handle interruptions and a clear stopping point for each session.',
+    outputFormat: 'Structured deep-work sprint schedule with ramp-up checklist and boundary rules',
+    recommendedRole: 'Deep Work Flow Specialist',
+    tags: ['deep work', 'focus block', 'interruptions', 'boundaries']
+  },
+  {
+    id: 119,
+    category: 'time_management',
+    categoryLabel: 'Time Management',
+    title: 'Circadian Energy Management Planner',
+    prompt: 'Here is when I usually feel energised, average and drained during the day: [describe]. Match my task types — creative, analytical, admin, meetings — to those energy levels, and suggest two small changes to protect my best hours.',
+    outputFormat: 'Chronobiological task alignment matrix with golden hour protection rules',
+    recommendedRole: 'Circadian Performance Strategist',
+    tags: ['energy management', 'circadian', 'peak hours', 'task alignment']
+  },
+  {
+    id: 120,
+    category: 'anti_procrastination',
+    categoryLabel: 'Beating Procrastination',
+    title: 'Procrastination Breaker (3 Diagnostic Questions)',
+    prompt: 'I keep putting off [task]. Ask me three short questions to find out why — an unclear next step, fear of doing it badly, boredom or overwhelm — then break the task into a first step I can finish in under 10 minutes.',
+    outputFormat: '3-question psychological root cause diagnosis followed by a sub-10-minute micro-action',
+    recommendedRole: 'Cognitive Behavioral Action Coach',
+    tags: ['procrastination', 'overwhelm', 'micro-action', '10-minute']
+  },
+  {
+    id: 121,
+    category: 'time_management',
+    categoryLabel: 'Time Management',
+    title: '45-Minute Focus Sprint Setup & Wandering Mind Protocol',
+    prompt: 'Set up a 45-minute focus sprint for [task]. Give me a clear goal for the session, a short start-up checklist, what to do when my mind wanders, and three questions to answer at the end so I can plan the next sprint.',
+    outputFormat: 'Sprint execution card: Launch checklist, attention redirect rule, debrief questions',
+    recommendedRole: 'Sprint Execution Coach',
+    tags: ['focus sprint', 'pomodoro', 'mind wandering', 'debrief']
+  },
+  {
+    id: 122,
+    category: 'anti_procrastination',
+    categoryLabel: 'Beating Procrastination',
+    title: 'Notification Cleanup & Team Availability Message',
+    prompt: 'Here are the apps and tools that interrupt me during work: [list]. Suggest which notifications to turn off, which to batch at set times and which to keep, and write a short status message I can use to set expectations with my team.',
+    outputFormat: 'App notification triage matrix + copy-paste Slack/Teams asynchronous status note',
+    recommendedRole: 'Digital Minimalism Architect',
+    tags: ['notifications', 'slack', 'status message', 'digital minimalism']
+  },
+
+  // 13. Chat Smith: Meetings and Email (123–128)
+  {
+    id: 123,
+    category: 'email_comms',
+    categoryLabel: 'Email & Comms',
+    title: 'Recurring Meeting Audit & Hours-Won-Back Estimator',
+    prompt: 'Here are my recurring meetings: [list with length, frequency and purpose]. For each, suggest whether to keep it, shorten it, hold it less often, replace it with an async update or leave it. Estimate the hours I would win back each month.',
+    outputFormat: 'Meeting efficiency scorecard with action recommendation (Cut/Shorten/Async) and monthly hours saved',
+    recommendedRole: 'Organizational Efficiency Director',
+    tags: ['meeting audit', 'time saved', 'async', 'recurring meetings']
+  },
+  {
+    id: 124,
+    category: 'email_comms',
+    categoryLabel: 'Email & Comms',
+    title: '30-Minute Targeted Decision Meeting Agenda',
+    prompt: 'Create a [30]-minute meeting agenda for [purpose] with [attendees]. Include the decision we need to make, time boxes for each item, what people should read beforehand and how we will capture actions.',
+    outputFormat: 'Lean 30-minute agenda with pre-read briefing, hard timeboxes, and action capture protocol',
+    recommendedRole: 'Meeting Facilitation Expert',
+    tags: ['meeting agenda', 'decision making', 'timebox', 'pre-read']
+  },
+  {
+    id: 125,
+    category: 'work_execution',
+    categoryLabel: 'Work & Projects',
+    title: 'Meeting Notes to Decisions, Actions & Open Questions',
+    prompt: 'Turn these meeting notes into a clear summary: [paste]. List the decisions made, action items with owners and deadlines, open questions and anything that needs a follow-up meeting.',
+    outputFormat: 'Executive briefing: Decisions Log, RACI Action Table (Owner/Deadline), Open Questions',
+    recommendedRole: 'Executive Operations Lead',
+    tags: ['meeting notes', 'action items', 'decisions', 'raci']
+  },
+  {
+    id: 126,
+    category: 'email_comms',
+    categoryLabel: 'Email & Comms',
+    title: 'Inbox Triage & 2-Sentence Reply Drafter',
+    prompt: 'Here are the subjects and first lines of my unread emails: [paste]. Sort them into reply now, reply later today, delegate, read later and archive, and draft two-sentence replies for the reply-now group.',
+    outputFormat: '5-bucket email classification table with ready-to-send 2-sentence drafts',
+    recommendedRole: 'Zero-Inbox Operations Specialist',
+    tags: ['inbox zero', 'email triage', 'fast replies', 'email']
+  },
+  {
+    id: 127,
+    category: 'email_comms',
+    categoryLabel: 'Email & Comms',
+    title: 'Fast Direct Email Reply (Under Target Word Count)',
+    prompt: 'Draft a reply to this email: [paste]. My answer is [yes / no / I need more information]. Keep it under [word count], friendly but direct, and end with a clear next step.',
+    outputFormat: 'Concise, high-clarity email draft adhering strictly to character/word count constraint',
+    recommendedRole: 'Executive Communications Specialist',
+    tags: ['email reply', 'concise', 'direct', 'call to action']
+  },
+  {
+    id: 128,
+    category: 'email_comms',
+    categoryLabel: 'Email & Comms',
+    title: 'Async 3-Section Weekly Status Update (Done / In Progress / Blocked)',
+    prompt: 'Write a weekly status update for [team or manager] from these notes: [paste]. Use three short sections — done, in progress, blocked — and put anything that needs a decision at the top.',
+    outputFormat: 'Structured async update with Decision-Required banner followed by Done, In Progress, Blocked',
+    recommendedRole: 'Remote Operations Lead',
+    tags: ['status update', 'async', 'done in progress blocked', 'weekly update']
+  },
+
+  // 14. Chat Smith: Systems and Delegation (129–134)
+  {
+    id: 129,
+    category: 'systems_audit',
+    categoryLabel: 'Systems & Reviews',
+    title: 'Personal Productivity System Architecture (Capture / Storage / Review)',
+    prompt: 'Design a simple personal productivity system for me. Tools I use: [list]. Where my tasks come from: [email, chat, meetings]. Show me how to capture tasks, where they live, how I review them daily and weekly, and what to stop doing. Keep it as simple as possible.',
+    outputFormat: 'Streamlined operating manual: Ingestion pipeline, single source of truth, daily/weekly review loops',
+    recommendedRole: 'Personal Knowledge & Systems Architect',
+    tags: ['productivity system', 'gtd', 'capture', 'second brain']
+  },
+  {
+    id: 130,
+    category: 'work_execution',
+    categoryLabel: 'Work & Projects',
+    title: 'Delegation Planner Without Micromanagement',
+    prompt: 'Here are tasks I currently do myself: [list]. Help me decide which to delegate and to whom [list team members or options], what each person needs to succeed, and how to check progress without micromanaging.',
+    outputFormat: 'Delegation blueprint: Task mapping, success criteria, autonomy boundaries, check-in cadence',
+    recommendedRole: 'Leadership & Delegation Coach',
+    tags: ['delegation', 'leadership', 'autonomy', 'accountability']
+  },
+  {
+    id: 131,
+    category: 'work_execution',
+    categoryLabel: 'Work & Projects',
+    title: 'Standard Operating Procedure (SOP) Step-by-Step Writer',
+    prompt: 'Turn this process into a step-by-step standard operating procedure: [describe how you do it now]. Include the purpose, the tools needed, numbered steps, common mistakes and how to tell the task was done correctly.',
+    outputFormat: 'Production-ready SOP document with purpose, prerequisites, numbered procedure, pitfalls, and QA checklist',
+    recommendedRole: 'Process Documentation Engineer',
+    tags: ['sop', 'documentation', 'process', 'procedure', 'standard operating procedure']
+  },
+  {
+    id: 132,
+    category: 'systems_audit',
+    categoryLabel: 'Systems & Reviews',
+    title: 'Automation Finder & Monthly Hours-Saved Calculator',
+    prompt: 'Here are the repetitive tasks in my week: [list with rough time for each]. Suggest which ones could be automated, templated or batched, the type of tool that could handle each, and the time I would save per month.',
+    outputFormat: 'Automation matrix: Task, opportunity (Automate/Template/Batch), recommended tools, estimated hours saved/month',
+    recommendedRole: 'Workflow Automation Consultant',
+    tags: ['automation', 'repetitive tasks', 'time saved', 'no-code']
+  },
+  {
+    id: 133,
+    category: 'systems_audit',
+    categoryLabel: 'Systems & Reviews',
+    title: 'Reusable Template Builder with Bracket Placeholders',
+    prompt: 'Create a reusable template for [recurring task, e.g. weekly report, client onboarding email, project brief]. Include placeholders in brackets, a short instruction at the top and a filled-in example.',
+    outputFormat: 'Standardized modular template with bracketed variables and real-world filled example',
+    recommendedRole: 'Operations Template Architect',
+    tags: ['template', 'reusable', 'framework', 'placeholders']
+  },
+  {
+    id: 134,
+    category: 'systems_audit',
+    categoryLabel: 'Systems & Reviews',
+    title: 'Sub-Minute Notes Organizer & Weekly Tidy Routine',
+    prompt: 'My notes are scattered across [tools]. Suggest a simple structure for organising them — folders or tags, naming rules and a weekly tidy-up routine — so I can find anything in under a minute.',
+    outputFormat: 'PARA/Lightweight taxonomical structure with strict naming syntax and 15-min weekly tidy checklist',
+    recommendedRole: 'Information Architecture Specialist',
+    tags: ['notes organizer', 'pkm', 'naming conventions', 'para']
+  },
+
+  // 15. Chat Smith: Habits and Reviews (135–140)
+  {
+    id: 135,
+    category: 'systems_audit',
+    categoryLabel: 'Systems & Reviews',
+    title: 'Atomic Habit Builder & Missed-Day Recovery Protocol',
+    prompt: 'Help me build the habit of [habit]. Suggest the smallest version I can start with, a cue in my existing routine to attach it to, a simple way to track it, and what to do after I miss a day.',
+    outputFormat: 'Atomic habit implementation card: 2-minute starter version, cue stacking, visual tracker, never-miss-twice rebound rule',
+    recommendedRole: 'Behavioral Habit Coach',
+    tags: ['habit builder', 'atomic habits', 'james clear', 'habit stacking']
+  },
+  {
+    id: 136,
+    category: 'systems_audit',
+    categoryLabel: 'Systems & Reviews',
+    title: '20-Minute Guided Weekly Review (One Question at a Time)',
+    prompt: 'Guide me through a 20-minute weekly review. Ask me one question at a time about what I finished, what slipped, what I learned and what matters most next week. Then summarise my three priorities for next week.',
+    outputFormat: 'Interactive step-by-step reflection interview concluding with an executive Next Week Roadmap',
+    recommendedRole: 'Executive Reflection Facilitator',
+    tags: ['weekly review', 'reflection', 'priorities', 'gtd review']
+  },
+  {
+    id: 137,
+    category: 'systems_audit',
+    categoryLabel: 'Systems & Reviews',
+    title: 'Time Audit Analysis vs Stated Priorities',
+    prompt: 'Here is how I spent my time this week: [paste a log or estimates]. Show the breakdown by category, compare it with my stated priorities — [list] — and suggest the two biggest changes for next week.',
+    outputFormat: 'Categorical time allocation breakdown, priority-alignment gap analysis, and 2 corrective actions',
+    recommendedRole: 'Time Allocation Analyst',
+    tags: ['time audit', 'alignment', 'time tracking', 'gap analysis']
+  },
+  {
+    id: 138,
+    category: 'systems_audit',
+    categoryLabel: 'Systems & Reviews',
+    title: 'Quarterly Productivity Review & System Assessment',
+    prompt: 'Help me review the last quarter. My goals were: [list]. What happened: [describe]. Identify what worked, what did not, which habits or systems helped most, and three focused goals for next quarter.',
+    outputFormat: 'Quarterly retrospective summary: Wins, failures, highest-ROI systems, and 3 OKRs for next quarter',
+    recommendedRole: 'Quarterly Business & Growth Strategist',
+    tags: ['quarterly review', 'retro', 'okrs', 'long-term planning']
+  },
+  {
+    id: 139,
+    category: 'prioritization',
+    categoryLabel: 'Task Prioritization',
+    title: 'Workload Balance Check & Boundary Renegotiation Script',
+    prompt: 'Here is my current workload and schedule: [describe]. Help me spot signs that I am overcommitted, what I could renegotiate or drop, and a short script for raising workload concerns with [manager or client].',
+    outputFormat: 'Overcommitment diagnostic, drop/defer recommendations, and professional renegotiation script',
+    recommendedRole: 'Workplace Boundary & Capacity Advisor',
+    tags: ['workload', 'burnout', 'renegotiate', 'boundaries', 'capacity']
+  },
+  {
+    id: 140,
+    category: 'planning',
+    categoryLabel: 'Day Planning',
+    title: '10-Minute End-of-Day Shutdown Routine (5 Steps)',
+    prompt: 'Create a 10-minute end-of-day shutdown routine for me: reviewing what I did, capturing loose ends, choosing tomorrow’s first task and a clear signal that work is over. Keep it to five steps.',
+    outputFormat: '5-step shutdown checklist with clear mental closure ritual to prevent after-hours cognitive leak',
+    recommendedRole: 'Work-Life Boundary Architect',
+    tags: ['shutdown routine', 'end of day', 'deep work closure', 'evening routine']
   }
 ];
 
@@ -1096,8 +1508,8 @@ export function injectSankalpItemsIntoPrompt(
 ): string {
   const target = itemsFormatted.trim() ? itemsFormatted : 'No active items selected.';
   
-  // Replace tokens like [tasks], [commitments], [goals], [details], etc.
+  // Replace tokens like [tasks], [commitments], [goals], [details], [paste], etc.
   return promptText
-    .replace(/\[tasks\]|\[list tasks\]|\[details\]|\[workload\]|\[items\]|\[list\]|\[responsibilities\]|\[notes\]/gi, `\n\n### ACTIVE SANKALP WORKLOAD:\n${target}\n\n`)
-    .replace(/\[task\]|\[goal\]|\[project\]|\[process\]|\[workflow\]|\[description\]/gi, `\n\n### SANKALP FOCUS ITEM:\n${target}\n\n`);
+    .replace(/\[tasks\]|\[list tasks\]|\[list tasks, projects and commitments\]|\[details\]|\[workload\]|\[items\]|\[list\]|\[responsibilities\]|\[notes\]|\[paste\]/gi, `\n\n### ACTIVE SANKALP WORKLOAD:\n${target}\n\n`)
+    .replace(/\[task\]|\[demanding task\]|\[goal\]|\[project\]|\[process\]|\[workflow\]|\[description\]/gi, `\n\n### SANKALP FOCUS ITEM:\n${target}\n\n`);
 }

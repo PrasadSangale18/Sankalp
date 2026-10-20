@@ -153,7 +153,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
     });
   }, [items, scope, template, initialTask, customInstructions]);
 
-  // Filter 110+ Prompts
+  // Filter 140+ Prompts
   const filteredPrompts = useMemo(() => {
     return PRODUCTIVITY_PROMPTS_DATA.filter(p => {
       const matchesCat = selectedCategory === 'all' || p.category === selectedCategory;
@@ -230,7 +230,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                   PromptWise AI Studio
                 </h2>
                 <span className="px-2 py-0.5 rounded-full bg-[#3978F6]/10 text-[#3978F6] border border-[#3978F6]/25 text-[10px] font-mono font-bold uppercase tracking-wider">
-                  110+ Prompts
+                  {PRODUCTIVITY_PROMPTS_DATA.length}+ Prompts
                 </span>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
@@ -262,9 +262,11 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
               }`}
             >
               <BookOpen size={13} />
-              <span>110+ Prompt Library</span>
-              <span className="ml-1 px-1.5 py-0.2 rounded-full text-[9px] font-mono bg-white/20 text-white">
-                110
+              <span>Prompt Library</span>
+              <span className={`ml-1 px-1.5 py-0.2 rounded-full text-[9px] font-mono ${
+                activeTab === 'library' ? 'bg-white/20 text-white' : 'bg-slate-200 dark:bg-white/[0.08] text-slate-600 dark:text-slate-300'
+              }`}>
+                {PRODUCTIVITY_PROMPTS_DATA.length}
               </span>
             </button>
 
@@ -322,7 +324,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
         {/* Scrollable Body */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-5 custom-scrollbar space-y-4">
           
-          {/* TAB 1: 110+ PRODUCTIVITY PROMPT LIBRARY */}
+          {/* TAB 1: 140+ PRODUCTIVITY PROMPT LIBRARY */}
           {activeTab === 'library' && (
             <div className="space-y-4">
               
@@ -334,7 +336,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                     type="text"
                     value={librarySearch}
                     onChange={e => setLibrarySearch(e.target.value)}
-                    placeholder="Search 110+ prompts (e.g., 'Eisenhower', 'time-blocking', '10-minute starter', 'email', 'outline')..."
+                    placeholder={`Search ${PRODUCTIVITY_PROMPTS_DATA.length}+ prompts (e.g., 'priority audit', 'Eisenhower', 'time-blocking', 'email', 'shutdown')...`}
                     className="w-full pl-9 pr-4 py-2 rounded-full bg-slate-50 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#3978F6] transition-all"
                   />
                   {librarySearch && (
@@ -384,7 +386,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                   </p>
                 </div>
                 <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono hidden md:inline shrink-0">
-                  Showing {filteredPrompts.length} of 110
+                  Showing {filteredPrompts.length} of {PRODUCTIVITY_PROMPTS_DATA.length}
                 </span>
               </div>
 
