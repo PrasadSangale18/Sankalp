@@ -61,7 +61,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
   return (
     <Component
       onClick={onClick}
-      className={`group relative flex flex-col justify-between p-5 sm:p-6 rounded-3xl text-left transition-all duration-300 outline-none overflow-hidden bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.08] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.25)] hover:shadow-[0_14px_40px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_14px_40px_rgba(0,0,0,0.4)] hover:-translate-y-0.5 cursor-pointer ${className}`}
+      className={`group relative flex flex-col justify-between p-5 sm:p-6 arch-alcove cove-lighting rounded-[26px] sm:rounded-[30px] text-left transition-all duration-300 outline-none overflow-hidden bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.08] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.25)] hover:shadow-[0_14px_40px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_14px_40px_rgba(0,0,0,0.4)] hover:-translate-y-0.5 cursor-pointer ${className}`}
       style={style}
     >
       {/* Top Specular Micro-Highlight Line */}

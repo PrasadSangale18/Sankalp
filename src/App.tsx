@@ -10,9 +10,10 @@ import { TaskModal } from './components/TaskModal';
 import { ListView, TrashView, InboxView } from './components/Views';
 import { TopBar } from './components/TopBar';
 import { Sidebar } from './components/Sidebar';
+import { NotesView } from './components/NotesView';
+import { MindMap } from './components/MindMap';
 
 // Secondary workspaces & tools loaded on demand via code-splitting
-const NotesView = lazy(() => import('./components/NotesView').then(m => ({ default: m.NotesView })));
 const ImportView = lazy(() => import('./components/ImportView').then(m => ({ default: m.ImportView })));
 const SettingsView = lazy(() => import('./components/SettingsView').then(m => ({ default: m.SettingsView })));
 const TodayView = lazy(() => import('./components/TodayView').then(m => ({ default: m.TodayView })));
@@ -24,7 +25,6 @@ const HabitsView = lazy(() => import('./components/habits/HabitsView').then(m =>
 const DayTimeline = lazy(() => import('./components/productivity/DayTimeline').then(m => ({ default: m.DayTimeline })));
 const ProductivityUtilsView = lazy(() => import('./components/productivity/ProductivityUtilsView').then(m => ({ default: m.ProductivityUtilsView })));
 const SystemArchitectureView = lazy(() => import('./components/SystemArchitectureView').then(m => ({ default: m.SystemArchitectureView })));
-const MindMap = lazy(() => import('./components/MindMap').then(m => ({ default: m.MindMap })));
 
 // On-demand Modals & Slide-out Panels (deferred until invoked)
 const CommandPalette = lazy(() => import('./components/CommandPalette').then(m => ({ default: m.CommandPalette })));
@@ -112,7 +112,7 @@ const SECTION_TITLES: Record<string, string> = {
   calendar: 'Calendar & Schedule',
   focus: 'Flow Cockpit',
   habits: 'Habits & Routines',
-  notes: 'My Notes',
+  notes: 'Notes & Knowledge',
   projects: 'Projects & Goals',
   goals: 'Projects & Goals',
   organizer: 'Smart Organizer',

@@ -323,7 +323,7 @@ export const QuadrantCard = ({
   return (
     <div 
       ref={setNodeRef} 
-      className={`group/quadrant relative flex flex-col rounded-3xl bg-white dark:bg-[#161B22] border transition-all duration-300 overflow-hidden ${
+      className={`group/quadrant relative flex flex-col arch-alcove cove-lighting rounded-[28px] sm:rounded-[34px] bg-white dark:bg-[#161B22] border transition-all duration-300 overflow-hidden ${
         isOver 
           ? 'border-indigo-500 ring-2 ring-indigo-500/30 shadow-lg' 
           : 'border-slate-200/80 dark:border-white/[0.08] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.25)] hover:border-slate-300 dark:hover:border-white/[0.18]'

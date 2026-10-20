@@ -158,17 +158,24 @@ export const Dashboard: React.FC<DashboardProps> = ({
       onDragEnd={handleDragEnd}
     >
       <div className="flex flex-col gap-4 w-full">
-        {/* Executive Hero Greeting Banner */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 py-2 px-1">
-          <div>
+        {/* Executive Hero Greeting Banner — Architectural Curved Alcove */}
+        <div className="relative overflow-hidden arch-alcove cove-lighting p-5 sm:p-6 md:p-7 bg-white/90 dark:bg-[#161B22]/90 backdrop-blur-md border border-slate-200/80 dark:border-white/[0.08] flex flex-col md:flex-row md:items-center justify-between gap-5 group">
+          {/* Subtle Ambient Recessed Light Aura mimicking cove illumination */}
+          <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-blue-500/10 via-emerald-500/5 to-transparent rounded-full blur-3xl pointer-events-none -mr-16 -mt-16" />
+
+          <div className="relative z-10">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100/90 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 text-xs font-semibold mb-2.5 shadow-2xs">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span>SANKALP Autonomous OS</span>
+            </div>
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white font-sans">
               Hello, Prasad Sangale.
             </h1>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-2xl leading-relaxed">
-              SANKALP Autonomous Life OS is active. Synchronizing 5 Life Pillars, Eisenhower priority execution, and cognitive flow to maximize high-leverage focus.
+              Synchronizing 5 Life Pillars, Eisenhower priority execution, and cognitive flow with fluid architectural warmth.
             </p>
           </div>
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="relative z-10 flex items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => onOpenDailyBriefing ? onOpenDailyBriefing() : onNavigateToUtils ? onNavigateToUtils() : null}
@@ -228,9 +235,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
           />
         </div>
  
-        {/* Highest-Leverage Priority Task (Brian Tracy's MIT) - Cirrus Spotlight Card */}
+        {/* Highest-Leverage Priority Task (Brian Tracy's MIT) - Architectural Spotlight Alcove */}
         {morningFrog && (
-          <div className="relative overflow-hidden p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.08] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.25)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
+          <div className="relative overflow-hidden arch-alcove cove-lighting p-5 sm:p-6 rounded-[28px] sm:rounded-[34px] bg-white/95 dark:bg-[#161B22]/95 border border-slate-200/80 dark:border-white/[0.08] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.25)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
             {/* Top Specular Micro-Highlight Line */}
             <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-slate-200 dark:via-white/10 to-transparent pointer-events-none" />
 

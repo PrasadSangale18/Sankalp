@@ -582,4 +582,93 @@ button:active {
   border-color: #cbd5e1 !important;
 }
 
+/* =========================================================================
+   ARCHITECTURAL CURVES & COVE LIGHTING DESIGN SYSTEM
+   Inspired by luxury modern interior architecture: soft continuous arches,
+   curved partition alcoves, recessed ambient cove lighting, and bullnose geometry.
+   ========================================================================= */
+
+.arch-curve {
+  border-radius: 26px;
+}
+
+@media (min-width: 640px) {
+  .arch-curve {
+    border-radius: 32px;
+  }
+}
+
+.arch-curve-lg {
+  border-radius: 30px;
+}
+
+@media (min-width: 640px) {
+  .arch-curve-lg {
+    border-radius: 38px;
+  }
+}
+
+.arch-alcove {
+  border-radius: 28px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.25),
+    0 10px 30px -6px rgba(16, 19, 24, 0.05);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 640px) {
+  .arch-alcove {
+    border-radius: 34px;
+  }
+}
+
+.dark .arch-alcove,
+[data-theme="dark"] .arch-alcove {
+  box-shadow: 
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 24px 0 rgba(255, 255, 255, 0.012),
+    0 14px 40px -6px rgba(0, 0, 0, 0.45);
+}
+
+/* Recessed Arch Cove Lighting Glow */
+.cove-lighting {
+  position: relative;
+}
+
+.cove-lighting::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg, 
+    rgba(255, 255, 255, 0.35) 0%, 
+    rgba(255, 255, 255, 0.05) 50%, 
+    rgba(255, 255, 255, 0) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.dark .cove-lighting::before,
+[data-theme="dark"] .cove-lighting::before {
+  background: linear-gradient(
+    135deg, 
+    rgba(255, 255, 255, 0.16) 0%, 
+    rgba(255, 255, 255, 0.02) 60%, 
+    transparent 100%
+  );
+}
+
+/* Soft Bullnose Pill */
+.bullnose-pill {
+  border-radius: 9999px;
+}
+
 
