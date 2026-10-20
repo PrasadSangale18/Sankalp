@@ -14,8 +14,19 @@ import {
   Target,
   Clock,
   Lightbulb,
-  Scale
+  Scale,
+  BookOpen,
+  Search,
+  Zap,
+  ChevronDown,
+  ChevronUp
 } from 'lucide-react';
+import { 
+  PRODUCTIVITY_PROMPTS_DATA, 
+  PROMPT_CATEGORIES, 
+  injectSankalpItemsIntoPrompt,
+  type ProductivityPromptItem 
+} from '../data/productivityPromptsData';
 
 interface PromptWiseModalProps {
   isOpen: boolean;
@@ -27,10 +38,20 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
   const { addToast } = useToast();
   const items = useStore(s => s.items);
 
+  // Tab: 'generator' | 'library'
+  const [activeTab, setActiveTab] = useState<'generator' | 'library'>('library');
+
+  // Generator States
   const [scope, setScope] = useState<'today' | 'open' | 'all' | 'single'>(initialTask ? 'single' : 'today');
   const [template, setTemplate] = useState<PromptTemplate>('task_management');
   const [customInstructions, setCustomInstructions] = useState('');
   const [copied, setCopied] = useState(false);
+
+  // Library States
+  const [librarySearch, setLibrarySearch] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [copiedPromptId, setCopiedPromptId] = useState<number | null>(null);
+  const [expandedPromptId, setExpandedPromptId] = useState<number | null>(null);
 
   const categories: Array<{
     id: PromptTemplate;
@@ -46,9 +67,9 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
       label: 'Task Management',
       sublabel: 'Atomic Breakdown & 80/20',
       icon: CheckSquare,
-      color: '#f97316',
-      bg: 'rgba(249, 115, 22, 0.1)',
-      border: 'rgba(249, 115, 22, 0.3)'
+      color: '#3978F6',
+      bg: 'rgba(57, 120, 246, 0.1)',
+      border: 'rgba(57, 120, 246, 0.3)'
     },
     {
       id: 'goal_setting',
@@ -88,6 +109,41 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
     }
   ];
 
+  // Format active items based on selected scope for auto-injection
+  const formattedWorkloadText = useMemo(() => {
+    let targetItems: Item[] = [];
+    if (scope === 'single' && initialTask) {
+      targetItems = [initialTask];
+    } else if (scope === 'today') {
+      const todayStart = new Date().setHours(0, 0, 0, 0);
+      const todayEnd = new Date().setHours(23, 59, 59, 999);
+      targetItems = items.filter(i => 
+        i.type === 'task' && 
+        !i.deletedAt && 
+        i.status !== 'done' && 
+        (i.isPriority || i.priority === 'critical' || i.priority === 'high' || (i.deadline && i.deadline >= todayStart && i.deadline <= todayEnd) || i.quadrant === 'do')
+      );
+      if (targetItems.length === 0) {
+        targetItems = items.filter(i => i.type === 'task' && !i.deletedAt && i.status !== 'done').slice(0, 5);
+      }
+    } else if (scope === 'open') {
+      targetItems = items.filter(i => i.type === 'task' && !i.deletedAt && i.status !== 'done');
+    } else {
+      targetItems = items.filter(i => !i.deletedAt);
+    }
+
+    if (targetItems.length === 0) return 'No active tasks found in SANKALP.';
+
+    return targetItems.map((item, idx) => {
+      const priority = item.priority || (item.isPriority ? 'high' : 'normal');
+      const est = item.estMinutes ? `${item.estMinutes}m` : 'unestimated';
+      const due = item.deadline ? `due: ${new Date(item.deadline).toISOString().split('T')[0]}` : 'no deadline';
+      let row = `${idx + 1}. [${(item.type || 'task').toUpperCase()}] "${item.title}" (${item.pillar || 'general'}, Priority: ${priority.toUpperCase()}, Est: ${est}, ${due})`;
+      if (item.body) row += `\n   Context: ${item.body.replace(/\n/g, ' ')}`;
+      return row;
+    }).join('\n');
+  }, [items, scope, initialTask]);
+
   const generatedPrompt = useMemo(() => {
     return generateExternalAIPrompt(items, {
       scope: initialTask && scope === 'single' ? 'single' : scope,
@@ -97,14 +153,49 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
     });
   }, [items, scope, template, initialTask, customInstructions]);
 
+  // Filter 110+ Prompts
+  const filteredPrompts = useMemo(() => {
+    return PRODUCTIVITY_PROMPTS_DATA.filter(p => {
+      const matchesCat = selectedCategory === 'all' || p.category === selectedCategory;
+      if (!matchesCat) return false;
+      if (!librarySearch.trim()) return true;
+      const q = librarySearch.toLowerCase();
+      return (
+        p.title.toLowerCase().includes(q) ||
+        p.prompt.toLowerCase().includes(q) ||
+        p.outputFormat.toLowerCase().includes(q) ||
+        p.tags.some(t => t.toLowerCase().includes(q))
+      );
+    });
+  }, [selectedCategory, librarySearch]);
+
   if (!isOpen) return null;
 
-  const handleCopy = async () => {
+  const handleCopyGenerator = async () => {
     try {
       await navigator.clipboard.writeText(generatedPrompt);
       setCopied(true);
       addToast('Prompt Copied', 'Prompt copied to clipboard. Ready for ChatGPT, Claude, Gemini, or DeepSeek.', 'success');
       setTimeout(() => setCopied(false), 2500);
+    } catch {
+      addToast('Copy Failed', 'Unable to copy to clipboard.', 'error');
+    }
+  };
+
+  const handleCopyLibraryPrompt = async (promptItem: ProductivityPromptItem, injectItems: boolean) => {
+    try {
+      let finalPrompt = `Act as: ${promptItem.recommendedRole}\n\n${promptItem.prompt}\n\nDesired Output Format: ${promptItem.outputFormat}`;
+      if (injectItems) {
+        finalPrompt = injectSankalpItemsIntoPrompt(finalPrompt, formattedWorkloadText);
+      }
+      await navigator.clipboard.writeText(finalPrompt);
+      setCopiedPromptId(promptItem.id);
+      addToast(
+        injectItems ? 'SANKALP Tasks Injected & Copied' : 'Prompt Template Copied',
+        `Prompt #${promptItem.id} "${promptItem.title}" is ready to paste into ChatGPT.`,
+        'success'
+      );
+      setTimeout(() => setCopiedPromptId(null), 2500);
     } catch {
       addToast('Copy Failed', 'Unable to copy to clipboard.', 'error');
     }
@@ -120,291 +211,377 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
 
   return (
     <div 
-      style={{
-        position: "fixed",
-        inset: 0,
-        background: "rgba(0, 0, 0, 0.75)",
-        backdropFilter: "blur(14px)",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        zIndex: 100,
-        padding: 16
-      }}
+      className="fixed inset-0 bg-black/75 backdrop-blur-md flex items-center justify-center z-50 p-3 sm:p-4 md:p-6"
       onClick={onClose}
     >
       <div 
-        style={{
-          width: "100%",
-          maxWidth: 760,
-          background: "var(--bg-surface)",
-          border: "1px solid var(--border-default)",
-          borderRadius: 18,
-          boxShadow: "0 25px 60px rgba(0,0,0,0.5)",
-          display: "flex",
-          flexDirection: "column",
-          maxHeight: "90vh",
-          overflow: "hidden"
-        }}
+        className="w-full max-w-4xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-white/[0.08] arch-alcove cove-lighting flex flex-col max-h-[92vh] overflow-hidden shadow-2xl transition-all"
         onClick={e => e.stopPropagation()}
       >
         {/* Header */}
-        <div 
-          style={{
-            padding: "16px 22px",
-            borderBottom: "1px solid var(--border-subtle)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            background: "var(--bg-surface-elevated)"
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <div 
-              style={{
-                width: 36,
-                height: 36,
-                borderRadius: 10,
-                background: "linear-gradient(135deg, rgba(168, 85, 247, 0.2) 0%, rgba(249, 115, 22, 0.2) 100%)",
-                border: "1px solid rgba(168, 85, 247, 0.35)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: "#c084fc"
-              }}
-            >
+        <div className="p-4 sm:p-5 border-b border-slate-200/80 dark:border-white/[0.08] bg-slate-50/80 dark:bg-white/[0.02] flex items-center justify-between shrink-0">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-full bg-[#3978F6]/10 border border-[#3978F6]/30 flex items-center justify-center text-[#3978F6] shrink-0">
               <Sparkles size={18} />
             </div>
             <div>
-              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <h2 style={{ fontSize: 16, fontWeight: 750, margin: 0, color: "var(--text-primary)", letterSpacing: "-0.01em" }}>
-                  Productivity Intelligence Hub
+              <div className="flex items-center gap-2">
+                <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white tracking-tight">
+                  PromptWise AI Studio
                 </h2>
-                <span style={{ fontSize: 10, fontWeight: 700, padding: "2px 7px", borderRadius: 9999, background: "rgba(168, 85, 247, 0.15)", color: "#c084fc", border: "1px solid rgba(168, 85, 247, 0.3)" }}>
-                  PROMPT-WISE V2
+                <span className="px-2 py-0.5 rounded-full bg-[#3978F6]/10 text-[#3978F6] border border-[#3978F6]/25 text-[10px] font-mono font-bold uppercase tracking-wider">
+                  110+ Prompts
                 </span>
               </div>
-              <p style={{ margin: "2px 0 0", fontSize: 12, color: "var(--text-secondary)" }}>
-                Solve Task, Goal, Time, Brainstorming & Decision bottlenecks with executive-grade frameworks
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+                Battle-tested executive productivity prompts for ChatGPT, Claude, and Gemini with 1-click SANKALP item injection.
               </p>
             </div>
           </div>
+
           <button 
+            type="button"
             onClick={onClose}
-            className="btn-ghost"
-            style={{ padding: 6, borderRadius: 6, color: "var(--text-tertiary)" }}
+            className="p-1.5 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer shrink-0"
+            title="Close modal"
           >
             <X size={18} />
           </button>
         </div>
 
-        {/* Scrollable Content */}
-        <div style={{ padding: "20px 22px", display: "flex", flexDirection: "column", gap: 16, overflowY: "auto", flex: 1 }}>
-          
-          {/* 5 Core Productivity Category Cards */}
-          <div>
-            <label className="text-label" style={{ display: "block", marginBottom: 8, fontSize: 11, fontWeight: 700, color: "var(--text-secondary)", textTransform: "uppercase", letterSpacing: "0.05em" }}>
-              Select Productivity Framework
-            </label>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))", gap: 8 }}>
-              {categories.map(cat => {
-                const Icon = cat.icon;
-                const isSelected = template === cat.id;
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => setTemplate(cat.id)}
-                    style={{
-                      padding: "10px 10px",
-                      borderRadius: 10,
-                      textAlign: "left",
-                      cursor: "pointer",
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: 4,
-                      transition: "all 0.15s ease",
-                      background: isSelected ? cat.bg : "var(--bg-surface-elevated)",
-                      border: `1.5px solid ${isSelected ? cat.border : "var(--border-subtle)"}`,
-                      boxShadow: isSelected ? `0 4px 14px ${cat.bg}` : "none"
-                    }}
-                  >
-                    <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                      <Icon size={14} color={cat.color} />
-                      <span style={{ fontSize: 12, fontWeight: 700, color: isSelected ? "var(--text-primary)" : "var(--text-secondary)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                        {cat.label}
-                      </span>
-                    </div>
-                    <span style={{ fontSize: 10.5, color: isSelected ? cat.color : "var(--text-tertiary)", lineHeight: 1.25 }}>
-                      {cat.sublabel}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+        {/* Top Segmented Navigation Pills */}
+        <div className="px-4 sm:px-5 py-2.5 border-b border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#161B22] flex items-center justify-between gap-3 flex-wrap shrink-0">
+          <div className="inline-flex items-center p-1 rounded-full bg-slate-100 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] gap-1">
+            <button
+              type="button"
+              onClick={() => setActiveTab('library')}
+              className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all ${
+                activeTab === 'library'
+                  ? 'bg-[#3978F6] text-white shadow-xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              <BookOpen size={13} />
+              <span>110+ Prompt Library</span>
+              <span className="ml-1 px-1.5 py-0.2 rounded-full text-[9px] font-mono bg-white/20 text-white">
+                110
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('generator')}
+              className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all ${
+                activeTab === 'generator'
+                  ? 'bg-[#3978F6] text-white shadow-xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              <Zap size={13} />
+              <span>Executive Workload Generator</span>
+            </button>
           </div>
 
-          {/* Scope Selection */}
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 10 }}>
-            <div>
-              <label className="text-label" style={{ display: "block", marginBottom: 6, fontSize: 10.5 }}>
-                Context Scope (Data from your SANKALP Workspace)
-              </label>
-              <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                {initialTask && (
-                  <button
-                    type="button"
-                    onClick={() => setScope('single')}
-                    style={{
-                      padding: "5px 12px",
-                      borderRadius: 7,
-                      fontSize: 12,
-                      fontWeight: scope === 'single' ? 600 : 450,
-                      background: scope === 'single' ? activeCategory.bg : "var(--bg-surface-elevated)",
-                      color: scope === 'single' ? activeCategory.color : "var(--text-secondary)",
-                      border: `1px solid ${scope === 'single' ? activeCategory.border : "var(--border-subtle)"}`,
-                      cursor: "pointer"
-                    }}
-                  >
-                    Selected Task
-                  </button>
+          {/* SANKALP Scope Badge Selector */}
+          <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+            <span className="text-[11px] font-medium hidden sm:inline">Context:</span>
+            <div className="inline-flex items-center gap-1 p-0.5 rounded-full bg-slate-100 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.06]">
+              {initialTask && (
+                <button
+                  type="button"
+                  onClick={() => setScope('single')}
+                  className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium cursor-pointer transition-all ${
+                    scope === 'single' ? 'bg-white dark:bg-[#1E2530] text-slate-900 dark:text-white shadow-2xs font-bold' : 'text-slate-500'
+                  }`}
+                >
+                  Current Task
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setScope('today')}
+                className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium cursor-pointer transition-all ${
+                  scope === 'today' ? 'bg-white dark:bg-[#1E2530] text-slate-900 dark:text-white shadow-2xs font-bold' : 'text-slate-500'
+                }`}
+              >
+                Today&apos;s Workload
+              </button>
+              <button
+                type="button"
+                onClick={() => setScope('open')}
+                className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium cursor-pointer transition-all ${
+                  scope === 'open' ? 'bg-white dark:bg-[#1E2530] text-slate-900 dark:text-white shadow-2xs font-bold' : 'text-slate-500'
+                }`}
+              >
+                All Open Tasks
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Scrollable Body */}
+        <div className="flex-1 overflow-y-auto p-4 sm:p-5 custom-scrollbar space-y-4">
+          
+          {/* TAB 1: 110+ PRODUCTIVITY PROMPT LIBRARY */}
+          {activeTab === 'library' && (
+            <div className="space-y-4">
+              
+              {/* Search Bar & Stats */}
+              <div className="flex items-center gap-3">
+                <div className="relative flex-1">
+                  <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <input
+                    type="text"
+                    value={librarySearch}
+                    onChange={e => setLibrarySearch(e.target.value)}
+                    placeholder="Search 110+ prompts (e.g., 'Eisenhower', 'time-blocking', '10-minute starter', 'email', 'outline')..."
+                    className="w-full pl-9 pr-4 py-2 rounded-full bg-slate-50 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#3978F6] transition-all"
+                  />
+                  {librarySearch && (
+                    <button
+                      type="button"
+                      onClick={() => setLibrarySearch('')}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-white text-xs cursor-pointer"
+                    >
+                      Clear
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* Category Pills Slider */}
+              <div className="flex items-center gap-1.5 overflow-x-auto [scrollbar-width:none] py-1">
+                {PROMPT_CATEGORIES.map(cat => {
+                  const isSelected = selectedCategory === cat.id;
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => setSelectedCategory(cat.id)}
+                      className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer transition-all shrink-0 ${
+                        isSelected
+                          ? 'bg-[#3978F6] text-white shadow-xs'
+                          : 'bg-slate-100 dark:bg-white/[0.04] hover:bg-slate-200 dark:hover:bg-white/[0.08] text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-white/[0.06]'
+                      }`}
+                    >
+                      <span>{cat.label}</span>
+                      <span className={`ml-1 text-[10px] font-mono opacity-80 ${isSelected ? 'text-white' : 'text-slate-400'}`}>
+                        ({cat.count})
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Formula Blueprint Card */}
+              <div className="p-3.5 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50/60 dark:from-white/[0.03] dark:to-white/[0.01] border border-blue-200/60 dark:border-white/[0.08] flex items-center justify-between gap-3 text-xs">
+                <div>
+                  <span className="font-bold text-[#3978F6] uppercase text-[10px] tracking-wider block font-mono">
+                    Promptenza Master Formula
+                  </span>
+                  <p className="text-slate-700 dark:text-slate-300 mt-0.5">
+                    <strong>Role + Context + Goal + Task + Constraints + Output Format + Quality Criteria</strong>
+                  </p>
+                </div>
+                <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono hidden md:inline shrink-0">
+                  Showing {filteredPrompts.length} of 110
+                </span>
+              </div>
+
+              {/* Prompts Grid */}
+              <div className="grid gap-3">
+                {filteredPrompts.map(p => {
+                  const isCopied = copiedPromptId === p.id;
+                  const isExpanded = expandedPromptId === p.id;
+                  return (
+                    <div 
+                      key={p.id}
+                      className="p-4 rounded-2xl bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.08] shadow-2xs hover:border-slate-300 dark:hover:border-white/[0.18] transition-all flex flex-col gap-2.5 group"
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="text-xs font-mono font-bold text-[#3978F6] px-2 py-0.5 rounded-full bg-[#3978F6]/10 border border-[#3978F6]/25">
+                            #{p.id}
+                          </span>
+                          <span className="text-xs font-bold text-slate-900 dark:text-white">
+                            {p.title}
+                          </span>
+                          <span className="text-[10px] font-mono px-2 py-0.2 rounded-full bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400">
+                            {p.categoryLabel}
+                          </span>
+                        </div>
+
+                        {/* Expand / Collapse Button */}
+                        <button
+                          type="button"
+                          onClick={() => setExpandedPromptId(isExpanded ? null : p.id)}
+                          className="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded cursor-pointer"
+                          title={isExpanded ? 'Collapse prompt' : 'Expand full prompt'}
+                        >
+                          {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                        </button>
+                      </div>
+
+                      {/* Prompt Text Preview */}
+                      <p className={`text-xs text-slate-600 dark:text-slate-300 font-mono bg-slate-50 dark:bg-white/[0.02] p-3 rounded-xl border border-slate-200/60 dark:border-white/[0.05] leading-relaxed ${
+                        isExpanded ? 'whitespace-pre-wrap' : 'line-clamp-2'
+                      }`}>
+                        &ldquo;{p.prompt}&rdquo;
+                      </p>
+
+                      {/* Meta: Role & Output */}
+                      <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 flex-wrap gap-2 pt-1 border-t border-slate-100 dark:border-white/[0.04]">
+                        <div className="flex items-center gap-2">
+                          <span><strong>Role:</strong> {p.recommendedRole}</span>
+                          <span className="hidden sm:inline">•</span>
+                          <span className="hidden sm:inline"><strong>Output:</strong> {p.outputFormat}</span>
+                        </div>
+
+                        {/* Action Buttons */}
+                        <div className="flex items-center gap-2 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => handleCopyLibraryPrompt(p, false)}
+                            className="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] text-slate-700 dark:text-slate-300 font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer"
+                            title="Copy prompt template without data injection"
+                          >
+                            <Copy size={11} />
+                            <span>Copy Template</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => handleCopyLibraryPrompt(p, true)}
+                            className={`px-3.5 py-1.5 rounded-full font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs ${
+                              isCopied
+                                ? 'bg-emerald-600 text-white'
+                                : 'bg-[#3978F6] text-white hover:bg-[#2563EB] hover:scale-[1.02] active:scale-[0.98]'
+                            }`}
+                            title="Injects your current SANKALP tasks into the prompt placeholders and copies to clipboard"
+                          >
+                            {isCopied ? <Check size={12} /> : <Sparkles size={12} />}
+                            <span>{isCopied ? 'Copied with Tasks!' : 'Inject SANKALP Tasks & Copy'}</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+
+                {filteredPrompts.length === 0 && (
+                  <div className="text-center py-12 text-slate-400 text-xs">
+                    No prompts matching &ldquo;{librarySearch}&rdquo;. Try another search term or select &ldquo;All Prompts&rdquo;.
+                  </div>
                 )}
-                <button
-                  type="button"
-                  onClick={() => setScope('today')}
-                  style={{
-                    padding: "5px 12px",
-                    borderRadius: 7,
-                    fontSize: 12,
-                    fontWeight: scope === 'today' ? 600 : 450,
-                    background: scope === 'today' ? activeCategory.bg : "var(--bg-surface-elevated)",
-                    color: scope === 'today' ? activeCategory.color : "var(--text-secondary)",
-                    border: `1px solid ${scope === 'today' ? activeCategory.border : "var(--border-subtle)"}`,
-                    cursor: "pointer"
-                  }}
-                >
-                  Today&apos;s Active Workload
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setScope('open')}
-                  style={{
-                    padding: "5px 12px",
-                    borderRadius: 7,
-                    fontSize: 12,
-                    fontWeight: scope === 'open' ? 600 : 450,
-                    background: scope === 'open' ? activeCategory.bg : "var(--bg-surface-elevated)",
-                    color: scope === 'open' ? activeCategory.color : "var(--text-secondary)",
-                    border: `1px solid ${scope === 'open' ? activeCategory.border : "var(--border-subtle)"}`,
-                    cursor: "pointer"
-                  }}
-                >
-                  All Open Tasks & Backlog
-                </button>
               </div>
             </div>
-          </div>
+          )}
 
-          {/* Optional Custom Constraints */}
-          <div>
-            <label className="text-label" style={{ display: "block", marginBottom: 4, fontSize: 10.5 }}>
-              Custom Directives & Constraints (Optional)
-            </label>
-            <input 
-              type="text"
-              value={customInstructions}
-              onChange={e => setCustomInstructions(e.target.value)}
-              placeholder="e.g. 'I have a 3-hour focus window', 'Prioritize high-revenue deliverables', 'Include 10-minute buffers'..."
-              className="ui-input"
-              style={{
-                width: "100%",
-                padding: "8px 12px",
-                borderRadius: 8,
-                fontSize: 12.5,
-                background: "var(--bg-surface-elevated)"
-              }}
-            />
-          </div>
+          {/* TAB 2: EXECUTIVE WORKLOAD GENERATOR */}
+          {activeTab === 'generator' && (
+            <div className="space-y-4">
+              {/* 5 Core Productivity Category Cards */}
+              <div>
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 font-mono block mb-2">
+                  Select Productivity Framework
+                </label>
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
+                  {categories.map(cat => {
+                    const Icon = cat.icon;
+                    const isSelected = template === cat.id;
+                    return (
+                      <button
+                        key={cat.id}
+                        type="button"
+                        onClick={() => setTemplate(cat.id)}
+                        className={`p-3 rounded-2xl text-left cursor-pointer transition-all flex flex-col gap-1.5 border ${
+                          isSelected
+                            ? 'bg-[#3978F6]/10 border-[#3978F6]/40 text-slate-900 dark:text-white shadow-xs'
+                            : 'bg-white dark:bg-[#161B22] border-slate-200/80 dark:border-white/[0.08] text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-white/[0.18]'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2">
+                          <Icon size={15} color={cat.color} />
+                          <span className="text-xs font-bold truncate">
+                            {cat.label}
+                          </span>
+                        </div>
+                        <span className="text-[10px] text-slate-500 dark:text-slate-400 leading-tight">
+                          {cat.sublabel}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
 
-          {/* Prompt Preview Codebox */}
-          <div style={{ display: "flex", flexDirection: "column", gap: 6, flex: 1, minHeight: 200 }}>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-              <span className="text-label" style={{ fontSize: 10.5, display: "flex", alignItems: "center", gap: 5 }}>
-                <FileCode2 size={13} color={activeCategory.color} />
-                <span>Generated Executive Prompt Preview</span>
-              </span>
-              <span style={{ fontSize: 11, color: "var(--text-tertiary)", fontFamily: "var(--font-mono)" }}>
-                {generatedPrompt.length} characters
-              </span>
+              {/* Optional Custom Directives */}
+              <div>
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 font-mono block mb-1.5">
+                  Custom Directives & Constraints (Optional)
+                </label>
+                <input 
+                  type="text"
+                  value={customInstructions}
+                  onChange={e => setCustomInstructions(e.target.value)}
+                  placeholder="e.g. 'I have a 3-hour focus window', 'Prioritize high-revenue deliverables', 'Include 15-minute buffers'..."
+                  className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#3978F6]"
+                />
+              </div>
+
+              {/* Prompt Preview Codebox */}
+              <div className="flex flex-col gap-2">
+                <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                  <span className="flex items-center gap-1.5 font-bold">
+                    <FileCode2 size={13} color={activeCategory.color} />
+                    <span>Generated Executive Prompt Preview</span>
+                  </span>
+                  <span className="font-mono text-[11px]">
+                    {generatedPrompt.length} characters
+                  </span>
+                </div>
+
+                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08] font-mono text-xs text-slate-900 dark:text-slate-100 max-h-64 overflow-y-auto whitespace-pre-wrap leading-relaxed shadow-inner">
+                  {generatedPrompt}
+                </div>
+              </div>
             </div>
-
-            <div 
-              style={{
-                padding: "14px 16px",
-                borderRadius: 10,
-                background: "var(--bg-surface-elevated)",
-                border: "1px solid var(--border-subtle)",
-                fontFamily: "var(--font-mono)",
-                fontSize: 12,
-                lineHeight: 1.55,
-                color: "var(--text-primary)",
-                maxHeight: 240,
-                overflowY: "auto",
-                whiteSpace: "pre-wrap",
-                wordBreak: "break-word"
-              }}
-            >
-              {generatedPrompt}
-            </div>
-          </div>
+          )}
 
         </div>
 
         {/* Footer Actions */}
-        <div 
-          style={{
-            padding: "14px 22px",
-            borderTop: "1px solid var(--border-subtle)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            background: "var(--bg-surface-elevated)"
-          }}
-        >
+        <div className="p-4 sm:p-5 border-t border-slate-200/80 dark:border-white/[0.08] bg-slate-50/80 dark:bg-white/[0.02] flex items-center justify-between shrink-0">
           <button 
             type="button"
             onClick={handleDownload}
-            className="btn-ghost"
-            style={{ fontSize: 12.5, padding: "7px 14px", gap: 6, border: "1px solid var(--border-subtle)" }}
+            className="px-4 py-2 rounded-full border border-slate-200/80 dark:border-white/[0.08] hover:bg-slate-100 dark:hover:bg-white/[0.06] text-slate-700 dark:text-slate-300 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <Download size={13} />
             <span>Download Prompt (.md)</span>
           </button>
 
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <div className="flex items-center gap-2.5">
             <button 
               type="button"
               onClick={onClose}
-              className="btn-ghost"
-              style={{ fontSize: 12.5, padding: "7px 14px" }}
+              className="px-4 py-2 rounded-full text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-xs font-semibold cursor-pointer"
             >
               Close
             </button>
-            <button 
-              type="button"
-              onClick={handleCopy}
-              className="btn-primary"
-              style={{ 
-                fontSize: 12.5, 
-                padding: "8px 18px", 
-                gap: 7,
-                background: copied ? "#10b981" : activeCategory.color,
-                borderColor: copied ? "#10b981" : activeCategory.color
-              }}
-            >
-              {copied ? <Check size={14} /> : <Copy size={14} />}
-              <span>{copied ? "Copied to Clipboard!" : `Copy ${activeCategory.label} Prompt`}</span>
-            </button>
+            
+            {activeTab === 'generator' && (
+              <button 
+                type="button"
+                onClick={handleCopyGenerator}
+                className={`px-5 py-2.5 rounded-full font-bold text-xs flex items-center gap-2 shadow-xs cursor-pointer transition-all hover:scale-[1.02] active:scale-[0.98] ${
+                  copied ? 'bg-emerald-600 text-white' : 'bg-[#3978F6] text-white hover:bg-[#2563EB]'
+                }`}
+              >
+                {copied ? <Check size={14} /> : <Copy size={14} />}
+                <span>{copied ? "Copied to Clipboard!" : `Copy ${activeCategory.label} Prompt`}</span>
+              </button>
+            )}
           </div>
         </div>
 
