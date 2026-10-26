@@ -106,8 +106,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
       category: 'CONTROL ROOM',
       items: [
         { id: 'tasks', name: 'Dashboard', icon: CheckSquare, count: pendingCount > 0 ? pendingCount : undefined },
-        { id: 'calendar', name: 'Calendar & Schedule', icon: Calendar },
-        { id: 'focus', name: 'Focus Timer', icon: Clock },
+        { id: 'organizer', name: 'Smart Organizer', icon: Cpu, badge: 'AI' },
+        { id: 'assistant', name: 'Copilot', icon: Zap, badge: 'PRO' },
+        { id: 'mindmap', name: 'Mind Map', icon: Compass },
         { id: 'utils', name: 'Productivity Hub', icon: Wrench, badge: String(HUB_TOOL_COUNT) }
       ]
     },
@@ -116,22 +117,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
       items: [
         { id: 'notes', name: 'Notes & Knowledge', icon: BookOpen, count: notesCount > 0 ? notesCount : undefined },
         { id: 'projects', name: 'Projects & Goals', icon: FolderKanban },
-        { id: 'mindmap', name: 'Mind Map', icon: Compass }
+        { id: 'calendar', name: 'Calendar & Schedule', icon: Calendar },
+        { id: 'focus', name: 'Focus Timer', icon: Clock }
       ]
     },
     {
-      category: 'MOMENTUM & REFLECTION',
+      category: 'MOMENTUM & ARCHITECTURE',
       items: [
+        { id: 'analytics', name: 'Productivity Analytics', icon: BarChart3 },
         { id: 'habits', name: 'Habits & Routines', icon: Flame },
         { id: 'journal', name: 'Daily Journal', icon: Sparkles },
-        { id: 'analytics', name: 'Productivity Analytics', icon: BarChart3 }
-      ]
-    },
-    {
-      category: 'INTELLIGENCE',
-      items: [
-        { id: 'assistant', name: 'Copilot', icon: Zap, badge: 'PRO' },
-        { id: 'organizer', name: 'Smart Organizer', icon: Cpu },
         { id: 'architecture', name: 'System Architecture', icon: Layers, badge: 'SPEC' }
       ]
     }

@@ -19,14 +19,21 @@ import {
   PanelRightClose,
   Database,
   ChevronRight,
-  ChevronDown
+  ChevronDown,
+  MoreHorizontal,
+  ListOrdered,
+  Send,
+  Columns,
+  Search,
+  ArrowLeft
 } from 'lucide-react';
 import { useStore } from '../../store';
-import { PILLARS } from '../../theme/tokens';
+import { PILLARS, type PillarId } from '../../theme/tokens';
 import type { Item } from '../../types';
 import { NotionSidePeekPanel } from './NotionSidePeekPanel';
 import { NotionImporterModal } from './NotionImporterModal';
 import { NotionShareModal } from './NotionShareModal';
+import { NotionDatabaseTableView } from './NotionDatabaseTableView';
 
 export interface MindMapNodeData {
   id: string;
@@ -79,8 +86,150 @@ const COLOR_PALETTES: Record<ColorTheme, { name: string; branches: string[]; roo
   }
 };
 
+// Target Notion / Second Brain Databases for ThoughtFlow Integration (Image 4)
+export interface DatabaseTarget {
+  id: string;
+  name: string;
+  pillar: PillarId;
+  type: 'task' | 'note';
+  tags: string[];
+  icon: string;
+}
+
+export const NOTION_DATABASE_TARGETS: DatabaseTarget[] = [
+  {
+    id: 'db-videos',
+    name: 'Videos & Content Plan',
+    pillar: 'mental',
+    type: 'task',
+    tags: ['youtube', 'video', 'content'],
+    icon: '🎬'
+  },
+  {
+    id: 'db-website',
+    name: 'Website Maintenance & Dev',
+    pillar: 'mental',
+    type: 'task',
+    tags: ['engineering', 'maintenance', 'dev'],
+    icon: '💻'
+  },
+  {
+    id: 'db-articles',
+    name: 'Articles & Second Brain',
+    pillar: 'mental',
+    type: 'note',
+    tags: ['writing', 'notes', 'second-brain'],
+    icon: '📚'
+  },
+  {
+    id: 'db-tasks',
+    name: 'Tasks & Projects',
+    pillar: 'financial',
+    type: 'task',
+    tags: ['tasks', 'projects', 'action'],
+    icon: '✅'
+  }
+];
+
 // Preset Templates
 const TEMPLATES: Record<string, { name: string; description: string; data: MindMapNodeData }> = {
+  'youtube-content-plan': {
+    name: 'YouTube Content Plan (ThoughtFlow)',
+    description: 'Brainstorm videos visually and push directly to Videos database with sub-items',
+    data: {
+      id: 'root-tf-youtube',
+      text: 'Content Plan',
+      icon: 'notion',
+      pillar: 'mental',
+      status: 'in-progress',
+      tags: ['youtube', 'content', 'videos'],
+      notes: '# YouTube Content Plan\n\nFull multi-track production roadmap synced directly with the Videos Notion Database with sub-item hierarchy preserved.',
+      children: [
+        {
+          id: 'tf-tutorials',
+          text: 'Tutorials',
+          icon: 'notion',
+          pillar: 'mental',
+          status: 'in-progress',
+          arrowLabel: 'How-To',
+          children: [
+            {
+              id: 'tf-notion-tips',
+              text: 'Notion Tips',
+              icon: 'notion',
+              pillar: 'mental',
+              status: 'in-progress',
+              arrowLabel: 'Notion',
+              children: [
+                { id: 'tf-tip-1', text: 'How to Build a Dashboard', icon: 'notion', status: 'in-progress', notes: 'Complete tutorial on building an aesthetic, highly functional command center.' },
+                { id: 'tf-tip-2', text: 'Notion Formulas for Beginners', icon: 'notion', status: 'in-progress', notes: 'Deconstruct Notion Formula 2.0 with practical date arithmetic and progress bars.' },
+                { id: 'tf-tip-3', text: 'My Second Brain Setup', icon: 'notion', status: 'in-progress', notes: 'Walkthrough of PARA architecture + daily habit tracker linking.' }
+              ]
+            },
+            {
+              id: 'tf-prod-setups',
+              text: 'Productivity Setups',
+              icon: 'notion',
+              pillar: 'mental',
+              status: 'in-progress',
+              children: [
+                { id: 'tf-ps-1', text: 'Time Blocking with Google Calendar', status: 'todo' },
+                { id: 'tf-ps-2', text: 'Minimal Desk Setup 2026', status: 'todo' }
+              ]
+            },
+            {
+              id: 'tf-templates',
+              text: 'Template Walkthroughs',
+              icon: 'notion',
+              pillar: 'mental',
+              status: 'in-progress',
+              children: [
+                { id: 'tf-tw-1', text: 'Free Student OS Template Tour', status: 'done' },
+                { id: 'tf-tw-2', text: 'Freelance CRM & Invoicing Kit', status: 'todo' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'tf-reviews',
+          text: 'Reviews',
+          icon: 'notion',
+          pillar: 'mental',
+          status: 'in-progress',
+          arrowLabel: 'Gear & Tech',
+          children: [
+            {
+              id: 'tf-rev-gadgets',
+              text: 'Gadgets & Gear',
+              children: [
+                { id: 'tf-rg-1', text: 'Xiaomi 15 Ultra vs iPhone 16 Pro Camera Shootout', status: 'todo' },
+                { id: 'tf-rg-2', text: 'E-Ink Tablet for Note Taking: Remarkable 2 Review', status: 'todo' }
+              ]
+            },
+            {
+              id: 'tf-rev-software',
+              text: 'Software & Apps',
+              children: [
+                { id: 'tf-rs-1', text: 'Sankalp vs Notion vs Obsidian in 2026', status: 'in-progress' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'tf-vlogs',
+          text: 'Vlogs',
+          icon: 'notion',
+          pillar: 'relational',
+          status: 'in-progress',
+          arrowLabel: 'Lifestyle',
+          children: [
+            { id: 'tf-vl-1', text: 'Day in the Life of a Solopreneur Developer', status: 'todo' },
+            { id: 'tf-vl-2', text: 'My Sunday Reset & Weekly Review Ritual', status: 'in-progress' }
+          ]
+        }
+      ]
+    }
+  },
   'project-planning': {
     name: 'Project Planning (HyperOS)',
     description: 'Classic Xiaomi HyperOS Notes project breakdown template',
@@ -757,6 +906,23 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
   const [editingText, setEditingText] = useState('');
   const editInputRef = useRef<HTMLInputElement>(null);
 
+  // ThoughtFlow Nodes Outliner Drawer (Image 2)
+  const [showNodesDrawer, setShowNodesDrawer] = useState<boolean>(false);
+  const [nodeFilterQuery, setNodeFilterQuery] = useState<string>('');
+
+  // ThoughtFlow Notion Database Table Split View (Image 1)
+  const [showSplitTable, setShowSplitTable] = useState<boolean>(false);
+
+  // ThoughtFlow Top Header Global Send to Notion Menu
+  const [showGlobalSendMenu, setShowGlobalSendMenu] = useState<boolean>(false);
+
+  // ThoughtFlow Node Context Dropdown Popover (Image 4)
+  const [nodeContextMenuId, setNodeContextMenuId] = useState<string | null>(null);
+
+  // ThoughtFlow Drag & Drop Reparenting (Image 3)
+  const [draggingNodeId, setDraggingNodeId] = useState<string | null>(null);
+  const [dragOverNodeId, setDragOverNodeId] = useState<string | null>(null);
+
   // AI Generator Modal State
   const [showAiModal, setShowAiModal] = useState(false);
   const [aiTopic, setAiTopic] = useState('');
@@ -1089,8 +1255,8 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
   // 2. TREE LAYOUT ALGORITHM
   const layout = useMemo<{ root: LayoutNode; allNodes: LayoutNode[] }>(() => {
     const palette = COLOR_PALETTES[colorTheme];
-    const LEVEL_GAP = 140;
-    const NODE_GAP_Y = 18;
+    const LEVEL_GAP = 155;
+    const NODE_GAP_Y = 34;
 
     // Helper to estimate text width
     const estimateWidth = (text: string, depth: number) => {
@@ -1184,6 +1350,134 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
 
     return { root, allNodes };
   }, [rootData, colorTheme]);
+
+  // ThoughtFlow Nodes Drawer filtered list (Image 2)
+  const filteredNodes = useMemo(() => {
+    if (!nodeFilterQuery.trim()) return layout.allNodes;
+    const q = nodeFilterQuery.toLowerCase();
+    return layout.allNodes.filter(n => n.text.toLowerCase().includes(q) || (n.notes && n.notes.toLowerCase().includes(q)));
+  }, [layout.allNodes, nodeFilterQuery]);
+
+  // Center canvas on node when clicked in drawer or table
+  const handleSelectAndCenterNode = useCallback((nodeId: string) => {
+    setSelectedNodeId(nodeId);
+    const target = layout.allNodes.find(n => n.id === nodeId);
+    if (target) {
+      setPan({
+        x: -target.x * zoom + 320,
+        y: -target.y * zoom + 260
+      });
+    }
+  }, [layout.allNodes, zoom]);
+
+  // ThoughtFlow Drag & Drop Reparenting Handler (Image 3)
+  const handleReparentNode = useCallback((sourceId: string | null, targetParentId: string) => {
+    if (!sourceId || sourceId === targetParentId) return;
+
+    const isDescendant = (parent: MindMapNodeData, targetId: string): boolean => {
+      if (!parent.children) return false;
+      return parent.children.some(c => c.id === targetId || isDescendant(c, targetId));
+    };
+
+    const sourceNode = findNodeById(rootData, sourceId);
+    if (!sourceNode || isDescendant(sourceNode, targetParentId)) {
+      showToast('Cannot move a branch into its own sub-branch');
+      return;
+    }
+
+    const removeSource = (parent: MindMapNodeData): MindMapNodeData => {
+      if (!parent.children) return parent;
+      return {
+        ...parent,
+        children: parent.children.filter(c => c.id !== sourceId).map(removeSource)
+      };
+    };
+
+    const addUnderTarget = (parent: MindMapNodeData): MindMapNodeData => {
+      if (parent.id === targetParentId) {
+        return {
+          ...parent,
+          isCollapsed: false,
+          children: [...(parent.children || []), sourceNode]
+        };
+      }
+      if (!parent.children) return parent;
+      return {
+        ...parent,
+        children: parent.children.map(addUnderTarget)
+      };
+    };
+
+    const cleanTree = removeSource(rootData);
+    const newTree = addUnderTarget(cleanTree);
+    setRootData(newTree);
+    showToast(`Moved "${sourceNode.text}" under "${targetParentId}"! 🌿`);
+  }, [rootData, findNodeById]);
+
+  // ThoughtFlow Send to Target Database with sub-item hierarchy preserved (Image 4)
+  const handlePushNodeToTargetDatabase = useCallback(async (
+    targetNode: MindMapNodeData,
+    target: DatabaseTarget
+  ) => {
+    let count = 0;
+
+    const pushRecursive = async (n: MindMapNodeData, parentDbId?: string): Promise<string> => {
+      count++;
+      const existingId = n.noteId;
+      let itemId = existingId;
+
+      if (existingId) {
+        await updateItem(existingId, {
+          title: n.text,
+          body: n.notes || '',
+          pillar: target.pillar,
+          parentId: parentDbId,
+          status: (n.status as any) || 'in-progress',
+          tags: Array.from(new Set([...(n.tags || []), ...target.tags, 'notion-synced'])),
+          updatedAt: Date.now()
+        });
+      } else {
+        itemId = await addItem({
+          title: n.text,
+          body: n.notes || '',
+          type: target.type,
+          pillar: target.pillar,
+          parentId: parentDbId,
+          status: (n.status as any) || 'in-progress',
+          tags: Array.from(new Set([...(n.tags || []), ...target.tags, 'notion-synced']))
+        });
+      }
+
+      if (n.children && n.children.length > 0) {
+        for (const c of n.children) {
+          await pushRecursive(c, itemId);
+        }
+      }
+
+      return itemId || '';
+    };
+
+    const markTreeWithNotion = (n: MindMapNodeData): MindMapNodeData => ({
+      ...n,
+      icon: 'notion',
+      pillar: target.pillar,
+      tags: Array.from(new Set([...(n.tags || []), ...target.tags])),
+      children: n.children ? n.children.map(markTreeWithNotion) : []
+    });
+
+    await pushRecursive(targetNode);
+    setRootData(prev => updateNodeRecursively(prev, targetNode.id, markTreeWithNotion));
+    setNodeContextMenuId(null);
+    setShowGlobalSendMenu(false);
+    showToast(`Sent "${targetNode.text}" and ${count - 1} sub-items to ${target.name}! 🚀`);
+  }, [addItem, updateItem, updateNodeRecursively]);
+
+  const handleUpdateNodeStatus = useCallback((nodeId: string, status: 'todo' | 'in-progress' | 'done') => {
+    setRootData(prev => updateNodeRecursively(prev, nodeId, n => ({
+      ...n,
+      status
+    })));
+  }, [updateNodeRecursively]);
 
   // Keyboard navigation & node manipulation
   useEffect(() => {
@@ -1360,6 +1654,39 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
               Underline
             </button>
           </div>
+
+          {/* ThoughtFlow Left Nodes Outliner Drawer Toggle (Image 2) */}
+          <button
+            type="button"
+            onClick={() => setShowNodesDrawer(prev => !prev)}
+            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer shadow-2xs ${
+              showNodesDrawer
+                ? 'bg-[#EAF2E8] dark:bg-[#202C20] border-[#2E7D5B] text-[#2E7D5B] dark:text-[#72C68B]'
+                : 'border-[#E1E8DF] dark:border-[#303B30] bg-white dark:bg-[#202A21] text-[#202820] dark:text-slate-200 hover:border-[#2E7D5B]'
+            }`}
+            title="Toggle ThoughtFlow Nodes Drawer (Image 2)"
+          >
+            <ListOrdered size={13} />
+            <span className="hidden sm:inline">Nodes</span>
+            <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-black/5 dark:bg-white/10 font-mono font-bold">
+              {layout.allNodes.length}
+            </span>
+          </button>
+
+          {/* ThoughtFlow Database Table Split-View Toggle (Image 1) */}
+          <button
+            type="button"
+            onClick={() => setShowSplitTable(prev => !prev)}
+            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer shadow-2xs ${
+              showSplitTable
+                ? 'bg-[#EAF2E8] dark:bg-[#202C20] border-[#2E7D5B] text-[#2E7D5B] dark:text-[#72C68B]'
+                : 'border-[#E1E8DF] dark:border-[#303B30] bg-white dark:bg-[#202A21] text-[#202820] dark:text-slate-200 hover:border-[#2E7D5B]'
+            }`}
+            title="Toggle Notion Database Table Split View (Image 1)"
+          >
+            <Columns size={13} />
+            <span className="hidden sm:inline">Table View</span>
+          </button>
         </div>
 
         {/* Center: Template & Data Quick Selector */}
@@ -1397,6 +1724,61 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
 
         {/* Right: Color Themes, Actions & Export */}
         <div className="flex items-center gap-1.5 sm:gap-2">
+          {/* ThoughtFlow Global Send to Notion Button (Image 2 & 4) */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setShowGlobalSendMenu(prev => !prev)}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 text-xs font-bold transition-all cursor-pointer shadow-sm shadow-slate-900/20 active:scale-95"
+              title="Send entire Mind Map or active branch to Notion database (Image 4)"
+            >
+              <Send size={13} />
+              <span className="hidden sm:inline">Send to Notion</span>
+            </button>
+
+            {showGlobalSendMenu && (
+              <div 
+                onClick={(e) => e.stopPropagation()}
+                className="absolute top-full right-0 mt-2 w-64 rounded-2xl bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 duration-150"
+              >
+                <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-[#E1E8DF] dark:border-[#2A352A] px-1">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                    Push to Notion Database
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setShowGlobalSendMenu(false)}
+                    className="text-slate-400 hover:text-slate-700 dark:hover:text-white p-0.5 rounded cursor-pointer"
+                  >
+                    <X size={11} />
+                  </button>
+                </div>
+
+                <div className="space-y-1">
+                  {NOTION_DATABASE_TARGETS.map(target => (
+                    <button
+                      key={target.id}
+                      type="button"
+                      onClick={() => handlePushNodeToTargetDatabase(rootData, target)}
+                      className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-[#EAF2E8] dark:hover:bg-[#202A21] text-left transition-colors cursor-pointer group"
+                    >
+                      <span className="text-sm shrink-0">{target.icon}</span>
+                      <div className="flex-1 truncate">
+                        <div className="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-[#2E7D5B] dark:group-hover:text-[#72C68B] truncate">
+                          {target.name}
+                        </div>
+                        <div className="text-[10px] text-slate-400 capitalize">
+                          {target.pillar} • {target.type}
+                        </div>
+                      </div>
+                      <ChevronRight size={12} className="text-slate-400 group-hover:translate-x-0.5 transition-transform" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
           {/* Notion & Database Importer (Mindmap.so) */}
           <button
             type="button"
@@ -1483,9 +1865,68 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
         </div>
       </div>
 
-      {/* 2. MAIN WORKSPACE AREA (SPLIT SCREEN FOR NOTION SIDE-PEEK) */}
+      {/* 2. MAIN WORKSPACE AREA (SPLIT SCREEN FOR NOTION SIDE-PEEK & DATABASE TABLE) */}
       <div className="flex-1 relative overflow-hidden flex">
         
+        {/* Left: ThoughtFlow Nodes Outliner Drawer (Image 2) */}
+        {showNodesDrawer && (
+          <div className="w-56 sm:w-64 border-r border-[#E1E8DF] dark:border-[#303B30] bg-white/95 dark:bg-[#151C15]/95 backdrop-blur-md flex flex-col shrink-0 z-20 animate-in slide-in-from-left-4 duration-200">
+            <div className="p-2.5 border-b border-[#E1E8DF] dark:border-[#2A352A] flex items-center justify-between gap-1.5 bg-[#F7F9F6] dark:bg-[#131913]">
+              <button
+                type="button"
+                onClick={() => setShowNodesDrawer(false)}
+                className="p-1 rounded text-slate-400 hover:text-slate-800 dark:hover:text-white cursor-pointer"
+                title="Collapse Nodes Drawer"
+              >
+                <ArrowLeft size={13} />
+              </button>
+              <div className="relative flex-1">
+                <Search size={11} className="absolute left-2 top-1/2 -translate-y-1/2 text-slate-400" />
+                <input
+                  type="text"
+                  value={nodeFilterQuery}
+                  onChange={(e) => setNodeFilterQuery(e.target.value)}
+                  placeholder="Q Nodes"
+                  className="w-full pl-6 pr-2 py-1 rounded-lg bg-white dark:bg-[#1C241C] border border-[#E1E8DF] dark:border-[#303B30] text-[11px] font-semibold text-slate-800 dark:text-white placeholder:text-slate-400 outline-none focus:border-[#2E7D5B]"
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => addChildNode(selectedNodeId || rootData.id)}
+                className="p-1.5 rounded-lg bg-[#2E7D5B] text-white hover:bg-[#205C43] transition-colors cursor-pointer"
+                title="Add node"
+              >
+                <Plus size={12} />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-2 space-y-0.5">
+              {filteredNodes.map(node => (
+                <div
+                  key={node.id}
+                  onClick={() => handleSelectAndCenterNode(node.id)}
+                  className={`flex items-center gap-1.5 px-2 py-1.5 rounded-xl cursor-pointer text-xs font-semibold transition-all group ${
+                    selectedNodeId === node.id
+                      ? 'bg-[#EAF2E8] dark:bg-[#202C20] text-[#2E7D5B] dark:text-[#72C68B] font-bold border border-[#2E7D5B]/30'
+                      : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1C241C]'
+                  }`}
+                  style={{ paddingLeft: `${Math.min(node.depth * 10 + 8, 40)}px` }}
+                >
+                  <span className="w-3.5 h-3.5 rounded bg-black/5 dark:bg-white/10 flex items-center justify-center font-mono text-[8px] font-black shrink-0">
+                    {node.icon === 'notion' ? 'N' : '📄'}
+                  </span>
+                  <span className="truncate flex-1 text-[11px]">{node.text}</span>
+                  {node.children && node.children.length > 0 && (
+                    <span className="text-[9px] px-1 py-0.2 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-500 font-mono shrink-0">
+                      {node.children.length}
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Left Primary View Container (Mind Map Canvas or Outline Editor) */}
         <div className="flex-1 relative overflow-hidden h-full">
           {/* VIEW A: VISUAL MIND MAP (XIAOMI HYPEROS BEZIER TREE) */}
@@ -1615,6 +2056,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                 const isSelected = selectedNodeId === node.id;
                 const isEditing = editingNodeId === node.id;
                 const hasChildren = node.children.length > 0;
+                const isDragOver = dragOverNodeId === node.id;
 
                 return (
                   <div
@@ -1626,6 +2068,34 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                       width: `${node.width}px`,
                       height: `${node.height}px`,
                       zIndex: isRoot ? 25 : isSelected ? 20 : 10
+                    }}
+                    draggable={!isEditing && !isRoot}
+                    onDragStart={(e) => {
+                      e.stopPropagation();
+                      e.dataTransfer.setData('text/plain', node.id);
+                      setDraggingNodeId(node.id);
+                    }}
+                    onDragOver={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      if (draggingNodeId && draggingNodeId !== node.id) {
+                        setDragOverNodeId(node.id);
+                      }
+                    }}
+                    onDragLeave={(e) => {
+                      e.stopPropagation();
+                      if (dragOverNodeId === node.id) {
+                        setDragOverNodeId(null);
+                      }
+                    }}
+                    onDrop={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      if (draggingNodeId && draggingNodeId !== node.id) {
+                        handleReparentNode(draggingNodeId, node.id);
+                      }
+                      setDraggingNodeId(null);
+                      setDragOverNodeId(null);
                     }}
                     onClick={(e) => {
                       e.stopPropagation();
@@ -1652,7 +2122,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                           : `px-1 py-1 font-bold text-xs border-b-2 ${
                               isSelected ? 'bg-white/40 dark:bg-white/10 rounded-t' : ''
                             }`
-                      }`}
+                      } ${isDragOver ? 'ring-4 ring-[#2E7D5B] ring-offset-2 border-dashed border-[#2E7D5B] scale-105 shadow-xl bg-emerald-50/80 dark:bg-emerald-950/50' : ''}`}
                       style={{
                         backgroundColor: isRoot 
                           ? node.branchColor 
@@ -1703,6 +2173,39 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                         </div>
                       )}
 
+                      {/* THOUGHTFLOW HOVER ACTION BUTTONS (Image 3 & 4) */}
+                      {!isEditing && (
+                        <div className="flex items-center gap-1 ml-1 opacity-0 group-hover/node:opacity-100 transition-opacity shrink-0">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              addChildNode(node.id);
+                            }}
+                            className="w-4 h-4 rounded-full bg-[#2E7D5B] hover:bg-[#205C43] text-white flex items-center justify-center hover:scale-110 transition-transform cursor-pointer shadow-2xs"
+                            title="Add child node (+)"
+                          >
+                            <Plus size={10} strokeWidth={2.5} />
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setNodeContextMenuId(nodeContextMenuId === node.id ? null : node.id);
+                            }}
+                            className={`w-4 h-4 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                              nodeContextMenuId === node.id
+                                ? 'bg-slate-900 text-white dark:bg-white dark:text-black'
+                                : 'bg-black/10 dark:bg-white/15 text-slate-700 dark:text-slate-200 hover:bg-black/20'
+                            }`}
+                            title="Send to Notion / More options (Image 4)"
+                          >
+                            <MoreHorizontal size={10} />
+                          </button>
+                        </div>
+                      )}
+
                       {/* Collapse / Expand Toggle Button on branch forks */}
                       {hasChildren && (
                         <button
@@ -1723,9 +2226,87 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                       )}
                     </div>
 
+                    {/* DRAG-AND-DROP REPARENTING TOOLTIP INDICATOR (Image 3) */}
+                    {isDragOver && (
+                      <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 rounded-full bg-[#2E7D5B] text-white text-[9px] font-bold shadow-md z-30 animate-pulse pointer-events-none">
+                        Drop to move under "{node.text}"
+                      </div>
+                    )}
+
+                    {/* THOUGHTFLOW NODE CONTEXT DROPDOWN POPOVER (Image 4) */}
+                    {nodeContextMenuId === node.id && (
+                      <div 
+                        onClick={(e) => e.stopPropagation()}
+                        className="absolute top-full left-0 mt-2 w-64 rounded-2xl bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 duration-150"
+                      >
+                        <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-[#E1E8DF] dark:border-[#2A352A] px-1">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                            Send to Notion Database
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setNodeContextMenuId(null)}
+                            className="text-slate-400 hover:text-slate-700 dark:hover:text-white p-0.5 rounded cursor-pointer"
+                          >
+                            <X size={11} />
+                          </button>
+                        </div>
+
+                        <div className="space-y-1">
+                          {NOTION_DATABASE_TARGETS.map(target => (
+                            <button
+                              key={target.id}
+                              type="button"
+                              onClick={() => handlePushNodeToTargetDatabase(node, target)}
+                              className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-[#EAF2E8] dark:hover:bg-[#202A21] text-left transition-colors cursor-pointer group"
+                            >
+                              <span className="text-sm shrink-0">{target.icon}</span>
+                              <div className="flex-1 truncate">
+                                <div className="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-[#2E7D5B] dark:group-hover:text-[#72C68B] truncate">
+                                  {target.name}
+                                </div>
+                                <div className="text-[10px] text-slate-400 capitalize">
+                                  {target.pillar} • {target.type}
+                                </div>
+                              </div>
+                              <ChevronRight size={12} className="text-slate-400 group-hover:translate-x-0.5 transition-transform" />
+                            </button>
+                          ))}
+                        </div>
+
+                        <div className="pt-1.5 mt-1.5 border-t border-[#E1E8DF] dark:border-[#2A352A] flex items-center justify-between px-1">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setSidePeekNodeId(node.id);
+                              setShowSidePeek(true);
+                              setNodeContextMenuId(null);
+                            }}
+                            className="text-[11px] font-bold text-[#2E7D5B] dark:text-[#72C68B] hover:underline cursor-pointer flex items-center gap-1"
+                          >
+                            <PanelRightOpen size={11} />
+                            <span>Side-Peek</span>
+                          </button>
+                          {!isRoot && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                deleteNode(node.id);
+                                setNodeContextMenuId(null);
+                              }}
+                              className="text-[11px] text-rose-500 hover:underline cursor-pointer flex items-center gap-1"
+                            >
+                              <Trash2 size={11} />
+                              <span>Delete</span>
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    )}
+
                     {/* HOVER QUICK CONTROLS (Side-Peek / Add Child / Add Sibling / Delete) */}
                     {isSelected && !isEditing && (
-                      <div className="absolute -top-8 left-1/2 -translate-x-1/2 flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-md text-xs z-30 animate-in fade-in zoom-in-95 duration-100">
+                      <div className="absolute -top-7 left-1/2 -translate-x-1/2 flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-md text-xs z-30 animate-in fade-in zoom-in-95 duration-100 whitespace-nowrap">
                         <button
                           type="button"
                           onClick={(e) => {
@@ -1979,6 +2560,31 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
           </div>
         )}
         </div>
+
+        {/* RIGHT A: NOTION DATABASE TABLE SPLIT-VIEW (Image 1) */}
+        {showSplitTable && (
+          <div className="w-[360px] md:w-[420px] lg:w-[480px] h-full shrink-0 border-l border-[#E1E8DF] dark:border-[#303B30] animate-in slide-in-from-right-4 duration-200">
+            <NotionDatabaseTableView
+              rootNode={rootData}
+              selectedNodeId={selectedNodeId}
+              onSelectNode={handleSelectAndCenterNode}
+              onOpenSidePeek={(id) => {
+                setSidePeekNodeId(id);
+                setShowSidePeek(true);
+              }}
+              onAddChild={addChildNode}
+              onDeleteNode={deleteNode}
+              onUpdateText={(id, txt) => {
+                setRootData(prev => updateNodeRecursively(prev, id, n => ({ ...n, text: txt })));
+              }}
+              onUpdateStatus={handleUpdateNodeStatus}
+              onPushAllToDatabase={() => {
+                handlePushNodeToTargetDatabase(rootData, NOTION_DATABASE_TARGETS[0]);
+              }}
+              onClose={() => setShowSplitTable(false)}
+            />
+          </div>
+        )}
 
         {/* NOTION SIDE-PEEK DRAWER (Image 2 - View Notion contents in side-peek) */}
         {showSidePeek && (

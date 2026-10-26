@@ -84,6 +84,7 @@ export interface CanvasWorkspaceProps {
   currentView?: 'canvas' | 'tree' | 'graph';
   onViewChange?: (view: 'canvas' | 'tree' | 'graph') => void;
   initialBoardId?: string;
+  hideViewSwitcher?: boolean;
 }
 
 const PILLAR_COLORS: Record<string, { bg: string; text: string; border: string; accent: string }> = {
@@ -142,9 +143,12 @@ const generateLifeOSCanvases = (items: Item[]): CanvasBoard[] => {
         priority: 'high'
       }
     ],
-    edges: taskNodes.length >= 2 ? [
-      { id: 'edge-t1', from: taskNodes[0].id, to: taskNodes[1].id, label: 'Execution sequence' }
-    ] : [],
+    edges: taskNodes.length >= 2 ? taskNodes.slice(0, -1).map((t, idx) => ({
+      id: `edge-t-${idx + 1}`,
+      from: t.id,
+      to: taskNodes[idx + 1].id,
+      label: idx === 0 ? 'P0 Priority' : idx === 1 ? 'Next Action' : 'Sequenced'
+    })) : [],
     docTitle: 'Daily Execution & Focus Matrix',
     docContent: {
       summary: `Active execution stream connecting ${taskNodes.length} key tasks across your SANKALP quadrants.`,
@@ -205,6 +209,20 @@ const generateLifeOSCanvases = (items: Item[]): CanvasBoard[] => {
     }
   }
 
+  // Connect any remaining isolated notes so no card is left disconnected
+  noteNodes.forEach((node, i) => {
+    const isConnected = noteEdges.some(e => e.from === node.id || e.to === node.id);
+    if (!isConnected && noteNodes.length > 1) {
+      const targetNode = i === 0 ? noteNodes[1] : noteNodes[i - 1];
+      noteEdges.push({
+        id: `edge-note-link-${node.id}`,
+        from: targetNode.id,
+        to: node.id,
+        label: 'Knowledge flow'
+      });
+    }
+  });
+
   const boardSecondBrain: CanvasBoard = {
     id: 'second-brain',
     title: 'Second Brain Knowledge',
@@ -263,9 +281,12 @@ const generateLifeOSCanvases = (items: Item[]): CanvasBoard[] => {
     updatedAt: 'Active',
     diagramType: 'tree',
     nodes: goalNodes,
-    edges: goalNodes.length >= 2 ? [
-      { id: 'edge-g1', from: goalNodes[0].id, to: goalNodes[1].id, label: 'Milestone dependency' }
-    ] : [],
+    edges: goalNodes.length >= 2 ? goalNodes.slice(0, -1).map((g, idx) => ({
+      id: `edge-g-${idx + 1}`,
+      from: g.id,
+      to: goalNodes[idx + 1].id,
+      label: idx === 0 ? 'Milestone dependency' : 'Sub-goal alignment'
+    })) : [],
     docTitle: 'Strategic Horizons & Goal Alignment',
     docContent: {
       summary: `High-leverage milestone alignment across key strategic initiatives.`,
@@ -336,7 +357,8 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
   onNewItem: _onNewItem,
   currentView: _currentView = 'canvas',
   onViewChange,
-  initialBoardId
+  initialBoardId,
+  hideViewSwitcher = false
 }) => {
   const items = useStore(state => state.items);
   const addItemToStore = useStore(state => state.addItem);
@@ -914,6 +936,20 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
       }
     }
 
+    // Connect any remaining isolated cards so every card is connected
+    nodes.forEach((node, idx) => {
+      const isConnected = newEdges.some(e => e.from === node.id || e.to === node.id);
+      if (!isConnected && nodes.length > 1) {
+        const neighbor = idx > 0 ? nodes[idx - 1] : nodes[1];
+        newEdges.push({
+          id: `edge-connect-${Date.now()}-${node.id}`,
+          from: neighbor.id,
+          to: node.id,
+          label: 'Linked'
+        });
+      }
+    });
+
     setCanvases(prev => prev.map(c => {
       if (c.id !== activeCanvasId) return c;
       return { ...c, edges: newEdges };
@@ -1050,47 +1086,49 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
         
         {/* Left: View Switcher (Canvas / Force Graph / Tree) & Drawer Toggle */}
         <div className="flex items-center gap-2.5 shrink-0">
-          <div className="flex items-center bg-slate-100 dark:bg-black/60 border border-slate-200 dark:border-white/[0.1] rounded-xl p-0.5 shadow-inner">
-            <button 
-              type="button"
-              onClick={() => handleViewChange('canvas')}
-              className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
-                activeView === 'canvas'
-                  ? 'bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/30 shadow-xs'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-white/[0.06]'
-              }`}
-              title="Infinite 2D Spatial Mind Map"
-            >
-              <Compass size={13} />
-              <span>Mind Map</span>
-            </button>
-            <button 
-              type="button"
-              onClick={() => handleViewChange('graph')}
-              className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
-                activeView === 'graph'
-                  ? 'bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/30 shadow-xs'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-white/[0.06]'
-              }`}
-              title="Interactive D3 Force Graph"
-            >
-              <Share2 size={13} />
-              <span>Force Graph</span>
-            </button>
-            <button 
-              type="button"
-              onClick={() => handleViewChange('tree')}
-              className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
-                activeView === 'tree'
-                  ? 'bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/30 shadow-xs'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-white/[0.06]'
-              }`}
-              title="Pillar Hierarchy Tree"
-            >
-              <Layers size={13} />
-              <span>Hierarchy Tree</span>
-            </button>
-          </div>
+          {!hideViewSwitcher && (
+            <div className="flex items-center bg-slate-100 dark:bg-black/60 border border-slate-200 dark:border-white/[0.1] rounded-xl p-0.5 shadow-inner">
+              <button 
+                type="button"
+                onClick={() => handleViewChange('canvas')}
+                className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
+                  activeView === 'canvas'
+                    ? 'bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/30 shadow-xs'
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-white/[0.06]'
+                }`}
+                title="Infinite 2D Spatial Mind Map"
+              >
+                <Compass size={13} />
+                <span>Mind Map</span>
+              </button>
+              <button 
+                type="button"
+                onClick={() => handleViewChange('graph')}
+                className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
+                  activeView === 'graph'
+                    ? 'bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/30 shadow-xs'
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-white/[0.06]'
+                }`}
+                title="Interactive D3 Force Graph"
+              >
+                <Share2 size={13} />
+                <span>Force Graph</span>
+              </button>
+              <button 
+                type="button"
+                onClick={() => handleViewChange('tree')}
+                className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
+                  activeView === 'tree'
+                    ? 'bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/30 shadow-xs'
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-white/[0.06]'
+                }`}
+                title="Pillar Hierarchy Tree"
+              >
+                <Layers size={13} />
+                <span>Hierarchy Tree</span>
+              </button>
+            </div>
+          )}
 
           <button 
             type="button" 

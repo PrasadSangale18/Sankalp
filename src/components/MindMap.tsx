@@ -105,6 +105,7 @@ export const MindMap: React.FC<MindMapProps> = ({
             onNewItem={onNewItem ? () => onNewItem() : undefined} 
             initialBoardId={initialBoardId}
             currentView="canvas"
+            hideViewSwitcher={true}
           />
         )}
 
@@ -114,6 +115,7 @@ export const MindMap: React.FC<MindMapProps> = ({
             onNewItem={onNewItem ? () => onNewItem() : undefined} 
             initialBoardId={initialBoardId}
             currentView="graph"
+            hideViewSwitcher={true}
           />
         )}
 
@@ -123,6 +125,7 @@ export const MindMap: React.FC<MindMapProps> = ({
             onNewItem={onNewItem ? () => onNewItem() : undefined} 
             initialBoardId={initialBoardId}
             currentView="tree"
+            hideViewSwitcher={true}
           />
         )}
       </div>
