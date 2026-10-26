@@ -175,7 +175,7 @@ export default function App() {
       const next = !prev;
       try {
         localStorage.setItem('sankalp_sidebar_pinned', String(next));
-      } catch (e) {}
+      } catch {}
       return next;
     });
   };
@@ -234,7 +234,7 @@ export default function App() {
         const stored = sessionStorage.getItem('lifeos_user_theme') || localStorage.getItem('lifeos_theme_mode');
         if (stored === 'light') return 'light';
         return 'dark';
-      } catch (e) {}
+      } catch {}
     }
     return 'dark'; // Default initial page load strictly defaults to dark mode
   });
@@ -255,7 +255,7 @@ export default function App() {
       sessionStorage.setItem('lifeos_user_theme', theme);
       localStorage.setItem('lifeos_theme_mode', theme);
       localStorage.setItem('lifeos_theme', theme);
-    } catch (e) {}
+    } catch {}
   }, [theme]);
 
   const toggleTheme = () => {
@@ -263,7 +263,7 @@ export default function App() {
     setTheme(next);
     try {
       sessionStorage.setItem('lifeos_user_theme', next);
-    } catch (e) {}
+    } catch {}
   };
 
   const [showTaskModal, setShowTaskModal] = useState(false);

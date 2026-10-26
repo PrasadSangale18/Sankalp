@@ -530,7 +530,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
     try {
       const saved = localStorage.getItem('sankalp_active_canvas_view');
       if (saved === 'canvas' || saved === 'graph' || saved === 'tree') return saved;
-    } catch (e) {
+    } catch {
       // ignore
     }
     return _currentView || 'canvas';
@@ -542,7 +542,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
     setInternalView(newView);
     try {
       localStorage.setItem('sankalp_active_canvas_view', newView);
-    } catch (e) {
+    } catch {
       // ignore
     }
     onViewChange?.(newView);

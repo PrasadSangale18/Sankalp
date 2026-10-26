@@ -242,7 +242,7 @@ export const DailyJournalUtil: React.FC = () => {
             setActiveId(merged[0].id);
           }
         }
-      } catch (err) {
+      } catch {
         alert('Invalid JSON file format. Please check the file and try again.');
       }
     };

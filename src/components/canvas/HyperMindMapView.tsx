@@ -14,11 +14,19 @@ import {
   List,
   X,
   FileText,
-  Wand2
+  Wand2,
+  PanelRightOpen,
+  PanelRightClose,
+  Database,
+  ChevronRight,
+  ChevronDown
 } from 'lucide-react';
 import { useStore } from '../../store';
 import { PILLARS } from '../../theme/tokens';
 import type { Item } from '../../types';
+import { NotionSidePeekPanel } from './NotionSidePeekPanel';
+import { NotionImporterModal } from './NotionImporterModal';
+import { NotionShareModal } from './NotionShareModal';
 
 export interface MindMapNodeData {
   id: string;
@@ -27,6 +35,12 @@ export interface MindMapNodeData {
   color?: string;
   notes?: string;
   children?: MindMapNodeData[];
+  icon?: string;
+  noteId?: string;
+  tags?: string[];
+  arrowLabel?: string;
+  pillar?: string;
+  status?: 'todo' | 'in-progress' | 'done';
 }
 
 // Preset color themes for branch styling
@@ -231,6 +245,217 @@ const TEMPLATES: Record<string, { name: string; description: string; data: MindM
                 { id: 'm-global', text: 'Global Regional Adaptation' }
               ]
             }
+          ]
+        }
+      ]
+    }
+  },
+  'notion-workspace': {
+    name: 'Notion Workspace (Mindmap.so)',
+    description: 'Star-diagram mapping Notion pages and databases into a unified whiteboard',
+    data: {
+      id: 'root-notion-ws',
+      text: 'Notion Workspace',
+      icon: 'notion',
+      notes: '# Notion Workspace Overview\n\nCentral hub connecting all personal and team databases in one visual map.',
+      children: [
+        {
+          id: 'b-creative',
+          text: 'Creative Writing',
+          icon: 'notion',
+          notes: '## Creative Writing Hub\n- Novel drafts & worldbuilding\n- Blog posts & essays\n- Character design sheets',
+          tags: ['writing', 'creative'],
+          arrowLabel: 'Content',
+          children: [
+            { id: 'b-cw-1', text: 'Novel Drafts & Worldbuilding', icon: 'notion', notes: 'Chapter 1: The First Spark\nSetting the stage in the cyberpunk realm.' },
+            { id: 'b-cw-2', text: 'Blog Publications & Essays', icon: 'notion', notes: 'SEO-optimized deep dives on focus and productivity.' }
+          ]
+        },
+        {
+          id: 'b-collab',
+          text: 'Collaborative Work',
+          icon: 'notion',
+          notes: '## Team Workflows & Sync\n- Weekly standups\n- Cross-functional roadmaps\n- Sprint deliverables',
+          tags: ['team', 'sync'],
+          arrowLabel: 'Team',
+          children: [
+            { id: 'b-collab-1', text: 'Product Specs & PRDs', icon: 'notion', notes: 'Feature requirements for Q4 AI Mind Map engine.' },
+            { id: 'b-collab-2', text: 'Sprint Review & Retros', icon: 'notion', notes: 'Velocity tracking and actionable retrospectives.' }
+          ]
+        },
+        {
+          id: 'b-personal',
+          text: 'Personal Organization',
+          icon: 'notion',
+          notes: '## Daily Habits & Life Design\n- Morning routines\n- Second brain captures\n- Health & workout log',
+          tags: ['life', 'habits'],
+          arrowLabel: 'Habits',
+          children: [
+            { id: 'b-po-1', text: 'Daily Journal & Reflections', icon: 'notion', notes: 'Evening chronicle and gratitude entries.' },
+            { id: 'b-po-2', text: 'Habit Tracker Matrix', icon: 'notion', notes: 'Tracking 7 key atomic daily habits.' }
+          ]
+        },
+        {
+          id: 'b-pro',
+          text: 'Professional Use',
+          icon: 'notion',
+          notes: '## Career & Consulting\n- Executive deliverables\n- Client contracts\n- Skill mastery plan',
+          tags: ['career', 'work'],
+          arrowLabel: 'Career',
+          children: [
+            { id: 'b-pro-1', text: 'Strategic Roadmaps', icon: 'notion', notes: 'Quarterly OKRs and high-impact deliverables.' },
+            { id: 'b-pro-2', text: 'Client Project Portfolios', icon: 'notion', notes: 'Case studies, scope definitions, and client feedback.' }
+          ]
+        },
+        {
+          id: 'b-knowledge',
+          text: 'Knowledge Base',
+          icon: 'notion',
+          notes: '## Second Brain Wiki\n- Technical architectures\n- Book notes & highlights\n- Mental models directory',
+          tags: ['wiki', 'research'],
+          arrowLabel: 'Knowledge',
+          children: [
+            { id: 'b-kb-1', text: 'Engineering Architecture Wiki', icon: 'notion', notes: 'System diagrams, API specs, and DB schemas.' },
+            { id: 'b-kb-2', text: 'Book Notes & Synthesis', icon: 'notion', notes: 'Summary notes from Atomic Habits and Deep Work.' }
+          ]
+        },
+        {
+          id: 'b-academic',
+          text: 'Academic Purpose',
+          icon: 'notion',
+          notes: '## Academic Research & Study\n- Research papers & citations\n- Cognitive psychology notes\n- Exam prep flashcards',
+          tags: ['study', 'academic'],
+          arrowLabel: 'Study',
+          children: [
+            { id: 'b-acad-1', text: 'Research Papers & Literature', icon: 'notion', notes: 'Peer-reviewed studies on working memory and spaced retrieval.' }
+          ]
+        },
+        {
+          id: 'b-faqs',
+          text: 'FAQs & Workflows',
+          icon: 'notion',
+          notes: '## Standard Operating Procedures\n- Onboarding workflows\n- Troubleshooting playbook\n- CI/CD release guides',
+          tags: ['sop', 'docs'],
+          arrowLabel: 'Ops',
+          children: [
+            { id: 'b-faq-1', text: 'Standard Operating Procedures', icon: 'notion', notes: 'Step-by-step deployment and verification checklists.' }
+          ]
+        }
+      ]
+    }
+  },
+  'notion-email-flow': {
+    name: 'Email Onboarding Flow (Mindmap.so)',
+    description: 'Visual flowchart of Notion onboarding drip emails with branch conditions',
+    data: {
+      id: 'root-email-flow',
+      text: 'Welcome to Bullet email',
+      icon: 'notion',
+      notes: '# Welcome to Bullet Email\n\nSent immediately upon account creation.\nGoal: Guide user to publish their first site within 10 minutes.',
+      children: [
+        {
+          id: 'flow-created',
+          text: 'CreatedSiteFlow',
+          arrowLabel: 'Created Site',
+          icon: 'notion',
+          notes: '## Flow for users who successfully created a site\nFollow up with congratulations and next customization milestones.',
+          children: [
+            { id: 'ef-1', text: 'Email: Congratulations on Creating Your Site', icon: 'notion', notes: 'Celebrate quick win, show public preview link.' },
+            { id: 'ef-2', text: 'Email: Next Steps', icon: 'notion', notes: 'Connect custom domain and setup Google Analytics.' },
+            { id: 'ef-3', text: 'Email: Customization Tips', icon: 'notion', notes: 'Showcase typography, dark mode, and SEO settings.' },
+            { id: 'ef-4', text: 'Email: Promote Your Site', icon: 'notion', notes: 'Social sharing tactics and directory submission.' },
+            { id: 'ef-5', text: 'Email: Analytics and Insights', icon: 'notion', notes: 'Weekly digest of traffic and visitor insights.' }
+          ]
+        },
+        {
+          id: 'flow-no-site',
+          text: 'No SiteFlow',
+          arrowLabel: 'Did Not Create Site',
+          icon: 'notion',
+          notes: '## Rescue Flow for inactive users\nIdentify activation blockers and provide 1-click templates.',
+          children: [
+            { id: 'ef-ns-1', text: 'Email: Need Help Creating a Site?', icon: 'notion', notes: 'Offer concierge onboarding and video walkthrough.' },
+            { id: 'ef-ns-2', text: 'Email: Step-by-Step Guide', icon: 'notion', notes: '3-minute setup checklist with screenshots.' },
+            { id: 'ef-ns-3', text: 'Email: Inspiration from Others', icon: 'notion', notes: 'Gallery of high-converting showcase sites.' },
+            { id: 'ef-ns-4', text: 'Email: Reach Out for Support', icon: 'notion', notes: 'Direct reply-to CEO or live chat link.' }
+          ]
+        },
+        {
+          id: 'flow-signup',
+          text: 'Signup flow emails',
+          arrowLabel: 'Signup Flow',
+          icon: 'notion',
+          notes: '## Core user activation sequence',
+          children: [
+            { id: 'ef-su-1', text: 'Email: How to Customize', icon: 'notion', notes: 'Deep dive into color palettes and navbar layout.' },
+            { id: 'ef-su-2', text: 'Email: Explore Templates', icon: 'notion', notes: 'Browse 50+ community-built Notion portfolio templates.' },
+            {
+              id: 'flow-premium',
+              text: 'Premium Flow',
+              arrowLabel: 'Premium Trial Started',
+              icon: 'notion',
+              notes: '## Premium trial features onboarding',
+              children: [
+                { id: 'ef-pr-1', text: 'Email: Premium Features', icon: 'notion', notes: 'Custom code injection, password protection, and forms.' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'flow-cancel',
+          text: 'CancellationFlow',
+          arrowLabel: 'Exit Loop',
+          icon: 'notion',
+          notes: '## Churn mitigation and feedback collection',
+          children: [
+            { id: 'ef-c-1', text: "Email: We're Sorry to See You Go", icon: 'notion', notes: 'Acknowledge cancellation gracefully without guilt-tripping.' },
+            { id: 'ef-c-2', text: 'Email: Farewell & Data Export', icon: 'notion', notes: 'Provide 30-day grace period and backup export.' },
+            { id: 'ef-c-3', text: 'Email: Feedback Request', icon: 'notion', notes: '1-question survey: What could we have done better?' }
+          ]
+        }
+      ]
+    }
+  },
+  'thoughtflow-db': {
+    name: 'ThoughtFlow Database Sync',
+    description: 'Tree editor with direct bidirectional Notion and Second Brain database sync',
+    data: {
+      id: 'root-thoughtflow',
+      text: 'ThoughtFlow Second Brain',
+      icon: 'notion',
+      notes: '# ThoughtFlow Mind Mapping Engine\n\nPreserves database hierarchy across maps, pages, and databases.',
+      children: [
+        {
+          id: 'tf-db',
+          text: 'Notion Databases',
+          arrowLabel: 'Databases',
+          icon: 'notion',
+          children: [
+            { id: 'tf-db-1', text: 'Tasks & Projects Database', icon: 'notion', notes: 'Synced with status, quadrant, and priority tags.' },
+            { id: 'tf-db-2', text: 'Second Brain Notes & Wiki', icon: 'notion', notes: 'Markdown notes with bi-directional wiki-links.' },
+            { id: 'tf-db-3', text: 'Habits & Streaks Registry', icon: 'notion', notes: 'Daily cadence tracking with streak counters.' }
+          ]
+        },
+        {
+          id: 'tf-views',
+          text: 'Interactive Views',
+          arrowLabel: 'Views',
+          icon: 'notion',
+          children: [
+            { id: 'tf-v-1', text: 'Curved Organic Mind Map', icon: 'notion', notes: 'HyperOS / XMind bezier curves.' },
+            { id: 'tf-v-2', text: 'Notion Toggle Outliner', icon: 'notion', notes: 'Native collapsible heading toggles.' },
+            { id: 'tf-v-3', text: '2D Whiteboard Canvas', icon: 'notion', notes: 'Freeform spatial card layout.' }
+          ]
+        },
+        {
+          id: 'tf-sync',
+          text: 'Sync Engine',
+          arrowLabel: 'Engine',
+          icon: 'notion',
+          children: [
+            { id: 'tf-s-1', text: 'Push Nodes to Notes DB', icon: 'notion', notes: 'Recursively converts all branches into Second Brain notes.' },
+            { id: 'tf-s-2', text: 'Side-Peek Note Inspection', icon: 'notion', notes: 'View and edit full markdown without leaving the canvas.' },
+            { id: 'tf-s-3', text: 'Notion /embed Page Snippet', icon: 'notion', notes: 'Interactive responsive iframe embed.' }
           ]
         }
       ]
@@ -458,6 +683,12 @@ interface LayoutNode {
   height: number;
   subtreeHeight: number;
   branchColor: string;
+  icon?: string;
+  noteId?: string;
+  tags?: string[];
+  arrowLabel?: string;
+  pillar?: string;
+  status?: 'todo' | 'in-progress' | 'done';
 }
 
 export interface HyperMindMapViewProps {
@@ -475,9 +706,22 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
 }) => {
   const items = useStore(state => state.items);
   const addItem = useStore(state => state.addItem);
+  const updateItem = useStore(state => state.updateItem);
 
   // Storage key
   const STORAGE_KEY = 'sankalp_mindmap_tree_v2';
+
+  // Notion Side-Peek Drawer State (Mindmap.so Image 2)
+  const [showSidePeek, setShowSidePeek] = useState<boolean>(false);
+  const [sidePeekNodeId, setSidePeekNodeId] = useState<string | null>(null);
+
+  // Notion Importer & Collaboration Modals
+  const [showImportModal, setShowImportModal] = useState<boolean>(false);
+  const [showShareModal, setShowShareModal] = useState<boolean>(false);
+  const [showCollabCursors, setShowCollabCursors] = useState<boolean>(false);
+
+  // Outline Mode Style: 'notion-toggles' (Method 1) | 'standard'
+  const [outlineStyle, setOutlineStyle] = useState<'notion-toggles' | 'standard'>('notion-toggles');
 
   // State: Root Mind Map Data
   const [rootData, setRootData] = useState<MindMapNodeData>(() => {
@@ -486,7 +730,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
       if (saved) {
         return JSON.parse(saved);
       }
-    } catch (_e) {
+    } catch {
       // fallback
     }
     return TEMPLATES[initialTemplate]?.data || TEMPLATES['project-planning'].data;
@@ -527,7 +771,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(rootData));
-    } catch (_e) {
+    } catch {
       // ignore
     }
   }, [rootData]);
@@ -705,6 +949,143 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
     }, 450);
   }, [aiRawDoc, aiTopic, aiDepth]);
 
+  // Node lookup and path tracing for Side-Peek
+  const findNodeById = useCallback((root: MindMapNodeData, id: string): MindMapNodeData | null => {
+    if (root.id === id) return root;
+    if (root.children) {
+      for (const child of root.children) {
+        const found = findNodeById(child, id);
+        if (found) return found;
+      }
+    }
+    return null;
+  }, []);
+
+  const getBreadcrumbs = useCallback((root: MindMapNodeData, targetId: string, currentPath: string[] = []): string[] | null => {
+    const newPath = [...currentPath, root.text];
+    if (root.id === targetId) return newPath;
+    if (root.children) {
+      for (const child of root.children) {
+        const p = getBreadcrumbs(child, targetId, newPath);
+        if (p) return p;
+      }
+    }
+    return null;
+  }, []);
+
+  const activeSidePeekNode = useMemo(() => {
+    const targetId = sidePeekNodeId || selectedNodeId || rootData.id;
+    return findNodeById(rootData, targetId);
+  }, [rootData, sidePeekNodeId, selectedNodeId, findNodeById]);
+
+  const breadcrumbs = useMemo(() => {
+    if (!activeSidePeekNode) return ['Workspace'];
+    const p = getBreadcrumbs(rootData, activeSidePeekNode.id);
+    return p || [rootData.text];
+  }, [rootData, activeSidePeekNode, getBreadcrumbs]);
+
+  // Method 2: Mindmap.so Single Note Importer
+  const handleImportSingleItem = useCallback((item: Item) => {
+    const newNode: MindMapNodeData = {
+      id: `node-item-${item.id}`,
+      text: item.title || 'Untitled Page',
+      notes: item.body || '',
+      noteId: item.id,
+      pillar: item.pillar || 'mental',
+      icon: item.type === 'note' ? 'notion' : undefined,
+      tags: item.tags || []
+    };
+
+    setRootData(prev => {
+      const targetId = selectedNodeId || prev.id;
+      return updateNodeRecursively(prev, targetId, parent => ({
+        ...parent,
+        children: [...(parent.children || []), newNode]
+      }));
+    });
+    setSelectedNodeId(newNode.id);
+    showToast(`Imported "${item.title}" to Mind Map!`);
+  }, [selectedNodeId, updateNodeRecursively]);
+
+  // Method 2: Mindmap.so Full Star Workspace Generator (Image 3)
+  const handleImportAllAsStarMap = useCallback(() => {
+    const grouped: Record<string, Item[]> = {};
+    items.forEach(it => {
+      const p = it.pillar || 'general';
+      if (!grouped[p]) grouped[p] = [];
+      grouped[p].push(it);
+    });
+
+    const categoryNames: Record<string, string> = {
+      mental: 'Knowledge Base',
+      physical: 'Personal Organization',
+      career: 'Professional Use',
+      financial: 'Collaborative Work',
+      relationships: 'Creative Writing',
+      general: 'Academic Purpose'
+    };
+
+    const branches: MindMapNodeData[] = Object.entries(grouped).map(([pillar, itms]) => ({
+      id: `branch-${pillar}`,
+      text: categoryNames[pillar] || `${pillar.toUpperCase()} Hub`,
+      icon: 'notion',
+      arrowLabel: categoryNames[pillar]?.split(' ')[0] || 'Sync',
+      notes: `## ${categoryNames[pillar] || pillar} Collection\nContains ${itms.length} synced pages from your Second Brain database.`,
+      children: itms.slice(0, 5).map(it => ({
+        id: `node-${it.id}`,
+        text: it.title || 'Untitled Item',
+        notes: it.body || '',
+        noteId: it.id,
+        pillar: it.pillar,
+        tags: it.tags
+      }))
+    }));
+
+    const starMap: MindMapNodeData = {
+      id: 'root-notion-star',
+      text: 'Notion Workspace',
+      icon: 'notion',
+      notes: '# Notion Workspace Mind Map\n\nGenerated automatically from all active pages and databases.',
+      children: branches.length > 0 ? branches : TEMPLATES['notion-workspace'].data.children
+    };
+
+    setRootData(starMap);
+    setSelectedNodeId(starMap.id);
+    setPan({ x: 80, y: 150 });
+    setZoom(1);
+    showToast('Imported Second Brain as Notion Star Mind Map!');
+  }, [items]);
+
+  // Method 3: ThoughtFlow Recursive Push to Second Brain DB
+  const handlePushToDatabaseRecursive = useCallback((targetNode: MindMapNodeData) => {
+    const pushNodeAndChildren = (n: MindMapNodeData, parentTitle?: string) => {
+      const bodyWithHierarchy = `${n.notes || ''}${parentTitle ? `\n\n*Parent Branch: [[${parentTitle}]]*` : ''}`;
+      
+      if (n.noteId) {
+        updateItem(n.noteId, {
+          title: n.text,
+          body: bodyWithHierarchy,
+          updatedAt: Date.now()
+        });
+      } else {
+        addItem({
+          title: n.text,
+          body: bodyWithHierarchy,
+          type: 'note',
+          pillar: (n.pillar as any) || 'mental',
+          tags: ['mindmap', ...(n.tags || [])]
+        });
+      }
+
+      if (n.children) {
+        n.children.forEach(c => pushNodeAndChildren(c, n.text));
+      }
+    };
+
+    pushNodeAndChildren(targetNode);
+    showToast(`Pushed "${targetNode.text}" and children to Second Brain DB!`);
+  }, [addItem, updateItem]);
+
   // 2. TREE LAYOUT ALGORITHM
   const layout = useMemo<{ root: LayoutNode; allNodes: LayoutNode[] }>(() => {
     const palette = COLOR_PALETTES[colorTheme];
@@ -756,7 +1137,13 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
         width,
         height,
         subtreeHeight: 0,
-        branchColor: bColor
+        branchColor: bColor,
+        icon: node.icon,
+        noteId: node.noteId,
+        tags: node.tags,
+        arrowLabel: node.arrowLabel,
+        pillar: node.pillar,
+        status: node.status
       };
     };
 
@@ -1010,6 +1397,43 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
 
         {/* Right: Color Themes, Actions & Export */}
         <div className="flex items-center gap-1.5 sm:gap-2">
+          {/* Notion & Database Importer (Mindmap.so) */}
+          <button
+            type="button"
+            onClick={() => setShowImportModal(true)}
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[#E1E8DF] dark:border-[#303B30] bg-white dark:bg-[#202A21] text-xs font-semibold text-[#202820] dark:text-slate-200 hover:border-[#2E7D5B] transition-all cursor-pointer shadow-2xs"
+            title="Import Notion pages, databases, and Second Brain notes"
+          >
+            <Database size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+            <span className="hidden md:inline">Import</span>
+          </button>
+
+          {/* Side-Peek Drawer Toggle (Image 2) */}
+          <button
+            type="button"
+            onClick={() => setShowSidePeek(prev => !prev)}
+            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer shadow-2xs ${
+              showSidePeek
+                ? 'bg-[#EAF2E8] dark:bg-[#202C20] border-[#2E7D5B] text-[#2E7D5B] dark:text-[#72C68B]'
+                : 'border-[#E1E8DF] dark:border-[#303B30] bg-white dark:bg-[#202A21] text-[#202820] dark:text-slate-200 hover:border-[#2E7D5B]'
+            }`}
+            title="Toggle Notion Side-Peek note inspector"
+          >
+            {showSidePeek ? <PanelRightClose size={13} /> : <PanelRightOpen size={13} />}
+            <span className="hidden sm:inline">Side-Peek</span>
+          </button>
+
+          {/* Share & Notion /embed Modal (Image 3) */}
+          <button
+            type="button"
+            onClick={() => setShowShareModal(true)}
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[#E1E8DF] dark:border-[#303B30] bg-white dark:bg-[#202A21] text-xs font-semibold text-[#202820] dark:text-slate-200 hover:border-[#2E7D5B] transition-all cursor-pointer shadow-2xs"
+            title="Share & Collaborate or generate Notion /embed block"
+          >
+            <Share2 size={13} />
+            <span className="hidden md:inline">Share</span>
+          </button>
+
           {/* AI Mind Map Generator Button */}
           <button
             type="button"
@@ -1018,7 +1442,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
             title="AI Mind Map Generator — Transform documents & prompts into trees"
           >
             <Sparkles size={13} className="animate-pulse" />
-            <span>AI Generate</span>
+            <span className="hidden sm:inline">AI Generate</span>
           </button>
 
           {/* Palette Selector */}
@@ -1059,10 +1483,12 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
         </div>
       </div>
 
-      {/* 2. MAIN WORKSPACE AREA */}
-      <div className="flex-1 relative overflow-hidden">
+      {/* 2. MAIN WORKSPACE AREA (SPLIT SCREEN FOR NOTION SIDE-PEEK) */}
+      <div className="flex-1 relative overflow-hidden flex">
         
-        {/* VIEW A: VISUAL MIND MAP (XIAOMI HYPEROS BEZIER TREE) */}
+        {/* Left Primary View Container (Mind Map Canvas or Outline Editor) */}
+        <div className="flex-1 relative overflow-hidden h-full">
+          {/* VIEW A: VISUAL MIND MAP (XIAOMI HYPEROS BEZIER TREE) */}
         {viewMode === 'mindmap' && (
           <div
             className="w-full h-full relative cursor-grab active:cursor-grabbing select-none overflow-hidden"
@@ -1149,6 +1575,34 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                           filter="url(#branch-glow)"
                           className="transition-all duration-300"
                         />
+
+                        {/* Mindmap.so Image 1: Arrow label pill */}
+                        {child.arrowLabel && (
+                          <g className="select-none pointer-events-none">
+                            <rect
+                              x={(startX + endX) / 2 - (child.arrowLabel.length * 3.5 + 8)}
+                              y={(startY + endY) / 2 - 10}
+                              width={child.arrowLabel.length * 7 + 16}
+                              height={18}
+                              rx={9}
+                              fill="var(--bg-surface, #ffffff)"
+                              stroke={child.branchColor}
+                              strokeWidth={1}
+                              className="filter drop-shadow-2xs"
+                            />
+                            <text
+                              x={(startX + endX) / 2}
+                              y={(startY + endY) / 2 + 3}
+                              textAnchor="middle"
+                              fontSize={10}
+                              fontWeight={700}
+                              fill={child.branchColor}
+                              className="font-sans"
+                            >
+                              {child.arrowLabel}
+                            </text>
+                          </g>
+                        )}
                       </g>
                     );
                   });
@@ -1228,9 +1682,25 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                           autoFocus
                         />
                       ) : (
-                        <span className="truncate flex-1 tracking-tight">
-                          {node.text}
-                        </span>
+                        <div className="flex items-center gap-1.5 truncate flex-1 tracking-tight">
+                          <span className="w-3.5 h-3.5 rounded bg-black/10 dark:bg-white/10 flex items-center justify-center font-mono text-[8px] font-black shrink-0">
+                            {node.icon === 'notion' ? 'N' : '📄'}
+                          </span>
+                          <span className="truncate">{node.text}</span>
+                          {node.notes && (
+                            <span 
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSidePeekNodeId(node.id);
+                                setShowSidePeek(true);
+                              }}
+                              className="text-[10px] opacity-75 hover:opacity-100 cursor-pointer shrink-0" 
+                              title="Has notes — Open in Side-Peek"
+                            >
+                              📝
+                            </span>
+                          )}
+                        </div>
                       )}
 
                       {/* Collapse / Expand Toggle Button on branch forks */}
@@ -1253,9 +1723,23 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                       )}
                     </div>
 
-                    {/* HOVER QUICK CONTROLS (Add Child / Add Sibling / Delete) */}
+                    {/* HOVER QUICK CONTROLS (Side-Peek / Add Child / Add Sibling / Delete) */}
                     {isSelected && !isEditing && (
                       <div className="absolute -top-8 left-1/2 -translate-x-1/2 flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-md text-xs z-30 animate-in fade-in zoom-in-95 duration-100">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSidePeekNodeId(node.id);
+                            setShowSidePeek(true);
+                          }}
+                          className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#182118] text-white dark:bg-white dark:text-[#101510] hover:opacity-90 transition-opacity flex items-center gap-1 cursor-pointer"
+                          title="View Notion contents in Side-Peek (Image 2)"
+                        >
+                          <PanelRightOpen size={10} />
+                          <span>Peek</span>
+                        </button>
+
                         <button
                           type="button"
                           onClick={(e) => {
@@ -1296,6 +1780,19 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                           <Edit3 size={11} />
                         </button>
 
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSidePeekNodeId(node.id);
+                            setShowSidePeek(true);
+                          }}
+                          className="p-1 text-[#2E7D5B] hover:text-[#205C43] dark:hover:text-[#72C68B] rounded cursor-pointer"
+                          title="Open Side-Peek Note Inspector"
+                        >
+                          <FileText size={11} />
+                        </button>
+
                         {!isRoot && (
                           <button
                             type="button"
@@ -1314,6 +1811,47 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                   </div>
                 );
               })}
+
+              {/* SIMULATED MULTIPLAYER PRESENCE CURSORS (Mindmap.so Image 3) */}
+              {showCollabCursors && (
+                <>
+                  <div 
+                    className="absolute pointer-events-none z-30 transition-all duration-700 animate-pulse"
+                    style={{ 
+                      left: `${(layout.allNodes[1]?.x || 200) + 40}px`, 
+                      top: `${(layout.allNodes[1]?.y || 120) - 24}px` 
+                    }}
+                  >
+                    <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-pink-500 text-white text-[10px] font-bold shadow-md">
+                      <span>🖱️ Glittering Albatross</span>
+                    </div>
+                  </div>
+
+                  <div 
+                    className="absolute pointer-events-none z-30 transition-all duration-700 animate-pulse"
+                    style={{ 
+                      left: `${(layout.allNodes[2]?.x || 350) + 30}px`, 
+                      top: `${(layout.allNodes[2]?.y || 260) - 24}px` 
+                    }}
+                  >
+                    <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-bold shadow-md">
+                      <span>🖱️ Superb Grasshopper</span>
+                    </div>
+                  </div>
+
+                  <div 
+                    className="absolute pointer-events-none z-30 transition-all duration-700 animate-pulse"
+                    style={{ 
+                      left: `${(layout.allNodes[3]?.x || 500) + 20}px`, 
+                      top: `${(layout.allNodes[3]?.y || 380) - 24}px` 
+                    }}
+                  >
+                    <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-500 text-white text-[10px] font-bold shadow-md">
+                      <span>🖱️ Adolescent Sheep</span>
+                    </div>
+                  </div>
+                </>
+              )}
             </div>
 
             {/* FLOATING CANVAS CONTROLS (Bottom Right) */}
@@ -1358,30 +1896,63 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
           </div>
         )}
 
-        {/* VIEW B: HIERARCHICAL OUTLINE VIEW (XIAOMI NOTES OUTLINE EDITOR) */}
+        {/* VIEW B: HIERARCHICAL OUTLINE VIEW (NOTION TOGGLES OR SIMPLE LIST - METHOD 1) */}
         {viewMode === 'outline' && (
           <div className="w-full h-full overflow-y-auto p-6 max-w-3xl mx-auto">
             <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-sm">
-              <div className="flex items-center justify-between pb-4 mb-4 border-b border-[#E1E8DF] dark:border-[#303B30]">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 mb-4 border-b border-[#E1E8DF] dark:border-[#303B30] gap-3">
                 <div>
                   <h3 className="text-lg font-bold text-[#202820] dark:text-white flex items-center gap-2">
                     <span>{rootData.text}</span>
                     <span className="text-xs px-2 py-0.5 rounded-full bg-[#EAF2E8] dark:bg-[#202A21] text-[#2E7D5B] dark:text-[#72C68B] font-mono">
-                      Outline Mode
+                      {outlineStyle === 'notion-toggles' ? 'Notion Toggles' : 'Outline'}
                     </span>
                   </h3>
                   <p className="text-xs text-[#667166] dark:text-slate-400 mt-0.5">
-                    Live bidirectional sync with your Mind Map diagram. Add and edit topics below.
+                    {outlineStyle === 'notion-toggles' 
+                      ? 'Method 1: Collapsible heading toggles with nested supporting notes and databases'
+                      : 'Clean indented bullet list with live bidirectional mind map sync'}
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => addChildNode(rootData.id)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#2E7D5B] text-white text-xs font-bold hover:bg-[#205C43] transition-colors cursor-pointer"
-                >
-                  <Plus size={13} />
-                  <span>Add Topic</span>
-                </button>
+
+                <div className="flex items-center gap-2">
+                  {/* Outline Style Selector */}
+                  <div className="flex items-center bg-[#EAF2E8] dark:bg-[#202A21] border border-[#DCE5D8] dark:border-[#303B30] rounded-xl p-0.5 text-xs">
+                    <button
+                      type="button"
+                      onClick={() => setOutlineStyle('notion-toggles')}
+                      className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                        outlineStyle === 'notion-toggles'
+                          ? 'bg-white dark:bg-[#101510] text-[#2E7D5B] dark:text-[#72C68B] shadow-2xs'
+                          : 'text-[#667166] dark:text-slate-400'
+                      }`}
+                      title="Notion /toggle heading blocks (Method 1)"
+                    >
+                      ▶ Notion Toggles
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setOutlineStyle('standard')}
+                      className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                        outlineStyle === 'standard'
+                          ? 'bg-white dark:bg-[#101510] text-[#2E7D5B] dark:text-[#72C68B] shadow-2xs'
+                          : 'text-[#667166] dark:text-slate-400'
+                      }`}
+                      title="Standard indented bullet list"
+                    >
+                      • Simple List
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => addChildNode(rootData.id)}
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#2E7D5B] text-white text-xs font-bold hover:bg-[#205C43] transition-colors cursor-pointer shrink-0"
+                  >
+                    <Plus size={13} />
+                    <span>Add Topic</span>
+                  </button>
+                </div>
               </div>
 
               {/* Recursive Outline Item Renderer */}
@@ -1396,11 +1967,39 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                     onUpdateText={(id, txt) => {
                       setRootData(prev => updateNodeRecursively(prev, id, n => ({ ...n, text: txt })));
                     }}
+                    onOpenSidePeek={(id) => {
+                      setSidePeekNodeId(id);
+                      setShowSidePeek(true);
+                    }}
+                    isNotionToggleStyle={outlineStyle === 'notion-toggles'}
                   />
                 ))}
               </div>
             </div>
           </div>
+        )}
+        </div>
+
+        {/* NOTION SIDE-PEEK DRAWER (Image 2 - View Notion contents in side-peek) */}
+        {showSidePeek && (
+          <NotionSidePeekPanel
+            node={activeSidePeekNode}
+            breadcrumbs={breadcrumbs}
+            onClose={() => setShowSidePeek(false)}
+            onUpdateTitle={(id, newTitle) => {
+              setRootData(prev => updateNodeRecursively(prev, id, n => ({ ...n, text: newTitle })));
+            }}
+            onUpdateNotes={(id, newNotes) => {
+              setRootData(prev => updateNodeRecursively(prev, id, n => ({ ...n, notes: newNotes })));
+            }}
+            onUpdateProperty={(id, prop, val) => {
+              setRootData(prev => updateNodeRecursively(prev, id, n => ({ ...n, [prop]: val })));
+            }}
+            onPushToDatabase={handlePushToDatabaseRecursive}
+            onOpenInNotes={(noteId, title) => {
+              showToast(`Note "${title || noteId}" synced to Second Brain!`);
+            }}
+          />
         )}
       </div>
 
@@ -1410,6 +2009,40 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
           <Check size={14} className="text-[#4CAF50]" />
           <span>{toastMessage}</span>
         </div>
+      )}
+
+      {/* NOTION PAGES & DATABASE IMPORTER MODAL (Method 2) */}
+      {showImportModal && (
+        <NotionImporterModal
+          isOpen={showImportModal}
+          onClose={() => setShowImportModal(false)}
+          onImportItem={handleImportSingleItem}
+          onImportAllAsStarMap={handleImportAllAsStarMap}
+          onSelectTemplate={(key) => {
+            if (TEMPLATES[key]) {
+              setRootData(TEMPLATES[key].data);
+              setSelectedNodeId(TEMPLATES[key].data.id);
+              showToast(`Loaded ${TEMPLATES[key].name}!`);
+            }
+          }}
+          onImportPastedText={(text) => {
+            const parsed = parseRawTextToMindMap('Notion Workspace Outline', text);
+            setRootData(parsed);
+            setSelectedNodeId(parsed.id);
+            showToast('Converted Notion outline into Mind Map!');
+          }}
+        />
+      )}
+
+      {/* NOTION SHARE & /embed MODAL (Image 3 & Method 3) */}
+      {showShareModal && (
+        <NotionShareModal
+          isOpen={showShareModal}
+          onClose={() => setShowShareModal(false)}
+          showCollabCursors={showCollabCursors}
+          onToggleCollabCursors={setShowCollabCursors}
+          rootTitle={rootData.text}
+        />
       )}
 
       {/* AI MIND MAP GENERATOR MODAL */}
@@ -1587,13 +2220,15 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
   );
 };
 
-// OUTLINE ITEM NODE SUB-COMPONENT
+// OUTLINE ITEM NODE SUB-COMPONENT (Supports both Notion Toggles and Clean Outline)
 interface OutlineItemProps {
   node: MindMapNodeData;
   level: number;
   onAddChild: (id: string) => void;
   onDelete: (id: string) => void;
   onUpdateText: (id: string, text: string) => void;
+  onOpenSidePeek: (id: string) => void;
+  isNotionToggleStyle?: boolean;
 }
 
 const OutlineItemNode: React.FC<OutlineItemProps> = ({
@@ -1601,15 +2236,51 @@ const OutlineItemNode: React.FC<OutlineItemProps> = ({
   level,
   onAddChild,
   onDelete,
-  onUpdateText
+  onUpdateText,
+  onOpenSidePeek,
+  isNotionToggleStyle = true
 }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [val, setVal] = useState(node.text);
+  const [isExpanded, setIsExpanded] = useState(!node.isCollapsed);
+
+  const hasChildren = node.children && node.children.length > 0;
 
   return (
-    <div style={{ marginLeft: `${(level - 1) * 20}px` }} className="space-y-1">
+    <div 
+      style={{ marginLeft: isNotionToggleStyle ? `${(level - 1) * 16}px` : `${(level - 1) * 20}px` }} 
+      className={`space-y-1 ${isNotionToggleStyle && level > 1 ? 'border-l-2 border-slate-200 dark:border-slate-800 pl-2.5 my-1' : ''}`}
+    >
       <div className="flex items-center gap-2 p-1.5 rounded-xl hover:bg-[#EAF2E8]/60 dark:hover:bg-[#202A21]/60 group transition-colors">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#2E7D5B] dark:bg-[#72C68B] shrink-0" />
+        
+        {/* Toggle Arrow (Notion style) or Bullet Point */}
+        {isNotionToggleStyle ? (
+          <button
+            type="button"
+            onClick={() => setIsExpanded(prev => !prev)}
+            className="w-4 h-4 flex items-center justify-center text-slate-400 hover:text-slate-800 dark:hover:text-white transition-transform cursor-pointer shrink-0"
+            title={isExpanded ? 'Collapse toggle' : 'Expand toggle'}
+          >
+            {hasChildren ? (
+              isExpanded ? (
+                <ChevronDown size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+              ) : (
+                <ChevronRight size={13} />
+              )
+            ) : (
+              <span className="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600" />
+            )}
+          </button>
+        ) : (
+          <span className="w-1.5 h-1.5 rounded-full bg-[#2E7D5B] dark:bg-[#72C68B] shrink-0" />
+        )}
+
+        {/* Notion Page Icon */}
+        {isNotionToggleStyle && (
+          <span className="w-4 h-4 rounded bg-black/10 dark:bg-white/10 flex items-center justify-center font-mono text-[9px] font-black shrink-0">
+            {node.icon === 'notion' ? 'N' : '📄'}
+          </span>
+        )}
         
         {isEditing ? (
           <input
@@ -1630,15 +2301,49 @@ const OutlineItemNode: React.FC<OutlineItemProps> = ({
             autoFocus
           />
         ) : (
-          <span 
-            className="flex-1 text-xs font-bold text-slate-800 dark:text-slate-200 cursor-pointer"
-            onClick={() => setIsEditing(true)}
-          >
-            {node.text}
-          </span>
+          <div className="flex-1 flex items-center gap-2 cursor-pointer" onClick={() => setIsEditing(true)}>
+            <span 
+              className={`truncate tracking-tight ${
+                isNotionToggleStyle && level === 1
+                  ? 'text-sm font-black text-slate-900 dark:text-white'
+                  : isNotionToggleStyle && level === 2
+                  ? 'text-xs font-bold text-slate-800 dark:text-slate-200'
+                  : 'text-xs font-semibold text-slate-700 dark:text-slate-300'
+              }`}
+            >
+              {node.text}
+            </span>
+
+            {node.arrowLabel && (
+              <span className="text-[10px] px-1.5 py-0.2 rounded-md bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20 font-bold">
+                {node.arrowLabel}
+              </span>
+            )}
+
+            {node.notes && (
+              <span 
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onOpenSidePeek(node.id);
+                }}
+                className="text-[10px] opacity-70 hover:opacity-100" 
+                title="Has Notes (Click to open Side-Peek)"
+              >
+                📝
+              </span>
+            )}
+          </div>
         )}
 
         <div className="opacity-0 group-hover:opacity-100 flex items-center gap-1 transition-opacity">
+          <button
+            type="button"
+            onClick={() => onOpenSidePeek(node.id)}
+            className="p-1 text-slate-400 hover:text-slate-900 dark:hover:text-white rounded cursor-pointer"
+            title="Open Side-Peek"
+          >
+            <PanelRightOpen size={12} />
+          </button>
           <button
             type="button"
             onClick={() => onAddChild(node.id)}
@@ -1666,7 +2371,24 @@ const OutlineItemNode: React.FC<OutlineItemProps> = ({
         </div>
       </div>
 
-      {node.children && node.children.map(child => (
+      {/* Supporting Content Box (Method 1: add supporting content inside each toggle) */}
+      {isNotionToggleStyle && node.notes && isExpanded && (
+        <div className="ml-6 my-1 p-2.5 rounded-xl bg-[#F7F9F6] dark:bg-[#182118] border-l-2 border-[#2E7D5B] text-xs text-slate-700 dark:text-slate-300 font-sans space-y-1">
+          <div className="line-clamp-2 text-[11px] leading-relaxed opacity-80">
+            {node.notes}
+          </div>
+          <button
+            type="button"
+            onClick={() => onOpenSidePeek(node.id)}
+            className="text-[10px] font-bold text-[#2E7D5B] dark:text-[#72C68B] hover:underline cursor-pointer"
+          >
+            View in Side-Peek →
+          </button>
+        </div>
+      )}
+
+      {/* Recursive Children (Rendered if expanded) */}
+      {(!isNotionToggleStyle || isExpanded) && node.children && node.children.map(child => (
         <OutlineItemNode
           key={child.id}
           node={child}
@@ -1674,6 +2396,8 @@ const OutlineItemNode: React.FC<OutlineItemProps> = ({
           onAddChild={onAddChild}
           onDelete={onDelete}
           onUpdateText={onUpdateText}
+          onOpenSidePeek={onOpenSidePeek}
+          isNotionToggleStyle={isNotionToggleStyle}
         />
       ))}
     </div>

@@ -19,7 +19,16 @@ import {
   HelpCircle, 
   X,
   BookOpen,
-  Award
+  Award,
+  Search,
+  Globe,
+  GraduationCap,
+  HeartPulse,
+  Wallet,
+  Briefcase,
+  MessageSquare,
+  Cpu,
+  Palette
 } from 'lucide-react';
 import { 
   generateMindMap, 
@@ -31,9 +40,18 @@ import {
   type FlashcardItem,
   type QuizQuestion
 } from '../../utils/cogniGuideEngine';
+import { 
+  MIND_MAP_HUBS, 
+  MIND_MAP_TEMPLATES, 
+  getFilteredTemplates, 
+  templateToMindMapResult, 
+  templateToFlashcardItems, 
+  templateToQuizQuestions,
+  type MindMapHubTemplate 
+} from '../../utils/mindMapHubData';
 import { useStore } from '../../store';
 
-export type CogniGuideMode = 'mindmap' | 'flashcards' | 'quizzes';
+export type CogniGuideMode = 'mindmap' | 'flashcards' | 'quizzes' | 'hub';
 
 export interface CogniGuideStudioProps {
   initialMode?: CogniGuideMode;
@@ -85,6 +103,11 @@ export const CogniGuideStudio: React.FC<CogniGuideStudioProps> = ({
   // Quiz Engine State
   const [currentQuizIndex, setCurrentQuizIndex] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, 'A' | 'B' | 'C' | 'D'>>({});
+
+  // Hub Catalog State
+  const [selectedHubCategory, setSelectedHubCategory] = useState<string>('all');
+  const [hubSearchQuery, setHubSearchQuery] = useState('');
+  const [selectedLanguage, setSelectedLanguage] = useState<string>('all');
 
   // Feedback notifications
   const [copyFeedback, setCopyFeedback] = useState(false);
@@ -156,7 +179,8 @@ export const CogniGuideStudio: React.FC<CogniGuideStudioProps> = ({
 
   // Execution: Trigger AI Generation
   const handleGenerate = useCallback((overrideMode?: CogniGuideMode, overridePrompt?: string) => {
-    const mode = overrideMode || activeMode;
+    const rawMode = overrideMode || activeMode;
+    const mode = rawMode === 'hub' ? 'mindmap' : rawMode;
     const rawText = uploadedFile?.content || pastedNotes || overridePrompt || promptInput;
     const topic = overridePrompt || promptInput || uploadedFile?.name || 'Knowledge Synthesis';
 
@@ -171,17 +195,20 @@ export const CogniGuideStudio: React.FC<CogniGuideStudioProps> = ({
       if (mode === 'mindmap') {
         const mm = generateMindMap(source, { maxBranches: branchCount });
         setGeneratedMindMap(mm);
+        if (activeMode === 'hub') setActiveMode('mindmap');
       } else if (mode === 'flashcards') {
         const fc = generateFlashcards(source, cardCount);
         setGeneratedFlashcards(fc);
         setCurrentCardIndex(0);
         setIsCardFlipped(false);
         setCardMasteryStats({ mastered: 0, learning: 0, review: 0 });
+        if (activeMode === 'hub') setActiveMode('flashcards');
       } else if (mode === 'quizzes') {
         const qz = generateQuiz(source, quizCount);
         setGeneratedQuiz(qz);
         setCurrentQuizIndex(0);
         setSelectedAnswers({});
+        if (activeMode === 'hub') setActiveMode('quizzes');
       }
 
       setIsGenerating(false);
@@ -284,6 +311,54 @@ export const CogniGuideStudio: React.FC<CogniGuideStudioProps> = ({
     setActiveMode('quizzes');
   };
 
+  // Load a curated template from Mind Map Hub
+  const handleLoadTemplate = (template: MindMapHubTemplate, targetMode: 'mindmap' | 'flashcards' | 'quizzes' | 'canvas') => {
+    if (targetMode === 'mindmap') {
+      const mm = templateToMindMapResult(template);
+      setGeneratedMindMap(mm);
+      setPromptInput(template.title);
+      setActiveMode('mindmap');
+    } else if (targetMode === 'flashcards') {
+      const fc = templateToFlashcardItems(template);
+      setGeneratedFlashcards(fc);
+      setCurrentCardIndex(0);
+      setIsCardFlipped(false);
+      setCardMasteryStats({ mastered: 0, learning: 0, review: 0 });
+      setPromptInput(template.title);
+      setActiveMode('flashcards');
+    } else if (targetMode === 'quizzes') {
+      const qz = templateToQuizQuestions(template);
+      setGeneratedQuiz(qz);
+      setCurrentQuizIndex(0);
+      setSelectedAnswers({});
+      setPromptInput(template.title);
+      setActiveMode('quizzes');
+    } else if (targetMode === 'canvas') {
+      const mm = templateToMindMapResult(template);
+      if (onOpenInCanvas) {
+        onOpenInCanvas(mm);
+      } else {
+        setGeneratedMindMap(mm);
+        setActiveMode('mindmap');
+      }
+    }
+  };
+
+  // Render Hub Category Lucide Icon
+  const renderCategoryIcon = (iconName: string) => {
+    switch (iconName) {
+      case 'Cpu': return <Cpu size={16} />;
+      case 'GraduationCap': return <GraduationCap size={16} />;
+      case 'HeartPulse': return <HeartPulse size={16} />;
+      case 'Wallet': return <Wallet size={16} />;
+      case 'Brain': return <Brain size={16} />;
+      case 'Briefcase': return <Briefcase size={16} />;
+      case 'Palette': return <Palette size={16} />;
+      case 'MessageSquare': return <MessageSquare size={16} />;
+      default: return <Compass size={16} />;
+    }
+  };
+
   // Active placeholder depending on mode
   const currentPlaceholder = activeMode === 'mindmap'
     ? "e.g., 'Concept map of System Architecture & Microservices...'"
@@ -318,13 +393,14 @@ export const CogniGuideStudio: React.FC<CogniGuideStudioProps> = ({
           </button>
         )}
 
-        {/* Segmented Top Pill Tabs: [ Mind Map ] [ Flashcards ] [ Quizzes ] */}
+        {/* Segmented Top Pill Tabs: [ Mind Map ] [ Flashcards ] [ Quizzes ] [ Template Hub 🌟 ] */}
         <div className="flex items-center justify-center mb-6">
-          <div className="inline-flex items-center bg-[#131B26] border border-[#1E293B] rounded-full p-1 shadow-inner">
+          <div className="inline-flex items-center bg-[#131B26] border border-[#1E293B] rounded-full p-1 shadow-inner flex-wrap justify-center gap-1">
             {[
               { id: 'mindmap', label: 'Mind Map' },
               { id: 'flashcards', label: 'Flashcards' },
-              { id: 'quizzes', label: 'Quizzes' }
+              { id: 'quizzes', label: 'Quizzes' },
+              { id: 'hub', label: 'Template Hub 🌟' }
             ].map(tab => {
               const isActive = activeMode === tab.id;
               return (
@@ -335,7 +411,7 @@ export const CogniGuideStudio: React.FC<CogniGuideStudioProps> = ({
                     setActiveMode(tab.id as CogniGuideMode);
                     // If results exist in the target mode, keep them, otherwise reset view
                   }}
-                  className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
+                  className={`px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
                     isActive
                       ? 'bg-[#0B1017] text-[#3B82F6] shadow-[0_0_12px_rgba(59,130,246,0.3)] font-bold border border-[#2563EB]/40'
                       : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
@@ -1011,6 +1087,425 @@ export const CogniGuideStudio: React.FC<CogniGuideStudioProps> = ({
             </div>
 
           </div>
+        )}
+
+        {/* ============================================================ */}
+        {/* OUTPUT VIEW 4: AI MIND MAP HUB & PROGRAMMATIC LANDINGS       */}
+        {/* ============================================================ */}
+        {activeMode === 'hub' && (
+          <div className="w-full space-y-6">
+            
+            {/* 1. Hub Header Card */}
+            <div className="w-full rounded-3xl bg-white dark:bg-[#0E1520] border border-slate-200 dark:border-[#1A2536] shadow-xl p-5 sm:p-7 relative overflow-hidden">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 flex items-center gap-1.5">
+                      <Sparkles size={11} />
+                      AI Mind Map Hub
+                    </span>
+                    <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">
+                      8 Topic Hubs • Multi-Language
+                    </span>
+                  </div>
+                  <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-1 tracking-tight">
+                    AI Mind Map Templates & Programmatic Landings
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-2xl leading-relaxed">
+                    Browse CogniGuide’s AI mind map landing pages by topic. Upload files or prompts to generate visual outlines, then edit, export, or convert to flashcards.
+                  </p>
+                </div>
+              </div>
+
+              {/* Search & Language Filters Bar */}
+              <div className="mt-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                {/* Search input */}
+                <div className="flex-1 relative">
+                  <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <input
+                    type="text"
+                    value={hubSearchQuery}
+                    onChange={(e) => setHubSearchQuery(e.target.value)}
+                    placeholder="Search mind maps by topic (e.g., Raft, Biology, Investing, UX)..."
+                    className="w-full pl-9 pr-8 py-2.5 rounded-2xl bg-slate-50 dark:bg-[#131B26] border border-slate-200 dark:border-[#1E293B] text-xs sm:text-sm text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 transition-colors"
+                  />
+                  {hubSearchQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setHubSearchQuery('')}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5 cursor-pointer"
+                    >
+                      <X size={13} />
+                    </button>
+                  )}
+                </div>
+
+                {/* Language Filter Pills */}
+                <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 custom-scrollbar">
+                  {[
+                    { id: 'all', label: 'All Languages' },
+                    { id: 'en', label: '🇬🇧 EN' },
+                    { id: 'it', label: '🇮🇹 IT' },
+                    { id: 'fr', label: '🇫🇷 FR' }
+                  ].map(lang => (
+                    <button
+                      key={lang.id}
+                      type="button"
+                      onClick={() => setSelectedLanguage(lang.id)}
+                      className={`px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
+                        selectedLanguage === lang.id
+                          ? 'bg-blue-600 text-white shadow-sm'
+                          : 'bg-slate-100 dark:bg-[#131B26] border border-slate-200 dark:border-[#1E293B] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                      }`}
+                    >
+                      {lang.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Hub Category Pill Row */}
+              <div className="mt-3 flex items-center gap-1.5 overflow-x-auto pb-1.5 custom-scrollbar">
+                <button
+                  type="button"
+                  onClick={() => setSelectedHubCategory('all')}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
+                    selectedHubCategory === 'all'
+                      ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold shadow-sm'
+                      : 'bg-slate-100 dark:bg-[#131B26] border border-slate-200 dark:border-[#1E293B] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  All Hubs ({MIND_MAP_TEMPLATES.length})
+                </button>
+                {MIND_MAP_HUBS.map(hub => {
+                  const isSelected = selectedHubCategory === hub.id;
+                  const tplCount = MIND_MAP_TEMPLATES.filter(t => t.hubId === hub.id).length;
+                  return (
+                    <button
+                      key={hub.id}
+                      type="button"
+                      onClick={() => setSelectedHubCategory(hub.id)}
+                      className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
+                        isSelected
+                          ? 'bg-blue-600 text-white font-bold shadow-sm'
+                          : 'bg-slate-100 dark:bg-[#131B26] border border-slate-200 dark:border-[#1E293B] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                      }`}
+                    >
+                      <span>{hub.title}</span>
+                      <span className="text-[10px] opacity-75 font-mono">({tplCount})</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* 2. 8 Subhub Programmatic Landing Cards (User's Official Request) */}
+            <div>
+              <div className="flex items-center justify-between mb-3 px-1">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Featured Topic Hubs & Programmatic Outlines
+                </h3>
+                {selectedHubCategory !== 'all' && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedHubCategory('all')}
+                    className="text-xs text-blue-600 dark:text-blue-400 hover:underline font-medium cursor-pointer"
+                  >
+                    View All Categories
+                  </button>
+                )}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                {MIND_MAP_HUBS.map(hub => {
+                  const isSelected = selectedHubCategory === hub.id;
+                  const tplCount = MIND_MAP_TEMPLATES.filter(t => t.hubId === hub.id).length;
+                  return (
+                    <div
+                      key={hub.id}
+                      onClick={() => setSelectedHubCategory(hub.id)}
+                      className={`p-4 rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col justify-between group ${
+                        isSelected
+                          ? 'bg-blue-50/50 dark:bg-blue-950/20 border-blue-500 shadow-md ring-1 ring-blue-500/30'
+                          : 'bg-white dark:bg-[#0E1520] border-slate-200 dark:border-[#1A2536] hover:border-blue-400 dark:hover:border-blue-500/40 hover:shadow-md'
+                      }`}
+                    >
+                      <div>
+                        <div className="flex items-center justify-between mb-2.5">
+                          <div 
+                            className="w-8 h-8 rounded-xl flex items-center justify-center text-white shadow-sm"
+                            style={{ backgroundColor: hub.color }}
+                          >
+                            {renderCategoryIcon(hub.iconName)}
+                          </div>
+                          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-400">
+                            {tplCount} {tplCount === 1 ? 'map' : 'maps'}
+                          </span>
+                        </div>
+                        <h4 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                          {hub.title}
+                        </h4>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                          {hub.description}
+                        </p>
+                      </div>
+
+                      <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-white/[0.06] flex items-center justify-between text-[11px] text-blue-600 dark:text-blue-400 font-semibold">
+                        <span>Explore subhubs</span>
+                        <ChevronRight size={13} className="transform group-hover:translate-x-0.5 transition-transform" />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* 3. Curated Templates Grid with Instant 1-Click Launchers */}
+            <div>
+              <div className="flex items-center justify-between mb-3 px-1">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Ready-to-Study Curated Mind Maps ({getFilteredTemplates(selectedHubCategory, hubSearchQuery, selectedLanguage).length})
+                </h3>
+              </div>
+
+              {getFilteredTemplates(selectedHubCategory, hubSearchQuery, selectedLanguage).length === 0 ? (
+                <div className="w-full rounded-2xl bg-white dark:bg-[#0E1520] border border-slate-200 dark:border-[#1A2536] p-8 text-center">
+                  <Brain size={32} className="mx-auto text-slate-400 mb-2 opacity-50" />
+                  <p className="text-sm font-bold text-slate-700 dark:text-slate-300">
+                    No mind map templates found
+                  </p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                    Try adjusting your search terms or clearing category / language filters.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedHubCategory('all');
+                      setHubSearchQuery('');
+                      setSelectedLanguage('all');
+                    }}
+                    className="mt-3 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-all cursor-pointer"
+                  >
+                    Reset Filters
+                  </button>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {getFilteredTemplates(selectedHubCategory, hubSearchQuery, selectedLanguage).map(tpl => {
+                    const hub = MIND_MAP_HUBS.find(h => h.id === tpl.hubId);
+                    return (
+                      <div
+                        key={tpl.id}
+                        className="rounded-2xl bg-white dark:bg-[#0E1520] border border-slate-200 dark:border-[#1A2536] shadow-sm hover:shadow-md transition-all p-5 flex flex-col justify-between"
+                      >
+                        <div>
+                          {/* Template Badge Header */}
+                          <div className="flex items-center justify-between gap-2 mb-2">
+                            <span 
+                              className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase text-white shadow-xs"
+                              style={{ backgroundColor: hub?.color || '#2563EB' }}
+                            >
+                              {hub?.title || 'Knowledge'}
+                            </span>
+                            <div className="flex items-center gap-1.5 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                              <span className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/[0.06] font-semibold text-slate-700 dark:text-slate-300">
+                                {tpl.languageLabel}
+                              </span>
+                              <span>•</span>
+                              <span>{tpl.nodeCount} nodes</span>
+                              <span>•</span>
+                              <span>~{tpl.estMinutes}m</span>
+                            </div>
+                          </div>
+
+                          {/* Title & Subtitle */}
+                          <h4 className="text-base font-bold text-slate-900 dark:text-white leading-snug">
+                            {tpl.title}
+                          </h4>
+                          <p className="text-xs font-medium text-blue-600 dark:text-blue-400 mt-0.5">
+                            {tpl.subtitle}
+                          </p>
+                          <p className="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                            {tpl.description}
+                          </p>
+
+                          {/* Branch Tags Preview */}
+                          <div className="mt-3 flex flex-wrap gap-1.5">
+                            {tpl.tags.map(t => (
+                              <span
+                                key={t}
+                                className="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-[#131B26] border border-slate-200 dark:border-[#1E293B] text-[10px] font-medium text-slate-600 dark:text-slate-400"
+                              >
+                                #{t}
+                              </span>
+                            ))}
+                          </div>
+
+                          {/* Branches Structural Mini Preview */}
+                          <div className="mt-3 p-2.5 rounded-xl bg-slate-50 dark:bg-[#131B26] border border-slate-200/60 dark:border-[#1E293B]/60 text-xs">
+                            <span className="text-[10px] font-mono uppercase text-slate-400 block mb-1 font-bold">
+                              Branch Structure ({tpl.data.branches.length} branches):
+                            </span>
+                            <div className="space-y-1">
+                              {tpl.data.branches.map((b, bIdx) => (
+                                <div key={bIdx} className="flex items-center gap-1.5 text-[11px] text-slate-700 dark:text-slate-300">
+                                  <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: b.color || hub?.color || '#3B82F6' }} />
+                                  <span className="font-semibold">{b.title}:</span>
+                                  <span className="text-slate-500 dark:text-slate-400 truncate">{b.summary}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* 4 One-Click Action Buttons */}
+                        <div className="mt-4 pt-3 border-t border-slate-100 dark:border-white/[0.06] grid grid-cols-2 sm:grid-cols-4 gap-2">
+                          <button
+                            type="button"
+                            onClick={() => handleLoadTemplate(tpl, 'mindmap')}
+                            className="px-2.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-1 cursor-pointer"
+                            title="Open interactive Mind Map tree"
+                          >
+                            <span>🗺 Mind Map</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => handleLoadTemplate(tpl, 'flashcards')}
+                            className="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/[0.1] text-slate-800 dark:text-white text-xs font-semibold border border-slate-200 dark:border-white/[0.08] transition-all flex items-center justify-center gap-1 cursor-pointer"
+                            title="Launch active recall flashcards"
+                          >
+                            <span>🃏 Flashcards</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => handleLoadTemplate(tpl, 'quizzes')}
+                            className="px-2.5 py-1.5 rounded-xl bg-purple-600/15 hover:bg-purple-600/25 text-purple-700 dark:text-purple-300 border border-purple-500/30 text-xs font-semibold transition-all flex items-center justify-center gap-1 cursor-pointer"
+                            title="Take practice quiz"
+                          >
+                            <span>🎯 Quiz</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => handleLoadTemplate(tpl, 'canvas')}
+                            className="px-2.5 py-1.5 rounded-xl bg-emerald-600/15 hover:bg-emerald-600/25 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 text-xs font-semibold transition-all flex items-center justify-center gap-1 cursor-pointer"
+                            title="Open in 2D Spatial Canvas"
+                          >
+                            <span>📥 Canvas</span>
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* 4. Multilingual Programmatic Landing Links & Related Tools */}
+            <div className="w-full rounded-2xl bg-slate-100 dark:bg-[#131B26] border border-slate-200 dark:border-[#1E293B] p-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                
+                {/* Languages Navigation */}
+                <div>
+                  <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
+                    <Globe size={14} className="text-blue-500" />
+                    <span>Mind maps in your language:</span>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {[
+                      { code: 'en', label: 'English (en)' },
+                      { code: 'it', label: 'Italiano (it)' },
+                      { code: 'fr', label: 'Français (fr)' },
+                      { code: 'es', label: 'Español (es)' },
+                      { code: 'de', label: 'Deutsch (de)' }
+                    ].map(lang => (
+                      <button
+                        key={lang.code}
+                        type="button"
+                        onClick={() => setSelectedLanguage(lang.code)}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all cursor-pointer ${
+                          selectedLanguage === lang.code
+                            ? 'bg-blue-600 text-white font-bold'
+                            : 'bg-white dark:bg-[#0E1520] border border-slate-200 dark:border-[#1E293B] text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400'
+                        }`}
+                      >
+                        {lang.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Related Mind Mapping Tools */}
+                <div>
+                  <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
+                    <Sparkles size={14} className="text-amber-500" />
+                    <span>Related Mind Mapping Tools:</span>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setActiveMode('mindmap')}
+                      className="px-3 py-1.5 rounded-xl bg-white dark:bg-[#0E1520] border border-slate-200 dark:border-[#1E293B] text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-400 transition-all cursor-pointer flex items-center gap-1"
+                    >
+                      <span>Concept Map Generator</span>
+                      <ArrowRight size={12} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveMode('flashcards')}
+                      className="px-3 py-1.5 rounded-xl bg-white dark:bg-[#0E1520] border border-slate-200 dark:border-[#1E293B] text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-400 transition-all cursor-pointer flex items-center gap-1"
+                    >
+                      <span>AI Flashcard Generator</span>
+                      <ArrowRight size={12} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveMode('quizzes')}
+                      className="px-3 py-1.5 rounded-xl bg-white dark:bg-[#0E1520] border border-slate-200 dark:border-[#1E293B] text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-400 transition-all cursor-pointer flex items-center gap-1"
+                    >
+                      <span>Practice Quizzes</span>
+                      <ArrowRight size={12} />
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        )}
+
+        {/* Empty State when no results are generated yet in non-hub modes */}
+        {activeMode !== 'hub' && (
+          ((activeMode === 'mindmap' && !generatedMindMap) ||
+           (activeMode === 'flashcards' && !generatedFlashcards) ||
+           (activeMode === 'quizzes' && !generatedQuiz)) && (
+            <div className="w-full rounded-3xl bg-white/70 dark:bg-[#0E1520]/70 border border-slate-200/80 dark:border-[#1A2536]/80 p-6 sm:p-8 text-center backdrop-blur-sm">
+              <div className="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-500 flex items-center justify-center mx-auto mb-3 shadow-[0_0_15px_rgba(59,130,246,0.15)]">
+                <Brain size={24} />
+              </div>
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                {activeMode === 'mindmap' && 'Ready to Generate Your Mind Map'}
+                {activeMode === 'flashcards' && 'Ready to Generate Active Recall Flashcards'}
+                {activeMode === 'quizzes' && 'Ready to Generate Practice Questions'}
+              </h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto leading-relaxed">
+                Type any topic or upload notes in the studio card above, or explore curated pre-built outlines in the Template Hub.
+              </p>
+              <div className="mt-4 flex items-center justify-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setActiveMode('hub')}
+                  className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition-all shadow-md cursor-pointer flex items-center gap-1.5"
+                >
+                  <Sparkles size={13} />
+                  <span>Explore Template Hub (8 Categories)</span>
+                </button>
+              </div>
+            </div>
+          )
         )}
 
       </div>
