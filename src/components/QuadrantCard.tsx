@@ -372,7 +372,7 @@ export const QuadrantCard = ({
               borderColor: themeStyle.badgeBorder
             }}
           >
-            {qDone}/{qTasks.length}
+            {qTasks.length === 0 ? 'Empty' : `${qDone} done · ${qTasks.length}`}
           </span>
           <button 
             type="button"

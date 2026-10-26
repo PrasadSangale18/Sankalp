@@ -1027,10 +1027,10 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
     },
     {
       level: 'Layer 3',
-      name: '5 Life Dimensions (Prahari Life Matrix)',
+      name: '5 Life Dimensions (Sankalp Life Matrix)',
       tech: 'Multi-Pillar State Calibrator, OKR Horizon Aggregator',
       description: 'Normalizes all cognitive activity across the five non-negotiable dimensions of human flourishing: Physical, Mental, Relational, Spiritual, and Financial.',
-      components: ['Pillar-Filtered Matrix Views', 'Quarterly Horizon OKR Tracker', 'Daily Circadian Energy Curve Calibration', 'Prahari Holistic Radar Telemetry']
+      components: ['Pillar-Filtered Matrix Views', 'Quarterly Horizon OKR Tracker', 'Daily Circadian Energy Curve Calibration', 'Holistic Radar Telemetry']
     },
     {
       level: 'Layer 4',
@@ -1042,9 +1042,9 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
     {
       level: 'Layer 5',
       name: 'Autonomous Intelligence & Copilot Layer',
-      tech: 'Prahari Copilot Assistant, Smart AI Intake Classifier, Natural Language Parser',
+      tech: 'Sankalp Copilot Assistant, Smart AI Intake Classifier, Natural Language Parser',
       description: 'Provides ambient intelligence without invading privacy. Synthesizes daily executive briefings, breaks down complex initiatives, and auto-categorizes thoughts.',
-      components: ['Prahari Copilot Executive Daily Briefing', 'Smart AI Bulk Organizer & Pillar Classifier', 'Distraction-Free Flow Cockpit (40Hz Gamma Binaural Audio)', 'Evening Chronicle Double-Loop Review']
+      components: ['Sankalp Copilot Executive Daily Briefing', 'Smart AI Bulk Organizer & Pillar Classifier', 'Distraction-Free Flow Cockpit (40Hz Gamma Binaural Audio)', 'Evening Chronicle Double-Loop Review']
     }
   ];
 
@@ -1062,7 +1062,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             <div className="flex flex-wrap items-center gap-2">
               <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20 flex items-center gap-1.5">
                 <ShieldCheck size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
-                PRAHARI KERNEL SPECIFICATION • v2.4
+                SANKALP KERNEL SPECIFICATION • v2.4
               </span>
               <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center gap-1.5">
                 <Activity size={12} className="animate-pulse" />
@@ -1093,7 +1093,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
               className="px-4 py-2.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md shadow-[#2E7D5B]/20 active:scale-95"
             >
               <Sparkles size={14} />
-              <span>Ask Prahari Copilot</span>
+              <span>Ask Sankalp Copilot</span>
             </button>
 
             {onNavigateSection && (
@@ -1103,7 +1103,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 className="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-[#090d16] hover:bg-slate-200 dark:hover:bg-[#2a2b2a] text-slate-700 dark:text-slate-300 font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer border border-slate-200 dark:border-white/[0.08]"
               >
                 <Layers size={14} className="text-[#2E7D5B] dark:text-[#72C68B]" />
-                <span>Open Productivity Hub (17 Tools)</span>
+                <span>Open Productivity Hub</span>
               </button>
             )}
           </div>

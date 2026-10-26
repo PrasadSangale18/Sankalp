@@ -216,3 +216,7 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     badgeColor: 'bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border-[#2E7D5B]/30'
   }
 ];
+
+/** Keep in sync with UTILITIES_REGISTRY in ProductivityUtilsView.tsx */
+export const HUB_TOOL_COUNT = 17;
+export const PRODUCTIVITY_METHOD_COUNT = PRODUCTIVITY_METHODS.length;

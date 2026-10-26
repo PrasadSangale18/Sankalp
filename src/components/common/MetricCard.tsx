@@ -68,10 +68,10 @@ export const MetricCard: React.FC<MetricCardProps> = ({
       <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-slate-200 dark:via-white/10 to-transparent pointer-events-none" />
 
       {/* Header with Title and Icon */}
-      <div className="relative z-10 flex items-center justify-between mb-2">
-        <div className="flex items-center gap-2">
+      <div className="relative z-10 flex items-start justify-between gap-2 mb-2">
+        <div className="flex items-center gap-2 min-w-0">
           <div 
-            className={`w-7 h-7 rounded-full flex items-center justify-center border transition-all duration-300 group-hover:scale-105 ${colors.iconBadge}`}
+            className={`w-7 h-7 rounded-full flex items-center justify-center border transition-all duration-300 group-hover:scale-105 shrink-0 ${colors.iconBadge}`}
           >
             <Icon size={14} strokeWidth={2.2} />
           </div>
@@ -79,13 +79,12 @@ export const MetricCard: React.FC<MetricCardProps> = ({
             {title}
           </span>
         </div>
-
-        {subtitle && (
-          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400 border border-slate-200/60 dark:border-white/[0.06] truncate max-w-[110px]">
-            {subtitle}
-          </span>
-        )}
       </div>
+      {subtitle && (
+        <p className="relative z-10 text-[10px] font-medium text-slate-500 dark:text-slate-400 leading-snug line-clamp-2">
+          {subtitle}
+        </p>
+      )}
 
       {/* Main Big Bold Stat */}
       <div className="relative z-10 mt-1">

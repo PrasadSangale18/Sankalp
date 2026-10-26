@@ -35,6 +35,7 @@ const FlowCockpitModal = lazy(() => import('./components/focus/FlowCockpitModal'
 const EveningChronicleModal = lazy(() => import('./components/productivity/EveningChronicleModal').then(m => ({ default: m.EveningChronicleModal })));
 
 import { FONT_URL } from './theme/tokens';
+import { HUB_TOOL_COUNT } from './components/productivity/productivityMethodsData';
 import type { PillarId } from './theme/tokens';
 import type { Item, ItemType } from './types';
 import { 
@@ -361,7 +362,7 @@ export default function App() {
     return (
       <div style={{ background: "var(--bg-base)", height: "100vh", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--text-secondary)", gap: 10, fontFamily: "var(--font-sans)", fontSize: 13, letterSpacing: "0.02em" }}>
         <Sparkles size={16} color="var(--accent-primary)" style={{ animation: "spin 2s linear infinite" }} />
-        <span>Initializing aisankalp...</span>
+        <span>Initializing Sankalp...</span>
       </div>
     );
   }
@@ -698,18 +699,18 @@ export default function App() {
                 <div className="p-4 rounded-2xl bg-[#F7F9F6] dark:bg-[#202A21] border border-slate-200/80 dark:border-[#303B30] max-w-md mx-auto text-left space-y-2 text-xs">
                   <div className="flex items-center justify-between text-slate-700 dark:text-slate-300 font-bold">
                     <span>Active Focus Candidate:</span>
-                    <span className="font-mono text-[#2E7D5B] dark:text-[#72C68B]">{pt[0]?.title || 'Operational Briefing'}</span>
+                    <span className="font-mono text-[#2E7D5B] dark:text-[#72C68B]">{pt.find(t => t.quadrant === 'do' && t.status !== 'done')?.title || pt.find(t => t.status !== 'done')?.title || 'Pick a task from the matrix'}</span>
                   </div>
                   <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
                     <span>Estimated Duration:</span>
-                    <span className="font-mono">{pt[0]?.estMinutes || 25} minutes</span>
+                    <span className="font-mono">{pt.find(t => t.quadrant === 'do' && t.status !== 'done')?.estMinutes || pt.find(t => t.status !== 'done')?.estMinutes || 25} minutes</span>
                   </div>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => {
-                    setFlowFocusTask(pt[0] || null);
+                    setFlowFocusTask(pt.find(t => t.quadrant === 'do' && t.status !== 'done') || pt.find(t => t.status !== 'done') || null);
                     setShowFlowModal(true);
                   }}
                   className="px-8 py-3.5 rounded-2xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-black text-sm shadow-[0_4px_20px_rgba(46,125,91,0.35)] cursor-pointer active:scale-95 transition-all"
@@ -751,8 +752,8 @@ export default function App() {
                   </div>
                   <div className="p-4 rounded-xl bg-[#F7F9F6] dark:bg-[#202A21] border border-slate-200/80 dark:border-[#303B30]">
                     <span className="text-[10px] font-mono font-bold uppercase text-slate-400 block">Focus Momentum</span>
-                    <span className="text-2xl font-black text-[#2E7D5B] dark:text-[#72C68B] font-mono mt-1 block">94%</span>
-                    <span className="text-[11px] text-slate-500">Cognitive clarity</span>
+                    <span className="text-2xl font-black text-[#2E7D5B] dark:text-[#72C68B] font-mono mt-1 block">{pt.length ? Math.round((doneTasks / pt.length) * 100) : 0}%</span>
+                    <span className="text-[11px] text-slate-500">Tasks closed vs active queue</span>
                   </div>
                 </div>
               </div>
@@ -1155,7 +1156,7 @@ export default function App() {
               >
                 <Wrench size={18} color="#2E7D5B" />
                 <div>
-                  <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text-primary)" }}>Productivity Suite (24)</div>
+                  <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text-primary)" }}>Productivity Suite ({HUB_TOOL_COUNT})</div>
                   <div style={{ fontSize: 11, color: "var(--text-tertiary)" }}>Timers, planners, canvas, decisions</div>
                 </div>
               </button>

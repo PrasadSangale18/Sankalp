@@ -29,7 +29,7 @@ import {
   ChevronRight,
   X
 } from 'lucide-react';
-import { PRODUCTIVITY_METHODS, type UtilityId } from './productivity/productivityMethodsData';
+import { HUB_TOOL_COUNT, PRODUCTIVITY_METHODS, type UtilityId } from './productivity/productivityMethodsData';
 import { DimensionFilter } from './DimensionFilter';
 
 const FlowCockpitModal = React.lazy(() => import('./focus/FlowCockpitModal').then(m => ({ default: m.FlowCockpitModal })));
@@ -56,6 +56,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
   onOpenDailyBriefing
 }) => {
   const items = useStore(state => state.items);
+  const user = useStore(state => state.user);
   const updateItem = useStore(state => state.updateItem);
   const toggleTaskStatus = useStore(state => state.toggleTaskStatus);
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -169,10 +170,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <span>SANKALP Autonomous OS</span>
             </div>
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white font-sans">
-              Hello, Prasad Sangale.
+              Hello, {user?.name?.split(' ')[0] || 'there'}.
             </h1>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-2xl leading-relaxed">
-              Synchronizing 5 Life Pillars, Eisenhower priority execution, and cognitive flow with fluid architectural warmth.
+              Five life pillars, Eisenhower execution, and a flow session when the hardest task is waiting.
             </p>
           </div>
           <div className="relative z-10 flex items-center gap-2.5 shrink-0">
@@ -214,8 +215,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
             trend={stats.q1DoTasks > 6 ? 'Cap 5–7' : stats.q1DoTasks > 0 ? 'Urgent' : 'Clear'} 
             trendLabel={stats.q1DoTasks > 6 ? 'alert' : undefined}
             icon={Flame} 
-            colorScheme={stats.q1DoTasks > 6 ? 'red' : 'red'} 
-            subtitle={stats.q1DoTasks > 6 ? 'Urgency bias warning' : 'Urgent & High Impact'}
+            colorScheme={stats.q1DoTasks > 6 ? 'red' : stats.q1DoTasks > 0 ? 'amber' : 'green'} 
+            subtitle={stats.q1DoTasks > 6 ? 'Over the 5–7 Q1 cap' : 'Urgent and high impact'}
           />
           <MetricCard 
             title="7D Velocity" 
@@ -324,10 +325,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 type="button"
                 onClick={() => onNavigateToUtils()}
                 className="px-3.5 py-1.5 rounded-full bg-white dark:bg-[#161B22] hover:bg-slate-50 dark:hover:bg-white/[0.04] border border-slate-200/90 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 text-xs font-bold flex items-center gap-1.5 transition-all shadow-2xs cursor-pointer"
-                title="Open full 17-tool offline Productivity Hub"
+                title={`Open full ${HUB_TOOL_COUNT}-tool offline Productivity Hub`}
               >
                 <Sparkles size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
-                <span>Hub (17 Tools)</span>
+                <span>Hub ({HUB_TOOL_COUNT} tools)</span>
               </button>
             )}
           </div>

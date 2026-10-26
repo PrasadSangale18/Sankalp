@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { SidebarToggleButton } from './SidebarToggleButton';
 import { SankalpLogo } from './LifeOSLogo';
+import { HUB_TOOL_COUNT } from './productivity/productivityMethodsData';
 
 interface SidebarProps {
   currentTab: string;
@@ -107,7 +108,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         { id: 'tasks', name: 'Dashboard', icon: CheckSquare, count: pendingCount > 0 ? pendingCount : undefined },
         { id: 'calendar', name: 'Calendar & Schedule', icon: Calendar },
         { id: 'focus', name: 'Focus Timer', icon: Clock },
-        { id: 'utils', name: 'Productivity Hub', icon: Wrench, badge: '17' }
+        { id: 'utils', name: 'Productivity Hub', icon: Wrench, badge: String(HUB_TOOL_COUNT) }
       ]
     },
     {
@@ -131,7 +132,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       items: [
         { id: 'assistant', name: 'Copilot', icon: Zap, badge: 'PRO' },
         { id: 'organizer', name: 'Smart Organizer', icon: Cpu },
-        { id: 'architecture', name: 'System Architecture', icon: Layers, badge: 'PRAHARI' }
+        { id: 'architecture', name: 'System Architecture', icon: Layers, badge: 'SPEC' }
       ]
     }
   ];
