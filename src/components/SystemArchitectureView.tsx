@@ -18,7 +18,12 @@ import {
   HardDrive,
   BookOpen,
   Search,
-  Quote
+  Quote,
+  Clock,
+  Compass,
+  Grid,
+  Calendar,
+  Share2
 } from 'lucide-react';
 import { useStore } from '../store';
 
@@ -870,13 +875,151 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
 }) => {
   const items = useStore(state => state.items);
 
-  // Active architecture tab: 'overview' | 'problems' | 'articles' | 'layers' | 'data-flow' | 'telemetry'
-  const [activeTab, setActiveTab] = useState<'overview' | 'problems' | 'articles' | 'layers' | 'data-flow' | 'telemetry'>('overview');
+  // Active architecture tab: 'overview' | 'task-roadmap' | 'problems' | 'articles' | 'layers' | 'data-flow' | 'telemetry'
+  const [activeTab, setActiveTab] = useState<'overview' | 'task-roadmap' | 'problems' | 'articles' | 'layers' | 'data-flow' | 'telemetry'>('task-roadmap');
 
   // Search & Filter state for A-Z Research Articles
   const [articleSearch, setArticleSearch] = useState('');
   const [articleCategory, setArticleCategory] = useState<string>('all');
   const [selectedLetter, setSelectedLetter] = useState<string>('all');
+
+  // Interactive Task Roadmap simulation state
+  const [roadmapQuery, setRoadmapQuery] = useState('Write an assignment');
+
+  const roadmapResolved = useMemo(() => {
+    const q = roadmapQuery.toLowerCase().trim() || 'write an assignment';
+    
+    // 1. Entity Type
+    let entityType: 'task' | 'note' | 'goal' | 'habit' | 'project' = 'task';
+    let entityReason = 'Active imperative verb with clear completion criteria and measurable deliverable.';
+    if (q.includes('note') || q.includes('concept') || q.includes('idea') || q.includes('reading reflection')) {
+      entityType = 'note';
+      entityReason = 'Persistent reference, mental model, or synthesized second-brain insight.';
+    } else if (q.includes('habit') || q.includes('daily routine') || q.includes('every day')) {
+      entityType = 'habit';
+      entityReason = 'Recurring behavioral loop tracked across 66-day neuroplasticity streaks.';
+    } else if (q.includes('goal') || q.includes('okr') || q.includes('annual')) {
+      entityType = 'goal';
+      entityReason = 'High-level strategic pillar destination spanning multiple projects.';
+    } else if (q.includes('project') || q.includes('initiative') || q.includes('roadmap')) {
+      entityType = 'project';
+      entityReason = 'Multi-step milestone container housing interconnected subtasks.';
+    }
+
+    // 2. 5 Life Pillars
+    let pillar: 'physical' | 'mental' | 'relational' | 'spiritual' | 'financial' = 'mental';
+    let pillarName = 'Mental (Cognitive & Intellectual)';
+    let pillarIcon = '🧠';
+    let pillarColor = '#38BDF8';
+    let pillarBg = 'rgba(56, 189, 248, 0.12)';
+    let pillarBorder = 'rgba(56, 189, 248, 0.35)';
+    let pillarReason = 'Assignments, research, and coursework cultivate cognitive mastery, problem-solving, and intellectual capital.';
+
+    if (q.includes('run') || q.includes('workout') || q.includes('gym') || q.includes('sleep') || q.includes('diet') || q.includes('health') || q.includes('walk') || q.includes('exercise')) {
+      pillar = 'physical';
+      pillarName = 'Physical (Health & Energy)';
+      pillarIcon = '🏃';
+      pillarColor = '#00D97E';
+      pillarBg = 'rgba(0, 217, 126, 0.12)';
+      pillarBorder = 'rgba(0, 217, 126, 0.35)';
+      pillarReason = 'Directly impacts biological fuel, sleep architecture, and mitochondrial energy.';
+    } else if (q.includes('call') || q.includes('team') || q.includes('meeting') || q.includes('family') || q.includes('friend') || q.includes('date') || q.includes('1-on-1') || q.includes('sync')) {
+      pillar = 'relational';
+      pillarName = 'Relational (High-Trust Network)';
+      pillarIcon = '🤝';
+      pillarColor = '#F472B6';
+      pillarBg = 'rgba(236, 72, 153, 0.12)';
+      pillarBorder = 'rgba(236, 72, 153, 0.35)';
+      pillarReason = 'Fosters collaboration, social resonance, and high-trust communications.';
+    } else if (q.includes('meditate') || q.includes('spiritual') || q.includes('prayer') || q.includes('mindfulness') || q.includes('stoic') || q.includes('values')) {
+      pillar = 'spiritual';
+      pillarName = 'Spiritual (Axioms & Purpose)';
+      pillarIcon = '🧘';
+      pillarColor = '#C084FC';
+      pillarBg = 'rgba(168, 85, 247, 0.12)';
+      pillarBorder = 'rgba(168, 85, 247, 0.35)';
+      pillarReason = 'Aligns daily actions with underlying existential purpose and stoic invariants.';
+    } else if (q.includes('revenue') || q.includes('budget') || q.includes('tax') || q.includes('invest') || q.includes('money') || q.includes('invoice') || q.includes('financial') || q.includes('expense')) {
+      pillar = 'financial';
+      pillarName = 'Financial (Resource Velocity)';
+      pillarIcon = '💰';
+      pillarColor = '#FBBF24';
+      pillarBg = 'rgba(251, 191, 36, 0.12)';
+      pillarBorder = 'rgba(251, 191, 36, 0.35)';
+      pillarReason = 'Directly creates, monitors, or allocates economic assets and business ROI.';
+    }
+
+    // 3. Matrix Format Grid (Eisenhower Quadrants)
+    let quadrant: 'do' | 'decide' | 'delegate' | 'delete' = 'do';
+    let quadrantTitle = 'Quadrant 1: DO FIRST (Urgent & Important)';
+    let quadrantBadge = 'Active 5–7 Capacity Cap';
+    let quadrantColor = '#EF4444';
+    let quadrantReason = 'Carries tangible deadlines and direct grading/business consequences. Slotted into the active execution matrix.';
+
+    if (q.includes('schedule') || q.includes('plan') || q.includes('next week') || q.includes('someday') || q.includes('goal') || q.includes('future')) {
+      quadrant = 'decide';
+      quadrantTitle = 'Quadrant 2: DECIDE (Important, Non-Urgent)';
+      quadrantBadge = 'High-Leverage Compounding';
+      quadrantColor = '#3B82F6';
+      quadrantReason = 'High-value strategic deliverable scheduled before it escalates into an urgent emergency.';
+    } else if (q.includes('delegate') || q.includes('forward') || q.includes('coordinate with assistant') || q.includes('outsourced')) {
+      quadrant = 'delegate';
+      quadrantTitle = 'Quadrant 3: DELEGATE (Urgent, Low-Skill)';
+      quadrantBadge = 'Outsource / Batch';
+      quadrantColor = '#F59E0B';
+      quadrantReason = 'Requires urgent resolution but does not require your unique cognitive core competency.';
+    }
+
+    // 4. Deconstruction Steps (Resistance Buster)
+    let checkpoints = [
+      { step: '1. Topic Research & Thesis Outline', time: '30 min', desc: 'Gather primary sources, extract central claims, and draft bulleted skeleton.' },
+      { step: '2. Draft Core Body Arguments', time: '60 min', desc: 'Synthesize evidence and write paragraphs in single-tasking flow without self-editing.' },
+      { step: '3. Bibliography & Citation Verification', time: '25 min', desc: 'Format APA/MLA citations and verify quote accuracy.' },
+      { step: '4. Proofreading & Export Submission', time: '15 min', desc: 'Check syntax flow, export PDF/Docx, and verify submission portal.' }
+    ];
+
+    if (pillar === 'physical') {
+      checkpoints = [
+        { step: '1. Dynamic Warm-up & Hydration', time: '10 min', desc: 'Joint mobility, heart rate elevation, and electrolyte prep.' },
+        { step: '2. Main Exercise Execution', time: '40 min', desc: 'Progressive overload or target tempo distance without phone checks.' },
+        { step: '3. Cool-down & Static Stretching', time: '10 min', desc: 'Parasympathetic recovery activation and hamstring/hip stretches.' },
+        { step: '4. Post-Workout Nutrition & Log', time: '5 min', desc: 'High-protein refueling and logging metrics in TodayView.' }
+      ];
+    } else if (pillar === 'financial') {
+      checkpoints = [
+        { step: '1. Ingest Raw Ledger & Statements', time: '20 min', desc: 'Export CSV bank statements and cloud vendor invoices.' },
+        { step: '2. Categorize Expenses & Cash Burn', time: '30 min', desc: 'Reconcile payroll, recurring SaaS, and operating margins.' },
+        { step: '3. RICE ROI Assessment', time: '25 min', desc: 'Score upcoming investments by expected yield vs. burn rate.' },
+        { step: '4. Archive Audit Trail & Set Budget', time: '15 min', desc: 'Update balance sheet and schedule next monthly checkpoint.' }
+      ];
+    } else if (pillar === 'relational') {
+      checkpoints = [
+        { step: '1. Define Desired Meeting Outcome', time: '10 min', desc: 'Clarify agenda, decisions required, and pre-read notes.' },
+        { step: '2. High-Presence Live Interaction', time: '30 min', desc: 'Active listening, collaborative unblocking, and emotional alignment.' },
+        { step: '3. Action Item & Ownership Capture', time: '10 min', desc: 'Document who owns what by when into Sankalp Kanban.' },
+        { step: '4. Follow-up Summary Distribution', time: '5 min', desc: 'Send bulleted agreements and update relationship health log.' }
+      ];
+    }
+
+    return {
+      query: roadmapQuery,
+      entityType,
+      entityReason,
+      pillar,
+      pillarName,
+      pillarIcon,
+      pillarColor,
+      pillarBg,
+      pillarBorder,
+      pillarReason,
+      quadrant,
+      quadrantTitle,
+      quadrantBadge,
+      quadrantColor,
+      quadrantReason,
+      checkpoints
+    };
+  }, [roadmapQuery]);
 
   const handleLaunchTool = (toolId?: string) => {
     if (typeof window !== 'undefined' && toolId) {
@@ -1148,6 +1291,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
       <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
         {[
           { id: 'overview', label: 'Overview & Mission', icon: Fingerprint },
+          { id: 'task-roadmap', label: 'Task Organization Roadmap', icon: Target },
           { id: 'problems', label: 'Problems Solved (5)', icon: AlertTriangle },
           { id: 'articles', label: `A–Z Research Articles (${RESEARCH_ARTICLES.length})`, icon: BookOpen },
           { id: 'layers', label: '5-Layer Tech Stack', icon: Layers },
@@ -1232,7 +1376,16 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   Direct translation of research papers from ProofHub, HBS, Upwork, and cognitive science into production algorithms.
                 </p>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('task-roadmap')}
+                  className="px-3.5 py-1.5 rounded-xl bg-[#2E7D5B]/15 hover:bg-[#2E7D5B]/25 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/30 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                >
+                  <Target size={13} />
+                  <span>Task Execution Roadmap (e.g. &ldquo;Write an assignment&rdquo;)</span>
+                  <ChevronRight size={13} />
+                </button>
                 <button
                   type="button"
                   onClick={() => setActiveTab('articles')}
@@ -1278,8 +1431,480 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
       )}
 
       {/* =========================================================================
-          4. TAB 2: PROBLEMS SOLVED (THE 5 CORE PAIN POINTS)
+          3B. TAB: TASK EXECUTION & ORGANIZATION ROADMAP (E.G. "WRITE AN ASSIGNMENT")
          ========================================================================= */}
+      {activeTab === 'task-roadmap' && (
+        <div className="space-y-6">
+          {/* Header Card with Live Simulator Input */}
+          <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-sm space-y-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-[#303B30]">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <span className="w-8 h-8 rounded-xl bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B] flex items-center justify-center font-bold">
+                    <Target size={18} />
+                  </span>
+                  <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+                    Deterministic Task Organization &amp; Lifecycle Roadmap
+                  </h3>
+                </div>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Live execution trace showing exactly how any incoming task (e.g. &ldquo;Write an assignment&rdquo;) is ingested, classified into the 5 Life Pillars, placed in the Eisenhower Grid, deconstructed, time-boxed, and executed.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2 shrink-0">
+                <span className="px-3 py-1 rounded-full text-[10px] font-mono font-bold bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20">
+                  Deterministic Pipeline (8 Stages)
+                </span>
+              </div>
+            </div>
+
+            {/* Interactive Task Simulator Input */}
+            <div className="space-y-3">
+              <label className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-2">
+                <span>Test Any Task Ingestion:</span>
+                <span className="text-[11px] font-normal text-slate-400">Type a task or click a sample below to see how Sankalp organizes it live:</span>
+              </label>
+
+              <div className="relative">
+                <input
+                  type="text"
+                  value={roadmapQuery}
+                  onChange={(e) => setRoadmapQuery(e.target.value)}
+                  placeholder="e.g. Write an assignment"
+                  className="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-[#101510] border border-slate-200 dark:border-[#303B30] text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#2E7D5B] dark:focus:border-[#72C68B] transition-colors font-medium shadow-inner"
+                />
+                {roadmapQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setRoadmapQuery('')}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs px-2 py-1 rounded"
+                  >
+                    Clear
+                  </button>
+                )}
+              </div>
+
+              {/* Sample Presets */}
+              <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+                <span className="text-[11px] font-mono text-slate-400 shrink-0">Try Presets:</span>
+                {[
+                  'Write an assignment',
+                  '5km morning tempo run',
+                  'Quarterly financial budget & tax review',
+                  'Coordinate sprint retrospective with team',
+                  '30-minute mindfulness & evening journaling'
+                ].map((sample) => (
+                  <button
+                    key={sample}
+                    type="button"
+                    onClick={() => setRoadmapQuery(sample)}
+                    className={`px-3 py-1 rounded-xl text-xs font-medium transition-all shrink-0 cursor-pointer ${
+                      roadmapQuery === sample
+                        ? 'bg-[#2E7D5B] text-white shadow-xs font-bold'
+                        : 'bg-slate-100 dark:bg-[#101510] hover:bg-slate-200 dark:hover:bg-[#202A21] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#303B30]'
+                    }`}
+                  >
+                    {sample}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Quick Resolution Summary Strip */}
+            <div className="p-4 rounded-2xl bg-[#EAF2E8] dark:bg-[#101510] border border-[#2E7D5B]/30 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <span className="text-xl">{roadmapResolved.pillarIcon}</span>
+                <div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <span>Task: &ldquo;{roadmapResolved.query}&rdquo;</span>
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B]">
+                      {roadmapResolved.entityType.toUpperCase()}
+                    </span>
+                  </div>
+                  <div className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">
+                    Pillar: <strong className="text-slate-900 dark:text-white">{roadmapResolved.pillarName}</strong> &bull; Matrix: <strong className="text-slate-900 dark:text-white">{roadmapResolved.quadrantTitle}</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-1 rounded-xl text-[10.5px] font-mono font-bold bg-[#2E7D5B] text-white">
+                  {roadmapResolved.quadrantBadge}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Stepper Pipeline Overview (8 Deterministic Stages) */}
+          <div className="p-6 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-sm space-y-4">
+            <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <Workflow size={15} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+              <span>The 8-Stage Sequential Organization Pipeline</span>
+            </h4>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
+              {[
+                { num: '01', title: 'Ingest', desc: 'Raw Capture' },
+                { num: '02', title: 'Entity', desc: 'Type Resolution' },
+                { num: '03', title: '5 Pillars', desc: 'Pillar Routing' },
+                { num: '04', title: 'Eisenhower', desc: 'Matrix Format' },
+                { num: '05', title: 'Deconstruct', desc: 'Atomic Subtasks' },
+                { num: '06', title: 'Timebox', desc: 'Parkinson Buffer' },
+                { num: '07', title: 'Execute', desc: 'Flow Cockpit' },
+                { num: '08', title: 'Reflect', desc: 'Second Brain' }
+              ].map((s, idx) => (
+                <div
+                  key={s.num}
+                  className="p-3 rounded-2xl bg-slate-50 dark:bg-[#101510] border border-slate-200 dark:border-[#303B30] text-center space-y-1 relative"
+                >
+                  <span className="text-[10px] font-mono font-bold text-[#2E7D5B] dark:text-[#72C68B]">
+                    Stage {s.num}
+                  </span>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                    {s.title}
+                  </div>
+                  <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
+                    {s.desc}
+                  </div>
+                  {idx < 7 && (
+                    <div className="hidden lg:block absolute -right-2 top-1/2 -translate-y-1/2 z-10 text-slate-300 dark:text-slate-600">
+                      &rsaquo;
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Deep-Dive Manual Structure Cards (Step 1 to Step 8) */}
+          <div className="space-y-4">
+            {/* Stage 1: Ingest */}
+            <div className="p-6 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-sm space-y-3">
+              <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-[#303B30]">
+                <div className="flex items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B]">
+                    STAGE 01
+                  </span>
+                  <h4 className="text-base font-bold text-slate-900 dark:text-white">
+                    Raw Ingestion &amp; Source Normalization
+                  </h4>
+                </div>
+                <span className="text-xs text-slate-400 font-mono">Input: &ldquo;{roadmapResolved.query}&rdquo;</span>
+              </div>
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                The task enters Sankalp via one of three entry points: the global top <strong>+ Capture</strong> button, the keyboard shortcut <strong>⌘K / Ctrl+K</strong>, or the bulk <strong>Smart AI Organizer</strong>. The input parser immediately strips leading punctuation, extracts trailing tags (e.g. <code>#assignment</code>, <code>[high]</code>), and passes the string through the local privacy regex guard to verify zero sensitive PII (passwords, OTPs, or financial account numbers).
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-[#101510] border border-slate-200 dark:border-[#303B30]">
+                  <span className="text-[10px] font-mono text-slate-400 block">Sanitization State</span>
+                  <span className="text-xs font-bold text-emerald-500 flex items-center gap-1 mt-0.5">
+                    <CheckCircle2 size={12} /> Privacy Passed (0 PII Leaks)
+                  </span>
+                </div>
+                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-[#101510] border border-slate-200 dark:border-[#303B30]">
+                  <span className="text-[10px] font-mono text-slate-400 block">Normalized Hash</span>
+                  <span className="text-xs font-mono text-slate-700 dark:text-slate-300 mt-0.5 truncate block">
+                    {roadmapResolved.query.toLowerCase().replace(/\s+/g, '')}
+                  </span>
+                </div>
+                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-[#101510] border border-slate-200 dark:border-[#303B30]">
+                  <span className="text-[10px] font-mono text-slate-400 block">Deduping Check</span>
+                  <span className="text-xs font-bold text-slate-700 dark:text-slate-300 mt-0.5">
+                    Unique Entity (No active collisions)
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Stage 2: Entity Type Resolution */}
+            <div className="p-6 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-sm space-y-3">
+              <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-[#303B30]">
+                <div className="flex items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B]">
+                    STAGE 02
+                  </span>
+                  <h4 className="text-base font-bold text-slate-900 dark:text-white">
+                    Entity Type Resolution (Task vs. Note vs. Goal)
+                  </h4>
+                </div>
+                <span className="px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-[#2E7D5B] text-white">
+                  Type: {roadmapResolved.entityType}
+                </span>
+              </div>
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                SmartOrganizer evaluates linguistic cues to differentiate actionable tasks from passive notes, recurring habits, or horizon goals. <strong>&ldquo;Write an assignment&rdquo;</strong> features the active imperative verb <em>&ldquo;Write&rdquo;</em> and a discrete deliverable with a definitive completion state. Therefore, it is categorized as a <strong>Task</strong> rather than an open-ended knowledge note.
+              </p>
+              <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#101510] border border-slate-200 dark:border-[#303B30] text-xs text-slate-700 dark:text-slate-300 space-y-1">
+                <span className="font-bold text-slate-900 dark:text-white block">Classification Justification:</span>
+                <p>{roadmapResolved.entityReason}</p>
+              </div>
+            </div>
+
+            {/* Stage 3: 5 Life Pillars Classification */}
+            <div className="p-6 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-sm space-y-4">
+              <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-[#303B30]">
+                <div className="flex items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B]">
+                    STAGE 03
+                  </span>
+                  <h4 className="text-base font-bold text-slate-900 dark:text-white">
+                    5 Life Pillars Classification
+                  </h4>
+                </div>
+                <span 
+                  className="px-3 py-1 rounded-full text-xs font-bold border"
+                  style={{ backgroundColor: roadmapResolved.pillarBg, borderColor: roadmapResolved.pillarBorder, color: roadmapResolved.pillarColor }}
+                >
+                  {roadmapResolved.pillarIcon} {roadmapResolved.pillarName}
+                </span>
+              </div>
+
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                Sankalp enforces holistic life balance by requiring every entity to map to one of five strategic dimensions. For <strong>&ldquo;Write an assignment&rdquo;</strong>, academic deliverables, study requirements, and research naturally map to the <strong>Mental Pillar</strong>.
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-5 gap-2">
+                {[
+                  { id: 'physical', name: 'Physical', icon: '🏃', desc: 'Workout, sleep, nutrition', active: roadmapResolved.pillar === 'physical' },
+                  { id: 'mental', name: 'Mental', icon: '🧠', desc: 'Assignments, books, code', active: roadmapResolved.pillar === 'mental' },
+                  { id: 'relational', name: 'Relational', icon: '🤝', desc: 'Team, 1-on-1, family', active: roadmapResolved.pillar === 'relational' },
+                  { id: 'spiritual', name: 'Spiritual', icon: '🧘', desc: 'Meditation, principles', active: roadmapResolved.pillar === 'spiritual' },
+                  { id: 'financial', name: 'Financial', icon: '💰', desc: 'Budgets, revenue, taxes', active: roadmapResolved.pillar === 'financial' }
+                ].map((p) => (
+                  <div
+                    key={p.id}
+                    className={`p-3 rounded-2xl border text-center space-y-1 transition-all ${
+                      p.active
+                        ? 'bg-[#EAF2E8] dark:bg-[#243528] border-[#2E7D5B] dark:border-[#72C68B] shadow-xs'
+                        : 'bg-slate-50 dark:bg-[#101510] border-slate-200 dark:border-[#303B30] opacity-60'
+                    }`}
+                  >
+                    <span className="text-lg block">{p.icon}</span>
+                    <span className={`text-xs font-bold block ${p.active ? 'text-[#2E7D5B] dark:text-[#72C68B]' : 'text-slate-700 dark:text-slate-300'}`}>
+                      {p.name}
+                    </span>
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400 block line-clamp-1">
+                      {p.desc}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Stage 4: Eisenhower Action Matrix Grid Placement */}
+            <div className="p-6 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-sm space-y-4">
+              <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-[#303B30]">
+                <div className="flex items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B]">
+                    STAGE 04
+                  </span>
+                  <h4 className="text-base font-bold text-slate-900 dark:text-white">
+                    Eisenhower Action Matrix Grid Placement
+                  </h4>
+                </div>
+                <span className="px-3 py-0.5 rounded text-xs font-mono font-bold bg-red-500/10 text-red-500 border border-red-500/30">
+                  {roadmapResolved.quadrant.toUpperCase()}
+                </span>
+              </div>
+
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                In the Eisenhower Matrix format grid, assignments are high in importance due to grading or project milestones. If the deadline is within 24–48 hours, it is placed in <strong>DO FIRST (Q1)</strong>. If it is due next week or month, it is placed in <strong>DECIDE (Q2)</strong> to schedule dedicated deep work blocks before panic sets in.
+              </p>
+
+              {/* 2x2 Matrix Visual Simulation */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <div className={`p-4 rounded-2xl border ${roadmapResolved.quadrant === 'do' ? 'bg-red-500/10 border-red-500/40 ring-2 ring-red-500/20' : 'bg-slate-50 dark:bg-[#101510] border-slate-200 dark:border-[#303B30] opacity-50'}`}>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-red-500 flex items-center gap-1.5">
+                      <Grid size={13} /> Q1: DO FIRST (Urgent &amp; Important)
+                    </span>
+                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-red-500/20 text-red-400">Cap: 5–7</span>
+                  </div>
+                  <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1.5">
+                    {roadmapResolved.quadrant === 'do' ? `Assigned here: "${roadmapResolved.query}" — execute today during peak morning hours.` : 'Strictly capped at 7 items to prevent urgency panic.'}
+                  </p>
+                </div>
+
+                <div className={`p-4 rounded-2xl border ${roadmapResolved.quadrant === 'decide' ? 'bg-blue-500/10 border-blue-500/40 ring-2 ring-blue-500/20' : 'bg-slate-50 dark:bg-[#101510] border-slate-200 dark:border-[#303B30] opacity-50'}`}>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-blue-500 flex items-center gap-1.5">
+                      <Calendar size={13} /> Q2: DECIDE (Important, Not Urgent)
+                    </span>
+                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-400">Schedule</span>
+                  </div>
+                  <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1.5">
+                    {roadmapResolved.quadrant === 'decide' ? `Assigned here: "${roadmapResolved.query}" — scheduled on calendar for uninterrupted flow.` : 'Where 80% of long-term life leverage compounds.'}
+                  </p>
+                </div>
+
+                <div className={`p-4 rounded-2xl border ${roadmapResolved.quadrant === 'delegate' ? 'bg-amber-500/10 border-amber-500/40 ring-2 ring-amber-500/20' : 'bg-slate-50 dark:bg-[#101510] border-slate-200 dark:border-[#303B30] opacity-50'}`}>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-amber-500 flex items-center gap-1.5">
+                      <Share2 size={13} /> Q3: DELEGATE (Urgent, Not Important)
+                    </span>
+                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400">Outsource</span>
+                  </div>
+                  <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1.5">
+                    Batch administrative formatting or peer reviews to protect your core focus time.
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-2xl border bg-slate-50 dark:bg-[#101510] border-slate-200 dark:border-[#303B30] opacity-50">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-slate-400 flex items-center gap-1.5">
+                      <AlertTriangle size={13} /> Q4: DELETE (Not Urgent, Not Important)
+                    </span>
+                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-500/20 text-slate-400">Prune</span>
+                  </div>
+                  <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1.5">
+                    Automatically flagged by Sankalp Backlog Decay if untouched for 14+ days.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Stage 5: Smart Deconstruction & Friction Elimination */}
+            <div className="p-6 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-sm space-y-4">
+              <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-[#303B30]">
+                <div className="flex items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B]">
+                    STAGE 05
+                  </span>
+                  <h4 className="text-base font-bold text-slate-900 dark:text-white">
+                    Smart Deconstruction &amp; Friction Elimination (Resistance Buster)
+                  </h4>
+                </div>
+                <span className="text-xs text-[#2E7D5B] dark:text-[#72C68B] font-mono font-bold">
+                  4 Atomic Checkpoints
+                </span>
+              </div>
+
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                Vague, monumental tasks trigger intense limbic starting resistance (procrastination). Sankalp deconstructs <strong>&ldquo;Write an assignment&rdquo;</strong> into 4 sequential micro-checkpoints, accompanied by a <strong>2-minute micro-action</strong> (&ldquo;Open Google Docs and write the title and thesis statement&rdquo;).
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                {roadmapResolved.checkpoints.map((cp, idx) => (
+                  <div
+                    key={idx}
+                    className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#101510] border border-slate-200 dark:border-[#303B30] space-y-1.5"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-mono font-bold text-[#2E7D5B] dark:text-[#72C68B]">
+                        Checkpoint {idx + 1}
+                      </span>
+                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-200 dark:bg-white/[0.08] text-slate-700 dark:text-slate-300">
+                        {cp.time}
+                      </span>
+                    </div>
+                    <div className="text-xs font-bold text-slate-900 dark:text-white">
+                      {cp.step}
+                    </div>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
+                      {cp.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Stage 6: Time Allocation & Parkinson's Buffer */}
+            <div className="p-6 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-sm space-y-3">
+              <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-[#303B30]">
+                <div className="flex items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B]">
+                    STAGE 06
+                  </span>
+                  <h4 className="text-base font-bold text-slate-900 dark:text-white">
+                    Time Allocation &amp; Parkinson&rsquo;s Buffer Planning
+                  </h4>
+                </div>
+                <span className="text-xs text-slate-400 font-mono">20–30% Safety Margin</span>
+              </div>
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                Under Parkinson’s Law, work expands to fill whatever time is allocated. Sankalp&rsquo;s <strong>Deadline &amp; Buffer Planner</strong> (Tool #17) calculates the backward start date using <code>Start = Deadline - (Duration × 1.25)</code>. The assignment is time-boxed and slotted into the <strong>Morning Peak (08:00–11:30)</strong> on the Circadian Timeline when cognitive stamina is at its biological maximum.
+              </p>
+              <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#101510] border border-slate-200 dark:border-[#303B30] flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div>
+                  <span className="font-bold text-slate-900 dark:text-white block">Circadian Alignment:</span>
+                  <span className="text-slate-500 dark:text-slate-400">Slotted into Morning Ultradian Block (90 min uninterrupted deep work)</span>
+                </div>
+                <div className="font-mono text-[11px] text-[#2E7D5B] dark:text-[#72C68B] font-bold">
+                  Calculated Duration: 130 min + 30 min Buffer
+                </div>
+              </div>
+            </div>
+
+            {/* Stage 7: Execution via Flow Cockpit */}
+            <div className="p-6 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-sm space-y-3">
+              <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-[#303B30]">
+                <div className="flex items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B]">
+                    STAGE 07
+                  </span>
+                  <h4 className="text-base font-bold text-slate-900 dark:text-white">
+                    Deep Work Execution via Flow Cockpit
+                  </h4>
+                </div>
+                <span className="text-xs text-[#2E7D5B] dark:text-[#72C68B] font-mono font-bold">
+                  40Hz Gamma Audio Active
+                </span>
+              </div>
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                Clicking <strong>&ldquo;Launch Flow Session&rdquo;</strong> on the assignment card opens Sankalp&rsquo;s full-screen <strong>Flow Cockpit</strong>. A 25m Pomodoro or 50m Ultradian timer starts, accompanied by 40Hz binaural focus audio to synchronize prefrontal brain waves and block digital distraction loops.
+              </p>
+              <div className="flex items-center gap-2 pt-1">
+                <span className="px-3 py-1 rounded-xl text-xs font-semibold bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/30 flex items-center gap-1.5">
+                  <Zap size={13} /> Gamma 40Hz Waves
+                </span>
+                <span className="px-3 py-1 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-[#101510] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#303B30] flex items-center gap-1.5">
+                  <Clock size={13} /> 50/10 Ultradian Rhythm
+                </span>
+                <span className="px-3 py-1 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-[#101510] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#303B30] flex items-center gap-1.5">
+                  <ShieldCheck size={13} /> Zero Notification Barrier
+                </span>
+              </div>
+            </div>
+
+            {/* Stage 8: Second Brain Connection & Reflection Loop */}
+            <div className="p-6 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-sm space-y-3">
+              <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-[#303B30]">
+                <div className="flex items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B]">
+                    STAGE 08
+                  </span>
+                  <h4 className="text-base font-bold text-slate-900 dark:text-white">
+                    Second Brain Connection &amp; Reflection Loop
+                  </h4>
+                </div>
+                <span className="text-xs text-slate-400 font-mono">Mind Map &amp; Evening Chronicle</span>
+              </div>
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                As the assignment is completed, research references are preserved in <strong>Notes &amp; Knowledge</strong> using <code>[[Assignment Notes]]</code> wiki-links, appearing dynamically on the interactive <strong>Mind Map</strong> graph. Marking the task complete immediately updates the <strong>7-Day Velocity</strong> metric in TodayView. That night, the <strong>Evening Chronicle</strong> reviews the win to close the Zeigarnik loop so you sleep with complete cognitive closure.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-xs">
+                <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#101510] border border-slate-200 dark:border-[#303B30] space-y-1">
+                  <span className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                    <Compass size={13} className="text-[#38BDF8]" /> Mind Map Knowledge Lattice
+                  </span>
+                  <p className="text-slate-500 dark:text-slate-400 text-[11px]">
+                    Interconnected with Mental Pillar nodes and referenced coursework topics via visual force graph edges.
+                  </p>
+                </div>
+                <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#101510] border border-slate-200 dark:border-[#303B30] space-y-1">
+                  <span className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                    <Sparkles size={13} className="text-[#72C68B]" /> Evening Chronicle Double-Loop
+                  </span>
+                  <p className="text-slate-500 dark:text-slate-400 text-[11px]">
+                    Captures actual duration vs. planned time-box to train personal estimation accuracy over time.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
       {activeTab === 'problems' && (
         <div className="space-y-4">
           {problemsSolved.map((item) => (

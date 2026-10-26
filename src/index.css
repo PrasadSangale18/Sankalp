@@ -93,12 +93,12 @@
 
   /* Surfaces - Nature Green Light Theme */
   --bg-base: #F7F9F6;
-  --bg-sidebar: #FFFFFF;
+  --bg-sidebar: #F2F6F0;
   --bg-surface: #FFFFFF;
   --bg-surface-elevated: #EAF2E8;
-  --bg-surface-hover: #DCE5D8;
-  --bg-surface-active: #C8D8C3;
-  --bg-overlay: rgba(32, 40, 32, 0.4);
+  --bg-surface-hover: #E4EFE2;
+  --bg-surface-active: #D8E7D5;
+  --bg-overlay: rgba(32, 40, 32, 0.45);
 
   /* Borders */
   --border-subtle: #EDF2EC;
@@ -109,8 +109,8 @@
   /* Text Colors */
   --text-primary: #202820;
   --text-secondary: #667166;
-  --text-tertiary: #8A9789;
-  --text-muted: #A5B0A3;
+  --text-tertiary: #7D8E7C;
+  --text-muted: #96A695;
 
   /* Primary Action and Accents */
   --accent-primary: #2E7D5B;
@@ -140,10 +140,10 @@
   --hl-coral-text: #be123c;
 
   /* Shadows matching clean elevated card */
-  --shadow-sm: 0 1px 3px rgba(32, 40, 32, 0.04), 0 1px 2px rgba(32, 40, 32, 0.02);
-  --shadow-md: 0 4px 20px rgba(32, 40, 32, 0.06), 0 1px 3px rgba(32, 40, 32, 0.03);
-  --shadow-lg: 0 12px 32px rgba(32, 40, 32, 0.08), 0 4px 8px rgba(32, 40, 32, 0.04);
-  --shadow-modal: 0 24px 60px rgba(32, 40, 32, 0.12), 0 0 0 1px rgba(32, 40, 32, 0.06);
+  --shadow-sm: 0 1px 3px rgba(46, 125, 91, 0.05), 0 1px 2px rgba(32, 40, 32, 0.03);
+  --shadow-md: 0 4px 20px rgba(46, 125, 91, 0.07), 0 1px 4px rgba(32, 40, 32, 0.04);
+  --shadow-lg: 0 12px 32px rgba(46, 125, 91, 0.09), 0 4px 10px rgba(32, 40, 32, 0.05);
+  --shadow-modal: 0 24px 60px rgba(46, 125, 91, 0.12), 0 0 0 1px rgba(225, 232, 223, 0.8);
 
   /* Grid Line */
   --grid-line: rgba(32, 40, 32, 0.035);
@@ -678,8 +678,8 @@ button:active {
   position: relative;
   overflow: hidden;
   box-shadow: 
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.25),
-    0 10px 30px -6px rgba(16, 19, 24, 0.05);
+    0 4px 20px -2px rgba(46, 125, 91, 0.05),
+    0 1px 3px 0 rgba(32, 40, 32, 0.03);
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -710,9 +710,9 @@ button:active {
   padding: 1px;
   background: linear-gradient(
     135deg, 
-    rgba(255, 255, 255, 0.35) 0%, 
-    rgba(255, 255, 255, 0.05) 50%, 
-    rgba(255, 255, 255, 0) 100%
+    rgba(46, 125, 91, 0.22) 0%, 
+    rgba(163, 184, 155, 0.15) 50%, 
+    rgba(225, 232, 223, 0.6) 100%
   );
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
@@ -735,5 +735,34 @@ button:active {
 .bullnose-pill {
   border-radius: 9999px;
 }
+
+/* Nature-Green Light Mode Contrast & Token Enforcers */
+[data-theme="light"] .border-slate-200,
+.light .border-slate-200 {
+  border-color: #E1E8DF !important;
+}
+
+[data-theme="light"] .border-slate-100,
+.light .border-slate-100 {
+  border-color: #EDF2EC !important;
+}
+
+[data-theme="light"] .bg-slate-50,
+.light .bg-slate-50 {
+  background-color: #F7F9F6 !important;
+}
+
+[data-theme="light"] .text-slate-900,
+.light .text-slate-900 {
+  color: #202820 !important;
+}
+
+[data-theme="light"] .text-slate-600,
+[data-theme="light"] .text-slate-500,
+.light .text-slate-600,
+.light .text-slate-500 {
+  color: #667166 !important;
+}
+
 
 
