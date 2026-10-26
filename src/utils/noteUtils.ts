@@ -8,7 +8,7 @@ export function calculateWordCount(text: string = ''): number {
   // Strip markdown formatting symbols for accurate word count
   const cleanText = text
     .replace(/\[\[(.*?)\]\]/g, '$1')
-    .replace(/[#*`_~>()[\]\-]/g, ' ')
+    .replace(/[#*`_~>()[\]-]/g, ' ')
     .trim();
   const words = cleanText.split(/\s+/).filter(w => w.length > 0);
   return words.length;
