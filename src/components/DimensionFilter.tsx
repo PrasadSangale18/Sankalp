@@ -22,7 +22,7 @@ export const DimensionFilter: React.FC<DimensionFilterProps> = ({
   return (
     <div className="flex items-center overflow-x-auto py-1.5 px-0.5 [scrollbar-width:none]">
       {/* Cirrus Segmented Pill Capsule */}
-      <div className="inline-flex items-center p-1 rounded-full bg-white/95 dark:bg-[#161B22]/95 backdrop-blur-md border border-slate-200/90 dark:border-white/[0.08] shadow-[0_2px_12px_rgba(0,0,0,0.04)] gap-1 shrink-0">
+      <div className="inline-flex items-center p-1 rounded-full bg-white dark:bg-[#181F19] backdrop-blur-md border border-[#E1E8DF] dark:border-[#303B30] shadow-[0_2px_12px_rgba(46,125,91,0.06)] gap-1 shrink-0">
         {dimensions.map(dim => {
           const Icon = dim.icon;
           const isActive = activeDimension === dim.id;
@@ -33,8 +33,8 @@ export const DimensionFilter: React.FC<DimensionFilterProps> = ({
               onClick={() => onSelectDimension(dim.id)}
               className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
                 isActive
-                  ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white font-bold shadow-xs scale-[1.02]'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/80 dark:hover:bg-white/[0.06] font-medium'
+                  ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white font-bold shadow-sm shadow-[#2E7D5B]/30 scale-[1.02]'
+                  : 'text-[#667166] dark:text-[#A5B0A3] hover:text-[#202820] dark:hover:text-white hover:bg-[#EAF2E8] dark:hover:bg-[#202A21] font-semibold'
               }`}
             >
               <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-white' : dim.color}`} strokeWidth={isActive ? 2.2 : 1.8} />

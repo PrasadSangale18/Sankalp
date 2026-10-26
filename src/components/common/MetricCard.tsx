@@ -61,11 +61,14 @@ export const MetricCard: React.FC<MetricCardProps> = ({
   return (
     <Component
       onClick={onClick}
-      className={`group relative flex flex-col justify-between p-5 sm:p-6 arch-alcove cove-lighting rounded-[26px] sm:rounded-[30px] text-left transition-all duration-300 outline-none overflow-hidden bg-white dark:bg-[#181F19] border border-slate-200/80 dark:border-[#303B30] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.25)] hover:shadow-[0_14px_40px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_14px_40px_rgba(0,0,0,0.4)] hover:-translate-y-0.5 cursor-pointer ${className}`}
+      className={`group relative flex flex-col justify-between p-5 sm:p-6 arch-alcove cove-lighting rounded-[26px] sm:rounded-[30px] text-left transition-all duration-300 outline-none overflow-hidden bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-[0_4px_20px_rgba(46,125,91,0.05)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.25)] hover:shadow-[0_12px_36px_rgba(46,125,91,0.12)] dark:hover:shadow-[0_14px_40px_rgba(0,0,0,0.4)] hover:border-[#A3B89B] dark:hover:border-[#39845A] hover:-translate-y-0.5 cursor-pointer ${className}`}
       style={style}
     >
+      {/* Ambient Radial Color Glow */}
+      <div className={`absolute -top-10 -right-10 w-36 h-36 rounded-full pointer-events-none blur-2xl opacity-75 dark:opacity-30 transition-opacity ${colors.glow}`} />
+
       {/* Top Specular Micro-Highlight Line */}
-      <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-slate-200 dark:via-white/10 to-transparent pointer-events-none" />
+      <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#2E7D5B]/20 dark:via-white/10 to-transparent pointer-events-none" />
 
       {/* Header with Title and Icon */}
       <div className="relative z-10 flex items-start justify-between gap-2 mb-2">
@@ -75,20 +78,20 @@ export const MetricCard: React.FC<MetricCardProps> = ({
           >
             <Icon size={14} strokeWidth={2.2} />
           </div>
-          <span className="text-xs font-bold text-slate-500 dark:text-slate-400 tracking-tight">
+          <span className="text-xs font-bold text-[#667166] dark:text-[#A5B0A3] tracking-tight uppercase font-mono">
             {title}
           </span>
         </div>
       </div>
       {subtitle && (
-        <p className="relative z-10 text-[10px] font-medium text-slate-500 dark:text-slate-400 leading-snug line-clamp-2">
+        <p className="relative z-10 text-[10px] font-medium text-[#667166] dark:text-[#A5B0A3] leading-snug line-clamp-2">
           {subtitle}
         </p>
       )}
 
       {/* Main Big Bold Stat */}
       <div className="relative z-10 mt-1">
-        <div className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white leading-none tabular-nums font-sans">
+        <div className="text-3xl sm:text-4xl font-black tracking-tight text-[#202820] dark:text-white leading-none tabular-nums font-sans">
           {loading ? '...' : value}
         </div>
       </div>
@@ -98,10 +101,10 @@ export const MetricCard: React.FC<MetricCardProps> = ({
         {trend ? (
           <div 
             className={`inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full border tabular-nums transition-all ${
-              isUp ? 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400 border-emerald-200/80 dark:border-emerald-800/60' :
+              isUp ? 'bg-[#EAF2E8] text-[#2E7D5B] dark:bg-emerald-950/40 dark:text-emerald-400 border-[#A3B89B]/50 dark:border-emerald-800/60' :
               isDown ? 'bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-400 border-rose-200/80 dark:border-rose-800/60' :
               trendLabel === 'alert' ? 'bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-400 border-rose-200/80 dark:border-rose-800/60' :
-              'bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/[0.08]'
+              'bg-[#F7F9F6] dark:bg-white/[0.06] text-[#667166] dark:text-slate-300 border-[#E1E8DF] dark:border-white/[0.08]'
             }`}
           >
             {isUp && <TrendingUp size={11} strokeWidth={2.5} />}
