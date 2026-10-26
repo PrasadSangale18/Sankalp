@@ -161,9 +161,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
     >
       <div className="flex flex-col gap-4 w-full">
         {/* Executive Hero Greeting Banner — Architectural Curved Alcove */}
-        <div className="relative overflow-hidden arch-alcove cove-lighting p-5 sm:p-6 md:p-7 bg-gradient-to-br from-[#FFFFFF] via-[#F8FAF7] to-[#EAF2E8] dark:from-[#181F19] dark:to-[#181F19] backdrop-blur-md border border-[#E1E8DF] dark:border-[#303B30] flex flex-col md:flex-row md:items-center justify-between gap-5 group shadow-[0_4px_24px_rgba(46,125,91,0.06)]">
+        <div className="relative overflow-hidden arch-alcove p-5 sm:p-6 md:p-7 bg-white dark:bg-[#181F19] backdrop-blur-md border border-[#E1E8DF] dark:border-[#303B30] flex flex-col md:flex-row md:items-center justify-between gap-5 group shadow-[0_4px_24px_rgba(46,125,91,0.06)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.35)]">
           {/* Subtle Ambient Recessed Light Aura mimicking cove illumination */}
-          <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-[#2E7D5B]/20 via-[#4CAF50]/10 to-transparent rounded-full blur-3xl pointer-events-none -mr-16 -mt-16" />
+          <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-[#2E7D5B]/15 via-[#4CAF50]/5 to-transparent rounded-full blur-3xl pointer-events-none -mr-16 -mt-16" />
 
           <div className="relative z-10">
             <Badge variant="sage" className="mb-2.5 inline-flex items-center gap-2 px-3 py-1 text-xs font-bold shadow-2xs">
@@ -241,9 +241,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
  
         {/* Highest-Leverage Priority Task (Brian Tracy's MIT) - Architectural Spotlight Alcove */}
         {morningFrog && (
-          <div className="relative overflow-hidden arch-alcove cove-lighting p-5 sm:p-6 rounded-[28px] sm:rounded-[34px] bg-gradient-to-r from-[#FFFFFF] via-[#F8FAF7] to-[#EAF2E8] dark:bg-[#181F19]/95 border-2 border-[#2E7D5B]/30 dark:border-white/[0.08] shadow-[0_6px_24px_rgba(46,125,91,0.06)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.25)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
+          <div className="relative overflow-hidden arch-alcove p-5 sm:p-6 rounded-[28px] sm:rounded-[34px] bg-white dark:bg-[#181F19] border border-[#2E7D5B]/30 dark:border-[#303B30] shadow-[0_4px_20px_rgba(46,125,91,0.06)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.35)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
             {/* Top Specular Micro-Highlight Line */}
-            <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#2E7D5B]/30 dark:via-white/10 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#2E7D5B]/30 dark:via-[#72C68B]/20 to-transparent pointer-events-none" />
 
             <div className="relative z-10 flex items-center gap-3.5 min-w-0">
               <div className="relative w-11 h-11 rounded-full bg-[#EAF2E8] dark:bg-[#243528] text-[#2E7D5B] dark:text-[#4CAF50] border border-[#A3B89B]/50 dark:border-[#39845A]/40 flex items-center justify-center shrink-0 shadow-xs">

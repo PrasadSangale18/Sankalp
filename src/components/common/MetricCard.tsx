@@ -61,7 +61,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
   return (
     <Component
       onClick={onClick}
-      className={`group relative flex flex-col justify-between p-5 sm:p-6 arch-alcove cove-lighting rounded-[26px] sm:rounded-[30px] text-left transition-all duration-300 outline-none overflow-hidden bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-[0_4px_20px_rgba(46,125,91,0.05)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.25)] hover:shadow-[0_12px_36px_rgba(46,125,91,0.12)] dark:hover:shadow-[0_14px_40px_rgba(0,0,0,0.4)] hover:border-[#A3B89B] dark:hover:border-[#39845A] hover:-translate-y-0.5 cursor-pointer ${className}`}
+      className={`group relative flex flex-col justify-between p-5 sm:p-6 arch-alcove rounded-[26px] sm:rounded-[30px] text-left transition-all duration-300 outline-none overflow-hidden bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-[0_4px_20px_rgba(46,125,91,0.05)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.25)] hover:shadow-[0_12px_36px_rgba(46,125,91,0.12)] dark:hover:shadow-[0_14px_40px_rgba(0,0,0,0.4)] hover:border-[#A3B89B] dark:hover:border-[#39845A] hover:-translate-y-0.5 cursor-pointer ${className}`}
       style={style}
     >
       {/* Ambient Radial Color Glow */}
