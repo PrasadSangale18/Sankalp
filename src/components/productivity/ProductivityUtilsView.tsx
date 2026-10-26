@@ -51,6 +51,7 @@ import { SignaturePadUtil } from './utils/SignaturePadUtil';
 import { StickyNotesUtil } from './utils/StickyNotesUtil';
 import { TimeTrackerUtil } from './utils/TimeTrackerUtil';
 import { TodoListUtil } from './utils/TodoListUtil';
+import { CogniGuideUtil } from './utils/CogniGuideUtil';
 
 export type { UtilityCategory, UtilityId, ProductivityMethod } from './productivityMethodsData';
 import { CATEGORIES, PRODUCTIVITY_METHODS } from './productivityMethodsData';
@@ -229,6 +230,15 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     icon: PenTool,
     component: SignaturePadUtil,
     keywords: ['signature', 'drawing', 'canvas', 'png', 'contracts', 'transparent']
+  },
+  {
+    id: 'cogniguide-maker',
+    name: 'CogniGuide AI Studio',
+    category: 'More Tools',
+    description: 'Turn notes, documents, and syllabus into interactive mind maps, active recall flashcards, and practice quizzes with spaced repetition.',
+    icon: Sparkles,
+    component: CogniGuideUtil,
+    keywords: ['cogniguide', 'mindmap', 'flashcards', 'quiz', 'active recall', 'spaced repetition', 'anki', 'study', 'concept map', 'ai']
   }
 ];
 

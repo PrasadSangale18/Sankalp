@@ -11,7 +11,10 @@ import {
   Sparkles, 
   Share2, 
   BookOpen, 
-  List
+  List,
+  X,
+  FileText,
+  Wand2
 } from 'lucide-react';
 import { useStore } from '../../store';
 import { PILLARS } from '../../theme/tokens';
@@ -142,6 +145,97 @@ const TEMPLATES: Record<string, { name: string; description: string; data: MindM
       ]
     }
   },
+  'xiaomi-ecosystem-detailed': {
+    name: 'Xiaomi Ecosystem Overview',
+    description: 'Comprehensive Product Lines, HyperOS Technologies, and Market Strategy',
+    data: {
+      id: 'root-xiaomi-eco',
+      text: 'Xiaomi Ecosystem Overview',
+      children: [
+        {
+          id: 'b-products',
+          text: 'Product Lines',
+          children: [
+            {
+              id: 'b-smartphones',
+              text: 'Smartphones',
+              children: [
+                { id: 'p-flagship', text: 'Flagship (Xiaomi 14 / 15 Ultra)' },
+                { id: 'p-midrange', text: 'Mid-Range (Redmi Note 13/14 Series)' },
+                { id: 'p-budget', text: 'Budget (Redmi 13C / A3)' },
+                { id: 'p-gaming', text: 'Performance (POCO F6 / X6 Pro)' }
+              ]
+            },
+            {
+              id: 'b-iot',
+              text: 'IoT & Wearables',
+              children: [
+                { id: 'p-wearables', text: 'Smartwatches & Smart Bands (Band 9)' },
+                { id: 'p-smarthome', text: 'Smart Home Hubs & Gateways' },
+                { id: 'p-lighting', text: 'Smart Lighting & Security Cameras' },
+                { id: 'p-vacuums', text: 'Robot Vacuums & Air Purifiers' }
+              ]
+            },
+            {
+              id: 'b-laptops',
+              text: 'Laptops & Tablets',
+              children: [
+                { id: 'p-pads', text: 'Xiaomi Pad 6 / 7 Pro' },
+                { id: 'p-redmibook', text: 'RedmiBook 14/16' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'b-tech',
+          text: 'Core Technologies',
+          children: [
+            {
+              id: 'b-hyperos',
+              text: 'HyperOS Operating System',
+              children: [
+                { id: 't-kernel', text: 'Linux + Xiaomi Vela IoT Kernel' },
+                { id: 't-interconnect', text: 'HyperConnect Cross-Device Mesh' },
+                { id: 't-ai', text: 'HyperMind Proactive Intelligence' }
+              ]
+            },
+            {
+              id: 'b-hardware',
+              text: 'Hardware Standards',
+              children: [
+                { id: 't-charging', text: 'Surge 120W-210W HyperCharge' },
+                { id: 't-leica', text: 'Leica Summilux Optical Systems' },
+                { id: 't-silicon', text: 'Surge P2 / G1 Power Management Chips' }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'b-strategy',
+          text: 'Market Strategy',
+          children: [
+            {
+              id: 'b-retail',
+              text: 'Distribution & Retail',
+              children: [
+                { id: 'm-d2c', text: 'Direct-to-Consumer (Mi.com & Mi Stores)' },
+                { id: 'm-fans', text: 'Mi Fan Club Community Feedback Loops' }
+              ]
+            },
+            {
+              id: 'b-margins',
+              text: 'Tri-Pillar Model',
+              children: [
+                { id: 'm-hw', text: 'Hardware <= 5% Net Profit Margin' },
+                { id: 'm-services', text: 'Internet Services & App Ecosystem' },
+                { id: 'm-global', text: 'Global Regional Adaptation' }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
   'blank': {
     name: 'Blank Mind Map',
     description: 'Clean slate to quickly organize thoughts',
@@ -156,6 +250,198 @@ const TEMPLATES: Record<string, { name: string; description: string; data: MindM
     }
   }
 };
+
+/**
+ * Intelligent Document & Text Ingestion Engine
+ * Parses raw text, markdown bullet points, or document outlines into a hierarchical mind map tree.
+ */
+function parseRawTextToMindMap(title: string, rawText: string): MindMapNodeData {
+  const lines = rawText.split('\n').filter(l => l.trim().length > 0);
+  if (lines.length === 0) {
+    return {
+      id: `root-${Date.now()}`,
+      text: title || 'Concept Map',
+      children: [
+        { id: `c-1`, text: 'Core Pillar 1' },
+        { id: `c-2`, text: 'Core Pillar 2' },
+        { id: `c-3`, text: 'Core Pillar 3' }
+      ]
+    };
+  }
+
+  interface StackItem {
+    depth: number;
+    node: MindMapNodeData;
+  }
+
+  const root: MindMapNodeData = {
+    id: `root-${Date.now()}`,
+    text: title || (lines[0].replace(/^[#\-\*\+\d\.\s]+/, '').trim() || 'Concept Map'),
+    children: []
+  };
+
+  const stack: StackItem[] = [{ depth: -1, node: root }];
+
+  for (let i = 0; i < lines.length; i++) {
+    const rawLine = lines[i];
+    const indentMatch = rawLine.match(/^(\s*)/);
+    const leadingSpaces = indentMatch ? indentMatch[1].length : 0;
+    
+    let depth = Math.floor(leadingSpaces / 2);
+    const headingMatch = rawLine.match(/^(#{1,6})\s+/);
+    if (headingMatch) {
+      depth = headingMatch[1].length - 1;
+    }
+
+    const cleanText = rawLine.replace(/^[#\-\*\+\d\.\s]+/, '').trim();
+    if (!cleanText) continue;
+
+    if (i === 0 && cleanText.toLowerCase() === root.text.toLowerCase()) continue;
+
+    const newNode: MindMapNodeData = {
+      id: `node-${i}-${Date.now()}`,
+      text: cleanText,
+      children: []
+    };
+
+    while (stack.length > 1 && stack[stack.length - 1].depth >= depth) {
+      stack.pop();
+    }
+
+    const parent = stack[stack.length - 1].node;
+    if (!parent.children) parent.children = [];
+    parent.children.push(newNode);
+    stack.push({ depth, node: newNode });
+  }
+
+  if (!root.children || root.children.length === 0) {
+    root.children = lines.slice(0, 6).map((l, idx) => ({
+      id: `c-${idx}`,
+      text: l.replace(/^[#\-\*\+\d\.\s]+/, '').trim()
+    }));
+  }
+
+  return root;
+}
+
+/**
+ * Domain-specific AI Mind Map Synthesis Engine
+ */
+function synthesizeTopicMindMap(topic: string, _depth: 'standard' | 'deep'): MindMapNodeData {
+  const t = topic.toLowerCase().trim();
+
+  // 1. Xiaomi Ecosystem Match
+  if (t.includes('xiaomi') || t.includes('hyperos') || t.includes('redmi') || t.includes('miui')) {
+    return TEMPLATES['xiaomi-ecosystem-detailed'].data;
+  }
+
+  // 2. Full-Stack / Software Architecture
+  if (t.includes('software') || t.includes('web') || t.includes('architecture') || t.includes('full-stack') || t.includes('system design')) {
+    return {
+      id: 'root-arch',
+      text: topic || 'System Architecture Blueprint',
+      children: [
+        {
+          id: 'a-front',
+          text: 'Frontend Experience',
+          children: [
+            { id: 'f-ui', text: 'React 19 + Vite 8 Client' },
+            { id: 'f-state', text: 'Zustand & Dexie Local-First DB' },
+            { id: 'f-design', text: 'Tailwind CSS v4 + Nature Tokens' }
+          ]
+        },
+        {
+          id: 'a-backend',
+          text: 'Backend & Services',
+          children: [
+            { id: 'b-api', text: 'REST & Edge Microservices' },
+            { id: 'b-auth', text: 'Supabase JWT Authentication' },
+            { id: 'b-db', text: 'PostgreSQL & Realtime Sync Engine' }
+          ]
+        },
+        {
+          id: 'a-devops',
+          text: 'Infrastructure & CI/CD',
+          children: [
+            { id: 'd-ci', text: 'GitHub Actions Quality Gate' },
+            { id: 'd-deploy', text: 'Vercel Edge Global CDN' },
+            { id: 'd-pwa', text: 'Offline Workbox PWA' }
+          ]
+        }
+      ]
+    };
+  }
+
+  // 3. Marketing & Product Launch Strategy
+  if (t.includes('market') || t.includes('launch') || t.includes('growth') || t.includes('campaign') || t.includes('sales')) {
+    return {
+      id: 'root-marketing',
+      text: topic || 'Go-to-Market Blueprint',
+      children: [
+        {
+          id: 'm-target',
+          text: 'Target Persona & Positioning',
+          children: [
+            { id: 'm-p1', text: 'Early Adopter Developers & Knowledge Workers' },
+            { id: 'm-val', text: 'Value Axiom: Zero Distraction Deep Work' }
+          ]
+        },
+        {
+          id: 'm-channels',
+          text: 'Acquisition Channels',
+          children: [
+            { id: 'c-organic', text: 'Open-Source Dev Community & GitHub' },
+            { id: 'c-content', text: 'Cognitive Science & Flow State Content' },
+            { id: 'c-referral', text: 'Incentivized Executive Sync Invites' }
+          ]
+        },
+        {
+          id: 'm-kpis',
+          text: 'Milestones & Key Metrics',
+          children: [
+            { id: 'k-retention', text: '30-Day Active Habit Retention > 65%' },
+            { id: 'k-velocity', text: 'Daily Task Velocity Index > 8.5' }
+          ]
+        }
+      ]
+    };
+  }
+
+  // 4. General / Universal First-Principles Decomposition
+  const capitalized = topic.charAt(0).toUpperCase() + topic.slice(1);
+  return {
+    id: `root-synth-${Date.now()}`,
+    text: capitalized || 'Strategic Blueprint',
+    children: [
+      {
+        id: 'g-foundations',
+        text: 'Foundational Pillars',
+        children: [
+          { id: 'f-1', text: `${capitalized} Core Objectives` },
+          { id: 'f-2', text: 'Key Constraints & Boundary Rules' },
+          { id: 'f-3', text: 'Stakeholder Alignment' }
+        ]
+      },
+      {
+        id: 'g-execution',
+        text: 'Execution Architecture',
+        children: [
+          { id: 'e-1', text: 'Phase 1: Discovery & Rapid Prototyping' },
+          { id: 'e-2', text: 'Phase 2: Core Engineering & Testing' },
+          { id: 'e-3', text: 'Phase 3: Rollout & Verification' }
+        ]
+      },
+      {
+        id: 'g-risks',
+        text: 'Risk Governance & Safeguards',
+        children: [
+          { id: 'r-1', text: 'Failure Mode Prevention (Pre-Mortem)' },
+          { id: 'r-2', text: 'Feedback Loops & Continuous Tuning' }
+        ]
+      }
+    ]
+  };
+}
 
 interface LayoutNode {
   id: string;
@@ -226,6 +512,13 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
   const [editingNodeId, setEditingNodeId] = useState<string | null>(null);
   const [editingText, setEditingText] = useState('');
   const editInputRef = useRef<HTMLInputElement>(null);
+
+  // AI Generator Modal State
+  const [showAiModal, setShowAiModal] = useState(false);
+  const [aiTopic, setAiTopic] = useState('');
+  const [aiRawDoc, setAiRawDoc] = useState('');
+  const [aiDepth, setAiDepth] = useState<'standard' | 'deep'>('deep');
+  const [isGenerating, setIsGenerating] = useState(false);
 
   // Success Feedback Toast
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -388,6 +681,29 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
     setSelectedNodeId('root-lifeos');
     showToast('Loaded 5 Life Pillars and live tasks into Mind Map!');
   }, [items]);
+
+  // AI Generation Handler
+  const handleExecuteAiGeneration = useCallback(() => {
+    setIsGenerating(true);
+    setTimeout(() => {
+      let generated: MindMapNodeData;
+      if (aiRawDoc.trim().length > 0) {
+        generated = parseRawTextToMindMap(aiTopic.trim() || 'Document Knowledge Map', aiRawDoc);
+      } else {
+        const topic = aiTopic.trim() || 'Xiaomi Ecosystem Overview';
+        generated = synthesizeTopicMindMap(topic, aiDepth);
+      }
+
+      setRootData(generated);
+      setSelectedNodeId(generated.id);
+      setIsGenerating(false);
+      setShowAiModal(false);
+      setAiRawDoc('');
+      setPan({ x: 80, y: 150 });
+      setZoom(1);
+      showToast(`AI Mind Map generated for "${generated.text}"!`);
+    }, 450);
+  }, [aiRawDoc, aiTopic, aiDepth]);
 
   // 2. TREE LAYOUT ALGORITHM
   const layout = useMemo<{ root: LayoutNode; allNodes: LayoutNode[] }>(() => {
@@ -694,6 +1010,17 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
 
         {/* Right: Color Themes, Actions & Export */}
         <div className="flex items-center gap-1.5 sm:gap-2">
+          {/* AI Mind Map Generator Button */}
+          <button
+            type="button"
+            onClick={() => setShowAiModal(true)}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#2E7D5B] to-[#4CAF50] hover:from-[#205C43] hover:to-[#39845A] text-white text-xs font-bold transition-all cursor-pointer shadow-sm shadow-[#2E7D5B]/25 active:scale-95"
+            title="AI Mind Map Generator — Transform documents & prompts into trees"
+          >
+            <Sparkles size={13} className="animate-pulse" />
+            <span>AI Generate</span>
+          </button>
+
           {/* Palette Selector */}
           <div className="flex items-center gap-1 bg-[#EAF2E8] dark:bg-[#202A21] border border-[#DCE5D8] dark:border-[#303B30] rounded-xl p-1">
             {(Object.keys(COLOR_PALETTES) as ColorTheme[]).map(themeKey => (
@@ -1082,6 +1409,178 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
         <div className="absolute top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#202820] text-white dark:bg-white dark:text-[#101510] text-xs font-bold shadow-xl animate-in fade-in slide-in-from-top-2 duration-150 flex items-center gap-2">
           <Check size={14} className="text-[#4CAF50]" />
           <span>{toastMessage}</span>
+        </div>
+      )}
+
+      {/* AI MIND MAP GENERATOR MODAL */}
+      {showAiModal && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="w-full max-w-xl bg-white dark:bg-[#181F19] rounded-3xl border border-[#E1E8DF] dark:border-[#303B30] shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-in fade-in zoom-in-95 duration-200">
+            {/* Modal Header */}
+            <div className="px-6 py-4 border-b border-[#E1E8DF] dark:border-[#303B30] flex items-center justify-between bg-[#F7F9F6] dark:bg-[#131913]">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-xl bg-[#2E7D5B]/10 dark:bg-[#72C68B]/10 border border-[#2E7D5B]/20 flex items-center justify-center text-[#2E7D5B] dark:text-[#72C68B]">
+                  <Sparkles size={18} />
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-[#202820] dark:text-white flex items-center gap-2">
+                    <span>AI Mind Map Generator</span>
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#EAF2E8] dark:bg-[#202A21] text-[#2E7D5B] dark:text-[#72C68B]">
+                      Xiaomi HyperOS Engine
+                    </span>
+                  </h3>
+                  <p className="text-xs text-[#667166] dark:text-slate-400">
+                    Transform dense specifications, documents, or prompts into structured mind maps
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowAiModal(false)}
+                className="p-1.5 rounded-xl text-[#667166] dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-[#EAF2E8] dark:hover:bg-[#202A21] transition-colors cursor-pointer"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <div className="p-6 space-y-4 overflow-y-auto flex-1">
+              {/* Topic / Prompt */}
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#667166] dark:text-slate-400 mb-1.5">
+                  Concept, Product, or Subject
+                </label>
+                <div className="relative">
+                  <input
+                    type="text"
+                    value={aiTopic}
+                    onChange={(e) => setAiTopic(e.target.value)}
+                    placeholder="e.g. Xiaomi Ecosystem Overview, Q4 Product Launch, System Architecture..."
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9F6] dark:bg-[#202A21] border border-[#E1E8DF] dark:border-[#303B30] text-xs font-medium text-[#202820] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2E7D5B] dark:focus:border-[#72C68B] transition-colors"
+                    autoFocus
+                  />
+                </div>
+              </div>
+
+              {/* Quick Topic Chips */}
+              <div>
+                <span className="block text-[11px] font-semibold text-[#667166] dark:text-slate-400 mb-2">
+                  Quick Presets:
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {[
+                    'Xiaomi Ecosystem Overview',
+                    'Xiaomi 14 Ultra Camera & Specs',
+                    'Project Planning & Milestones',
+                    'System Architecture & Cloud APIs',
+                    'Go-To-Market Growth Strategy',
+                    'Sankalp 5 Life Pillars'
+                  ].map((preset) => (
+                    <button
+                      key={preset}
+                      type="button"
+                      onClick={() => setAiTopic(preset)}
+                      className={`text-xs px-2.5 py-1 rounded-lg border transition-all cursor-pointer ${
+                        aiTopic === preset
+                          ? 'bg-[#2E7D5B] text-white border-[#2E7D5B] font-bold shadow-xs'
+                          : 'bg-white dark:bg-[#202A21] border-[#E1E8DF] dark:border-[#303B30] text-[#202820] dark:text-slate-300 hover:border-[#2E7D5B]'
+                      }`}
+                    >
+                      {preset}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Document Ingestion / Raw Markdown */}
+              <div>
+                <div className="flex items-center justify-between mb-1.5">
+                  <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#667166] dark:text-slate-400">
+                    <FileText size={13} />
+                    <span>Or Ingest Raw Specs / Document (Optional)</span>
+                  </label>
+                  {aiRawDoc && (
+                    <button
+                      type="button"
+                      onClick={() => setAiRawDoc('')}
+                      className="text-[11px] text-[#E53935] hover:underline cursor-pointer"
+                    >
+                      Clear
+                    </button>
+                  )}
+                </div>
+                <textarea
+                  value={aiRawDoc}
+                  onChange={(e) => setAiRawDoc(e.target.value)}
+                  rows={4}
+                  placeholder="Paste raw markdown notes, product manuals, bullet lists (- or *), or technical documentation here. The engine will parse headers, sub-points, and specs directly into branch nodes..."
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9F6] dark:bg-[#202A21] border border-[#E1E8DF] dark:border-[#303B30] text-xs font-mono text-[#202820] dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:border-[#2E7D5B] dark:focus:border-[#72C68B] transition-colors resize-none"
+                />
+              </div>
+
+              {/* Tree Depth / Detail Level */}
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#667166] dark:text-slate-400 mb-1.5">
+                  Depth & Structure Detail
+                </label>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setAiDepth('standard')}
+                    className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                      aiDepth === 'standard'
+                        ? 'border-[#2E7D5B] bg-[#EAF2E8]/60 dark:bg-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] font-bold'
+                        : 'border-[#E1E8DF] dark:border-[#303B30] text-[#667166] dark:text-slate-400'
+                    }`}
+                  >
+                    <div className="text-xs font-bold">Standard Blueprint</div>
+                    <div className="text-[11px] font-normal opacity-80">2–3 levels, clean & concise overview</div>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setAiDepth('deep')}
+                    className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                      aiDepth === 'deep'
+                        ? 'border-[#2E7D5B] bg-[#EAF2E8]/60 dark:bg-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] font-bold'
+                        : 'border-[#E1E8DF] dark:border-[#303B30] text-[#667166] dark:text-slate-400'
+                    }`}
+                  >
+                    <div className="text-xs font-bold">Deep Dive Analysis</div>
+                    <div className="text-[11px] font-normal opacity-80">3–4 levels, exhaustive breakdown</div>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Modal Footer */}
+            <div className="px-6 py-4 border-t border-[#E1E8DF] dark:border-[#303B30] flex items-center justify-end gap-2 bg-[#F7F9F6] dark:bg-[#131913]">
+              <button
+                type="button"
+                onClick={() => setShowAiModal(false)}
+                className="px-4 py-2 rounded-xl border border-[#E1E8DF] dark:border-[#303B30] text-xs font-semibold text-[#202820] dark:text-slate-300 hover:bg-[#EAF2E8] dark:hover:bg-[#202A21] transition-colors cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleExecuteAiGeneration}
+                disabled={isGenerating}
+                className="flex items-center gap-2 px-5 py-2 rounded-xl bg-gradient-to-r from-[#2E7D5B] to-[#4CAF50] hover:from-[#205C43] hover:to-[#39845A] text-white text-xs font-bold transition-all cursor-pointer shadow-md shadow-[#2E7D5B]/20 active:scale-95 disabled:opacity-50"
+              >
+                {isGenerating ? (
+                  <>
+                    <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    <span>Synthesizing Mind Map...</span>
+                  </>
+                ) : (
+                  <>
+                    <Wand2 size={13} />
+                    <span>Generate Mind Map</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>

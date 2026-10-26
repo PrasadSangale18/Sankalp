@@ -25,13 +25,16 @@ import {
   Target, 
   Sliders,
   ChevronDown,
-  ChevronRight
+  ChevronRight,
+  Sparkles
 } from 'lucide-react';
 import { useStore } from '../../store';
 import { PILLARS } from '../../theme/tokens';
 import type { Item } from '../../types';
 import { ForceGraphView } from './ForceGraphView';
 import { HierarchyTreeView } from './HierarchyTreeView';
+import { CogniGuideStudio } from '../cogniguide/CogniGuideStudio';
+import type { MindMapResult } from '../../utils/cogniGuideEngine';
 
 export interface CanvasNode {
   id: string;
@@ -420,6 +423,107 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
   const [showLibraryModal, setShowLibraryModal] = useState<boolean>(false);
   const [librarySearch, setLibrarySearch] = useState<string>('');
   const [libraryFilter, setLibraryFilter] = useState<'all' | 'task' | 'note' | 'project'>('all');
+
+  // CogniGuide AI Mind Map, Flashcards & Quiz Studio Modal
+  const [showCogniGuideModal, setShowCogniGuideModal] = useState<boolean>(false);
+
+  const handleImportCogniGuideMap = (mindMap: MindMapResult) => {
+    const centralNodeId = `node-cg-root-${Date.now()}`;
+    const centralNode: CanvasNode = {
+      id: centralNodeId,
+      type: 'goal',
+      title: mindMap.centralTopic,
+      subtitle: mindMap.overview.slice(0, 80),
+      body: mindMap.overview,
+      x: 600,
+      y: 350,
+      width: 280,
+      color: '#2563EB',
+      pillar: 'mental',
+      tags: ['cogniguide', 'ai-mindmap']
+    };
+
+    const newNodes: CanvasNode[] = [centralNode];
+    const newEdges: CanvasEdge[] = [];
+
+    const totalBranches = mindMap.branches.length;
+    mindMap.branches.forEach((branch, bIdx) => {
+      const angle = (bIdx / totalBranches) * 2 * Math.PI;
+      const branchX = 600 + Math.cos(angle) * 360;
+      const branchY = 350 + Math.sin(angle) * 260;
+      const branchId = `node-cg-b-${bIdx + 1}-${Date.now()}`;
+
+      newNodes.push({
+        id: branchId,
+        type: 'project',
+        title: branch.title,
+        subtitle: branch.summary || '',
+        body: branch.summary,
+        x: branchX,
+        y: branchY,
+        width: 240,
+        color: branch.color || '#2E7D5B',
+        pillar: 'mental',
+        tags: ['branch']
+      });
+
+      newEdges.push({
+        id: `edge-${centralNodeId}-${branchId}`,
+        from: centralNodeId,
+        to: branchId,
+        label: 'branch'
+      });
+
+      branch.subtopics.forEach((sub, sIdx) => {
+        const subAngle = angle + (sIdx - (branch.subtopics.length - 1) / 2) * 0.35;
+        const subX = branchX + Math.cos(subAngle) * 220;
+        const subY = branchY + Math.sin(subAngle) * 180;
+        const subId = `node-cg-s-${bIdx + 1}-${sIdx + 1}-${Date.now()}`;
+
+        newNodes.push({
+          id: subId,
+          type: 'note',
+          title: sub.title,
+          subtitle: sub.details ? sub.details.slice(0, 60) : '',
+          body: `${sub.details || ''}${sub.examples && sub.examples.length > 0 ? `\nExamples: ${sub.examples.join(', ')}` : ''}`,
+          x: subX,
+          y: subY,
+          width: 220,
+          color: branch.color || '#38BDF8',
+          tags: ['subtopic']
+        });
+
+        newEdges.push({
+          id: `edge-${branchId}-${subId}`,
+          from: branchId,
+          to: subId,
+          label: 'detail'
+        });
+      });
+    });
+
+    const newBoard: CanvasBoard = {
+      id: `board-cg-${Date.now()}`,
+      title: `Mind Map: ${mindMap.centralTopic}`,
+      nodesCount: newNodes.length,
+      updatedAt: 'Just now',
+      diagramType: 'branching',
+      nodes: newNodes,
+      edges: newEdges,
+      docTitle: mindMap.centralTopic,
+      docContent: {
+        summary: mindMap.overview,
+        quote: 'Automated synthesis via CogniGuide AI Engine.',
+        bullets: mindMap.branches.map(b => `${b.title}: ${b.subtopics.map(s => s.title).join(', ')}`),
+        tableRows: []
+      }
+    };
+
+    setCanvases(prev => [newBoard, ...prev]);
+    setActiveCanvasId(newBoard.id);
+    setShowCogniGuideModal(false);
+    handleViewChange('canvas');
+  };
 
   // Unified Multi-Mode Workspace State (Canvas | Force Graph | Hierarchy Tree)
   const [internalView, setInternalView] = useState<'canvas' | 'tree' | 'graph'>(() => {
@@ -1117,6 +1221,18 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
 
         {/* Right Action Tools */}
         <div className="flex items-center gap-1.5 shrink-0">
+          {/* Universal CogniGuide AI Studio Launcher Button */}
+          <button
+            type="button"
+            onClick={() => setShowCogniGuideModal(true)}
+            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold cursor-pointer shadow-sm transition-all hover:scale-105 active:scale-95"
+            title="CogniGuide AI Studio — Generate Mind Maps, Flashcards & Practice Quizzes"
+          >
+            <Sparkles size={13} className="text-yellow-300 animate-pulse" />
+            <span className="hidden sm:inline">AI Mind Map Maker</span>
+            <span className="sm:hidden">AI Maker</span>
+          </button>
+
           {activeView === 'canvas' && (
             <>
               <button
@@ -1963,6 +2079,19 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                 Create Board
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* 5. MODAL: COGNIGUIDE AI MIND MAP, FLASHCARDS & QUIZ STUDIO */}
+      {showCogniGuideModal && (
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto custom-scrollbar">
+          <div className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#0A0E14] border border-[#1A2536] shadow-2xl p-2 sm:p-4 custom-scrollbar my-auto">
+            <CogniGuideStudio
+              isModal={true}
+              onClose={() => setShowCogniGuideModal(false)}
+              onOpenInCanvas={handleImportCogniGuideMap}
+            />
           </div>
         </div>
       )}

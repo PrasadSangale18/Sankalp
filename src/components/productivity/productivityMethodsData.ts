@@ -22,7 +22,8 @@ export type UtilityId =
   | 'signature-pad'
   | 'sticky-notes'
   | 'time-tracker'
-  | 'todo-list';
+  | 'todo-list'
+  | 'cogniguide-maker';
 
 export const CATEGORIES: (UtilityCategory | 'All')[] = [
   'All',
@@ -218,5 +219,5 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
 ];
 
 /** Keep in sync with UTILITIES_REGISTRY in ProductivityUtilsView.tsx */
-export const HUB_TOOL_COUNT = 17;
+export const HUB_TOOL_COUNT = 18;
 export const PRODUCTIVITY_METHOD_COUNT = PRODUCTIVITY_METHODS.length;
