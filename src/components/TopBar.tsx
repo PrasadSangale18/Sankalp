@@ -100,16 +100,14 @@ export const TopBar: React.FC<TopBarProps> = ({
         </h1>
       </div>
 
-      {/* Center: SANKALP Brand Title Centered (Clean uppercase font-mono with wide tracking, no oval hover) */}
+      {/* Center: Big Capital SANKALP Brand Title (Exact Prahari styling: centered absolute, high-contrast crisp text, hover color pop, NO oval pill) */}
       <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center pointer-events-auto z-10">
         <button
           type="button"
           onClick={onLogoClick}
-          className="cursor-pointer select-none bg-transparent border-0 outline-none p-0 focus:outline-none transition-opacity hover:opacity-80"
+          className="text-base sm:text-xl md:text-2xl font-black tracking-[0.18em] sm:tracking-[0.25em] text-slate-900 dark:text-white uppercase font-mono select-none hover:text-orange-500 dark:hover:text-orange-400 transition-colors drop-shadow-sm whitespace-nowrap cursor-pointer bg-transparent border-0 p-0 focus:outline-none"
         >
-          <span className="text-base sm:text-lg md:text-xl font-black tracking-[0.25em] text-[#2E7D5B] dark:text-white uppercase font-mono transition-colors whitespace-nowrap">
-            SANKALP
-          </span>
+          SANKALP
         </button>
       </div>
 
