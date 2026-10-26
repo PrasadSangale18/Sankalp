@@ -23,10 +23,10 @@ export const NotionShareModal: React.FC<NotionShareModalProps> = ({
   onToggleCollabCursors,
   rootTitle
 }) => {
-  if (!isOpen) return null;
-
   const [copiedLink, setCopiedLink] = useState(false);
   const [copiedEmbed, setCopiedEmbed] = useState(false);
+
+  if (!isOpen) return null;
 
   const shareUrl = `${window.location.origin}/#/mindmap`;
   const embedCode = `<iframe src="${shareUrl}" width="100%" height="600" frameborder="0" allowfullscreen></iframe>`;

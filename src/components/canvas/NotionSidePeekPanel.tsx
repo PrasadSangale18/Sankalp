@@ -36,10 +36,8 @@ export const NotionSidePeekPanel: React.FC<NotionSidePeekPanelProps> = ({
   onPushToDatabase,
   onOpenInNotes
 }) => {
-  if (!node) return null;
-
-  const [title, setTitle] = useState(node.text);
-  const [notes, setNotes] = useState(node.notes || '');
+  const [title, setTitle] = useState(node?.text || '');
+  const [notes, setNotes] = useState(node?.notes || '');
   const [tagInput, setTagInput] = useState('');
   const [isPreview, setIsPreview] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -47,10 +45,14 @@ export const NotionSidePeekPanel: React.FC<NotionSidePeekPanelProps> = ({
 
   // Sync internal state when active node changes
   useEffect(() => {
-    setTitle(node.text);
-    setNotes(node.notes || '');
-    setSavedToDb(false);
-  }, [node.id, node.text, node.notes]);
+    if (node) {
+      setTitle(node.text);
+      setNotes(node.notes || '');
+      setSavedToDb(false);
+    }
+  }, [node?.id, node?.text, node?.notes]);
+
+  if (!node) return null;
 
   const handleTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value;

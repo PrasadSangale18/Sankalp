@@ -29,12 +29,12 @@ export const NotionImporterModal: React.FC<NotionImporterModalProps> = ({
   onSelectTemplate,
   onImportPastedText
 }) => {
-  if (!isOpen) return null;
-
   const items = useStore(state => state.items);
   const [activeTab, setActiveTab] = useState<'db' | 'templates' | 'text'>('db');
   const [searchQuery, setSearchQuery] = useState('');
   const [pastedDoc, setPastedDoc] = useState('');
+
+  if (!isOpen) return null;
 
   // Filter notes from Second Brain
   const notesAndTasks = items.filter(item => {
