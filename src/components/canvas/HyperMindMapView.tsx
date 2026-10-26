@@ -25,7 +25,8 @@ import {
   Send,
   Columns,
   Search,
-  ArrowLeft
+  ArrowLeft,
+  Brain
 } from 'lucide-react';
 import { useStore } from '../../store';
 import { PILLARS, type PillarId } from '../../theme/tokens';
@@ -34,6 +35,7 @@ import { NotionSidePeekPanel } from './NotionSidePeekPanel';
 import { NotionImporterModal } from './NotionImporterModal';
 import { NotionShareModal } from './NotionShareModal';
 import { NotionDatabaseTableView } from './NotionDatabaseTableView';
+import { AIReasoningLabModal, AI_REASONING_MINDMAP_DATA } from './AIReasoningLabModal';
 
 export interface MindMapNodeData {
   id: string;
@@ -133,6 +135,11 @@ export const NOTION_DATABASE_TARGETS: DatabaseTarget[] = [
 
 // Preset Templates
 const TEMPLATES: Record<string, { name: string; description: string; data: MindMapNodeData }> = {
+  'ai-hierarchical-chaining': {
+    name: 'AI Hierarchical Learning & Chaining (Unit 2)',
+    description: 'Layered representation + Forward (data-driven) vs Backward (goal-driven) chaining',
+    data: AI_REASONING_MINDMAP_DATA
+  },
   'youtube-content-plan': {
     name: 'YouTube Content Plan (ThoughtFlow)',
     description: 'Brainstorm videos visually and push directly to Videos database with sub-items',
@@ -709,6 +716,11 @@ function synthesizeTopicMindMap(topic: string, _depth: 'standard' | 'deep'): Min
     return TEMPLATES['xiaomi-ecosystem-detailed'].data;
   }
 
+  // 2. AI Hierarchical Learning & Forward/Backward Chaining Match (Unit 2)
+  if (t.includes('hierarchical') || t.includes('chaining') || t.includes('forward') || t.includes('backward') || t.includes('inference rule') || t.includes('unit 2') || t.includes('reasoning')) {
+    return AI_REASONING_MINDMAP_DATA;
+  }
+
   // 2. Full-Stack / Software Architecture
   if (t.includes('software') || t.includes('web') || t.includes('architecture') || t.includes('full-stack') || t.includes('system design')) {
     return {
@@ -925,6 +937,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
 
   // AI Generator Modal State
   const [showAiModal, setShowAiModal] = useState(false);
+  const [showReasoningLab, setShowReasoningLab] = useState(false);
   const [aiTopic, setAiTopic] = useState('');
   const [aiRawDoc, setAiRawDoc] = useState('');
   const [aiDepth, setAiDepth] = useState<'standard' | 'deep'>('deep');
@@ -1827,6 +1840,17 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
             <span className="hidden sm:inline">AI Generate</span>
           </button>
 
+          {/* AI Cognitive Reasoning Lab Button (Unit 2 / Forward & Backward Chaining) */}
+          <button
+            type="button"
+            onClick={() => setShowReasoningLab(true)}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-purple-300 dark:border-purple-800 bg-purple-50 hover:bg-purple-100 dark:bg-purple-950/40 dark:hover:bg-purple-900/50 text-purple-700 dark:text-purple-300 text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95"
+            title="Open AI Cognitive Reasoning Lab: Forward & Backward Chaining, Hierarchical Learning & Exam Matrix"
+          >
+            <Brain size={13} className="text-purple-600 dark:text-purple-400" />
+            <span className="hidden sm:inline">Reasoning Lab</span>
+          </button>
+
           {/* Palette Selector */}
           <div className="flex items-center gap-1 bg-[#EAF2E8] dark:bg-[#202A21] border border-[#DCE5D8] dark:border-[#303B30] rounded-xl p-1">
             {(Object.keys(COLOR_PALETTES) as ColorTheme[]).map(themeKey => (
@@ -2651,6 +2675,20 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
         />
       )}
 
+      {/* AI COGNITIVE REASONING LAB MODAL (Unit 2 / GeeksForGeeks) */}
+      {showReasoningLab && (
+        <AIReasoningLabModal
+          isOpen={showReasoningLab}
+          onClose={() => setShowReasoningLab(false)}
+          onLoadAsMindMap={(data) => {
+            setRootData(data);
+            setSelectedNodeId(data.id);
+            showToast('Loaded AI Hierarchical Learning & Chaining Mind Map!');
+          }}
+          onSaveToNotes={onSaveAsNote}
+        />
+      )}
+
       {/* AI MIND MAP GENERATOR MODAL */}
       {showAiModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
@@ -2708,6 +2746,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {[
+                    'Hierarchical Learning & Chaining in AI',
                     'Xiaomi Ecosystem Overview',
                     'Xiaomi 14 Ultra Camera & Specs',
                     'Project Planning & Milestones',
@@ -2821,6 +2860,29 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
             </div>
           </div>
         </div>
+      )}
+
+      {/* AI Cognitive Reasoning Lab Modal (Unit 2 / Forward & Backward Chaining) */}
+      {showReasoningLab && (
+        <AIReasoningLabModal
+          isOpen={showReasoningLab}
+          onClose={() => setShowReasoningLab(false)}
+          onLoadAsMindMap={(data) => {
+            setRootData(data);
+            setShowReasoningLab(false);
+            showToast('Loaded AI Reasoning & Chaining Architecture into Mind Map! 🧠');
+          }}
+          onSaveToNotes={async (title, content) => {
+            await addItem({
+              title,
+              body: content,
+              type: 'note',
+              pillar: 'mental',
+              tags: ['ai-reasoning', 'hierarchical-learning', 'chaining', 'unit-2']
+            });
+            showToast(`Saved "${title}" into your AISANKALP Notes! 📝`);
+          }}
+        />
       )}
     </div>
   );

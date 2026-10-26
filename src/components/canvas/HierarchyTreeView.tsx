@@ -196,8 +196,8 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
                 {/* Right Progress & Quick Add */}
                 <div className="flex items-center gap-3 shrink-0">
                   {tasks.length > 0 && (
-                    <div className="hidden sm:flex items-center gap-2 text-xs text-slate-400">
-                      <div className="w-16 h-1.5 rounded-full bg-white/[0.08] overflow-hidden">
+                    <div className="hidden sm:flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                      <div className="w-16 h-1.5 rounded-full bg-slate-200 dark:bg-white/[0.08] overflow-hidden">
                         <div 
                           className="h-full rounded-full transition-all duration-300"
                           style={{ 
@@ -219,7 +219,7 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
                         e.stopPropagation();
                         onNewItem(pillar.id as PillarId);
                       }}
-                      className="px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] flex items-center gap-1 cursor-pointer transition-colors"
+                      className="px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-white/[0.04] hover:bg-slate-200 dark:hover:bg-white/[0.08] border border-slate-200 dark:border-white/[0.08] flex items-center gap-1 cursor-pointer transition-colors"
                       title={`Add item to ${pillar.name}`}
                     >
                       <Plus size={12} />
@@ -312,7 +312,7 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
 
         {/* Unassigned / General Thoughts Section */}
         {unassignedItems.length > 0 && !selectedPillarFilter && (
-          <div className="rounded-2xl border border-slate-200 dark:border-white/[0.06] bg-white/80 dark:bg-[#0D1219] overflow-hidden">
+          <div className="rounded-2xl border border-slate-200 dark:border-white/[0.06] bg-white dark:bg-[#0D1219] shadow-xs overflow-hidden">
             <div 
               onClick={() => togglePillar('unassigned')}
               className="p-3.5 md:p-4 flex items-center justify-between cursor-pointer select-none hover:bg-slate-50 dark:hover:bg-white/[0.02]"
@@ -321,19 +321,19 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
                 <div className="text-slate-400">
                   {expandedPillars.unassigned ? <ChevronDown size={17} /> : <ChevronRight size={17} />}
                 </div>
-                <div className="w-8 h-8 rounded-xl bg-slate-500/10 border border-slate-500/20 text-slate-400 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-500/10 border border-slate-200 dark:border-slate-500/20 text-slate-600 dark:text-slate-400 flex items-center justify-center">
                   <Inbox size={16} />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-bold text-slate-300">
+                    <span className="text-sm font-bold text-slate-800 dark:text-slate-200">
                       Inbox &amp; Unassigned Thoughts
                     </span>
-                    <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-white/[0.06] text-slate-300 font-semibold border border-white/[0.08]">
+                    <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300 font-semibold border border-slate-200 dark:border-white/[0.08]">
                       {unassignedItems.length}
                     </span>
                   </div>
-                  <div className="text-xs text-slate-400">
+                  <div className="text-xs text-slate-500 dark:text-slate-400">
                     Quickly captured ideas not yet classified into a core pillar
                   </div>
                 </div>
@@ -341,20 +341,25 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
             </div>
 
             {expandedPillars.unassigned && (
-              <div className="border-t border-[#414441] bg-[#0A0E15] p-2.5 sm:p-3 space-y-1.5">
+              <div className="border-t border-slate-200 dark:border-[#414441] bg-slate-50/70 dark:bg-[#0A0E15] p-2.5 sm:p-3 space-y-1.5">
                 {unassignedItems.map(item => (
                   <div
                     key={item.id}
                     onClick={() => onEditTask?.(item)}
-                    className="flex items-center justify-between p-2.5 rounded-xl border border-white/[0.04] hover:border-white/[0.14] bg-white/[0.015] hover:bg-white/[0.04] transition-all cursor-pointer gap-3"
+                    className="group flex items-center justify-between p-2.5 rounded-xl border border-slate-200 dark:border-white/[0.04] hover:border-slate-300 dark:hover:border-white/[0.14] bg-white dark:bg-white/[0.015] hover:bg-slate-100/80 dark:hover:bg-white/[0.04] transition-all cursor-pointer gap-3"
                   >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <FileText size={15} className="text-slate-400 shrink-0" />
-                      <span className="text-xs font-medium text-slate-200 hover:text-white truncate">
+                    <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                      <div className="text-slate-400 shrink-0">
+                        {item.type === 'project' ? <Folder size={15} className="text-[#2E7D5B] dark:text-[#72C68B]" /> :
+                         item.type === 'goal' ? <Target size={15} className="text-purple-500 dark:text-purple-400" /> :
+                         item.type === 'idea' ? <Sparkles size={15} className="text-[#4CAF50] dark:text-[#72C68B]" /> :
+                         <FileText size={15} className="text-[#2E7D5B] dark:text-[#72C68B]" />}
+                      </div>
+                      <span className="text-xs font-medium text-slate-800 dark:text-slate-200 group-hover:text-slate-900 dark:group-hover:text-white truncate">
                         {item.title || 'Untitled'}
                       </span>
                     </div>
-                    <span className="px-1.5 py-0.5 rounded text-[9.5px] font-mono text-slate-400 bg-white/[0.04] border border-white/[0.06] uppercase">
+                    <span className="px-1.5 py-0.5 rounded text-[9.5px] font-mono text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.06] uppercase shrink-0">
                       {item.type || 'note'}
                     </span>
                   </div>

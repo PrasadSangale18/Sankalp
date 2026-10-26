@@ -271,6 +271,72 @@ export const MIND_MAP_TEMPLATES: MindMapHubTemplate[] = [
     }
   },
 
+  // 2B. AI & COMPUTER SCIENCE EXAMS (UNIT 2)
+  {
+    id: 'academic-ai-hierarchical-chaining',
+    hubId: 'academic-and-exams',
+    title: 'Hierarchical Learning & Chaining in AI (Unit 2)',
+    subtitle: 'Layered representation, forward inference rules & backward goal recursion',
+    description: 'High-yield computer science exam review deconstructing deep learning layers, HRL sub-goals, and the 10-point forward vs backward chaining matrix.',
+    language: 'en',
+    languageLabel: 'English',
+    tags: ['Artificial Intelligence', 'Hierarchical Learning', 'Forward Chaining', 'Backward Chaining', 'Unit 2', 'Prolog', 'Exam Prep'],
+    nodeCount: 18,
+    estMinutes: 20,
+    data: {
+      centralTopic: 'Hierarchical Learning & Chaining in AI',
+      overview: 'How AI structures knowledge into layers from simple to complex, and reasons over it using forward data-driven and backward goal-driven inference.',
+      branches: [
+        {
+          title: 'Hierarchical Learning Mechanics',
+          summary: 'Decomposing complex problems into step-by-step layered abstractions.',
+          color: '#8B5CF6',
+          subtopics: [
+            { title: 'Layered Representation', details: 'Lower layers extract basic primitives (edges, phonemes); higher layers combine them into semantic abstractions (objects, intent).' },
+            { title: 'Task Decomposition', details: 'Complex multi-stage problems are broken into modular subtasks that can be solved and trained independently.' },
+            { title: 'Domains & Transferability', details: 'CNNs (edges → shapes → objects), Hierarchical RL (meta-controller → motor primitives), NLP (tokens → syntax → semantics).' }
+          ]
+        },
+        {
+          title: 'Forward Chaining (Data-Driven)',
+          summary: 'Bottom-up reasoning from known facts to derived conclusions.',
+          color: '#2563EB',
+          subtopics: [
+            { title: 'Inference Engine Cycle', details: 'Match rule IF conditions with known facts in database → fire rules → assert new conclusions into memory.' },
+            { title: 'Applications & Characteristics', details: 'Used in expert production systems (CLIPS, Drools), real-time monitoring and event planning. High memory requirement.' }
+          ]
+        },
+        {
+          title: 'Backward Chaining (Goal-Driven)',
+          summary: 'Top-down reasoning from hypothesis to supporting evidence.',
+          color: '#2E7D5B',
+          subtopics: [
+            { title: 'Goal Decomposition', details: 'Start with query goal → find rules that conclude it → recursively treat preconditions as sub-goals to verify.' },
+            { title: 'Applications & Characteristics', details: 'Used in Prolog logic programming, medical diagnostic systems (MYCIN), and automated theorem proving. Highly focused memory.' }
+          ]
+        }
+      ],
+      flashcards: [
+        { question: 'What is the primary starting point difference between Forward and Backward Chaining?', answer: 'Forward chaining starts with known facts; Backward chaining starts with a hypothesis/goal to be proven.', category: 'Inference', keyTakeaway: 'Data-driven (bottom-up) vs Goal-driven (top-down).' },
+        { question: 'Why does Forward Chaining consume more working memory than Backward Chaining?', answer: 'It asserts and stores all intermediate derived facts as rules fire, whereas backward chaining only tracks sub-goals relevant to the active hypothesis.', category: 'Memory', keyTakeaway: 'Broad exploration stores large fact sets.' },
+        { question: 'Give a classic example of Backward Chaining in medical diagnosis.', answer: 'Goal: "Does patient have Flu?" -> System looks for rule concluding Flu, then queries whether Fever and Cough facts are present.', category: 'Clinical Example', keyTakeaway: 'Validates disease by working backward to test symptoms.' }
+      ],
+      quizzes: [
+        {
+          question: 'Which AI reasoning method is most suitable for a real-time server telemetry alert system monitoring thousands of incoming log facts?',
+          options: [
+            { id: 'A', text: 'Backward Chaining' },
+            { id: 'B', text: 'Forward Chaining' },
+            { id: 'C', text: 'Hierarchical Clustering only' },
+            { id: 'D', text: 'Simulated Annealing' }
+          ],
+          correctAnswer: 'B',
+          explanation: 'Forward chaining is data-driven, making it ideal when continuous streams of raw facts arrive and need to trigger threshold rules.'
+        }
+      ]
+    }
+  },
+
   // 3. HEALTH, WELLNESS & MEDICINE
   {
     id: 'health-circadian-biology',
