@@ -105,12 +105,12 @@ export const ExportModal = ({ isOpen, onClose }: ExportModalProps) => {
                 width: 32,
                 height: 32,
                 borderRadius: 8,
-                background: "rgba(59, 130, 246, 0.12)",
-                color: "#3b82f6",
+                background: "rgba(46, 125, 91, 0.12)",
+                color: "#2E7D5B",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                border: "1px solid rgba(59, 130, 246, 0.25)"
+                border: "1px solid rgba(46, 125, 91, 0.25)"
               }}
             >
               <Download size={17} />
@@ -163,7 +163,7 @@ export const ExportModal = ({ isOpen, onClose }: ExportModalProps) => {
             </div>
             <div style={{ padding: "10px 12px", borderRadius: 8, background: "var(--bg-surface-elevated)", border: "1px solid var(--border-subtle)" }}>
               <div className="text-label" style={{ fontSize: 9.5 }}>Active Tasks</div>
-              <div style={{ fontSize: 17, fontWeight: 700, color: "#3b82f6", marginTop: 2 }}>{activeTasks.length}</div>
+              <div style={{ fontSize: 17, fontWeight: 700, color: "#2E7D5B", marginTop: 2 }}>{activeTasks.length}</div>
             </div>
             <div style={{ padding: "10px 12px", borderRadius: 8, background: "var(--bg-surface-elevated)", border: "1px solid var(--border-subtle)" }}>
               <div className="text-label" style={{ fontSize: 9.5 }}>Notes & Knowledge</div>
@@ -208,7 +208,7 @@ export const ExportModal = ({ isOpen, onClose }: ExportModalProps) => {
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                <div style={{ width: 36, height: 36, borderRadius: 8, background: "rgba(59, 130, 246, 0.1)", color: "#3b82f6", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <div style={{ width: 36, height: 36, borderRadius: 8, background: "rgba(46, 125, 91, 0.1)", color: "#2E7D5B", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   <FileJson size={18} />
                 </div>
                 <div>

@@ -145,7 +145,7 @@ export const TaskBreakdownModal = ({
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <span className="ui-pill" style={{ fontSize: 10, color: breakdown.source === 'ai_assistant' ? '#3b82f6' : '#10b981', borderColor: 'rgba(255,255,255,0.1)' }}>
+            <span className="ui-pill" style={{ fontSize: 10, color: breakdown.source === 'ai_assistant' ? 'var(--accent-primary)' : '#4CAF50', borderColor: 'rgba(255,255,255,0.1)' }}>
               {breakdown.source === 'ai_assistant' ? 'AI Assisted' : 'Local 1st-Principles'}
             </span>
             <button onClick={onClose} className="btn-ghost" style={{ padding: 4 }}>
@@ -164,15 +164,15 @@ export const TaskBreakdownModal = ({
               <div style={{ fontSize: 12.5, color: "var(--text-primary)", lineHeight: 1.45 }}>{breakdown.desiredOutcome}</div>
             </div>
 
-            <div style={{ padding: "12px 14px", borderRadius: 8, background: "rgba(16,185,129,0.05)", border: "1px solid rgba(16,185,129,0.2)" }}>
-              <div className="text-label" style={{ fontSize: 10, color: "#10b981", marginBottom: 4 }}>Smallest Next Action</div>
+            <div style={{ padding: "12px 14px", borderRadius: 8, background: "rgba(76,175,80,0.08)", border: "1px solid rgba(76,175,80,0.25)" }}>
+              <div className="text-label" style={{ fontSize: 10, color: "#4CAF50", marginBottom: 4 }}>Smallest Next Action</div>
               <div style={{ fontSize: 12.5, color: "var(--text-primary)", lineHeight: 1.45 }}>{breakdown.smallestNextAction}</div>
             </div>
           </div>
 
           {/* Fastest Responsible Path */}
-          <div style={{ padding: "10px 14px", borderRadius: 8, background: "rgba(59,130,246,0.05)", border: "1px solid rgba(59,130,246,0.2)", fontSize: 12, color: "var(--text-secondary)" }}>
-            <strong style={{ color: "#3b82f6" }}>Fastest Responsible Path: </strong>
+          <div style={{ padding: "10px 14px", borderRadius: 8, background: "rgba(46,125,91,0.06)", border: "1px solid rgba(46,125,91,0.2)", fontSize: 12, color: "var(--text-secondary)" }}>
+            <strong style={{ color: "var(--accent-primary)" }}>Fastest Responsible Path: </strong>
             {breakdown.fastestResponsiblePath}
           </div>
 

@@ -594,7 +594,7 @@ export const SmartOrganizer = () => {
                 <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                      <CheckSquare size={15} color="#3b82f6" />
+                      <CheckSquare size={15} color="var(--accent-primary)" />
                       <span style={{ fontSize: 13.5, fontWeight: 700, color: "var(--text-primary)" }}>
                         To-do list ({parsedBulkItems.filter(i => i.suggestedType === 'task').length})
                       </span>

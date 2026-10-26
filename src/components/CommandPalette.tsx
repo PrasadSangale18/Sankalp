@@ -356,7 +356,7 @@ export const CommandPalette = ({
                   >
                     <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0, flex: 1 }}>
                       {item.type === 'task' ? (
-                        <CheckCircle2 size={14} color="#3b82f6" />
+                        <CheckCircle2 size={14} color="var(--accent-primary)" />
                       ) : (item.type === 'project' || item.type === 'goal') ? (
                         <Target size={14} color="#8b5cf6" />
                       ) : (

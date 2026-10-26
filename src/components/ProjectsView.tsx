@@ -267,7 +267,7 @@ export const ProjectsView = ({
         </div>
         <div className="glass-panel" style={{ padding: "14px 16px" }}>
           <div className="text-meta" style={{ fontSize: 11 }}>Active Projects</div>
-          <div style={{ fontSize: 22, fontWeight: 700, color: "#3b82f6", marginTop: 4 }}>
+          <div style={{ fontSize: 22, fontWeight: 700, color: "var(--accent-primary)", marginTop: 4 }}>
             {stats.totalProjects}
           </div>
         </div>
@@ -604,7 +604,7 @@ export const ProjectsView = ({
                     style={{ 
                       height: "100%", 
                       width: `${pct}%`, 
-                      background: pct === 100 ? "#10b981" : "linear-gradient(90deg, #3b82f6, #10b981)", 
+                      background: pct === 100 ? "#4CAF50" : "linear-gradient(90deg, #2E7D5B, #4CAF50)", 
                       borderRadius: 9999, 
                       transition: "width 0.3s ease" 
                     }} 

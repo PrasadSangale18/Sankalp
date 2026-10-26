@@ -121,7 +121,7 @@ export const UserProfileMenu = ({
                 width: 34,
                 height: 34,
                 borderRadius: "50%",
-                background: "linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)",
+                background: "linear-gradient(135deg, #2E7D5B 0%, #205C43 100%)",
                 color: "#ffffff",
                 fontSize: 13,
                 fontWeight: 700,
@@ -149,9 +149,9 @@ export const UserProfileMenu = ({
                   fontWeight: 600,
                   padding: "1px 6px",
                   borderRadius: 4,
-                  background: "rgba(59, 130, 246, 0.1)",
-                  color: "#3b82f6",
-                  border: "1px solid rgba(59, 130, 246, 0.2)",
+                  background: "rgba(46, 125, 91, 0.1)",
+                  color: "var(--accent-primary)",
+                  border: "1px solid rgba(46, 125, 91, 0.2)",
                   marginTop: 4
                 }}
               >
@@ -187,7 +187,7 @@ export const UserProfileMenu = ({
               e.currentTarget.style.color = "var(--text-secondary)";
             }}
           >
-            <Download size={14} color="#3b82f6" />
+            <Download size={14} color="var(--accent-primary)" />
             <span>Export & Data Backup</span>
           </button>
 

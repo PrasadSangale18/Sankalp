@@ -35,16 +35,16 @@ const ITEM_TYPES: { id: ItemType; label: string }[] = [
 
 const STATUS_OPTIONS: { id: TaskStatus; label: string; color: string }[] = [
   { id: 'todo', label: 'To Do', color: '#94a3b8' },
-  { id: 'doing', label: 'Doing', color: '#3b82f6' },
+  { id: 'doing', label: 'Doing', color: '#2E7D5B' },
   { id: 'waiting', label: 'Waiting', color: '#818cf8' },
-  { id: 'done', label: 'Done', color: '#10b981' },
+  { id: 'done', label: 'Done', color: '#4CAF50' },
   { id: 'dropped', label: 'Dropped', color: '#ef4444' },
 ];
 
 const PRIORITY_OPTIONS: { id: PriorityLevel; label: string; color: string }[] = [
   { id: 'critical', label: 'Critical', color: '#ef4444' },
   { id: 'high', label: 'High', color: '#818cf8' },
-  { id: 'normal', label: 'Normal', color: '#3b82f6' },
+  { id: 'normal', label: 'Normal', color: '#39845A' },
   { id: 'low', label: 'Low', color: '#64748b' },
 ];
 
@@ -482,7 +482,7 @@ export const TaskModal = ({
                     }}
                     title="Export task to Markdown / Backup"
                   >
-                    <Download size={13} color="#3b82f6" />
+                    <Download size={13} color="var(--accent-primary)" />
                     <span>Export Task</span>
                   </button>
 

@@ -237,9 +237,9 @@ export const SettingsView = () => {
             <span 
               className="ui-pill" 
               style={{ 
-                color: status === 'synced' ? '#10b981' : status === 'error' ? '#f43f5e' : status === 'syncing' ? '#3b82f6' : 'var(--text-secondary)',
-                borderColor: status === 'synced' ? 'rgba(16,185,129,0.3)' : status === 'error' ? 'rgba(244,63,94,0.3)' : status === 'syncing' ? 'rgba(59,130,246,0.3)' : 'var(--border-subtle)',
-                background: status === 'synced' ? 'rgba(16,185,129,0.08)' : status === 'syncing' ? 'rgba(59,130,246,0.08)' : 'rgba(255,255,255,0.04)',
+                color: status === 'synced' ? '#10b981' : status === 'error' ? '#f43f5e' : status === 'syncing' ? '#2E7D5B' : 'var(--text-secondary)',
+                borderColor: status === 'synced' ? 'rgba(16,185,129,0.3)' : status === 'error' ? 'rgba(244,63,94,0.3)' : status === 'syncing' ? 'rgba(46,125,91,0.3)' : 'var(--border-subtle)',
+                background: status === 'synced' ? 'rgba(16,185,129,0.08)' : status === 'syncing' ? 'rgba(46,125,91,0.08)' : 'rgba(255,255,255,0.04)',
                 fontWeight: 600,
                 fontSize: 11
               }}
@@ -571,7 +571,7 @@ export const SettingsView = () => {
               target="_blank" 
               rel="noopener noreferrer" 
               className="ui-pill" 
-              style={{ fontSize: 11, color: "#3b82f6", borderColor: "rgba(59, 130, 246, 0.3)", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 5 }}
+              style={{ fontSize: 11, color: "var(--accent-primary)", borderColor: "var(--border-default)", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 5 }}
             >
               <ExternalLink size={12} />
               <span>GitHub</span>
