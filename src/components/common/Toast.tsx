@@ -42,36 +42,36 @@ export const ToastContainer: React.FC = () => {
   const { toasts, removeToast } = ctx;
 
   const icons = {
-    success: <CheckCircle2 size={18} color="#10b981" style={{ flexShrink: 0 }} />,
-    warning: <AlertTriangle size={18} color="#8b5cf6" style={{ flexShrink: 0 }} />,
-    error: <XCircle size={18} color="#ef4444" style={{ flexShrink: 0 }} />,
-    info: <Info size={18} color="#3b82f6" style={{ flexShrink: 0 }} />
+    success: <CheckCircle2 size={18} color="#2E7D5B" style={{ flexShrink: 0 }} />,
+    warning: <AlertTriangle size={18} color="#D97706" style={{ flexShrink: 0 }} />,
+    error: <XCircle size={18} color="#E11D48" style={{ flexShrink: 0 }} />,
+    info: <Info size={18} color="#39845A" style={{ flexShrink: 0 }} />
   };
 
   const borderStyles = {
     success: {
-      border: 'rgba(16, 185, 129, 0.3)',
+      border: 'rgba(46, 125, 91, 0.4)',
       bg: 'var(--bg-surface, #ffffff)',
-      accent: '#10b981',
-      shadow: '0 8px 30px rgba(16, 185, 129, 0.12)'
+      accent: '#2E7D5B',
+      shadow: '0 8px 30px rgba(46, 125, 91, 0.15)'
     },
     warning: {
-      border: 'rgba(139, 92, 246, 0.3)',
+      border: 'rgba(217, 119, 6, 0.35)',
       bg: 'var(--bg-surface, #ffffff)',
-      accent: '#8b5cf6',
-      shadow: '0 8px 30px rgba(139, 92, 246, 0.12)'
+      accent: '#D97706',
+      shadow: '0 8px 30px rgba(217, 119, 6, 0.12)'
     },
     error: {
-      border: 'rgba(239, 68, 68, 0.3)',
+      border: 'rgba(225, 29, 72, 0.35)',
       bg: 'var(--bg-surface, #ffffff)',
-      accent: '#ef4444',
-      shadow: '0 8px 30px rgba(239, 68, 68, 0.12)'
+      accent: '#E11D48',
+      shadow: '0 8px 30px rgba(225, 29, 72, 0.12)'
     },
     info: {
-      border: 'rgba(59, 130, 246, 0.3)',
+      border: 'rgba(57, 132, 90, 0.4)',
       bg: 'var(--bg-surface, #ffffff)',
-      accent: '#3b82f6',
-      shadow: '0 8px 30px rgba(59, 130, 246, 0.12)'
+      accent: '#39845A',
+      shadow: '0 8px 30px rgba(57, 132, 90, 0.15)'
     }
   };
 

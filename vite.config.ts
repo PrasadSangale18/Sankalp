@@ -4,7 +4,8 @@ import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 const isVercel = process.env.VERCEL === '1' || process.env.VERCEL === 'true' || Boolean(process.env.VERCEL);
-const base = process.env.VITE_BASE_PATH ?? (isVercel ? '/' : '/life-os/');
+const repoName = process.env.GITHUB_REPOSITORY ? `/${process.env.GITHUB_REPOSITORY.split('/')[1]}/` : '/Sankalp/';
+const base = process.env.VITE_BASE_PATH ?? (isVercel ? '/' : repoName);
 
 export default defineConfig({
   plugins: [
@@ -20,11 +21,11 @@ export default defineConfig({
       },
       manifest: {
         id: base,
-        name: 'AISANKALP — Life OS',
-        short_name: 'AISankalp',
-        description: 'AI-Powered Personal Life Operating System & Notes Workspace',
-        theme_color: '#07070f',
-        background_color: '#07070f',
+        name: 'SANKALP — Autonomous AI Life OS',
+        short_name: 'SANKALP',
+        description: 'Autonomous AI Life Operating System, Second Brain & Productivity Matrix',
+        theme_color: '#101510',
+        background_color: '#101510',
         display: 'standalone',
         scope: base,
         start_url: base,

@@ -1,0 +1,43 @@
+name: CI Quality Gate
+
+on:
+  push:
+    branches:
+      - main
+      - '**'
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Lint, Test, Typecheck & Security Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Security & Safe Attribution Pre-Check
+        run: node scripts/check-safe.cjs
+
+      - name: Code Quality & Linter (Oxlint)
+        run: npm run lint
+
+      - name: Vitest Unit & Integration Test Suites
+        run: npx vitest run
+
+      - name: TypeScript Typecheck & Production Build
+        run: npm run build
