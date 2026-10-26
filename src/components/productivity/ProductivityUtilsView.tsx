@@ -595,19 +595,19 @@ export const ProductivityUtilsView: React.FC<{
            ========================================================================= */
         <div className="space-y-6">
           {/* SANKALP PRODUCTIVITY HUB HERO BANNER */}
-          <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#161B22] border border-slate-200 dark:border-white/[0.08] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
+          <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#FFFFFF] via-[#F8FAF7] to-[#EAF2E8] dark:from-[#181F19] dark:to-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-[0_4px_24px_rgba(46,125,91,0.06)] flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
             <div className="space-y-2 max-w-2xl relative z-10">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20 flex items-center gap-1.5">
+                <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#EAF2E8] text-[#2E7D5B] dark:bg-[#243528] dark:text-[#72C68B] border border-[#A3B89B]/40 dark:border-[#39845A]/40 flex items-center gap-1.5">
                   <Wrench size={12} />
                   Sankalp Productivity Tools • {UTILITIES_REGISTRY.length} Integrated Utilities
                 </span>
-                <span className="text-xs text-slate-400 font-mono">100% Offline Resilience</span>
+                <span className="text-xs text-[#667166] dark:text-slate-400 font-mono">100% Offline Resilience</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#202820] dark:text-white tracking-tight">
                 Productivity Hub
               </h1>
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+              <p className="text-xs sm:text-sm text-[#667166] dark:text-slate-400 leading-relaxed font-medium">
                 &ldquo;Plan better. Focus deeper. Build habits. Get things done.&rdquo;
               </p>
             </div>
@@ -617,7 +617,7 @@ export const ProductivityUtilsView: React.FC<{
               <button
                 type="button"
                 onClick={() => setIsPlaybookOpen(true)}
-                className="px-3 py-1.5 rounded-xl bg-[#2E7D5B]/10 hover:bg-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer border border-[#2E7D5B]/30 shadow-xs"
+                className="px-3 py-1.5 rounded-xl bg-white hover:bg-[#EAF2E8] text-[#2E7D5B] dark:bg-[#2E7D5B]/10 dark:hover:bg-[#2E7D5B]/20 dark:text-[#72C68B] font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer border border-[#E1E8DF] dark:border-[#2E7D5B]/30 shadow-xs"
               >
                 <BookOpen size={14} className="text-[#2E7D5B] dark:text-[#72C68B]" />
                 <span>Methods & Rules ({PRODUCTIVITY_METHODS.length})</span>
@@ -633,7 +633,7 @@ export const ProductivityUtilsView: React.FC<{
               <button
                 type="button"
                 onClick={() => setQuickActionModal({ isOpen: true, type: 'habit', title: '' })}
-                className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#090d16] hover:bg-slate-200 dark:hover:bg-[#2a2b2a] text-slate-700 dark:text-slate-300 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer border border-slate-200 dark:border-white/[0.06]"
+                className="px-3 py-1.5 rounded-xl bg-white hover:bg-[#EAF2E8] text-[#202820] dark:bg-[#090d16] dark:hover:bg-[#2a2b2a] dark:text-slate-300 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer border border-[#E1E8DF] dark:border-white/[0.06]"
               >
                 <Flame size={14} className="text-emerald-500" />
                 <span>New Habit</span>
@@ -641,7 +641,7 @@ export const ProductivityUtilsView: React.FC<{
               <button
                 type="button"
                 onClick={() => setQuickActionModal({ isOpen: true, type: 'goal', title: '' })}
-                className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#090d16] hover:bg-slate-200 dark:hover:bg-[#2a2b2a] text-slate-700 dark:text-slate-300 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer border border-slate-200 dark:border-white/[0.06]"
+                className="px-3 py-1.5 rounded-xl bg-white hover:bg-[#EAF2E8] text-[#202820] dark:bg-[#090d16] dark:hover:bg-[#2a2b2a] dark:text-slate-300 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer border border-[#E1E8DF] dark:border-white/[0.06]"
               >
                 <Target size={14} className="text-[#2E7D5B] dark:text-[#72C68B]" />
                 <span>New Goal</span>
@@ -1024,22 +1024,22 @@ export const ProductivityUtilsView: React.FC<{
                     <div
                       key={util.id}
                       onClick={() => selectUtil(util.id)}
-                      className="p-5 rounded-2xl bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.08] shadow-sm hover:shadow-md hover:border-[#2E7D5B]/50 dark:hover:border-[#39845A]/50 hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between group relative"
+                      className="p-5 rounded-2xl bg-[#FFFFFF] dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-[0_4px_20px_rgba(46,125,91,0.05)] hover:shadow-[0_10px_32px_rgba(46,125,91,0.12)] hover:border-[#2E7D5B] dark:hover:border-[#39845A] hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between group relative overflow-hidden"
                     >
                       <div>
                         {/* Card Top: Icon, Category Badge & Favorite Star */}
                         <div className="flex items-start justify-between gap-3 mb-3">
-                          <div className="w-10 h-10 rounded-xl bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] flex items-center justify-center border border-[#2E7D5B]/20 group-hover:scale-105 transition-transform">
+                          <div className="w-10 h-10 rounded-xl bg-[#EAF2E8] dark:bg-[#243528] text-[#2E7D5B] dark:text-[#72C68B] flex items-center justify-center border border-[#A3B89B]/40 group-hover:scale-105 transition-transform">
                             <util.icon size={20} />
                           </div>
 
                           <div className="flex items-center gap-1.5">
                             {isRecent && (
-                              <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider font-mono bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+                              <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider font-mono bg-[#EAF2E8] text-[#2E7D5B] border border-[#A3B89B]/50">
                                 Recent
                               </span>
                             )}
-                            <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider font-mono bg-slate-100 dark:bg-[#090d16] text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-white/[0.06]">
+                            <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider font-mono bg-[#F7F9F6] dark:bg-[#202A21] text-[#667166] dark:text-slate-400 border border-[#E1E8DF] dark:border-white/[0.06]">
                               {util.category}
                             </span>
                             <button
@@ -1048,7 +1048,7 @@ export const ProductivityUtilsView: React.FC<{
                               className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                                 isFavorited 
                                   ? 'text-[#2E7D5B] hover:text-[#205C43] dark:text-[#72C68B] dark:hover:text-[#4CAF50]' 
-                                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#2a2b2a]'
+                                  : 'text-slate-400 hover:text-[#2E7D5B] hover:bg-[#EAF2E8] dark:hover:bg-[#2a2b2a]'
                               }`}
                               title={isFavorited ? 'Remove from favorites' : 'Add to favorites'}
                             >
@@ -1058,20 +1058,20 @@ export const ProductivityUtilsView: React.FC<{
                         </div>
 
                         {/* Card Title & Description */}
-                        <h3 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-[#2E7D5B] dark:group-hover:text-[#72C68B] transition-colors">
+                        <h3 className="text-sm font-bold text-[#202820] dark:text-white group-hover:text-[#2E7D5B] dark:group-hover:text-[#72C68B] transition-colors">
                           {util.name}
                         </h3>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-3 mt-1.5 leading-relaxed">
+                        <p className="text-xs text-[#667166] dark:text-slate-400 line-clamp-3 mt-1.5 leading-relaxed font-medium">
                           {util.description}
                         </p>
                       </div>
 
                       {/* Card Bottom: Status & Launch Action */}
-                      <div className="pt-4 mt-4 border-t border-slate-100 dark:border-white/[0.04] flex items-center justify-between text-xs font-semibold text-[#2E7D5B] dark:text-[#72C68B]">
-                        <span className="flex items-center gap-1.5 text-emerald-500 text-[11px] font-mono font-medium">
+                      <div className="pt-4 mt-4 border-t border-[#EDF2EC] dark:border-white/[0.04] flex items-center justify-between text-xs font-semibold text-[#2E7D5B] dark:text-[#72C68B]">
+                        <span className="flex items-center gap-1.5 text-[#39845A] dark:text-emerald-400 text-[11px] font-mono font-bold">
                           <CheckCircle2 size={12} /> Functional
                         </span>
-                        <div className="flex items-center gap-1">
+                        <div className="flex items-center gap-1 font-bold">
                           <span>Open Tool</span>
                           <ChevronRight size={15} className="group-hover:translate-x-1 transition-transform" />
                         </div>

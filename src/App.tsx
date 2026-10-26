@@ -685,23 +685,23 @@ export default function App() {
           {/* 7. FOCUS TIMER & DEEP WORK FLOW COCKPIT */}
           {activeSection === "focus" && (
             <div className="max-w-3xl mx-auto w-full py-6">
-              <div className="rounded-3xl p-8 bg-white dark:bg-[#181F19] border border-slate-200/80 dark:border-[#303B30] shadow-lg text-center space-y-5">
-                <div className="w-14 h-14 rounded-2xl bg-[#EAF2E8] dark:bg-[#243528] text-[#2E7D5B] dark:text-[#72C68B] flex items-center justify-center mx-auto shadow-inner">
+              <div className="rounded-3xl p-8 bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-[0_4px_24px_rgba(46,125,91,0.06)] text-center space-y-5">
+                <div className="w-14 h-14 rounded-2xl bg-[#EAF2E8] dark:bg-[#243528] text-[#2E7D5B] dark:text-[#72C68B] border border-[#A3B89B]/40 flex items-center justify-center mx-auto shadow-inner">
                   <Clock size={28} />
                 </div>
                 <div>
-                  <h2 className="text-2xl font-black text-slate-900 dark:text-white">Deep Work Flow Cockpit</h2>
-                  <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto mt-1">
+                  <h2 className="text-2xl font-black text-[#202820] dark:text-white">Deep Work Flow Cockpit</h2>
+                  <p className="text-xs md:text-sm text-[#667166] dark:text-slate-400 max-w-md mx-auto mt-1 font-medium">
                     Binaural audio synthesis (40Hz gamma / 10Hz alpha), 25-minute Pomodoro focus blocks, and distraction parking.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#F7F9F6] dark:bg-[#202A21] border border-slate-200/80 dark:border-[#303B30] max-w-md mx-auto text-left space-y-2 text-xs">
-                  <div className="flex items-center justify-between text-slate-700 dark:text-slate-300 font-bold">
+                <div className="p-4 rounded-2xl bg-[#EAF2E8]/60 dark:bg-[#202A21] border border-[#DCE5D8] dark:border-[#303B30] max-w-md mx-auto text-left space-y-2 text-xs">
+                  <div className="flex items-center justify-between text-[#202820] dark:text-slate-300 font-bold">
                     <span>Active Focus Candidate:</span>
                     <span className="font-mono text-[#2E7D5B] dark:text-[#72C68B]">{pt.find(t => t.quadrant === 'do' && t.status !== 'done')?.title || pt.find(t => t.status !== 'done')?.title || 'Pick a task from the matrix'}</span>
                   </div>
-                  <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
+                  <div className="flex items-center justify-between text-[#667166] dark:text-slate-400 font-medium">
                     <span>Estimated Duration:</span>
                     <span className="font-mono">{pt.find(t => t.quadrant === 'do' && t.status !== 'done')?.estMinutes || pt.find(t => t.status !== 'done')?.estMinutes || 25} minutes</span>
                   </div>
@@ -724,11 +724,11 @@ export default function App() {
           {/* 8. DAILY JOURNAL & EVENING CHRONICLE */}
           {activeSection === "journal" && (
             <div className="max-w-4xl mx-auto w-full py-4 space-y-4">
-              <div className="rounded-2xl p-6 bg-white dark:bg-[#181F19] border border-slate-200/80 dark:border-[#303B30] shadow-xs space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-200/80 dark:border-[#303B30]">
+              <div className="rounded-2xl p-6 bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-[0_4px_20px_rgba(46,125,91,0.06)] space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-[#E1E8DF] dark:border-[#303B30]">
                   <div>
-                    <h2 className="text-xl font-black text-slate-900 dark:text-white">Daily Journal & Evening Chronicle</h2>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">Daily win reflection, energy pulse calibration, and closing ritual</p>
+                    <h2 className="text-xl font-black text-[#202820] dark:text-white">Daily Journal & Evening Chronicle</h2>
+                    <p className="text-xs text-[#667166] dark:text-slate-400 font-medium">Daily win reflection, energy pulse calibration, and closing ritual</p>
                   </div>
                   <button
                     type="button"
@@ -740,20 +740,20 @@ export default function App() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="p-4 rounded-xl bg-[#F7F9F6] dark:bg-[#202A21] border border-slate-200/80 dark:border-[#303B30]">
-                    <span className="text-[10px] font-mono font-bold uppercase text-slate-400 block">Completed Today</span>
+                  <div className="p-4 rounded-xl bg-[#F8FAF7] dark:bg-[#202A21] border border-[#E1E8DF] dark:border-[#303B30] shadow-2xs">
+                    <span className="text-[10px] font-mono font-bold uppercase text-[#667166] dark:text-slate-400 block">Completed Today</span>
                     <span className="text-2xl font-black text-[#39845A] dark:text-[#72C68B] font-mono mt-1 block">{doneTasks}</span>
-                    <span className="text-[11px] text-slate-500">Tasks closed</span>
+                    <span className="text-[11px] text-[#667166] dark:text-slate-500 font-medium">Tasks closed</span>
                   </div>
-                  <div className="p-4 rounded-xl bg-[#F7F9F6] dark:bg-[#202A21] border border-slate-200/80 dark:border-[#303B30]">
-                    <span className="text-[10px] font-mono font-bold uppercase text-slate-400 block">Active Notes</span>
+                  <div className="p-4 rounded-xl bg-[#F8FAF7] dark:bg-[#202A21] border border-[#E1E8DF] dark:border-[#303B30] shadow-2xs">
+                    <span className="text-[10px] font-mono font-bold uppercase text-[#667166] dark:text-slate-400 block">Active Notes</span>
                     <span className="text-2xl font-black text-[#2E7D5B] dark:text-[#A3B89B] font-mono mt-1 block">{totalNotesCount}</span>
-                    <span className="text-[11px] text-slate-500">Captured insights</span>
+                    <span className="text-[11px] text-[#667166] dark:text-slate-500 font-medium">Captured insights</span>
                   </div>
-                  <div className="p-4 rounded-xl bg-[#F7F9F6] dark:bg-[#202A21] border border-slate-200/80 dark:border-[#303B30]">
-                    <span className="text-[10px] font-mono font-bold uppercase text-slate-400 block">Focus Momentum</span>
+                  <div className="p-4 rounded-xl bg-[#F8FAF7] dark:bg-[#202A21] border border-[#E1E8DF] dark:border-[#303B30] shadow-2xs">
+                    <span className="text-[10px] font-mono font-bold uppercase text-[#667166] dark:text-slate-400 block">Focus Momentum</span>
                     <span className="text-2xl font-black text-[#2E7D5B] dark:text-[#72C68B] font-mono mt-1 block">{pt.length ? Math.round((doneTasks / pt.length) * 100) : 0}%</span>
-                    <span className="text-[11px] text-slate-500">Tasks closed vs active queue</span>
+                    <span className="text-[11px] text-[#667166] dark:text-slate-500 font-medium">Tasks closed vs active queue</span>
                   </div>
                 </div>
               </div>

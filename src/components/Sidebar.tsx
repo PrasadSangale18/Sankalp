@@ -151,7 +151,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <aside
         onMouseEnter={onMouseEnter}
         onMouseLeave={onMouseLeave}
-        className={`fixed top-0 bottom-0 left-0 z-50 w-64 lg:w-[272px] bg-white/95 lg:bg-white/90 dark:bg-[#181F19]/95 lg:dark:bg-[#181F19]/90 backdrop-blur-xl border-r border-[#E1E8DF] dark:border-[#303B30] flex flex-col justify-between transition-all duration-300 ease-in-out ${
+        className={`fixed top-0 bottom-0 left-0 z-50 w-64 lg:w-[272px] bg-[#F2F6F0]/98 lg:bg-[#F2F6F0]/95 dark:bg-[#181F19]/95 lg:dark:bg-[#181F19]/90 backdrop-blur-xl border-r border-[#E1E8DF] dark:border-[#303B30] flex flex-col justify-between transition-all duration-300 ease-in-out ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         } ${isDesktopOpen ? 'lg:translate-x-0 shadow-2xl' : 'lg:-translate-x-full'}`}
       >
@@ -204,7 +204,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             {navGroups.map((group) => (
               <div key={group.category} className="space-y-1">
                 <div className="px-3 py-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 font-mono">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#667166] dark:text-slate-500 font-mono">
                     {group.category}
                   </span>
                 </div>
@@ -223,24 +223,24 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         }}
                         className={`w-full flex items-center gap-3 px-3.5 py-2 rounded-full text-xs font-semibold transition-all group cursor-pointer ${
                           isActive
-                            ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white font-bold shadow-xs'
-                            : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-white/[0.05] border border-transparent'
+                            ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white font-bold shadow-sm shadow-[#2E7D5B]/25'
+                            : 'text-[#3B483B] dark:text-slate-400 hover:text-[#202820] dark:hover:text-slate-200 hover:bg-[#EAF2E8] dark:hover:bg-white/[0.05] border border-transparent'
                         }`}
                       >
                         <Icon className={`w-4 h-4 transition-colors shrink-0 ${
-                          isActive ? 'text-white' : 'text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-300'
+                          isActive ? 'text-white' : 'text-[#2E7D5B]/70 dark:text-slate-400 group-hover:text-[#2E7D5B] dark:group-hover:text-slate-300'
                         }`} />
                         <span className="flex-1 text-left truncate">{item.name}</span>
                         {item.count !== undefined && (
                           <span className={`text-[10px] font-mono font-bold px-2 py-0.2 rounded-full tabular-nums shrink-0 ${
-                            isActive ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400'
+                            isActive ? 'bg-white/20 text-white' : 'bg-[#EAF2E8] dark:bg-white/[0.06] text-[#2E7D5B] dark:text-slate-400 border border-[#DCE5D8] dark:border-transparent'
                           }`}>
                             {item.count}
                           </span>
                         )}
                         {item.badge && (
                           <span className={`text-[9px] font-mono font-bold tracking-tight px-1.5 py-0.2 rounded-full shrink-0 shadow-2xs ${
-                            isActive ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/[0.08]'
+                            isActive ? 'bg-white/20 text-white' : 'bg-[#2E7D5B]/12 dark:bg-white/[0.06] text-[#2E7D5B] dark:text-slate-400 border border-[#2E7D5B]/25 dark:border-white/[0.08]'
                           }`}>
                             {item.badge}
                           </span>

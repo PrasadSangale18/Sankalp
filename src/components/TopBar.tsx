@@ -104,10 +104,10 @@ export const TopBar: React.FC<TopBarProps> = ({
         <button
           type="button"
           onClick={onLogoClick}
-          className="px-2.5 py-1 rounded-full hover:bg-slate-100/80 dark:hover:bg-white/[0.06] transition-all duration-200 cursor-pointer select-none"
+          className="px-2.5 py-1 rounded-full hover:bg-[#EAF2E8] dark:hover:bg-white/[0.06] transition-all duration-200 cursor-pointer select-none"
           title="SANKALP — Return to Primary Matrix"
         >
-          <span className="text-base sm:text-lg md:text-xl font-black tracking-[0.25em] text-slate-900 dark:text-white uppercase font-mono transition-colors whitespace-nowrap">
+          <span className="text-base sm:text-lg md:text-xl font-black tracking-[0.25em] text-[#2E7D5B] dark:text-white uppercase font-mono transition-colors whitespace-nowrap hover:text-[#205C43] dark:hover:text-[#72C68B]">
             SANKALP
           </span>
         </button>
@@ -119,7 +119,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           <button
             type="button"
             onClick={onSearchClick}
-            className="p-2 rounded-xl text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] border border-transparent hover:border-slate-200 dark:hover:border-white/[0.1] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0"
+            className="p-2 rounded-xl text-[#202820] hover:text-[#2E7D5B] dark:text-slate-300 dark:hover:text-white hover:bg-[#EAF2E8] dark:hover:bg-white/[0.08] border border-transparent hover:border-[#E1E8DF] dark:hover:border-white/[0.1] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0"
             title="Search (⌘ K)"
           >
             <Search className="w-5 h-5" strokeWidth={2} />
@@ -143,13 +143,13 @@ export const TopBar: React.FC<TopBarProps> = ({
         <button
           type="button"
           onClick={onToggleDarkMode}
-          className="p-2 rounded-xl text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] border border-transparent hover:border-slate-200 dark:hover:border-white/[0.1] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0"
+          className="p-2 rounded-xl text-[#202820] hover:text-[#2E7D5B] dark:text-slate-300 dark:hover:text-white hover:bg-[#EAF2E8] dark:hover:bg-white/[0.08] border border-transparent hover:border-[#E1E8DF] dark:hover:border-white/[0.1] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0"
           title={isDarkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
         >
           {isDarkMode ? (
             <Sun className="w-5 h-5 text-slate-400 hover:text-amber-400 transition-colors" strokeWidth={2} />
           ) : (
-            <Moon className="w-5 h-5 text-slate-600 hover:text-[#2E7D5B] transition-colors" strokeWidth={2} />
+            <Moon className="w-5 h-5 text-[#202820] hover:text-[#2E7D5B] transition-colors" strokeWidth={2} />
           )}
         </button>
 
@@ -157,7 +157,7 @@ export const TopBar: React.FC<TopBarProps> = ({
         <button
           type="button"
           onClick={() => alert("12 Executive Alerts Active:\n• 1 Critical Eat-the-Frog MIT pending\n• 3 High-Impact Decision items scheduled\n• 8 Habit routines primed for completion")}
-          className="relative p-2 rounded-xl text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] border border-transparent hover:border-slate-200 dark:hover:border-white/[0.1] transition-all active:scale-95 flex items-center justify-center cursor-pointer select-none shrink-0"
+          className="relative p-2 rounded-xl text-[#202820] hover:text-[#2E7D5B] dark:text-slate-300 dark:hover:text-white hover:bg-[#EAF2E8] dark:hover:bg-white/[0.08] border border-transparent hover:border-[#E1E8DF] dark:hover:border-white/[0.1] transition-all active:scale-95 flex items-center justify-center cursor-pointer select-none shrink-0"
           title="Executive Alerts (12 active notifications)"
         >
           <Bell className="w-5 h-5" strokeWidth={2} />
