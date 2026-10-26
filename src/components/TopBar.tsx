@@ -7,6 +7,7 @@ import {
   Plus
 } from 'lucide-react';
 import { SidebarToggleButton } from './SidebarToggleButton';
+import { Button } from './ui/button';
 
 interface TopBarProps {
   currentView: 'matrix' | 'list' | 'projects' | 'inbox';
@@ -126,17 +127,19 @@ export const TopBar: React.FC<TopBarProps> = ({
           </button>
         )}
 
-        {/* Cirrus Quick Capture Pill Button (Nature-Inspired Forest Green) */}
+        {/* Cirrus Quick Capture Pill Button (Nature-Inspired Forest Green via Shadcn Button) */}
         {onQuickCapture && (
-          <button
+          <Button
             type="button"
+            variant="nature"
+            size="pill"
             onClick={onQuickCapture}
-            className="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white text-xs font-bold shadow-xs transition-all cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
+            className="hidden sm:inline-flex items-center gap-1.5"
             title="Quick Capture Task (Q)"
           >
             <Plus size={13} strokeWidth={2.5} />
             <span>Capture</span>
-          </button>
+          </Button>
         )}
 
         {/* Theme Toggle Button - Borderless (Same style as Sidebar Toggle Button) */}

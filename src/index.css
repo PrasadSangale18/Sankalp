@@ -82,6 +82,31 @@
   --shadow-glowOrange: 0 0 20px rgba(46, 125, 91, 0.25);
   --shadow-glowBlue: 0 0 20px rgba(46, 125, 91, 0.3);
   --shadow-glowGreen: 0 0 20px rgba(46, 125, 91, 0.35);
+
+  /* shadcn/ui theme integration */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
 }
 
 :root,
@@ -148,6 +173,28 @@
   /* Grid Line */
   --grid-line: rgba(32, 40, 32, 0.035);
 
+  /* shadcn/ui design tokens - Nature Green Light Theme */
+  --background: #F7F9F6;
+  --foreground: #202820;
+  --card: #FFFFFF;
+  --card-foreground: #202820;
+  --popover: #FFFFFF;
+  --popover-foreground: #202820;
+  --primary: #2E7D5B;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EAF2E8;
+  --secondary-foreground: #202820;
+  --muted: #EAF2E8;
+  --muted-foreground: #667166;
+  --accent: #EAF2E8;
+  --accent-foreground: #2E7D5B;
+  --destructive: #dc2626;
+  --destructive-foreground: #FFFFFF;
+  --border: #E1E8DF;
+  --input: #E1E8DF;
+  --ring: #2E7D5B;
+  --radius: 0.625rem;
+
   color-scheme: light;
 }
 
@@ -213,6 +260,28 @@
 
   /* Grid Line */
   --grid-line: rgba(255, 255, 255, 0.03);
+
+  /* shadcn/ui design tokens - Nature Green Dark Theme */
+  --background: #101510;
+  --foreground: #F1F5EF;
+  --card: #181F19;
+  --card-foreground: #F1F5EF;
+  --popover: #181F19;
+  --popover-foreground: #F1F5EF;
+  --primary: #39845A;
+  --primary-foreground: #FFFFFF;
+  --secondary: #202A21;
+  --secondary-foreground: #F1F5EF;
+  --muted: #202A21;
+  --muted-foreground: #A5B0A3;
+  --accent: #243528;
+  --accent-foreground: #72C68B;
+  --destructive: #ef4444;
+  --destructive-foreground: #FFFFFF;
+  --border: #303B30;
+  --input: #303B30;
+  --ring: #39845A;
+  --radius: 0.625rem;
 
   color-scheme: dark;
 }

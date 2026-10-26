@@ -31,6 +31,7 @@ import {
 } from 'lucide-react';
 import { HUB_TOOL_COUNT, PRODUCTIVITY_METHODS, type UtilityId } from './productivity/productivityMethodsData';
 import { DimensionFilter } from './DimensionFilter';
+import { Button, Badge } from './ui';
 
 const FlowCockpitModal = React.lazy(() => import('./focus/FlowCockpitModal').then(m => ({ default: m.FlowCockpitModal })));
 const ResistanceBusterModal = React.lazy(() => import('./productivity/ResistanceBusterModal').then(m => ({ default: m.ResistanceBusterModal })));
@@ -165,10 +166,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
           <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-[#2E7D5B]/20 via-[#4CAF50]/10 to-transparent rounded-full blur-3xl pointer-events-none -mr-16 -mt-16" />
 
           <div className="relative z-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAF2E8] dark:bg-white/[0.06] border border-[#DCE5D8] dark:border-white/[0.08] text-[#2E7D5B] dark:text-slate-300 text-xs font-bold mb-2.5 shadow-2xs">
+            <Badge variant="sage" className="mb-2.5 inline-flex items-center gap-2 px-3 py-1 text-xs font-bold shadow-2xs">
               <span className="w-2 h-2 rounded-full bg-[#4CAF50] animate-pulse" />
               <span>SANKALP Autonomous OS</span>
-            </div>
+            </Badge>
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#202820] dark:text-white font-sans">
               Hello, {user?.name?.split(' ')[0] || 'there'}.
             </h1>
@@ -177,14 +178,16 @@ export const Dashboard: React.FC<DashboardProps> = ({
             </p>
           </div>
           <div className="relative z-10 flex items-center gap-2.5 shrink-0">
-            <button
+            <Button
               type="button"
+              variant="nature"
+              size="pill"
               onClick={() => onOpenDailyBriefing ? onOpenDailyBriefing() : onNavigateToUtils ? onNavigateToUtils() : null}
-              className="px-5 py-2.5 rounded-full bg-[#2E7D5B] text-white hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] font-bold text-xs sm:text-sm flex items-center gap-2 shadow-sm shadow-[#2E7D5B]/25 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+              className="font-bold flex items-center gap-2"
             >
               <Sparkles size={15} />
               <span>Executive Daily Briefing ↗</span>
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -265,25 +268,29 @@ export const Dashboard: React.FC<DashboardProps> = ({
               </div>
             </div>
             <div className="relative z-10 flex items-center gap-2.5 shrink-0 self-end sm:self-center">
-              <button
+              <Button
                 type="button"
+                variant="nature"
+                size="pill"
                 onClick={() => {
                   setFlowTask(morningFrog);
                   setShowFlowCockpit(true);
                 }}
-                className="px-5 py-2.5 rounded-full bg-[#2E7D5B] text-white hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] font-bold text-xs flex items-center gap-2 cursor-pointer shadow-sm shadow-[#2E7D5B]/25 transition-all hover:scale-[1.02] active:scale-[0.98]"
+                className="font-bold flex items-center gap-2 cursor-pointer shadow-sm shadow-[#2E7D5B]/25"
               >
                 <Play size={11} className="fill-current" />
                 <span>Launch Flow Session</span>
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
+                variant="outline"
+                size="icon-sm"
                 onClick={() => toggleTaskStatus(morningFrog.id)}
-                className="w-9 h-9 rounded-full bg-white dark:bg-[#161B22] hover:bg-[#EAF2E8] hover:text-[#2E7D5B] text-[#667166] border border-[#E1E8DF] dark:border-white/[0.1] hover:border-[#2E7D5B]/50 transition-all flex items-center justify-center cursor-pointer shadow-2xs"
+                className="rounded-full hover:bg-[#EAF2E8] hover:text-[#2E7D5B] text-[#667166] border-[#E1E8DF] dark:border-white/[0.1] hover:border-[#2E7D5B]/50 transition-all flex items-center justify-center cursor-pointer shadow-2xs"
                 title="Mark Done"
               >
                 <CheckCircle2 size={16} />
-              </button>
+              </Button>
             </div>
           </div>
         )}
@@ -300,36 +307,42 @@ export const Dashboard: React.FC<DashboardProps> = ({
           </div>
 
           <div className="flex items-center gap-2">
-            <button
+            <Button
               type="button"
+              variant="subtle"
+              size="pill"
               onClick={() => setShowPlaybook(true)}
-              className="px-3.5 py-1.5 rounded-full bg-white dark:bg-[#161B22] hover:bg-[#EAF2E8] dark:hover:bg-white/[0.04] border border-[#E1E8DF] dark:border-white/[0.08] text-[#202820] hover:text-[#2E7D5B] dark:text-slate-300 text-xs font-bold flex items-center gap-1.5 transition-all shadow-2xs cursor-pointer"
+              className="text-xs font-bold flex items-center gap-1.5 shadow-2xs"
               title={`${PRODUCTIVITY_METHODS.length} Science-Backed Prioritization Frameworks`}
             >
-              <BookOpen size={13} className="text-[#2E7D5B]" />
+              <BookOpen size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
               <span>Methods ({PRODUCTIVITY_METHODS.length})</span>
-            </button>
+            </Button>
 
-            <button
+            <Button
               type="button"
+              variant="subtle"
+              size="pill"
               onClick={() => setShowDecisionDuel(true)}
-              className="px-3.5 py-1.5 rounded-full bg-white dark:bg-[#161B22] hover:bg-[#EAF2E8] dark:hover:bg-white/[0.04] border border-[#E1E8DF] dark:border-white/[0.08] text-[#202820] hover:text-[#2E7D5B] dark:text-slate-300 text-xs font-bold flex items-center gap-1.5 transition-all shadow-2xs cursor-pointer"
+              className="text-xs font-bold flex items-center gap-1.5 shadow-2xs"
               title="Compare tasks side-by-side (Duel)"
             >
-              <Swords size={13} className="text-[#2E7D5B]" />
+              <Swords size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
               <span>Decision Duel</span>
-            </button>
+            </Button>
 
             {onNavigateToUtils && (
-              <button
+              <Button
                 type="button"
+                variant="subtle"
+                size="pill"
                 onClick={() => onNavigateToUtils()}
-                className="px-3.5 py-1.5 rounded-full bg-white dark:bg-[#161B22] hover:bg-[#EAF2E8] dark:hover:bg-white/[0.04] border border-[#E1E8DF] dark:border-white/[0.08] text-[#202820] hover:text-[#2E7D5B] dark:text-slate-300 text-xs font-bold flex items-center gap-1.5 transition-all shadow-2xs cursor-pointer"
+                className="text-xs font-bold flex items-center gap-1.5 shadow-2xs"
                 title={`Open full ${HUB_TOOL_COUNT}-tool offline Productivity Hub`}
               >
                 <Sparkles size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
                 <span>Hub ({HUB_TOOL_COUNT} tools)</span>
-              </button>
+              </Button>
             )}
           </div>
         </div>

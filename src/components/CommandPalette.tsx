@@ -246,8 +246,8 @@ export const CommandPalette = ({
                 margin: "4px 6px 12px 6px",
                 padding: "10px 12px",
                 borderRadius: 10,
-                background: "linear-gradient(135deg, rgba(255, 90, 31, 0.08) 0%, rgba(59, 130, 246, 0.06) 100%)",
-                border: "1px solid rgba(255, 90, 31, 0.25)",
+                background: "linear-gradient(135deg, rgba(46, 125, 91, 0.08) 0%, rgba(76, 175, 80, 0.06) 100%)",
+                border: "1px solid rgba(46, 125, 91, 0.25)",
                 display: "flex",
                 flexDirection: "column",
                 gap: 8
