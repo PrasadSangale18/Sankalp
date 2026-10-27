@@ -1,5 +1,5 @@
-import { useState, useEffect, useRef, useCallback, useMemo, lazy, Suspense } from 'react';
-import { X, Lock, Inbox, Sparkles, Star, Brain, Download } from 'lucide-react';
+import { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
+import { X, Sparkles, Star, Brain, Download } from 'lucide-react';
 import { QUADRANTS, PILLARS } from '../theme/tokens';
 import { useStore } from '../store';
 import type { Item, QuadrantId, PillarId, Difficulty, ItemType, TaskStatus, PriorityLevel } from '../types';
@@ -20,18 +20,6 @@ interface TaskModalProps {
   onClose: () => void;
   isMobile: boolean;
 }
-
-const ITEM_TYPES: { id: ItemType; label: string }[] = [
-  { id: 'task', label: 'Task' },
-  { id: 'project', label: 'Project' },
-  { id: 'goal', label: 'Goal' },
-  { id: 'idea', label: 'Idea' },
-  { id: 'note', label: 'Note' },
-  { id: 'habit', label: 'Habit' },
-  { id: 'knowledge', label: 'Knowledge' },
-  { id: 'reference', label: 'Reference' },
-  { id: 'journal', label: 'Journal' },
-];
 
 const STATUS_OPTIONS: { id: TaskStatus; label: string; color: string }[] = [
   { id: 'todo', label: 'To Do', color: '#94a3b8' },
@@ -55,28 +43,14 @@ export const TaskModal = ({
   initialGoalId,
   defaultPillar, 
   defaultQuadrant, 
-  defaultToInbox = false, 
+  defaultToInbox: _defaultToInbox = false, 
   onSave, 
   onClose, 
   isMobile 
 }: TaskModalProps) => {
-  const items = useStore(state => state.items);
-  const availableProjects = useMemo(() => {
-    return items.filter(i => i.type === 'project' && !i.deletedAt && !i.isArchived);
-  }, [items]);
-  const availableGoals = useMemo(() => {
-    return items.filter(i => i.type === 'goal' && !i.deletedAt && !i.isArchived);
-  }, [items]);
-
   const isEdit = !!initialTask;
-  const [destination, setDestination] = useState<'inbox' | 'direct'>(() => {
-    if (isEdit) {
-      return (initialTask.pillar || initialTask.quadrant) ? 'direct' : 'inbox';
-    }
-    return defaultToInbox ? 'inbox' : 'direct';
-  });
   const [title, setTitle] = useState(initialTask?.title || '');
-  const [type, setType] = useState<ItemType>(initialTask?.type || initialType || 'task');
+  const [type] = useState<ItemType>(initialTask?.type || initialType || 'task');
   const [quadrant, setQuadrant] = useState<QuadrantId>(initialTask?.quadrant || defaultQuadrant);
   const [pillar, setPillar] = useState<PillarId>(initialTask?.pillar || defaultPillar);
   const [status, setStatus] = useState<TaskStatus>(initialTask?.status || 'todo');
@@ -85,12 +59,12 @@ export const TaskModal = ({
   const [difficulty, setDifficulty] = useState<Difficulty>(initialTask?.difficulty || 'Medium');
   const [estMinutes, setEstMinutes] = useState<string>(initialTask?.estMinutes?.toString() || '');
   const [deadline, setDeadline] = useState<string>(initialTask?.deadline ? new Date(initialTask.deadline).toISOString().split('T')[0] : '');
-  const [projectId, setProjectId] = useState(initialTask?.projectId || initialProjectId || '');
-  const [goalId, setGoalId] = useState(initialTask?.goalId || initialGoalId || '');
+  const [projectId] = useState(initialTask?.projectId || initialProjectId || '');
+  const [goalId] = useState(initialTask?.goalId || initialGoalId || '');
   
   const [body, setBody] = useState(initialTask?.body || '');
   const [tags, setTags] = useState<string[]>(initialTask?.tags || []);
-  const [isPrivate, setIsPrivate] = useState(initialTask?.isPrivate || false);
+  const [isPrivate] = useState(initialTask?.isPrivate || false);
   const [showBreakdownModal, setShowBreakdownModal] = useState(false);
   const [showTaskPromptModal, setShowTaskPromptModal] = useState(false);
 
@@ -116,21 +90,20 @@ export const TaskModal = ({
     setDeadline(d.toISOString().split('T')[0]);
   };
 
-  const stateRef = useRef({ destination, title, type, quadrant, pillar, status, priority, isPriority, difficulty, estMinutes, deadline, projectId, goalId, body, tags, isPrivate });
+  const stateRef = useRef({ title, type, quadrant, pillar, status, priority, isPriority, difficulty, estMinutes, deadline, projectId, goalId, body, tags, isPrivate });
   useEffect(() => {
-    stateRef.current = { destination, title, type, quadrant, pillar, status, priority, isPriority, difficulty, estMinutes, deadline, projectId, goalId, body, tags, isPrivate };
+    stateRef.current = { title, type, quadrant, pillar, status, priority, isPriority, difficulty, estMinutes, deadline, projectId, goalId, body, tags, isPrivate };
   });
 
   const handleSave = useCallback(() => {
     const s = stateRef.current;
     if (!s.title.trim()) return;
-    const isInbox = s.destination === 'inbox';
     const computedIsPriority = s.isPriority || s.priority === 'critical' || s.priority === 'high';
     onSave({
       title: s.title.trim(),
       type: s.type,
-      quadrant: (s.type === 'task' && !isInbox) ? s.quadrant : undefined,
-      pillar: !isInbox ? s.pillar : undefined,
+      quadrant: s.type === 'task' ? s.quadrant : undefined,
+      pillar: s.pillar,
       status: s.status,
       priority: s.priority,
       isPriority: computedIsPriority,
@@ -177,98 +150,53 @@ export const TaskModal = ({
     >
       <div 
         onClick={e => e.stopPropagation()} 
-        className="glass-panel-elevated"
+        className="glass-panel-elevated no-scrollbar [&::-webkit-scrollbar]:hidden"
         style={{ 
           background: "var(--bg-surface)",
           border: "1px solid var(--border-strong)",
-          borderRadius: isMobile ? "16px 16px 0 0" : 14, 
+          borderRadius: isMobile ? "20px 20px 0 0" : 18, 
           width: "100%", 
-          maxWidth: 480, 
-          padding: 20, 
+          maxWidth: isMobile ? "100%" : 640, 
+          padding: isMobile ? "20px 16px" : "24px 28px", 
           boxShadow: "var(--shadow-modal)",
-          maxHeight: isMobile ? "92vh" : "88vh",
-          overflowY: "auto"
+          maxHeight: isMobile ? "92vh" : "90vh",
+          overflowY: isMobile ? "auto" : "visible",
+          scrollbarWidth: "none",
+          msOverflowStyle: "none"
         }}
       >
         {/* Modal Header */}
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <span className="card-title" style={{ fontSize: 16 }}>{isEdit ? 'Edit Item' : 'Quick Capture'}</span>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <span className="card-title" style={{ fontSize: 18, fontWeight: 700 }}>
+              {isEdit ? 'Edit Task' : 'Quick Capture'}
+            </span>
             <span 
               className="ui-pill" 
               style={{ 
-                color: destination === 'inbox' ? "#9aa2b4" : activePillarObj.color, 
-                borderColor: destination === 'inbox' ? "var(--border-subtle)" : activePillarObj.border, 
-                background: destination === 'inbox' ? "rgba(255,255,255,0.05)" : activePillarObj.bg,
-                fontSize: 10
+                color: activePillarObj.color, 
+                borderColor: activePillarObj.border, 
+                background: activePillarObj.bg,
+                fontSize: 11,
+                fontWeight: 600,
+                padding: "3px 9px",
+                borderRadius: 6
               }}
             >
-              {destination === 'inbox' ? 'Inbox • Unclassified' : activePillarObj.name}
+              {activePillarObj.name}
             </span>
           </div>
           <button 
             aria-label="Close modal" 
             onClick={onClose} 
             className="btn-ghost" 
-            style={{ padding: 4, borderRadius: 6 }}
+            style={{ padding: 6, borderRadius: 8, cursor: "pointer" }}
           >
-            <X size={16} />
-          </button>
-        </div>
-
-        {/* Destination Switcher */}
-        <div style={{ display: "flex", gap: 6, marginBottom: 14, background: "var(--bg-surface-elevated)", padding: 4, borderRadius: 10, border: "1px solid var(--border-subtle)" }}>
-          <button 
-            type="button"
-            onClick={() => setDestination('inbox')}
-            style={{
-              flex: 1,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 6,
-              padding: "7px 10px",
-              borderRadius: 7,
-              border: destination === 'inbox' ? "1px solid var(--border-default)" : "1px solid transparent",
-              background: destination === 'inbox' ? "var(--bg-surface)" : "transparent",
-              boxShadow: destination === 'inbox' ? "var(--shadow-sm)" : "none",
-              color: destination === 'inbox' ? "var(--text-primary)" : "var(--text-secondary)",
-              fontWeight: destination === 'inbox' ? 600 : 450,
-              fontSize: 12.5,
-              cursor: "pointer",
-              transition: "all 0.15s ease"
-            }}
-          >
-            <Inbox size={13} color={destination === 'inbox' ? "var(--accent-hover)" : "var(--text-tertiary)"} />
-            <span>Save to Inbox</span>
-          </button>
-          <button 
-            type="button"
-            onClick={() => setDestination('direct')}
-            style={{
-              flex: 1,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 6,
-              padding: "7px 10px",
-              borderRadius: 7,
-              border: destination === 'direct' ? "1px solid var(--border-default)" : "1px solid transparent",
-              background: destination === 'direct' ? "var(--bg-surface)" : "transparent",
-              boxShadow: destination === 'direct' ? "var(--shadow-sm)" : "none",
-              color: destination === 'direct' ? "var(--text-primary)" : "var(--text-secondary)",
-              fontWeight: destination === 'direct' ? 600 : 450,
-              fontSize: 12.5,
-              cursor: "pointer",
-              transition: "all 0.15s ease"
-            }}
-          >
-            <Sparkles size={13} color={destination === 'direct' ? activePillarObj.color : "var(--text-tertiary)"} />
-            <span>Assign Pillar & Quadrant</span>
+            <X size={18} />
           </button>
         </div>
         
-        {/* Title input */}
+        {/* Title Input */}
         <input 
           value={title} 
           onChange={e => setTitle(e.target.value)} 
@@ -278,406 +206,322 @@ export const TaskModal = ({
           className="ui-input"
           style={{ 
             width: "100%", 
-            fontSize: 15, 
+            fontSize: 16, 
             fontWeight: 500,
-            padding: "11px 13px", 
-            marginBottom: 14,
+            padding: "13px 16px", 
+            marginBottom: 16,
+            borderRadius: 10,
             border: "1px solid var(--border-strong)"
           }} 
         />
-        
-        {/* Type Selector (horizontal chips) */}
+
+        {/* Task Status & Priority Level */}
         <div style={{ marginBottom: 14 }}>
-          <div className="text-label" style={{ fontSize: 10, marginBottom: 6 }}>Item Type</div>
-          <div style={{ display: "flex", gap: 6, overflowX: "auto", paddingBottom: 4 }}>
-            {ITEM_TYPES.map(t => {
-              const isSelected = type === t.id;
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
+            <span className="text-label" style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em" }}>
+              Task Status
+            </span>
+            <button
+              type="button"
+              onClick={() => setIsPriority(!isPriority)}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 5,
+                padding: "3px 9px",
+                borderRadius: 6,
+                border: `1px solid ${isPriority ? "#6366f1" : "var(--border-subtle)"}`,
+                background: isPriority ? "rgba(99,102,241,0.12)" : "transparent",
+                color: isPriority ? "#6366f1" : "var(--text-secondary)",
+                cursor: "pointer",
+                fontSize: 11.5,
+                fontWeight: isPriority ? 600 : 500
+              }}
+            >
+              <Star size={12} fill={isPriority ? "#6366f1" : "none"} />
+              <span>{isPriority ? 'Top Priority' : 'Mark as Priority'}</span>
+            </button>
+          </div>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            {STATUS_OPTIONS.map(st => {
+              const isSel = status === st.id;
               return (
-                <button 
-                  key={t.id}
-                  onClick={() => setType(t.id)}
-                  style={{ 
-                    padding: "4px 10px", 
-                    borderRadius: 9999, 
-                    background: isSelected ? "rgba(255,255,255,0.15)" : "rgba(255,255,255,0.04)", 
-                    color: isSelected ? "#fff" : "var(--text-secondary)", 
-                    border: `1px solid ${isSelected ? "rgba(255,255,255,0.3)" : "var(--border-subtle)"}`, 
-                    fontSize: 11.5, 
-                    fontWeight: isSelected ? 600 : 450,
-                    cursor: "pointer", 
-                    whiteSpace: "nowrap",
+                <button
+                  key={st.id}
+                  type="button"
+                  onClick={() => setStatus(st.id)}
+                  style={{
+                    padding: "6px 14px",
+                    borderRadius: 7,
+                    border: `1px solid ${isSel ? st.color : "var(--border-subtle)"}`,
+                    background: isSel ? `${st.color}22` : "var(--bg-surface-elevated)",
+                    color: isSel ? st.color : "var(--text-secondary)",
+                    fontSize: 12,
+                    fontWeight: isSel ? 600 : 450,
+                    cursor: "pointer",
                     transition: "all 0.12s ease"
                   }}
                 >
-                  {t.label}
+                  {st.label}
                 </button>
               );
             })}
           </div>
         </div>
 
-        {destination === 'inbox' ? (
-          <div style={{ marginBottom: 14, padding: "8px 12px", borderRadius: 8, background: "rgba(255,255,255,0.02)", border: "1px dashed var(--border-subtle)", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-            <div style={{ fontSize: 12, color: "var(--text-secondary)" }}>
-              Captures to your <strong>Inbox</strong>. Triage pillar and quadrant later.
-            </div>
-            <button 
-              type="button" 
-              onClick={() => setDestination('direct')}
-              className="btn-ghost"
-              style={{ fontSize: 11.5, color: "var(--accent-hover)", padding: "2px 8px" }}
-            >
-              Classify now
-            </button>
+        {/* Priority Level Selector */}
+        <div style={{ marginBottom: 14 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
+            <span className="text-label" style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em" }}>
+              Priority Level
+            </span>
+            <span className="text-meta" style={{ fontSize: 11 }}>
+              {priority === 'critical' ? 'Urgent blocker' : priority === 'high' ? 'High focus' : priority === 'low' ? 'Low / Backlog' : 'Normal execution'}
+            </span>
           </div>
-        ) : (
-          /* Pillar Selection */
-          <div style={{ marginBottom: 14 }}>
-            <div className="text-label" style={{ fontSize: 10, marginBottom: 6 }}>Pillar</div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8 }}>
+            {PRIORITY_OPTIONS.map(po => {
+              const isSel = priority === po.id;
+              return (
+                <button
+                  key={po.id}
+                  type="button"
+                  onClick={() => {
+                    setPriority(po.id);
+                    if (po.id === 'critical' || po.id === 'high') {
+                      setIsPriority(true);
+                    }
+                  }}
+                  style={{
+                    padding: "6px 8px",
+                    borderRadius: 7,
+                    border: `1px solid ${isSel ? po.color : "var(--border-subtle)"}`,
+                    background: isSel ? `${po.color}22` : "var(--bg-surface-elevated)",
+                    color: isSel ? po.color : "var(--text-secondary)",
+                    fontSize: 11.5,
+                    fontWeight: isSel ? 650 : 450,
+                    cursor: "pointer",
+                    transition: "all 0.12s ease",
+                    textAlign: "center"
+                  }}
+                >
+                  {po.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* 1st-Principles Breakdown & Export Trigger Buttons */}
+        {title.trim().length > 0 && (
+          <div style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 14 }}>
+            <button
+              type="button"
+              onClick={() => setShowBreakdownModal(true)}
+              className="btn-secondary"
+              style={{
+                width: "100%",
+                justifyContent: "center",
+                gap: 7,
+                padding: "8px 12px",
+                background: "rgba(168,85,247,0.08)",
+                borderColor: "rgba(168,85,247,0.3)",
+                color: "#c084fc",
+                fontSize: 12.5,
+                fontWeight: 550,
+                borderRadius: 8
+              }}
+            >
+              <Brain size={14} />
+              <span>Break Down Task with 1st-Principles</span>
+              <Sparkles size={12} />
+            </button>
+
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+              <button
+                type="button"
+                onClick={handleExportCurrentTask}
+                className="btn-secondary"
+                style={{
+                  justifyContent: "center",
+                  gap: 6,
+                  padding: "6px 10px",
+                  fontSize: 12,
+                  fontWeight: 500,
+                  color: "var(--text-secondary)",
+                  borderRadius: 7
+                }}
+                title="Export task to Markdown / Backup"
+              >
+                <Download size={13} color="var(--accent-primary)" />
+                <span>Export Task</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShowTaskPromptModal(true)}
+                className="btn-secondary"
+                style={{
+                  justifyContent: "center",
+                  gap: 6,
+                  padding: "6px 10px",
+                  fontSize: 12,
+                  fontWeight: 500,
+                  color: "#6366f1",
+                  borderColor: "rgba(99, 102, 241, 0.25)",
+                  background: "rgba(99, 102, 241, 0.08)",
+                  borderRadius: 7
+                }}
+                title="Export structured prompt for ChatGPT / Claude / Gemini"
+              >
+                <Sparkles size={13} color="#6366f1" />
+                <span>Prompt-Wise</span>
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Pillar & Eisenhower Quadrant in 2 Spacious Columns */}
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1.2fr", gap: 12, marginBottom: 14 }}>
+          <div>
+            <div className="text-label" style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 6 }}>
+              Pillar
+            </div>
             <select 
               value={pillar} 
-              onChange={e => { setPillar(e.target.value as PillarId); setDestination('direct'); }} 
+              onChange={e => setPillar(e.target.value as PillarId)} 
               className="ui-select"
-              style={{ width: "100%", padding: "8px 12px", fontSize: 13 }}
+              style={{ width: "100%", padding: "9px 12px", fontSize: 13, borderRadius: 8 }}
             >
-              {PILLARS.map(p => <option key={p.id} value={p.id}>{p.name} — {p.subtitle}</option>)}
-            </select>
-          </div>
-        )}
-
-        {/* Task Specific Controls */}
-        {type === 'task' && (
-          <>
-            {/* Status & Priority Controls */}
-            <div style={{ marginBottom: 14 }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
-                <span className="text-label" style={{ fontSize: 10 }}>Task Status</span>
-                <button
-                  type="button"
-                  onClick={() => setIsPriority(!isPriority)}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 5,
-                    padding: "3px 8px",
-                    borderRadius: 6,
-                    border: `1px solid ${isPriority ? "#6366f1" : "var(--border-subtle)"}`,
-                    background: isPriority ? "rgba(99,102,241,0.12)" : "transparent",
-                    color: isPriority ? "#6366f1" : "var(--text-secondary)",
-                    cursor: "pointer",
-                    fontSize: 11,
-                    fontWeight: isPriority ? 600 : 450
-                  }}
-                >
-                  <Star size={11} fill={isPriority ? "#6366f1" : "none"} />
-                  <span>{isPriority ? 'Top Priority' : 'Mark as Priority'}</span>
-                </button>
-              </div>
-              <div style={{ display: "flex", gap: 6, overflowX: "auto" }}>
-                {STATUS_OPTIONS.map(st => {
-                  const isSel = status === st.id;
-                  return (
-                    <button
-                      key={st.id}
-                      type="button"
-                      onClick={() => setStatus(st.id)}
-                      style={{
-                        padding: "4px 10px",
-                        borderRadius: 6,
-                        border: `1px solid ${isSel ? st.color : "var(--border-subtle)"}`,
-                        background: isSel ? `${st.color}22` : "var(--bg-surface-elevated)",
-                        color: isSel ? st.color : "var(--text-secondary)",
-                        fontSize: 11.5,
-                        fontWeight: isSel ? 600 : 450,
-                        cursor: "pointer",
-                        transition: "all 0.12s ease"
-                      }}
-                    >
-                      {st.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Priority Level Selector */}
-            <div style={{ marginBottom: 14 }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
-                <span className="text-label" style={{ fontSize: 10 }}>Priority Level</span>
-                <span className="text-meta" style={{ fontSize: 10 }}>
-                  {priority === 'critical' ? 'Urgent blocker' : priority === 'high' ? 'High focus' : priority === 'low' ? 'Low / Backlog' : 'Normal execution'}
-                </span>
-              </div>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 6 }}>
-                {PRIORITY_OPTIONS.map(po => {
-                  const isSel = priority === po.id;
-                  return (
-                    <button
-                      key={po.id}
-                      type="button"
-                      onClick={() => {
-                        setPriority(po.id);
-                        if (po.id === 'critical' || po.id === 'high') {
-                           setIsPriority(true);
-                        }
-                      }}
-                      style={{
-                        padding: "5px 6px",
-                        borderRadius: 6,
-                        border: `1px solid ${isSel ? po.color : "var(--border-subtle)"}`,
-                        background: isSel ? `${po.color}22` : "var(--bg-surface-elevated)",
-                        color: isSel ? po.color : "var(--text-secondary)",
-                        fontSize: 11,
-                        fontWeight: isSel ? 650 : 450,
-                        cursor: "pointer",
-                        transition: "all 0.12s ease",
-                        textAlign: "center"
-                      }}
-                    >
-                      {po.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* 1st-Principles Breakdown & Export Trigger Buttons */}
-            {title.trim().length > 0 && (
-              <div style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 14 }}>
-                <button
-                  type="button"
-                  onClick={() => setShowBreakdownModal(true)}
-                  className="btn-secondary"
-                  style={{
-                    width: "100%",
-                    justifyContent: "center",
-                    gap: 7,
-                    padding: "8px 12px",
-                    background: "rgba(168,85,247,0.08)",
-                    borderColor: "rgba(168,85,247,0.3)",
-                    color: "#c084fc",
-                    fontSize: 12.5,
-                    fontWeight: 550
-                  }}
-                >
-                  <Brain size={14} />
-                  <span>Break Down Task with 1st-Principles</span>
-                  <Sparkles size={12} />
-                </button>
-
-                {/* Two Action Buttons: 1 for Export & 1 for Prompt-Wise */}
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
-                  <button
-                    type="button"
-                    onClick={handleExportCurrentTask}
-                    className="btn-secondary"
-                    style={{
-                      justifyContent: "center",
-                      gap: 6,
-                      padding: "6px 10px",
-                      fontSize: 12,
-                      fontWeight: 500,
-                      color: "var(--text-secondary)",
-                      borderRadius: 7
-                    }}
-                    title="Export task to Markdown / Backup"
-                  >
-                    <Download size={13} color="var(--accent-primary)" />
-                    <span>Export Task</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setShowTaskPromptModal(true)}
-                    className="btn-secondary"
-                    style={{
-                      justifyContent: "center",
-                      gap: 6,
-                      padding: "6px 10px",
-                      fontSize: 12,
-                      fontWeight: 500,
-                      color: "#6366f1",
-                      borderColor: "rgba(99, 102, 241, 0.25)",
-                      background: "rgba(99, 102, 241, 0.08)",
-                      borderRadius: 7
-                    }}
-                    title="Export structured prompt for ChatGPT / Claude / Gemini"
-                  >
-                    <Sparkles size={13} color="#6366f1" />
-                    <span>Prompt-Wise</span>
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {/* Quadrant Selector (when in direct assignment mode) */}
-            {destination === 'direct' && (
-              <div style={{ marginBottom: 14 }}>
-                <div className="text-label" style={{ fontSize: 10, marginBottom: 6 }}>Eisenhower Quadrant</div>
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 6 }}>
-                  {QUADRANTS.map(q => {
-                    const isSelected = quadrant === q.id;
-                    return (
-                      <button 
-                        key={q.id} 
-                        type="button"
-                        onClick={() => { setQuadrant(q.id); setDestination('direct'); }} 
-                        style={{ 
-                          padding: "7px 4px", 
-                          borderRadius: 6, 
-                          background: isSelected ? q.bg : "rgba(255,255,255,0.03)", 
-                          border: `1px solid ${isSelected ? q.color : "var(--border-subtle)"}`, 
-                          color: isSelected ? q.color : "var(--text-secondary)", 
-                          fontSize: 11, 
-                          fontWeight: 650, 
-                          cursor: "pointer", 
-                          transition: "all 0.12s ease",
-                          textAlign: "center"
-                        }}
-                      >
-                        {q.name}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
-            {/* Difficulty, Minutes, Deadline */}
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 80px 1fr", gap: 8, marginBottom: 14 }}>
-              <div>
-                <div className="text-label" style={{ fontSize: 10, marginBottom: 4 }}>Difficulty</div>
-                <select 
-                  value={difficulty} 
-                  onChange={e => setDifficulty(e.target.value as Difficulty)} 
-                  className="ui-select"
-                  style={{ width: "100%", padding: "7px 8px" }}
-                >
-                  <option value="Easy">Easy</option>
-                  <option value="Medium">Medium</option>
-                  <option value="Hard">Hard</option>
-                </select>
-              </div>
-
-              <div>
-                <div className="text-label" style={{ fontSize: 10, marginBottom: 4 }}>Est. Mins</div>
-                <input 
-                  type="number" 
-                  placeholder="30" 
-                  value={estMinutes} 
-                  onChange={e => setEstMinutes(e.target.value)} 
-                  className="ui-input"
-                  style={{ width: "100%", padding: "7px 8px", textAlign: "center" }}
-                />
-              </div>
-
-              <div>
-                <div className="text-label" style={{ fontSize: 10, marginBottom: 4 }}>Deadline</div>
-                <input 
-                  type="date" 
-                  value={deadline} 
-                  onChange={e => setDeadline(e.target.value)} 
-                  className="ui-input"
-                  style={{ width: "100%", padding: "7px 8px" }}
-                />
-              </div>
-            </div>
-
-            {/* Quick Scheduling Presets */}
-            <div style={{ display: "flex", gap: 6, marginBottom: 14, alignItems: "center" }}>
-              <span className="text-meta" style={{ fontSize: 10, color: "var(--text-tertiary)" }}>Quick set:</span>
-              <button 
-                type="button" 
-                onClick={() => setQuickDeadline(0)} 
-                className="btn-ghost" 
-                style={{ fontSize: 11, padding: "2px 8px", borderRadius: 4, background: "rgba(255,255,255,0.03)" }}
-              >
-                Today
-              </button>
-              <button 
-                type="button" 
-                onClick={() => setQuickDeadline(1)} 
-                className="btn-ghost" 
-                style={{ fontSize: 11, padding: "2px 8px", borderRadius: 4, background: "rgba(255,255,255,0.03)" }}
-              >
-                Tomorrow
-              </button>
-              <button 
-                type="button" 
-                onClick={() => setQuickDeadline(7)} 
-                className="btn-ghost" 
-                style={{ fontSize: 11, padding: "2px 8px", borderRadius: 4, background: "rgba(255,255,255,0.03)" }}
-              >
-                +7d Next Week
-              </button>
-              {deadline && (
-                <button 
-                  type="button" 
-                  onClick={() => setQuickDeadline(null)} 
-                  className="btn-ghost" 
-                  style={{ fontSize: 11, padding: "2px 8px", borderRadius: 4, color: "#f43f5e" }}
-                >
-                  Clear
-                </button>
-              )}
-            </div>
-            
-            {/* Functional Project & Goal Links */}
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginBottom: 14 }}>
-              <div>
-                <div className="text-label" style={{ fontSize: 10, marginBottom: 4 }}>Project</div>
-                <select 
-                  value={projectId} 
-                  onChange={e => setProjectId(e.target.value)} 
-                  className="ui-select"
-                  style={{ width: "100%", padding: "7px 8px" }}
-                >
-                  <option value="">None (Independent)</option>
-                  {availableProjects.map(p => (
-                    <option key={p.id} value={p.id}>{p.title}</option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <div className="text-label" style={{ fontSize: 10, marginBottom: 4 }}>Goal</div>
-                <select 
-                  value={goalId} 
-                  onChange={e => setGoalId(e.target.value)} 
-                  className="ui-select"
-                  style={{ width: "100%", padding: "7px 8px" }}
-                >
-                  <option value="">None</option>
-                  {availableGoals.map(g => (
-                    <option key={g.id} value={g.id}>{g.title}</option>
-                  ))}
-                </select>
-              </div>
-            </div>
-          </>
-        )}
-
-        {/* Parent Goal Link for Project type */}
-        {type === 'project' && (
-          <div style={{ marginBottom: 14 }}>
-            <div className="text-label" style={{ fontSize: 10, marginBottom: 4 }}>Parent Goal Link</div>
-            <select 
-              value={goalId} 
-              onChange={e => setGoalId(e.target.value)} 
-              className="ui-select"
-              style={{ width: "100%", padding: "8px 12px" }}
-            >
-              <option value="">None (Stand-alone Project)</option>
-              {availableGoals.map(g => (
-                <option key={g.id} value={g.id}>{g.title}</option>
+              {PILLARS.map(p => (
+                <option key={p.id} value={p.id}>{p.name}</option>
               ))}
             </select>
           </div>
-        )}
+
+          <div>
+            <div className="text-label" style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 6 }}>
+              Eisenhower Quadrant
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 4 }}>
+              {QUADRANTS.map(q => {
+                const isSelected = quadrant === q.id;
+                return (
+                  <button 
+                    key={q.id} 
+                    type="button"
+                    onClick={() => setQuadrant(q.id)} 
+                    style={{ 
+                      padding: "8px 4px", 
+                      borderRadius: 6, 
+                      background: isSelected ? q.bg : "rgba(255,255,255,0.03)", 
+                      border: `1px solid ${isSelected ? q.color : "var(--border-subtle)"}`, 
+                      color: isSelected ? q.color : "var(--text-secondary)", 
+                      fontSize: 11, 
+                      fontWeight: 650, 
+                      cursor: "pointer", 
+                      transition: "all 0.12s ease",
+                      textAlign: "center"
+                    }}
+                  >
+                    {q.name}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Difficulty, Minutes, Deadline */}
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 90px 1.2fr", gap: 10, marginBottom: 8 }}>
+          <div>
+            <div className="text-label" style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 5 }}>
+              Difficulty
+            </div>
+            <select 
+              value={difficulty} 
+              onChange={e => setDifficulty(e.target.value as Difficulty)} 
+              className="ui-select"
+              style={{ width: "100%", padding: "8px 10px", fontSize: 13, borderRadius: 8 }}
+            >
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </div>
+
+          <div>
+            <div className="text-label" style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 5 }}>
+              Est. Mins
+            </div>
+            <input 
+              type="number" 
+              placeholder="30" 
+              value={estMinutes} 
+              onChange={e => setEstMinutes(e.target.value)} 
+              className="ui-input"
+              style={{ width: "100%", padding: "8px 10px", textAlign: "center", fontSize: 13, borderRadius: 8 }}
+            />
+          </div>
+
+          <div>
+            <div className="text-label" style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 5 }}>
+              Deadline
+            </div>
+            <input 
+              type="date" 
+              value={deadline} 
+              onChange={e => setDeadline(e.target.value)} 
+              className="ui-input"
+              style={{ width: "100%", padding: "8px 10px", fontSize: 13, borderRadius: 8 }}
+            />
+          </div>
+        </div>
+
+        {/* Quick Scheduling Presets */}
+        <div style={{ display: "flex", gap: 6, marginBottom: 14, alignItems: "center" }}>
+          <span className="text-meta" style={{ fontSize: 11, color: "var(--text-tertiary)" }}>Quick set:</span>
+          <button 
+            type="button" 
+            onClick={() => setQuickDeadline(0)} 
+            className="btn-ghost" 
+            style={{ fontSize: 11.5, padding: "3px 9px", borderRadius: 5, background: "rgba(255,255,255,0.03)", cursor: "pointer" }}
+          >
+            Today
+          </button>
+          <button 
+            type="button" 
+            onClick={() => setQuickDeadline(1)} 
+            className="btn-ghost" 
+            style={{ fontSize: 11.5, padding: "3px 9px", borderRadius: 5, background: "rgba(255,255,255,0.03)", cursor: "pointer" }}
+          >
+            Tomorrow
+          </button>
+          <button 
+            type="button" 
+            onClick={() => setQuickDeadline(7)} 
+            className="btn-ghost" 
+            style={{ fontSize: 11.5, padding: "3px 9px", borderRadius: 5, background: "rgba(255,255,255,0.03)", cursor: "pointer" }}
+          >
+            +7d Next Week
+          </button>
+          {deadline && (
+            <button 
+              type="button" 
+              onClick={() => setQuickDeadline(null)} 
+              className="btn-ghost" 
+              style={{ fontSize: 11.5, padding: "3px 9px", borderRadius: 5, color: "#f43f5e", cursor: "pointer" }}
+            >
+              Clear
+            </button>
+          )}
+        </div>
         
         {/* Markdown Details / Body */}
         <div style={{ marginBottom: 14 }}>
-          <div className="text-label" style={{ fontSize: 10, marginBottom: 4 }}>Notes & Details (Markdown / [[Wiki Link]])</div>
+          <div className="text-label" style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 5 }}>
+            Notes & Details (Markdown / [[Wiki Link]])
+          </div>
           <textarea 
             value={body}
             onChange={e => setBody(e.target.value)}
@@ -685,58 +529,33 @@ export const TaskModal = ({
             className="ui-input"
             style={{ 
               width: "100%", 
-              height: type === 'task' ? 70 : 120, 
-              padding: "10px 12px", 
+              height: 68, 
+              padding: "10px 14px", 
               resize: "vertical", 
               lineHeight: 1.5,
-              fontSize: 13
+              fontSize: 13,
+              borderRadius: 8
             }}
           />
         </div>
 
-        {/* Tags & Privacy */}
-        <div style={{ display: "flex", gap: 10, marginBottom: 18, alignItems: "center" }}>
-          <div style={{ flex: 1 }}>
-            <input 
-              value={tags.join(', ')} 
-              onChange={e => setTags(e.target.value.split(',').map(t => t.trim()).filter(Boolean))} 
-              placeholder="Tags (comma separated, e.g. habit, deepwork)" 
-              className="ui-input"
-              style={{ width: "100%", padding: "8px 12px" }}
-            />
-          </div>
-          <label 
-            style={{ 
-              display: "flex", 
-              alignItems: "center", 
-              gap: 6, 
-              color: isPrivate ? "#f43f5e" : "var(--text-secondary)", 
-              fontSize: 12, 
-              cursor: "pointer", 
-              background: isPrivate ? "rgba(244,63,94,0.1)" : "rgba(255,255,255,0.04)", 
-              padding: "8px 12px", 
-              borderRadius: 8, 
-              border: `1px solid ${isPrivate ? "rgba(244,63,94,0.3)" : "var(--border-default)"}`,
-              userSelect: "none"
-            }}
-          >
-            <input 
-              type="checkbox" 
-              checked={isPrivate} 
-              onChange={e => setIsPrivate(e.target.checked)} 
-              style={{ accentColor: "#f43f5e" }}
-            />
-            <Lock size={12} />
-            <span>Private</span>
-          </label>
+        {/* Tags (Full width, private checkbox removed) */}
+        <div style={{ marginBottom: 18 }}>
+          <input 
+            value={tags.join(', ')} 
+            onChange={e => setTags(e.target.value.split(',').map(t => t.trim()).filter(Boolean))} 
+            placeholder="Tags (comma separated, e.g. habit, deepwork)" 
+            className="ui-input"
+            style={{ width: "100%", padding: "9px 14px", fontSize: 13, borderRadius: 8 }}
+          />
         </div>
 
         {/* Action Buttons */}
-        <div style={{ display: "flex", gap: 10 }}>
+        <div style={{ display: "flex", gap: 12 }}>
           <button 
             onClick={onClose}
             className="btn-secondary"
-            style={{ flex: 1, padding: "10px" }}
+            style={{ flex: 1, padding: "12px", fontSize: 14, fontWeight: 600, cursor: "pointer", borderRadius: 10 }}
           >
             Cancel
           </button>
@@ -745,12 +564,16 @@ export const TaskModal = ({
             className="btn-primary"
             style={{ 
               flex: 2, 
-              padding: "10px", 
-              gap: 6
+              padding: "12px", 
+              fontSize: 14,
+              fontWeight: 650,
+              gap: 8,
+              cursor: "pointer",
+              borderRadius: 10
             }}
           >
             <span>{isEdit ? 'Save Changes' : 'Create Item'}</span>
-            <kbd style={{ background: "rgba(0,0,0,0.15)", color: "#000", border: "none" }}>⌘↵</kbd>
+            <kbd style={{ background: "rgba(0,0,0,0.15)", color: "#000", border: "none", fontSize: 11, padding: "2px 6px", borderRadius: 4 }}>⌘↵</kbd>
           </button>
         </div>
       </div>
@@ -776,8 +599,8 @@ export const TaskModal = ({
                 const parentId = await useStore.getState().addItem({
                   title: title.trim(),
                   type: 'task',
-                  quadrant: destination === 'direct' ? quadrant : undefined,
-                  pillar: destination === 'direct' ? pillar : undefined,
+                  quadrant: quadrant,
+                  pillar: pillar,
                   status,
                   priority,
                   isPriority: isPriority || priority === 'critical' || priority === 'high',
