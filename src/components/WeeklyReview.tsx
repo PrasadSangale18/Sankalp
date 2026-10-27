@@ -20,7 +20,6 @@ import {
 
 export const WeeklyReview = () => {
   const items = useStore(s => s.items);
-  const showPrivate = useStore(s => s.showPrivate);
   const updateItem = useStore(s => s.updateItem);
   const trashItem = useStore(s => s.trashItem);
   const archiveItem = useStore(s => s.archiveItem);
@@ -28,9 +27,9 @@ export const WeeklyReview = () => {
   const [step, setStep] = useState<number>(1);
   const [now] = useState(() => Date.now());
 
-  const inboxItems = useMemo(() => selectInboxItems(items, showPrivate), [items, showPrivate]);
+  const inboxItems = useMemo(() => selectInboxItems(items, true), [items]);
   
-  const stalledTasks = useMemo(() => selectStalledTasks(items, now, showPrivate), [items, now, showPrivate]);
+  const stalledTasks = useMemo(() => selectStalledTasks(items, now, true), [items, now]);
 
   const allActiveTasks = useMemo(() => {
     return items.filter(i => 
@@ -38,10 +37,9 @@ export const WeeklyReview = () => {
       !i.deletedAt && 
       !i.isArchived && 
       i.status !== 'done' && 
-      i.status !== 'dropped' &&
-      (showPrivate || !i.isPrivate)
+      i.status !== 'dropped'
     );
-  }, [items, showPrivate]);
+  }, [items]);
 
   const priorityItems = useMemo(() => {
     return allActiveTasks.filter(t => t.isPriority);
@@ -52,10 +50,9 @@ export const WeeklyReview = () => {
       i.type === 'task' && 
       !i.deletedAt && 
       !i.isArchived && 
-      i.status === 'done' && 
-      (showPrivate || !i.isPrivate)
+      i.status === 'done'
     );
-  }, [items, showPrivate]);
+  }, [items]);
 
   // Pillar reflection stats
   const pillarStats = useMemo(() => {
@@ -65,8 +62,7 @@ export const WeeklyReview = () => {
         t.type === 'task' && 
         !t.deletedAt && 
         t.pillar === p.id && 
-        t.status === 'done' && 
-        (showPrivate || !t.isPrivate)
+        t.status === 'done'
       ).length;
       return {
         pillar: p,
@@ -75,7 +71,7 @@ export const WeeklyReview = () => {
         total: pActive + pFinished
       };
     });
-  }, [allActiveTasks, items, showPrivate]);
+  }, [allActiveTasks, items]);
 
   const archiveAllFinished = async () => {
     for (const item of finishedItems) {

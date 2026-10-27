@@ -12,8 +12,6 @@ import {
   Settings, 
   Trash2, 
   Plus, 
-  Lock, 
-  Globe, 
   ArrowRight,
   CheckCircle2,
   Target,
@@ -38,8 +36,6 @@ export const CommandPalette = ({
   onEditItem
 }: CommandPaletteProps) => {
   const items = useStore(state => state.items);
-  const showPrivate = useStore(state => state.showPrivate);
-  const setShowPrivate = useStore(state => state.setShowPrivate);
 
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -82,9 +78,8 @@ export const CommandPalette = ({
     { id: 'nav-review', label: 'Weekly Review', category: 'Utilities & Review', icon: CalendarCheck, action: () => onNavigate('review') },
     { id: 'nav-settings', label: 'Settings & Storage', category: 'Utilities & Review', icon: Settings, action: () => onNavigate('settings') },
     { id: 'nav-trash', label: 'Trash & Archive', category: 'Utilities & Review', icon: Trash2, action: () => onNavigate('trash') },
-    { id: 'act-capture', label: 'Quick Capture Item', category: 'Actions', icon: Plus, action: () => onOpenCapture() },
-    { id: 'act-private', label: showPrivate ? 'Hide Private Items' : 'Show Private Items', category: 'Actions', icon: showPrivate ? Globe : Lock, action: () => setShowPrivate(!showPrivate) }
-  ], [onNavigate, onOpenCapture, showPrivate, setShowPrivate]);
+    { id: 'act-capture', label: 'Quick Capture Item', category: 'Actions', icon: Plus, action: () => onOpenCapture() }
+  ], [onNavigate, onOpenCapture]);
 
   // Search results
   const filteredCommands = useMemo(() => {
@@ -97,7 +92,7 @@ export const CommandPalette = ({
     if (!query.trim()) return [];
     const q = query.toLowerCase();
     return items
-      .filter(i => !i.deletedAt && !i.isArchived && (showPrivate || !i.isPrivate))
+      .filter(i => !i.deletedAt && !i.isArchived)
       .filter(i => 
         i.title.toLowerCase().includes(q) || 
         (i.body && i.body.toLowerCase().includes(q)) ||
@@ -106,7 +101,7 @@ export const CommandPalette = ({
         (i.category && i.category.toLowerCase().includes(q))
       )
       .slice(0, 8);
-  }, [items, query, showPrivate]);
+  }, [items, query]);
 
   // Conversational Personal RAG synthesis
   const aiSynthesis = useMemo(() => {
@@ -114,7 +109,7 @@ export const CommandPalette = ({
     const qLower = query.toLowerCase();
 
     const matched = items.filter(i => 
-      !i.deletedAt && !i.isArchived && (showPrivate || !i.isPrivate) &&
+      !i.deletedAt && !i.isArchived &&
       (i.title.toLowerCase().includes(qLower) || (i.body && i.body.toLowerCase().includes(qLower)) || (i.tags && i.tags.some(t => t.toLowerCase().includes(qLower))))
     );
 
@@ -140,7 +135,7 @@ export const CommandPalette = ({
       summary: summaryText,
       sources: topItems
     };
-  }, [items, query, showPrivate]);
+  }, [items, query]);
 
   const totalResults = filteredCommands.length + searchedItems.length;
 

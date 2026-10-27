@@ -49,7 +49,6 @@ export const TodayView = ({
   const addItem = useStore(state => state.addItem);
   const updateItem = useStore(state => state.updateItem);
   const toggleTaskStatus = useStore(state => state.toggleTaskStatus);
-  const showPrivate = useStore(state => state.showPrivate);
   const user = useStore(state => state.user);
 
   const [hoveredTaskId, setHoveredTaskId] = useState<string | null>(null);
@@ -80,10 +79,9 @@ export const TodayView = ({
     return items.filter(t => 
       t.type === 'task' && 
       !t.deletedAt && 
-      !t.isArchived && 
-      (showPrivate || !t.isPrivate)
+      !t.isArchived
     );
-  }, [items, showPrivate]);
+  }, [items]);
 
   // 1. Overdue tasks
   const overdueTasks = useMemo(() => {

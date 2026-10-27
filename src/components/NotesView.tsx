@@ -7,7 +7,6 @@ import {
   Trash2, 
   Pin, 
   Tag, 
-  Lock, 
   ArrowUpRight, 
   Search, 
   Plus, 
@@ -32,7 +31,6 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
   const items = useStore(state => state.items);
   const trashItem = useStore(state => state.trashItem);
   const updateItem = useStore(state => state.updateItem);
-  const showPrivate = useStore(state => state.showPrivate);
 
   const [viewMode, setViewMode] = useState<NoteViewMode>('board');
   const [searchQuery, setSearchQuery] = useState('');
@@ -40,8 +38,8 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
   const [activePillar, setActivePillar] = useState<string>('all');
 
   const notes = useMemo(() => {
-    return selectNotes(items, validTypes, showPrivate);
-  }, [items, showPrivate]);
+    return selectNotes(items, validTypes, true);
+  }, [items]);
 
   const allTags = useMemo(() => {
     const tags = new Set<string>();
@@ -50,8 +48,8 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
   }, [notes]);
 
   const activeVisibleItems = useMemo(() => {
-    return items.filter(i => !i.deletedAt && !i.isArchived && (showPrivate || !i.isPrivate));
-  }, [items, showPrivate]);
+    return items.filter(i => !i.deletedAt && !i.isArchived);
+  }, [items]);
 
   // Filtered notes
   const filteredNotes = useMemo(() => {
@@ -322,7 +320,6 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
                   <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                     {isPinned && <Pin size={12} color="#6366f1" fill="#6366f1" />}
                     <span style={{ fontSize: 14.5, fontWeight: 600, color: "var(--text-primary)" }}>{note.title}</span>
-                    {note.isPrivate && <Lock size={12} color="#f43f5e" />}
                   </div>
 
                   {note.body && (

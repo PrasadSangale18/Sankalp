@@ -73,8 +73,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
   );
 
-  const showPrivate = useStore(state => state.showPrivate);
-  const qTasks = selectDashboardTasks(items, activePillar, showPrivate);
+  const qTasks = selectDashboardTasks(items, activePillar, true);
   const activeTask = useMemo(() => items.find(i => i.id === activeId), [activeId, items]);
 
   // Brian Tracy's "Eat That Frog" - Most Important Task (MIT) from Suhail & Upwork

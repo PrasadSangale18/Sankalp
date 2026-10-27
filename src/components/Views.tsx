@@ -21,16 +21,15 @@ export const ListView = ({ onEditTask }: { onEditTask: (item: Item) => void }) =
   const [sortOption, setSortOption] = useState<'easy-short' | 'hard-long' | 'deadline' | 'newest'>('newest');
   const [now] = useState(() => Date.now());
 
-  const showPrivate = useStore(state => state.showPrivate);
-  const tasks = useMemo(() => items.filter(t => t.type === 'task' && !t.deletedAt && !t.isArchived && t.pillar && t.quadrant && (showPrivate || !t.isPrivate)), [items, showPrivate]);
+  const tasks = useMemo(() => items.filter(t => t.type === 'task' && !t.deletedAt && !t.isArchived && t.pillar && t.quadrant), [items]);
 
   const displayTasks = useMemo(() => {
     return filterAndSortTasks(
       tasks, 
-      { search, pillar: filterPillar, status: filterStatus, difficulty: filterDifficulty, deadline: filterDeadline, showPrivate },
+      { search, pillar: filterPillar, status: filterStatus, difficulty: filterDifficulty, deadline: filterDeadline, showPrivate: true },
       sortOption
     );
-  }, [tasks, search, filterPillar, filterStatus, filterDifficulty, filterDeadline, sortOption, showPrivate]);
+  }, [tasks, search, filterPillar, filterStatus, filterDifficulty, filterDeadline, sortOption]);
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
@@ -236,8 +235,7 @@ export const InboxView = ({ onEditTask }: { onEditTask: (item: Item) => void }) 
   const updateItem = useStore(state => state.updateItem);
   const trashItem = useStore(state => state.trashItem);
 
-  const showPrivate = useStore(state => state.showPrivate);
-  const inboxItems = selectInboxItems(items, showPrivate);
+  const inboxItems = selectInboxItems(items, true);
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>

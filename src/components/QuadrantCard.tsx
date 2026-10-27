@@ -8,7 +8,6 @@ import {
   Plus, 
   Clock, 
   Calendar, 
-  Lock,
   Radio,
   Flame
 } from 'lucide-react';
@@ -176,14 +175,8 @@ const SortableTaskItem = ({
         </span>
         
         {/* Meta Chips */}
-        {(task.difficulty || task.estMinutes || task.deadline || task.tags?.length || task.isPrivate) && (
+        {(task.difficulty || task.estMinutes || task.deadline || task.tags?.length) && (
           <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
-            {task.isPrivate && (
-              <span className="inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/[0.04] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/[0.06]">
-                <Lock size={10} strokeWidth={1.75} />
-                <span>Private</span>
-              </span>
-            )}
 
             {task.difficulty && (
               <span 
@@ -287,7 +280,6 @@ export const QuadrantCard = ({
   const items = useStore(state => state.items);
   const toggleTaskStatus = useStore(state => state.toggleTaskStatus);
   const trashItem = useStore(state => state.trashItem);
-  const showPrivate = useStore(state => state.showPrivate);
   const [now] = useState(() => Date.now());
 
   const { setNodeRef, isOver } = useDroppable({ id: quadrantId, data: { type: 'Quadrant', quadrantId } });
@@ -298,8 +290,7 @@ export const QuadrantCard = ({
     !t.deletedAt && 
     !t.isArchived && 
     t.pillar === activePillar && 
-    t.quadrant === quadrantId && 
-    (showPrivate || !t.isPrivate)
+    t.quadrant === quadrantId
   );
   
   qTasks.sort((a, b) => {
