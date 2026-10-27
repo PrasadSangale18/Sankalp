@@ -12,26 +12,43 @@ import { TopBar } from './components/TopBar';
 import { Sidebar } from './components/Sidebar';
 import { NotesView } from './components/NotesView';
 import { MindMap } from './components/MindMap';
+import { HabitsView } from './components/habits/HabitsView';
+
+// Safe lazy loading wrapper that auto-reloads once if a production deployment updated chunk hashes
+function safeLazy<T extends React.ComponentType<any>>(
+  factory: () => Promise<{ default: T }>
+) {
+  return lazy(() =>
+    factory().catch((error) => {
+      console.warn('Lazy chunk load failed, retrying once with fresh assets...', error);
+      const key = 'sankalp_chunk_retry';
+      if (typeof window !== 'undefined' && !sessionStorage.getItem(key)) {
+        sessionStorage.setItem(key, 'true');
+        window.location.reload();
+      }
+      throw error;
+    })
+  );
+}
 
 // Secondary workspaces & tools loaded on demand via code-splitting
-const ImportView = lazy(() => import('./components/ImportView').then(m => ({ default: m.ImportView })));
-const SettingsView = lazy(() => import('./components/SettingsView').then(m => ({ default: m.SettingsView })));
-const ProjectsView = lazy(() => import('./components/ProjectsView').then(m => ({ default: m.ProjectsView })));
-const SmartOrganizer = lazy(() => import('./components/SmartOrganizer').then(m => ({ default: m.SmartOrganizer })));
-const WeeklyReview = lazy(() => import('./components/WeeklyReview').then(m => ({ default: m.WeeklyReview })));
-const LoginScreen = lazy(() => import('./components/LoginScreen').then(m => ({ default: m.LoginScreen })));
-const HabitsView = lazy(() => import('./components/habits/HabitsView').then(m => ({ default: m.HabitsView })));
-const DayTimeline = lazy(() => import('./components/productivity/DayTimeline').then(m => ({ default: m.DayTimeline })));
-const ProductivityUtilsView = lazy(() => import('./components/productivity/ProductivityUtilsView').then(m => ({ default: m.ProductivityUtilsView })));
-const SystemArchitectureView = lazy(() => import('./components/SystemArchitectureView').then(m => ({ default: m.SystemArchitectureView })));
+const ImportView = safeLazy(() => import('./components/ImportView').then(m => ({ default: m.ImportView })));
+const SettingsView = safeLazy(() => import('./components/SettingsView').then(m => ({ default: m.SettingsView })));
+const ProjectsView = safeLazy(() => import('./components/ProjectsView').then(m => ({ default: m.ProjectsView })));
+const SmartOrganizer = safeLazy(() => import('./components/SmartOrganizer').then(m => ({ default: m.SmartOrganizer })));
+const WeeklyReview = safeLazy(() => import('./components/WeeklyReview').then(m => ({ default: m.WeeklyReview })));
+const LoginScreen = safeLazy(() => import('./components/LoginScreen').then(m => ({ default: m.LoginScreen })));
+const DayTimeline = safeLazy(() => import('./components/productivity/DayTimeline').then(m => ({ default: m.DayTimeline })));
+const ProductivityUtilsView = safeLazy(() => import('./components/productivity/ProductivityUtilsView').then(m => ({ default: m.ProductivityUtilsView })));
+const SystemArchitectureView = safeLazy(() => import('./components/SystemArchitectureView').then(m => ({ default: m.SystemArchitectureView })));
 
 // On-demand Modals & Slide-out Panels (deferred until invoked)
-const CommandPalette = lazy(() => import('./components/CommandPalette').then(m => ({ default: m.CommandPalette })));
-const ExportModal = lazy(() => import('./components/ExportModal').then(m => ({ default: m.ExportModal })));
-const PromptWiseModal = lazy(() => import('./components/PromptWiseModal').then(m => ({ default: m.PromptWiseModal })));
-const PrahariCopilotChat = lazy(() => import('./components/chat/PrahariCopilotChat').then(m => ({ default: m.PrahariCopilotChat })));
-const FlowCockpitModal = lazy(() => import('./components/focus/FlowCockpitModal').then(m => ({ default: m.FlowCockpitModal })));
-const EveningChronicleModal = lazy(() => import('./components/productivity/EveningChronicleModal').then(m => ({ default: m.EveningChronicleModal })));
+const CommandPalette = safeLazy(() => import('./components/CommandPalette').then(m => ({ default: m.CommandPalette })));
+const ExportModal = safeLazy(() => import('./components/ExportModal').then(m => ({ default: m.ExportModal })));
+const PromptWiseModal = safeLazy(() => import('./components/PromptWiseModal').then(m => ({ default: m.PromptWiseModal })));
+const PrahariCopilotChat = safeLazy(() => import('./components/chat/PrahariCopilotChat').then(m => ({ default: m.PrahariCopilotChat })));
+const FlowCockpitModal = safeLazy(() => import('./components/focus/FlowCockpitModal').then(m => ({ default: m.FlowCockpitModal })));
+const EveningChronicleModal = safeLazy(() => import('./components/productivity/EveningChronicleModal').then(m => ({ default: m.EveningChronicleModal })));
 
 import { FONT_URL } from './theme/tokens';
 import { HUB_TOOL_COUNT } from './components/productivity/productivityMethodsData';
@@ -142,7 +159,7 @@ export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false); // Mobile drawer state
   const [isPinned, setIsPinned] = useState<boolean>(() => {
     if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('sankalp_sidebar_pinned');
+      const saved = localStorage.getItem('sankalp_sidebar_pinned_v3');
       if (saved !== null) return saved === 'true';
       return window.innerWidth >= 1024;
     }
@@ -171,7 +188,7 @@ export default function App() {
     setIsPinned(prev => {
       const next = !prev;
       try {
-        localStorage.setItem('sankalp_sidebar_pinned', String(next));
+        localStorage.setItem('sankalp_sidebar_pinned_v3', String(next));
       } catch {}
       return next;
     });
@@ -217,8 +234,26 @@ export default function App() {
   const [activePillar, setActivePillar] = useState<PillarId>("physical");
   const [showUtilitiesModal, setShowUtilitiesModal] = useState(false);
   
-  // Prahari Copilot, Flow, and Journal state
-  const [showCopilot, setShowCopilot] = useState(false);
+  // Prahari Copilot, Flow, and Journal state (Defaults to open on desktop alongside Sidebar)
+  const [showCopilot, setShowCopilot] = useState<boolean>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('sankalp_copilot_open_v3');
+      if (saved !== null) return saved === 'true';
+      return window.innerWidth >= 1024;
+    }
+    return true;
+  });
+
+  const handleToggleCopilot = useCallback((forceState?: boolean) => {
+    setShowCopilot(prev => {
+      const next = typeof forceState === 'boolean' ? forceState : !prev;
+      try {
+        localStorage.setItem('sankalp_copilot_open_v3', String(next));
+      } catch {}
+      return next;
+    });
+  }, []);
+
   const [copilotDocked, setCopilotDocked] = useState(false);
   const [copilotPrompt, setCopilotPrompt] = useState<string | undefined>(undefined);
   const [showFlowModal, setShowFlowModal] = useState(false);
@@ -407,7 +442,7 @@ export default function App() {
         onTabChange={(tab) => {
           if (tab === 'assistant') {
             setCopilotPrompt(undefined);
-            setShowCopilot(true);
+            handleToggleCopilot(true);
           } else {
             setActiveSection(tab);
           }
@@ -431,10 +466,12 @@ export default function App() {
         onOpenUtilities={() => setShowUtilitiesModal(true)}
       />
 
-      {/* Main Content Area with Dynamic Offset */}
+      {/* Main Content Area with Dynamic 3-Column Split Offsets */}
       <main 
         className={`flex-1 flex flex-col h-screen relative z-1 overflow-hidden transition-all duration-300 ease-in-out ${
           isPinned ? 'lg:pl-[272px]' : 'lg:pl-0'
+        } ${
+          showCopilot ? (copilotDocked ? 'lg:pr-[500px]' : 'lg:pr-[440px]') : ''
         }`}
       >
         {/* Scrollable Viewport with Sticky Liquid Glass TopBar */}
@@ -453,9 +490,10 @@ export default function App() {
             onToggleDarkMode={toggleTheme}
             activePillar={activeSection === 'tasks' ? activePillar : undefined}
             onOpenPromptWise={() => setShowPromptModal(true)}
+            isCopilotOpen={showCopilot}
             onOpenCopilot={() => {
               setCopilotPrompt(undefined);
-              setShowCopilot(true);
+              handleToggleCopilot(true);
             }}
             onQuickCapture={() => {
               setEditingTask(undefined);
@@ -634,9 +672,7 @@ export default function App() {
 
           {/* 5. ATOMIC HABITS & ROUTINES WORKSPACE */}
           {activeSection === "habits" && (
-            <Suspense fallback={<SankalpLoadingFallback message="Loading Atomic Habits & Streaks..." />}>
-              <HabitsView />
-            </Suspense>
+            <HabitsView />
           )}
 
           {/* 6. FOCUS TIMER & CIRCADIAN CALENDAR SCHEDULE (Unified Deep Work Workspace) */}
@@ -1131,27 +1167,29 @@ export default function App() {
         </div>
       )}
 
-      {/* Floating SANKALP Copilot Toggle Pill */}
-      <button
-        type="button"
-        onClick={() => {
-          setCopilotPrompt(undefined);
-          setShowCopilot(prev => !prev);
-        }}
-        className="fixed bottom-[74px] sm:bottom-6 right-4 sm:right-6 z-40 flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white text-xs font-black shadow-[0_4px_20px_rgba(46,125,91,0.4)] hover:shadow-[0_6px_28px_rgba(46,125,91,0.55)] active:scale-95 transition-all cursor-pointer border border-white/20 select-none"
-        title="Toggle SANKALP Copilot"
-      >
-        <Sparkles size={15} />
-        <span className="hidden sm:inline font-mono">SANKALP</span>
-        <span className="w-2 h-2 rounded-full bg-[#72C68B] animate-pulse" />
-      </button>
+      {/* Floating SANKALP Copilot Toggle Pill (shown only when Copilot is closed) */}
+      {!showCopilot && (
+        <button
+          type="button"
+          onClick={() => {
+            setCopilotPrompt(undefined);
+            handleToggleCopilot(true);
+          }}
+          className="fixed bottom-[74px] sm:bottom-6 right-4 sm:right-6 z-40 flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white text-xs font-black shadow-[0_4px_20px_rgba(46,125,91,0.4)] hover:shadow-[0_6px_28px_rgba(46,125,91,0.55)] active:scale-95 transition-all cursor-pointer border border-white/20 select-none"
+          title="Toggle SANKALP Copilot"
+        >
+          <Sparkles size={15} />
+          <span className="hidden sm:inline font-mono">SANKALP</span>
+          <span className="w-2 h-2 rounded-full bg-[#72C68B] animate-pulse" />
+        </button>
+      )}
 
       {/* Prahari Antigravity AI Copilot Dock / Slide-out Chat */}
       {showCopilot && (
         <Suspense fallback={null}>
           <PrahariCopilotChat
             isOpen={showCopilot}
-            onClose={() => setShowCopilot(false)}
+            onClose={() => handleToggleCopilot(false)}
             initialPrompt={copilotPrompt}
             isDocked={copilotDocked}
             onToggleDock={() => setCopilotDocked(prev => !prev)}

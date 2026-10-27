@@ -28,12 +28,39 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   static getDerivedStateFromError(error: Error): Partial<State> {
+    // If the error is a dynamic import failure caused by a deployment chunk update, auto-reload once
+    const msg = error?.message || '';
+    if (
+      msg.includes('Failed to fetch dynamically imported module') ||
+      msg.includes('error loading dynamically imported module') ||
+      msg.includes('Loading chunk')
+    ) {
+      const reloadKey = 'sankalp_chunk_autoreload';
+      if (typeof window !== 'undefined' && !sessionStorage.getItem(reloadKey)) {
+        sessionStorage.setItem(reloadKey, 'true');
+        window.location.reload();
+        return { hasError: false, error: null };
+      }
+    }
     return { hasError: true, error };
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     console.error('SANKALP Uncaught Application Error:', error, errorInfo);
     this.setState({ errorInfo });
+
+    const msg = error?.message || '';
+    if (
+      msg.includes('Failed to fetch dynamically imported module') ||
+      msg.includes('error loading dynamically imported module') ||
+      msg.includes('Loading chunk')
+    ) {
+      const reloadKey = 'sankalp_chunk_autoreload';
+      if (typeof window !== 'undefined' && !sessionStorage.getItem(reloadKey)) {
+        sessionStorage.setItem(reloadKey, 'true');
+        window.location.reload();
+      }
+    }
   }
 
   handleReload = () => {
