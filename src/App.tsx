@@ -71,8 +71,8 @@ const PATH_TO_SECTION: Record<string, string> = {
   '/organizer': 'organizer',
   '/canvas': 'mindmap',
   '/mindmap': 'mindmap',
-  '/journal': 'tasks',
-  '/analytics': 'analytics',
+  '/journal': 'journal',
+  '/analytics': 'tasks',
   '/import': 'import',
   '/review': 'review',
   '/settings': 'settings',
@@ -95,8 +95,8 @@ const SECTION_TO_PATH: Record<string, string> = {
   goals: '/',
   organizer: '/organizer',
   mindmap: '/canvas',
-  journal: '/',
-  analytics: '/analytics',
+  journal: '/journal',
+  analytics: '/',
   import: '/import',
   review: '/review',
   settings: '/settings',
@@ -117,8 +117,7 @@ const SECTION_TITLES: Record<string, string> = {
   goals: 'Autonomous Life OS',
   organizer: 'Smart Organizer',
   mindmap: 'Mind Map',
-  journal: 'Autonomous Life OS',
-  analytics: 'Productivity Analytics',
+  journal: 'Daily Journal',
   import: 'CSV Bulk Import',
   review: 'Weekly Operating Review',
   settings: 'Settings & Storage',
@@ -473,7 +472,7 @@ export default function App() {
               activeSection === "notes" ? "Notes & Knowledge" :
               activeSection === "organizer" ? "Smart Organizer" :
               activeSection === "mindmap" ? "Mind Map" :
-              activeSection === "analytics" ? "Productivity Analytics" :
+              activeSection === "journal" ? "Daily Journal" :
               activeSection === "import" ? "CSV Bulk Import" :
               activeSection === "review" ? "Weekly Review" :
               activeSection === "settings" ? "Settings" :
@@ -715,7 +714,45 @@ export default function App() {
             </div>
           )}
 
-          
+          {/* 8. DAILY JOURNAL & EVENING CHRONICLE */}
+          {activeSection === "journal" && (
+            <div className="max-w-4xl mx-auto w-full py-4 space-y-4">
+              <div className="rounded-2xl p-6 bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-[0_4px_20px_rgba(46,125,91,0.06)] space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-[#E1E8DF] dark:border-[#303B30]">
+                  <div>
+                    <h2 className="text-xl font-black text-[#202820] dark:text-white">Daily Journal & Evening Chronicle</h2>
+                    <p className="text-xs text-[#667166] dark:text-slate-400 font-medium">Daily win reflection, energy pulse calibration, and closing ritual</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowJournalModal(true)}
+                    className="px-4 py-2 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white text-xs font-bold cursor-pointer shadow-xs active:scale-95 transition-all"
+                  >
+                    Open Evening Chronicle
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div className="p-4 rounded-xl bg-[#F8FAF7] dark:bg-[#202A21] border border-[#E1E8DF] dark:border-[#303B30] shadow-2xs">
+                    <span className="text-[10px] font-mono font-bold uppercase text-[#667166] dark:text-slate-400 block">Completed Today</span>
+                    <span className="text-2xl font-black text-[#39845A] dark:text-[#72C68B] font-mono mt-1 block">{doneTasks}</span>
+                    <span className="text-[11px] text-[#667166] dark:text-slate-500 font-medium">Tasks closed</span>
+                  </div>
+                  <div className="p-4 rounded-xl bg-[#F8FAF7] dark:bg-[#202A21] border border-[#E1E8DF] dark:border-[#303B30] shadow-2xs">
+                    <span className="text-[10px] font-mono font-bold uppercase text-[#667166] dark:text-slate-400 block">Active Notes</span>
+                    <span className="text-2xl font-black text-[#2E7D5B] dark:text-[#A3B89B] font-mono mt-1 block">{totalNotesCount}</span>
+                    <span className="text-[11px] text-[#667166] dark:text-slate-500 font-medium">Captured insights</span>
+                  </div>
+                  <div className="p-4 rounded-xl bg-[#F8FAF7] dark:bg-[#202A21] border border-[#E1E8DF] dark:border-[#303B30] shadow-2xs">
+                    <span className="text-[10px] font-mono font-bold uppercase text-[#667166] dark:text-slate-400 block">Focus Momentum</span>
+                    <span className="text-2xl font-black text-[#2E7D5B] dark:text-[#72C68B] font-mono mt-1 block">{pt.length ? Math.round((doneTasks / pt.length) * 100) : 0}%</span>
+                    <span className="text-[11px] text-[#667166] dark:text-slate-500 font-medium">Tasks closed vs active queue</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
           {activeSection === "inbox" && <InboxView onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }} />}
           {activeSection === "import" && (
             <Suspense fallback={<SankalpLoadingFallback message="Loading Data Importer..." />}>
@@ -727,8 +764,8 @@ export default function App() {
               <SettingsView />
             </Suspense>
           )}
-          {(activeSection === "analytics" || activeSection === "review") && (
-            <Suspense fallback={<SankalpLoadingFallback message="Loading Productivity Analytics & Weekly Review..." />}>
+          {activeSection === "review" && (
+            <Suspense fallback={<SankalpLoadingFallback message="Loading Weekly Review..." />}>
               <WeeklyReview />
             </Suspense>
           )}

@@ -6,7 +6,6 @@ import {
   Compass,
   Flame,
   Clock,
-  BarChart3,
   Cpu,
   X,
   ChevronDown,
@@ -115,11 +114,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
         { id: 'focus', name: 'Focus Timer', icon: Clock }
       ]
     },
-        {
+    {
       category: 'MOMENTUM & ARCHITECTURE',
       items: [
-        { id: 'analytics', name: 'Productivity Analytics', icon: BarChart3 },
         { id: 'habits', name: 'Habits & Routines', icon: Flame },
+        { id: 'journal', name: 'Daily Journal', icon: Sparkles },
         { id: 'architecture', name: 'System Architecture', icon: Layers, badge: 'SPEC' }
       ]
     }
