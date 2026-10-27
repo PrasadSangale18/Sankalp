@@ -66,8 +66,8 @@ const PATH_TO_SECTION: Record<string, string> = {
   '/focus': 'focus',
   '/habits': 'habits',
   '/notes': 'notes',
-  '/projects': 'projects',
-  '/goals': 'projects',
+  '/projects': 'tasks',
+  '/goals': 'tasks',
   '/organizer': 'organizer',
   '/canvas': 'mindmap',
   '/mindmap': 'mindmap',
@@ -91,8 +91,8 @@ const SECTION_TO_PATH: Record<string, string> = {
   focus: '/focus',
   habits: '/habits',
   notes: '/notes',
-  projects: '/projects',
-  goals: '/projects',
+  projects: '/',
+  goals: '/',
   organizer: '/organizer',
   mindmap: '/canvas',
   journal: '/journal',
@@ -113,8 +113,8 @@ const SECTION_TITLES: Record<string, string> = {
   focus: 'Flow Cockpit',
   habits: 'Habits & Routines',
   notes: 'Notes & Knowledge',
-  projects: 'Projects & Goals',
-  goals: 'Projects & Goals',
+  projects: 'Autonomous Life OS',
+  goals: 'Autonomous Life OS',
   organizer: 'Smart Organizer',
   mindmap: 'Mind Map',
   journal: 'Daily Journal',
@@ -471,7 +471,6 @@ export default function App() {
               activeSection === "focus" ? "Flow Cockpit" :
               activeSection === "habits" ? "Habits & Routines" :
               activeSection === "notes" ? "Notes & Knowledge" :
-              activeSection === "projects" || activeSection === "goals" ? "Projects & Goals" :
               activeSection === "organizer" ? "Smart Organizer" :
               activeSection === "mindmap" ? "Mind Map" :
               activeSection === "journal" ? "Daily Journal" :
@@ -758,16 +757,6 @@ export default function App() {
           )}
 
           {activeSection === "inbox" && <InboxView onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }} />}
-          {(activeSection === "projects" || activeSection === "goals") && (
-            <Suspense fallback={<SankalpLoadingFallback message="Loading Projects & Goals..." />}>
-              <ProjectsView 
-                onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }}
-                onNewGoal={() => { setEditingTask(undefined); setTaskModalType('goal'); setShowTaskModal(true); }}
-                onNewProject={() => { setEditingTask(undefined); setTaskModalType('project'); setShowTaskModal(true); }}
-                onNewTaskInProject={() => { setEditingTask(undefined); setTaskModalType('task'); setShowTaskModal(true); }}
-              />
-            </Suspense>
-          )}
           {activeSection === "import" && (
             <Suspense fallback={<SankalpLoadingFallback message="Loading Data Importer..." />}>
               <ImportView />

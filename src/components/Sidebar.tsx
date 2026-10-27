@@ -7,7 +7,6 @@ import {
   Flame,
   Calendar,
   Clock,
-  FolderKanban,
   BarChart3,
   Cpu,
   X,
@@ -114,7 +113,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
       category: 'KNOWLEDGE & WORKSPACE',
       items: [
         { id: 'notes', name: 'Notes & Knowledge', icon: BookOpen, count: notesCount > 0 ? notesCount : undefined },
-        { id: 'projects', name: 'Projects & Goals', icon: FolderKanban },
         { id: 'calendar', name: 'Calendar & Schedule', icon: Calendar },
         { id: 'focus', name: 'Focus Timer', icon: Clock }
       ]

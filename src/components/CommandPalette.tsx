@@ -71,7 +71,6 @@ export const CommandPalette = ({
   const commands = useMemo(() => [
     { id: 'nav-tasks', label: 'Dashboard (Eisenhower Priority)', category: 'Core Workspaces', icon: CheckSquare, action: () => onNavigate('tasks') },
     { id: 'nav-list', label: 'Task List View', category: 'Task Views', icon: CheckSquare, action: () => onNavigate('list') },
-    { id: 'nav-projects', label: 'Projects & Goals (Kanban & Milestones)', category: 'Core Workspaces', icon: Target, action: () => onNavigate('projects') },
     { id: 'nav-habits', label: 'Habits & Routines (Atomic Streaks)', category: 'Core Workspaces', icon: Flame, action: () => onNavigate('habits') },
     { id: 'nav-inbox', label: 'Inbox Queue', category: 'Task Views', icon: Inbox, action: () => onNavigate('inbox') },
     { id: 'nav-notes', label: 'My Notes (Rich Ideas & Notes)', category: 'Core Workspaces', icon: FileText, action: () => onNavigate('notes') },
