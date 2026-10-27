@@ -3,7 +3,11 @@ import {
   Sparkles, 
   Clock, 
   RotateCcw,
-  Play
+  Play,
+  CheckCircle2,
+  X,
+  ChevronDown,
+  Calendar
 } from 'lucide-react';
 import type { Item } from '../../types';
 import { useStore } from '../../store';
@@ -14,6 +18,26 @@ interface DayTimelineProps {
   onStartFocus: (task: Item) => void;
   onEditTask: (task: Item) => void;
 }
+
+// Circadian energy phases calibrated to human cognitive performance rhythms
+const CIRCADIAN_PHASES: Record<number, { label: string; badge: string; color: string; bg: string }> = {
+  7: { label: 'Circadian Wakeup & Sunlight', badge: 'AWAKENING', color: '#10b981', bg: 'rgba(16, 185, 129, 0.12)' },
+  8: { label: 'Morning Primer & Fuel', badge: 'WARM-UP', color: '#10b981', bg: 'rgba(16, 185, 129, 0.12)' },
+  9: { label: 'Peak Cortisol & Creative Focus', badge: 'DEEP WORK 1', color: '#6366f1', bg: 'rgba(99, 102, 241, 0.14)' },
+  10: { label: 'High Cognitive Bandwidth', badge: 'DEEP WORK 1', color: '#6366f1', bg: 'rgba(99, 102, 241, 0.14)' },
+  11: { label: 'Complex Synthesis & Execution', badge: 'HIGH OUTPUT', color: '#8b5cf6', bg: 'rgba(139, 92, 246, 0.14)' },
+  12: { label: 'Biological Dip & Nutrition', badge: 'RECOVERY', color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.12)' },
+  13: { label: 'Post-Lunch Transition', badge: 'LIGHT EXECUTION', color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.12)' },
+  14: { label: 'Administrative & Tactical Flow', badge: 'EXECUTION', color: '#0ea5e9', bg: 'rgba(14, 165, 233, 0.14)' },
+  15: { label: 'Afternoon Second Wind Focus', badge: 'DEEP WORK 2', color: '#0ea5e9', bg: 'rgba(14, 165, 233, 0.14)' },
+  16: { label: 'Execution & Momentum Sprint', badge: 'MOMENTUM', color: '#0ea5e9', bg: 'rgba(14, 165, 233, 0.14)' },
+  17: { label: 'Day Wrap-Up & Triage', badge: 'WRAP-UP', color: '#64748b', bg: 'rgba(100, 116, 139, 0.12)' },
+  18: { label: 'Physical Activity & Decompress', badge: 'DECOMPRESS', color: '#10b981', bg: 'rgba(16, 185, 129, 0.12)' },
+  19: { label: 'Social & Low-Cognitive Life', badge: 'RENEWAL', color: '#a855f7', bg: 'rgba(168, 85, 247, 0.12)' },
+  20: { label: 'Evening Review & Reading', badge: 'REFLECTION', color: '#a855f7', bg: 'rgba(168, 85, 247, 0.12)' },
+  21: { label: 'Zeigarnik Loop Closure', badge: 'CLOSING', color: '#64748b', bg: 'rgba(100, 116, 139, 0.12)' },
+  22: { label: 'Melatonin Rise & Sleep Prep', badge: 'REST', color: '#475569', bg: 'rgba(71, 85, 105, 0.14)' },
+};
 
 export const DayTimeline: React.FC<DayTimelineProps> = ({
   tasks,
@@ -28,6 +52,8 @@ export const DayTimeline: React.FC<DayTimelineProps> = ({
     return now.getHours() * 60 + now.getMinutes();
   });
 
+  const [selectedHourForSlotting, setSelectedHourForSlotting] = useState<number | null>(null);
+
   useEffect(() => {
     const timer = setInterval(() => {
       const now = new Date();
@@ -36,7 +62,7 @@ export const DayTimeline: React.FC<DayTimelineProps> = ({
     return () => clearInterval(timer);
   }, []);
 
-  // Time boundaries: 07:00 to 22:00 (16 markers)
+  // Time boundaries: 07:00 to 22:00 (16 hourly vertical blocks)
   const START_HOUR = 7;
   const END_HOUR = 22;
 
@@ -60,10 +86,30 @@ export const DayTimeline: React.FC<DayTimelineProps> = ({
     return tasks.filter(t => !t.scheduledStart && t.status !== 'done' && t.status !== 'dropped');
   }, [tasks]);
 
-  // Laser line position relative to 07:00 -> 22:00
-  const startMin = START_HOUR * 60;
-  const totalMinSpan = (END_HOUR - START_HOUR) * 60;
-  const nowPercent = Math.max(0, Math.min(100, ((currentMinutesFromMidnight - startMin) / totalMinSpan) * 100));
+  // Group scheduled tasks by hour
+  const tasksByHour = useMemo(() => {
+    const map = new Map<number, Item[]>();
+    for (let h = START_HOUR; h <= END_HOUR; h++) {
+      map.set(h, []);
+    }
+    for (const task of scheduledTasks) {
+      if (task.scheduledStart) {
+        const [hStr] = task.scheduledStart.split(':');
+        const hour = parseInt(hStr, 10);
+        if (!isNaN(hour) && map.has(hour)) {
+          map.get(hour)!.push(task);
+        } else if (!isNaN(hour) && hour >= START_HOUR && hour <= END_HOUR) {
+          map.set(hour, [task]);
+        }
+      }
+    }
+    return map;
+  }, [scheduledTasks]);
+
+  const nowHours = Math.floor(currentMinutesFromMidnight / 60);
+  const nowMins = currentMinutesFromMidnight % 60;
+  const nowTimeFormatted = `${nowHours.toString().padStart(2, '0')}:${nowMins.toString().padStart(2, '0')}`;
+  const isCurrentHour = (h: number) => h === nowHours;
 
   // 1-Click Circadian Auto-Scheduler: Slots unscheduled tasks by priority & energy peak
   const handleAutoSchedule = async () => {
@@ -98,23 +144,34 @@ export const DayTimeline: React.FC<DayTimelineProps> = ({
     }
   };
 
+  const handleSlotTask = async (taskId: string, hour: number) => {
+    const slot = `${hour.toString().padStart(2, '0')}:00`;
+    await updateItem(taskId, { scheduledStart: slot });
+    setSelectedHourForSlotting(null);
+  };
+
+  const handleUnslotTask = async (e: React.MouseEvent, taskId: string) => {
+    e.stopPropagation();
+    await updateItem(taskId, { scheduledStart: undefined });
+  };
+
   return (
     <div 
       className="glass-panel"
       style={{ 
-        padding: "16px 20px", 
+        padding: "20px 24px", 
         display: "flex", 
         flexDirection: "column", 
-        gap: 14 
+        gap: 16 
       }}
     >
-      {/* Header with Title and Auto-Schedule Button */}
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12, borderBottom: "1px solid var(--border-subtle)", paddingBottom: 12 }}>
+      {/* Header with Title and Control Buttons */}
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12, borderBottom: "1px solid var(--border-subtle)", paddingBottom: 14 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <div style={{ 
-            width: 32, 
-            height: 32, 
-            borderRadius: 8, 
+            width: 36, 
+            height: 36, 
+            borderRadius: 10, 
             display: "flex", 
             alignItems: "center", 
             justifyContent: "center",
@@ -122,17 +179,17 @@ export const DayTimeline: React.FC<DayTimelineProps> = ({
             color: "#38bdf8",
             border: "1px solid rgba(56, 189, 248, 0.25)"
           }}>
-            <Clock size={16} />
+            <Calendar size={18} />
           </div>
           <div>
-            <h3 style={{ margin: 0, fontSize: 13, fontWeight: 700, letterSpacing: "0.03em", textTransform: "uppercase", color: "var(--text-primary)", display: "flex", alignItems: "center", gap: 8 }}>
+            <h3 style={{ margin: 0, fontSize: 14, fontWeight: 700, letterSpacing: "0.03em", textTransform: "uppercase", color: "var(--text-primary)", display: "flex", alignItems: "center", gap: 8 }}>
               Circadian Day Timeline
-              <span style={{ fontSize: 11, fontWeight: 500, color: "var(--text-tertiary)", textTransform: "none" }}>
-                ({scheduledTasks.length} scheduled)
+              <span style={{ fontSize: 11, fontWeight: 600, color: "var(--text-tertiary)", textTransform: "none", background: "var(--bg-surface-elevated)", padding: "2px 8px", borderRadius: 12, border: "1px solid var(--border-subtle)" }}>
+                {scheduledTasks.length} scheduled
               </span>
             </h3>
-            <p style={{ margin: "2px 0 0", fontSize: 11.5, color: "var(--text-secondary)" }}>
-              Interactive 24h schedule calibrated to human energy rhythms
+            <p style={{ margin: "2px 0 0", fontSize: 12, color: "var(--text-secondary)" }}>
+              Vertical daily schedule calibrated to human energy rhythms (07:00 – 22:00)
             </p>
           </div>
         </div>
@@ -146,18 +203,19 @@ export const DayTimeline: React.FC<DayTimelineProps> = ({
                 display: "inline-flex",
                 alignItems: "center",
                 gap: 5,
-                padding: "6px 10px",
+                padding: "7px 12px",
                 borderRadius: 8,
                 background: "var(--bg-surface-elevated)",
                 color: "var(--text-tertiary)",
                 border: "1px solid var(--border-subtle)",
-                fontSize: 11,
+                fontSize: 12,
                 fontFamily: "var(--font-mono)",
-                cursor: "pointer"
+                cursor: "pointer",
+                transition: "all 0.15s ease"
               }}
-              title="Clear scheduled slots"
+              title="Clear all scheduled slots"
             >
-              <RotateCcw size={11} />
+              <RotateCcw size={12} />
               <span>Reset</span>
             </button>
           )}
@@ -172,16 +230,16 @@ export const DayTimeline: React.FC<DayTimelineProps> = ({
               gap: 6,
               padding: "7px 14px",
               borderRadius: 8,
-              background: "rgba(56, 189, 248, 0.12)",
+              background: "rgba(56, 189, 248, 0.14)",
               color: "#38bdf8",
-              border: "1px solid rgba(56, 189, 248, 0.3)",
-              fontSize: 12,
+              border: "1px solid rgba(56, 189, 248, 0.35)",
+              fontSize: 12.5,
               fontWeight: 650,
               cursor: unscheduledTasks.length === 0 ? "not-allowed" : "pointer",
               opacity: unscheduledTasks.length === 0 ? 0.45 : 1,
               transition: "all 0.15s ease"
             }}
-            title="Auto-slot tasks according to natural circadian peaks"
+            title="Auto-slot unscheduled tasks into natural circadian peaks"
           >
             <Sparkles size={13} fill="currentColor" />
             <span>Auto-Schedule Day</span>
@@ -189,147 +247,448 @@ export const DayTimeline: React.FC<DayTimelineProps> = ({
         </div>
       </div>
 
-      {/* Horizontal / Grid Timeline Track */}
-      <div style={{ position: "relative", width: "100%", overflowX: "auto", paddingBottom: 4 }}>
-        <div style={{ minWidth: 680, display: "flex", flexDirection: "column", gap: 8 }}>
-          
-          {/* Time markers bar */}
-          <div 
-            style={{ 
-              display: "grid", 
-              gridTemplateColumns: "repeat(16, minmax(0, 1fr))",
-              fontSize: 10,
-              fontFamily: "var(--font-mono)",
-              color: "var(--text-tertiary)",
-              borderBottom: "1px solid var(--border-subtle)",
-              paddingBottom: 4
-            }}
-          >
-            {hours.map(h => (
-              <span key={h.hour} style={{ textAlign: "left", paddingLeft: 4 }}>
-                {h.label}
-              </span>
-            ))}
+      {/* Unscheduled Tasks Notice & Fast-Path Triage */}
+      {unscheduledTasks.length > 0 && (
+        <div style={{ 
+          display: "flex", 
+          alignItems: "center", 
+          justifyContent: "space-between", 
+          padding: "9px 14px", 
+          borderRadius: 10, 
+          background: "rgba(99, 102, 241, 0.05)", 
+          border: "1px dashed rgba(99, 102, 241, 0.25)" 
+        }}>
+          <div style={{ fontSize: 12, color: "var(--text-secondary)", display: "flex", alignItems: "center", gap: 6 }}>
+            <Clock size={13} color="#6366f1" />
+            <span>
+              <strong>{unscheduledTasks.length} task{unscheduledTasks.length > 1 ? 's' : ''}</strong> ready to be scheduled for today.
+            </span>
           </div>
+          <button 
+            type="button" 
+            onClick={handleAutoSchedule} 
+            className="btn-ghost" 
+            style={{ fontSize: 11.5, color: "#6366f1", fontWeight: 650, padding: "2px 8px", cursor: "pointer" }}
+          >
+            Auto-place into energy peaks →
+          </button>
+        </div>
+      )}
 
-          {/* Real-time laser line */}
-          <div style={{ 
-            position: "relative", 
-            height: 72, 
-            background: "var(--bg-surface-elevated)", 
-            border: "1px solid var(--border-subtle)", 
-            borderRadius: 10, 
-            overflow: "hidden", 
-            display: "flex", 
-            alignItems: "center", 
-            padding: 8 
-          }}>
-            
-            {/* Hour grid lines */}
+      {/* =========================================================================
+          VERTICAL CIRCADIAN TIMELINE
+          Hours flow vertically from 07:00 top to 22:00 bottom
+         ========================================================================= */}
+      <div 
+        style={{ 
+          display: "flex", 
+          flexDirection: "column", 
+          gap: 0, 
+          position: "relative",
+          marginTop: 6 
+        }}
+      >
+        {hours.map((h, idx) => {
+          const hourTasks = tasksByHour.get(h.hour) || [];
+          const isCurrent = isCurrentHour(h.hour);
+          const phase = CIRCADIAN_PHASES[h.hour] || { label: 'Normal Flow', badge: 'FLOW', color: '#94a3b8', bg: 'rgba(148, 163, 184, 0.1)' };
+          const isLast = idx === hours.length - 1;
+
+          return (
             <div 
-              style={{ 
-                position: "absolute", 
-                inset: 0, 
-                display: "grid", 
-                gridTemplateColumns: "repeat(16, minmax(0, 1fr))", 
-                pointerEvents: "none", 
-                opacity: 0.15 
+              key={h.hour}
+              style={{
+                display: "grid",
+                gridTemplateColumns: "84px 28px 1fr",
+                alignItems: "stretch",
+                minHeight: 76,
+                position: "relative"
               }}
             >
-              {hours.map(h => (
-                <div key={h.hour} style={{ borderRight: "1px solid var(--text-primary)" }} />
-              ))}
-            </div>
-
-            {/* Now line indicator */}
-            {nowPercent > 0 && nowPercent < 100 && (
+              {/* Column 1: Time Marker & Circadian Phase Pill */}
               <div 
                 style={{ 
-                  position: "absolute", 
-                  top: 0, 
-                  bottom: 0, 
-                  left: `${nowPercent}%`, 
-                  zIndex: 20, 
-                  pointerEvents: "none", 
                   display: "flex", 
                   flexDirection: "column", 
-                  alignItems: "center" 
+                  alignItems: "flex-end", 
+                  paddingRight: 12, 
+                  paddingTop: 2,
+                  gap: 3 
                 }}
               >
-                <div style={{ width: 8, height: 8, borderRadius: "50%", background: "#6366F1", boxShadow: "0 0 8px #6366F1" }} />
-                <div style={{ width: 1.5, height: "100%", background: "#6366F1", opacity: 0.75, boxShadow: "0 0 6px #6366F1" }} />
+                <span 
+                  style={{ 
+                    fontFamily: "var(--font-mono)", 
+                    fontSize: 13, 
+                    fontWeight: isCurrent ? 800 : 650,
+                    color: isCurrent ? "#6366f1" : "var(--text-primary)" 
+                  }}
+                >
+                  {h.label}
+                </span>
+                <span 
+                  style={{ 
+                    fontSize: 9, 
+                    fontWeight: 700, 
+                    letterSpacing: "0.04em",
+                    textTransform: "uppercase",
+                    padding: "1px 5px", 
+                    borderRadius: 4, 
+                    color: phase.color,
+                    background: phase.bg,
+                    whiteSpace: "nowrap"
+                  }}
+                  title={phase.label}
+                >
+                  {phase.badge}
+                </span>
               </div>
-            )}
 
-            {/* Scheduled task chips on track */}
-            <div style={{ position: "relative", width: "100%", display: "flex", alignItems: "center", gap: 8, overflowX: "auto", zIndex: 10 }}>
-              {scheduledTasks.length === 0 ? (
-                <div style={{ width: "100%", textAlign: "center", fontSize: 12, color: "var(--text-tertiary)", fontStyle: "italic", padding: "8px 0" }}>
-                  No tasks placed on the timeline yet. Click "Auto-Schedule Day" to align your daily tasks.
-                </div>
-              ) : (
-                scheduledTasks.map(t => {
-                  const pillarColor = PILLARS.find(p => p.id === t.pillar)?.color || '#3b82f6';
-                  return (
-                    <div
-                      key={t.id}
+              {/* Column 2: Center Vertical Spine & Hour Node */}
+              <div 
+                style={{ 
+                  display: "flex", 
+                  flexDirection: "column", 
+                  alignItems: "center", 
+                  position: "relative" 
+                }}
+              >
+                {/* Connecting vertical spine */}
+                {!isLast && (
+                  <div 
+                    style={{ 
+                      position: "absolute", 
+                      top: 10, 
+                      bottom: -10, 
+                      width: 2, 
+                      background: "var(--border-subtle)",
+                      zIndex: 1 
+                    }} 
+                  />
+                )}
+
+                {/* Hour Node Circle */}
+                <div 
+                  style={{ 
+                    width: isCurrent ? 14 : 10, 
+                    height: isCurrent ? 14 : 10, 
+                    borderRadius: "50%", 
+                    border: `2px solid ${isCurrent ? "#6366f1" : "var(--border-strong)"}`, 
+                    background: isCurrent ? "#6366f1" : "var(--bg-surface)", 
+                    zIndex: 2,
+                    marginTop: 4,
+                    boxShadow: isCurrent ? "0 0 10px rgba(99, 102, 241, 0.6)" : "none",
+                    transition: "all 0.2s ease"
+                  }} 
+                />
+
+                {/* Real-time Laser Line moving vertically within current hour */}
+                {isCurrent && (
+                  <div 
+                    style={{ 
+                      position: "absolute", 
+                      top: `${Math.max(4, Math.min(68, (nowMins / 60) * 72))}%`, 
+                      left: 14, 
+                      right: -1000, 
+                      maxWidth: "100vw",
+                      height: 2, 
+                      background: "#ef4444", 
+                      boxShadow: "0 0 8px rgba(239, 68, 68, 0.6)", 
+                      zIndex: 30, 
+                      pointerEvents: "none", 
+                      display: "flex", 
+                      alignItems: "center" 
+                    }}
+                  >
+                    <div 
                       style={{ 
-                        flexShrink: 0, 
-                        padding: "8px 12px", 
-                        borderRadius: 10, 
-                        border: "1px solid var(--border-default)", 
-                        background: "var(--bg-surface)", 
-                        display: "flex", 
-                        alignItems: "center", 
-                        gap: 10, 
-                        cursor: "pointer", 
-                        boxShadow: "var(--shadow-sm)",
-                        transition: "all 0.15s ease"
+                        position: "absolute", 
+                        left: -4, 
+                        width: 8, 
+                        height: 8, 
+                        borderRadius: "50%", 
+                        background: "#ef4444", 
+                        boxShadow: "0 0 6px #ef4444" 
+                      }} 
+                    />
+                    <span 
+                      style={{ 
+                        position: "absolute", 
+                        right: "calc(100vw - 100% + 12px)", 
+                        top: -9, 
+                        fontSize: 9.5, 
+                        fontFamily: "var(--font-mono)", 
+                        fontWeight: 700, 
+                        padding: "1px 6px", 
+                        borderRadius: 4, 
+                        background: "#ef4444", 
+                        color: "#fff",
+                        letterSpacing: "0.04em",
+                        boxShadow: "0 2px 6px rgba(0,0,0,0.2)"
                       }}
-                      onClick={() => onEditTask(t)}
                     >
-                      <div 
-                        style={{ width: 8, height: 8, borderRadius: "50%", flexShrink: 0, backgroundColor: pillarColor }}
-                      />
-                      <div style={{ display: "flex", flexDirection: "column", maxWidth: 140 }}>
-                        <span style={{ fontSize: 10, fontFamily: "var(--font-mono)", color: "#6366F1", fontWeight: 700 }}>
-                          {t.scheduledStart} ({t.estMinutes || 25}m)
-                        </span>
-                        <span style={{ fontSize: 12, color: "var(--text-primary)", fontWeight: 550, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                          {t.title}
-                        </span>
-                      </div>
+                      NOW {nowTimeFormatted}
+                    </span>
+                  </div>
+                )}
+              </div>
 
+              {/* Column 3: Task Cards or Empty Slot */}
+              <div 
+                style={{ 
+                  paddingLeft: 14, 
+                  paddingBottom: 14, 
+                  display: "flex", 
+                  flexDirection: "column", 
+                  gap: 8,
+                  position: "relative" 
+                }}
+              >
+                {hourTasks.length > 0 ? (
+                  hourTasks.map(t => {
+                    const pillarColor = PILLARS.find(p => p.id === t.pillar)?.color || '#3b82f6';
+                    const pillarName = PILLARS.find(p => p.id === t.pillar)?.name || 'General';
+
+                    return (
+                      <div
+                        key={t.id}
+                        onClick={() => onEditTask(t)}
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                          gap: 12,
+                          padding: "10px 14px",
+                          borderRadius: 12,
+                          border: "1px solid var(--border-default)",
+                          background: isCurrent ? "rgba(99, 102, 241, 0.04)" : "var(--bg-surface)",
+                          boxShadow: "var(--shadow-sm)",
+                          cursor: "pointer",
+                          transition: "all 0.15s ease",
+                          position: "relative",
+                          overflow: "hidden"
+                        }}
+                        className="hover:border-[#6366f1]/40"
+                      >
+                        {/* Left color pillar strip */}
+                        <div 
+                          style={{
+                            position: "absolute",
+                            left: 0,
+                            top: 0,
+                            bottom: 0,
+                            width: 4,
+                            backgroundColor: pillarColor
+                          }}
+                        />
+
+                        <div style={{ display: "flex", alignItems: "center", gap: 10, flex: 1, minWidth: 0, paddingLeft: 2 }}>
+                          {/* Time badge */}
+                          <div style={{ display: "flex", flexDirection: "column", flexShrink: 0 }}>
+                            <span style={{ fontSize: 11, fontFamily: "var(--font-mono)", color: "#6366F1", fontWeight: 700 }}>
+                              {t.scheduledStart}
+                            </span>
+                            <span style={{ fontSize: 10, color: "var(--text-tertiary)" }}>
+                              {t.estMinutes || 25}m
+                            </span>
+                          </div>
+
+                          {/* Task Title & Details */}
+                          <div style={{ display: "flex", flexDirection: "column", minWidth: 0, flex: 1 }}>
+                            <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+                              <span 
+                                style={{ 
+                                  fontSize: 13, 
+                                  fontWeight: 600, 
+                                  color: t.status === 'done' ? "var(--text-tertiary)" : "var(--text-primary)",
+                                  textDecoration: t.status === 'done' ? 'line-through' : 'none'
+                                }}
+                              >
+                                {t.title}
+                              </span>
+
+                              {t.isPriority && (
+                                <span style={{ fontSize: 9.5, fontWeight: 700, padding: "1px 5px", borderRadius: 4, background: "rgba(239, 68, 68, 0.12)", color: "#ef4444" }}>
+                                  PRIORITY
+                                </span>
+                              )}
+
+                              <span style={{ fontSize: 10, color: "var(--text-tertiary)", background: "var(--bg-surface-elevated)", padding: "1px 6px", borderRadius: 4, border: "1px solid var(--border-subtle)" }}>
+                                {pillarName}
+                              </span>
+                            </div>
+
+                            {t.body && (
+                              <p style={{ margin: "2px 0 0", fontSize: 11.5, color: "var(--text-secondary)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                                {t.body}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Action buttons on the right */}
+                        <div style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }}>
+                          {t.status === 'done' ? (
+                            <span style={{ display: "inline-flex", alignItems: "center", gap: 4, fontSize: 11, color: "#10b981", fontWeight: 600 }}>
+                              <CheckCircle2 size={14} />
+                              <span>Done</span>
+                            </span>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onStartFocus(t);
+                              }}
+                              style={{ 
+                                display: "inline-flex",
+                                alignItems: "center",
+                                gap: 5,
+                                padding: "6px 10px", 
+                                borderRadius: 8, 
+                                background: "rgba(99, 102, 241, 0.15)", 
+                                color: "#6366F1", 
+                                cursor: "pointer",
+                                border: "1px solid rgba(99, 102, 241, 0.25)",
+                                fontSize: 11.5,
+                                fontWeight: 650,
+                                transition: "all 0.15s ease"
+                              }}
+                              title="Start Deep Work Session on this task"
+                            >
+                              <Play size={11} fill="currentColor" />
+                              <span>Focus</span>
+                            </button>
+                          )}
+
+                          <button
+                            type="button"
+                            onClick={(e) => handleUnslotTask(e, t.id)}
+                            style={{
+                              width: 26,
+                              height: 26,
+                              borderRadius: 6,
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              color: "var(--text-tertiary)",
+                              background: "transparent",
+                              border: "none",
+                              cursor: "pointer"
+                            }}
+                            title="Remove from scheduled timeline"
+                          >
+                            <X size={13} />
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })
+                ) : (
+                  /* Empty Slot Row */
+                  <div 
+                    style={{
+                      minHeight: 46,
+                      borderRadius: 10,
+                      border: "1px dashed var(--border-subtle)",
+                      background: isCurrent ? "rgba(99, 102, 241, 0.02)" : "transparent",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      padding: "8px 14px",
+                      color: "var(--text-tertiary)",
+                      fontSize: 12,
+                      transition: "all 0.15s ease"
+                    }}
+                  >
+                    <span style={{ fontSize: 11.5, fontStyle: "italic", opacity: 0.75 }}>
+                      {phase.label}
+                    </span>
+
+                    {unscheduledTasks.length > 0 && (
                       <button
                         type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onStartFocus(t);
+                        onClick={() => setSelectedHourForSlotting(selectedHourForSlotting === h.hour ? null : h.hour)}
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: 4,
+                          padding: "3px 9px",
+                          borderRadius: 6,
+                          background: "var(--bg-surface-elevated)",
+                          color: "var(--text-secondary)",
+                          border: "1px solid var(--border-subtle)",
+                          fontSize: 11,
+                          fontWeight: 550,
+                          cursor: "pointer"
                         }}
-                        style={{ 
-                          width: 24, 
-                          height: 24, 
-                          borderRadius: 6, 
-                          background: "rgba(99, 102, 241, 0.15)", 
-                          color: "#6366F1", 
-                          display: "flex", 
-                          alignItems: "center", 
-                          justifyContent: "center", 
-                          cursor: "pointer",
-                          border: "none"
-                        }}
-                        title="Start Focus"
                       >
-                        <Play size={11} fill="currentColor" style={{ marginLeft: 1 }} />
+                        <span>+ Slot Task</span>
+                        <ChevronDown size={11} />
+                      </button>
+                    )}
+                  </div>
+                )}
+
+                {/* Quick Task Picker Popover for Empty Slot */}
+                {selectedHourForSlotting === h.hour && unscheduledTasks.length > 0 && (
+                  <div 
+                    style={{
+                      padding: "10px 12px",
+                      borderRadius: 10,
+                      background: "var(--bg-surface-elevated)",
+                      border: "1px solid var(--border-default)",
+                      boxShadow: "var(--shadow-md)",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: 6,
+                      zIndex: 20
+                    }}
+                  >
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 11, fontWeight: 700, color: "var(--text-primary)" }}>
+                      <span>Select task to slot at {h.label}:</span>
+                      <button 
+                        type="button" 
+                        onClick={() => setSelectedHourForSlotting(null)}
+                        style={{ background: "transparent", border: "none", color: "var(--text-tertiary)", cursor: "pointer", padding: 2 }}
+                      >
+                        <X size={12} />
                       </button>
                     </div>
-                  );
-                })
-              )}
+                    <div style={{ maxHeight: 160, overflowY: "auto", display: "flex", flexDirection: "column", gap: 4 }}>
+                      {unscheduledTasks.slice(0, 8).map(task => (
+                        <div
+                          key={task.id}
+                          onClick={() => handleSlotTask(task.id, h.hour)}
+                          style={{
+                            padding: "6px 10px",
+                            borderRadius: 6,
+                            background: "var(--bg-surface)",
+                            border: "1px solid var(--border-subtle)",
+                            fontSize: 12,
+                            color: "var(--text-primary)",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                            cursor: "pointer"
+                          }}
+                          className="hover:border-[#6366f1]/40"
+                        >
+                          <span style={{ fontWeight: 550, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                            {task.title}
+                          </span>
+                          <span style={{ fontSize: 10, color: "var(--text-tertiary)" }}>
+                            {task.estMinutes || 25}m
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
-
-        </div>
+          );
+        })}
       </div>
     </div>
   );

@@ -11,17 +11,12 @@ import {
   ArrowUpRight, 
   Search, 
   Plus, 
-  FileText, 
   LayoutGrid, 
-  Layers,
-  GitBranch
+  Layers
 } from 'lucide-react';
 import { findItemByTitle } from '../utils/wikiLinks';
 import { selectNotes } from '../utils/selectors';
 import { PILLARS, NOTE_COLORS } from '../theme/tokens';
-import { NotesAppView } from './notes/NotesAppView';
-import { NotesWorkspace } from './notes/NotesWorkspace';
-import { MindMap } from './MindMap';
 
 interface NotesViewProps {
   onEditTask: (item: Item) => void;
@@ -31,15 +26,15 @@ interface NotesViewProps {
 
 const validTypes = ['note', 'idea', 'knowledge', 'reference', 'principle', 'journal'];
 
-type NoteViewMode = 'workspace' | 'app' | 'board' | 'quick' | 'mindmap';
+type NoteViewMode = 'board' | 'quick';
 
-export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap }: NotesViewProps) => {
+export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavigateToMindMap }: NotesViewProps) => {
   const items = useStore(state => state.items);
   const trashItem = useStore(state => state.trashItem);
   const updateItem = useStore(state => state.updateItem);
   const showPrivate = useStore(state => state.showPrivate);
 
-  const [viewMode, setViewMode] = useState<NoteViewMode>('workspace');
+  const [viewMode, setViewMode] = useState<NoteViewMode>('board');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTag, setActiveTag] = useState<string>('all');
   const [activePillar, setActivePillar] = useState<string>('all');
@@ -164,79 +159,52 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap }: NotesV
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <div className="segmented-nav">
             <button 
-              onClick={() => setViewMode('workspace')}
-              className={`segmented-nav-btn ${viewMode === 'workspace' ? 'active' : ''}`}
-              title="Modern 3-Panel Workspace (Apple Notes + Notion + Obsidian)"
-            >
-              <FileText size={13} />
-              <span>Workspace</span>
-            </button>
-            <button 
-              onClick={() => setViewMode('app')}
-              className={`segmented-nav-btn ${viewMode === 'app' ? 'active' : ''}`}
-              title="Notes Card Grid"
-            >
-              <LayoutGrid size={13} color={viewMode === 'app' ? 'var(--text-primary)' : 'inherit'} />
-              <span>Cards</span>
-            </button>
-            <button 
               onClick={() => setViewMode('board')}
               className={`segmented-nav-btn ${viewMode === 'board' ? 'active' : ''}`}
-              title="Kanban Board"
+              title="Note Board View"
             >
-              <Layers size={13} />
+              <LayoutGrid size={13} color={viewMode === 'board' ? 'var(--text-primary)' : 'inherit'} />
               <span>Board</span>
             </button>
             <button 
               onClick={() => setViewMode('quick')}
               className={`segmented-nav-btn ${viewMode === 'quick' ? 'active' : ''}`}
-              title="Compact List"
+              title="Compact List View"
             >
               <Layers size={13} />
               <span>List</span>
             </button>
-            <button 
-              onClick={() => setViewMode('mindmap')}
-              className={`segmented-nav-btn ${viewMode === 'mindmap' ? 'active' : ''}`}
-              title="Interactive Knowledge Mind Map"
-            >
-              <GitBranch size={13} />
-              <span>Mind Map</span>
-            </button>
           </div>
         </div>
 
-        {/* Search & Actions for secondary views (Cards/Board/List) */}
-        {viewMode !== 'workspace' && viewMode !== 'mindmap' && (
-          <div style={{ display: "flex", alignItems: "center", gap: 10, flex: 1, justifyContent: "flex-end", maxWidth: 440 }}>
-            <div style={{ position: "relative", width: "100%" }}>
-              <Search size={14} color="var(--text-tertiary)" style={{ position: "absolute", left: 10, top: "50%", transform: "translateY(-50%)" }} />
-              <input 
-                value={searchQuery}
-                onChange={e => setSearchQuery(e.target.value)}
-                placeholder="Search notes, tags..."
-                className="ui-input"
-                style={{ width: "100%", paddingLeft: 32, paddingRight: 10, height: 32, fontSize: 12.5 }}
-              />
-            </div>
-
-            {onNewNote && (
-              <button 
-                onClick={onNewNote}
-                className="btn-primary"
-                style={{ gap: 6, padding: "6px 12px", fontSize: 12.5, whiteSpace: "nowrap" }}
-              >
-                <Plus size={13} strokeWidth={2.5} />
-                <span>New Note</span>
-              </button>
-            )}
+        {/* Search & Actions */}
+        <div style={{ display: "flex", alignItems: "center", gap: 10, flex: 1, justifyContent: "flex-end", maxWidth: 440 }}>
+          <div style={{ position: "relative", width: "100%" }}>
+            <Search size={14} color="var(--text-tertiary)" style={{ position: "absolute", left: 10, top: "50%", transform: "translateY(-50%)" }} />
+            <input 
+              value={searchQuery}
+              onChange={e => setSearchQuery(e.target.value)}
+              placeholder="Search notes, tags..."
+              className="ui-input"
+              style={{ width: "100%", paddingLeft: 32, paddingRight: 10, height: 32, fontSize: 12.5 }}
+            />
           </div>
-        )}
+
+          {onNewNote && (
+            <button 
+              onClick={onNewNote}
+              className="btn-primary"
+              style={{ gap: 6, padding: "6px 12px", fontSize: 12.5, whiteSpace: "nowrap" }}
+            >
+              <Plus size={13} strokeWidth={2.5} />
+              <span>New Note</span>
+            </button>
+          )}
+        </div>
       </div>
 
-      {/* Filter Pills Bar: Pillars & Tags (only shown in Board/Quick modes) */}
-      {(viewMode === 'board' || viewMode === 'quick') && (
-        <div style={{ display: "flex", alignItems: "center", gap: 8, overflowX: "auto", paddingBottom: 2 }}>
+      {/* Filter Pills Bar: Pillars & Tags */}
+      <div style={{ display: "flex", alignItems: "center", gap: 8, overflowX: "auto", paddingBottom: 2 }}>
             {/* Pillar selector chips */}
             <button 
               onClick={() => setActivePillar('all')}
@@ -325,12 +293,6 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap }: NotesV
               );
             })}
           </div>
-        )}
-
-      {/* MODE 1: Notes Card Grid */}
-      {viewMode === 'app' && (
-        <NotesAppView searchQuery={searchQuery} onNewNote={onNewNote} />
-      )}
 
       {/* MODE 1: Quick Notes (Xiaomi style clean readable mobile-first list) */}
       {viewMode === 'quick' && (
@@ -424,27 +386,6 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap }: NotesV
         </div>
       )}
 
-      {/* MODE 1: Modern 3-Panel Notes Workspace */}
-      {viewMode === 'workspace' && (
-        <NotesWorkspace 
-          onOpenGlobalCapture={onNewNote} 
-          onOpenMindMap={() => {
-            if (onNavigateToMindMap) {
-              onNavigateToMindMap();
-            } else {
-              setViewMode('mindmap');
-            }
-          }}
-        />
-      )}
-
-      {/* MODE 4: Interactive Knowledge Mind Map */}
-      {viewMode === 'mindmap' && (
-        <div className="w-full h-[calc(100vh-140px)] min-h-[540px] rounded-2xl overflow-hidden border border-[#E1E8DF] dark:border-[#303B30] shadow-sm">
-          <MindMap onEditTask={onEditTask} initialBoardId="second-brain" />
-        </div>
-      )}
-
       {/* MODE 3: Visual Note Board (Google Keep style pinned multi-column cards & color accents) */}
       {viewMode === 'board' && (
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(290px, 1fr))", gap: 14 }}>
@@ -455,9 +396,11 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap }: NotesV
             return (
               <div 
                 key={note.id}
+                onClick={() => onEditTask(note)}
                 className="glass-panel"
                 style={{ 
                   ...colorStyles,
+                  cursor: "pointer",
                   borderRadius: 12, 
                   padding: 16, 
                   display: "flex", 
@@ -472,7 +415,10 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap }: NotesV
                     <span style={{ fontSize: 14, fontWeight: 600, color: "var(--text-primary)" }}>{note.title}</span>
                   </div>
                   <button 
-                    onClick={() => handleTogglePin(note)} 
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleTogglePin(note);
+                    }} 
                     className="btn-ghost" 
                     style={{ padding: 4, color: isPinned ? "#6366f1" : "var(--text-tertiary)" }}
                     title={isPinned ? "Unpin" : "Pin note"}
@@ -489,13 +435,19 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap }: NotesV
                 )}
 
                 {/* Footer Controls: Colors & Actions */}
-                <div style={{ marginTop: "auto", paddingTop: 8, display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: "1px solid var(--border-subtle)" }}>
+                <div 
+                  onClick={(e) => e.stopPropagation()}
+                  style={{ marginTop: "auto", paddingTop: 8, display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: "1px solid var(--border-subtle)" }}
+                >
                   {/* Note color picker dots */}
                   <div style={{ display: "flex", gap: 4 }}>
                     {NOTE_COLORS.map(c => (
                       <button
                         key={c.id}
-                        onClick={() => handleSetColor(note, c.id as NoteColorId)}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleSetColor(note, c.id as NoteColorId);
+                        }}
                         style={{
                           width: 12,
                           height: 12,
@@ -511,10 +463,26 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap }: NotesV
                   </div>
 
                   <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
-                    <button onClick={() => onEditTask(note)} className="btn-ghost" style={{ padding: 4 }} title="Edit">
+                    <button 
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onEditTask(note);
+                      }} 
+                      className="btn-ghost" 
+                      style={{ padding: 4 }} 
+                      title="Edit"
+                    >
                       <Edit3 size={13} />
                     </button>
-                    <button onClick={() => trashItem(note.id)} className="btn-ghost" style={{ padding: 4 }} title="Move to Trash">
+                    <button 
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        trashItem(note.id);
+                      }} 
+                      className="btn-ghost" 
+                      style={{ padding: 4 }} 
+                      title="Move to Trash"
+                    >
                       <Trash2 size={13} />
                     </button>
                   </div>
