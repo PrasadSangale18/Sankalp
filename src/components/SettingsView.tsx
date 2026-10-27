@@ -498,7 +498,7 @@ export const SettingsView = () => {
         </div>
       </div>
 
-      {/* Creator & Community Ecosystem — Uiverse.io Component by Praashoo7 */}
+      {/* Creator & Community Ecosystem — 2x2 Interactive Social Matrix */}
       <div 
         className="glass-panel" 
         style={{ 
@@ -519,24 +519,24 @@ export const SettingsView = () => {
               <div className="card-title" style={{ fontSize: 16, display: "flex", alignItems: "center", gap: 8 }}>
                 <span>Creator & Community Ecosystem</span>
                 <span className="ui-pill" style={{ fontSize: 10, color: "#6366f1", borderColor: "rgba(99, 102, 241, 0.3)" }}>
-                  Praashoo7 • Verified Creator
+                  Prasad Sangale • Verified Creator
                 </span>
               </div>
               <div className="text-secondary" style={{ fontSize: 13, marginTop: 2 }}>
-                Crafted & architected by <strong>Prasad Sangale</strong> (@Praashoo7). Explore open UI components, source repos, and community networks.
+                Crafted & architected by <strong>Prasad Sangale</strong>. Connect across official channels and social platforms.
               </div>
             </div>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
             <a 
-              href="https://uiverse.io/profile/Praashoo7" 
+              href="https://www.instagram.com/prasadofc" 
               target="_blank" 
               rel="noopener noreferrer" 
               className="ui-pill" 
-              style={{ fontSize: 11, color: "#8b5cf6", borderColor: "rgba(139, 92, 246, 0.3)", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 5 }}
+              style={{ fontSize: 11, color: "#cc39a4", borderColor: "rgba(204, 57, 164, 0.3)", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 5 }}
             >
               <ExternalLink size={12} />
-              <span>Uiverse.io Profile</span>
+              <span>Instagram</span>
             </a>
             <a 
               href="https://github.com/PrasadSangale18" 
@@ -566,27 +566,27 @@ export const SettingsView = () => {
           {/* Left: Component Info & Verified Channels */}
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text-primary)" }}>
-              Interactive 3D Social Matrix
+              Interactive 2x2 Social Matrix
             </div>
             <p style={{ margin: 0, fontSize: 12.5, color: "var(--text-secondary)", lineHeight: 1.6 }}>
-              Crafted by Praashoo7 on Uiverse.io. Hover over the card cluster to expand the smooth 3D platform tiles. Each card connects directly to official community, repository, and design channels.
+              Crafted by Prasad Sangale. Hover over the card cluster to expand the smooth 3D platform tiles. Each card connects directly to official community and social channels.
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 4 }}>
               <span style={{ fontSize: 11, padding: "3px 8px", borderRadius: 6, background: "rgba(204, 57, 164, 0.12)", color: "#cc39a4", fontWeight: 600 }}>Instagram</span>
-              <span style={{ fontSize: 11, padding: "3px 8px", borderRadius: 6, background: "rgba(3, 169, 244, 0.12)", color: "#03a9f4", fontWeight: 600 }}>Twitter / X</span>
-              <span style={{ fontSize: 11, padding: "3px 8px", borderRadius: 6, background: "rgba(255, 181, 210, 0.2)", color: "#d946ef", fontWeight: 600 }}>Dribbble</span>
-              <span style={{ fontSize: 11, padding: "3px 8px", borderRadius: 6, background: "rgba(30, 31, 38, 0.15)", color: "var(--text-primary)", fontWeight: 600 }}>CodePen</span>
-              <span style={{ fontSize: 11, padding: "3px 8px", borderRadius: 6, background: "rgba(99, 102, 241, 0.12)", color: "#6366f1", fontWeight: 600 }}>Uiverse</span>
-              <span style={{ fontSize: 11, padding: "3px 8px", borderRadius: 6, background: "rgba(140, 158, 255, 0.12)", color: "#8c9eff", fontWeight: 600 }}>Discord</span>
               <span style={{ fontSize: 11, padding: "3px 8px", borderRadius: 6, background: "rgba(100, 116, 139, 0.12)", color: "var(--text-primary)", fontWeight: 600 }}>GitHub</span>
               <span style={{ fontSize: 11, padding: "3px 8px", borderRadius: 6, background: "rgba(41, 182, 246, 0.12)", color: "#29b6f6", fontWeight: 600 }}>Telegram</span>
-              <span style={{ fontSize: 11, padding: "3px 8px", borderRadius: 6, background: "rgba(255, 69, 0, 0.12)", color: "rgb(255, 69, 0)", fontWeight: 600 }}>Reddit</span>
+              <span style={{ fontSize: 11, padding: "3px 8px", borderRadius: 6, background: "rgba(3, 169, 244, 0.12)", color: "#03a9f4", fontWeight: 600 }}>X (Twitter)</span>
             </div>
           </div>
 
-          {/* Right: The Interactive SocialGridWidget */}
+          {/* Right: The Interactive 2x2 SocialGridWidget */}
           <div style={{ display: "flex", justifyContent: "center", alignItems: "center", padding: "12px 0" }}>
-            <SocialGridWidget />
+            <SocialGridWidget 
+              instagramUrl="https://www.instagram.com/prasadofc"
+              githubUrl="https://github.com/PrasadSangale18"
+              telegramUrl="https://t.me/prasadofc"
+              twitterUrl="https://x.com/prasadofc"
+            />
           </div>
         </div>
       </div>

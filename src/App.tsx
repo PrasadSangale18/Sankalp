@@ -41,6 +41,7 @@ const LoginScreen = safeLazy(() => import('./components/LoginScreen').then(m => 
 const DayTimeline = safeLazy(() => import('./components/productivity/DayTimeline').then(m => ({ default: m.DayTimeline })));
 const ProductivityUtilsView = safeLazy(() => import('./components/productivity/ProductivityUtilsView').then(m => ({ default: m.ProductivityUtilsView })));
 const SystemArchitectureView = safeLazy(() => import('./components/SystemArchitectureView').then(m => ({ default: m.SystemArchitectureView })));
+const ProductivityAnalyticsView = safeLazy(() => import('./components/ProductivityAnalyticsView').then(m => ({ default: m.ProductivityAnalyticsView })));
 
 // On-demand Modals & Slide-out Panels (deferred until invoked)
 const CommandPalette = safeLazy(() => import('./components/CommandPalette').then(m => ({ default: m.CommandPalette })));
@@ -88,7 +89,8 @@ const PATH_TO_SECTION: Record<string, string> = {
   '/canvas': 'mindmap',
   '/mindmap': 'mindmap',
   '/journal': 'journal',
-  '/analytics': 'tasks',
+  '/analytics': 'analytics',
+  '/productivity-analytics': 'analytics',
   '/import': 'import',
   '/review': 'review',
   '/settings': 'settings',
@@ -112,7 +114,7 @@ const SECTION_TO_PATH: Record<string, string> = {
   organizer: '/organizer',
   mindmap: '/canvas',
   journal: '/journal',
-  analytics: '/',
+  analytics: '/analytics',
   import: '/import',
   review: '/review',
   settings: '/settings',
@@ -139,7 +141,8 @@ const SECTION_TITLES: Record<string, string> = {
   settings: 'Settings & Storage',
   trash: 'Trash & Archive',
   utils: 'Productivity Hub',
-  architecture: 'System Architecture & Problem Manifesto'
+  architecture: 'System Architecture & Problem Manifesto',
+  analytics: 'Productivity Analytics'
 };
 
 const getInitialSection = (): string => {
@@ -514,6 +517,8 @@ export default function App() {
               activeSection === "review" ? "Weekly Review" :
               activeSection === "settings" ? "Settings" :
               activeSection === "utils" ? "Productivity Hub" :
+              activeSection === "architecture" ? "System Architecture" :
+              activeSection === "analytics" ? "Productivity Analytics" :
               "Dashboard"
             }
             onSearchClick={() => setShowCommandPalette(true)}
@@ -816,9 +821,14 @@ export default function App() {
                 onNavigateSection={(sec) => setActiveSection(sec)}
                 onOpenCopilot={(prompt) => {
                   setCopilotPrompt(prompt);
-                  setShowCopilot(true);
+                  handleToggleCopilot(true);
                 }}
               />
+            </Suspense>
+          )}
+          {activeSection === "analytics" && (
+            <Suspense fallback={<SankalpLoadingFallback message="Loading Productivity Analytics telemetry..." />}>
+              <ProductivityAnalyticsView onNavigate={(sec) => setActiveSection(sec)} />
             </Suspense>
           )}
         </div>
