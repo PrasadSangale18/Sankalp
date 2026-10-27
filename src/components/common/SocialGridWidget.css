@@ -1,4 +1,4 @@
-/* 2x2 Interactive 3D Social Matrix — Scoped to .uiverse-social-root */
+/* From Uiverse.io by Praashoo7 — Scoped to .uiverse-social-root (2x2 Matrix) */
 .uiverse-social-root {
   display: inline-flex;
   align-items: center;
@@ -9,39 +9,40 @@
 
 .uiverse-social-root .main_back {
   position: absolute;
-  border-radius: 14px;
+  border-radius: 10px;
   transform: rotate(90deg);
   width: 9em;
   height: 9em;
-  background: linear-gradient(270deg, #0088cc, #cc39a4, #000000);
+  background: linear-gradient(270deg, #03a9f4, #cc39a4, #ffb5d2);
   z-index: 1;
   box-shadow: inset 0px 0px 140px 5px #ffffff;
   transition: opacity 0.4s ease-in-out;
 }
 
 .uiverse-social-root .main {
-  display: flex;
-  flex-wrap: wrap;
-  width: 144px;
+  display: grid;
+  grid-template-columns: repeat(2, 60px);
+  grid-template-rows: repeat(2, 60px);
+  gap: 0px;
   align-items: center;
   justify-content: center;
   position: relative;
   isolation: isolate;
   user-select: none;
-  transition: width 0.3s ease-in-out;
+  transition: gap 0.4s ease-in-out;
 }
 
 .uiverse-social-root .card {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 68px;
-  height: 68px;
-  background: rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  transition: 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), 0.2s background-color ease-in-out,
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.596);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid transparent;
+  transition: 0.4s ease-in-out, 0.2s background-color ease-in-out,
     0.2s background-image ease-in-out;
   cursor: pointer;
   text-decoration: none;
@@ -51,10 +52,7 @@
 
 /* 2x2 Unhovered Corner Radii */
 .uiverse-social-root .card:nth-child(1) {
-  border-top-left-radius: 14px;
-  border-top-right-radius: 0;
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
+  border-top-left-radius: 10px;
 }
 
 .uiverse-social-root .card:nth-child(1) .instagram {
@@ -64,47 +62,38 @@
 }
 
 .uiverse-social-root .card:nth-child(2) {
-  border-top-left-radius: 0;
-  border-top-right-radius: 14px;
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
+  border-top-right-radius: 10px;
 }
 
-.uiverse-social-root .card:nth-child(2) .github {
+.uiverse-social-root .card:nth-child(2) .twitter {
   opacity: 0;
   transition: 0.2s ease-in-out;
-  fill: #181717;
+  fill: #03a9f4;
 }
 
 .uiverse-social-root .card:nth-child(3) {
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
-  border-bottom-left-radius: 14px;
-  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 10px;
 }
 
-.uiverse-social-root .card:nth-child(3) .telegram {
+.uiverse-social-root .card:nth-child(3) .github {
   opacity: 0;
   transition: 0.2s ease-in-out;
-  fill: #0088cc;
+  fill: black;
 }
 
 .uiverse-social-root .card:nth-child(4) {
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 14px;
+  border-bottom-right-radius: 10px;
 }
 
-.uiverse-social-root .card:nth-child(4) .twitter {
+.uiverse-social-root .card:nth-child(4) .telegram {
   opacity: 0;
   transition: 0.2s ease-in-out;
-  fill: #000000;
+  fill: #29b6f6;
 }
 
-/* Hover State - Smooth 3D Expansion into 2x2 Floating Island Tiles */
+/* Hover Animation — Smooth 3D Expansion of all 4 Tiles */
 .uiverse-social-root .main:hover {
-  width: 160px;
+  gap: 8px;
   cursor: pointer;
 }
 
@@ -113,11 +102,10 @@
 }
 
 .uiverse-social-root .main:hover .card {
-  margin: 5px;
-  border-radius: 14px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  background: rgba(255, 255, 255, 0.75);
+  border-radius: 10px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .uiverse-social-root .main:hover .text {
@@ -125,78 +113,79 @@
   z-index: -3;
 }
 
-.uiverse-social-root .main:hover .instagram,
-.uiverse-social-root .main:hover .github,
-.uiverse-social-root .main:hover .telegram,
+.uiverse-social-root .main:hover .instagram {
+  opacity: 1;
+}
+
 .uiverse-social-root .main:hover .twitter {
+  opacity: 1;
+}
+
+.uiverse-social-root .main:hover .github {
+  opacity: 1;
+}
+
+.uiverse-social-root .main:hover .telegram {
   opacity: 1;
 }
 
 /* Card 1: Instagram Hover */
 .uiverse-social-root .card:nth-child(1):hover {
-  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-  transform: translateY(-2px) scale(1.05);
-  box-shadow: 0 10px 25px rgba(204, 35, 102, 0.4);
+  background-color: #cc39a4;
 }
 
 .uiverse-social-root .card:nth-child(1):hover .instagram {
   fill: white;
 }
 
-/* Card 2: GitHub Hover */
+/* Card 2: Twitter / X Hover */
 .uiverse-social-root .card:nth-child(2):hover {
-  background-color: #181717;
-  transform: translateY(-2px) scale(1.05);
-  box-shadow: 0 10px 25px rgba(24, 23, 23, 0.4);
+  background-color: #03a9f4;
 }
 
-.uiverse-social-root .card:nth-child(2):hover .github {
+.uiverse-social-root .card:nth-child(2):hover .twitter {
   fill: white;
 }
 
-/* Card 3: Telegram Hover */
+/* Card 3: GitHub Hover */
 .uiverse-social-root .card:nth-child(3):hover {
-  background-color: #0088cc;
-  transform: translateY(-2px) scale(1.05);
-  box-shadow: 0 10px 25px rgba(0, 136, 204, 0.4);
+  background-color: black;
 }
 
-.uiverse-social-root .card:nth-child(3):hover .telegram > path:nth-of-type(1) {
+.uiverse-social-root .card:nth-child(3):hover .github {
   fill: white;
 }
 
-.uiverse-social-root .card:nth-child(3):hover .telegram > path:nth-of-type(2) {
-  fill: #0088cc;
-}
-
-.uiverse-social-root .card:nth-child(3):hover .telegram > path:nth-of-type(3) {
-  fill: #0088cc;
-}
-
-/* Card 4: X (Twitter) Hover */
+/* Card 4: Telegram Hover */
 .uiverse-social-root .card:nth-child(4):hover {
-  background-color: #000000;
-  transform: translateY(-2px) scale(1.05);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+  background-color: #29b6f6;
 }
 
-.uiverse-social-root .card:nth-child(4):hover .twitter {
+.uiverse-social-root .card:nth-child(4):hover .telegram > path:nth-of-type(1) {
   fill: white;
+}
+
+.uiverse-social-root .card:nth-child(4):hover .telegram > path:nth-of-type(2) {
+  fill: #29b6f6;
+}
+
+.uiverse-social-root .card:nth-child(4):hover .telegram > path:nth-of-type(3) {
+  fill: #29b6f6;
 }
 
 .uiverse-social-root .text {
   position: absolute;
-  font-size: 0.68em;
-  transition: 0.35s ease-in-out;
+  font-size: 0.7em;
+  transition: 0.4s ease-in-out;
   color: #0f172a;
   text-align: center;
   font-weight: 800;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.33em;
   z-index: 3;
   pointer-events: none;
 }
 
-/* Dark theme styling for 2x2 SocialGridWidget */
+/* Dark theme styling for SocialGridWidget */
 [data-theme="dark"] .uiverse-social-root .text,
 .dark .uiverse-social-root .text {
   color: #ffffff;
@@ -204,28 +193,23 @@
 
 [data-theme="dark"] .uiverse-social-root .main_back,
 .dark .uiverse-social-root .main_back {
-  box-shadow: inset 0px 0px 140px 5px rgba(11, 15, 25, 0.85);
-  background: linear-gradient(270deg, #0284c7, #a21caf, #000000);
+  box-shadow: inset 0px 0px 180px 5px rgba(11, 15, 25, 0.85);
+  background: linear-gradient(270deg, #0284c7, #a21caf, #ec4899);
 }
 
 [data-theme="dark"] .uiverse-social-root .card,
 .dark .uiverse-social-root .card {
-  background: rgba(17, 24, 39, 0.8);
+  background: rgba(17, 24, 39, 0.75);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-[data-theme="dark"] .uiverse-social-root .card:nth-child(2) .github,
-.dark .uiverse-social-root .card:nth-child(2) .github {
-  fill: #f8fafc;
-}
-
-[data-theme="dark"] .uiverse-social-root .card:nth-child(4) .twitter,
-.dark .uiverse-social-root .card:nth-child(4) .twitter {
+[data-theme="dark"] .uiverse-social-root .card:nth-child(3) .github,
+.dark .uiverse-social-root .card:nth-child(3) .github {
   fill: #f8fafc;
 }
 
 [data-theme="dark"] .uiverse-social-root .main:hover .card,
 .dark .uiverse-social-root .main:hover .card {
-  background: rgba(30, 41, 59, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(30, 41, 59, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.15);
 }
