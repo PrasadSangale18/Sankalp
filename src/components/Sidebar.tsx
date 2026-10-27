@@ -6,6 +6,7 @@ import {
   Compass,
   Flame,
   Clock,
+  BarChart3,
   Cpu,
   X,
   ChevronDown,
@@ -97,28 +98,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
     };
   }, []);
 
-  const navGroups: NavGroup[] = [
+    const navGroups: NavGroup[] = [
     {
       category: 'CONTROL ROOM',
       items: [
         { id: 'tasks', name: 'Dashboard', icon: CheckSquare, count: pendingCount > 0 ? pendingCount : undefined },
         { id: 'organizer', name: 'Smart Organizer', icon: Cpu, badge: 'AI' },
         { id: 'mindmap', name: 'Mind Map', icon: Compass },
-        { id: 'utils', name: 'Productivity Hub', icon: Wrench, badge: String(HUB_TOOL_COUNT) }
-      ]
-    },
-    {
-      category: 'KNOWLEDGE & WORKSPACE',
-      items: [
+        { id: 'utils', name: 'Productivity Hub', icon: Wrench, badge: String(HUB_TOOL_COUNT) },
         { id: 'notes', name: 'Notes & Knowledge', icon: BookOpen, count: notesCount > 0 ? notesCount : undefined },
-        { id: 'focus', name: 'Focus Timer', icon: Clock }
-      ]
-    },
-    {
-      category: 'MOMENTUM & ARCHITECTURE',
-      items: [
+        { id: 'focus', name: 'Focus Timer', icon: Clock },
+        { id: 'analytics', name: 'Productivity Analytics', icon: BarChart3 },
         { id: 'habits', name: 'Habits & Routines', icon: Flame },
-        { id: 'journal', name: 'Daily Journal', icon: Sparkles },
         { id: 'architecture', name: 'System Architecture', icon: Layers, badge: 'SPEC' }
       ]
     }
