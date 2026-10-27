@@ -5,9 +5,7 @@ import {
   Sparkles, 
   Compass,
   Flame,
-  Calendar,
   Clock,
-  BarChart3,
   Cpu,
   X,
   ChevronDown,
@@ -113,14 +111,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
       category: 'KNOWLEDGE & WORKSPACE',
       items: [
         { id: 'notes', name: 'Notes & Knowledge', icon: BookOpen, count: notesCount > 0 ? notesCount : undefined },
-        { id: 'calendar', name: 'Calendar & Schedule', icon: Calendar },
         { id: 'focus', name: 'Focus Timer', icon: Clock }
       ]
     },
     {
       category: 'MOMENTUM & ARCHITECTURE',
       items: [
-        { id: 'analytics', name: 'Productivity Analytics', icon: BarChart3 },
         { id: 'habits', name: 'Habits & Routines', icon: Flame },
         { id: 'journal', name: 'Daily Journal', icon: Sparkles },
         { id: 'architecture', name: 'System Architecture', icon: Layers, badge: 'SPEC' }
@@ -326,19 +322,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 >
                   <SettingsIcon className="w-4 h-4 text-slate-400 group-hover:text-[#2E7D5B] dark:group-hover:text-[#72C68B] transition-colors" />
                   <span>System Settings</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    onTabChange('analytics');
-                    setShowUserMenu(false);
-                    if (isMobile && onClose) onClose();
-                  }}
-                  className="w-full text-left px-2.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors flex items-center gap-2.5 group cursor-pointer"
-                >
-                  <BarChart3 className="w-4 h-4 text-slate-400 group-hover:text-[#2E7D5B] dark:group-hover:text-[#72C68B] transition-colors" />
-                  <span>Productivity Analytics</span>
                 </button>
 
                 <div className="h-px bg-slate-200/80 dark:bg-white/[0.08] my-1 mx-1" />

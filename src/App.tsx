@@ -62,7 +62,7 @@ const PATH_TO_SECTION: Record<string, string> = {
   '/tasks': 'tasks',
   '/matrix': 'tasks',
   '/todo': 'tasks',
-  '/calendar': 'calendar',
+  '/calendar': 'focus',
   '/focus': 'focus',
   '/habits': 'habits',
   '/notes': 'notes',
@@ -72,7 +72,7 @@ const PATH_TO_SECTION: Record<string, string> = {
   '/canvas': 'mindmap',
   '/mindmap': 'mindmap',
   '/journal': 'journal',
-  '/analytics': 'analytics',
+  '/analytics': 'tasks',
   '/import': 'import',
   '/review': 'review',
   '/settings': 'settings',
@@ -87,7 +87,7 @@ const SECTION_TO_PATH: Record<string, string> = {
   tasks: '/',
   dashboard: '/',
   today: '/',
-  calendar: '/calendar',
+  calendar: '/focus',
   focus: '/focus',
   habits: '/habits',
   notes: '/notes',
@@ -96,7 +96,7 @@ const SECTION_TO_PATH: Record<string, string> = {
   organizer: '/organizer',
   mindmap: '/canvas',
   journal: '/journal',
-  analytics: '/analytics',
+  analytics: '/',
   import: '/import',
   review: '/review',
   settings: '/settings',
@@ -118,7 +118,6 @@ const SECTION_TITLES: Record<string, string> = {
   organizer: 'Smart Organizer',
   mindmap: 'Mind Map',
   journal: 'Daily Journal',
-  analytics: 'Productivity Analytics',
   import: 'CSV Bulk Import',
   review: 'Weekly Operating Review',
   settings: 'Settings & Storage',
@@ -474,7 +473,6 @@ export default function App() {
               activeSection === "organizer" ? "Smart Organizer" :
               activeSection === "mindmap" ? "Mind Map" :
               activeSection === "journal" ? "Daily Journal" :
-              activeSection === "analytics" ? "Productivity Analytics" :
               activeSection === "import" ? "CSV Bulk Import" :
               activeSection === "review" ? "Weekly Review" :
               activeSection === "settings" ? "Settings" :
@@ -642,45 +640,10 @@ export default function App() {
             </Suspense>
           )}
 
-          {/* 6. CALENDAR & CIRCADIAN TIME BLOCKING */}
-          {activeSection === "calendar" && (
-            <div className="max-w-6xl mx-auto w-full space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/[0.08]">
-                <div>
-                  <h2 className="text-xl font-black text-slate-900 dark:text-white">Calendar & Circadian Time Blocking</h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Interactive 24h schedule calibrated to human energy rhythms</p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setEditingTask(undefined);
-                    setCaptureTarget('quadrant');
-                    setShowTaskModal(true);
-                  }}
-                  className="px-3.5 py-1.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white text-xs font-bold shadow-xs cursor-pointer transition-all active:scale-95"
-                >
-                  + Schedule Task
-                </button>
-              </div>
-              <Suspense fallback={<SankalpLoadingFallback message="Loading Circadian Timeline..." />}>
-                <DayTimeline 
-                  tasks={pt}
-                  onStartFocus={(task) => {
-                    setFlowFocusTask(task);
-                    setShowFlowModal(true);
-                  }}
-                  onEditTask={(task) => {
-                    setEditingTask(task);
-                    setShowTaskModal(true);
-                  }}
-                />
-              </Suspense>
-            </div>
-          )}
-
-          {/* 7. FOCUS TIMER & DEEP WORK FLOW COCKPIT */}
-          {activeSection === "focus" && (
-            <div className="max-w-3xl mx-auto w-full py-6">
+          {/* 6. FOCUS TIMER & CIRCADIAN CALENDAR SCHEDULE (Unified Deep Work Workspace) */}
+          {(activeSection === "focus" || activeSection === "calendar") && (
+            <div className="max-w-5xl mx-auto w-full py-6 space-y-6">
+              {/* Top: Deep Work Flow Cockpit Card */}
               <div className="rounded-3xl p-8 bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-[0_4px_24px_rgba(46,125,91,0.06)] text-center space-y-5">
                 <div className="w-14 h-14 rounded-2xl bg-[#EAF2E8] dark:bg-[#243528] text-[#2E7D5B] dark:text-[#72C68B] border border-[#A3B89B]/40 flex items-center justify-center mx-auto shadow-inner">
                   <Clock size={28} />
@@ -713,6 +676,40 @@ export default function App() {
                 >
                   Launch Flow Session Now
                 </button>
+              </div>
+
+              {/* Bottom: Calendar & Circadian Time Blocking (Integrated into Focus Timer) */}
+              <div className="space-y-4">
+                <div className="flex items-center justify-between px-1">
+                  <div>
+                    <h2 className="text-xl font-black text-slate-900 dark:text-white">Calendar & Circadian Time Blocking</h2>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">Interactive 24h schedule calibrated to human energy rhythms</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEditingTask(undefined);
+                      setCaptureTarget('quadrant');
+                      setShowTaskModal(true);
+                    }}
+                    className="px-3.5 py-1.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white text-xs font-bold shadow-xs cursor-pointer transition-all active:scale-95"
+                  >
+                    + Schedule Task
+                  </button>
+                </div>
+                <Suspense fallback={<SankalpLoadingFallback message="Loading Circadian Timeline..." />}>
+                  <DayTimeline 
+                    tasks={pt}
+                    onStartFocus={(task) => {
+                      setFlowFocusTask(task);
+                      setShowFlowModal(true);
+                    }}
+                    onEditTask={(task) => {
+                      setEditingTask(task);
+                      setShowTaskModal(true);
+                    }}
+                  />
+                </Suspense>
               </div>
             </div>
           )}
@@ -767,8 +764,8 @@ export default function App() {
               <SettingsView />
             </Suspense>
           )}
-          {(activeSection === "analytics" || activeSection === "review") && (
-            <Suspense fallback={<SankalpLoadingFallback message="Loading Weekly Review & Analytics..." />}>
+          {activeSection === "review" && (
+            <Suspense fallback={<SankalpLoadingFallback message="Loading Weekly Review..." />}>
               <WeeklyReview />
             </Suspense>
           )}

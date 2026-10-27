@@ -7,7 +7,6 @@ import {
   Check, 
   Edit3, 
   Sparkles,
-  ArrowRight,
   FastForward, 
   Radio, 
   Flame, 
@@ -43,7 +42,7 @@ export const TodayView = ({
   onAddTask, 
   onGoToInbox, 
   onGoToMatrix,
-  onNavigateSection,
+  onNavigateSection: _onNavigateSection,
   onOpenCopilot 
 }: TodayViewProps) => {
   const items = useStore(state => state.items);
@@ -652,17 +651,6 @@ export const TodayView = ({
               COGNITIVE FRICTION DEFECTS
             </span>
           </div>
-
-          {onNavigateSection && (
-            <button
-              type="button"
-              onClick={() => onNavigateSection('analytics')}
-              className="text-xs font-bold text-[#2E7D5B] dark:text-[#72C68B] hover:text-[#205C43] dark:hover:text-[#4CAF50] flex items-center gap-1 cursor-pointer transition-colors"
-            >
-              <span>Productivity Analytics Deep Dive</span>
-              <ArrowRight size={13} />
-            </button>
-          )}
         </div>
 
         <p className="text-[11px] text-slate-400 mb-4">
