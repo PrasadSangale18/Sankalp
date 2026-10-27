@@ -49,7 +49,6 @@ import {
   CalendarCheck,
   Download,
   Trash2,
-  Lock,
   Clock,
   Wrench
 } from 'lucide-react';
@@ -137,7 +136,7 @@ const getInitialSection = (): string => {
 };
 
 export default function App() {
-  const { isLoaded, init, user, setUser, addItem, updateItem, showPrivate, setShowPrivate } = useStore();
+  const { isLoaded, init, user, setUser, addItem, updateItem } = useStore();
 
   const [isMobile, setIsMobile] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false); // Mobile drawer state
@@ -345,16 +344,16 @@ export default function App() {
   const items = useStore(s => s.items);
 
   // Metrics
-  const pt = useMemo(() => items.filter(t => t.type === 'task' && !t.deletedAt && (showPrivate || !t.isPrivate)), [items, showPrivate]);
+  const pt = useMemo(() => items.filter(t => t.type === 'task' && !t.deletedAt), [items]);
   const doneTasks = useMemo(() => pt.filter(t => t.status === 'done').length, [pt]);
   
   const inboxCount = useMemo(() => {
-    return items.filter(i => (!i.pillar || (i.type === 'task' && !i.quadrant)) && !i.deletedAt && !i.isArchived && (showPrivate || !i.isPrivate)).length;
-  }, [items, showPrivate]);
+    return items.filter(i => (!i.pillar || (i.type === 'task' && !i.quadrant)) && !i.deletedAt && !i.isArchived).length;
+  }, [items]);
 
   const totalNotesCount = useMemo(() => {
-    return items.filter(t => (t.type === 'note' || t.type === 'idea' || t.type === 'knowledge' || t.type === 'journal') && !t.deletedAt && !t.isArchived && (showPrivate || !t.isPrivate)).length;
-  }, [items, showPrivate]);
+    return items.filter(t => (t.type === 'note' || t.type === 'idea' || t.type === 'knowledge' || t.type === 'journal') && !t.deletedAt && !t.isArchived).length;
+  }, [items]);
 
   if (!isLoaded) {
     return (
@@ -1125,28 +1124,6 @@ export default function App() {
                 <div>
                   <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text-primary)" }}>Productivity Suite ({HUB_TOOL_COUNT})</div>
                   <div style={{ fontSize: 11, color: "var(--text-tertiary)" }}>Timers, planners, canvas, decisions</div>
-                </div>
-              </button>
-
-              <button
-                onClick={() => setShowPrivate(!showPrivate)}
-                className="btn-ghost"
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 10,
-                  padding: "12px 14px",
-                  borderRadius: 10,
-                  border: "1px solid var(--border-default)",
-                  background: "var(--bg-surface-elevated)",
-                  textAlign: "left",
-                  cursor: "pointer"
-                }}
-              >
-                <Lock size={18} color={showPrivate ? "#39845A" : "var(--text-tertiary)"} />
-                <div>
-                  <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-primary)" }}>Private Items</div>
-                  <div style={{ fontSize: 11, color: showPrivate ? "#39845A" : "var(--text-tertiary)" }}>{showPrivate ? "Visible" : "Hidden"}</div>
                 </div>
               </button>
             </div>
