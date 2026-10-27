@@ -9,7 +9,6 @@ import {
   Clock,
   FolderKanban,
   BarChart3,
-  Zap,
   Cpu,
   X,
   ChevronDown,
@@ -107,7 +106,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
       items: [
         { id: 'tasks', name: 'Dashboard', icon: CheckSquare, count: pendingCount > 0 ? pendingCount : undefined },
         { id: 'organizer', name: 'Smart Organizer', icon: Cpu, badge: 'AI' },
-        { id: 'assistant', name: 'Copilot', icon: Zap, badge: 'PRO' },
         { id: 'mindmap', name: 'Mind Map', icon: Compass },
         { id: 'utils', name: 'Productivity Hub', icon: Wrench, badge: String(HUB_TOOL_COUNT) }
       ]
