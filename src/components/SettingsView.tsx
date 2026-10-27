@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { useStore } from '../store';
 import { db } from '../db';
 import { supabase, hasSupabase } from '../utils/supabaseClient';
-import { syncState, subscribeSync, triggerSync, type SyncStatus, setSyncPrivate, resolveConflict } from '../utils/syncEngine';
+import { syncState, subscribeSync, triggerSync, type SyncStatus, resolveConflict } from '../utils/syncEngine';
 import { Settings, Cloud, Database, History, AlertTriangle, Download, Upload, RotateCw, Wifi, WifiOff, Sparkles, ShieldCheck, Lock, CheckCircle2, ExternalLink } from 'lucide-react';
 import { SocialGridWidget } from './common/SocialGridWidget';
 
@@ -32,7 +32,6 @@ export const SettingsView = () => {
     return '';
   });
   const [status, setStatus] = useState<SyncStatus>('offline');
-  const [isPrivateSync, setIsPrivateSync] = useState(syncState.syncPrivate);
   const [isOnline, setIsOnline] = useState(() => typeof navigator !== 'undefined' ? navigator.onLine : true);
   const [outboxCount, setOutboxCount] = useState(0);
   const [lastSyncTime, setLastSyncTime] = useState(syncState.lastSyncTime);
@@ -171,21 +170,6 @@ export const SettingsView = () => {
     }
   };
 
-  const togglePrivateSync = () => {
-    const next = !isPrivateSync;
-    if (next) {
-      if (window.confirm('This will upload all private items to the cloud. Proceed?')) {
-        setIsPrivateSync(true);
-        setSyncPrivate(true);
-      }
-    } else {
-      if (window.confirm('Stop syncing private items? (Existing items on cloud remain until deleted).')) {
-        setIsPrivateSync(false);
-        setSyncPrivate(false);
-      }
-    }
-  };
-
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
       {/* Settings Header */}
@@ -306,18 +290,6 @@ export const SettingsView = () => {
                   <button onClick={handleSignOutAndClear} className="btn-danger" style={{ fontSize: 12 }}>
                     Sign Out & Clear Device
                   </button>
-                </div>
-
-                <div style={{ marginTop: 6, padding: "12px 14px", background: "rgba(255,255,255,0.02)", borderRadius: 8, border: "1px solid var(--border-subtle)" }}>
-                  <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: "var(--text-primary)", cursor: "pointer", fontWeight: 500 }}>
-                    <input type="checkbox" checked={isPrivateSync} onChange={togglePrivateSync} style={{ accentColor: "var(--accent-primary)" }} />
-                    <span>Sync private items to cloud account</span>
-                  </label>
-                  <p style={{ margin: "6px 0 0 24px", fontSize: 12, color: "var(--text-secondary)", lineHeight: 1.45 }}>
-                    {isPrivateSync
-                      ? "Enabled: Items marked 'Private' will be uploaded and synchronized to your personal Supabase account."
-                      : "Disabled: Items marked 'Private' remain strictly local on this device and are never sent to the cloud."}
-                  </p>
                 </div>
 
                 {syncState.pendingConflictResolution && (

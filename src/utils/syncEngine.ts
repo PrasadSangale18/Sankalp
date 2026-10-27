@@ -8,9 +8,10 @@ export type SyncStatus = 'offline' | 'syncing' | 'synced' | 'error';
 
 const getInitialSyncPrivate = () => {
   if (typeof localStorage !== 'undefined') {
-    return localStorage.getItem('lifeos_sync_private') === 'true';
+    const val = localStorage.getItem('lifeos_sync_private');
+    if (val !== null) return val === 'true';
   }
-  return false;
+  return true;
 };
 
 export const syncState = {

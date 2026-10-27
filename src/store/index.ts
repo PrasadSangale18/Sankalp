@@ -56,7 +56,7 @@ export const useStore = create<LifeOSState>((set) => ({
   user: null,
   items: [],
   isLoaded: false,
-  showPrivate: false,
+  showPrivate: true,
 
   setShowPrivate: (val) => set({ showPrivate: val }),
 

@@ -45,7 +45,6 @@ export const ProjectsView = ({
   onNewTaskInProject 
 }: ProjectsViewProps) => {
   const items = useStore(state => state.items);
-  const showPrivate = useStore(state => state.showPrivate);
   const toggleTaskStatus = useStore(state => state.toggleTaskStatus);
   const updateItem = useStore(state => state.updateItem);
   const trashItem = useStore(state => state.trashItem);
@@ -59,8 +58,8 @@ export const ProjectsView = ({
   };
 
   const activeItems = useMemo(() => {
-    return items.filter(i => !i.deletedAt && !i.isArchived && (showPrivate || !i.isPrivate));
-  }, [items, showPrivate]);
+    return items.filter(i => !i.deletedAt && !i.isArchived);
+  }, [items]);
 
   const goals = useMemo(() => {
     return activeItems.filter(i => i.type === 'goal');

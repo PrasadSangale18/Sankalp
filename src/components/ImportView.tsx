@@ -15,7 +15,6 @@ import {
   Sparkles, 
   Calendar,
   Key,
-  Lock,
   Layers
 } from 'lucide-react';
 
@@ -447,12 +446,6 @@ Examples:
                     <span>Due: {new Date(item.suggestedDeadline).toLocaleDateString()}</span>
                   </span>
                 )}
-
-                <label style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 11.5, color: "var(--text-secondary)", cursor: "pointer" }}>
-                  <input type="checkbox" checked={item.suggestedPrivate} onChange={e => updateItem(item.id, { suggestedPrivate: e.target.checked })} style={{ accentColor: "var(--accent-primary)" }} />
-                  <Lock size={11} />
-                  <span>Private</span>
-                </label>
               </div>
             </div>
           ))}

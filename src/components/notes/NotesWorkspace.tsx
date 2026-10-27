@@ -32,7 +32,6 @@ import {
   LayoutList, 
   LayoutGrid, 
   Layers, 
-  Lock,
   ArrowUpRight,
   GitBranch
 } from 'lucide-react';
@@ -65,8 +64,7 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
     restoreItem, 
     hardDeleteItem, 
     archiveItem, 
-    unarchiveItem,
-    showPrivate 
+    unarchiveItem
   } = useStore();
 
   // Navigation & View State
@@ -141,10 +139,9 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
   // Filter all note-like items
   const allNotes = useMemo(() => {
     return items.filter(i => 
-      (i.type === 'note' || i.type === 'idea' || i.type === 'knowledge' || i.type === 'journal') &&
-      (showPrivate || !i.isPrivate)
+      (i.type === 'note' || i.type === 'idea' || i.type === 'knowledge' || i.type === 'journal')
     );
-  }, [items, showPrivate]);
+  }, [items]);
 
   // Extract all unique notebooks / categories
   const notebooks = useMemo(() => {
@@ -880,8 +877,6 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
                         {note.title || 'Untitled Note'}
                       </span>
                     </div>
-
-                    {note.isPrivate && <Lock size={11} color="#f43f5e" />}
                   </div>
 
                   {/* Body Snippet (2 lines) */}

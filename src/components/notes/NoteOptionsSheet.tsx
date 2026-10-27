@@ -54,7 +54,7 @@ export const NoteOptionsSheet: React.FC<NoteOptionsSheetProps> = ({
   };
 
   const handleToggleLock = () => {
-    onUpdateNote({ isLocked: !note.isLocked, isPrivate: !note.isLocked });
+    onUpdateNote({ isLocked: !note.isLocked });
   };
 
   const handleAddSampleImage = () => {
@@ -389,7 +389,7 @@ export const NoteOptionsSheet: React.FC<NoteOptionsSheetProps> = ({
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               {note.isLocked ? <Unlock size={16} color="var(--text-secondary)" /> : <Lock size={16} color="var(--text-secondary)" />}
-              <span style={{ fontSize: 13.5, fontWeight: 550 }}>{note.isLocked ? 'Unlock Note' : 'Lock Note (Private)'}</span>
+              <span style={{ fontSize: 13.5, fontWeight: 550 }}>{note.isLocked ? 'Unlock Note' : 'Lock Note'}</span>
             </div>
           </button>
 
