@@ -16,7 +16,6 @@ import { MindMap } from './components/MindMap';
 // Secondary workspaces & tools loaded on demand via code-splitting
 const ImportView = lazy(() => import('./components/ImportView').then(m => ({ default: m.ImportView })));
 const SettingsView = lazy(() => import('./components/SettingsView').then(m => ({ default: m.SettingsView })));
-const TodayView = lazy(() => import('./components/TodayView').then(m => ({ default: m.TodayView })));
 const ProjectsView = lazy(() => import('./components/ProjectsView').then(m => ({ default: m.ProjectsView })));
 const SmartOrganizer = lazy(() => import('./components/SmartOrganizer').then(m => ({ default: m.SmartOrganizer })));
 const WeeklyReview = lazy(() => import('./components/WeeklyReview').then(m => ({ default: m.WeeklyReview })));
@@ -87,7 +86,7 @@ const PATH_TO_SECTION: Record<string, string> = {
 const SECTION_TO_PATH: Record<string, string> = {
   tasks: '/',
   dashboard: '/',
-  today: '/today',
+  today: '/',
   calendar: '/calendar',
   focus: '/focus',
   habits: '/habits',
@@ -109,7 +108,7 @@ const SECTION_TO_PATH: Record<string, string> = {
 const SECTION_TITLES: Record<string, string> = {
   tasks: 'Autonomous Life OS',
   dashboard: 'Autonomous Life OS',
-  today: 'Executive Daily Briefing',
+  today: 'Autonomous Life OS',
   calendar: 'Calendar & Schedule',
   focus: 'Flow Cockpit',
   habits: 'Habits & Routines',
@@ -480,7 +479,6 @@ export default function App() {
               activeSection === "import" ? "CSV Bulk Import" :
               activeSection === "review" ? "Weekly Review" :
               activeSection === "settings" ? "Settings" :
-              activeSection === "today" ? "Executive Daily Briefing" :
               activeSection === "utils" ? "Productivity Hub" :
               "Dashboard"
             }
@@ -506,7 +504,7 @@ export default function App() {
             minHeight: 0
           }}>
           {/* 1. NOTES FOR TASK WORKSPACE */}
-          {activeSection === "tasks" && (
+          {(activeSection === "tasks" || activeSection === "dashboard" || activeSection === "today") && (
             <AnimatePresence mode="wait">
               {taskViewMode === 'matrix' && (
                 <motion.div 
@@ -523,7 +521,6 @@ export default function App() {
                     isMobile={isMobile} 
                     onAddTaskClick={(q) => { setEditingTask(undefined); setCaptureTarget('quadrant'); setNewTaskQuadrant(q); setShowTaskModal(true); }}
                     onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }}
-                    onOpenDailyBriefing={() => setActiveSection('today')}
                     onNavigateToUtils={(utilId) => {
                       if (utilId && typeof window !== 'undefined') {
                         const url = new URL(window.location.href);
@@ -760,22 +757,6 @@ export default function App() {
             </div>
           )}
 
-          {/* PRAHARI DASHBOARD: Unified Command Center & Daily Focus */}
-          {(activeSection === "dashboard" || activeSection === "today") && (
-            <Suspense fallback={<SankalpLoadingFallback message="Loading Daily Command Center..." />}>
-              <TodayView 
-                onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }}
-                onAddTask={() => { setEditingTask(undefined); setCaptureTarget('inbox'); setNewTaskQuadrant('do'); setShowTaskModal(true); }}
-                onGoToInbox={() => { setActiveSection('tasks'); setTaskViewMode('inbox'); }}
-                onGoToMatrix={() => { setActiveSection('tasks'); setTaskViewMode('matrix'); }}
-                onNavigateSection={(sec) => setActiveSection(sec)}
-                onOpenCopilot={(prompt) => {
-                  setCopilotPrompt(prompt);
-                  setShowCopilot(true);
-                }}
-              />
-            </Suspense>
-          )}
           {activeSection === "inbox" && <InboxView onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }} />}
           {(activeSection === "projects" || activeSection === "goals") && (
             <Suspense fallback={<SankalpLoadingFallback message="Loading Projects & Goals..." />}>

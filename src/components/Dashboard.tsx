@@ -54,7 +54,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
   onAddTaskClick, 
   onEditTask,
   onNavigateToUtils,
-  onOpenDailyBriefing
+  onOpenDailyBriefing: _onOpenDailyBriefing
 }) => {
   const items = useStore(state => state.items);
   const user = useStore(state => state.user);
@@ -176,18 +176,6 @@ export const Dashboard: React.FC<DashboardProps> = ({
             <p className="text-xs sm:text-sm text-[#667166] dark:text-slate-400 mt-1 max-w-2xl leading-relaxed font-medium">
               Five life pillars, Eisenhower execution, and a flow session when the hardest task is waiting.
             </p>
-          </div>
-          <div className="relative z-10 flex items-center gap-2.5 shrink-0">
-            <Button
-              type="button"
-              variant="nature"
-              size="pill"
-              onClick={() => onOpenDailyBriefing ? onOpenDailyBriefing() : onNavigateToUtils ? onNavigateToUtils() : null}
-              className="font-bold flex items-center gap-2"
-            >
-              <Sparkles size={15} />
-              <span>Executive Daily Briefing ↗</span>
-            </Button>
           </div>
         </div>
 
