@@ -605,7 +605,10 @@ export const ProductivityUtilsView: React.FC<{
            ========================================================================= */
         <div className="space-y-6">
           {/* SANKALP PRODUCTIVITY HUB HERO BANNER */}
-          <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#FFFFFF] via-[#F8FAF7] to-[#EAF2E8] dark:from-[#181F19] dark:to-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-[0_4px_24px_rgba(46,125,91,0.06)] flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
+          <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#FFFFFF] via-[#F8FAF7] to-[#EAF2E8] dark:from-[#181F19] dark:via-[#151D16] dark:to-[#121813] border border-[#E1E8DF] dark:border-[#303B30] shadow-[0_4px_24px_rgba(46,125,91,0.06)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.35)] flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
+            {/* Subtle Ambient Recessed Light Aura */}
+            <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-[#2E7D5B]/15 via-[#4CAF50]/5 to-transparent rounded-full blur-3xl pointer-events-none -mr-16 -mt-16" />
+
             <div className="space-y-2 max-w-2xl relative z-10">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#EAF2E8] text-[#2E7D5B] dark:bg-[#243528] dark:text-[#72C68B] border border-[#A3B89B]/40 dark:border-[#39845A]/40 flex items-center gap-1.5">
@@ -643,7 +646,7 @@ export const ProductivityUtilsView: React.FC<{
               <button
                 type="button"
                 onClick={() => setQuickActionModal({ isOpen: true, type: 'habit', title: '' })}
-                className="px-3 py-1.5 rounded-xl bg-white hover:bg-[#EAF2E8] text-[#202820] dark:bg-[#090d16] dark:hover:bg-[#2a2b2a] dark:text-slate-300 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer border border-[#E1E8DF] dark:border-white/[0.06]"
+                className="px-3 py-1.5 rounded-xl bg-white hover:bg-[#EAF2E8] text-[#202820] dark:bg-[#1A251C] dark:hover:bg-[#243528] dark:text-slate-200 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer border border-[#E1E8DF] dark:border-[#303B30]"
               >
                 <Flame size={14} className="text-emerald-500" />
                 <span>New Habit</span>
@@ -651,7 +654,7 @@ export const ProductivityUtilsView: React.FC<{
               <button
                 type="button"
                 onClick={() => setQuickActionModal({ isOpen: true, type: 'goal', title: '' })}
-                className="px-3 py-1.5 rounded-xl bg-white hover:bg-[#EAF2E8] text-[#202820] dark:bg-[#090d16] dark:hover:bg-[#2a2b2a] dark:text-slate-300 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer border border-[#E1E8DF] dark:border-white/[0.06]"
+                className="px-3 py-1.5 rounded-xl bg-white hover:bg-[#EAF2E8] text-[#202820] dark:bg-[#1A251C] dark:hover:bg-[#243528] dark:text-slate-200 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer border border-[#E1E8DF] dark:border-[#303B30]"
               >
                 <Target size={14} className="text-[#2E7D5B] dark:text-[#72C68B]" />
                 <span>New Goal</span>
