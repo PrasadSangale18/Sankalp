@@ -1994,17 +1994,11 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                 height: '100%'
               }}
             >
-              {/* SVG CONNECTOR BRANCHES (Organic Bezier Curves) */}
+              {/* SVG CONNECTOR BRANCHES (Organic Bezier Curves & Automatic Arrows) */}
               <svg 
-                className="overflow-visible pointer-events-none absolute inset-0 z-0"
-                style={{ width: 1, height: 1 }}
+                className="overflow-visible pointer-events-none absolute inset-0 z-0 w-full h-full"
+                style={{ width: '100%', height: '100%' }}
               >
-                <defs>
-                  <filter id="branch-glow" x="-20%" y="-20%" width="140%" height="140%">
-                    <feDropShadow dx="0" dy="1" stdDeviation="1.5" floodOpacity="0.18" />
-                  </filter>
-                </defs>
-
                 {layout.allNodes.map(node => {
                   if (node.children.length === 0 || node.isCollapsed) return null;
 
@@ -2028,20 +2022,39 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                       : curvePath;
 
                     return (
-                      <g key={`${node.id}-${child.id}`}>
+                      <g key={`${node.id}-${child.id}`} className="transition-opacity duration-200">
+                        {/* Origin anchor dot at parent exit */}
+                        <circle
+                          cx={startX}
+                          cy={startY}
+                          r={child.depth === 1 ? 3 : 2.5}
+                          fill={child.branchColor}
+                        />
+
+                        {/* Connecting Branch Bezier Line */}
                         <path
                           d={fullPath}
                           fill="none"
                           stroke={child.branchColor}
-                          strokeWidth={child.depth === 1 ? 3 : 2.2}
+                          strokeWidth={child.depth === 1 ? 3 : 2.4}
                           strokeLinecap="round"
                           strokeLinejoin="round"
-                          opacity={0.85}
-                          filter="url(#branch-glow)"
+                          opacity={0.92}
                           className="transition-all duration-300"
                         />
 
-                        {/* Mindmap.so Image 1: Arrow label pill */}
+                        {/* Automatic Directional Arrow pointing into child node */}
+                        <path
+                          d={`M ${endX - 7} ${endY - 4} L ${endX - 1} ${endY} L ${endX - 7} ${endY + 4}`}
+                          fill="none"
+                          stroke={child.branchColor}
+                          strokeWidth={child.depth === 1 ? 2.6 : 2.2}
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          opacity={0.92}
+                        />
+
+                        {/* Optional Arrow label pill (if present on template) */}
                         {child.arrowLabel && (
                           <g className="select-none pointer-events-none">
                             <rect

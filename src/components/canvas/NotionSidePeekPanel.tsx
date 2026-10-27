@@ -7,7 +7,6 @@ import {
   Tag, 
   Layers, 
   ChevronRight, 
-  CornerDownRight, 
   CheckSquare, 
   Eye, 
   Edit3,
@@ -216,21 +215,6 @@ export const NotionSidePeekPanel: React.FC<NotionSidePeekPanelProps> = ({
               <option value="in-progress">In Progress</option>
               <option value="done">Completed</option>
             </select>
-          </div>
-
-          {/* Branch Arrow Label (Image 1 Mindmap.so style) */}
-          <div className="flex items-center justify-between">
-            <span className="flex items-center gap-1.5 text-[#667166] dark:text-slate-400 font-semibold">
-              <CornerDownRight size={13} />
-              <span>Arrow Label</span>
-            </span>
-            <input
-              type="text"
-              value={node.arrowLabel || ''}
-              onChange={(e) => onUpdateProperty(node.id, 'arrowLabel', e.target.value)}
-              placeholder="e.g. Created Site, Next Step..."
-              className="bg-white dark:bg-[#111711] border border-[#E1E8DF] dark:border-[#263326] rounded-lg px-2 py-0.5 text-xs text-slate-800 dark:text-slate-200 outline-none w-44 text-right"
-            />
           </div>
 
           {/* Tags Property */}
