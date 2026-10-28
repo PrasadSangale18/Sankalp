@@ -19,7 +19,6 @@ import {
   BookOpen,
   Star,
   RotateCcw,
-  History,
   Layers,
   ArrowUpDown,
   Plus,
@@ -493,14 +492,7 @@ export const ProductivityUtilsView: React.FC<{
     return result;
   }, [selectedCategory, showFavoritesOnly, search, sortOption, favorites, recentToolIds]);
 
-  // Quick lists for hub view
-  const recentTools = useMemo(() => {
-    return recentToolIds
-      .map(id => UTILITIES_REGISTRY.find(u => u.id === id))
-      .filter((u): u is UtilityMeta => !!u)
-      .slice(0, 4);
-  }, [recentToolIds]);
-
+  // Favorite tools list for hub view
   const favoriteTools = useMemo(() => {
     return favorites
       .map(id => UTILITIES_REGISTRY.find(u => u.id === id))
@@ -922,40 +914,6 @@ export const ProductivityUtilsView: React.FC<{
             </div>
           </div>
 
-          {/* RECENTLY USED SECTION */}
-          {!isFiltered && recentTools.length > 0 && (
-            <div className="space-y-3 pt-1">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400">
-                <History size={14} className="text-[#2E7D5B] dark:text-[#72C68B]" />
-                <span>Recently Used</span>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                {recentTools.map(tool => (
-                  <div
-                    key={tool.id}
-                    onClick={() => selectUtil(tool.id)}
-                    className="p-3.5 rounded-xl bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.08] shadow-xs hover:border-[#2E7D5B]/50 dark:hover:border-[#39845A]/50 hover:shadow-sm transition-all cursor-pointer flex items-center justify-between group"
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0 pr-2">
-                      <div className="w-8 h-8 rounded-lg bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] flex items-center justify-center shrink-0">
-                        <tool.icon size={16} />
-                      </div>
-                      <div className="min-w-0">
-                        <h4 className="text-xs font-bold text-slate-900 dark:text-white truncate group-hover:text-[#2E7D5B] dark:group-hover:text-[#72C68B] transition-colors">
-                          {tool.name}
-                        </h4>
-                        <span className="text-[10px] text-slate-400 block truncate">
-                          {tool.category}
-                        </span>
-                      </div>
-                    </div>
-                    <ChevronRight size={14} className="text-slate-400 group-hover:translate-x-0.5 group-hover:text-[#2E7D5B] dark:group-hover:text-[#72C68B] transition-all shrink-0" />
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
           {/* FAVORITES SHELF */}
           {!isFiltered && favoriteTools.length > 0 && (
             <div className="space-y-3 pt-1">
@@ -1031,7 +989,6 @@ export const ProductivityUtilsView: React.FC<{
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 {filteredUtilities.map(util => {
                   const isFavorited = favorites.includes(util.id);
-                  const isRecent = recentToolIds.includes(util.id);
 
                   return (
                     <div
@@ -1047,11 +1004,6 @@ export const ProductivityUtilsView: React.FC<{
                           </div>
 
                           <div className="flex items-center gap-1.5">
-                            {isRecent && (
-                              <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider font-mono bg-[#EAF2E8] text-[#2E7D5B] border border-[#A3B89B]/50">
-                                Recent
-                              </span>
-                            )}
                             <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider font-mono bg-[#F7F9F6] dark:bg-[#202A21] text-[#667166] dark:text-slate-400 border border-[#E1E8DF] dark:border-white/[0.06]">
                               {util.category}
                             </span>
