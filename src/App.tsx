@@ -50,6 +50,7 @@ const PromptWiseModal = safeLazy(() => import('./components/PromptWiseModal').th
 const PrahariCopilotChat = safeLazy(() => import('./components/chat/PrahariCopilotChat').then(m => ({ default: m.PrahariCopilotChat })));
 const FlowCockpitModal = safeLazy(() => import('./components/focus/FlowCockpitModal').then(m => ({ default: m.FlowCockpitModal })));
 const EveningChronicleModal = safeLazy(() => import('./components/productivity/EveningChronicleModal').then(m => ({ default: m.EveningChronicleModal })));
+const ProcrastinationLabModal = safeLazy(() => import('./components/canvas/ProcrastinationLabModal').then(m => ({ default: m.ProcrastinationLabModal })));
 
 import { FONT_URL } from './theme/tokens';
 import { HUB_TOOL_COUNT } from './components/productivity/productivityMethodsData';
@@ -303,6 +304,7 @@ export default function App() {
 
   const [showTaskModal, setShowTaskModal] = useState(false);
   const [showCommandPalette, setShowCommandPalette] = useState(false);
+  const [showProcrastinationLab, setShowProcrastinationLab] = useState(false);
   const [editingTask, setEditingTask] = useState<Item | undefined>(undefined);
   const [taskModalType, setTaskModalType] = useState<ItemType | undefined>(undefined);
   const [taskModalProjectId, setTaskModalProjectId] = useState<string | undefined>(undefined);
@@ -970,6 +972,10 @@ export default function App() {
               setEditingTask(item);
               setShowTaskModal(true);
             }}
+            onOpenProcrastinationLab={() => {
+              setShowCommandPalette(false);
+              setShowProcrastinationLab(true);
+            }}
           />
         </Suspense>
       )}
@@ -1208,6 +1214,42 @@ export default function App() {
           <EveningChronicleModal
             isOpen={showJournalModal}
             onClose={() => setShowJournalModal(false)}
+          />
+        </Suspense>
+      )}
+
+      {/* Global Procrastination to Productivity Science Lab Modal */}
+      {showProcrastinationLab && (
+        <Suspense fallback={null}>
+          <ProcrastinationLabModal
+            isOpen={showProcrastinationLab}
+            onClose={() => setShowProcrastinationLab(false)}
+            onLoadAsMindMap={() => {
+              setActiveSection('mindmap');
+              setShowProcrastinationLab(false);
+            }}
+            onSaveToNotes={async (title, content) => {
+              await addItem({
+                title,
+                body: content,
+                type: 'note',
+                pillar: 'mental',
+                tags: ['procrastination', 'psychology', 'productivity', 'emotion-regulation', 'neuroscience']
+              });
+            }}
+            onStartFocus={(taskTitle) => {
+              setShowProcrastinationLab(false);
+              setFlowFocusTask({
+                id: 'temp-' + Date.now(),
+                title: taskTitle,
+                type: 'task',
+                quadrant: 'do',
+                pillar: 'mental',
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString()
+              } as any);
+              setShowFlowModal(true);
+            }}
           />
         </Suspense>
       )}

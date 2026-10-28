@@ -27,6 +27,7 @@ interface CommandPaletteProps {
   onNavigate: (section: string) => void;
   onOpenCapture: () => void;
   onEditItem: (item: Item) => void;
+  onOpenProcrastinationLab?: () => void;
 }
 
 export const CommandPalette = ({
@@ -34,7 +35,8 @@ export const CommandPalette = ({
   onClose,
   onNavigate,
   onOpenCapture,
-  onEditItem
+  onEditItem,
+  onOpenProcrastinationLab
 }: CommandPaletteProps) => {
   const items = useStore(state => state.items);
 
@@ -80,8 +82,21 @@ export const CommandPalette = ({
     { id: 'nav-review', label: 'Weekly Review', category: 'Utilities & Review', icon: CalendarCheck, action: () => onNavigate('review') },
     { id: 'nav-settings', label: 'Settings & Storage', category: 'Utilities & Review', icon: Settings, action: () => onNavigate('settings') },
     { id: 'nav-trash', label: 'Trash & Archive', category: 'Utilities & Review', icon: Trash2, action: () => onNavigate('trash') },
-    { id: 'act-capture', label: 'Quick Capture Item', category: 'Actions', icon: Plus, action: () => onOpenCapture() }
-  ], [onNavigate, onOpenCapture]);
+    { id: 'act-capture', label: 'Quick Capture Item', category: 'Actions', icon: Plus, action: () => onOpenCapture() },
+    { 
+      id: 'act-procrastination-lab', 
+      label: 'Procrastination to Productivity Science Lab (Emotion Regulation & 4 Archetypes)', 
+      category: 'Actions', 
+      icon: Flame, 
+      action: () => {
+        if (onOpenProcrastinationLab) {
+          onOpenProcrastinationLab();
+        } else {
+          onNavigate('mindmap');
+        }
+      } 
+    }
+  ], [onNavigate, onOpenCapture, onOpenProcrastinationLab]);
 
   // Search results
   const filteredCommands = useMemo(() => {

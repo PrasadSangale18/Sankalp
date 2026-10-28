@@ -221,7 +221,7 @@ export const TopBar: React.FC<TopBarProps> = ({
         <button
           type="button"
           onClick={onLogoClick}
-          className="text-base sm:text-xl md:text-2xl font-black tracking-[0.18em] sm:tracking-[0.25em] text-slate-900 dark:text-white uppercase font-mono select-none hover:text-orange-500 dark:hover:text-orange-400 transition-colors drop-shadow-sm whitespace-nowrap cursor-pointer bg-transparent border-0 p-0 focus:outline-none"
+          className="text-base sm:text-xl md:text-2xl font-black tracking-[0.18em] sm:tracking-[0.25em] text-slate-900 dark:text-white uppercase font-mono select-none hover:text-[#2E7D5B] dark:hover:text-[#72C68B] transition-colors drop-shadow-sm whitespace-nowrap cursor-pointer bg-transparent border-0 p-0 focus:outline-none"
         >
           SANKALP
         </button>

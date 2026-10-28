@@ -26,7 +26,8 @@ import {
   Columns,
   Search,
   ArrowLeft,
-  Brain
+  Brain,
+  Flame
 } from 'lucide-react';
 import { useStore } from '../../store';
 import { PILLARS, type PillarId } from '../../theme/tokens';
@@ -36,6 +37,7 @@ import { NotionImporterModal } from './NotionImporterModal';
 import { NotionShareModal } from './NotionShareModal';
 import { NotionDatabaseTableView } from './NotionDatabaseTableView';
 import { AIReasoningLabModal, AI_REASONING_MINDMAP_DATA } from './AIReasoningLabModal';
+import { ProcrastinationLabModal } from './ProcrastinationLabModal';
 
 export interface MindMapNodeData {
   id: string;
@@ -938,6 +940,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
   // AI Generator Modal State
   const [showAiModal, setShowAiModal] = useState(false);
   const [showReasoningLab, setShowReasoningLab] = useState(false);
+  const [showProcrastinationLab, setShowProcrastinationLab] = useState(false);
   const [aiTopic, setAiTopic] = useState('');
   const [aiRawDoc, setAiRawDoc] = useState('');
   const [aiDepth, setAiDepth] = useState<'standard' | 'deep'>('deep');
@@ -1838,6 +1841,17 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
           >
             <Sparkles size={13} className="animate-pulse" />
             <span className="hidden sm:inline">AI Generate</span>
+          </button>
+
+          {/* Anti-Procrastination to Productivity Science Lab Button */}
+          <button
+            type="button"
+            onClick={() => setShowProcrastinationLab(true)}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-emerald-400 dark:border-emerald-700 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:hover:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95"
+            title="Open Procrastination to Productivity Science Lab: Emotion Regulation, 4 Archetypes and 2-Min Action Converter"
+          >
+            <Flame size={13} className="text-emerald-600 dark:text-emerald-400 fill-emerald-500/30" />
+            <span className="hidden sm:inline">Anti-Procrastination</span>
           </button>
 
           {/* AI Cognitive Reasoning Lab Button (Unit 2 / Forward & Backward Chaining) */}
@@ -2894,6 +2908,33 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
               tags: ['ai-reasoning', 'hierarchical-learning', 'chaining', 'unit-2']
             });
             showToast(`Saved "${title}" into your AISANKALP Notes! 📝`);
+          }}
+        />
+      )}
+
+      {/* Procrastination to Productivity Science Lab Modal */}
+      {showProcrastinationLab && (
+        <ProcrastinationLabModal
+          isOpen={showProcrastinationLab}
+          onClose={() => setShowProcrastinationLab(false)}
+          onLoadAsMindMap={(data) => {
+            setRootData(data);
+            setShowProcrastinationLab(false);
+            showToast('Loaded Psychology of Procrastination into Mind Map! ⚡');
+          }}
+          onSaveToNotes={async (title, content) => {
+            await addItem({
+              title,
+              body: content,
+              type: 'note',
+              pillar: 'mental',
+              tags: ['procrastination', 'psychology', 'productivity', 'emotion-regulation', 'neuroscience']
+            });
+            showToast(`Saved "${title}" to your Notes & Knowledge! 📝`);
+          }}
+          onStartFocus={(taskTitle) => {
+            setShowProcrastinationLab(false);
+            showToast(`Focus initiated on "${taskTitle}"! 🚀`);
           }}
         />
       )}

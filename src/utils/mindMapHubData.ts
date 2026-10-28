@@ -403,6 +403,99 @@ export const MIND_MAP_TEMPLATES: MindMapHubTemplate[] = [
     }
   },
 
+  {
+    id: 'health-procrastination-psychology',
+    hubId: 'health-wellness-and-medicine',
+    title: 'Psychology of Procrastination & Emotion Regulation',
+    subtitle: 'Amygdala threat avoidance, 4 archetypes, and clinical behavioral activation',
+    description: 'Evidence-based cognitive science framework converting emotional delay into effortless productivity using the 2-Minute Rule, implementation intentions, and self-compassion.',
+    language: 'en',
+    languageLabel: 'English',
+    tags: ['Procrastination', 'Psychology', 'Productivity', 'Emotion Regulation', 'Neuroscience'],
+    nodeCount: 16,
+    estMinutes: 20,
+    data: {
+      centralTopic: 'Psychology of Procrastination to Productivity',
+      overview: 'Procrastination is an emotion-regulation coping mechanism, not a lack of willpower or time management. Grounded in Wikipedia, Psychology Today, Cleveland Clinic, and Verywell Mind.',
+      branches: [
+        {
+          title: 'Nature & Root Cause',
+          summary: 'Why delay is an affective coping mechanism rather than poor time management.',
+          color: '#10B981',
+          subtopics: [
+            { title: 'Emotion Regulation Problem', details: 'Driven by tactical avoidance of negative emotional states: anxiety, boredom, fear of failure, and vulnerability.' },
+            { title: 'The Avoidance Relief Loop', details: 'Delaying provides immediate temporary relief, creating operant conditioning that reinforces chronic postponement.' },
+            { title: 'Prevalence & Impact', details: 'Chronically affects ~20% of adults; elevates stress, guilt, and degrades long-term health and academic/career outcomes.' }
+          ]
+        },
+        {
+          title: 'Neuroscience & Brain Factors',
+          summary: 'The battle between the limbic amygdala and the prefrontal cortex.',
+          color: '#2563EB',
+          subtopics: [
+            { title: 'Amygdala Threat Response', details: 'Treats daunting or ambiguous tasks as physical threats, activating behavioral freeze and flight.' },
+            { title: 'Prefrontal Cortex Tug-of-War', details: 'Conflict between long-term planning systems (PFC) and immediate hedonic comfort systems (limbic).' },
+            { title: 'Temporal Discounting', details: 'Distant rewards feel neurologically trivial compared to immediate comfort of low-stakes micro-distractions.' }
+          ]
+        },
+        {
+          title: 'The 4 Procrastinator Archetypes',
+          summary: 'The 4 psychological profiles identified in clinical literature.',
+          color: '#F59E0B',
+          subtopics: [
+            { title: 'The Perfectionist', details: 'Avoids flaw and criticism; holds work hostage to unattainable ideals. Antidote: Messy First Draft & 80% Rule.' },
+            { title: 'The Avoider', details: 'Avoids discomfort, vulnerability, or judgment. Antidote: Affective labeling ("Name it to tame it") & 120s Rule.' },
+            { title: 'The Thrill-Seeker', details: 'Urgency addict relying on last-minute cortisol surges. Antidote: Gamified micro-deadlines & timed sprints.' },
+            { title: 'The Overwhelmed', details: 'Working memory saturation before monolithic boulders. Antidote: Single atomic physical step reduction.' }
+          ]
+        },
+        {
+          title: 'Evidence-Based Productivity Strategies',
+          summary: 'Clinical behavioral interventions proven to restore executive momentum.',
+          color: '#8B5CF6',
+          subtopics: [
+            { title: 'The 2-Minute Micro-Action Rule', details: 'Shrink entry threshold until starting requires negligible activation energy. Momentum sustains flow.' },
+            { title: 'Implementation Intentions (If-Then)', details: 'Pre-deciding context ("IF it is 9 AM, THEN I open doc and write 1 line") transfers control to environmental triggers.' },
+            { title: 'Self-Compassion & Forgiveness', details: 'Wohl et al. showed forgiving past delay halts secondary shame spirals and significantly increases subsequent follow-through.' }
+          ]
+        }
+      ],
+      flashcards: [
+        {
+          question: 'Why is procrastination classified as an emotion-regulation failure rather than poor time management?',
+          answer: 'Procrastination is driven by avoiding distressing emotions (anxiety, dread, fear of failure, boredom). Planners and clocks cannot fix the limbic distress triggered by a task; only emotional regulation and friction reduction can.',
+          category: 'Core Psychology',
+          keyTakeaway: 'Address the feeling, not just the clock.'
+        },
+        {
+          question: 'What neurobiological conflict occurs during task procrastination?',
+          answer: 'The amygdala perceives the daunting task as an emotional threat and activates avoidance behaviors, while the prefrontal cortex (responsible for long-term goals) loses control due to temporal discounting and cognitive fatigue.',
+          category: 'Neuroscience',
+          keyTakeaway: 'Amygdala (threat avoidance) overpowers Prefrontal Cortex.'
+        },
+        {
+          question: 'Name the 4 primary types of procrastinators identified in psychological literature.',
+          answer: '1. Perfectionist (fears mistakes/imperfection)\n2. Avoider (avoids anxiety/judgment/discomfort)\n3. Thrill-Seeker (relies on last-minute adrenaline rush)\n4. Overwhelmed (freezes when task scale exceeds working memory).',
+          category: 'Typology',
+          keyTakeaway: 'Each archetype requires a tailored behavioral antidote.'
+        }
+      ],
+      quizzes: [
+        {
+          question: 'According to empirical studies (e.g. Wohl et al.), what was the measured effect of students forgiving themselves for procrastinating on their first exam?',
+          options: [
+            { id: 'A', text: 'They procrastinated significantly more on the next exam' },
+            { id: 'B', text: 'They procrastinated significantly LESS on subsequent exams' },
+            { id: 'C', text: 'It had zero effect on their behavior' },
+            { id: 'D', text: 'They completely dropped out of university' }
+          ],
+          correctAnswer: 'B',
+          explanation: 'Self-forgiveness dissolves the guilt, shame, and self-recrimination that trigger secondary avoidance, empowering students to engage with fresh motivation.'
+        }
+      ]
+    }
+  },
+
   // 4. PERSONAL FINANCE & LIFE SKILLS
   {
     id: 'finance-asset-allocation',
