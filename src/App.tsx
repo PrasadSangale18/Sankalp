@@ -1177,22 +1177,6 @@ export default function App() {
         </div>
       )}
 
-      {/* Floating SANKALP Copilot Toggle Pill (shown only when Copilot is closed) */}
-      {!showCopilot && (
-        <button
-          type="button"
-          onClick={() => {
-            setCopilotPrompt(undefined);
-            handleToggleCopilot(true);
-          }}
-          className="fixed bottom-[74px] sm:bottom-6 right-4 sm:right-6 z-40 flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white text-xs font-black shadow-[0_4px_20px_rgba(46,125,91,0.4)] hover:shadow-[0_6px_28px_rgba(46,125,91,0.55)] active:scale-95 transition-all cursor-pointer border border-white/20 select-none"
-          title="Toggle SANKALP Copilot"
-        >
-          <Sparkles size={15} />
-          <span className="hidden sm:inline font-mono">SANKALP</span>
-          <span className="w-2 h-2 rounded-full bg-[#72C68B] animate-pulse" />
-        </button>
-      )}
 
       {/* Prahari Antigravity AI Copilot Dock / Slide-out Chat */}
       {showCopilot && (
