@@ -14,7 +14,6 @@ import {
   ZoomOut, 
   Layers, 
   Edit3, 
-  Compass, 
   FolderKanban, 
   CheckSquare, 
   Trash2, 
@@ -355,7 +354,7 @@ const generateLifeOSCanvases = (items: Item[]): CanvasBoard[] => {
 export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({ 
   onEditTask, 
   onNewItem: _onNewItem,
-  currentView: _currentView = 'canvas',
+  currentView: _currentView = 'graph',
   onViewChange,
   initialBoardId,
   hideViewSwitcher = false
@@ -1088,19 +1087,6 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
         <div className="flex items-center gap-2.5 shrink-0">
           {!hideViewSwitcher && (
             <div className="flex items-center bg-slate-100 dark:bg-black/60 border border-slate-200 dark:border-white/[0.1] rounded-xl p-0.5 shadow-inner">
-              <button 
-                type="button"
-                onClick={() => handleViewChange('canvas')}
-                className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
-                  activeView === 'canvas'
-                    ? 'bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/30 shadow-xs'
-                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-white/[0.06]'
-                }`}
-                title="Infinite 2D Spatial Mind Map"
-              >
-                <Compass size={13} />
-                <span>Mind Map</span>
-              </button>
               <button 
                 type="button"
                 onClick={() => handleViewChange('graph')}

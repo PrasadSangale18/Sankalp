@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import type { Item, PillarId } from '../types';
 import { CanvasWorkspace } from './canvas/CanvasWorkspace';
 import { HyperMindMapView } from './canvas/HyperMindMapView';
-import { Share2, Compass, Layers, GitBranch } from 'lucide-react';
+import { Share2, Layers, GitBranch } from 'lucide-react';
 
 export interface MindMapProps {
   onEditTask: (item: Item) => void;
@@ -14,7 +14,7 @@ export interface MindMapProps {
 /**
  * Unified Mind Map & Visual Knowledge Matrix
  * Offers Xiaomi HyperOS & XMind style curved hierarchical mind mapping,
- * 2D Spatial Canvas, Interactive D3 Force Graph, and Pillar Hierarchy Tree.
+ * Interactive D3 Force Graph, and Pillar Hierarchy Tree.
  */
 export const MindMap: React.FC<MindMapProps> = ({ 
   onEditTask, 
@@ -22,7 +22,9 @@ export const MindMap: React.FC<MindMapProps> = ({
   initialBoardId,
   initialView = 'mindmap'
 }) => {
-  const [activeEngine, setActiveEngine] = useState<'mindmap' | 'canvas' | 'graph' | 'tree'>(initialView);
+  const [activeEngine, setActiveEngine] = useState<'mindmap' | 'graph' | 'tree'>(
+    initialView === 'canvas' ? 'mindmap' : initialView
+  );
 
   return (
     <div className="w-full h-full flex flex-col relative overflow-hidden bg-[#F7F9F6] dark:bg-[#101510] text-[#202820] dark:text-[#F1F5EF] transition-colors">
@@ -41,20 +43,6 @@ export const MindMap: React.FC<MindMapProps> = ({
           >
             <GitBranch size={13} />
             <span>HyperOS Mind Map</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveEngine('canvas')}
-            className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-              activeEngine === 'canvas'
-                ? 'bg-[#2E7D5B] text-white shadow-xs'
-                : 'text-[#667166] dark:text-slate-400 hover:text-[#202820] dark:hover:text-white'
-            }`}
-            title="2D Spatial Freeform Canvas & Cards"
-          >
-            <Compass size={13} />
-            <span>2D Board</span>
           </button>
 
           <button
@@ -96,16 +84,6 @@ export const MindMap: React.FC<MindMapProps> = ({
         {activeEngine === 'mindmap' && (
           <HyperMindMapView 
             onEditTask={onEditTask}
-          />
-        )}
-
-        {activeEngine === 'canvas' && (
-          <CanvasWorkspace 
-            onEditTask={onEditTask} 
-            onNewItem={onNewItem ? () => onNewItem() : undefined} 
-            initialBoardId={initialBoardId}
-            currentView="canvas"
-            hideViewSwitcher={true}
           />
         )}
 

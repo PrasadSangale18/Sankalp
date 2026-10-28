@@ -305,6 +305,67 @@ export const DayTimeline: React.FC<DayTimelineProps> = ({
                 position: "relative"
               }}
             >
+              {/* Real-time Current Time Horizon Indicator */}
+              {isCurrent && (
+                <div 
+                  style={{ 
+                    position: "absolute", 
+                    top: `${Math.max(6, Math.min(94, (nowMins / 60) * 100))}%`, 
+                    left: 0, 
+                    right: 0, 
+                    display: "flex", 
+                    alignItems: "center", 
+                    pointerEvents: "none", 
+                    zIndex: 20,
+                    transform: "translateY(-50%)"
+                  }}
+                >
+                  {/* Column 1 (84px): NOW Badge */}
+                  <div style={{ width: 84, display: "flex", justifyContent: "flex-end", paddingRight: 10 }}>
+                    <span 
+                      style={{ 
+                        fontSize: 10, 
+                        fontFamily: "var(--font-mono)", 
+                        fontWeight: 800, 
+                        padding: "2px 7px", 
+                        borderRadius: 6, 
+                        background: "#ef4444", 
+                        color: "#ffffff", 
+                        letterSpacing: "0.03em", 
+                        boxShadow: "0 2px 8px rgba(239, 68, 68, 0.4)", 
+                        whiteSpace: "nowrap" 
+                      }}
+                    >
+                      NOW {nowTimeFormatted}
+                    </span>
+                  </div>
+
+                  {/* Column 2 (28px): Pulsing Red Dot on Spine */}
+                  <div style={{ width: 28, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <div 
+                      style={{ 
+                        width: 10, 
+                        height: 10, 
+                        borderRadius: "50%", 
+                        background: "#ef4444", 
+                        boxShadow: "0 0 10px #ef4444, 0 0 0 3px rgba(239, 68, 68, 0.25)", 
+                        zIndex: 25 
+                      }} 
+                    />
+                  </div>
+
+                  {/* Column 3 (1fr): Fading Horizon Line */}
+                  <div 
+                    style={{ 
+                      flex: 1, 
+                      height: 2, 
+                      background: "linear-gradient(90deg, #ef4444 0%, rgba(239, 68, 68, 0.75) 60%, rgba(239, 68, 68, 0.15) 100%)", 
+                      boxShadow: "0 0 8px rgba(239, 68, 68, 0.35)", 
+                      borderRadius: 1 
+                    }} 
+                  />
+                </div>
+              )}
               {/* Column 1: Time Marker & Circadian Phase Pill */}
               <div 
                 style={{ 
@@ -381,56 +442,6 @@ export const DayTimeline: React.FC<DayTimelineProps> = ({
                     transition: "all 0.2s ease"
                   }} 
                 />
-
-                {/* Real-time Laser Line moving vertically within current hour */}
-                {isCurrent && (
-                  <div 
-                    style={{ 
-                      position: "absolute", 
-                      top: `${Math.max(4, Math.min(68, (nowMins / 60) * 72))}%`, 
-                      left: 14, 
-                      right: -1000, 
-                      maxWidth: "100vw",
-                      height: 2, 
-                      background: "#ef4444", 
-                      boxShadow: "0 0 8px rgba(239, 68, 68, 0.6)", 
-                      zIndex: 30, 
-                      pointerEvents: "none", 
-                      display: "flex", 
-                      alignItems: "center" 
-                    }}
-                  >
-                    <div 
-                      style={{ 
-                        position: "absolute", 
-                        left: -4, 
-                        width: 8, 
-                        height: 8, 
-                        borderRadius: "50%", 
-                        background: "#ef4444", 
-                        boxShadow: "0 0 6px #ef4444" 
-                      }} 
-                    />
-                    <span 
-                      style={{ 
-                        position: "absolute", 
-                        right: "calc(100vw - 100% + 12px)", 
-                        top: -9, 
-                        fontSize: 9.5, 
-                        fontFamily: "var(--font-mono)", 
-                        fontWeight: 700, 
-                        padding: "1px 6px", 
-                        borderRadius: 4, 
-                        background: "#ef4444", 
-                        color: "#fff",
-                        letterSpacing: "0.04em",
-                        boxShadow: "0 2px 6px rgba(0,0,0,0.2)"
-                      }}
-                    >
-                      NOW {nowTimeFormatted}
-                    </span>
-                  </div>
-                )}
               </div>
 
               {/* Column 3: Task Cards or Empty Slot */}
