@@ -214,8 +214,10 @@ export const TopBar: React.FC<TopBarProps> = ({
         </h1>
       </div>
 
-      {/* Center: Big Capital SANKALP Brand Title (Exact Prahari styling: centered absolute, high-contrast crisp text, hover color pop, NO oval pill) */}
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center pointer-events-auto z-10">
+      {/* Center: Big Capital SANKALP Brand Title (Hidden when viewport is constrained or Copilot panel is open to avoid collision with controls) */}
+      <div className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center justify-center pointer-events-auto z-10 ${
+        isCopilotOpen ? 'hidden 2xl:flex' : 'hidden lg:flex'
+      }`}>
         <button
           type="button"
           onClick={onLogoClick}

@@ -10,8 +10,6 @@ import {
   Copy, 
   Bookmark, 
   CheckSquare, 
-  Paperclip, 
-  Mic, 
   ChevronDown, 
   ChevronUp
 } from 'lucide-react';
@@ -38,13 +36,6 @@ interface PrahariCopilotChatProps {
   onToggleDock?: () => void;
 }
 
-const DEFAULT_MODELS = [
-  'Gemini 3.8 Flash High',
-  'Gemini 3.8 Pro',
-  'Claude 3.7 Sonnet (Thinking)',
-  'Antigravity 2.0 Intelligence'
-];
-
 export const PrahariCopilotChat: React.FC<PrahariCopilotChatProps> = ({
   isOpen,
   onClose,
@@ -58,8 +49,6 @@ export const PrahariCopilotChat: React.FC<PrahariCopilotChatProps> = ({
   const user = useStore(state => state.user);
 
   const [input, setInput] = useState('');
-  const [selectedModel, setSelectedModel] = useState(DEFAULT_MODELS[0]);
-  const [showModelPicker, setShowModelPicker] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
   const [expandedSources, setExpandedSources] = useState<Record<string, boolean>>({});
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
@@ -84,7 +73,7 @@ export const PrahariCopilotChat: React.FC<PrahariCopilotChatProps> = ({
         id: 'welcome',
         sender: 'assistant',
         timestamp: Date.now() - 300000,
-        text: `### 🧠 Sankalp Productivity Copilot\n\nWelcome back, **${user?.name || 'Prasad Sangale'}**.\n\nI am actively synthesizing your **5 Life Pillars**, Eisenhower execution backlog (**${activeTasks.length} active tasks**), and second-brain notes (**${notesCount} records**) to maximize high-leverage output.\n\nHow can I supercharge your workflow today?`,
+        text: `### 🧠 SANKALP\n\nWelcome back, **${user?.name || 'Prasad Sangale'}**.\n\nI am actively synthesizing your **5 Life Pillars**, Eisenhower execution backlog (**${activeTasks.length} active tasks**), and second-brain notes (**${notesCount} records**) to maximize high-leverage output.\n\nHow can I supercharge your workflow today?`,
         knowledgeSources: [
           `Task Matrix • ${activeTasks.length} tasks synchronized across Eisenhower quadrants`,
           '5 Life Pillars • Calibrated Physical, Mental, Financial, Relational & Spiritual',
@@ -276,71 +265,27 @@ export const PrahariCopilotChat: React.FC<PrahariCopilotChatProps> = ({
         isDocked ? 'w-full md:w-[500px]' : 'w-full md:w-[440px]'
       }`}
     >
-      {/* 1. Header Bar (Matching Antigravity / Prahari Executive Aesthetic) */}
+      {/* 1. Header Bar */}
       <div className="h-16 px-4 md:px-5 border-b border-slate-200/80 dark:border-[#303B30] flex items-center justify-between shrink-0 bg-white/90 dark:bg-[#181F19]/90 backdrop-blur-md">
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-xl bg-[#2E7D5B] dark:bg-[#39845A] flex items-center justify-center shadow-[0_2px_12px_rgba(46,125,91,0.35)] shrink-0">
             <Sparkles className="w-4 h-4 text-white" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-black tracking-wider text-slate-900 dark:text-white uppercase font-mono">
-                SANKALP COPILOT
-              </span>
-              <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-[9px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-mono">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                ONLINE
-              </span>
-            </div>
-            <span className="text-[9.5px] text-slate-400 font-semibold block tracking-tight">
-              Autonomous Productivity Intelligence v2.5
+            <span className="text-sm font-black tracking-wider text-slate-900 dark:text-white uppercase font-mono">
+              SANKALP
             </span>
           </div>
         </div>
 
         {/* Header Action Icons */}
         <div className="flex items-center gap-1.5">
-          {/* Model Selector Dropdown */}
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => setShowModelPicker(!showModelPicker)}
-              className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10.5px] font-mono font-bold bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/[0.1] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/[0.08] transition-colors cursor-pointer"
-            >
-              <span>{selectedModel.split(' ')[0]} {selectedModel.split(' ')[1]}</span>
-              <ChevronDown size={12} />
-            </button>
-
-            {showModelPicker && (
-              <div className="absolute right-0 top-8 w-56 p-1.5 rounded-xl bg-white dark:bg-[#161c28] border border-slate-200 dark:border-white/[0.12] shadow-xl z-50 flex flex-col gap-1">
-                {DEFAULT_MODELS.map((m) => (
-                  <button
-                    key={m}
-                    type="button"
-                    onClick={() => {
-                      setSelectedModel(m);
-                      setShowModelPicker(false);
-                      addToast(`Switched model to ${m}`, 'info');
-                    }}
-                    className={`text-left px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
-                      selectedModel === m 
-                        ? 'bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] font-bold' 
-                        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.05]'
-                    }`}
-                  >
-                    {m}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-
           {onToggleDock && (
             <button
               type="button"
               onClick={onToggleDock}
               className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] cursor-pointer"
-              title={isDocked ? "Standard Width" : "Widen Copilot"}
+              title={isDocked ? "Standard Width" : "Widen SANKALP"}
             >
               {isDocked ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
             </button>
@@ -363,7 +308,7 @@ export const PrahariCopilotChat: React.FC<PrahariCopilotChatProps> = ({
             type="button"
             onClick={onClose}
             className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] cursor-pointer"
-            title="Close Copilot"
+            title="Close"
           >
             <X size={16} />
           </button>
@@ -380,7 +325,7 @@ export const PrahariCopilotChat: React.FC<PrahariCopilotChatProps> = ({
             <div key={msg.id} className={`flex flex-col ${isUser ? 'items-end' : 'items-start'} gap-1.5`}>
               <div className="flex items-center gap-2 px-1">
                 <span className="text-[10px] font-mono text-slate-400 font-bold uppercase">
-                  {isUser ? (user?.name || 'You') : 'Sankalp Copilot'}
+                  {isUser ? (user?.name || 'You') : 'Sankalp'}
                 </span>
                 <span className="text-[9.5px] text-slate-400 font-mono">
                   {new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
@@ -559,23 +504,7 @@ export const PrahariCopilotChat: React.FC<PrahariCopilotChatProps> = ({
 
             <div className="flex items-center justify-between pt-1">
               <div className="flex items-center gap-1 text-slate-400">
-                <button
-                  type="button"
-                  onClick={() => addToast('Attachment integration ready', 'info')}
-                  className="p-1 rounded-md hover:text-slate-700 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/[0.08] cursor-pointer"
-                  title="Attach telemetry or note"
-                >
-                  <Paperclip size={14} />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => addToast('Voice speech recognition listening...', 'info')}
-                  className="p-1 rounded-md hover:text-slate-700 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/[0.08] cursor-pointer"
-                  title="Voice input"
-                >
-                  <Mic size={14} />
-                </button>
-                <span className="text-[10px] font-mono text-slate-400 ml-1">
+                <span className="text-[10px] font-mono text-slate-400">
                   Enter ↵ to send
                 </span>
               </div>
