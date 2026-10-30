@@ -76,7 +76,22 @@ export const useStore = create<LifeOSState>((set) => ({
       }
       
       let items = await db.items.toArray();
-      const userRecord = await db.store.get('user');
+      let userRecord: any = null;
+      try {
+        userRecord = await db.store.get('user');
+      } catch (e) {
+        console.warn('Could not read user from db.store:', e);
+      }
+
+      let storedUser: User | null = null;
+      if (userRecord && userRecord.value) {
+        storedUser = userRecord.value;
+      } else if (typeof window !== 'undefined') {
+        try {
+          const localStr = localStorage.getItem('lifeos_active_user');
+          if (localStr) storedUser = JSON.parse(localStr);
+        } catch {}
+      }
 
       // Auto-seed Prasad's life dataset on first run if database is empty (outside unit tests)
       const isTest = typeof import.meta !== 'undefined' && import.meta.env?.MODE === 'test';
@@ -105,7 +120,7 @@ export const useStore = create<LifeOSState>((set) => ({
 
       set({
         items,
-        user: userRecord ? userRecord.value : defaultUser,
+        user: storedUser || (userRecord === undefined ? defaultUser : null),
         isLoaded: true
       });
     } catch (err) {
@@ -134,10 +149,24 @@ export const useStore = create<LifeOSState>((set) => ({
   },
 
   setUser: async (user) => {
-    if (user) {
-      await db.store.put({ key: 'user', value: user });
-    } else {
-      await db.store.delete('user');
+    try {
+      if (user) {
+        await db.store.put({ key: 'user', value: user });
+        try {
+          localStorage.setItem('lifeos_active_user', JSON.stringify(user));
+        } catch {}
+      } else {
+        await db.store.delete('user');
+        try {
+          localStorage.removeItem('lifeos_active_user');
+        } catch {}
+      }
+    } catch (err) {
+      console.warn('LifeOS db.store user persistence fallback:', err);
+      try {
+        if (user) localStorage.setItem('lifeos_active_user', JSON.stringify(user));
+        else localStorage.removeItem('lifeos_active_user');
+      } catch {}
     }
     set({ user });
   },

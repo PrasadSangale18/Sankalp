@@ -60,45 +60,71 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
     }
   }, [onSuccess]);
 
+  const handleLoginSuccess = async (userToSet: User) => {
+    setIsLoading(true);
+    setErrorMessage('');
+    try {
+      await Promise.resolve(onSuccess(userToSet));
+    } catch (err: any) {
+      console.error('Login error:', err);
+      setErrorMessage(err.message || 'Failed to initialize session. Please try again.');
+      setIsLoading(false);
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage('');
     setSuccessMessage('');
-    setIsLoading(true);
 
     try {
       if (mode === 'signin') {
         if (hasSupabase) {
+          if (!email.trim()) {
+            throw new Error('Please enter your email address.');
+          }
+          setIsLoading(true);
           const { data, error } = await supabase.auth.signInWithPassword({
-            email,
+            email: email.trim(),
             password
           });
           if (error) throw error;
           if (data?.user) {
-            onSuccess({
+            await handleLoginSuccess({
               name: data.user.user_metadata?.full_name || data.user.email?.split('@')[0] || 'User',
-              email: data.user.email || email
+              email: data.user.email || email.trim()
             });
             return;
           }
         } else {
-          // Local-First offline mode
-          if (!email.trim()) {
-            throw new Error('Please enter an email address.');
+          // Local-First offline mode: zero friction entry
+          const cleanInput = email.trim();
+          let finalName = 'Prasad Sangale';
+          let finalEmail = 'prasad@lifeos.internal';
+
+          if (cleanInput) {
+            if (cleanInput.includes('@')) {
+              finalEmail = cleanInput;
+              const namePart = cleanInput.split('@')[0];
+              finalName = namePart.charAt(0).toUpperCase() + namePart.slice(1);
+            } else {
+              finalName = cleanInput;
+              finalEmail = `${cleanInput.toLowerCase().replace(/\s+/g, '.')}@sankalp.local`;
+            }
           }
-          // Simulate instant local-first session creation
-          setTimeout(() => {
-            onSuccess({
-              name: email.split('@')[0] || 'Personal OS',
-              email: email.trim()
-            });
-          }, 400);
+
+          await handleLoginSuccess({
+            name: finalName,
+            email: finalEmail
+          });
           return;
         }
       } else if (mode === 'signup') {
         if (hasSupabase) {
+          if (!email.trim()) throw new Error('Please enter an email address.');
+          setIsLoading(true);
           const { data, error } = await supabase.auth.signUp({
-            email,
+            email: email.trim(),
             password,
             options: {
               data: { full_name: fullName.trim() }
@@ -106,9 +132,9 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
           });
           if (error) throw error;
           if (data?.session?.user) {
-            onSuccess({
+            await handleLoginSuccess({
               name: fullName.trim() || data.session.user.email?.split('@')[0] || 'User',
-              email: data.session.user.email || email
+              email: data.session.user.email || email.trim()
             });
             return;
           } else {
@@ -118,20 +144,24 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
           }
         } else {
           // Local-first workspace personalization
-          if (!email.trim()) throw new Error('Please enter an email address.');
-          setTimeout(() => {
-            onSuccess({
-              name: fullName.trim() || email.split('@')[0] || 'Personal OS',
-              email: email.trim()
-            });
-          }, 400);
+          const cleanName = fullName.trim() || (email.trim() ? (email.includes('@') ? email.split('@')[0] : email.trim()) : 'Prasad Sangale');
+          const cleanEmail = email.trim() 
+            ? (email.includes('@') ? email.trim() : `${email.toLowerCase().replace(/\s+/g, '.')}@sankalp.local`)
+            : 'prasad@lifeos.internal';
+
+          await handleLoginSuccess({
+            name: cleanName.charAt(0).toUpperCase() + cleanName.slice(1),
+            email: cleanEmail
+          });
           return;
         }
       } else if (mode === 'magic') {
         if (hasSupabase) {
+          if (!email.trim()) throw new Error('Please enter an email address.');
+          setIsLoading(true);
           const redirectUrl = window.location.origin + import.meta.env.BASE_URL;
           const { error } = await supabase.auth.signInWithOtp({
-            email,
+            email: email.trim(),
             options: { emailRedirectTo: redirectUrl }
           });
           if (error) throw error;
@@ -143,8 +173,10 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
         }
       } else if (mode === 'forgot') {
         if (hasSupabase) {
+          if (!email.trim()) throw new Error('Please enter an email address.');
+          setIsLoading(true);
           const redirectUrl = window.location.origin + import.meta.env.BASE_URL;
-          const { error } = await supabase.auth.resetPasswordForEmail(email, {
+          const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
             redirectTo: redirectUrl
           });
           if (error) throw error;
@@ -152,7 +184,9 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
           setIsLoading(false);
           return;
         } else {
-          throw new Error('Password recovery requires cloud synchronization setup.');
+          setSuccessMessage('Local-First Mode active: No cloud password required. Click below to sign in directly.');
+          setIsLoading(false);
+          return;
         }
       }
     } catch (err: any) {
@@ -161,14 +195,11 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
     }
   };
 
-  const handleGuestEntry = () => {
-    setIsLoading(true);
-    setTimeout(() => {
-      onSuccess({
-        name: 'Personal OS',
-        email: 'local@lifeos.internal'
-      });
-    }, 250);
+  const handleGuestEntry = async () => {
+    await handleLoginSuccess({
+      name: 'Prasad Sangale',
+      email: 'prasad@lifeos.internal'
+    });
   };
 
   const activePillarDetail = hoveredPillar ? PILLAR_DESCRIPTIONS[hoveredPillar] : null;
@@ -303,21 +334,23 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
                 </div>
               )}
 
-              {/* Email Address */}
+              {/* Email or Identifier Address */}
               <div className="form-group reveal-init reveal-3">
-                <label className="form-label" htmlFor="email">Email address</label>
+                <label className="form-label" htmlFor="email">
+                  {hasSupabase ? 'Email address' : 'Email or Name'}
+                </label>
                 <div className="form-input-wrapper">
                   <Mail size={14} className="input-icon-left" />
                   <input
                     id="email"
-                    type="email"
-                    placeholder="name@example.com"
+                    type={hasSupabase ? 'email' : 'text'}
+                    placeholder={hasSupabase ? 'name@example.com' : 'Prasad Sangale (or leave empty to enter)'}
                     value={email}
                     onChange={e => setEmail(e.target.value)}
                     className="form-input"
                     disabled={isLoading}
-                    autoComplete="email"
-                    required
+                    autoComplete={hasSupabase ? 'email' : 'username'}
+                    required={hasSupabase}
                   />
                 </div>
               </div>
@@ -330,7 +363,15 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
                     {mode === 'signin' && (
                       <button
                         type="button"
-                        onClick={() => { setMode('forgot'); setErrorMessage(''); }}
+                        onClick={() => {
+                          if (!hasSupabase) {
+                            setSuccessMessage('Local-First Mode: No password required. Click Sign in to enter instantly!');
+                            setErrorMessage('');
+                          } else {
+                            setMode('forgot');
+                            setErrorMessage('');
+                          }
+                        }}
                         className="auth-link-btn"
                         style={{ fontSize: 11.5 }}
                       >

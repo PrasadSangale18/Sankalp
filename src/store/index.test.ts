@@ -127,4 +127,20 @@ describe('LifeOS Store Persistence & Logic', () => {
     expect(reverted?.title).toBe('  um messy title  ');
     expect(reverted?.cleanedTitle).toBeUndefined();
   });
+
+  it('persists active user in db.store and updates Zustand state on setUser', async () => {
+    const store = useStore.getState();
+    expect(useStore.getState().user).toBeNull();
+
+    await store.setUser({ name: 'Prasad Sangale', email: 'prasad@lifeos.internal' });
+    expect(useStore.getState().user).toEqual({ name: 'Prasad Sangale', email: 'prasad@lifeos.internal' });
+
+    const stored = await db.store.get('user');
+    expect(stored?.value).toEqual({ name: 'Prasad Sangale', email: 'prasad@lifeos.internal' });
+
+    await store.setUser(null);
+    expect(useStore.getState().user).toBeNull();
+    const deletedRecord = await db.store.get('user');
+    expect(deletedRecord).toBeUndefined();
+  });
 });
