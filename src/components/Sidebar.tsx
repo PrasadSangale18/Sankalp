@@ -19,7 +19,6 @@ import {
 } from 'lucide-react';
 import { SidebarToggleButton } from './SidebarToggleButton';
 import { SankalpLogo } from './LifeOSLogo';
-import { HUB_TOOL_COUNT } from './productivity/productivityMethodsData';
 
 interface SidebarProps {
   currentTab: string;
@@ -65,9 +64,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onClose,
   onMouseEnter,
   onMouseLeave,
-  notesCount = 0,
-  completedCount = 0,
-  totalCount = 0,
+  notesCount: _notesCount = 0,
+  completedCount: _completedCount = 0,
+  totalCount: _totalCount = 0,
   isMobile = false,
   user,
   onSignOut,
@@ -75,7 +74,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onOpenPrompt,
   onOpenUtilities
 }) => {
-  const pendingCount = Math.max(totalCount - completedCount, 0);
   const [showUserMenu, setShowUserMenu] = useState(false);
   const userMenuRef = useRef<HTMLDivElement>(null);
 
@@ -98,19 +96,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
     };
   }, []);
 
-    const navGroups: NavGroup[] = [
+  const navGroups: NavGroup[] = [
     {
       category: 'CONTROL ROOM',
       items: [
-        { id: 'tasks', name: 'Dashboard', icon: CheckSquare, count: pendingCount > 0 ? pendingCount : undefined },
-        { id: 'organizer', name: 'Smart Organizer', icon: Cpu, badge: 'AI' },
+        { id: 'tasks', name: 'Dashboard', icon: CheckSquare },
+        { id: 'organizer', name: 'Smart Organizer', icon: Cpu },
         { id: 'mindmap', name: 'Mind Map', icon: Compass },
-        { id: 'utils', name: 'Productivity Hub', icon: Wrench, badge: String(HUB_TOOL_COUNT) },
-        { id: 'notes', name: 'Notes & Knowledge', icon: BookOpen, count: notesCount > 0 ? notesCount : undefined },
+        { id: 'utils', name: 'Productivity Hub', icon: Wrench },
+        { id: 'notes', name: 'Notes & Knowledge', icon: BookOpen },
         { id: 'focus', name: 'Focus Timer', icon: Clock },
         { id: 'analytics', name: 'Productivity Analytics', icon: BarChart3 },
         { id: 'habits', name: 'Habits & Routines', icon: Flame },
-        { id: 'architecture', name: 'System Architecture', icon: Layers, badge: 'SPEC' }
+        { id: 'architecture', name: 'System Architecture', icon: Layers }
       ]
     }
   ];
@@ -209,20 +207,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
                           isActive ? 'text-white' : 'text-[#2E7D5B]/70 dark:text-slate-400 group-hover:text-[#2E7D5B] dark:group-hover:text-slate-300'
                         }`} />
                         <span className="flex-1 text-left truncate">{item.name}</span>
-                        {item.count !== undefined && (
-                          <span className={`text-[10px] font-mono font-bold px-2 py-0.2 rounded-full tabular-nums shrink-0 ${
-                            isActive ? 'bg-white/20 text-white' : 'bg-[#EAF2E8] dark:bg-white/[0.06] text-[#2E7D5B] dark:text-slate-400 border border-[#DCE5D8] dark:border-transparent'
-                          }`}>
-                            {item.count}
-                          </span>
-                        )}
-                        {item.badge && (
-                          <span className={`text-[9px] font-mono font-bold tracking-tight px-1.5 py-0.2 rounded-full shrink-0 shadow-2xs ${
-                            isActive ? 'bg-white/20 text-white' : 'bg-[#2E7D5B]/12 dark:bg-white/[0.06] text-[#2E7D5B] dark:text-slate-400 border border-[#2E7D5B]/25 dark:border-white/[0.08]'
-                          }`}>
-                            {item.badge}
-                          </span>
-                        )}
                       </button>
                     );
                   })}
