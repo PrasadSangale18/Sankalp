@@ -1328,6 +1328,8 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
         {[
           { id: 'overview', label: 'Overview & Mission', icon: Fingerprint },
           { id: 'task-roadmap', label: 'Task Organization Roadmap', icon: Target },
+          { id: 'procrastination-lab', label: 'Anti-Procrastination Engine', icon: Flame },
+          { id: 'reasoning-lab', label: 'AI Cognitive Reasoning', icon: Brain },
           { id: 'problems', label: 'Problems Solved (5)', icon: AlertTriangle },
           { id: 'articles', label: `A–Z Research Articles (${RESEARCH_ARTICLES.length})`, icon: BookOpen },
           { id: 'layers', label: '5-Layer Tech Stack', icon: Layers },
