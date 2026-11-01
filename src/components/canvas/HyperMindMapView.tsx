@@ -2143,35 +2143,16 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
 
                     return (
                       <g key={`${node.id}-${child.id}`} className="transition-opacity duration-200">
-                        {/* Origin anchor dot at parent exit */}
-                        <circle
-                          cx={startX}
-                          cy={startY}
-                          r={child.depth === 1 ? 3 : 2.5}
-                          fill={child.branchColor}
-                        />
-
-                        {/* Connecting Branch Bezier Line */}
+                        {/* Clean Connecting Branch Bezier Line with zero obstructions */}
                         <path
                           d={fullPath}
                           fill="none"
                           stroke={child.branchColor}
-                          strokeWidth={child.depth === 1 ? 3 : 2.4}
+                          strokeWidth={child.depth === 1 ? 3 : 2.2}
                           strokeLinecap="round"
                           strokeLinejoin="round"
                           opacity={0.92}
                           className="transition-all duration-300"
-                        />
-
-                        {/* Automatic Directional Arrow pointing into child node */}
-                        <path
-                          d={`M ${endX - 7} ${endY - 4} L ${endX - 1} ${endY} L ${endX - 7} ${endY + 4}`}
-                          fill="none"
-                          stroke={child.branchColor}
-                          strokeWidth={child.depth === 1 ? 2.6 : 2.2}
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          opacity={0.92}
                         />
                       </g>
                     );
