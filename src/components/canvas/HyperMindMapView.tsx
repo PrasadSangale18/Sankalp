@@ -37,6 +37,7 @@ import { NotionShareModal } from './NotionShareModal';
 import { NotionDatabaseTableView } from './NotionDatabaseTableView';
 import { AIReasoningLabModal, AI_REASONING_MINDMAP_DATA } from './AIReasoningLabModal';
 import { ProcrastinationLabModal } from './ProcrastinationLabModal';
+import { SystemsThinkingLabModal, SYSTEMS_THINKING_MINDMAP_DATA } from './SystemsThinkingLabModal';
 
 export interface MindMapNodeData {
   id: string;
@@ -136,6 +137,11 @@ export const NOTION_DATABASE_TARGETS: DatabaseTarget[] = [
 
 // Preset Templates
 const TEMPLATES: Record<string, { name: string; description: string; data: MindMapNodeData }> = {
+  'systems-thinking': {
+    name: 'Systems Thinking: See the Whole. Solve the Real.',
+    description: '10 Core Principles: The Iceberg Model, Feedback Loops, Bottlenecks & Flow Management',
+    data: SYSTEMS_THINKING_MINDMAP_DATA
+  },
   'ai-hierarchical-chaining': {
     name: 'AI Hierarchical Learning & Chaining (Unit 2)',
     description: 'Layered representation + Forward (data-driven) vs Backward (goal-driven) chaining',
@@ -912,7 +918,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
 
   // Canvas Pan & Zoom (Starts with reasonable defaults, immediately auto-fits to bounding box)
   const [zoom, setZoom] = useState(0.85);
-  const [pan, setPan] = useState({ x: 60, y: 80 });
+  const [pan, setPan] = useState({ x: 50, y: 50 });
   const [isPanning, setIsPanning] = useState(false);
   const panStartRef = useRef({ x: 0, y: 0, panX: 0, panY: 0 });
 
@@ -1359,7 +1365,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
 
     const root = buildLayoutTree(rootData, 0, 0);
     computeSubtreeHeight(root);
-    assignPositions(root, 60, Math.max(300, root.subtreeHeight / 2 + 60));
+    assignPositions(root, 50, root.subtreeHeight / 2);
 
     return { root, allNodes };
   }, [rootData, colorTheme]);
@@ -1562,14 +1568,14 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
   // Auto-fit mind map calculation: guarantees all nodes fit comfortably inside the visible viewport without scrolling
   const fitMindMapToScreen = useCallback(() => {
     const el = containerRef.current;
-    if (!el || layout.allNodes.length === 0) return;
+    if (!el || layout.allNodes.length === 0) return false;
 
     const rect = el.getBoundingClientRect();
     const viewportWidth = rect.width || el.clientWidth || (typeof window !== 'undefined' ? window.innerWidth : 1200);
     const viewportHeight = rect.height || el.clientHeight || (typeof window !== 'undefined' ? window.innerHeight : 800);
 
     // If container not yet measured, defer
-    if (viewportWidth < 50 || viewportHeight < 50) return;
+    if (viewportWidth < 50 || viewportHeight < 50) return false;
 
     let minX = Infinity;
     let maxX = -Infinity;
@@ -1595,8 +1601,8 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
     // Viewport padding (clean borders since toolbar is docked at the top)
     const paddingLeft = Math.max(36, Math.min(60, viewportWidth * 0.04));
     const paddingRight = Math.max(36, Math.min(60, viewportWidth * 0.04));
-    const paddingTop = 32;
-    const paddingBottom = 32;
+    const paddingTop = 36;
+    const paddingBottom = 36;
 
     const availableWidth = Math.max(150, viewportWidth - (paddingLeft + paddingRight));
     const availableHeight = Math.max(150, viewportHeight - (paddingTop + paddingBottom));
@@ -1619,14 +1625,20 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
       newPanX = (viewportWidth - renderedTreeWidth) / 2 - minX * newZoom;
     }
 
-    // Vertically center the tree in the visible canvas
-    const newPanY = (viewportHeight - renderedTreeHeight) / 2 - minY * newZoom;
+    // Vertically center the tree with balanced headroom:
+    // For smaller trees, keep them comfortably centered or in natural upper-middle focal plane
+    const centerOffsetY = Math.min(
+      paddingTop + (availableHeight - renderedTreeHeight) / 2,
+      Math.max(paddingTop, viewportHeight * 0.16)
+    );
+    const newPanY = centerOffsetY - minY * newZoom;
 
     setZoom(Number(newZoom.toFixed(3)));
     setPan({
       x: Math.round(newPanX),
       y: Math.round(newPanY)
     });
+    return true;
   }, [layout.allNodes]);
 
   // Zoom controls
@@ -1636,29 +1648,50 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
     fitMindMapToScreen();
   };
 
-  // Automatically fit whole mindmap into visible canvas on initial mount and when root template changes
+  // Automatically fit whole mindmap into visible canvas on initial mount, container resize, and when root template changes
   useEffect(() => {
-    if (viewMode !== 'mindmap' || layout.allNodes.length === 0) return;
+    const el = containerRef.current;
+    if (!el || viewMode !== 'mindmap' || layout.allNodes.length === 0) return;
 
-    if (!initialFitDoneRef.current || lastFittedRootIdRef.current !== rootData.id) {
-      initialFitDoneRef.current = true;
-      lastFittedRootIdRef.current = rootData.id;
+    let hasFitted = false;
 
-      const raf = requestAnimationFrame(() => {
+    const tryFit = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.width > 50 && rect.height > 50) {
         fitMindMapToScreen();
-      });
-      const timer = setTimeout(() => {
-        fitMindMapToScreen();
-      }, 80);
+        hasFitted = true;
+        initialFitDoneRef.current = true;
+        lastFittedRootIdRef.current = rootData.id;
+      }
+    };
 
-      return () => {
-        cancelAnimationFrame(raf);
-        clearTimeout(timer);
-      };
-    }
+    // Immediate attempt
+    tryFit();
+
+    // Use ResizeObserver to reliably fit when container achieves layout or resizes
+    const observer = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.contentRect.width > 50 && entry.contentRect.height > 50) {
+          if (!hasFitted || lastFittedRootIdRef.current !== rootData.id) {
+            tryFit();
+          }
+        }
+      }
+    });
+
+    observer.observe(el);
+
+    const raf = requestAnimationFrame(tryFit);
+    const timer = setTimeout(tryFit, 100);
+
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(raf);
+      clearTimeout(timer);
+    };
   }, [viewMode, rootData.id, layout.allNodes.length, fitMindMapToScreen]);
 
-  // Keep responsive when window or container resizes
+  // Keep responsive when window resizes
   useEffect(() => {
     const handleResize = () => {
       fitMindMapToScreen();

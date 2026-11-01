@@ -215,6 +215,16 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     targetUtilId: 'deadline-buffer-planner',
     targetUtilName: 'Deadline & Buffer Planner',
     badgeColor: 'bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border-[#2E7D5B]/30'
+  },
+  {
+    id: 'systems-thinking',
+    name: 'Systems Thinking: See the Whole. Solve the Real.',
+    tagline: 'Look at the big picture, understand how parts connect, and solve problems at the root not just the surface.',
+    origin: 'Systems Dynamics & Theory of Constraints (Donella Meadows & Eliyahu Goldratt)',
+    rule: "Don't just fix the problem; improve the system. Address the iceberg root cause, eliminate the bottleneck, and limit WIP to protect flow.",
+    targetUtilId: 'kanban-board',
+    targetUtilName: 'Kanban Board & Flow Limiting',
+    badgeColor: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/30'
   }
 ];
 
