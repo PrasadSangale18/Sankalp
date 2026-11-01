@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { 
   Flame, 
   Plus, 
@@ -11,18 +11,65 @@ import {
   ChevronDown,
   ChevronUp,
   Calendar,
-  Anchor
+  Anchor,
+  Edit2,
+  Clock,
+  Play,
+  Pause,
+  RotateCcw,
+  Sunrise,
+  Sun,
+  Moon,
+  Layers,
+  AlertCircle
 } from 'lucide-react';
 import { useStore } from '../../store';
 import type { Item, PillarId } from '../../types';
 import { PILLARS } from '../../theme/tokens';
 
+export type RoutinePhase = 'morning' | 'afternoon' | 'evening' | 'anytime';
+
+const ROUTINE_CONFIG: Record<RoutinePhase, { label: string; icon: React.ComponentType<{ className?: string; strokeWidth?: number }>; color: string; bg: string; border: string; sub: string }> = {
+  morning: {
+    label: 'Morning Priming',
+    icon: Sunrise,
+    color: 'text-amber-500',
+    bg: 'bg-amber-500/10',
+    border: 'border-amber-500/25',
+    sub: 'Early morning momentum rituals & nervous system setup'
+  },
+  afternoon: {
+    label: 'Midday Focus',
+    icon: Sun,
+    color: 'text-emerald-500',
+    bg: 'bg-emerald-500/10',
+    border: 'border-emerald-500/25',
+    sub: 'Workday posture resets, hydration & relational check-ins'
+  },
+  evening: {
+    label: 'Evening Wind-Down',
+    icon: Moon,
+    color: 'text-indigo-400',
+    bg: 'bg-indigo-500/10',
+    border: 'border-indigo-500/25',
+    sub: 'Financial audits, shutdown rituals & parasympathetic calm'
+  },
+  anytime: {
+    label: 'Anytime Rituals',
+    icon: Zap,
+    color: 'text-teal-500',
+    bg: 'bg-teal-500/10',
+    border: 'border-teal-500/25',
+    sub: 'Micro-habits stacked onto recurring context switches'
+  }
+};
+
 const PILLAR_DEFAULTS: Record<string, string> = {
-  physical: '2-min stretch or 5 pushups',
+  physical: 'Drink 1 glass of water or 5 pushups',
   mental: 'Read 1 paragraph or jot 1 thought',
   relational: 'Send a 10s check-in text',
   spiritual: 'Take 3 deep conscious breaths',
-  financial: 'Review balances for 30s'
+  financial: 'Glance at account balance for 30s'
 };
 
 const STARTER_HABITS: Array<{
@@ -30,49 +77,98 @@ const STARTER_HABITS: Array<{
   pillar: PillarId;
   habitAnchor: string;
   elasticMinimum: string;
+  routine: RoutinePhase;
 }> = [
   {
     title: 'Morning Hydration & 5-Min Stretch',
     pillar: 'physical',
     habitAnchor: 'Immediately after getting out of bed',
-    elasticMinimum: 'Drink 1 glass of water and 1 stretch'
+    elasticMinimum: 'Drink 1 glass of water and 1 stretch',
+    routine: 'morning'
   },
   {
     title: 'Read 10 Pages or Deep Reflection',
     pillar: 'mental',
     habitAnchor: 'During morning coffee or tea transition',
-    elasticMinimum: 'Read 1 paragraph or capture 1 insight'
-  },
-  {
-    title: 'Thoughtful Check-in Note',
-    pillar: 'relational',
-    habitAnchor: 'Midday lunch transition',
-    elasticMinimum: 'Send 1 appreciative 10-second message'
+    elasticMinimum: 'Read 1 paragraph or capture 1 insight',
+    routine: 'morning'
   },
   {
     title: '3-Minute Mindful Stillness & Breath',
     pillar: 'spiritual',
     habitAnchor: 'Before opening laptop for work',
-    elasticMinimum: 'Take 3 slow conscious deep breaths'
+    elasticMinimum: 'Take 3 slow conscious deep breaths',
+    routine: 'morning'
+  },
+  {
+    title: 'Thoughtful Check-in Note',
+    pillar: 'relational',
+    habitAnchor: 'Midday lunch transition',
+    elasticMinimum: 'Send 1 appreciative 10-second message',
+    routine: 'afternoon'
   },
   {
     title: 'Review Daily Expenses & Account Balance',
     pillar: 'financial',
     habitAnchor: 'Evening wind-down routine',
-    elasticMinimum: 'Glance at bank balance & log 1 expense'
+    elasticMinimum: 'Glance at bank balance & log 1 expense',
+    routine: 'evening'
   }
 ];
+
+const ANCHOR_SUGGESTIONS = [
+  'Immediately after getting out of bed',
+  'During morning coffee or tea transition',
+  'Before opening laptop for work',
+  'Midday lunch transition',
+  'After completing daily work shutdown',
+  'Evening wind-down routine',
+  'Right before turning off bedroom light'
+];
+
+export const detectRoutinePhase = (habit: Item): RoutinePhase => {
+  if (habit.tags) {
+    if (habit.tags.includes('routine:morning')) return 'morning';
+    if (habit.tags.includes('routine:afternoon')) return 'afternoon';
+    if (habit.tags.includes('routine:evening')) return 'evening';
+    if (habit.tags.includes('routine:anytime')) return 'anytime';
+  }
+  const anchor = (habit.habitAnchor || '').toLowerCase();
+  const title = (habit.title || '').toLowerCase();
+  const combined = `${anchor} ${title}`;
+
+  if (/morning|bed\b|wake|coffee|tea|am\b|dawn|breakfast|sunrise/.test(combined)) {
+    return 'morning';
+  }
+  if (/afternoon|midday|lunch|work\b|desk|focus|pm\b|walk/.test(combined)) {
+    return 'afternoon';
+  }
+  if (/evening|night|dinner|sleep|shutdown|wind-down|dusk|bedtime/.test(combined)) {
+    return 'evening';
+  }
+  return 'anytime';
+};
 
 export const HabitsView: React.FC = () => {
   const { items, addItem, updateItem, trashItem } = useStore();
 
   const [filterPillar, setFilterPillar] = useState<string>('all');
+  const [orgMode, setOrgMode] = useState<'routine' | 'all'>('routine');
   const [showAddModal, setShowAddModal] = useState(false);
-  const [showHeatmaps, setShowHeatmaps] = useState(true);
-  const [newTitle, setNewTitle] = useState('');
-  const [newAnchor, setNewAnchor] = useState('');
-  const [newElasticMin, setNewElasticMin] = useState('');
-  const [newPillar, setNewPillar] = useState<PillarId>('physical');
+  const [editingHabit, setEditingHabit] = useState<Item | null>(null);
+  const [showHeatmaps, setShowHeatmaps] = useState(false);
+
+  // 2-Minute Emergency Timer Modal
+  const [activeTimerHabit, setActiveTimerHabit] = useState<Item | null>(null);
+  const [timerSecondsLeft, setTimerSecondsLeft] = useState<number>(120);
+  const [isTimerRunning, setIsTimerRunning] = useState<boolean>(false);
+
+  // Form states for Add/Edit Modal
+  const [formTitle, setFormTitle] = useState('');
+  const [formAnchor, setFormAnchor] = useState('');
+  const [formElasticMin, setFormElasticMin] = useState('');
+  const [formPillar, setFormPillar] = useState<PillarId>('physical');
+  const [formRoutine, setFormRoutine] = useState<RoutinePhase>('morning');
 
   // Dates helpers
   const todayStr = useMemo(() => new Date().toISOString().split('T')[0], []);
@@ -108,7 +204,7 @@ export const HabitsView: React.FC = () => {
     return days;
   }, []);
 
-  // Last 60 days for the consistency heatmap
+  // Last 60 days for consistency heatmap
   const dateRange60 = useMemo(() => {
     const dates: string[] = [];
     const today = new Date();
@@ -160,9 +256,11 @@ export const HabitsView: React.FC = () => {
     return !h.habitHistory?.[yesterdayStr] && !h.habitHistory?.[dayBeforeStr] && (h.habitStreak || 0) > 0;
   };
 
-  const lapsedHabitsCount = useMemo(() => {
-    return habits.filter(h => isTwoDayLapse(h)).length;
+  const lapsedHabits = useMemo(() => {
+    return habits.filter(h => isTwoDayLapse(h));
   }, [habits, yesterdayStr, dayBeforeStr]);
+
+  const lapsedHabitsCount = lapsedHabits.length;
 
   // Recalculate streak backwards from today
   const calculateStreak = (history: Record<string, boolean>) => {
@@ -231,25 +329,97 @@ export const HabitsView: React.FC = () => {
     });
   };
 
-  const handleCreateHabit = async (e: React.FormEvent) => {
+  // 1-Click Shield All Lapsed with 2-Minute Minimum
+  const handleShieldAllLapsed = async () => {
+    const toShield = habits.filter(h => isTwoDayLapse(h) && !h.habitHistory?.[todayStr]);
+    for (const h of toShield) {
+      await handleToggleElastic(h, todayStr);
+    }
+  };
+
+  // Timer Effect
+  useEffect(() => {
+    let interval: ReturnType<typeof setInterval> | null = null;
+    if (isTimerRunning && timerSecondsLeft > 0) {
+      interval = setInterval(() => {
+        setTimerSecondsLeft(prev => prev - 1);
+      }, 1000);
+    } else if (timerSecondsLeft === 0 && isTimerRunning) {
+      setIsTimerRunning(false);
+      if (activeTimerHabit) {
+        handleToggleElastic(activeTimerHabit, todayStr);
+      }
+    }
+    return () => {
+      if (interval) clearInterval(interval);
+    };
+  }, [isTimerRunning, timerSecondsLeft, activeTimerHabit, todayStr]);
+
+  const handleOpenTimer = (habit: Item) => {
+    setActiveTimerHabit(habit);
+    setTimerSecondsLeft(120);
+    setIsTimerRunning(true);
+  };
+
+  const formatTimer = (sec: number) => {
+    const mins = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${mins.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+  };
+
+  // Open Create Modal
+  const openCreateModal = () => {
+    setEditingHabit(null);
+    setFormTitle('');
+    setFormAnchor('');
+    setFormElasticMin('');
+    setFormPillar('physical');
+    setFormRoutine('morning');
+    setShowAddModal(true);
+  };
+
+  // Open Edit Modal
+  const openEditModal = (habit: Item) => {
+    setEditingHabit(habit);
+    setFormTitle(habit.title);
+    setFormAnchor(habit.habitAnchor || '');
+    setFormElasticMin(habit.elasticMinimum || '');
+    setFormPillar(habit.pillar || 'physical');
+    setFormRoutine(detectRoutinePhase(habit));
+    setShowAddModal(true);
+  };
+
+  const handleSaveHabit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newTitle.trim()) return;
+    if (!formTitle.trim()) return;
 
-    await addItem({
-      title: newTitle.trim(),
-      type: 'habit',
-      pillar: newPillar,
-      habitAnchor: newAnchor.trim() || 'Daily Routine',
-      elasticMinimum: newElasticMin.trim() || undefined,
-      habitStreak: 0,
-      habitHistory: {},
-      elasticDays: {}
-    });
+    if (editingHabit) {
+      const updatedTags = (editingHabit.tags || []).filter(t => !t.startsWith('routine:'));
+      updatedTags.push(`routine:${formRoutine}`);
 
-    setNewTitle('');
-    setNewAnchor('');
-    setNewElasticMin('');
+      await updateItem(editingHabit.id, {
+        title: formTitle.trim(),
+        habitAnchor: formAnchor.trim() || 'Daily Routine',
+        elasticMinimum: formElasticMin.trim() || undefined,
+        pillar: formPillar,
+        tags: updatedTags
+      });
+    } else {
+      await addItem({
+        title: formTitle.trim(),
+        type: 'habit',
+        pillar: formPillar,
+        habitAnchor: formAnchor.trim() || 'Daily Routine',
+        elasticMinimum: formElasticMin.trim() || undefined,
+        habitStreak: 0,
+        habitHistory: {},
+        elasticDays: {},
+        tags: [`routine:${formRoutine}`]
+      });
+    }
+
     setShowAddModal(false);
+    setEditingHabit(null);
   };
 
   // Adopt 5-Pillar Routine Stack
@@ -267,13 +437,14 @@ export const HabitsView: React.FC = () => {
           elasticMinimum: habit.elasticMinimum,
           habitStreak: 0,
           habitHistory: {},
-          elasticDays: {}
+          elasticDays: {},
+          tags: [`routine:${habit.routine}`]
         });
       }
     }
   };
 
-  // Overall Habit Telemetry Stats
+  // Telemetry Stats
   const totalCompletedToday = useMemo(() => {
     return habits.filter(h => h.habitHistory?.[todayStr]).length;
   }, [habits, todayStr]);
@@ -296,22 +467,38 @@ export const HabitsView: React.FC = () => {
     });
   }, []);
 
+  // Group habits by Routine Window
+  const habitsByRoutine = useMemo(() => {
+    const groups: Record<RoutinePhase, Item[]> = {
+      morning: [],
+      afternoon: [],
+      evening: [],
+      anytime: []
+    };
+    habits.forEach(h => {
+      const phase = detectRoutinePhase(h);
+      groups[phase].push(h);
+    });
+    return groups;
+  }, [habits]);
+
   return (
-    <div className="flex flex-col gap-6 w-full max-w-6xl mx-auto pb-16">
-      {/* Top Header Bar */}
+    <div className="flex flex-col gap-6 w-full max-w-6xl mx-auto pb-20 animate-fade-in">
+      {/* 1. Header Bar with Nature Green Identity */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#2E7D5B] dark:text-[#72C68B] bg-[#EAF2E8] dark:bg-[#243528] px-2.5 py-0.5 rounded-full border border-[#A3B89B]/50 dark:border-[#39845A]/30">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#2E7D5B] dark:text-[#72C68B] bg-[#EAF2E8] dark:bg-[#202A21] px-3 py-1 rounded-full border border-[#A3B89B]/50 dark:border-[#39845A]/30 flex items-center gap-1.5 shadow-xs">
+              <Shield className="w-3.5 h-3.5" />
               Identity-Based Habit Engine
             </span>
           </div>
-          <h1 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight mt-1.5 flex items-center gap-2">
-            <Flame className="w-6 h-6 text-[#2E7D5B] fill-[#2E7D5B]/20 dark:text-[#72C68B] dark:fill-[#72C68B]/20" />
-            Habits & Routines
+          <h1 className="text-2xl sm:text-3xl font-black text-[#202820] dark:text-white tracking-tight mt-2 flex items-center gap-2.5">
+            <Flame className="w-7 h-7 text-[#2E7D5B] fill-[#2E7D5B]/20 dark:text-[#72C68B] dark:fill-[#72C68B]/20" />
+            Habits & Daily Routines
           </h1>
-          <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
-            Stack micro-habits onto daily anchors with 7-day interactive strips and 2-minute emergency streak shields.
+          <p className="text-xs sm:text-sm text-[#667166] dark:text-slate-400 mt-1 max-w-2xl font-medium">
+            Stack micro-habits onto daily circadian anchors with 7-day consistency tracking and 2-minute emergency streak shields.
           </p>
         </div>
 
@@ -319,8 +506,8 @@ export const HabitsView: React.FC = () => {
           <button
             type="button"
             onClick={handleAdoptStarterRoutine}
-            className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-[#202A21] hover:bg-slate-200 dark:hover:bg-[#243528] text-slate-700 dark:text-slate-300 border border-slate-300/80 dark:border-[#303B30] font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
-            title="Install 5 recommended atomic habits across all life pillars"
+            className="px-3.5 py-2 rounded-xl bg-white dark:bg-[#181F19] hover:bg-[#EAF2E8] dark:hover:bg-[#202A21] text-[#202820] dark:text-slate-200 border border-[#E1E8DF] dark:border-[#303B30] font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-xs"
+            title="Install recommended atomic habits across all 5 life pillars"
           >
             <Sparkles className="w-3.5 h-3.5 text-[#2E7D5B] dark:text-[#72C68B]" />
             Adopt Starter Stack
@@ -328,151 +515,201 @@ export const HabitsView: React.FC = () => {
 
           <button
             type="button"
-            onClick={() => setShowAddModal(true)}
-            className="px-4 py-2 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-xs flex items-center gap-1.5 shadow-md shadow-[#2E7D5B]/20 transition-all cursor-pointer"
+            onClick={openCreateModal}
+            className="px-4 py-2 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-xs flex items-center gap-1.5 shadow-md shadow-[#2E7D5B]/25 transition-all cursor-pointer hover:scale-[1.02]"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4 stroke-[2.5]" />
             New Habit
           </button>
         </div>
       </div>
 
-      {/* Daily Momentum & Progress Card */}
-      <div className="p-5 rounded-2xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-5">
-        <div className="flex-1 space-y-2">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-bold text-slate-900 dark:text-white uppercase tracking-tight">
+      {/* 2. Daily Momentum & Celebration Hero Card */}
+      <div className="p-6 rounded-3xl bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-[0_4px_24px_rgba(46,125,91,0.05)] flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="flex-1 space-y-3">
+          <div className="flex items-center justify-between flex-wrap gap-2">
+            <div className="flex items-center gap-2.5">
+              <span className="text-xs font-mono font-bold text-[#202820] dark:text-white uppercase tracking-tight">
                 {todayFormatted}
               </span>
-              <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold border border-emerald-200 dark:border-emerald-500/20">
+              <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#EAF2E8] dark:bg-[#202A21] text-[#2E7D5B] dark:text-[#72C68B] font-bold border border-[#A3B89B]/40 dark:border-[#39845A]/30">
                 {totalCompletedToday} of {habits.length} Complete
               </span>
             </div>
-            <span className="text-xs font-mono font-bold text-slate-700 dark:text-slate-300">
+            <span className="text-sm font-mono font-black text-[#2E7D5B] dark:text-[#72C68B]">
               {completionPercent}%
             </span>
           </div>
 
-          {/* Progress Bar */}
-          <div className="h-2.5 w-full bg-slate-100 dark:bg-white/[0.06] rounded-full overflow-hidden">
+          {/* Glowing Animated Progress Bar */}
+          <div className="h-3 w-full bg-[#EAF2E8] dark:bg-white/[0.06] rounded-full overflow-hidden p-0.5">
             <div 
-              className="h-full bg-gradient-to-r from-[#2E7D5B] via-[#4CAF50] to-[#72C68B] transition-all duration-500 rounded-full"
+              className="h-full bg-gradient-to-r from-[#2E7D5B] via-[#4CAF50] to-[#72C68B] transition-all duration-700 ease-out rounded-full shadow-sm"
               style={{ width: `${completionPercent}%` }}
             />
           </div>
 
-          <p className="text-[11px] text-slate-500 dark:text-slate-400 italic">
-            "Never miss twice. If life gets hectic, complete your 2-minute emergency minimum to keep the streak unbroken."
-          </p>
+          {/* Motivational dopamine cue */}
+          {completionPercent === 100 && habits.length > 0 ? (
+            <div className="flex items-center gap-2 text-xs text-[#2E7D5B] dark:text-[#72C68B] font-bold bg-[#EAF2E8] dark:bg-[#202A21] px-3 py-1.5 rounded-xl border border-[#A3B89B]/40 dark:border-[#39845A]/30">
+              <Sparkles className="w-4 h-4 text-[#2E7D5B] dark:text-[#72C68B] shrink-0" />
+              <span>All daily anchors locked in! 🎉 You reinforced your core identity today.</span>
+            </div>
+          ) : (
+            <p className="text-xs text-[#667166] dark:text-slate-400 italic">
+              "Never miss twice. If life gets hectic, complete your 2-minute emergency minimum to keep the streak unbroken."
+            </p>
+          )}
         </div>
 
-        <div className="flex items-center gap-2.5 shrink-0 self-end md:self-auto">
-          {/* Flame streak */}
-          <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#EAF2E8] dark:bg-[#243528] border border-[#A3B89B]/50 dark:border-[#39845A]/30 text-[#2E7D5B] dark:text-[#72C68B]">
+        <div className="flex items-center gap-3 shrink-0 self-end md:self-auto">
+          {/* Top Streak Flame badge */}
+          <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#EAF2E8] dark:bg-[#202A21] border border-[#A3B89B]/50 dark:border-[#39845A]/30 text-[#2E7D5B] dark:text-[#72C68B] shadow-xs">
             <Flame className="w-5 h-5 fill-current" />
             <div>
-              <span className="text-[10px] font-mono block uppercase font-bold text-[#2E7D5B]/70 dark:text-[#72C68B]/70">Top Streak</span>
-              <span className="text-base font-black font-mono leading-none">{maxStreak}d</span>
+              <span className="text-[10px] font-mono block uppercase font-bold text-[#2E7D5B]/80 dark:text-[#72C68B]/80">Top Streak</span>
+              <span className="text-lg font-black font-mono leading-none">{maxStreak}d</span>
             </div>
           </div>
 
-          {/* Heatmap toggle */}
+          {/* Heatmap Toggle */}
           <button
             type="button"
             onClick={() => setShowHeatmaps(!showHeatmaps)}
-            className="p-2.5 rounded-xl border border-slate-200 dark:border-white/[0.08] hover:bg-slate-100 dark:hover:bg-white/[0.05] text-slate-600 dark:text-slate-400 text-xs font-mono font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="p-3 rounded-2xl border border-[#E1E8DF] dark:border-[#303B30] hover:bg-[#EAF2E8] dark:hover:bg-[#202A21] text-[#667166] dark:text-slate-300 text-xs font-mono font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
             title={showHeatmaps ? "Hide 60-day visual heatmaps" : "Show 60-day visual heatmaps"}
           >
-            <Calendar className="w-4 h-4 text-slate-500" />
-            <span className="hidden sm:inline">Heatmap</span>
+            <Calendar className="w-4 h-4 text-[#2E7D5B] dark:text-[#72C68B]" />
+            <span className="hidden sm:inline font-semibold">60D Heatmap</span>
             {showHeatmaps ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
           </button>
         </div>
       </div>
 
-      {/* Elastic Mode Alert Banner */}
-      {isLowEnergy && (
-        <div className="p-3.5 rounded-2xl bg-violet-500/10 border border-violet-500/30 text-violet-900 dark:text-violet-300 text-xs flex items-center justify-between gap-3 animate-fade-in">
-          <div className="flex items-center gap-2.5">
-            <Shield className="w-5 h-5 text-violet-500 shrink-0" />
+      {/* 3. Consolidated Empowering "Streak Guardian" Alert */}
+      {(lapsedHabitsCount > 0 || isLowEnergy) && (
+        <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-emerald-500/10 via-[#2E7D5B]/10 to-violet-500/10 border border-[#2E7D5B]/30 dark:border-[#39845A]/30 text-slate-900 dark:text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm animate-fade-in">
+          <div className="flex items-start sm:items-center gap-3.5">
+            <div className="w-10 h-10 rounded-2xl bg-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] flex items-center justify-center shrink-0 border border-[#2E7D5B]/30 shadow-inner">
+              <Shield className="w-5 h-5" />
+            </div>
             <div>
-              <span className="font-bold">Elastic Habit Mode Active</span>
-              <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">
-                Energy pulse is {todayPulse?.energyRating || 2}/5. Emergency 2-minute baselines are highlighted to prevent burnout!
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="font-bold text-sm text-[#202820] dark:text-white">
+                  {lapsedHabitsCount > 0 
+                    ? `Streak Guardian: ${lapsedHabitsCount} habit${lapsedHabitsCount > 1 ? 's' : ''} at risk`
+                    : 'Low Energy Mode: Elastic Fallbacks Active'}
+                </span>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] font-bold border border-[#2E7D5B]/30">
+                  Identity Shield
+                </span>
+              </div>
+              <p className="text-xs text-[#667166] dark:text-slate-300 mt-1">
+                {lapsedHabitsCount > 0
+                  ? "2-day lapse detected. Don't let guilt break your momentum — complete the 2-minute baseline today to save the chain!"
+                  : `Energy pulse is ${todayPulse?.energyRating || 2}/5. 2-minute emergency baselines are highlighted to prevent burnout.`}
               </p>
             </div>
           </div>
-          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-violet-500/20 text-violet-700 dark:text-violet-300 border border-violet-500/30 shrink-0">
-            Shield Engaged
-          </span>
+
+          {lapsedHabitsCount > 0 && (
+            <button
+              type="button"
+              onClick={handleShieldAllLapsed}
+              className="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-mono font-bold text-xs flex items-center gap-1.5 shrink-0 shadow-md shadow-violet-500/25 cursor-pointer transition-all self-start sm:self-auto hover:scale-[1.02]"
+              title="Save all at-risk habits today using their 2-minute emergency fallback"
+            >
+              <Zap className="w-3.5 h-3.5 fill-current" />
+              Shield All ({lapsedHabitsCount})
+            </button>
+          )}
         </div>
       )}
 
-      {/* Adaptive Habit Elasticity Governor Banner */}
-      {lapsedHabitsCount > 0 && (
-        <div className="p-3.5 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-900 dark:text-cyan-300 text-xs flex items-center justify-between gap-3 animate-fade-in">
-          <div className="flex items-center gap-2.5">
-            <Shield className="w-5 h-5 text-cyan-500 shrink-0" />
-            <div>
-              <span className="font-bold">Anti-Lapse Governor Engaged ({lapsedHabitsCount} habit{lapsedHabitsCount > 1 ? 's' : ''} at risk)</span>
-              <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">
-                2-day lapses detected. Don't let guilt break your identity loop — complete the 2-minute baseline today to save the chain!
-              </p>
-            </div>
+      {/* 4. Dual View Controls: Routine Stacking vs All in One Pillars */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+        {/* Cirrus Segmented Pill Capsule for Pillars */}
+        <div className="flex items-center overflow-x-auto py-1 px-0.5 [scrollbar-width:none]">
+          <div className="inline-flex items-center p-1 rounded-full bg-white dark:bg-[#181F19] backdrop-blur-md border border-[#E1E8DF] dark:border-[#303B30] shadow-[0_2px_12px_rgba(46,125,91,0.06)] gap-1 shrink-0">
+            <button
+              type="button"
+              onClick={() => setFilterPillar('all')}
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
+                filterPillar === 'all'
+                  ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white font-bold shadow-sm shadow-[#2E7D5B]/30 scale-[1.02]'
+                  : 'text-[#667166] dark:text-[#A5B0A3] hover:text-[#202820] dark:hover:text-white hover:bg-[#EAF2E8] dark:hover:bg-[#202A21] font-semibold'
+              }`}
+            >
+              <Layers className="w-3.5 h-3.5" />
+              <span>All in One</span>
+              <span className="text-[10px] opacity-80 font-mono">({habitCountsByPillar.all})</span>
+            </button>
+            {PILLARS.map(p => {
+              const isActive = filterPillar === p.id;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => setFilterPillar(p.id)}
+                  className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
+                    isActive
+                      ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white font-bold shadow-sm shadow-[#2E7D5B]/30 scale-[1.02]'
+                      : 'text-[#667166] dark:text-[#A5B0A3] hover:text-[#202820] dark:hover:text-white hover:bg-[#EAF2E8] dark:hover:bg-[#202A21] font-semibold'
+                  }`}
+                >
+                  <span className="w-2 h-2 rounded-full" style={{ backgroundColor: p.color }} />
+                  <span>{p.name}</span>
+                  <span className="text-[10px] opacity-80 font-mono">({habitCountsByPillar[p.id] || 0})</span>
+                </button>
+              );
+            })}
           </div>
-          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 shrink-0">
-            Circuit Breaker
-          </span>
         </div>
-      )}
 
-      {/* Pillar Filter Bar */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 custom-scrollbar">
-        <button
-          type="button"
-          onClick={() => setFilterPillar('all')}
-          className={`px-3 py-1.5 rounded-xl text-xs font-mono font-medium transition-all shrink-0 cursor-pointer flex items-center gap-1.5 ${
-            filterPillar === 'all'
-              ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-bold shadow-xs'
-              : 'bg-white dark:bg-[#161B22] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-white/[0.08]'
-          }`}
-        >
-          <span>All Pillars</span>
-          <span className="text-[10px] opacity-75">({habitCountsByPillar.all})</span>
-        </button>
-        {PILLARS.map(p => (
+        {/* View Mode Toggle: By Routine Time vs Flat List */}
+        <div className="inline-flex items-center p-1 rounded-full bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] self-start sm:self-auto gap-1 shadow-xs shrink-0">
           <button
-            key={p.id}
             type="button"
-            onClick={() => setFilterPillar(p.id)}
-            className={`px-3 py-1.5 rounded-xl text-xs font-mono font-medium transition-all shrink-0 cursor-pointer flex items-center gap-1.5 ${
-              filterPillar === p.id
-                ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-bold shadow-xs'
-                : 'bg-white dark:bg-[#161B22] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-white/[0.08]'
+            onClick={() => setOrgMode('routine')}
+            className={`px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+              orgMode === 'routine'
+                ? 'bg-[#EAF2E8] dark:bg-[#202A21] text-[#2E7D5B] dark:text-[#72C68B] font-bold border border-[#A3B89B]/40 dark:border-[#39845A]/40'
+                : 'text-[#667166] dark:text-slate-400 hover:text-[#202820] dark:hover:text-white'
             }`}
           >
-            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: p.color }} />
-            <span>{p.name}</span>
-            <span className="text-[10px] opacity-75">({habitCountsByPillar[p.id] || 0})</span>
+            <Sunrise className="w-3.5 h-3.5" />
+            <span>By Routine Time</span>
           </button>
-        ))}
+          <button
+            type="button"
+            onClick={() => setOrgMode('all')}
+            className={`px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+              orgMode === 'all'
+                ? 'bg-[#EAF2E8] dark:bg-[#202A21] text-[#2E7D5B] dark:text-[#72C68B] font-bold border border-[#A3B89B]/40 dark:border-[#39845A]/40'
+                : 'text-[#667166] dark:text-slate-400 hover:text-[#202820] dark:hover:text-white'
+            }`}
+          >
+            <Layers className="w-3.5 h-3.5" />
+            <span>Unified View</span>
+          </button>
+        </div>
       </div>
 
-      {/* Habits List or Empty Showcase */}
+      {/* 5. Habit Cards Display */}
       {habits.length === 0 ? (
-        <div className="p-8 sm:p-12 rounded-3xl bg-white dark:bg-[#161B22] border border-slate-200 dark:border-white/[0.08] flex flex-col items-center justify-center text-center gap-5 shadow-xs">
-          <div className="w-14 h-14 rounded-2xl bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] flex items-center justify-center shadow-inner">
-            <Flame className="w-7 h-7 fill-current" />
+        /* Empty State */
+        <div className="p-8 sm:p-14 rounded-3xl bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] flex flex-col items-center justify-center text-center gap-6 shadow-xs">
+          <div className="w-16 h-16 rounded-3xl bg-[#EAF2E8] dark:bg-[#202A21] text-[#2E7D5B] dark:text-[#72C68B] flex items-center justify-center shadow-inner border border-[#A3B89B]/40 dark:border-[#39845A]/30">
+            <Flame className="w-8 h-8 fill-current" />
           </div>
 
-          <div className="max-w-md space-y-1.5">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+          <div className="max-w-md space-y-2">
+            <h3 className="text-xl font-black text-[#202820] dark:text-white">
               Build Your 5-Pillar Daily Routine
             </h3>
-            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              In Atomic Habits, James Clear emphasizes identity-based micro-actions anchored to existing rituals. 
-              Install the starter stack or create your own custom micro-habit.
+            <p className="text-xs text-[#667166] dark:text-slate-400 leading-relaxed font-medium">
+              In <em>Atomic Habits</em>, James Clear emphasizes identity-based micro-actions anchored to existing rituals. 
+              Adopt the starter stack or create your own custom micro-habit.
             </p>
           </div>
 
@@ -483,23 +720,25 @@ export const HabitsView: React.FC = () => {
               return (
                 <div 
                   key={h.title}
-                  className="p-3.5 rounded-xl bg-slate-50 dark:bg-[#151d2e] border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-2"
+                  className="p-4 rounded-2xl bg-[#F7F9F6] dark:bg-[#121613] border border-[#E1E8DF] dark:border-[#303B30] flex flex-col justify-between gap-2.5"
                 >
                   <div>
-                    <div className="flex items-center justify-between">
-                      <span 
-                        className="text-[10px] font-mono px-2 py-0.5 rounded-md font-bold uppercase"
-                        style={{ color: p?.color, backgroundColor: `${p?.color}15` }}
-                      >
-                        {p?.name}
-                      </span>
-                    </div>
-                    <div className="text-xs font-bold text-slate-900 dark:text-white mt-1.5">
+                    <span 
+                      className="text-[10px] font-mono px-2 py-0.5 rounded-full font-bold uppercase border"
+                      style={{ 
+                        color: p?.color, 
+                        backgroundColor: `${p?.color}15`,
+                        borderColor: `${p?.color}30` 
+                      }}
+                    >
+                      {p?.name}
+                    </span>
+                    <div className="text-xs font-bold text-[#202820] dark:text-white mt-2">
                       {h.title}
                     </div>
                   </div>
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                    <span className="font-semibold text-slate-700 dark:text-slate-300">Anchor:</span> {h.habitAnchor}
+                  <div className="text-[11px] text-[#667166] dark:text-slate-400">
+                    <span className="font-semibold text-[#202820] dark:text-slate-300">Anchor:</span> {h.habitAnchor}
                   </div>
                 </div>
               );
@@ -510,338 +749,573 @@ export const HabitsView: React.FC = () => {
             <button
               type="button"
               onClick={handleAdoptStarterRoutine}
-              className="px-5 py-2.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-xs flex items-center gap-2 shadow-md shadow-[#2E7D5B]/25 transition-all cursor-pointer"
+              className="px-5 py-2.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-xs flex items-center gap-2 shadow-md shadow-[#2E7D5B]/25 transition-all cursor-pointer hover:scale-[1.02]"
             >
               <Sparkles className="w-4 h-4" />
               Adopt 5-Pillar Routine Stack
             </button>
             <button
               type="button"
-              onClick={() => setShowAddModal(true)}
-              className="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/[0.1] text-slate-800 dark:text-slate-200 text-xs font-semibold transition-all cursor-pointer border border-slate-200 dark:border-white/[0.08]"
+              onClick={openCreateModal}
+              className="px-4 py-2.5 rounded-xl bg-[#EAF2E8] dark:bg-[#202A21] hover:bg-slate-200 dark:hover:bg-[#243528] text-[#202820] dark:text-slate-200 text-xs font-semibold transition-all cursor-pointer border border-[#A3B89B]/40 dark:border-[#303B30]"
             >
               Add Custom Habit
             </button>
           </div>
         </div>
-      ) : (
-        <div className="flex flex-col gap-4">
-          {habits.map(habit => {
-            const isDoneToday = Boolean(habit.habitHistory?.[todayStr]);
-            const isElasticToday = Boolean(habit.elasticDays?.[todayStr]);
-            const pillarObj = PILLARS.find(p => p.id === habit.pillar);
+      ) : orgMode === 'routine' ? (
+        /* Organized by Routine Time of Day */
+        <div className="space-y-8">
+          {(['morning', 'afternoon', 'evening', 'anytime'] as RoutinePhase[]).map(phaseKey => {
+            const phaseHabits = habitsByRoutine[phaseKey];
+            if (phaseHabits.length === 0) return null;
+
+            const config = ROUTINE_CONFIG[phaseKey];
+            const Icon = config.icon;
+            const completedCount = phaseHabits.filter(h => h.habitHistory?.[todayStr]).length;
 
             return (
-              <div
-                key={habit.id}
-                className="p-5 rounded-2xl bg-white dark:bg-[#161B22] border border-slate-200 dark:border-white/[0.08] hover:border-slate-300 dark:hover:border-white/[0.16] shadow-xs hover:shadow-sm transition-all flex flex-col gap-4"
-              >
-                {/* Top Row: Checkbox, Habit Title, Pillar Badge, Streak, Actions */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="flex items-start sm:items-center gap-3.5">
-                    {/* Primary Today Checkoff Circle */}
-                    <button
-                      type="button"
-                      onClick={() => handleToggleHabit(habit, todayStr)}
-                      className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all shrink-0 mt-0.5 sm:mt-0 cursor-pointer ${
-                        isDoneToday
-                          ? isElasticToday
-                            ? 'bg-violet-600 text-white shadow-md shadow-violet-500/25'
-                            : 'bg-emerald-500 text-white shadow-md shadow-emerald-500/25'
-                          : 'border-2 border-slate-300 dark:border-slate-700 hover:border-emerald-500 text-transparent'
-                      }`}
-                      title={isDoneToday ? (isElasticToday ? 'Saved with 2-min minimum today' : 'Completed today! Click to undo') : 'Check off for today'}
-                    >
-                      <Check className="w-5 h-5 stroke-[2.5]" />
-                    </button>
-
+              <div key={phaseKey} className="space-y-4">
+                {/* Routine Window Header */}
+                <div className="flex items-center justify-between pb-2 border-b border-[#E1E8DF] dark:border-[#303B30]">
+                  <div className="flex items-center gap-2.5">
+                    <div className={`w-8 h-8 rounded-xl ${config.bg} ${config.color} flex items-center justify-center border ${config.border}`}>
+                      <Icon className="w-4 h-4" strokeWidth={2.2} />
+                    </div>
                     <div>
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <h3 className={`text-sm sm:text-base font-bold transition-all ${isDoneToday ? 'text-slate-900 dark:text-white' : 'text-slate-800 dark:text-slate-200'}`}>
-                          {habit.title}
-                        </h3>
-                        {pillarObj && (
-                          <span 
-                            className="text-[10px] font-mono px-2 py-0.5 rounded-full font-bold border"
-                            style={{ 
-                              color: pillarObj.color, 
-                              backgroundColor: `${pillarObj.color}15`,
-                              borderColor: `${pillarObj.color}30`
-                            }}
-                          >
-                            {pillarObj.name}
-                          </span>
-                        )}
-                        {isElasticToday && (
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/30 flex items-center gap-1 font-semibold">
-                            <Shield className="w-3 h-3 text-violet-500" /> 2-Min Save
-                          </span>
-                        )}
-                        {isTwoDayLapse(habit) && (
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/40 flex items-center gap-1 font-semibold animate-pulse">
-                            <Shield className="w-3 h-3 text-cyan-500" /> 2d Lapse Alert
-                          </span>
-                        )}
+                      <div className="flex items-center gap-2">
+                        <h2 className="text-sm sm:text-base font-black text-[#202820] dark:text-white">
+                          {config.label}
+                        </h2>
+                        <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#EAF2E8] dark:bg-[#202A21] text-[#2E7D5B] dark:text-[#72C68B] border border-[#A3B89B]/30 dark:border-[#39845A]/30">
+                          {completedCount}/{phaseHabits.length}
+                        </span>
                       </div>
-
-                      {/* Anchor Routine Cue */}
-                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-2 flex-wrap">
-                        <span className="flex items-center gap-1 text-slate-600 dark:text-slate-400 font-medium">
-                          <Anchor className="w-3 h-3 text-slate-400 shrink-0" />
-                          <span>Anchor:</span>
-                        </span>
-                        <span className="italic text-slate-700 dark:text-slate-300 font-medium">
-                          "{habit.habitAnchor || 'Daily routine'}"
-                        </span>
+                      <p className="text-[11px] text-[#667166] dark:text-slate-400 font-medium hidden sm:block">
+                        {config.sub}
                       </p>
                     </div>
                   </div>
-
-                  {/* Actions & Streak Badge */}
-                  <div className="flex items-center gap-2 sm:gap-2.5 self-end sm:self-auto flex-wrap">
-                    {/* Emergency Minimum Action Button */}
-                    <button
-                      type="button"
-                      onClick={() => handleToggleElastic(habit, todayStr)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-mono font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
-                        habit.elasticDays?.[todayStr]
-                          ? 'bg-violet-600 text-white font-bold shadow-xs'
-                          : isTwoDayLapse(habit)
-                          ? 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/25 border border-cyan-500/40 font-bold'
-                          : 'bg-slate-100 dark:bg-white/[0.04] text-slate-600 dark:text-slate-400 hover:text-violet-600 dark:hover:text-violet-300 hover:bg-violet-50 dark:hover:bg-violet-500/10 border border-slate-200 dark:border-white/[0.08]'
-                      }`}
-                      title={isTwoDayLapse(habit) ? "2-day lapse detected! Complete 2-min baseline to shield streak" : "Mark 2-minute Emergency Minimum to protect streak"}
-                    >
-                      <Zap className={`w-3.5 h-3.5 ${isTwoDayLapse(habit) ? 'text-cyan-500' : 'text-violet-500'}`} />
-                      <span className="truncate max-w-[130px] sm:max-w-none">
-                        {habit.elasticMinimum || PILLAR_DEFAULTS[habit.pillar || 'mental'] || '2-min Baseline'}
-                      </span>
-                    </button>
-
-                    {/* Streak pill */}
-                    <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#EAF2E8] dark:bg-[#243528] border border-[#A3B89B]/50 dark:border-[#39845A]/30 text-[#2E7D5B] dark:text-[#72C68B] font-mono text-xs font-bold">
-                      <Flame className="w-4 h-4 fill-current" />
-                      <span>{habit.habitStreak || 0}d</span>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => trashItem(habit.id)}
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-slate-100 dark:hover:bg-white/[0.05] transition-colors cursor-pointer"
-                      title="Delete Habit"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
                 </div>
 
-                {/* Middle Row: Interactive 7-Day Day-Strip */}
-                <div className="pt-2 border-t border-slate-100 dark:border-white/[0.04] flex flex-col gap-2">
-                  <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400">
-                    <span className="font-bold uppercase tracking-wider text-[10px]">Last 7 Days (Click any day to toggle)</span>
-                    <span>
-                      {isDoneToday 
-                        ? (isElasticToday ? '🛡️ Saved with 2-Min Minimum' : '✓ Completed Full Habit') 
-                        : '○ Pending Today'}
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-7 gap-2">
-                    {last7Days.map(day => {
-                      const done = Boolean(habit.habitHistory?.[day.dateStr]);
-                      const isElastic = Boolean(habit.elasticDays?.[day.dateStr]);
-
-                      return (
-                        <button
-                          key={day.dateStr}
-                          type="button"
-                          onClick={() => handleToggleHabit(habit, day.dateStr)}
-                          className={`flex flex-col items-center justify-center py-2 px-1 rounded-xl transition-all border cursor-pointer ${
-                            done && isElastic
-                              ? 'bg-violet-600 text-white border-violet-500 font-bold shadow-xs'
-                              : done
-                              ? 'bg-emerald-500 text-white border-emerald-400 font-bold shadow-xs'
-                              : day.isToday
-                              ? 'bg-slate-50 dark:bg-white/[0.06] border-[#2E7D5B]/80 text-[#2E7D5B] dark:text-[#72C68B] font-bold'
-                              : 'bg-slate-50/70 dark:bg-white/[0.02] border-slate-200 dark:border-white/[0.06] text-slate-400 hover:bg-slate-100 dark:hover:bg-white/[0.05]'
-                          }`}
-                          title={`${day.dateStr}: ${done ? (isElastic ? 'Saved via 2-min minimum' : 'Completed') : 'Not completed'}`}
-                        >
-                          <span className="text-[10px] font-mono uppercase tracking-tight">
-                            {day.dayName}
-                          </span>
-                          <span className="text-xs font-mono font-bold mt-0.5">
-                            {day.dayNum}
-                          </span>
-                          <div className="mt-1">
-                            {done ? (
-                              isElastic ? (
-                                <Zap className="w-3 h-3 fill-current" />
-                              ) : (
-                                <Check className="w-3 h-3 stroke-[3]" />
-                              )
-                            ) : (
-                              <div className={`w-1.5 h-1.5 rounded-full ${day.isToday ? 'bg-[#2E7D5B] dark:bg-[#4CAF50]' : 'bg-slate-300 dark:bg-slate-700'}`} />
-                            )}
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
+                {/* Habit Cards in this Window */}
+                <div className="grid grid-cols-1 gap-4">
+                  {phaseHabits.map(habit => renderHabitCard(habit))}
                 </div>
-
-                {/* Bottom Row: 60-Day Visual Consistency Grid (Collapsible) */}
-                {showHeatmaps && (
-                  <div className="pt-2 border-t border-slate-100 dark:border-white/[0.04]">
-                    <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 dark:text-slate-500 mb-1.5">
-                      <span>60-Day Momentum Grid</span>
-                      <div className="flex items-center gap-3">
-                        <span className="flex items-center gap-1">
-                          <span className="w-2 h-2 rounded-xs bg-emerald-500 inline-block" /> Full
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <span className="w-2 h-2 rounded-xs bg-violet-500 inline-block" /> 2-Min
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <span className="w-2 h-2 rounded-xs bg-slate-200 dark:bg-white/[0.08] inline-block" /> Missed
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-1 overflow-x-auto pb-1 custom-scrollbar">
-                      {dateRange60.map(dStr => {
-                        const done = Boolean(habit.habitHistory?.[dStr]);
-                        const isElastic = Boolean(habit.elasticDays?.[dStr]);
-                        const isToday = dStr === todayStr;
-
-                        return (
-                          <div
-                            key={dStr}
-                            onClick={() => handleToggleHabit(habit, dStr)}
-                            className={`w-3.5 h-3.5 rounded-xs transition-all cursor-pointer shrink-0 ${
-                              done && isElastic
-                                ? 'bg-violet-600 hover:bg-violet-500 border border-violet-400'
-                                : done
-                                ? 'bg-emerald-500 hover:bg-emerald-400 shadow-xs'
-                                : isToday
-                                ? 'bg-slate-200 dark:bg-white/[0.15] border border-[#2E7D5B] hover:bg-slate-300'
-                                : 'bg-slate-100 dark:bg-white/[0.04] hover:bg-slate-200 dark:hover:bg-white/[0.1]'
-                            }`}
-                            title={`${dStr}: ${done ? (isElastic ? `Saved with 2-min minimum (${habit.elasticMinimum || 'baseline'})` : 'Completed') : 'Missed'}`}
-                          />
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
               </div>
             );
           })}
         </div>
+      ) : (
+        /* Flat / All in One List */
+        <div className="flex flex-col gap-4">
+          {habits.map(habit => renderHabitCard(habit))}
+        </div>
       )}
 
-      {/* Add Habit Modal */}
+      {/* 6. Add / Edit Habit Modal */}
       {showAddModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <div className="relative w-full max-w-md bg-white dark:bg-[#161B22] border border-slate-200 dark:border-white/[0.12] rounded-3xl p-6 shadow-2xl flex flex-col gap-4 text-slate-900 dark:text-white animate-fade-in">
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-white/[0.08] pb-3">
-              <h3 className="text-base font-bold flex items-center gap-2">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs">
+          <div className="relative w-full max-w-lg bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] rounded-3xl p-6 sm:p-7 shadow-2xl flex flex-col gap-5 text-slate-900 dark:text-white animate-fade-in max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-[#E1E8DF] dark:border-[#303B30] pb-3.5">
+              <h3 className="text-base sm:text-lg font-black flex items-center gap-2 text-[#202820] dark:text-white">
                 <Flame className="w-5 h-5 text-[#2E7D5B] dark:text-[#72C68B]" />
-                New Atomic Habit
+                {editingHabit ? 'Edit Habit & Routine' : 'New Atomic Habit'}
               </h3>
               <button 
                 type="button"
                 onClick={() => setShowAddModal(false)} 
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-lg"
+                className="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-xl transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateHabit} className="flex flex-col gap-3.5">
+            <form onSubmit={handleSaveHabit} className="flex flex-col gap-4">
               <div>
-                <label className="text-[11px] font-mono text-slate-600 dark:text-slate-400 uppercase font-semibold">
+                <label className="text-[11px] font-mono text-[#667166] dark:text-slate-400 uppercase font-bold tracking-tight">
                   Habit Title
                 </label>
                 <input
                   type="text"
-                  value={newTitle}
-                  onChange={e => setNewTitle(e.target.value)}
-                  placeholder="e.g. 20-Minute Core Workout"
-                  className="w-full bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.1] rounded-xl px-3.5 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A] mt-1"
+                  value={formTitle}
+                  onChange={e => setFormTitle(e.target.value)}
+                  placeholder="e.g. 20-Minute Core Workout & Hydration"
+                  className="w-full bg-[#F7F9F6] dark:bg-[#121613] border border-[#E1E8DF] dark:border-[#303B30] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#202820] dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A] mt-1.5 font-medium"
                   required
                 />
               </div>
 
               <div>
-                <label className="text-[11px] font-mono text-slate-600 dark:text-slate-400 uppercase font-semibold flex items-center gap-1">
-                  <Anchor className="w-3.5 h-3.5 text-slate-400" />
-                  Anchor Routine (Trigger)
+                <label className="text-[11px] font-mono text-[#667166] dark:text-slate-400 uppercase font-bold tracking-tight flex items-center justify-between">
+                  <span className="flex items-center gap-1.5">
+                    <Anchor className="w-3.5 h-3.5 text-[#2E7D5B] dark:text-[#72C68B]" />
+                    Anchor Routine Cue (When & Where)
+                  </span>
+                  <span className="text-[10px] text-slate-400 font-normal">BJ Fogg Tiny Habits</span>
                 </label>
                 <input
                   type="text"
-                  value={newAnchor}
-                  onChange={e => setNewAnchor(e.target.value)}
-                  placeholder="e.g. After I pour morning coffee..."
-                  className="w-full bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.1] rounded-xl px-3.5 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A] mt-1"
+                  value={formAnchor}
+                  onChange={e => setFormAnchor(e.target.value)}
+                  placeholder="e.g. After I pour my morning coffee..."
+                  className="w-full bg-[#F7F9F6] dark:bg-[#121613] border border-[#E1E8DF] dark:border-[#303B30] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#202820] dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A] mt-1.5 font-medium"
                 />
-              </div>
 
-              <div>
-                <label className="text-[11px] font-mono text-violet-600 dark:text-violet-400 uppercase font-semibold flex items-center gap-1">
-                  <Shield className="w-3.5 h-3.5" /> Emergency Minimum (2-Min Fallback)
-                </label>
-                <input
-                  type="text"
-                  value={newElasticMin}
-                  onChange={e => setNewElasticMin(e.target.value)}
-                  placeholder="e.g. 5 pushups or 1 page reading"
-                  className="w-full bg-slate-50 dark:bg-white/[0.04] border border-violet-200 dark:border-violet-500/30 rounded-xl px-3.5 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-violet-500 mt-1"
-                />
-              </div>
-
-              <div>
-                <label className="text-[11px] font-mono text-slate-600 dark:text-slate-400 uppercase font-semibold">
-                  Life Pillar
-                </label>
-                <div className="grid grid-cols-3 gap-2 mt-1.5">
-                  {PILLARS.map(p => (
+                {/* Anchor suggestion chips */}
+                <div className="flex flex-wrap gap-1.5 mt-2">
+                  {ANCHOR_SUGGESTIONS.slice(0, 4).map(sug => (
                     <button
-                      key={p.id}
+                      key={sug}
                       type="button"
-                      onClick={() => setNewPillar(p.id)}
-                      className={`p-2 rounded-xl text-xs font-mono transition-all text-center border cursor-pointer ${
-                        newPillar === p.id
-                          ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-bold shadow-xs'
-                          : 'bg-slate-50 dark:bg-white/[0.03] border-slate-200 dark:border-white/[0.06] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                      }`}
+                      onClick={() => setFormAnchor(sug)}
+                      className="text-[10px] font-mono px-2 py-1 rounded-lg bg-[#EAF2E8] dark:bg-[#202A21] hover:bg-[#DCE5D8] dark:hover:bg-[#243528] text-[#2E7D5B] dark:text-[#72C68B] transition-colors cursor-pointer border border-[#A3B89B]/30"
                     >
-                      <span className="w-2 h-2 rounded-full inline-block mr-1.5" style={{ backgroundColor: p.color }} />
-                      {p.name}
+                      + {sug}
                     </button>
                   ))}
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 pt-3">
+              <div>
+                <label className="text-[11px] font-mono text-violet-600 dark:text-violet-400 uppercase font-bold tracking-tight flex items-center gap-1.5">
+                  <Zap className="w-3.5 h-3.5" />
+                  Emergency Minimum (2-Minute Fallback)
+                </label>
+                <input
+                  type="text"
+                  value={formElasticMin}
+                  onChange={e => setFormElasticMin(e.target.value)}
+                  placeholder={`e.g. ${PILLAR_DEFAULTS[formPillar] || '5 pushups or 1 page reading'}`}
+                  className="w-full bg-[#F7F9F6] dark:bg-[#121613] border border-violet-200 dark:border-violet-500/30 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-[#202820] dark:text-white placeholder-slate-400 focus:outline-none focus:border-violet-500 mt-1.5 font-medium"
+                />
+                <p className="text-[11px] text-[#667166] dark:text-slate-400 mt-1 italic">
+                  When exhausted or traveling, doing this 2-minute baseline keeps your identity streak unbroken.
+                </p>
+              </div>
+
+              {/* Routine Phase Selection */}
+              <div>
+                <label className="text-[11px] font-mono text-[#667166] dark:text-slate-400 uppercase font-bold tracking-tight">
+                  Routine Window
+                </label>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-1.5">
+                  {(['morning', 'afternoon', 'evening', 'anytime'] as RoutinePhase[]).map(phase => {
+                    const cfg = ROUTINE_CONFIG[phase];
+                    const PhaseIcon = cfg.icon;
+                    const isSelected = formRoutine === phase;
+                    return (
+                      <button
+                        key={phase}
+                        type="button"
+                        onClick={() => setFormRoutine(phase)}
+                        className={`p-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer border ${
+                          isSelected
+                            ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white font-bold border-transparent shadow-xs'
+                            : 'bg-[#F7F9F6] dark:bg-[#121613] border-[#E1E8DF] dark:border-[#303B30] text-[#667166] dark:text-slate-400 hover:text-[#202820] dark:hover:text-white'
+                        }`}
+                      >
+                        <PhaseIcon className="w-3.5 h-3.5" />
+                        <span>{cfg.label.split(' ')[0]}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Life Pillar Selection */}
+              <div>
+                <label className="text-[11px] font-mono text-[#667166] dark:text-slate-400 uppercase font-bold tracking-tight">
+                  Life Pillar
+                </label>
+                <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 mt-1.5">
+                  {PILLARS.map(p => {
+                    const isSelected = formPillar === p.id;
+                    return (
+                      <button
+                        key={p.id}
+                        type="button"
+                        onClick={() => setFormPillar(p.id)}
+                        className={`p-2 rounded-xl text-xs font-mono transition-all text-center border cursor-pointer ${
+                          isSelected
+                            ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white font-bold border-transparent shadow-xs'
+                            : 'bg-[#F7F9F6] dark:bg-[#121613] border-[#E1E8DF] dark:border-[#303B30] text-[#667166] dark:text-slate-400 hover:text-[#202820] dark:hover:text-white'
+                        }`}
+                      >
+                        <span className="w-2 h-2 rounded-full inline-block mr-1" style={{ backgroundColor: p.color }} />
+                        <span>{p.name}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3 pt-3">
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-white/[0.05] hover:bg-slate-200 dark:hover:bg-white/[0.1] text-xs font-semibold text-slate-700 dark:text-slate-300 transition-all cursor-pointer"
+                  className="flex-1 py-2.5 rounded-xl bg-[#EAF2E8] dark:bg-[#202A21] hover:bg-slate-200 dark:hover:bg-[#243528] text-xs font-bold text-[#202820] dark:text-slate-300 transition-all cursor-pointer border border-[#A3B89B]/40 dark:border-[#303B30]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-2.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-xs font-bold text-white transition-all shadow-md shadow-[#2E7D5B]/25 cursor-pointer"
+                  className="flex-1 py-2.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-xs font-bold text-white transition-all shadow-md shadow-[#2E7D5B]/25 cursor-pointer hover:scale-[1.02]"
                 >
-                  Create Habit
+                  {editingHabit ? 'Save Changes' : 'Create Habit'}
                 </button>
               </div>
             </form>
           </div>
         </div>
       )}
+
+      {/* 7. Interactive 2-Minute Emergency Timer Modal */}
+      {activeTimerHabit && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
+          <div className="relative w-full max-w-sm bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] rounded-3xl p-6 sm:p-7 shadow-2xl flex flex-col items-center text-center gap-5 text-slate-900 dark:text-white animate-fade-in">
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTimerHabit(null);
+                setIsTimerRunning(false);
+              }}
+              className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-white p-1 rounded-lg"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="w-14 h-14 rounded-2xl bg-violet-500/15 text-violet-600 dark:text-violet-400 flex items-center justify-center border border-violet-500/30 shadow-inner">
+              <Zap className="w-7 h-7 fill-current" />
+            </div>
+
+            <div>
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400 px-2.5 py-0.5 rounded-full bg-violet-500/10 border border-violet-500/25">
+                2-Minute Emergency Minimum
+              </span>
+              <h3 className="text-base font-black text-[#202820] dark:text-white mt-2">
+                {activeTimerHabit.title}
+              </h3>
+              <p className="text-xs text-[#667166] dark:text-slate-300 mt-1 italic max-w-xs font-medium">
+                "{activeTimerHabit.elasticMinimum || PILLAR_DEFAULTS[activeTimerHabit.pillar || 'mental'] || '2-min Baseline'}"
+              </p>
+            </div>
+
+            {/* Big Countdown Clock */}
+            <div className="text-5xl font-mono font-black text-slate-900 dark:text-white tracking-wider my-2">
+              {formatTimer(timerSecondsLeft)}
+            </div>
+
+            {/* Timer Controls */}
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setIsTimerRunning(!isTimerRunning)}
+                className="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-mono font-bold text-xs flex items-center gap-2 shadow-md shadow-violet-500/25 transition-all cursor-pointer"
+              >
+                {isTimerRunning ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+                <span>{isTimerRunning ? 'Pause' : 'Start Timer'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setTimerSecondsLeft(120)}
+                className="p-2.5 rounded-xl bg-[#F7F9F6] dark:bg-[#121613] hover:bg-slate-200 dark:hover:bg-[#202A21] border border-[#E1E8DF] dark:border-[#303B30] text-slate-500 transition-colors cursor-pointer"
+                title="Reset to 2:00"
+              >
+                <RotateCcw className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Quick Complete Button */}
+            <button
+              type="button"
+              onClick={() => {
+                handleToggleElastic(activeTimerHabit, todayStr);
+                setActiveTimerHabit(null);
+                setIsTimerRunning(false);
+              }}
+              className="w-full py-2.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md shadow-[#2E7D5B]/25 transition-all cursor-pointer"
+            >
+              <Check className="w-4 h-4 stroke-[2.5]" />
+              <span>Done! Save Today's Streak</span>
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
+
+  // Helper renderer for a single Habit Card
+  function renderHabitCard(habit: Item) {
+    const isDoneToday = Boolean(habit.habitHistory?.[todayStr]);
+    const isElasticToday = Boolean(habit.elasticDays?.[todayStr]);
+    const pillarObj = PILLARS.find(p => p.id === habit.pillar);
+    const routinePhase = detectRoutinePhase(habit);
+    const routineConfig = ROUTINE_CONFIG[routinePhase];
+    const RoutineIcon = routineConfig.icon;
+    const hasLapseRisk = isTwoDayLapse(habit);
+
+    return (
+      <div
+        key={habit.id}
+        className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] hover:border-[#2E7D5B]/40 dark:hover:border-[#39845A]/40 shadow-[0_4px_24px_rgba(46,125,91,0.04)] hover:shadow-md transition-all flex flex-col gap-4 group"
+      >
+        {/* Top Row: Tactile Checkbox, Title, Badges & Actions */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+          <div className="flex items-start sm:items-center gap-3.5">
+            {/* Primary Checkoff Circle */}
+            <button
+              type="button"
+              onClick={() => handleToggleHabit(habit, todayStr)}
+              className={`w-10 h-10 rounded-2xl flex items-center justify-center transition-all shrink-0 mt-0.5 sm:mt-0 cursor-pointer ${
+                isDoneToday
+                  ? isElasticToday
+                    ? 'bg-violet-600 text-white shadow-md shadow-violet-500/25 scale-105'
+                    : 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-md shadow-[#2E7D5B]/25 scale-105'
+                  : 'border-2 border-slate-300 dark:border-[#303B30] hover:border-[#2E7D5B] dark:hover:border-[#39845A] text-transparent hover:scale-105'
+              }`}
+              title={
+                isDoneToday 
+                  ? (isElasticToday ? 'Saved with 2-min minimum today (Click to undo)' : 'Completed today! (Click to undo)') 
+                  : 'Check off for today'
+              }
+            >
+              {isDoneToday && isElasticToday ? (
+                <Zap className="w-5 h-5 fill-current" />
+              ) : (
+                <Check className="w-5 h-5 stroke-[3]" />
+              )}
+            </button>
+
+            <div>
+              <div className="flex items-center gap-2 flex-wrap">
+                <h3 className={`text-sm sm:text-base font-bold transition-all ${
+                  isDoneToday ? 'text-slate-900 dark:text-white line-through opacity-85' : 'text-[#202820] dark:text-white'
+                }`}>
+                  {habit.title}
+                </h3>
+
+                {/* Pillar Badge */}
+                {pillarObj && (
+                  <span 
+                    className="text-[10px] font-mono px-2 py-0.5 rounded-full font-bold border"
+                    style={{ 
+                      color: pillarObj.color, 
+                      backgroundColor: `${pillarObj.color}15`,
+                      borderColor: `${pillarObj.color}30`
+                    }}
+                  >
+                    {pillarObj.name}
+                  </span>
+                )}
+
+                {/* Routine Window Tag */}
+                <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full font-bold flex items-center gap-1 border ${routineConfig.bg} ${routineConfig.color} ${routineConfig.border}`}>
+                  <RoutineIcon className="w-3 h-3" />
+                  <span>{routineConfig.label.split(' ')[0]}</span>
+                </span>
+
+                {/* 2-Min Saved Badge */}
+                {isElasticToday && (
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-700 dark:text-violet-300 border border-violet-500/30 flex items-center gap-1 font-bold">
+                    <Zap className="w-3 h-3 fill-current" /> 2-Min Save
+                  </span>
+                )}
+
+                {/* 2-Day Lapse Risk Badge */}
+                {hasLapseRisk && (
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/40 flex items-center gap-1 font-bold animate-pulse">
+                    <AlertCircle className="w-3 h-3 text-cyan-500" /> 2d Lapse Alert
+                  </span>
+                )}
+              </div>
+
+              {/* Anchor Trigger Cue Highlight */}
+              <div className="text-xs text-[#667166] dark:text-slate-400 mt-1.5 flex items-center gap-1.5 flex-wrap">
+                <span className="flex items-center gap-1 text-[#2E7D5B] dark:text-[#72C68B] font-semibold">
+                  <Anchor className="w-3 h-3 shrink-0" />
+                  <span>Cue:</span>
+                </span>
+                <span className="italic text-[#202820] dark:text-slate-300 font-medium">
+                  "{habit.habitAnchor || 'Daily routine trigger'}"
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Actions & Streak Counter */}
+          <div className="flex items-center gap-2 sm:gap-2.5 self-end sm:self-auto flex-wrap">
+            {/* Streak Pill */}
+            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#EAF2E8] dark:bg-[#202A21] border border-[#A3B89B]/50 dark:border-[#39845A]/30 text-[#2E7D5B] dark:text-[#72C68B] font-mono text-xs font-bold shadow-xs">
+              <Flame className="w-4 h-4 fill-current" />
+              <span>{habit.habitStreak || 0}d streak</span>
+            </div>
+
+            {/* Edit Button */}
+            <button
+              type="button"
+              onClick={() => openEditModal(habit)}
+              className="p-2 rounded-xl text-slate-400 hover:text-[#2E7D5B] dark:hover:text-[#72C68B] hover:bg-[#EAF2E8] dark:hover:bg-[#202A21] transition-colors cursor-pointer"
+              title="Edit habit details"
+            >
+              <Edit2 className="w-4 h-4" />
+            </button>
+
+            {/* Delete Button */}
+            <button
+              type="button"
+              onClick={() => trashItem(habit.id)}
+              className="p-2 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition-colors cursor-pointer"
+              title="Delete Habit"
+            >
+              <Trash2 className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Middle Row: Emergency 2-Minute Fallback Action & Timer Trigger */}
+        <div className="p-3 rounded-2xl bg-[#F7F9F6] dark:bg-[#121613] border border-[#E1E8DF] dark:border-[#303B30] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="text-[10px] font-mono font-bold uppercase tracking-tight text-violet-600 dark:text-violet-400 bg-violet-500/10 px-2 py-0.5 rounded-md border border-violet-500/25 shrink-0 flex items-center gap-1">
+              <Zap className="w-3 h-3 fill-current" /> 2-Min Fallback
+            </span>
+            <span className="text-xs text-[#202820] dark:text-slate-200 font-medium truncate">
+              {habit.elasticMinimum || PILLAR_DEFAULTS[habit.pillar || 'mental'] || '2-min Baseline'}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0 self-end sm:self-auto">
+            {/* 2-Min Timer Button */}
+            <button
+              type="button"
+              onClick={() => handleOpenTimer(habit)}
+              className="px-2.5 py-1 rounded-xl bg-white dark:bg-[#181F19] hover:bg-[#EAF2E8] dark:hover:bg-[#202A21] text-[#667166] dark:text-slate-300 border border-[#E1E8DF] dark:border-[#303B30] text-[11px] font-mono font-semibold flex items-center gap-1 transition-colors cursor-pointer shadow-xs"
+              title="Launch 2-Minute Countdown Timer"
+            >
+              <Clock className="w-3.5 h-3.5 text-violet-500" />
+              <span>Timer</span>
+            </button>
+
+            {/* Quick 1-Click Fallback Check */}
+            <button
+              type="button"
+              onClick={() => handleToggleElastic(habit, todayStr)}
+              className={`px-3 py-1 rounded-xl text-[11px] font-mono font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+                habit.elasticDays?.[todayStr]
+                  ? 'bg-violet-600 text-white shadow-xs'
+                  : 'bg-violet-50 dark:bg-violet-500/10 text-violet-700 dark:text-violet-300 hover:bg-violet-100 dark:hover:bg-violet-500/20 border border-violet-200 dark:border-violet-500/30'
+              }`}
+              title="Mark 2-minute emergency fallback to protect streak today"
+            >
+              <Zap className="w-3 h-3 fill-current" />
+              <span>{habit.elasticDays?.[todayStr] ? 'Shielded' : 'Quick Shield'}</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Last 7 Days Interactive Strip */}
+        <div className="pt-2 border-t border-[#E1E8DF] dark:border-[#303B30] flex flex-col gap-2">
+          <div className="flex items-center justify-between text-[11px] font-mono text-[#667166] dark:text-slate-400">
+            <span className="font-bold uppercase tracking-wider text-[10px]">
+              Last 7 Days (Tap any day to toggle)
+            </span>
+            <span className="font-medium">
+              {isDoneToday 
+                ? (isElasticToday ? '⚡ Saved via 2-Min Minimum' : '✓ Completed Full Habit') 
+                : '○ Pending Today'}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-7 gap-2">
+            {last7Days.map(day => {
+              const done = Boolean(habit.habitHistory?.[day.dateStr]);
+              const isElastic = Boolean(habit.elasticDays?.[day.dateStr]);
+
+              return (
+                <button
+                  key={day.dateStr}
+                  type="button"
+                  onClick={() => handleToggleHabit(habit, day.dateStr)}
+                  className={`flex flex-col items-center justify-center py-2 px-1 rounded-2xl transition-all border cursor-pointer ${
+                    done && isElastic
+                      ? 'bg-violet-600 text-white border-violet-500 font-bold shadow-xs'
+                      : done
+                      ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white border-[#2E7D5B] font-bold shadow-xs'
+                      : day.isToday
+                      ? 'bg-[#EAF2E8] dark:bg-[#202A21] border-[#2E7D5B] dark:border-[#72C68B] text-[#2E7D5B] dark:text-[#72C68B] font-bold ring-2 ring-[#2E7D5B]/20'
+                      : 'bg-[#F7F9F6] dark:bg-[#121613] border-[#E1E8DF] dark:border-[#303B30] text-slate-400 hover:bg-[#EAF2E8] dark:hover:bg-[#202A21]'
+                  }`}
+                  title={`${day.dateStr}: ${done ? (isElastic ? 'Saved via 2-min fallback' : 'Completed') : 'Not completed'}`}
+                >
+                  <span className="text-[10px] font-mono uppercase tracking-tight">
+                    {day.dayName}
+                  </span>
+                  <span className="text-xs font-mono font-bold mt-0.5">
+                    {day.dayNum}
+                  </span>
+                  <div className="mt-1">
+                    {done ? (
+                      isElastic ? (
+                        <Zap className="w-3 h-3 fill-current" />
+                      ) : (
+                        <Check className="w-3 h-3 stroke-[3]" />
+                      )
+                    ) : (
+                      <div className={`w-1.5 h-1.5 rounded-full ${day.isToday ? 'bg-[#2E7D5B] dark:bg-[#4CAF50]' : 'bg-slate-300 dark:bg-slate-600'}`} />
+                    )}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* 60-Day Visual Consistency Grid (Collapsible) */}
+        {showHeatmaps && (
+          <div className="pt-2 border-t border-[#E1E8DF] dark:border-[#303B30] animate-fade-in">
+            <div className="flex items-center justify-between text-[10px] font-mono text-[#667166] dark:text-slate-400 mb-2">
+              <span className="font-bold">60-Day Momentum Grid</span>
+              <div className="flex items-center gap-3">
+                <span className="flex items-center gap-1">
+                  <span className="w-2.5 h-2.5 rounded-xs bg-[#2E7D5B] inline-block" /> Full
+                </span>
+                <span className="flex items-center gap-1">
+                  <span className="w-2.5 h-2.5 rounded-xs bg-violet-600 inline-block" /> 2-Min
+                </span>
+                <span className="flex items-center gap-1">
+                  <span className="w-2.5 h-2.5 rounded-xs bg-[#EAF2E8] dark:bg-white/[0.08] inline-block" /> Missed
+                </span>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-1 overflow-x-auto pb-1.5 custom-scrollbar">
+              {dateRange60.map(dStr => {
+                const done = Boolean(habit.habitHistory?.[dStr]);
+                const isElastic = Boolean(habit.elasticDays?.[dStr]);
+                const isToday = dStr === todayStr;
+
+                return (
+                  <div
+                    key={dStr}
+                    onClick={() => handleToggleHabit(habit, dStr)}
+                    className={`w-3.5 h-3.5 rounded-xs transition-all cursor-pointer shrink-0 ${
+                      done && isElastic
+                        ? 'bg-violet-600 hover:bg-violet-500 border border-violet-400'
+                        : done
+                        ? 'bg-[#2E7D5B] dark:bg-[#39845A] hover:bg-[#205C43] shadow-xs'
+                        : isToday
+                        ? 'bg-[#EAF2E8] dark:bg-white/[0.15] border border-[#2E7D5B] hover:bg-slate-300'
+                        : 'bg-[#F7F9F6] dark:bg-white/[0.04] hover:bg-slate-200 dark:hover:bg-white/[0.1]'
+                    }`}
+                    title={`${dStr}: ${done ? (isElastic ? `Saved with 2-min minimum (${habit.elasticMinimum || 'baseline'})` : 'Completed') : 'Missed'}`}
+                  />
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
 };
