@@ -722,7 +722,12 @@ function synthesizeTopicMindMap(topic: string, _depth: 'standard' | 'deep'): Min
     return TEMPLATES['xiaomi-ecosystem-detailed'].data;
   }
 
-  // 2. AI Hierarchical Learning & Forward/Backward Chaining Match (Unit 2)
+  // 2. Systems Thinking Match
+  if (t.includes('system thinking') || t.includes('systems thinking') || t.includes('iceberg') || t.includes('feedback loop') || t.includes('bottleneck') || t.includes('little\'s law')) {
+    return SYSTEMS_THINKING_MINDMAP_DATA;
+  }
+
+  // 3. AI Hierarchical Learning & Forward/Backward Chaining Match (Unit 2)
   if (t.includes('hierarchical') || t.includes('chaining') || t.includes('forward') || t.includes('backward') || t.includes('inference rule') || t.includes('unit 2') || t.includes('reasoning')) {
     return AI_REASONING_MINDMAP_DATA;
   }
@@ -947,6 +952,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
   const [showAiModal, setShowAiModal] = useState(false);
   const [showReasoningLab, setShowReasoningLab] = useState(false);
   const [showProcrastinationLab, setShowProcrastinationLab] = useState(false);
+  const [showSystemsThinkingLab, setShowSystemsThinkingLab] = useState(false);
   const [aiTopic, setAiTopic] = useState('');
   const [aiRawDoc, setAiRawDoc] = useState('');
   const [aiDepth, setAiDepth] = useState<'standard' | 'deep'>('deep');
@@ -1956,6 +1962,17 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
           >
             <Brain size={12} className="text-purple-500" />
             <span className="hidden xl:inline">Reasoning</span>
+          </button>
+
+          {/* Systems Thinking Lab Button */}
+          <button
+            type="button"
+            onClick={() => setShowSystemsThinkingLab(true)}
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold text-cyan-700 dark:text-cyan-300 hover:bg-cyan-50 dark:hover:bg-cyan-950/40 transition-all cursor-pointer shrink-0"
+            title="Systems Thinking: See the Whole. Solve the Real."
+          >
+            <Workflow size={12} className="text-cyan-500" />
+            <span className="hidden xl:inline">Systems Thinking</span>
           </button>
 
 
