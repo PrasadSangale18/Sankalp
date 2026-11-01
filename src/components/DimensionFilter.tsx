@@ -1,17 +1,20 @@
 import React from 'react';
-import { Activity, Brain, HeartHandshake, Sparkles, DollarSign } from 'lucide-react';
+import { Layers, Activity, Brain, HeartHandshake, Sparkles, DollarSign } from 'lucide-react';
 import type { PillarId } from '../theme/tokens';
 
+export type DimensionFilterId = PillarId | 'all';
+
 interface DimensionFilterProps {
-  activeDimension: PillarId | string;
-  onSelectDimension: (dim: PillarId) => void;
+  activeDimension: DimensionFilterId | string;
+  onSelectDimension: (dim: DimensionFilterId) => void;
 }
 
 export const DimensionFilter: React.FC<DimensionFilterProps> = ({
   activeDimension,
   onSelectDimension
 }) => {
-  const dimensions: { id: PillarId; label: string; icon: any; color: string }[] = [
+  const dimensions: { id: DimensionFilterId; label: string; icon: any; color: string; title?: string }[] = [
+    { id: 'all', label: 'All in One', icon: Layers, color: 'text-emerald-500', title: 'All tasks from every pillar' },
     { id: 'physical', label: 'Physical', icon: Activity, color: 'text-emerald-500' },
     { id: 'mental', label: 'Mental', icon: Brain, color: 'text-sky-500' },
     { id: 'relational', label: 'Relational', icon: HeartHandshake, color: 'text-rose-500' },

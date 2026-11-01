@@ -21,7 +21,6 @@ import {
   Flame, 
   TrendingUp, 
   Target, 
-  Swords,
   BookOpen,
   Sparkles,
   Play,
@@ -35,11 +34,10 @@ import { Button, Badge } from './ui';
 
 const FlowCockpitModal = React.lazy(() => import('./focus/FlowCockpitModal').then(m => ({ default: m.FlowCockpitModal })));
 const ResistanceBusterModal = React.lazy(() => import('./productivity/ResistanceBusterModal').then(m => ({ default: m.ResistanceBusterModal })));
-const DecisionDuelModal = React.lazy(() => import('./productivity/DecisionDuelModal').then(m => ({ default: m.DecisionDuelModal })));
 
 interface DashboardProps {
-  activePillar: PillarId;
-  onSelectPillar?: (pillar: PillarId) => void;
+  activePillar: PillarId | 'all';
+  onSelectPillar?: (pillar: PillarId | 'all') => void;
   isMobile: boolean;
   onAddTaskClick: (quadrantId: string) => void;
   onEditTask: (task: Item) => void;
@@ -65,7 +63,6 @@ export const Dashboard: React.FC<DashboardProps> = ({
   const [showFlowCockpit, setShowFlowCockpit] = useState(false);
   const [resistanceTask, setResistanceTask] = useState<Item | null>(null);
   const [showResistanceBuster, setShowResistanceBuster] = useState(false);
-  const [showDecisionDuel, setShowDecisionDuel] = useState(false);
   const [showPlaybook, setShowPlaybook] = useState(false);
 
   const sensors = useSensors(
@@ -101,7 +98,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
     
     // Pillar tasks count
     const pillarActive = activeTasks.filter(i => 
-      i.pillar === activePillar && 
+      (activePillar === 'all' || i.pillar === activePillar) && 
       i.status !== 'done' && 
       i.status !== 'dropped'
     ).length;
@@ -110,12 +107,23 @@ export const Dashboard: React.FC<DashboardProps> = ({
       ? Math.round((doneThisWeek / (totalActive + doneThisWeek)) * 100) 
       : 0;
 
+    const pillarShare = totalActive > 0
+      ? Math.round((pillarActive / totalActive) * 100)
+      : 0;
+
+    const q1CapPercent = Math.min(100, Math.round((q1DoTasks / 7) * 100));
+    const velocityRate = Math.min(100, Math.round((doneThisWeek / Math.max(1, totalActive + doneThisWeek)) * 100));
+
     return {
       totalActive,
       q1DoTasks,
       doneThisWeek,
       pillarActive,
-      completionRate: `${completionRate}%`
+      completionRate,
+      completionRateStr: `${completionRate}%`,
+      pillarShare,
+      q1CapPercent,
+      velocityRate
     };
   }, [items, activePillar, currentTimestamp]);
 
@@ -188,41 +196,47 @@ export const Dashboard: React.FC<DashboardProps> = ({
           </div>
         )}
 
-        {/* Productivity Telemetry Strip (Boardless Glass Tiles) */}
+        {/* Productivity Telemetry Strip (Improved Modern Glass Cards) */}
         <div className={`grid gap-3.5 ${isMobile ? 'grid-cols-2' : 'grid-cols-4'}`}>
           <MetricCard 
             title="Active Queue" 
             value={stats.totalActive} 
-            trend={stats.completionRate} 
+            trend={stats.completionRateStr} 
             trendLabel="done"
             icon={CheckSquare} 
             colorScheme="green" 
-            subtitle="Pending execution"
+            subtitle="Pending across life pillars"
+            progressPercent={stats.completionRate}
           />
           <MetricCard 
             title="Q1 Do First" 
             value={stats.q1DoTasks} 
-            trend={stats.q1DoTasks > 6 ? 'Cap 5–7' : stats.q1DoTasks > 0 ? 'Urgent' : 'Clear'} 
-            trendLabel={stats.q1DoTasks > 6 ? 'alert' : undefined}
+            trend={stats.q1DoTasks > 6 ? 'Cap Alert' : stats.q1DoTasks > 0 ? 'Urgent' : 'Clear'} 
+            trendLabel={stats.q1DoTasks > 6 ? '5–7 max' : undefined}
             icon={Flame} 
             colorScheme={stats.q1DoTasks > 6 ? 'red' : stats.q1DoTasks > 0 ? 'amber' : 'green'} 
-            subtitle={stats.q1DoTasks > 6 ? 'Over the 5–7 Q1 cap' : 'Urgent and high impact'}
+            subtitle={stats.q1DoTasks > 6 ? 'Over 5–7 item cognitive capacity' : 'Immediate high-leverage execution'}
+            progressPercent={stats.q1CapPercent}
           />
           <MetricCard 
             title="7D Velocity" 
             value={stats.doneThisWeek} 
             trend={stats.doneThisWeek > 0 ? `+${stats.doneThisWeek}` : '0'} 
-            trendLabel="done"
+            trendLabel="this week"
             icon={TrendingUp} 
             colorScheme="green" 
-            subtitle="Completed this week"
+            subtitle="Tasks finished in past 7 days"
+            progressPercent={stats.velocityRate}
           />
           <MetricCard 
-            title={`${activePillar.charAt(0).toUpperCase() + activePillar.slice(1)} Stream`} 
+            title={activePillar === 'all' ? 'All Pillars Stream' : `${activePillar.charAt(0).toUpperCase() + activePillar.slice(1)} Stream`} 
             value={stats.pillarActive} 
+            trend={`${stats.pillarShare}%`}
+            trendLabel="share"
             icon={Target} 
             colorScheme="purple" 
-            subtitle={`${stats.pillarActive} tasks in focus`}
+            subtitle={`${stats.pillarActive} active in ${activePillar === 'all' ? 'all pillars' : activePillar}`}
+            progressPercent={stats.pillarShare}
           />
         </div>
  
@@ -306,18 +320,6 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <span>Methods ({PRODUCTIVITY_METHODS.length})</span>
             </Button>
 
-            <Button
-              type="button"
-              variant="subtle"
-              size="pill"
-              onClick={() => setShowDecisionDuel(true)}
-              className="text-xs font-bold flex items-center gap-1.5 shadow-2xs"
-              title="Compare tasks side-by-side (Duel)"
-            >
-              <Swords size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
-              <span>Decision Duel</span>
-            </Button>
-
             {onNavigateToUtils && (
               <Button
                 type="button"
@@ -394,25 +396,6 @@ export const Dashboard: React.FC<DashboardProps> = ({
             onStartFocus={(t) => {
               setFlowTask(t);
               setShowFlowCockpit(true);
-            }}
-          />
-        </React.Suspense>
-      )}
-
-      {/* Binary Decision Duel Modal */}
-      {showDecisionDuel && (
-        <React.Suspense fallback={null}>
-          <DecisionDuelModal
-            tasks={items.filter(i => (i.type === 'task' || !i.type) && !i.deletedAt && !i.isArchived)}
-            isOpen={showDecisionDuel}
-            onClose={() => setShowDecisionDuel(false)}
-            onStartFocus={(t) => {
-              setFlowTask(t);
-              setShowFlowCockpit(true);
-            }}
-            onBustResistance={(t) => {
-              setResistanceTask(t);
-              setShowResistanceBuster(true);
             }}
           />
         </React.Suspense>

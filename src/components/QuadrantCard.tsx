@@ -12,7 +12,7 @@ import {
   Flame
 } from 'lucide-react';
 import { useStore } from '../store';
-import { QUADRANTS } from '../theme/tokens';
+import { QUADRANTS, PILLARS } from '../theme/tokens';
 import type { QuadrantId, PillarId } from '../theme/tokens';
 import type { Item } from '../types';
 import { useSortable } from '@dnd-kit/sortable';
@@ -21,7 +21,7 @@ import { CSS } from '@dnd-kit/utilities';
 
 interface QuadrantCardProps {
   quadrantId: QuadrantId;
-  activePillar: PillarId;
+  activePillar: PillarId | 'all';
   isMobile: boolean;
   onAddTaskClick: () => void;
   onEditTask: (task: Item) => void;
@@ -38,6 +38,7 @@ interface SortableTaskItemProps {
   onEdit: () => void;
   onStartFocus?: (task: Item) => void;
   onBustResistance?: (task: Item) => void;
+  showPillarBadge?: boolean;
 }
 
 const QUADRANT_STYLES: Record<QuadrantId, {
@@ -95,7 +96,8 @@ const SortableTaskItem = ({
   onTrash, 
   onEdit,
   onStartFocus,
-  onBustResistance
+  onBustResistance,
+  showPillarBadge
 }: SortableTaskItemProps) => {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ 
     id: task.id, 
@@ -175,8 +177,21 @@ const SortableTaskItem = ({
         </span>
         
         {/* Meta Chips */}
-        {(task.difficulty || task.estMinutes || task.deadline || task.tags?.length) && (
+        {(task.difficulty || task.estMinutes || task.deadline || task.tags?.length || (showPillarBadge && task.pillar)) && (
           <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
+
+            {showPillarBadge && task.pillar && (
+              <span 
+                className="text-[9.5px] font-bold px-1.5 py-0.2 rounded capitalize"
+                style={{
+                  backgroundColor: `${PILLARS.find(p => p.id === task.pillar)?.color || '#2E7D5B'}15`,
+                  color: PILLARS.find(p => p.id === task.pillar)?.color || '#2E7D5B',
+                  border: `1px solid ${PILLARS.find(p => p.id === task.pillar)?.color || '#2E7D5B'}35`
+                }}
+              >
+                {task.pillar}
+              </span>
+            )}
 
             {task.difficulty && (
               <span 
@@ -289,7 +304,7 @@ export const QuadrantCard = ({
     t.type === 'task' && 
     !t.deletedAt && 
     !t.isArchived && 
-    t.pillar === activePillar && 
+    (activePillar === 'all' || t.pillar === activePillar) && 
     t.quadrant === quadrantId
   );
   
@@ -432,6 +447,7 @@ export const QuadrantCard = ({
                 onEdit={() => onEditTask(task)}
                 onStartFocus={onStartFocus}
                 onBustResistance={onBustResistance}
+                showPillarBadge={activePillar === 'all'}
               />
             ))}
           </AnimatePresence>

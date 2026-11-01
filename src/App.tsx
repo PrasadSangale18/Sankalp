@@ -235,7 +235,7 @@ export default function App() {
     }
   }, [activeSection]);
   const [taskViewMode, setTaskViewMode] = useState<'matrix' | 'list' | 'projects' | 'inbox'>('matrix');
-  const [activePillar, setActivePillar] = useState<PillarId>("physical");
+  const [activePillar, setActivePillar] = useState<PillarId | 'all'>("all");
   const [showUtilitiesModal, setShowUtilitiesModal] = useState(false);
   
   // Prahari Copilot, Flow, and Journal state (Defaults to open on desktop alongside Sidebar)
@@ -922,7 +922,7 @@ export default function App() {
           initialType={taskModalType}
           initialProjectId={taskModalProjectId}
           initialGoalId={taskModalGoalId}
-          defaultPillar={activePillar}
+          defaultPillar={activePillar === 'all' ? 'physical' : activePillar}
           defaultQuadrant={newTaskQuadrant}
           defaultToInbox={!editingTask && captureTarget === 'inbox'}
           onSave={handleSaveTask}

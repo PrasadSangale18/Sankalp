@@ -24,7 +24,6 @@ import { EnergyPulseWidget } from './productivity/EnergyPulseWidget';
 const PromptWiseModal = React.lazy(() => import('./PromptWiseModal').then(m => ({ default: m.PromptWiseModal })));
 const FlowCockpitModal = React.lazy(() => import('./focus/FlowCockpitModal').then(m => ({ default: m.FlowCockpitModal })));
 const ResistanceBusterModal = React.lazy(() => import('./productivity/ResistanceBusterModal').then(m => ({ default: m.ResistanceBusterModal })));
-const DecisionDuelModal = React.lazy(() => import('./productivity/DecisionDuelModal').then(m => ({ default: m.DecisionDuelModal })));
 const EveningChronicleModal = React.lazy(() => import('./productivity/EveningChronicleModal').then(m => ({ default: m.EveningChronicleModal })));
 const BacklogDecayModal = React.lazy(() => import('./productivity/BacklogDecayModal').then(m => ({ default: m.BacklogDecayModal })));
 
@@ -57,7 +56,6 @@ export const TodayView = ({
   const [showFlowCockpit, setShowFlowCockpit] = useState(false);
   const [resistanceTask, setResistanceTask] = useState<Item | null>(null);
   const [showResistanceBuster, setShowResistanceBuster] = useState(false);
-  const [showDecisionDuel, setShowDecisionDuel] = useState(false);
   const [showEveningChronicle, setShowEveningChronicle] = useState(false);
   const [showDecayRadar, setShowDecayRadar] = useState(false);
   const [activeTab, setActiveTab] = useState<'today' | 'week' | 'overdue'>('today');
@@ -905,24 +903,6 @@ export const TodayView = ({
             onStartFocus={(t) => {
               setFlowTask(t);
               setShowFlowCockpit(true);
-            }}
-          />
-        </React.Suspense>
-      )}
-
-      {showDecisionDuel && (
-        <React.Suspense fallback={null}>
-          <DecisionDuelModal
-            tasks={activeTasks}
-            isOpen={showDecisionDuel}
-            onClose={() => setShowDecisionDuel(false)}
-            onStartFocus={(t) => {
-              setFlowTask(t);
-              setShowFlowCockpit(true);
-            }}
-            onBustResistance={(t) => {
-              setResistanceTask(t);
-              setShowResistanceBuster(true);
             }}
           />
         </React.Suspense>

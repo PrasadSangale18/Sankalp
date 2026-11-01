@@ -1,11 +1,11 @@
 import type { Item, PillarId } from '../types';
 
-export const selectDashboardTasks = (items: Item[], activePillar: PillarId, showPrivate: boolean): Item[] => {
+export const selectDashboardTasks = (items: Item[], activePillar: PillarId | 'all', showPrivate: boolean): Item[] => {
   return items.filter(t => 
     t.type === 'task' && 
     !t.deletedAt && 
     !t.isArchived &&
-    t.pillar === activePillar && 
+    (activePillar === 'all' || t.pillar === activePillar) && 
     (showPrivate || !t.isPrivate)
   );
 };

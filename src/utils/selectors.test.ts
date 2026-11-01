@@ -23,6 +23,10 @@ describe('Data Selectors Phase 5 (Condition 0.a)', () => {
     const privateDash = selectDashboardTasks(items as Item[], 'physical', true);
     expect(privateDash.length).toBe(2);
     expect(privateDash.map(i => i.id)).toEqual(['1', '2']);
+
+    const allDash = selectDashboardTasks(items as Item[], 'all', true);
+    expect(allDash.length).toBe(3);
+    expect(allDash.map(i => i.id)).toEqual(['1', '2', '3']);
   });
 
   it('Inbox hides private items unless showPrivate is true', () => {
