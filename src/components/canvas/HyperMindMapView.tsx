@@ -1675,6 +1675,44 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
     return () => window.removeEventListener('resize', handleResize);
   }, [fitMindMapToScreen]);
 
+  // Mouse wheel directly zooms in and out towards cursor without panning or scrolling
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || viewMode !== 'mindmap') return;
+
+    const handleWheelNative = (e: WheelEvent) => {
+      e.preventDefault();
+
+      const factor = e.deltaY < 0 ? 1.08 : 0.92;
+
+      setZoom(currentZoom => {
+        const nextZoom = Math.min(2.5, Math.max(0.25, Number((currentZoom * factor).toFixed(3))));
+        if (nextZoom === currentZoom) return currentZoom;
+
+        const rect = el.getBoundingClientRect();
+        const cx = e.clientX - rect.left;
+        const cy = e.clientY - rect.top;
+
+        setPan(prevPan => {
+          const scale = nextZoom / currentZoom;
+          const nextPanX = cx - (cx - prevPan.x) * scale;
+          const nextPanY = cy - (cy - prevPan.y) * scale;
+          return {
+            x: Math.round(nextPanX),
+            y: Math.round(nextPanY)
+          };
+        });
+
+        return nextZoom;
+      });
+    };
+
+    el.addEventListener('wheel', handleWheelNative, { passive: false });
+    return () => {
+      el.removeEventListener('wheel', handleWheelNative);
+    };
+  }, [viewMode]);
+
   // Convert MindMap to Markdown Outline
   const generateMarkdownOutline = (node: MindMapNodeData, indent = 0): string => {
     const spaces = '  '.repeat(indent);
@@ -2128,16 +2166,6 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
             onMouseDown={handleCanvasMouseDown}
             onMouseMove={handleCanvasMouseMove}
             onMouseUp={handleCanvasMouseUp}
-            onWheel={(e) => {
-              // Zoom on scroll
-              if (e.ctrlKey || e.metaKey) {
-                e.preventDefault();
-                const delta = e.deltaY > 0 ? -0.1 : 0.1;
-                setZoom(z => Math.max(0.4, Math.min(2.5, z + delta)));
-              } else {
-                setPan(p => ({ x: p.x - e.deltaX * 0.8, y: p.y - e.deltaY * 0.8 }));
-              }
-            }}
           >
             {/* Clean clear background canvas */}
 

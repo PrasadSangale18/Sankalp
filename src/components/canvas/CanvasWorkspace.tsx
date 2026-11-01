@@ -767,13 +767,11 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
     }));
   };
 
-  // Wheel Zoom
+  // Wheel Zoom (Directly zoom in/out on scroll)
   const handleWheel = (e: React.WheelEvent) => {
-    if (e.ctrlKey || e.metaKey) {
-      e.preventDefault();
-      const zoomDelta = e.deltaY * -0.0015;
-      setZoom(prev => Math.min(Math.max(prev + zoomDelta, 0.4), 2.2));
-    }
+    e.preventDefault();
+    const zoomDelta = e.deltaY * -0.0015;
+    setZoom(prev => Math.min(Math.max(prev + zoomDelta, 0.35), 2.5));
   };
 
   // Double-Click canvas to create note
