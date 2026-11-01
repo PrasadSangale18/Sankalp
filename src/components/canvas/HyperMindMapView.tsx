@@ -20,7 +20,6 @@ import {
   Database,
   ChevronRight,
   ChevronDown,
-  ChevronUp,
   MoreHorizontal,
   ListOrdered,
   Send,
@@ -1593,20 +1592,21 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
     }
 
     // Generous breathing room around outer node borders
-    minX -= 32;
-    maxX += 40;
-    minY -= 32;
-    maxY += 32;
+    minX -= 28;
+    maxX += 36;
+    minY -= 28;
+    maxY += 28;
 
     const treeWidth = Math.max(120, maxX - minX);
     const treeHeight = Math.max(100, maxY - minY);
 
-    // Viewport padding (respecting top bar & bottom floating dock)
-    const paddingX = Math.max(32, Math.min(64, viewportWidth * 0.05));
-    const paddingTop = 36;
-    const paddingBottom = 96; // clearance for bottom command dock
+    // Viewport padding (clean borders since toolbar is docked at the top)
+    const paddingLeft = Math.max(36, Math.min(60, viewportWidth * 0.04));
+    const paddingRight = Math.max(36, Math.min(60, viewportWidth * 0.04));
+    const paddingTop = 32;
+    const paddingBottom = 32;
 
-    const availableWidth = Math.max(150, viewportWidth - paddingX * 2);
+    const availableWidth = Math.max(150, viewportWidth - (paddingLeft + paddingRight));
     const availableHeight = Math.max(150, viewportHeight - (paddingTop + paddingBottom));
 
     const scaleX = availableWidth / treeWidth;
@@ -1619,8 +1619,16 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
     const renderedTreeWidth = treeWidth * newZoom;
     const renderedTreeHeight = treeHeight * newZoom;
 
-    const newPanX = (viewportWidth - renderedTreeWidth) / 2 - minX * newZoom;
-    const newPanY = paddingTop + (availableHeight - renderedTreeHeight) / 2 - minY * newZoom;
+    // LEFT-ANCHORED MIND MAP ALIGNMENT:
+    // Mind maps branch out from left to right.
+    // If the tree fits comfortably, anchor the root at paddingLeft so we don't leave a massive blank desert on the left of wide screens.
+    let newPanX = paddingLeft - minX * newZoom;
+    if (renderedTreeWidth > availableWidth) {
+      newPanX = (viewportWidth - renderedTreeWidth) / 2 - minX * newZoom;
+    }
+
+    // Vertically center the tree in the visible canvas
+    const newPanY = (viewportHeight - renderedTreeHeight) / 2 - minY * newZoom;
 
     setZoom(Number(newZoom.toFixed(3)));
     setPan({
@@ -1706,6 +1714,348 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
   return (
     <div className={`flex flex-col h-full w-full bg-[#F7F9F6] dark:bg-[#101510] text-[#202820] dark:text-[#F1F5EF] select-none overflow-hidden relative ${className}`}>
       
+      {/* DOCKED TOP MIND MAP COMMAND BAR (Clean integrated header, never floats over or slices canvas nodes) */}
+      <div className="h-11 border-b border-[#E1E8DF] dark:border-[#303B30] bg-white/95 dark:bg-[#181F19]/95 backdrop-blur-md px-3 sm:px-4 flex items-center justify-between shrink-0 z-30 gap-2 overflow-x-auto shadow-2xs">
+        {/* LEFT: View Mode & Drawer Controls & Shortcut Hint */}
+        <div className="flex items-center gap-2 shrink-0">
+          {/* Visual / Outline Switcher */}
+          <div className="flex items-center bg-[#EAF2E8] dark:bg-[#202A21] rounded-xl p-0.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => setViewMode('mindmap')}
+              className={`p-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+                viewMode === 'mindmap'
+                  ? 'bg-white dark:bg-[#101510] text-[#2E7D5B] dark:text-[#72C68B] shadow-xs'
+                  : 'text-[#667166] dark:text-slate-400 hover:text-[#202820] dark:hover:text-white'
+              }`}
+              title="Visual Mind Map Canvas"
+            >
+              <Share2 size={13} className="rotate-90" />
+              <span className="hidden sm:inline">Map</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('outline')}
+              className={`p-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+                viewMode === 'outline'
+                  ? 'bg-white dark:bg-[#101510] text-[#2E7D5B] dark:text-[#72C68B] shadow-xs'
+                  : 'text-[#667166] dark:text-slate-400 hover:text-[#202820] dark:hover:text-white'
+              }`}
+              title="Switch to Hierarchical Outline View"
+            >
+              <List size={13} />
+              <span className="hidden sm:inline">Outline</span>
+            </button>
+          </div>
+
+          <div className="w-px h-5 bg-[#E1E8DF] dark:bg-[#303B30] mx-0.5 shrink-0" />
+
+          {/* Nodes Drawer Toggle */}
+          <button
+            type="button"
+            onClick={() => setShowNodesDrawer(prev => !prev)}
+            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 ${
+              showNodesDrawer
+                ? 'bg-[#EAF2E8] dark:bg-[#202C20] text-[#2E7D5B] dark:text-[#72C68B]'
+                : 'text-[#667166] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.08]'
+            }`}
+            title="Toggle ThoughtFlow Nodes Drawer"
+          >
+            <ListOrdered size={13} />
+            <span className="hidden md:inline">Nodes</span>
+            <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-black/5 dark:bg-white/10 font-mono font-bold">
+              {layout.allNodes.length}
+            </span>
+          </button>
+
+          {/* Table View Toggle */}
+          <button
+            type="button"
+            onClick={() => setShowSplitTable(prev => !prev)}
+            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 ${
+              showSplitTable
+                ? 'bg-[#EAF2E8] dark:bg-[#202C20] text-[#2E7D5B] dark:text-[#72C68B]'
+                : 'text-[#667166] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.08]'
+            }`}
+            title="Toggle Database Table Split View"
+          >
+            <Columns size={13} />
+            <span className="hidden md:inline">Table</span>
+          </button>
+
+          {/* Keyboard Shortcuts Hint */}
+          <div className="hidden 2xl:flex items-center gap-2 px-2.5 py-1 rounded-xl bg-[#F7F9F6] dark:bg-[#202A21] border border-[#E1E8DF] dark:border-[#303B30] text-[10px] text-[#667166] dark:text-slate-400 font-mono select-none shrink-0 ml-1">
+            <span><strong className="text-[#202820] dark:text-white">Tab</strong> Child</span>
+            <span>•</span>
+            <span><strong className="text-[#202820] dark:text-white">Enter</strong> Sibling</span>
+            <span>•</span>
+            <span><strong className="text-[#202820] dark:text-white">Dbl-Click</strong> Edit</span>
+          </div>
+        </div>
+
+        {/* CENTER: Main Actions Dock */}
+        <div className="flex items-center gap-1.5 shrink-0">
+          {/* Templates Popover Dropdown */}
+          <div className="relative shrink-0">
+            <button
+              type="button"
+              onClick={() => setShowTemplateMenu(prev => !prev)}
+              className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold text-[#202820] dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-all cursor-pointer"
+              title="Mind Map Templates"
+            >
+              <BookOpen size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+              <span className="hidden sm:inline">Templates</span>
+              <ChevronDown size={11} className={`transition-transform ${showTemplateMenu ? 'rotate-180' : ''}`} />
+            </button>
+
+            {showTemplateMenu && (
+              <div 
+                onClick={(e) => e.stopPropagation()}
+                className="absolute top-full mt-1.5 left-0 w-64 rounded-2xl bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 duration-150"
+              >
+                <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-[#E1E8DF] dark:border-[#2A352A] px-2">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                    Mind Map Templates
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setShowTemplateMenu(false)}
+                    className="text-slate-400 hover:text-slate-700 dark:hover:text-white p-0.5 rounded cursor-pointer"
+                  >
+                    <X size={11} />
+                  </button>
+                </div>
+
+                {/* Sync Pillars Action */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    handleLoadFromLifeOS();
+                    setShowTemplateMenu(false);
+                  }}
+                  className="w-full flex items-center gap-2 px-2.5 py-2 mb-1.5 rounded-xl bg-[#EAF2E8] dark:bg-[#202A21] text-[#2E7D5B] dark:text-[#72C68B] text-xs font-bold hover:bg-[#DCE5D8] dark:hover:bg-[#253625] transition-colors cursor-pointer"
+                >
+                  <Sparkles size={13} />
+                  <span>Sync 5 Life Pillars</span>
+                </button>
+
+                {/* Templates List */}
+                <div className="max-h-56 overflow-y-auto space-y-0.5">
+                  {Object.entries(TEMPLATES).map(([key, t]) => (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => {
+                        setRootData(t.data);
+                        setSelectedNodeId(t.data.id);
+                        showToast(`Loaded ${t.name}`);
+                        setShowTemplateMenu(false);
+                      }}
+                      className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-white/[0.06] text-left text-xs font-medium text-slate-800 dark:text-slate-200 transition-colors cursor-pointer"
+                    >
+                      <span className="truncate">{t.name}</span>
+                      <ChevronRight size={11} className="text-slate-400 shrink-0" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* AI Generate Button */}
+          <button
+            type="button"
+            onClick={() => setShowAiModal(true)}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#2E7D5B] to-[#4CAF50] text-white text-xs font-bold shadow-sm shadow-[#2E7D5B]/25 hover:opacity-90 active:scale-95 transition-all cursor-pointer shrink-0"
+            title="AI Mind Map Generator"
+          >
+            <Sparkles size={12} className="animate-pulse" />
+            <span className="hidden md:inline">AI Generate</span>
+          </button>
+
+          {/* Anti-Procrastination Button */}
+          <button
+            type="button"
+            onClick={() => setShowProcrastinationLab(true)}
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-all cursor-pointer shrink-0"
+            title="Anti-Procrastination Science Lab"
+          >
+            <Flame size={12} className="text-emerald-500 fill-emerald-500/30" />
+            <span className="hidden xl:inline">Procrastination</span>
+          </button>
+
+          {/* Reasoning Lab Button */}
+          <button
+            type="button"
+            onClick={() => setShowReasoningLab(true)}
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold text-purple-700 dark:text-purple-300 hover:bg-purple-50 dark:hover:bg-purple-950/40 transition-all cursor-pointer shrink-0"
+            title="AI Reasoning Lab (Forward/Backward Chaining)"
+          >
+            <Brain size={12} className="text-purple-500" />
+            <span className="hidden xl:inline">Reasoning</span>
+          </button>
+
+          <div className="w-px h-5 bg-[#E1E8DF] dark:bg-[#303B30] mx-0.5 shrink-0" />
+
+          {/* Notion Push Dropdown */}
+          <div className="relative shrink-0">
+            <button
+              type="button"
+              onClick={() => setShowGlobalSendMenu(prev => !prev)}
+              className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold text-[#202820] dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-all cursor-pointer"
+              title="Send to Notion"
+            >
+              <Send size={12} />
+              <span className="hidden lg:inline">Notion</span>
+            </button>
+
+            {showGlobalSendMenu && (
+              <div 
+                onClick={(e) => e.stopPropagation()}
+                className="absolute top-full mt-1.5 left-0 w-64 rounded-2xl bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 duration-150"
+              >
+                <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-[#E1E8DF] dark:border-[#2A352A] px-1">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                    Push to Notion Database
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setShowGlobalSendMenu(false)}
+                    className="text-slate-400 hover:text-slate-700 dark:hover:text-white p-0.5 rounded cursor-pointer"
+                  >
+                    <X size={11} />
+                  </button>
+                </div>
+
+                <div className="space-y-1">
+                  {NOTION_DATABASE_TARGETS.map(target => (
+                    <button
+                      key={target.id}
+                      type="button"
+                      onClick={() => handlePushNodeToTargetDatabase(rootData, target)}
+                      className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-[#EAF2E8] dark:hover:bg-[#202A21] text-left transition-colors cursor-pointer group"
+                    >
+                      <span className="text-sm shrink-0">{target.icon}</span>
+                      <div className="flex-1 truncate">
+                        <div className="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-[#2E7D5B] dark:group-hover:text-[#72C68B] truncate">
+                          {target.name}
+                        </div>
+                        <div className="text-[10px] text-slate-400 capitalize">
+                          {target.pillar} • {target.type}
+                        </div>
+                      </div>
+                      <ChevronRight size={12} className="text-slate-400 group-hover:translate-x-0.5 transition-transform" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Import Button */}
+          <button
+            type="button"
+            onClick={() => setShowImportModal(true)}
+            className="p-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-colors cursor-pointer shrink-0"
+            title="Import Notion / Second Brain notes"
+          >
+            <Database size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+          </button>
+
+          {/* Side-Peek Toggle */}
+          <button
+            type="button"
+            onClick={() => setShowSidePeek(prev => !prev)}
+            className={`p-1.5 rounded-xl transition-all cursor-pointer shrink-0 ${
+              showSidePeek
+                ? 'bg-[#EAF2E8] dark:bg-[#202C20] text-[#2E7D5B] dark:text-[#72C68B]'
+                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.08]'
+            }`}
+            title="Toggle Notion Side-Peek note inspector"
+          >
+            {showSidePeek ? <PanelRightClose size={13} /> : <PanelRightOpen size={13} />}
+          </button>
+
+          {/* Share Button */}
+          <button
+            type="button"
+            onClick={() => setShowShareModal(true)}
+            className="p-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-colors cursor-pointer shrink-0"
+            title="Share & Collaborate"
+          >
+            <Share2 size={13} />
+          </button>
+
+          {/* Palette Themes */}
+          <div className="flex items-center gap-1 bg-[#EAF2E8] dark:bg-[#202A21] rounded-xl p-1 shrink-0">
+            {(Object.keys(COLOR_PALETTES) as ColorTheme[]).map(themeKey => (
+              <button
+                key={themeKey}
+                type="button"
+                onClick={() => setColorTheme(themeKey)}
+                className={`w-3.5 h-3.5 rounded-full transition-transform cursor-pointer ${
+                  colorTheme === themeKey ? 'scale-125 ring-2 ring-[#2E7D5B] dark:ring-[#72C68B]' : 'hover:scale-110 opacity-75'
+                }`}
+                style={{ backgroundColor: COLOR_PALETTES[themeKey].branches[0] }}
+                title={COLOR_PALETTES[themeKey].name}
+              />
+            ))}
+          </div>
+
+          {/* Copy Markdown Button */}
+          <button
+            type="button"
+            onClick={handleCopyMarkdown}
+            className="p-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-colors cursor-pointer shrink-0"
+            title="Copy as Markdown outline"
+          >
+            <Copy size={13} />
+          </button>
+
+          {/* Save Note Button */}
+          <button
+            type="button"
+            onClick={handleSaveToNotes}
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] text-white text-xs font-bold transition-all cursor-pointer shadow-xs shrink-0"
+            title="Save Mind Map to Notes & Knowledge"
+          >
+            <BookOpen size={12} />
+            <span className="hidden sm:inline">Save</span>
+          </button>
+        </div>
+
+        {/* RIGHT: Zoom & Fit Controls */}
+        <div className="flex items-center gap-1 shrink-0">
+          <button
+            type="button"
+            onClick={handleZoomIn}
+            className="p-1.5 rounded-xl text-[#202820] dark:text-white hover:bg-[#EAF2E8] dark:hover:bg-[#202A21] transition-colors cursor-pointer"
+            title="Zoom In"
+          >
+            <ZoomIn size={14} />
+          </button>
+          <button
+            type="button"
+            onClick={handleZoomOut}
+            className="p-1.5 rounded-xl text-[#202820] dark:text-white hover:bg-[#EAF2E8] dark:hover:bg-[#202A21] transition-colors cursor-pointer"
+            title="Zoom Out"
+          >
+            <ZoomOut size={14} />
+          </button>
+          <div className="px-1.5 py-0.5 text-xs font-mono font-bold text-[#667166] dark:text-slate-400">
+            {Math.round(zoom * 100)}%
+          </div>
+          <button
+            type="button"
+            onClick={handleFitView}
+            className="p-1.5 rounded-xl text-[#202820] dark:text-white hover:bg-[#EAF2E8] dark:hover:bg-[#202A21] transition-colors cursor-pointer"
+            title="Fit to Center"
+          >
+            <Maximize2 size={14} />
+          </button>
+        </div>
+      </div>
+
       {/* MAIN WORKSPACE AREA (SPLIT SCREEN FOR NOTION SIDE-PEEK & DATABASE TABLE) */}
       <div className="flex-1 relative overflow-hidden flex">
         
@@ -1789,15 +2139,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
               }
             }}
           >
-            {/* Subtle Nature Grid Background */}
-            <div 
-              className="absolute inset-0 pointer-events-none opacity-[0.35] dark:opacity-[0.18]"
-              style={{
-                backgroundImage: `radial-gradient(var(--text-tertiary) 1px, transparent 1px)`,
-                backgroundSize: '24px 24px',
-                backgroundPosition: `${pan.x}px ${pan.y}px`
-              }}
-            />
+            {/* Clean clear background canvas */}
 
             {/* Transform Canvas Layer */}
             <div
@@ -2277,339 +2619,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
               )}
             </div>
 
-            {/* FLOATING BOTTOM WORKSPACE BAR */}
-            <div className="absolute bottom-4 left-4 right-4 z-20 flex items-center justify-between pointer-events-none gap-3">
-              {/* LEFT: Keyboard Shortcuts Hint */}
-              <div className="flex items-center gap-2 pointer-events-auto">
-                <div className="hidden lg:flex items-center gap-2.5 px-3 py-1.5 rounded-2xl bg-white/95 dark:bg-[#181F19]/95 border border-[#E1E8DF] dark:border-[#303B30] shadow-lg backdrop-blur-md text-[11px] text-[#667166] dark:text-slate-400 font-mono select-none">
-                  <span><strong className="text-[#202820] dark:text-white">Tab</strong> = Child</span>
-                  <span>•</span>
-                  <span><strong className="text-[#202820] dark:text-white">Enter</strong> = Sibling</span>
-                  <span>•</span>
-                  <span><strong className="text-[#202820] dark:text-white">Dbl-Click</strong> = Edit</span>
-                </div>
-              </div>
-
-              {/* CENTER: Floating Mind Map Command Dock */}
-              <div className="flex items-center gap-1.5 p-1.5 rounded-2xl bg-white/95 dark:bg-[#181F19]/95 border border-[#E1E8DF] dark:border-[#303B30] shadow-xl backdrop-blur-md pointer-events-auto max-w-full overflow-x-auto">
-                {/* Visual / Outline Switcher */}
-                <div className="flex items-center bg-[#EAF2E8] dark:bg-[#202A21] rounded-xl p-0.5 shrink-0">
-                  <div
-                    className="p-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 bg-white dark:bg-[#101510] text-[#2E7D5B] dark:text-[#72C68B] shadow-xs select-none"
-                    title="Visual Mind Map Canvas"
-                  >
-                    <Share2 size={13} className="rotate-90" />
-                    <span className="hidden sm:inline">Map</span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setViewMode('outline')}
-                    className="p-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 text-[#667166] dark:text-slate-400 hover:text-[#202820] dark:hover:text-white"
-                    title="Switch to Hierarchical Outline View"
-                  >
-                    <List size={13} />
-                    <span className="hidden sm:inline">Outline</span>
-                  </button>
-                </div>
-
-                <div className="w-px h-5 bg-[#E1E8DF] dark:bg-[#303B30] mx-0.5 shrink-0" />
-
-                {/* Nodes Drawer Toggle */}
-                <button
-                  type="button"
-                  onClick={() => setShowNodesDrawer(prev => !prev)}
-                  className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 ${
-                    showNodesDrawer
-                      ? 'bg-[#EAF2E8] dark:bg-[#202C20] text-[#2E7D5B] dark:text-[#72C68B]'
-                      : 'text-[#667166] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.08]'
-                  }`}
-                  title="Toggle ThoughtFlow Nodes Drawer"
-                >
-                  <ListOrdered size={13} />
-                  <span className="hidden md:inline">Nodes</span>
-                  <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-black/5 dark:bg-white/10 font-mono font-bold">
-                    {layout.allNodes.length}
-                  </span>
-                </button>
-
-                {/* Table View Toggle */}
-                <button
-                  type="button"
-                  onClick={() => setShowSplitTable(prev => !prev)}
-                  className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 ${
-                    showSplitTable
-                      ? 'bg-[#EAF2E8] dark:bg-[#202C20] text-[#2E7D5B] dark:text-[#72C68B]'
-                      : 'text-[#667166] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.08]'
-                  }`}
-                  title="Toggle Database Table Split View"
-                >
-                  <Columns size={13} />
-                  <span className="hidden md:inline">Table</span>
-                </button>
-
-                <div className="w-px h-5 bg-[#E1E8DF] dark:bg-[#303B30] mx-0.5 shrink-0" />
-
-                {/* Templates Popover Dropdown */}
-                <div className="relative shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => setShowTemplateMenu(prev => !prev)}
-                    className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold text-[#202820] dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-all cursor-pointer"
-                    title="Mind Map Templates"
-                  >
-                    <BookOpen size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
-                    <span className="hidden sm:inline">Templates</span>
-                    <ChevronUp size={11} className={`transition-transform ${showTemplateMenu ? 'rotate-180' : ''}`} />
-                  </button>
-
-                  {showTemplateMenu && (
-                    <div 
-                      onClick={(e) => e.stopPropagation()}
-                      className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 w-64 rounded-2xl bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 duration-150"
-                    >
-                      <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-[#E1E8DF] dark:border-[#2A352A] px-2">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                          Mind Map Templates
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => setShowTemplateMenu(false)}
-                          className="text-slate-400 hover:text-slate-700 dark:hover:text-white p-0.5 rounded cursor-pointer"
-                        >
-                          <X size={11} />
-                        </button>
-                      </div>
-
-                      {/* Sync Pillars Action */}
-                      <button
-                        type="button"
-                        onClick={() => {
-                          handleLoadFromLifeOS();
-                          setShowTemplateMenu(false);
-                        }}
-                        className="w-full flex items-center gap-2 px-2.5 py-2 mb-1.5 rounded-xl bg-[#EAF2E8] dark:bg-[#202A21] text-[#2E7D5B] dark:text-[#72C68B] text-xs font-bold hover:bg-[#DCE5D8] dark:hover:bg-[#253625] transition-colors cursor-pointer"
-                      >
-                        <Sparkles size={13} />
-                        <span>Sync 5 Life Pillars</span>
-                      </button>
-
-                      {/* Templates List */}
-                      <div className="max-h-56 overflow-y-auto space-y-0.5">
-                        {Object.entries(TEMPLATES).map(([key, t]) => (
-                          <button
-                            key={key}
-                            type="button"
-                            onClick={() => {
-                              setRootData(t.data);
-                              setSelectedNodeId(t.data.id);
-                              showToast(`Loaded ${t.name}`);
-                              setShowTemplateMenu(false);
-                            }}
-                            className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-white/[0.06] text-left text-xs font-medium text-slate-800 dark:text-slate-200 transition-colors cursor-pointer"
-                          >
-                            <span className="truncate">{t.name}</span>
-                            <ChevronRight size={11} className="text-slate-400 shrink-0" />
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                {/* AI Generate Button */}
-                <button
-                  type="button"
-                  onClick={() => setShowAiModal(true)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#2E7D5B] to-[#4CAF50] text-white text-xs font-bold shadow-sm shadow-[#2E7D5B]/25 hover:opacity-90 active:scale-95 transition-all cursor-pointer shrink-0"
-                  title="AI Mind Map Generator"
-                >
-                  <Sparkles size={12} className="animate-pulse" />
-                  <span className="hidden md:inline">AI Generate</span>
-                </button>
-
-                {/* Anti-Procrastination Button */}
-                <button
-                  type="button"
-                  onClick={() => setShowProcrastinationLab(true)}
-                  className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-all cursor-pointer shrink-0"
-                  title="Anti-Procrastination Science Lab"
-                >
-                  <Flame size={12} className="text-emerald-500 fill-emerald-500/30" />
-                  <span className="hidden xl:inline">Procrastination</span>
-                </button>
-
-                {/* Reasoning Lab Button */}
-                <button
-                  type="button"
-                  onClick={() => setShowReasoningLab(true)}
-                  className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold text-purple-700 dark:text-purple-300 hover:bg-purple-50 dark:hover:bg-purple-950/40 transition-all cursor-pointer shrink-0"
-                  title="AI Reasoning Lab (Forward/Backward Chaining)"
-                >
-                  <Brain size={12} className="text-purple-500" />
-                  <span className="hidden xl:inline">Reasoning</span>
-                </button>
-
-                <div className="w-px h-5 bg-[#E1E8DF] dark:bg-[#303B30] mx-0.5 shrink-0" />
-
-                {/* Notion Push Dropdown */}
-                <div className="relative shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => setShowGlobalSendMenu(prev => !prev)}
-                    className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold text-[#202820] dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-all cursor-pointer"
-                    title="Send to Notion"
-                  >
-                    <Send size={12} />
-                    <span className="hidden lg:inline">Notion</span>
-                  </button>
-
-                  {showGlobalSendMenu && (
-                    <div 
-                      onClick={(e) => e.stopPropagation()}
-                      className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 w-64 rounded-2xl bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 duration-150"
-                    >
-                      <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-[#E1E8DF] dark:border-[#2A352A] px-1">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                          Push to Notion Database
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => setShowGlobalSendMenu(false)}
-                          className="text-slate-400 hover:text-slate-700 dark:hover:text-white p-0.5 rounded cursor-pointer"
-                        >
-                          <X size={11} />
-                        </button>
-                      </div>
-
-                      <div className="space-y-1">
-                        {NOTION_DATABASE_TARGETS.map(target => (
-                          <button
-                            key={target.id}
-                            type="button"
-                            onClick={() => handlePushNodeToTargetDatabase(rootData, target)}
-                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-[#EAF2E8] dark:hover:bg-[#202A21] text-left transition-colors cursor-pointer group"
-                          >
-                            <span className="text-sm shrink-0">{target.icon}</span>
-                            <div className="flex-1 truncate">
-                              <div className="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-[#2E7D5B] dark:group-hover:text-[#72C68B] truncate">
-                                {target.name}
-                              </div>
-                              <div className="text-[10px] text-slate-400 capitalize">
-                                {target.pillar} • {target.type}
-                              </div>
-                            </div>
-                            <ChevronRight size={12} className="text-slate-400 group-hover:translate-x-0.5 transition-transform" />
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                {/* Import Button */}
-                <button
-                  type="button"
-                  onClick={() => setShowImportModal(true)}
-                  className="p-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-colors cursor-pointer shrink-0"
-                  title="Import Notion / Second Brain notes"
-                >
-                  <Database size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
-                </button>
-
-                {/* Side-Peek Toggle */}
-                <button
-                  type="button"
-                  onClick={() => setShowSidePeek(prev => !prev)}
-                  className={`p-1.5 rounded-xl transition-all cursor-pointer shrink-0 ${
-                    showSidePeek
-                      ? 'bg-[#EAF2E8] dark:bg-[#202C20] text-[#2E7D5B] dark:text-[#72C68B]'
-                      : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.08]'
-                  }`}
-                  title="Toggle Notion Side-Peek note inspector"
-                >
-                  {showSidePeek ? <PanelRightClose size={13} /> : <PanelRightOpen size={13} />}
-                </button>
-
-                {/* Share Button */}
-                <button
-                  type="button"
-                  onClick={() => setShowShareModal(true)}
-                  className="p-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-colors cursor-pointer shrink-0"
-                  title="Share & Collaborate"
-                >
-                  <Share2 size={13} />
-                </button>
-
-                {/* Palette Themes */}
-                <div className="flex items-center gap-1 bg-[#EAF2E8] dark:bg-[#202A21] rounded-xl p-1 shrink-0">
-                  {(Object.keys(COLOR_PALETTES) as ColorTheme[]).map(themeKey => (
-                    <button
-                      key={themeKey}
-                      type="button"
-                      onClick={() => setColorTheme(themeKey)}
-                      className={`w-4 h-4 rounded-full transition-transform cursor-pointer ${
-                        colorTheme === themeKey ? 'scale-125 ring-2 ring-[#2E7D5B] dark:ring-[#72C68B]' : 'hover:scale-110 opacity-75'
-                      }`}
-                      style={{ backgroundColor: COLOR_PALETTES[themeKey].branches[0] }}
-                      title={COLOR_PALETTES[themeKey].name}
-                    />
-                  ))}
-                </div>
-
-                {/* Copy Markdown Button */}
-                <button
-                  type="button"
-                  onClick={handleCopyMarkdown}
-                  className="p-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-colors cursor-pointer shrink-0"
-                  title="Copy as Markdown outline"
-                >
-                  <Copy size={13} />
-                </button>
-
-                {/* Save Note Button */}
-                <button
-                  type="button"
-                  onClick={handleSaveToNotes}
-                  className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] text-white text-xs font-bold transition-all cursor-pointer shadow-xs shrink-0"
-                  title="Save Mind Map to Notes & Knowledge"
-                >
-                  <BookOpen size={12} />
-                  <span className="hidden sm:inline">Save</span>
-                </button>
-              </div>
-
-              {/* RIGHT: Floating Zoom Controls */}
-              <div className="flex items-center gap-1.5 p-1.5 rounded-2xl bg-white/95 dark:bg-[#181F19]/95 border border-[#E1E8DF] dark:border-[#303B30] shadow-lg backdrop-blur-md pointer-events-auto">
-                <button
-                  type="button"
-                  onClick={handleZoomIn}
-                  className="p-2 rounded-xl text-[#202820] dark:text-white hover:bg-[#EAF2E8] dark:hover:bg-[#202A21] transition-colors cursor-pointer"
-                  title="Zoom In"
-                >
-                  <ZoomIn size={15} />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleZoomOut}
-                  className="p-2 rounded-xl text-[#202820] dark:text-white hover:bg-[#EAF2E8] dark:hover:bg-[#202A21] transition-colors cursor-pointer"
-                  title="Zoom Out"
-                >
-                  <ZoomOut size={15} />
-                </button>
-                <div className="px-2 py-0.5 text-xs font-mono font-bold text-[#667166] dark:text-slate-400">
-                  {Math.round(zoom * 100)}%
-                </div>
-                <button
-                  type="button"
-                  onClick={handleFitView}
-                  className="p-2 rounded-xl text-[#202820] dark:text-white hover:bg-[#EAF2E8] dark:hover:bg-[#202A21] transition-colors cursor-pointer"
-                  title="Fit to Center"
-                >
-                  <Maximize2 size={15} />
-                </button>
-              </div>
             </div>
-          </div>
         )}
 
         {/* VIEW B: HIERARCHICAL OUTLINE VIEW (NOTION TOGGLES OR SIMPLE LIST - METHOD 1) */}
