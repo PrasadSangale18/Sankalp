@@ -23,9 +23,13 @@ import {
   Compass,
   Grid,
   Calendar,
-  Share2
+  Share2,
+  Flame,
+  Brain
 } from 'lucide-react';
 import { useStore } from '../store';
+import { ProcrastinationLabModal } from './canvas/ProcrastinationLabModal';
+import { AIReasoningLabModal } from './canvas/AIReasoningLabModal';
 
 export interface ResearchArticle {
   id: string;
@@ -874,9 +878,19 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
   onOpenCopilot
 }) => {
   const items = useStore(state => state.items);
+  const addItem = useStore(state => state.addItem);
 
-  // Active architecture tab: 'overview' | 'task-roadmap' | 'problems' | 'articles' | 'layers' | 'data-flow' | 'telemetry'
-  const [activeTab, setActiveTab] = useState<'overview' | 'task-roadmap' | 'problems' | 'articles' | 'layers' | 'data-flow' | 'telemetry'>('task-roadmap');
+  // Active architecture tab: 'overview' | 'task-roadmap' | 'procrastination-lab' | 'reasoning-lab' | 'problems' | 'articles' | 'layers' | 'data-flow' | 'telemetry'
+  const [activeTab, setActiveTab] = useState<'overview' | 'task-roadmap' | 'procrastination-lab' | 'reasoning-lab' | 'problems' | 'articles' | 'layers' | 'data-flow' | 'telemetry'>('task-roadmap');
+
+  const [showProcrastinationLab, setShowProcrastinationLab] = useState(false);
+  const [showReasoningLab, setShowReasoningLab] = useState(false);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => setToastMessage(null), 3000);
+  };
 
   // Search & Filter state for A-Z Research Articles
   const [articleSearch, setArticleSearch] = useState('');
@@ -1237,6 +1251,28 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             >
               <Sparkles size={14} />
               <span>Ask Sankalp Copilot</span>
+            </button>
+
+            {/* Anti-Procrastination Science Lab Action */}
+            <button
+              type="button"
+              onClick={() => setShowProcrastinationLab(true)}
+              className="px-3.5 py-2.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer border border-emerald-500/25 shadow-xs"
+              title="Launch Anti-Procrastination Science Lab"
+            >
+              <Flame size={14} className="text-emerald-500 fill-emerald-500/30" />
+              <span>Anti-Procrastination Lab</span>
+            </button>
+
+            {/* AI Cognitive Reasoning Lab Action */}
+            <button
+              type="button"
+              onClick={() => setShowReasoningLab(true)}
+              className="px-3.5 py-2.5 rounded-xl bg-purple-500/10 hover:bg-purple-500/20 text-purple-700 dark:text-purple-300 font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer border border-purple-500/25 shadow-xs"
+              title="Launch AI Cognitive Reasoning Lab"
+            >
+              <Brain size={14} className="text-purple-500" />
+              <span>AI Reasoning Lab</span>
             </button>
 
             {onNavigateSection && (
@@ -1905,6 +1941,260 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           </div>
         </div>
       )}
+
+      {/* =========================================================================
+          TAB: ANTI-PROCRASTINATION SCIENCE ENGINE
+         ========================================================================= */}
+      {activeTab === 'procrastination-lab' && (
+        <div className="space-y-6 animate-in fade-in">
+          {/* Hero Banner */}
+          <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-2xl">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-[10px] font-mono font-bold uppercase tracking-wider">
+                  Neuroscience & Behavioral Architecture
+                </span>
+                <span className="text-slate-400 text-xs font-mono">Pillar: Mental (Cognitive Mastery)</span>
+              </div>
+              <h2 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2.5">
+                <Flame className="w-6 h-6 text-emerald-500 fill-emerald-500/30" />
+                Anti-Procrastination Science Engine
+              </h2>
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                Procrastination is an emotional avoidance coping mechanism—not a time management flaw. 
+                Sankalp deconstructs the neurobiological conflict between the limbic amygdala and executive prefrontal cortex, 
+                collapsing starting resistance into sub-2-minute micro-starters.
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row md:flex-col gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setShowProcrastinationLab(true)}
+                className="px-5 py-3 rounded-2xl bg-gradient-to-r from-[#2E7D5B] to-[#39845A] hover:opacity-90 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-[#2E7D5B]/25 active:scale-95"
+              >
+                <Flame size={15} />
+                <span>Launch Interactive Science Lab</span>
+              </button>
+              {onNavigateSection && (
+                <button
+                  type="button"
+                  onClick={() => onNavigateSection('focus')}
+                  className="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                >
+                  <Clock size={14} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+                  <span>Start Flow Cockpit</span>
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Neurobiology Dual-Brain Conflict */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="p-5 rounded-3xl bg-rose-500/[0.04] border border-rose-500/20 space-y-3">
+              <div className="flex items-center gap-2 text-rose-600 dark:text-rose-400 font-bold text-sm">
+                <AlertTriangle size={16} />
+                <h3>The Threat Detection System (Amygdala)</h3>
+              </div>
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                When faced with ambiguous, high-stakes, or tedious tasks, the amygdala registers emotional threat (fear of failure, boredom, perfectionist dread). It triggers immediate avoidance behavior to seek instant dopamine relief.
+              </p>
+              <div className="pt-2 text-[11px] font-mono text-rose-500 flex items-center gap-1.5">
+                <span>Result:</span> Short-term comfort at the cost of compounding future anxiety.
+              </div>
+            </div>
+
+            <div className="p-5 rounded-3xl bg-emerald-500/[0.04] border border-emerald-500/20 space-y-3">
+              <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold text-sm">
+                <ShieldCheck size={16} />
+                <h3>The Executive Planner (Prefrontal Cortex)</h3>
+              </div>
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                The PFC handles long-term planning, career OKRs, and complex synthesis. It has high energy demands and easily fatigues under stress. Sankalp preserves PFC reserves through deterministic task routing.
+              </p>
+              <div className="pt-2 text-[11px] font-mono text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                <span>Solution:</span> Lower activation energy below amygdala threat threshold (&lt; 2 mins).
+              </div>
+            </div>
+          </div>
+
+          {/* 4 Archetypes of Procrastination */}
+          <div className="p-6 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-sm space-y-4">
+            <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>The 4 Behavioral Archetypes & Algorithmic Antidotes</span>
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {[
+                {
+                  title: 'The Perfectionist',
+                  trigger: 'Fear of flaw or negative evaluation',
+                  antidote: 'MVP Standard (Pruning) & 25m Cap',
+                  color: 'text-amber-500',
+                  bg: 'bg-amber-500/10'
+                },
+                {
+                  title: 'The Avoider',
+                  trigger: 'Anxiety, discomfort, or imposter syndrome',
+                  antidote: 'Emotional Labeling & Self-Compassion',
+                  color: 'text-rose-500',
+                  bg: 'bg-rose-500/10'
+                },
+                {
+                  title: 'The Thrill-Seeker',
+                  trigger: 'Dependent on last-minute cortisol rush',
+                  antidote: 'Artificial 15m Micro-Sprints & Duo Focus',
+                  color: 'text-purple-500',
+                  bg: 'bg-purple-500/10'
+                },
+                {
+                  title: 'The Overwhelmed',
+                  trigger: 'Project scale exceeds working memory capacity',
+                  antidote: 'AI Subtask Decomposition (≤ 3 steps)',
+                  color: 'text-sky-500',
+                  bg: 'bg-sky-500/10'
+                }
+              ].map(arch => (
+                <div key={arch.title} className="p-4 rounded-2xl bg-slate-50 dark:bg-[#121613] border border-slate-200 dark:border-[#303B30] space-y-2">
+                  <div className={"text-xs font-bold " + arch.color}>{arch.title}</div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                    <span className="font-semibold text-slate-700 dark:text-slate-300">Root:</span> {arch.trigger}
+                  </div>
+                  <div className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
+                    <span className="font-semibold">Sankalp Fix:</span> {arch.antidote}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* =========================================================================
+          TAB: AI COGNITIVE REASONING & CHAINING ENGINE (UNIT 2)
+         ========================================================================= */}
+      {activeTab === 'reasoning-lab' && (
+        <div className="space-y-6 animate-in fade-in">
+          {/* Hero Banner */}
+          <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-2xl">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 text-[10px] font-mono font-bold uppercase tracking-wider">
+                  Knowledge Representation & Expert Systems
+                </span>
+                <span className="text-slate-400 text-xs font-mono">Unit 2 Cognitive Architecture</span>
+              </div>
+              <h2 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2.5">
+                <Brain className="w-6 h-6 text-purple-500" />
+                AI Cognitive Reasoning & Chaining Engine
+              </h2>
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                Explore hierarchical knowledge representation, rule-based expert systems (CLIPS/Drools/Prolog), 
+                and the dual operational engines of artificial intelligence: Forward Chaining (data-driven bottom-up synthesis) 
+                and Backward Chaining (goal-driven hypothesis verification).
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row md:flex-col gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setShowReasoningLab(true)}
+                className="px-5 py-3 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:opacity-90 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-purple-500/25 active:scale-95"
+              >
+                <Brain size={15} />
+                <span>Launch Interactive Reasoning Lab</span>
+              </button>
+              {onNavigateSection && (
+                <button
+                  type="button"
+                  onClick={() => onNavigateSection('mindmap')}
+                  className="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                >
+                  <Workflow size={14} className="text-purple-500" />
+                  <span>Inspect Reasoning Graph</span>
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Forward vs Backward Chaining Comparison */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {/* Forward Chaining */}
+            <div className="p-5 rounded-3xl bg-slate-50 dark:bg-[#121613] border border-slate-200 dark:border-[#303B30] space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
+                  Data-Driven Inference
+                </span>
+                <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 font-bold">
+                  Bottom-Up
+                </span>
+              </div>
+              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <span>Forward Chaining (Antecedent &rarr; Consequent)</span>
+              </h3>
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                Starts with known atomic facts currently residing in working memory. Continuously tests rule IF-conditions (antecedents), fires matching actions (THEN clauses), and injects new deduced conclusions until a goal or stable fixed point is attained.
+              </p>
+              <div className="p-3 rounded-xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-white/[0.06] text-[11px] font-mono space-y-1">
+                <div className="text-slate-400">Example Rule Execution:</div>
+                <div className="text-emerald-600 dark:text-emerald-400 font-semibold">IF: Task has deadline &lt; 24h AND isPriority</div>
+                <div className="text-slate-700 dark:text-slate-200">THEN: Route to Eisenhower Quadrant 1 (DO FIRST)</div>
+              </div>
+            </div>
+
+            {/* Backward Chaining */}
+            <div className="p-5 rounded-3xl bg-slate-50 dark:bg-[#121613] border border-slate-200 dark:border-[#303B30] space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-mono font-bold text-purple-600 dark:text-purple-400 uppercase tracking-wider">
+                  Goal-Driven Hypothesis
+                </span>
+                <span className="text-[10px] px-2 py-0.5 rounded bg-purple-500/10 text-purple-600 font-bold">
+                  Top-Down
+                </span>
+              </div>
+              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <span>Backward Chaining (Goal &rarr; Ground Facts)</span>
+              </h3>
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                Begins with a hypothesized goal or conclusion. Searches backward for production rules that would support this conclusion, recursively generating sub-goals until ground facts in the knowledge base confirm or refute the hypothesis.
+              </p>
+              <div className="p-3 rounded-xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-white/[0.06] text-[11px] font-mono space-y-1">
+                <div className="text-slate-400">Clinical Diagnosis Example:</div>
+                <div className="text-purple-600 dark:text-purple-400 font-semibold">Goal: "Does patient have Influenza?"</div>
+                <div className="text-slate-700 dark:text-slate-200">Sub-goals: Verify [Fever &gt;= 38.5C] &amp; [Acute Cough]</div>
+              </div>
+            </div>
+          </div>
+
+          {/* 4 Hierarchical Layers */}
+          <div className="p-6 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-sm space-y-4">
+            <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+              Hierarchical Abstraction in AI &amp; Cognition
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+              <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#121613] border border-slate-200 dark:border-[#303B30] space-y-1.5">
+                <span className="text-[10px] font-mono font-bold text-slate-400 uppercase">Layer 01</span>
+                <div className="font-bold text-slate-900 dark:text-white">Percepts &amp; Raw Signals</div>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">Base telemetry, unparsed user input, and sensor signals.</p>
+              </div>
+              <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#121613] border border-slate-200 dark:border-[#303B30] space-y-1.5">
+                <span className="text-[10px] font-mono font-bold text-indigo-500 uppercase">Layer 02</span>
+                <div className="font-bold text-slate-900 dark:text-white">Atomic Entities &amp; Facts</div>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">Working memory items, tagged domains, and quantified states.</p>
+              </div>
+              <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#121613] border border-slate-200 dark:border-[#303B30] space-y-1.5">
+                <span className="text-[10px] font-mono font-bold text-purple-500 uppercase">Layer 03</span>
+                <div className="font-bold text-slate-900 dark:text-white">Production Rules</div>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">IF-THEN decision logic, conflict resolution, and priority lattices.</p>
+              </div>
+              <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#121613] border border-slate-200 dark:border-[#303B30] space-y-1.5">
+                <span className="text-[10px] font-mono font-bold text-emerald-500 uppercase">Layer 04</span>
+                <div className="font-bold text-slate-900 dark:text-white">Abstract Models</div>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400">Generalizable problem-solving schemas, mental models, and wisdom.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
       {activeTab === 'problems' && (
         <div className="space-y-4">
           {problemsSolved.map((item) => (
@@ -2398,6 +2688,63 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             </div>
           </div>
         </div>
+      )}
+
+      {/* Toast Notification */}
+      {toastMessage && (
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#181F19] text-[#72C68B] border border-[#303B30] shadow-2xl text-xs font-semibold animate-in fade-in">
+          <CheckCircle2 size={15} />
+          <span>{toastMessage}</span>
+        </div>
+      )}
+
+      {/* Procrastination Lab Modal */}
+      {showProcrastinationLab && (
+        <ProcrastinationLabModal
+          isOpen={showProcrastinationLab}
+          onClose={() => setShowProcrastinationLab(false)}
+          onLoadAsMindMap={() => {
+            setShowProcrastinationLab(false);
+            onNavigateSection?.('mindmap');
+          }}
+          onSaveToNotes={async (title, noteContent) => {
+            await addItem({
+              title,
+              body: noteContent,
+              type: 'note',
+              pillar: 'mental',
+              tags: ['procrastination', 'psychology', 'system-architecture']
+            });
+            showToast("Saved " + title + " to your Notes! 📝");
+          }}
+          onStartFocus={(taskTitle) => {
+            setShowProcrastinationLab(false);
+            onNavigateSection?.('focus');
+            showToast("Focus initiated on " + taskTitle + "! 🚀");
+          }}
+        />
+      )}
+
+      {/* AI Reasoning Lab Modal */}
+      {showReasoningLab && (
+        <AIReasoningLabModal
+          isOpen={showReasoningLab}
+          onClose={() => setShowReasoningLab(false)}
+          onLoadAsMindMap={() => {
+            setShowReasoningLab(false);
+            onNavigateSection?.('mindmap');
+          }}
+          onSaveToNotes={async (title, noteContent) => {
+            await addItem({
+              title,
+              body: noteContent,
+              type: 'note',
+              pillar: 'mental',
+              tags: ['ai-reasoning', 'inference-engine', 'system-architecture']
+            });
+            showToast("Saved " + title + " to your Notes! 📝");
+          }}
+        />
       )}
 
     </div>

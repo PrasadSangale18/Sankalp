@@ -22,7 +22,6 @@ import {
   ChevronDown,
   MoreHorizontal,
   ListOrdered,
-  Send,
   Columns,
   Search,
   ArrowLeft,
@@ -408,14 +407,13 @@ const TEMPLATES: Record<string, { name: string; description: string; data: MindM
       ]
     }
   },
-  'notion-workspace': {
-    name: 'Notion Workspace (Mindmap.so)',
-    description: 'Star-diagram mapping Notion pages and databases into a unified whiteboard',
+  'second-brain-workspace': {
+    name: 'Life OS & Second Brain Hub',
+    description: 'Star-diagram mapping personal and team databases into a unified visual map',
     data: {
       id: 'root-notion-ws',
-      text: 'Notion Workspace',
-      icon: 'notion',
-      notes: '# Notion Workspace Overview\n\nCentral hub connecting all personal and team databases in one visual map.',
+      text: 'Second Brain Hub',
+      notes: '# Second Brain & Knowledge Hub\n\nCentral hub connecting personal and team knowledge in one visual map.',
       children: [
         {
           id: 'b-creative',
@@ -932,9 +930,6 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
   const [showSplitTable, setShowSplitTable] = useState<boolean>(false);
   const [showTemplateMenu, setShowTemplateMenu] = useState<boolean>(false);
 
-  // ThoughtFlow Top Header Global Send to Notion Menu
-  const [showGlobalSendMenu, setShowGlobalSendMenu] = useState<boolean>(false);
-
   // ThoughtFlow Node Context Dropdown Popover (Image 4)
   const [nodeContextMenuId, setNodeContextMenuId] = useState<string | null>(null);
 
@@ -1215,7 +1210,6 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
       id: `branch-${pillar}`,
       text: categoryNames[pillar] || `${pillar.toUpperCase()} Hub`,
       icon: 'notion',
-      arrowLabel: categoryNames[pillar]?.split(' ')[0] || 'Sync',
       notes: `## ${categoryNames[pillar] || pillar} Collection\nContains ${itms.length} synced pages from your Second Brain database.`,
       children: itms.slice(0, 5).map(it => ({
         id: `node-${it.id}`,
@@ -1487,7 +1481,6 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
     await pushRecursive(targetNode);
     setRootData(prev => updateNodeRecursively(prev, targetNode.id, markTreeWithNotion));
     setNodeContextMenuId(null);
-    setShowGlobalSendMenu(false);
     showToast(`Sent "${targetNode.text}" and ${count - 1} sub-items to ${target.name}! 🚀`);
   }, [addItem, updateItem, updateNodeRecursively]);
 
@@ -1541,7 +1534,6 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
   // Pan Canvas Handlers
   const handleCanvasMouseDown = (e: React.MouseEvent) => {
     setShowTemplateMenu(false);
-    setShowGlobalSendMenu(false);
     // Only pan if clicking canvas background
     if ((e.target as HTMLElement).closest('.mindmap-interactive-node')) return;
     setIsPanning(true);
@@ -1933,69 +1925,14 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
             <span className="hidden xl:inline">Reasoning</span>
           </button>
 
-          <div className="w-px h-5 bg-[#E1E8DF] dark:bg-[#303B30] mx-0.5 shrink-0" />
 
-          {/* Notion Push Dropdown */}
-          <div className="relative shrink-0">
-            <button
-              type="button"
-              onClick={() => setShowGlobalSendMenu(prev => !prev)}
-              className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold text-[#202820] dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-all cursor-pointer"
-              title="Send to Notion"
-            >
-              <Send size={12} />
-              <span className="hidden lg:inline">Notion</span>
-            </button>
-
-            {showGlobalSendMenu && (
-              <div 
-                onClick={(e) => e.stopPropagation()}
-                className="absolute top-full mt-1.5 left-0 w-64 rounded-2xl bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 duration-150"
-              >
-                <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-[#E1E8DF] dark:border-[#2A352A] px-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                    Push to Notion Database
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setShowGlobalSendMenu(false)}
-                    className="text-slate-400 hover:text-slate-700 dark:hover:text-white p-0.5 rounded cursor-pointer"
-                  >
-                    <X size={11} />
-                  </button>
-                </div>
-
-                <div className="space-y-1">
-                  {NOTION_DATABASE_TARGETS.map(target => (
-                    <button
-                      key={target.id}
-                      type="button"
-                      onClick={() => handlePushNodeToTargetDatabase(rootData, target)}
-                      className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-[#EAF2E8] dark:hover:bg-[#202A21] text-left transition-colors cursor-pointer group"
-                    >
-                      <span className="text-sm shrink-0">{target.icon}</span>
-                      <div className="flex-1 truncate">
-                        <div className="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-[#2E7D5B] dark:group-hover:text-[#72C68B] truncate">
-                          {target.name}
-                        </div>
-                        <div className="text-[10px] text-slate-400 capitalize">
-                          {target.pillar} • {target.type}
-                        </div>
-                      </div>
-                      <ChevronRight size={12} className="text-slate-400 group-hover:translate-x-0.5 transition-transform" />
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
 
           {/* Import Button */}
           <button
             type="button"
             onClick={() => setShowImportModal(true)}
             className="p-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-colors cursor-pointer shrink-0"
-            title="Import Notion / Second Brain notes"
+            title="Import Notes / Markdown"
           >
             <Database size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
           </button>
@@ -2009,7 +1946,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                 ? 'bg-[#EAF2E8] dark:bg-[#202C20] text-[#2E7D5B] dark:text-[#72C68B]'
                 : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.08]'
             }`}
-            title="Toggle Notion Side-Peek note inspector"
+            title="Toggle Side-Peek note inspector"
           >
             {showSidePeek ? <PanelRightClose size={13} /> : <PanelRightOpen size={13} />}
           </button>
@@ -2142,7 +2079,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                   style={{ paddingLeft: `${Math.min(node.depth * 10 + 8, 40)}px` }}
                 >
                   <span className="w-3.5 h-3.5 rounded bg-black/5 dark:bg-white/10 flex items-center justify-center font-mono text-[8px] font-black shrink-0">
-                    {node.icon === 'notion' ? 'N' : '📄'}
+                    📄
                   </span>
                   <span className="truncate flex-1 text-[11px]">{node.text}</span>
                   {node.children && node.children.length > 0 && (
@@ -2236,34 +2173,6 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                           strokeLinejoin="round"
                           opacity={0.92}
                         />
-
-                        {/* Optional Arrow label pill (if present on template) */}
-                        {child.arrowLabel && (
-                          <g className="select-none pointer-events-none">
-                            <rect
-                              x={(startX + endX) / 2 - (child.arrowLabel.length * 3.5 + 8)}
-                              y={(startY + endY) / 2 - 10}
-                              width={child.arrowLabel.length * 7 + 16}
-                              height={18}
-                              rx={9}
-                              fill="var(--bg-surface, #ffffff)"
-                              stroke={child.branchColor}
-                              strokeWidth={1}
-                              className="filter drop-shadow-2xs"
-                            />
-                            <text
-                              x={(startX + endX) / 2}
-                              y={(startY + endY) / 2 + 3}
-                              textAnchor="middle"
-                              fontSize={10}
-                              fontWeight={700}
-                              fill={child.branchColor}
-                              className="font-sans"
-                            >
-                              {child.arrowLabel}
-                            </text>
-                          </g>
-                        )}
                       </g>
                     );
                   });
@@ -2366,7 +2275,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                       ) : (
                         <div className="flex items-center gap-1.5 truncate flex-1 tracking-tight">
                           <span className="w-3.5 h-3.5 rounded bg-black/10 dark:bg-white/10 flex items-center justify-center font-mono text-[8px] font-black shrink-0">
-                            {node.icon === 'notion' ? 'N' : '📄'}
+                            📄
                           </span>
                           <span className="truncate">{node.text}</span>
                           {node.notes && (
@@ -2411,7 +2320,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                                 ? 'bg-slate-900 text-white dark:bg-white dark:text-black'
                                 : 'bg-black/10 dark:bg-white/15 text-slate-700 dark:text-slate-200 hover:bg-black/20'
                             }`}
-                            title="Send to Notion / More options (Image 4)"
+                            title="More options / Push to database"
                           >
                             <MoreHorizontal size={10} />
                           </button>
@@ -2453,7 +2362,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                       >
                         <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-[#E1E8DF] dark:border-[#2A352A] px-1">
                           <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                            Send to Notion Database
+                            Send to Life OS Database
                           </span>
                           <button
                             type="button"
@@ -2659,7 +2568,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                   <h3 className="text-lg font-bold text-[#202820] dark:text-white flex items-center gap-2">
                     <span>{rootData.text}</span>
                     <span className="text-xs px-2 py-0.5 rounded-full bg-[#EAF2E8] dark:bg-[#202A21] text-[#2E7D5B] dark:text-[#72C68B] font-mono">
-                      {outlineStyle === 'notion-toggles' ? 'Notion Toggles' : 'Outline'}
+                      {outlineStyle === 'notion-toggles' ? 'Nested Toggles' : 'Outline'}
                     </span>
                   </h3>
                   <p className="text-xs text-[#667166] dark:text-slate-400 mt-0.5">
@@ -2680,9 +2589,9 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                           ? 'bg-white dark:bg-[#101510] text-[#2E7D5B] dark:text-[#72C68B] shadow-2xs'
                           : 'text-[#667166] dark:text-slate-400'
                       }`}
-                      title="Notion /toggle heading blocks (Method 1)"
+                      title="Collapsible /toggle heading blocks"
                     >
-                      ▶ Notion Toggles
+                      ▶ Nested Toggles
                     </button>
                     <button
                       type="button"
@@ -3130,7 +3039,7 @@ const OutlineItemNode: React.FC<OutlineItemProps> = ({
         {/* Notion Page Icon */}
         {isNotionToggleStyle && (
           <span className="w-4 h-4 rounded bg-black/10 dark:bg-white/10 flex items-center justify-center font-mono text-[9px] font-black shrink-0">
-            {node.icon === 'notion' ? 'N' : '📄'}
+            📄
           </span>
         )}
         

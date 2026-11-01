@@ -17,7 +17,9 @@ import {
   Clock,
   Check,
   ArrowRight,
-  BookOpen
+  BookOpen,
+  ChevronDown,
+  ChevronUp
 } from 'lucide-react';
 import type { Item } from '../../types';
 import { useStore } from '../../store';
@@ -55,6 +57,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
   const [parkedFeedback, setParkedFeedback] = useState<string | null>(null);
   const [sessionParkedItems, setSessionParkedItems] = useState<Array<{ id: string; title: string }>>([]);
   const [showSessionDebrief, setShowSessionDebrief] = useState(false);
+  const [showNotes, setShowNotes] = useState(false);
 
   // Subtasks list for active task
   const [subtasks, setSubtasks] = useState<Array<{ id: string; title: string; done: boolean }>>([]);
@@ -121,7 +124,23 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
         ]);
       }
       
-      const duration = (task.estMinutes && task.estMinutes > 0 ? task.estMinutes : 25) * 60;
+      // Smart focus block duration:
+      // If task has micro-starter (e.g. 2m), use 2m.
+      // If estMinutes is between 5 and 90, use it.
+      // If estMinutes is > 90 (like 400m project estimate), cap the single focus sprint at standard 25m!
+      const getInitialMinutes = (t: Item) => {
+        const titleLower = (t.title || '').toLowerCase();
+        if (titleLower.includes('(2 min') || titleLower.includes('2-min')) {
+          return 2;
+        }
+        if (t.estMinutes && t.estMinutes >= 5 && t.estMinutes <= 90) {
+          return t.estMinutes;
+        }
+        return 25;
+      };
+
+      const initialMins = getInitialMinutes(task);
+      const duration = initialMins * 60;
       setTotalSeconds(duration);
       setRemainingSeconds(duration);
       setIsRunning(false);
@@ -284,8 +303,12 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
   }, []);
 
   const formatTime = (seconds: number) => {
-    const mins = Math.floor(seconds / 60);
+    const hrs = Math.floor(seconds / 3600);
+    const mins = Math.floor((seconds % 3600) / 60);
     const secs = seconds % 60;
+    if (hrs > 0) {
+      return `${hrs}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
     return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
   };
 
@@ -408,22 +431,22 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
           className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-[#101510] border border-[#303B30] rounded-3xl shadow-[0_24px_64px_rgba(0,0,0,0.85)] flex flex-col text-slate-100"
         >
           {/* Top Control Bar */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.08] shrink-0">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-xl bg-[#2E7D5B] dark:bg-[#39845A] flex items-center justify-center shadow-[0_0_15px_rgba(46,125,91,0.4)]">
+          <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.08] shrink-0 gap-4">
+            <div className="flex items-center gap-3 min-w-0 flex-1">
+              <div className="w-8 h-8 rounded-xl bg-[#2E7D5B] dark:bg-[#39845A] flex items-center justify-center shadow-[0_0_15px_rgba(46,125,91,0.4)] shrink-0">
                 <Radio className="w-4 h-4 text-white animate-pulse" />
               </div>
-              <div>
-                <span className="text-[11px] font-mono tracking-widest text-[#72C68B] uppercase font-bold">
+              <div className="min-w-0 flex-1">
+                <span className="text-[11px] font-mono tracking-widest text-[#72C68B] uppercase font-bold block">
                   Deep Work Flow State
                 </span>
-                <h3 className="text-sm font-semibold text-slate-200 truncate max-w-md">
+                <h3 className="text-sm font-semibold text-slate-100 leading-snug break-words max-w-2xl" title={task.title}>
                   {task.title}
                 </h3>
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0">
               <button
                 onClick={handleRequestExit}
                 className="w-9 h-9 rounded-xl flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/[0.08] transition-all"
@@ -574,11 +597,40 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                 </div>
               </div>
 
+              {/* Fast Focus Duration Presets */}
+              <div className="flex items-center gap-1.5 flex-wrap justify-center">
+                {[5, 15, 25, 45, 60, 90].map(mins => {
+                  const isCurrent = Math.round(totalSeconds / 60) === mins;
+                  return (
+                    <button
+                      key={mins}
+                      type="button"
+                      onClick={() => {
+                        const secs = mins * 60;
+                        setTotalSeconds(secs);
+                        setRemainingSeconds(secs);
+                        setIsRunning(false);
+                        setIsCompleted(false);
+                      }}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-mono transition-all cursor-pointer ${
+                        isCurrent
+                          ? 'bg-[#2E7D5B] text-white font-bold shadow-[0_0_10px_rgba(46,125,91,0.4)]'
+                          : 'bg-white/[0.04] text-slate-400 hover:bg-white/[0.08] hover:text-white border border-white/[0.06]'
+                      }`}
+                      title={`Set timer to ${mins} minutes`}
+                    >
+                      {mins}m
+                    </button>
+                  );
+                })}
+              </div>
+
               {/* Timer Controls */}
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2 sm:gap-3">
                 <button
+                  type="button"
                   onClick={() => setIsRunning(!isRunning)}
-                  className={`px-6 py-2.5 rounded-xl font-medium text-sm flex items-center gap-2 shadow-lg transition-all ${
+                  className={`px-5 py-2.5 rounded-xl font-medium text-sm flex items-center gap-2 shadow-lg transition-all cursor-pointer ${
                     isRunning 
                       ? 'bg-emerald-500/20 text-[#4CAF50] border border-emerald-500/30 hover:bg-emerald-500/30' 
                       : 'bg-[#2E7D5B] text-white hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] shadow-[0_4px_16px_rgba(46,125,91,0.35)]'
@@ -589,20 +641,31 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                 </button>
 
                 <button
+                  type="button"
                   onClick={() => {
                     setIsRunning(false);
                     setRemainingSeconds(totalSeconds);
                     setIsCompleted(false);
                   }}
-                  className="p-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 border border-white/[0.08] transition-all"
+                  className="p-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 border border-white/[0.08] transition-all cursor-pointer"
                   title="Reset Timer"
                 >
                   <RotateCcw className="w-4 h-4" />
                 </button>
 
                 <button
+                  type="button"
+                  onClick={() => setRemainingSeconds(prev => Math.max(60, prev - 5 * 60))}
+                  className="px-2.5 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-xs font-mono text-slate-300 border border-white/[0.08] transition-all cursor-pointer"
+                  title="Subtract 5 Minutes"
+                >
+                  -5m
+                </button>
+
+                <button
+                  type="button"
                   onClick={() => setRemainingSeconds(prev => prev + 5 * 60)}
-                  className="px-3 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-xs font-mono text-slate-300 border border-white/[0.08] transition-all"
+                  className="px-2.5 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-xs font-mono text-slate-300 border border-white/[0.08] transition-all cursor-pointer"
                   title="Add 5 Minutes"
                 >
                   +5m
@@ -667,9 +730,16 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                     Subtask Checklist
                   </span>
-                  <span className="text-xs font-mono text-slate-500">
-                    {subtasks.filter(s => s.done).length}/{subtasks.length}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    {subtasks.length > 0 && subtasks.every(s => s.done) && (
+                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-medium font-mono">
+                        All done!
+                      </span>
+                    )}
+                    <span className="text-xs font-mono text-slate-500">
+                      {subtasks.filter(s => s.done).length}/{subtasks.length}
+                    </span>
+                  </div>
                 </div>
 
                 <div className="flex flex-col gap-2 max-h-56 overflow-y-auto pr-1">
@@ -705,7 +775,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                   />
                   <button
                     type="submit"
-                    className="px-3 py-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.15] text-xs font-medium text-white transition-all shrink-0"
+                    className="px-3 py-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.15] text-xs font-medium text-white transition-all shrink-0 cursor-pointer"
                   >
                     Add
                   </button>
@@ -714,43 +784,51 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
 
               {/* Contextual Knowledge Co-Pilot (Second Brain Tray) */}
               {contextualKnowledge.length > 0 && (
-                <div className="p-3.5 rounded-2xl bg-[#2E7D5B]/[0.05] border border-[#2E7D5B]/[0.2] flex flex-col gap-2">
-                  <div className="flex items-center justify-between">
+                <div className="p-3 rounded-2xl bg-[#2E7D5B]/[0.05] border border-[#2E7D5B]/[0.2] flex flex-col gap-2">
+                  <div 
+                    onClick={() => setShowNotes(!showNotes)}
+                    className="flex items-center justify-between cursor-pointer select-none"
+                  >
                     <span className="text-[11px] font-mono text-[#72C68B] font-semibold flex items-center gap-1.5">
                       <BookOpen className="w-3.5 h-3.5" />
                       Second Brain Intelligence ({contextualKnowledge.length})
                     </span>
-                    <span className="text-[10px] text-slate-500">Auto-surfaced</span>
+                    <span className="text-[10px] text-slate-400 hover:text-white flex items-center gap-1 transition-colors">
+                      {showNotes ? 'Hide' : 'Show'} Notes
+                      {showNotes ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
+                    </span>
                   </div>
 
-                  <div className="flex flex-col gap-1.5 max-h-36 overflow-y-auto pr-1">
-                    {contextualKnowledge.map(k => (
-                      <div
-                        key={k.id}
-                        className="p-2 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.06] transition-all flex flex-col gap-0.5"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-semibold text-slate-200 truncate">{k.title}</span>
-                          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#2E7D5B]/20 text-[#72C68B] border border-[#2E7D5B]/30 uppercase shrink-0">
-                            {k.type}
-                          </span>
+                  {showNotes && (
+                    <div className="flex flex-col gap-1.5 max-h-36 overflow-y-auto pr-1 animate-in fade-in duration-150">
+                      {contextualKnowledge.map(k => (
+                        <div
+                          key={k.id}
+                          className="p-2 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.06] transition-all flex flex-col gap-0.5"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs font-semibold text-slate-200 truncate">{k.title}</span>
+                            <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#2E7D5B]/20 text-[#72C68B] border border-[#2E7D5B]/30 uppercase shrink-0">
+                              {k.type}
+                            </span>
+                          </div>
+                          {k.body && (
+                            <p className="text-[11px] text-slate-400 line-clamp-2 leading-relaxed">
+                              {k.body.replace(/[#*`_\[\]]/g, '').slice(0, 140)}
+                            </p>
+                          )}
                         </div>
-                        {k.body && (
-                          <p className="text-[11px] text-slate-400 line-clamp-2 leading-relaxed">
-                            {k.body}
-                          </p>
-                        )}
-                      </div>
-                    ))}
-                  </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               )}
 
               {/* Park Distraction (Anti-Context Switch Drawer) */}
-              <div className="p-4 rounded-2xl bg-[#2E7D5B]/[0.06] border border-[#2E7D5B]/[0.2] flex flex-col gap-2.5">
+              <div className="p-3.5 rounded-2xl bg-white/[0.02] border border-white/[0.08] flex flex-col gap-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-mono text-[#72C68B] font-semibold flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5" />
+                  <span className="text-[11px] font-mono text-slate-300 font-semibold flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-[#72C68B]" />
                     Park Distraction
                   </span>
                   <span className="text-[10px] text-slate-500">Jot & keep focus</span>
@@ -761,13 +839,14 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                     type="text"
                     value={distractionText}
                     onChange={e => setDistractionText(e.target.value)}
-                    placeholder="Stray thought that popped up..."
+                    placeholder="Stray thought that popped up... (Enter to park)"
                     className="w-full bg-black/40 border border-white/[0.1] rounded-xl pl-3 pr-8 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#4CAF50]"
                   />
                   <button
                     type="submit"
                     disabled={!distractionText.trim()}
-                    className="absolute right-2 text-[#72C68B] disabled:opacity-30 hover:scale-110 transition-all"
+                    className="absolute right-2 text-[#72C68B] disabled:opacity-30 hover:scale-110 transition-all cursor-pointer"
+                    title="Park stray thought"
                   >
                     <Send className="w-3.5 h-3.5" />
                   </button>
@@ -781,13 +860,14 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
               </div>
 
               {/* Finish & Mark Complete Button */}
-              <div className="pt-2 border-t border-white/[0.08] flex items-center gap-3">
+              <div className="pt-2 border-t border-white/[0.08]">
                 <button
+                  type="button"
                   onClick={handleCompleteActiveTask}
-                  className="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(16,185,129,0.3)] transition-all"
+                  className="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-slate-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(16,185,129,0.35)] transition-all cursor-pointer"
                 >
-                  <CheckCircle2 className="w-4 h-4 fill-current" />
-                  Mark Task Complete
+                  <CheckCircle2 className="w-4 h-4 fill-current text-slate-950" />
+                  <span>Mark Task Complete</span>
                 </button>
               </div>
             </div>

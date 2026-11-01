@@ -27,7 +27,7 @@ export interface AIReasoningLabModalProps {
 export const AI_REASONING_MINDMAP_DATA: MindMapNodeData = {
   id: 'root-ai-reasoning',
   text: 'Hierarchical Learning & Chaining in AI',
-  icon: 'notion',
+
   pillar: 'mental',
   notes: '# Hierarchical Learning & Chaining in AI\n\nComprehensive mental model connecting layered knowledge representation with forward and backward rule-based inference engines.',
   children: [
@@ -35,7 +35,7 @@ export const AI_REASONING_MINDMAP_DATA: MindMapNodeData = {
       id: 'branch-hierarchical',
       text: 'Hierarchical Learning',
       arrowLabel: 'Knowledge Layers',
-      icon: 'notion',
+    
       pillar: 'mental',
       notes: '## Hierarchical Learning in AI\nMachines learn by decomposing complex multi-stage tasks into simpler, reusable sub-components across layers of increasing abstraction.',
       children: [
@@ -72,7 +72,7 @@ export const AI_REASONING_MINDMAP_DATA: MindMapNodeData = {
       id: 'branch-forward-chaining',
       text: 'Forward Chaining (Data-Driven)',
       arrowLabel: 'Bottom-Up',
-      icon: 'notion',
+    
       pillar: 'mental',
       notes: '## Forward Chaining\nData-driven reasoning starting from known facts, applying matching inference rules iteratively until a goal or conclusion is derived.',
       children: [
@@ -110,7 +110,7 @@ export const AI_REASONING_MINDMAP_DATA: MindMapNodeData = {
       id: 'branch-backward-chaining',
       text: 'Backward Chaining (Goal-Driven)',
       arrowLabel: 'Top-Down',
-      icon: 'notion',
+    
       pillar: 'mental',
       notes: '## Backward Chaining\nGoal-driven reasoning starting from a hypothesis, searching for rules concluding that goal, and recursively verifying antecedents as sub-goals.',
       children: [
@@ -149,7 +149,7 @@ export const AI_REASONING_MINDMAP_DATA: MindMapNodeData = {
       id: 'branch-synergy',
       text: 'Synergy: Neurosymbolic AI',
       arrowLabel: 'Hybrid',
-      icon: 'notion',
+    
       pillar: 'mental',
       notes: '## Synergy & Neurosymbolic Reasoning\nHierarchical neural representations extract features from unstructured data; symbolic forward/backward chaining reasons over those features with verifiable proofs.',
       children: [

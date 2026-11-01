@@ -33,7 +33,7 @@ export interface ProcrastinationLabModalProps {
 export const PROCRASTINATION_MINDMAP_DATA: MindMapNodeData = {
   id: 'root-procrastination-science',
   text: 'Psychology of Procrastination to Productivity',
-  icon: 'notion',
+
   pillar: 'mental',
   notes: '# Psychology of Procrastination & The Science of Productivity\n\nProcrastination is an emotion-regulation coping mechanism, not a lack of willpower or time management. Based on findings from Psychology Today, Wikipedia, Cleveland Clinic, and Verywell Mind.',
   children: [
@@ -41,7 +41,7 @@ export const PROCRASTINATION_MINDMAP_DATA: MindMapNodeData = {
       id: 'branch-nature-definition',
       text: '1. What Procrastination Actually Is',
       arrowLabel: 'Core Definition',
-      icon: 'notion',
+    
       pillar: 'mental',
       notes: '## Nature of Procrastination\n- **Definition**: Unnecessarily delaying tasks despite expecting negative consequences.\n- **Emotion Regulation**: Driven by short-term avoidance of negative affective states (anxiety, boredom, self-doubt, fear of failure).\n- **Prevalence**: Chronically affects ~20% of adults and up to 50%+ of university students.',
       children: [
@@ -66,7 +66,7 @@ export const PROCRASTINATION_MINDMAP_DATA: MindMapNodeData = {
       id: 'branch-neuroscience-factors',
       text: '2. Brain-Based & Psychological Drivers',
       arrowLabel: 'Neurobiology',
-      icon: 'notion',
+    
       pillar: 'mental',
       notes: '## Neurobiology & Emotional Conflict\n- **Amygdala Hijack**: Emotional threat detector treats daunting tasks like physical predators, triggering fight/flight/freeze.\n- **PFC vs Limbic Tug-of-War**: The Prefrontal Cortex plans for the future; the Limbic System demands present hedonic comfort.\n- **Temporal Discounting**: Rewards in the distant future feel neurologically worthless compared to immediate relief.',
       children: [
@@ -91,7 +91,7 @@ export const PROCRASTINATION_MINDMAP_DATA: MindMapNodeData = {
       id: 'branch-4-archetypes',
       text: '3. The 4 Procrastinator Archetypes',
       arrowLabel: 'Typology',
-      icon: 'notion',
+    
       pillar: 'mental',
       notes: '## The 4 Procrastinator Archetypes (Psychology Today)\n1. **The Perfectionist**: Avoids failure & flaw.\n2. **The Avoider**: Avoids anxiety, boredom, & judgment.\n3. **The Thrill-Seeker**: Dependent on last-minute cortisol/adrenaline rush.\n4. **The Overwhelmed**: Frozen by massive boulder scale & cognitive overload.',
       children: [
@@ -121,7 +121,7 @@ export const PROCRASTINATION_MINDMAP_DATA: MindMapNodeData = {
       id: 'branch-scientific-solutions',
       text: '4. Evidence-Based Productivity Protocols',
       arrowLabel: 'Clinical Interventions',
-      icon: 'notion',
+    
       pillar: 'mental',
       notes: '## Clinical & Evidence-Based Interventions\n- **2-Minute Micro-Action**: Lower activation energy below starting threshold.\n- **Implementation Intentions (If-Then)**: Pre-commit context to bypass decision fatigue.\n- **Self-Compassion & Forgiveness**: Eliminates shame loops that trigger secondary delay.\n- **ADHD & Dopamine Scaffolds**: External structure, visual timers, and cognitive staging.',
       children: [
