@@ -903,15 +903,19 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
   // Active view mode: 'mindmap' (visual diagram) | 'outline' (bulleted hierarchical editor)
   const [viewMode, setViewMode] = useState<'mindmap' | 'outline'>('mindmap');
 
-  // Node style: 'capsule' (rounded pill badges) | 'underline' (text resting on line, exact Xiaomi Notes)
-  const [nodeStyle, setNodeStyle] = useState<'capsule' | 'underline'>('capsule');
+
 
   // Color Theme
   const [colorTheme, setColorTheme] = useState<ColorTheme>('hyperos');
 
-  // Canvas Pan & Zoom
-  const [zoom, setZoom] = useState(1);
-  const [pan, setPan] = useState({ x: 80, y: 150 });
+  // Canvas Viewport & Auto-Fit Measurement Refs
+  const containerRef = useRef<HTMLDivElement>(null);
+  const initialFitDoneRef = useRef(false);
+  const lastFittedRootIdRef = useRef<string | null>(null);
+
+  // Canvas Pan & Zoom (Starts with reasonable defaults, immediately auto-fits to bounding box)
+  const [zoom, setZoom] = useState(0.85);
+  const [pan, setPan] = useState({ x: 60, y: 80 });
   const [isPanning, setIsPanning] = useState(false);
   const panStartRef = useRef({ x: 0, y: 0, panX: 0, panY: 0 });
 
@@ -1127,8 +1131,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
       setIsGenerating(false);
       setShowAiModal(false);
       setAiRawDoc('');
-      setPan({ x: 80, y: 150 });
-      setZoom(1);
+
       showToast(`AI Mind Map generated for "${generated.text}"!`);
     }, 450);
   }, [aiRawDoc, aiTopic, aiDepth]);
@@ -1235,8 +1238,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
 
     setRootData(starMap);
     setSelectedNodeId(starMap.id);
-    setPan({ x: 80, y: 150 });
-    setZoom(1);
+
     showToast('Imported Second Brain as Notion Star Mind Map!');
   }, [items]);
 
@@ -1566,13 +1568,104 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
     setIsPanning(false);
   };
 
+  // Auto-fit mind map calculation: guarantees all nodes fit comfortably inside the visible viewport without scrolling
+  const fitMindMapToScreen = useCallback(() => {
+    const el = containerRef.current;
+    if (!el || layout.allNodes.length === 0) return;
+
+    const rect = el.getBoundingClientRect();
+    const viewportWidth = rect.width || el.clientWidth || (typeof window !== 'undefined' ? window.innerWidth : 1200);
+    const viewportHeight = rect.height || el.clientHeight || (typeof window !== 'undefined' ? window.innerHeight : 800);
+
+    // If container not yet measured, defer
+    if (viewportWidth < 50 || viewportHeight < 50) return;
+
+    let minX = Infinity;
+    let maxX = -Infinity;
+    let minY = Infinity;
+    let maxY = -Infinity;
+
+    for (const n of layout.allNodes) {
+      if (n.x < minX) minX = n.x;
+      if (n.x + n.width > maxX) maxX = n.x + n.width;
+      if (n.y < minY) minY = n.y;
+      if (n.y + n.height > maxY) maxY = n.y + n.height;
+    }
+
+    // Generous breathing room around outer node borders
+    minX -= 32;
+    maxX += 40;
+    minY -= 32;
+    maxY += 32;
+
+    const treeWidth = Math.max(120, maxX - minX);
+    const treeHeight = Math.max(100, maxY - minY);
+
+    // Viewport padding (respecting top bar & bottom floating dock)
+    const paddingX = Math.max(32, Math.min(64, viewportWidth * 0.05));
+    const paddingTop = 36;
+    const paddingBottom = 96; // clearance for bottom command dock
+
+    const availableWidth = Math.max(150, viewportWidth - paddingX * 2);
+    const availableHeight = Math.max(150, viewportHeight - (paddingTop + paddingBottom));
+
+    const scaleX = availableWidth / treeWidth;
+    const scaleY = availableHeight / treeHeight;
+    const fitZoom = Math.min(scaleX, scaleY);
+    
+    // Zoom range: down to 0.25 for large trees, capped at 1.0 so small trees don't become excessively giant
+    const newZoom = Math.min(1.0, Math.max(0.25, fitZoom));
+
+    const renderedTreeWidth = treeWidth * newZoom;
+    const renderedTreeHeight = treeHeight * newZoom;
+
+    const newPanX = (viewportWidth - renderedTreeWidth) / 2 - minX * newZoom;
+    const newPanY = paddingTop + (availableHeight - renderedTreeHeight) / 2 - minY * newZoom;
+
+    setZoom(Number(newZoom.toFixed(3)));
+    setPan({
+      x: Math.round(newPanX),
+      y: Math.round(newPanY)
+    });
+  }, [layout.allNodes]);
+
   // Zoom controls
   const handleZoomIn = () => setZoom(prev => Math.min(2.5, prev + 0.15));
   const handleZoomOut = () => setZoom(prev => Math.max(0.4, prev - 0.15));
   const handleFitView = () => {
-    setZoom(1);
-    setPan({ x: 80, y: 150 });
+    fitMindMapToScreen();
   };
+
+  // Automatically fit whole mindmap into visible canvas on initial mount and when root template changes
+  useEffect(() => {
+    if (viewMode !== 'mindmap' || layout.allNodes.length === 0) return;
+
+    if (!initialFitDoneRef.current || lastFittedRootIdRef.current !== rootData.id) {
+      initialFitDoneRef.current = true;
+      lastFittedRootIdRef.current = rootData.id;
+
+      const raf = requestAnimationFrame(() => {
+        fitMindMapToScreen();
+      });
+      const timer = setTimeout(() => {
+        fitMindMapToScreen();
+      }, 80);
+
+      return () => {
+        cancelAnimationFrame(raf);
+        clearTimeout(timer);
+      };
+    }
+  }, [viewMode, rootData.id, layout.allNodes.length, fitMindMapToScreen]);
+
+  // Keep responsive when window or container resizes
+  useEffect(() => {
+    const handleResize = () => {
+      fitMindMapToScreen();
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [fitMindMapToScreen]);
 
   // Convert MindMap to Markdown Outline
   const generateMarkdownOutline = (node: MindMapNodeData, indent = 0): string => {
@@ -1680,6 +1773,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
           {/* VIEW A: VISUAL MIND MAP (XIAOMI HYPEROS BEZIER TREE) */}
         {viewMode === 'mindmap' && (
           <div
+            ref={containerRef}
             className="w-full h-full relative cursor-grab active:cursor-grabbing select-none overflow-hidden"
             onMouseDown={handleCanvasMouseDown}
             onMouseMove={handleCanvasMouseMove}
@@ -1738,12 +1832,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                     const cp2Y = endY;
 
                     // Organic S-curve path
-                    const curvePath = `M ${startX} ${startY} C ${cp1X} ${cp1Y}, ${cp2X} ${cp2Y}, ${endX} ${endY}`;
-                    
-                    // In underline style, extend horizontal branch line under the child text
-                    const fullPath = nodeStyle === 'underline'
-                      ? `${curvePath} L ${endX + child.width} ${endY}`
-                      : curvePath;
+                    const fullPath = `M ${startX} ${startY} C ${cp1X} ${cp1Y}, ${cp2X} ${cp2Y}, ${endX} ${endY}`;
 
                     return (
                       <g key={`${node.id}-${child.id}`} className="transition-opacity duration-200">
@@ -1872,33 +1961,25 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                     {/* NODE CONTENT CONTAINER */}
                     <div
                       className={`w-full h-full flex items-center justify-between transition-all cursor-pointer ${
-                        nodeStyle === 'capsule' || isRoot
-                          ? isRoot
-                            ? 'px-4 py-2 rounded-2xl shadow-lg border-2 font-black text-sm sm:text-base tracking-wide flex items-center gap-2'
-                            : `px-3 py-1.5 rounded-xl border font-bold text-xs shadow-2xs backdrop-blur-md ${
-                                isSelected
-                                  ? 'ring-2 ring-offset-2 ring-offset-[#F7F9F6] dark:ring-offset-[#101510] shadow-md scale-[1.02]'
-                                  : 'hover:scale-[1.02]'
-                              }`
-                          : `px-1 py-1 font-bold text-xs border-b-2 ${
-                              isSelected ? 'bg-white/40 dark:bg-white/10 rounded-t' : ''
+                        isRoot
+                          ? 'px-4 py-2 rounded-2xl shadow-lg border-2 font-black text-sm sm:text-base tracking-wide flex items-center gap-2'
+                          : `px-3 py-1.5 rounded-xl border font-bold text-xs shadow-2xs backdrop-blur-md ${
+                              isSelected
+                                ? 'ring-2 ring-offset-2 ring-offset-[#F7F9F6] dark:ring-offset-[#101510] shadow-md scale-[1.02]'
+                                : 'hover:scale-[1.02]'
                             }`
                       } ${isDragOver ? 'ring-4 ring-[#2E7D5B] ring-offset-2 border-dashed border-[#2E7D5B] scale-105 shadow-xl bg-emerald-50/80 dark:bg-emerald-950/50' : ''}`}
                       style={{
                         backgroundColor: isRoot 
                           ? node.branchColor 
-                          : nodeStyle === 'capsule'
-                            ? 'var(--bg-surface)'
-                            : 'transparent',
+                          : 'var(--bg-surface)',
                         color: isRoot 
                           ? '#FFFFFF' 
                           : 'var(--text-primary)',
                         borderColor: isRoot 
                           ? '#FFFFFF' 
-                          : nodeStyle === 'capsule'
-                            ? isSelected ? node.branchColor : 'var(--border-default)'
-                            : node.branchColor,
-                        outline: isSelected && nodeStyle === 'capsule' ? `2px solid ${node.branchColor}` : undefined
+                          : isSelected ? node.branchColor : 'var(--border-default)',
+                        outline: isSelected ? `2px solid ${node.branchColor}` : undefined
                       }}
                     >
                       {/* Text or Inline Edit Input */}
@@ -2198,7 +2279,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
 
             {/* FLOATING BOTTOM WORKSPACE BAR */}
             <div className="absolute bottom-4 left-4 right-4 z-20 flex items-center justify-between pointer-events-none gap-3">
-              {/* LEFT: Keyboard Shortcuts Hint & Node Style */}
+              {/* LEFT: Keyboard Shortcuts Hint */}
               <div className="flex items-center gap-2 pointer-events-auto">
                 <div className="hidden lg:flex items-center gap-2.5 px-3 py-1.5 rounded-2xl bg-white/95 dark:bg-[#181F19]/95 border border-[#E1E8DF] dark:border-[#303B30] shadow-lg backdrop-blur-md text-[11px] text-[#667166] dark:text-slate-400 font-mono select-none">
                   <span><strong className="text-[#202820] dark:text-white">Tab</strong> = Child</span>
@@ -2206,33 +2287,6 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                   <span><strong className="text-[#202820] dark:text-white">Enter</strong> = Sibling</span>
                   <span>•</span>
                   <span><strong className="text-[#202820] dark:text-white">Dbl-Click</strong> = Edit</span>
-                </div>
-
-                <div className="flex items-center bg-white/95 dark:bg-[#181F19]/95 border border-[#E1E8DF] dark:border-[#303B30] rounded-2xl p-1 shadow-lg backdrop-blur-md text-xs">
-                  <button
-                    type="button"
-                    onClick={() => setNodeStyle('capsule')}
-                    className={`px-2.5 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                      nodeStyle === 'capsule' 
-                        ? 'bg-[#EAF2E8] dark:bg-[#202C20] text-[#2E7D5B] dark:text-[#72C68B]' 
-                        : 'text-[#667166] dark:text-slate-400 hover:text-[#202820] dark:hover:text-white'
-                    }`}
-                    title="Capsule Badges"
-                  >
-                    Capsule
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setNodeStyle('underline')}
-                    className={`px-2.5 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                      nodeStyle === 'underline' 
-                        ? 'bg-[#EAF2E8] dark:bg-[#202C20] text-[#2E7D5B] dark:text-[#72C68B]' 
-                        : 'text-[#667166] dark:text-slate-400 hover:text-[#202820] dark:hover:text-white'
-                    }`}
-                    title="Xiaomi Branch Underline"
-                  >
-                    Underline
-                  </button>
                 </div>
               </div>
 
