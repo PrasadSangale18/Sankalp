@@ -1458,15 +1458,6 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                   <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider font-mono">
                     5 Life Pillars
                   </span>
-                  {selectedPillarFilter && (
-                    <button
-                      type="button"
-                      onClick={() => setSelectedPillarFilter(null)}
-                      className="text-[10px] text-[#2E7D5B] dark:text-[#38BDF8] hover:underline cursor-pointer font-semibold"
-                    >
-                      Reset filter
-                    </button>
-                  )}
                 </div>
 
                 <div className="flex-1 overflow-y-auto p-3 space-y-1.5">
