@@ -4,8 +4,6 @@ import {
   Send, 
   X, 
   RotateCcw, 
-  Maximize2, 
-  Minimize2, 
   Check, 
   Copy, 
   Bookmark, 
@@ -41,7 +39,7 @@ export const PrahariCopilotChat: React.FC<PrahariCopilotChatProps> = ({
   onClose,
   initialPrompt,
   isDocked = false,
-  onToggleDock
+  onToggleDock: _onToggleDock
 }) => {
   const { addToast } = useToast();
   const items = useStore(state => state.items);
@@ -280,17 +278,6 @@ export const PrahariCopilotChat: React.FC<PrahariCopilotChatProps> = ({
 
         {/* Header Action Icons */}
         <div className="flex items-center gap-1.5">
-          {onToggleDock && (
-            <button
-              type="button"
-              onClick={onToggleDock}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] cursor-pointer"
-              title={isDocked ? "Standard Width" : "Widen SANKALP"}
-            >
-              {isDocked ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
-            </button>
-          )}
-
           <button
             type="button"
             onClick={() => {
