@@ -873,12 +873,10 @@ export const RESEARCH_ARTICLES: ResearchArticle[] = [
 
 interface SystemArchitectureViewProps {
   onNavigateSection?: (section: string) => void;
-  onOpenCopilot?: (prompt?: string) => void;
 }
 
 export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
   onNavigateSection,
-  onOpenCopilot
 }) => {
   const items = useStore(state => state.items);
   const addItem = useStore(state => state.addItem);
@@ -1253,19 +1251,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           </div>
 
           <div className="flex flex-col sm:flex-row md:flex-col gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => {
-                if (onOpenCopilot) {
-                  onOpenCopilot('Analyze the Sankalp system architecture and explain how it solves context switching and urgency bias in my current workflow.');
-                }
-              }}
-              className="px-4 py-2.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md shadow-[#2E7D5B]/20 active:scale-95"
-            >
-              <Sparkles size={14} />
-              <span>Ask Sankalp Copilot</span>
-            </button>
-
+            
             {/* Anti-Procrastination Science Lab Action */}
             <button
               type="button"

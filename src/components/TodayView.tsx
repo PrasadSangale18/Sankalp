@@ -33,7 +33,6 @@ interface TodayViewProps {
   onGoToInbox?: () => void;
   onGoToMatrix?: () => void;
   onNavigateSection?: (section: string) => void;
-  onOpenCopilot?: (prompt?: string) => void;
 }
 
 export const TodayView = ({ 
@@ -41,9 +40,7 @@ export const TodayView = ({
   onAddTask, 
   onGoToInbox, 
   onGoToMatrix,
-  onNavigateSection: _onNavigateSection,
-  onOpenCopilot 
-}: TodayViewProps) => {
+  onNavigateSection: _onNavigateSection}: TodayViewProps) => {
   const items = useStore(state => state.items);
   const addItem = useStore(state => state.addItem);
   const updateItem = useStore(state => state.updateItem);
@@ -388,11 +385,7 @@ export const TodayView = ({
           <button 
             type="button"
             onClick={() => {
-              if (onOpenCopilot) {
-                onOpenCopilot('Generate a comprehensive executive daily briefing and 80/20 prioritization plan for today across my 5 Life Pillars and active tasks.');
-              } else {
-                setShowTodayPromptModal(true);
-              }
+              setShowTodayPromptModal(true);
             }}
             className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-sm shadow-lg shadow-[#2E7D5B]/25 hover:shadow-[#2E7D5B]/40 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer tracking-wide"
           >

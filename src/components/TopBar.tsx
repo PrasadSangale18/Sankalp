@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sun, Moon, Search, Plus, Sparkles } from 'lucide-react';
+import { Sun, Moon, Search, Plus } from 'lucide-react';
 import { SidebarToggleButton } from './SidebarToggleButton';
 import { Button } from './ui/button';
 
@@ -13,8 +13,6 @@ interface TopBarProps {
   activePillar?: string;
   onQuickCapture?: () => void;
   onOpenPromptWise?: () => void;
-  onOpenCopilot?: () => void;
-  isCopilotOpen?: boolean;
   pageTitle?: string;
   onSearchClick?: () => void;
   onToggleSidebar?: () => void;
@@ -40,8 +38,6 @@ export const TopBar: React.FC<TopBarProps> = ({
   activePillar: _activePillar,
   onQuickCapture,
   onOpenPromptWise: _onOpenPromptWise,
-  onOpenCopilot,
-  isCopilotOpen = false,
   onSearchClick,
   pageTitle = "Dashboard",
   onToggleSidebar,
@@ -98,7 +94,7 @@ export const TopBar: React.FC<TopBarProps> = ({
 
       {/* Center: Big Capital SANKALP Brand Title (Hidden when viewport is constrained or Copilot panel is open to avoid collision with controls) */}
       <div className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center justify-center pointer-events-auto z-10 ${
-        isCopilotOpen ? 'hidden 2xl:flex' : 'hidden lg:flex'
+        'hidden lg:flex'
       }`}>
         <button
           type="button"
@@ -151,18 +147,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           )}
         </button>
 
-        {/* Quick Open Copilot Button (shown when Copilot is closed) */}
-        {onOpenCopilot && !isCopilotOpen && (
-          <button
-            type="button"
-            onClick={onOpenCopilot}
-            className="p-2 rounded-xl text-[#202820] hover:text-[#2E7D5B] dark:text-slate-300 dark:hover:text-white hover:bg-[#EAF2E8] dark:hover:bg-white/[0.08] border border-transparent hover:border-[#E1E8DF] dark:hover:border-white/[0.1] transition-all active:scale-95 flex items-center justify-center cursor-pointer select-none shrink-0"
-            title="Open SANKALP Copilot"
-          >
-            <Sparkles className="w-5 h-5 text-[#2E7D5B] dark:text-[#72C68B]" strokeWidth={2} />
-          </button>
-        )}
-
+        
         {/* Optional Right Action Slot */}
         {children && (
           <div className="hidden md:flex items-center">

@@ -47,7 +47,6 @@ const ProductivityAnalyticsView = safeLazy(() => import('./components/Productivi
 const CommandPalette = safeLazy(() => import('./components/CommandPalette').then(m => ({ default: m.CommandPalette })));
 const ExportModal = safeLazy(() => import('./components/ExportModal').then(m => ({ default: m.ExportModal })));
 const PromptWiseModal = safeLazy(() => import('./components/PromptWiseModal').then(m => ({ default: m.PromptWiseModal })));
-const PrahariCopilotChat = safeLazy(() => import('./components/chat/PrahariCopilotChat').then(m => ({ default: m.PrahariCopilotChat })));
 const FlowCockpitModal = safeLazy(() => import('./components/focus/FlowCockpitModal').then(m => ({ default: m.FlowCockpitModal })));
 const EveningChronicleModal = safeLazy(() => import('./components/productivity/EveningChronicleModal').then(m => ({ default: m.EveningChronicleModal })));
 const ProcrastinationLabModal = safeLazy(() => import('./components/canvas/ProcrastinationLabModal').then(m => ({ default: m.ProcrastinationLabModal })));
@@ -238,29 +237,7 @@ export default function App() {
   const [activePillar, setActivePillar] = useState<PillarId | 'all'>("all");
   const [showUtilitiesModal, setShowUtilitiesModal] = useState(false);
   
-  // Prahari Copilot, Flow, and Journal state (Defaults to open on desktop alongside Sidebar)
-  const [showCopilot, setShowCopilot] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('sankalp_copilot_open_v3');
-      if (saved !== null) return saved === 'true';
-      return window.innerWidth >= 1024;
-    }
-    return true;
-  });
-
-  const handleToggleCopilot = useCallback((forceState?: boolean) => {
-    setShowCopilot(prev => {
-      const next = typeof forceState === 'boolean' ? forceState : !prev;
-      try {
-        localStorage.setItem('sankalp_copilot_open_v3', String(next));
-      } catch {}
-      return next;
-    });
-  }, []);
-
-  const [copilotDocked, setCopilotDocked] = useState(false);
-  const [copilotPrompt, setCopilotPrompt] = useState<string | undefined>(undefined);
-  const [showFlowModal, setShowFlowModal] = useState(false);
+    const [showFlowModal, setShowFlowModal] = useState(false);
   const [flowFocusTask, setFlowFocusTask] = useState<Item | null>(null);
   const [showJournalModal, setShowJournalModal] = useState(false);
   
@@ -445,12 +422,7 @@ export default function App() {
       <Sidebar 
         currentTab={activeSection}
         onTabChange={(tab) => {
-          if (tab === 'assistant') {
-            setCopilotPrompt(undefined);
-            handleToggleCopilot(true);
-          } else {
-            setActiveSection(tab);
-          }
+          setActiveSection(tab);
           if (isMobile) setSidebarOpen(false);
         }}
         isMobile={isMobile}
@@ -475,8 +447,6 @@ export default function App() {
       <main 
         className={`flex-1 flex flex-col h-screen relative z-1 overflow-hidden transition-all duration-300 ease-in-out ${
           isPinned ? 'lg:pl-[272px]' : 'lg:pl-0'
-        } ${
-          showCopilot ? (copilotDocked ? 'lg:pr-[500px]' : 'lg:pr-[440px]') : ''
         }`}
       >
         {/* Scrollable Viewport with Sticky Liquid Glass TopBar */}
@@ -501,11 +471,6 @@ export default function App() {
             onToggleDarkMode={toggleTheme}
             activePillar={activeSection === 'tasks' ? activePillar : undefined}
             onOpenPromptWise={() => setShowPromptModal(true)}
-            isCopilotOpen={showCopilot}
-            onOpenCopilot={() => {
-              setCopilotPrompt(undefined);
-              handleToggleCopilot(true);
-            }}
             onQuickCapture={() => {
               setEditingTask(undefined);
               setCaptureTarget('inbox');
@@ -827,10 +792,6 @@ export default function App() {
             <Suspense fallback={<SankalpLoadingFallback message="Loading System Architecture & Literature Archive..." />}>
               <SystemArchitectureView 
                 onNavigateSection={(sec) => setActiveSection(sec)}
-                onOpenCopilot={(prompt) => {
-                  setCopilotPrompt(prompt);
-                  handleToggleCopilot(true);
-                }}
               />
             </Suspense>
           )}
@@ -1190,19 +1151,7 @@ export default function App() {
       )}
 
 
-      {/* Prahari Antigravity AI Copilot Dock / Slide-out Chat */}
-      {showCopilot && (
-        <Suspense fallback={null}>
-          <PrahariCopilotChat
-            isOpen={showCopilot}
-            onClose={() => handleToggleCopilot(false)}
-            initialPrompt={copilotPrompt}
-            isDocked={copilotDocked}
-            onToggleDock={() => setCopilotDocked(prev => !prev)}
-          />
-        </Suspense>
-      )}
-
+      
       {/* Global Focus Flow Cockpit Modal */}
       {showFlowModal && (
         <Suspense fallback={null}>
