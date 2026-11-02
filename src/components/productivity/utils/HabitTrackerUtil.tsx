@@ -27,6 +27,10 @@ export interface HabitItem {
   reward?: string;     // Prize telling brain cycle is worth continuing
   ifThen?: string;     // "If-Then" contingency protocol
   environment?: string;// Environment adjustment
+  mini?: string;       // Low-energy baseline (impossible to fail)
+  plus?: string;       // Moderate target
+  elite?: string;      // High-energy stretch
+  tierMap?: Record<string, 'mini' | 'plus' | 'elite'>; // Date -> Tier achieved
 }
 
 type ViewMode = 'week' | 'month';
@@ -67,6 +71,10 @@ export const HabitTrackerUtil: React.FC = () => {
   const [habitReward, setHabitReward] = useState('');
   const [habitIfThen, setHabitIfThen] = useState('');
   const [habitEnv, setHabitEnv] = useState('');
+  const [habitMini, setHabitMini] = useState('');
+  const [habitPlus, setHabitPlus] = useState('');
+  const [habitElite, setHabitElite] = useState('');
+  const [showNeuroscience, setShowNeuroscience] = useState(false);
   const [viewMode, setViewMode] = useState<ViewMode>('week');
   const [anchorDate, setAnchorDate] = useState<Date>(() => new Date());
 
@@ -102,7 +110,10 @@ export const HabitTrackerUtil: React.FC = () => {
       routine: habitRoutine.trim() || undefined,
       reward: habitReward.trim() || undefined,
       ifThen: habitIfThen.trim() || undefined,
-      environment: habitEnv.trim() || undefined
+      environment: habitEnv.trim() || undefined,
+      mini: habitMini.trim() || undefined,
+      plus: habitPlus.trim() || undefined,
+      elite: habitElite.trim() || undefined
     };
     saveHabits([...habits, newHabit]);
     setInputHabitName('');
@@ -111,6 +122,9 @@ export const HabitTrackerUtil: React.FC = () => {
     setHabitReward('');
     setHabitIfThen('');
     setHabitEnv('');
+    setHabitMini('');
+    setHabitPlus('');
+    setHabitElite('');
     setShowArchitectureBuilder(false);
   };
 
@@ -389,6 +403,53 @@ export const HabitTrackerUtil: React.FC = () => {
         {/* 3-Pillar Architecture Expansion Panel */}
         {showArchitectureBuilder && (
           <div className="p-4 rounded-xl bg-[#202120] border border-[#3e423e] space-y-4 animate-in fade-in duration-150">
+            {/* Pillar 4: Elastic Habit Tiers (Stephen Guise) */}
+            <div className="p-3.5 rounded-lg bg-[#2a2b2a] border border-amber-500/30 space-y-2.5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                <div className="flex items-center gap-1.5 text-[11px] font-bold text-amber-400 uppercase tracking-wider font-mono">
+                  <Flame size={13} className="text-amber-400" />
+                  <span>4. Elastic Habits System (Mini • Plus • Elite)</span>
+                </div>
+                <span className="text-[10px] text-amber-300/80 font-mono italic">
+                  "Consistency wires the brain. Intensity is optional."
+                </span>
+              </div>
+              <p className="text-[11px] text-slate-300 leading-relaxed">
+                Eliminate all-or-nothing failure. Define 3 flexible levels so you can win the day regardless of your energy reserves:
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div>
+                  <label className="text-[10px] text-emerald-400 font-bold block mb-1">🟢 MINI (Low-Energy Baseline — Impossible to fail)</label>
+                  <input
+                    type="text"
+                    value={habitMini}
+                    onChange={(e) => setHabitMini(e.target.value)}
+                    placeholder="e.g. 20 push-ups / 2 pages / 2 min stretch"
+                    className="w-full px-2.5 py-1.5 rounded bg-[#1c1d1c] border border-emerald-500/30 text-xs text-slate-200 outline-none focus:border-emerald-400"
+                  />
+                </div>
+                <div>
+                  <label className="text-[10px] text-sky-400 font-bold block mb-1">🔵 PLUS (Moderate Standard Workload)</label>
+                  <input
+                    type="text"
+                    value={habitPlus}
+                    onChange={(e) => setHabitPlus(e.target.value)}
+                    placeholder="e.g. 20-minute workout / 1 full chapter"
+                    className="w-full px-2.5 py-1.5 rounded bg-[#1c1d1c] border border-sky-500/30 text-xs text-slate-200 outline-none focus:border-sky-400"
+                  />
+                </div>
+                <div>
+                  <label className="text-[10px] text-purple-400 font-bold block mb-1">🟣 ELITE (Peak High-Energy Stretch)</label>
+                  <input
+                    type="text"
+                    value={habitElite}
+                    onChange={(e) => setHabitElite(e.target.value)}
+                    placeholder="e.g. 60-minute training session / 1 module"
+                    className="w-full px-2.5 py-1.5 rounded bg-[#1c1d1c] border border-purple-500/30 text-xs text-slate-200 outline-none focus:border-purple-400"
+                  />
+                </div>
+              </div>
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {/* Pillar 1: Routine Development */}
               <div className="space-y-2 p-3 rounded-lg bg-[#2a2b2a] border border-[#414441]">
@@ -555,6 +616,54 @@ export const HabitTrackerUtil: React.FC = () => {
         >
           <ChevronRight size={16} />
         </button>
+      </div>
+
+      {/* ANDREW HUBERMAN: NEUROSCIENCE OF HABIT ARCHITECTURE */}
+      <div className="p-4 rounded-xl bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-cyan-500/10 border border-emerald-500/20 space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold border border-emerald-500/30">
+              Dr. Andrew Huberman • Neuroscience Framework
+            </span>
+            <h3 className="text-xs sm:text-sm font-bold text-slate-100">
+              The Neuroscience of Habit Formation &amp; Calorie Conservation
+            </h3>
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowNeuroscience(!showNeuroscience)}
+            className="text-[11px] font-mono font-bold text-emerald-400 hover:text-emerald-300 underline cursor-pointer"
+          >
+            {showNeuroscience ? 'Hide Neuroscience Insights' : 'View Brain Energy Telemetry'}
+          </button>
+        </div>
+
+        {showNeuroscience && (
+          <div className="space-y-3 pt-2 border-t border-emerald-500/20 animate-in fade-in duration-150">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div className="p-3 rounded-lg bg-[#202120] border border-[#3e423e] space-y-1">
+                <span className="text-[10px] font-mono font-bold text-sky-400 uppercase">1. Brain Calorie Economics</span>
+                <p className="text-slate-300 text-[11px] leading-relaxed">
+                  The brain is only <strong>1.9% of body mass</strong>, yet consumes <strong>21% of resting metabolic energy</strong> (Liver: 17.6%, Skeletal Muscle: 21.2%, Heart: 8.9%, Kidney: 8%, Adipose: 5.4%). The nervous system creates habits to make behavior <em>cheaper and faster to run</em>.
+                </p>
+              </div>
+
+              <div className="p-3 rounded-lg bg-[#202120] border border-[#3e423e] space-y-1">
+                <span className="text-[10px] font-mono font-bold text-amber-400 uppercase">2. The Forest Trail Metaphor</span>
+                <p className="text-slate-300 text-[11px] leading-relaxed">
+                  Repetition carves a clear path through a dense forest. Over time, the <strong>cue activates the circuit before you consciously decide</strong>—which is why automated habits feel like they "just happen."
+                </p>
+              </div>
+
+              <div className="p-3 rounded-lg bg-[#202120] border border-[#3e423e] space-y-1">
+                <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase">3. Smart Neural Design</span>
+                <p className="text-slate-300 text-[11px] leading-relaxed">
+                  <strong>Control the cue</strong>, <strong>reduce friction</strong>, and <strong>lower the threat level</strong>. Big rigid goals spike perceived effort. Make the desired action impossible to fail on low-energy days.
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* STATS CARDS (SHOWN WHEN HABITS EXIST) */}

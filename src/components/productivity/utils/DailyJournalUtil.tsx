@@ -168,6 +168,40 @@ export const DailyJournalUtil: React.FC = () => {
     saveAllEntries(updated);
   };
 
+  const handleInsertFranklin = () => {
+    if (!activeEntry) return;
+    const franklinTemplate = `## 🌅 Morning Intention (Benjamin Franklin)
+**What good shall I do today?**
+- [ ] Good intention #1: 
+- [ ] Good intention #2: 
+
+---
+
+## 🌙 Evening Review (Benjamin Franklin)
+**What good have I done today?**
+- ✅ Action taken: 
+- 💡 Lesson / mistake recognized: 
+`;
+    const newContent = activeEntry.content
+      ? `${activeEntry.content}\n\n${franklinTemplate}`
+      : franklinTemplate;
+    handleContentChange(newContent);
+  };
+
+  const handleInsert5x5 = () => {
+    if (!activeEntry) return;
+    const template5x5 = `## 🧭 The 5x5 Perspective Filter
+**If it won't matter in 5 years, don't spend more than 5 minutes being upset.**
+- Trigger / Friction: 
+- Will this matter in 5 years? (Yes/No): 
+- Decision: Reframe immediately, drop cognitive residue, and return to MIT.
+`;
+    const newContent = activeEntry.content
+      ? `${activeEntry.content}\n\n${template5x5}`
+      : template5x5;
+    handleContentChange(newContent);
+  };
+
   // Change date for active entry (One entry per date rule)
   const handleDateChange = (newDate: string) => {
     if (!activeEntry || !newDate || newDate === activeEntry.date) return;
@@ -586,6 +620,31 @@ export const DailyJournalUtil: React.FC = () => {
               </button>
             </div>
           </div>
+
+          {/* Quick Reflection Presets Bar */}
+          {activeTab === 'write' && (
+            <div className="px-4 py-2 border-b border-[#414441]/50 bg-[#161b17] flex flex-wrap items-center gap-2 text-xs">
+              <span className="text-[10.5px] font-mono text-slate-400 font-bold uppercase tracking-wider">
+                Reflection Presets:
+              </span>
+              <button
+                type="button"
+                onClick={handleInsertFranklin}
+                className="px-2.5 py-1 rounded-md bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[11px] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                title="Insert Benjamin Franklin Two Questions technique (Morning & Evening)"
+              >
+                <span>📜 Franklin Two Questions</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleInsert5x5}
+                className="px-2.5 py-1 rounded-md bg-teal-500/10 hover:bg-teal-500/20 text-teal-400 border border-teal-500/30 text-[11px] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                title="Insert 5x5 Perspective Filter (Will this matter in 5 years?)"
+              >
+                <span>🧭 5x5 Rule Reframe</span>
+              </button>
+            </div>
+          )}
 
           {/* Editor Body */}
           <div className="p-4 sm:p-6 min-h-[340px]">

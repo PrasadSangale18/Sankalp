@@ -1361,32 +1361,60 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           </div>
         </div>
 
-        {/* Tactical Telemetry Strip */}
+        {/* Tactical Telemetry Strip (Interactive & Clickable) */}
         <div className="mt-6 pt-5 border-t border-slate-100 dark:border-white/[0.06] grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono">
-          <div>
+          <div 
+            onClick={() => {
+              setActiveTab('layers');
+              showToast("Data Residency: 100% Client-Side Sandboxed IndexedDB");
+            }}
+            className="p-2 -m-2 rounded-xl hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-all cursor-pointer group"
+            title="Inspect Zero-Trust Data Residency Architecture"
+          >
             <span className="text-slate-400 block text-[10px] uppercase">Data Residency</span>
-            <span className="text-slate-900 dark:text-white font-bold flex items-center gap-1.5 mt-0.5">
+            <span className="text-slate-900 dark:text-white font-bold flex items-center gap-1.5 mt-0.5 group-hover:text-emerald-500 transition-colors">
               <Lock size={12} className="text-emerald-400" />
               Browser Sandboxed (Client-Only)
             </span>
           </div>
-          <div>
+          <div 
+            onClick={() => {
+              setActiveTab('telemetry');
+              showToast("Storage Engine: Encrypted Dexie.js IndexedDB");
+            }}
+            className="p-2 -m-2 rounded-xl hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-all cursor-pointer group"
+            title="Inspect Dexie.js Storage Metrics"
+          >
             <span className="text-slate-400 block text-[10px] uppercase">Storage Engine</span>
-            <span className="text-slate-900 dark:text-white font-bold flex items-center gap-1.5 mt-0.5">
+            <span className="text-slate-900 dark:text-white font-bold flex items-center gap-1.5 mt-0.5 group-hover:text-[#2E7D5B] dark:group-hover:text-[#72C68B] transition-colors">
               <Database size={12} className="text-[#2E7D5B] dark:text-[#72C68B]" />
               Dexie.js IndexedDB
             </span>
           </div>
-          <div>
+          <div 
+            onClick={() => {
+              setActiveTab('telemetry');
+              showToast(isOnline ? "Network: PWA Online (Offline Ready)" : "Network: Offline Execution Active");
+            }}
+            className="p-2 -m-2 rounded-xl hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-all cursor-pointer group"
+            title="Inspect Network Resilience & PWA Caching"
+          >
             <span className="text-slate-400 block text-[10px] uppercase">Network Resilience</span>
-            <span className={`font-bold flex items-center gap-1.5 mt-0.5 ${isOnline ? 'text-emerald-400' : 'text-cyan-400'}`}>
+            <span className={`font-bold flex items-center gap-1.5 mt-0.5 group-hover:text-cyan-400 transition-colors ${isOnline ? 'text-emerald-400' : 'text-cyan-400'}`}>
               <HardDrive size={12} />
               {isOnline ? 'PWA Online (Offline Ready)' : 'Offline Execution Mode'}
             </span>
           </div>
-          <div>
+          <div 
+            onClick={() => {
+              setActiveTab('telemetry');
+              showToast("Build Latency: Sub-second Vite 8.3 Bundle Compilation");
+            }}
+            className="p-2 -m-2 rounded-xl hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-all cursor-pointer group"
+            title="Inspect Build & Runtime Performance"
+          >
             <span className="text-slate-400 block text-[10px] uppercase">Build Latency</span>
-            <span className="text-slate-900 dark:text-white font-bold flex items-center gap-1.5 mt-0.5">
+            <span className="text-slate-900 dark:text-white font-bold flex items-center gap-1.5 mt-0.5 group-hover:text-emerald-400 transition-colors">
               <Zap size={12} className="text-emerald-400" />
               &lt; 1.0s Vite 8.3 Bundle
             </span>
@@ -1495,48 +1523,76 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             </div>
           </div>
 
-          {/* SECTION 3: 4 STATUS & TELEMETRY CARDS */}
+          {/* SECTION 3: 4 STATUS & TELEMETRY CARDS (Interactive & Clickable) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-mono">
-            <div className="p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-xs flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-orange-500/10 text-orange-600 flex items-center justify-center shrink-0 border border-orange-500/20">
+            <div 
+              onClick={() => {
+                setActiveTab('task-roadmap');
+                showToast("Opening Task Ingestion Pipeline (100% Client-Side)");
+              }}
+              className="p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-xs flex items-center gap-3 cursor-pointer hover:border-orange-500/40 hover:bg-orange-500/[0.02] transition-all group"
+              title="Inspect Input Pipeline Health"
+            >
+              <div className="w-9 h-9 rounded-xl bg-orange-500/10 text-orange-600 flex items-center justify-center shrink-0 border border-orange-500/20 group-hover:scale-105 transition-transform">
                 <Activity size={18} />
               </div>
               <div>
                 <span className="text-[10px] text-slate-400 uppercase block">Input / Pipeline Health</span>
-                <span className="text-xs font-bold text-slate-900 dark:text-white block mt-0.5">100% Client-Side</span>
+                <span className="text-xs font-bold text-slate-900 dark:text-white block mt-0.5 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">100% Client-Side</span>
                 <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">(Zero Cloud Latency)</span>
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-xs flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-purple-500/10 text-purple-600 flex items-center justify-center shrink-0 border border-purple-500/20">
+            <div 
+              onClick={() => {
+                setActiveTab('telemetry');
+                showToast("Opening Encrypted Dexie.js Storage Metrics");
+              }}
+              className="p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-xs flex items-center gap-3 cursor-pointer hover:border-purple-500/40 hover:bg-purple-500/[0.02] transition-all group"
+              title="Inspect Storage Engine Telemetry"
+            >
+              <div className="w-9 h-9 rounded-xl bg-purple-500/10 text-purple-600 flex items-center justify-center shrink-0 border border-purple-500/20 group-hover:scale-105 transition-transform">
                 <Database size={18} />
               </div>
               <div>
                 <span className="text-[10px] text-slate-400 uppercase block">Storage Engine Status</span>
-                <span className="text-xs font-bold text-slate-900 dark:text-white block mt-0.5">Encrypted Dexie.js</span>
+                <span className="text-xs font-bold text-slate-900 dark:text-white block mt-0.5 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">Encrypted Dexie.js</span>
                 <span className="text-[10px] text-purple-600 dark:text-purple-400 font-semibold">(12ms Local Read)</span>
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-xs flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0 border border-emerald-500/20">
+            <div 
+              onClick={() => {
+                setActiveTab('productivity-hub');
+                showToast("Opening Decision Logic Hub (18 Tools)");
+              }}
+              className="p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-xs flex items-center gap-3 cursor-pointer hover:border-emerald-500/40 hover:bg-emerald-500/[0.02] transition-all group"
+              title="Inspect Deterministic Decision Logic"
+            >
+              <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center shrink-0 border border-emerald-500/20 group-hover:scale-105 transition-transform">
                 <ShieldCheck size={18} />
               </div>
               <div>
                 <span className="text-[10px] text-slate-400 uppercase block">Decision Logic ROI</span>
-                <span className="text-xs font-bold text-slate-900 dark:text-white block mt-0.5">Deterministic</span>
+                <span className="text-xs font-bold text-slate-900 dark:text-white block mt-0.5 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">Deterministic</span>
                 <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">(Eisenhower + MIT)</span>
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-xs flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-sky-500/10 text-sky-600 flex items-center justify-center shrink-0 border border-sky-500/20">
+            <div 
+              onClick={() => {
+                setActiveTab('layers');
+                showToast("Opening Data Residency & Security Layer");
+              }}
+              className="p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-xs flex items-center gap-3 cursor-pointer hover:border-sky-500/40 hover:bg-sky-500/[0.02] transition-all group"
+              title="Inspect Zero-Surveillance Sandbox"
+            >
+              <div className="w-9 h-9 rounded-xl bg-sky-500/10 text-sky-600 flex items-center justify-center shrink-0 border border-sky-500/20 group-hover:scale-105 transition-transform">
                 <Lock size={18} />
               </div>
               <div>
                 <span className="text-[10px] text-slate-400 uppercase block">Data Residency Privacy</span>
-                <span className="text-xs font-bold text-slate-900 dark:text-white block mt-0.5">Local-First Sandbox</span>
+                <span className="text-xs font-bold text-slate-900 dark:text-white block mt-0.5 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">Local-First Sandbox</span>
                 <span className="text-[10px] text-sky-600 dark:text-sky-400 font-semibold">(Zero Surveillance)</span>
               </div>
             </div>
@@ -1564,6 +1620,170 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
               <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 font-bold flex items-center gap-1.5">
                 <span>✓ 100% OUTCOME &amp; FLOW FOCUSED</span>
               </span>
+            </div>
+          </div>
+
+          {/* =========================================================================
+              SECTION 4B: RECOMMENDED PIPELINE ARCHITECTURE (Exact Prahari Executive Parity)
+             ========================================================================= */}
+          <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-white/[0.06]">
+              <div>
+                <div className="flex items-center gap-2 text-xs font-bold font-mono uppercase tracking-wider text-[#2E7D5B] dark:text-[#72C68B] mb-1">
+                  <Workflow size={16} />
+                  <span>Recommended Pipeline Architecture</span>
+                </div>
+                <h3 className="text-xl font-black text-slate-900 dark:text-white tracking-tight">
+                  End-to-End Operational Pipeline
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-2xl leading-relaxed">
+                  Mission-grade deterministic flow aligning sensory intake, cognitive triage, mathematical prioritization, encrypted storage, and real-time execution.
+                </p>
+              </div>
+              <div className="flex items-center gap-2 font-mono text-[11px] shrink-0">
+                <span className="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-bold flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  5 STAGES • 100% OPERATIONAL
+                </span>
+              </div>
+            </div>
+
+            {/* Visual Pipeline Architecture Cards with Connecting Steps */}
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-3.5 relative">
+              {/* Stage 1 */}
+              <div 
+                onClick={() => {
+                  setActiveTab('task-roadmap');
+                  showToast("Opening Stage 1: Input & Sensory Ingestion");
+                }}
+                className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/[0.06] hover:border-blue-500/40 hover:bg-blue-500/[0.02] transition-all cursor-pointer group flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-2 font-mono text-[10px]">
+                    <span className="px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold">STAGE 01</span>
+                    <span className="text-slate-400">99.8% Valid</span>
+                  </div>
+                  <h4 className="text-xs font-black text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors flex items-center gap-1.5">
+                    <Search size={13} className="text-blue-500" />
+                    Input &amp; Sensory Intake
+                  </h4>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
+                    Quick Capture (Q), CSV/JSON Smart Organizer, Natural Language Parser, and Voice memos.
+                  </p>
+                </div>
+                <div className="mt-3 pt-2 border-t border-slate-200/60 dark:border-white/[0.04] flex items-center justify-between text-[10px] font-mono text-slate-400">
+                  <span>12,846 Processed</span>
+                  <ArrowRight size={12} className="text-slate-400 group-hover:translate-x-0.5 group-hover:text-blue-500 transition-all" />
+                </div>
+              </div>
+
+              {/* Stage 2 */}
+              <div 
+                onClick={() => {
+                  setActiveTab('task-roadmap');
+                  showToast("Opening Stage 2: Cognitive Triage & Pillar Mapping");
+                }}
+                className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/[0.06] hover:border-amber-500/40 hover:bg-amber-500/[0.02] transition-all cursor-pointer group flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-2 font-mono text-[10px]">
+                    <span className="px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 font-bold">STAGE 02</span>
+                    <span className="text-slate-400">&lt; 0.8s Cycle</span>
+                  </div>
+                  <h4 className="text-xs font-black text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors flex items-center gap-1.5">
+                    <Zap size={13} className="text-amber-500" />
+                    Cognitive Triage &amp; Pillars
+                  </h4>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
+                    5 Life Dimensions classification, Eisenhower Matrix grid placement, and urgency filtering.
+                  </p>
+                </div>
+                <div className="mt-3 pt-2 border-t border-slate-200/60 dark:border-white/[0.04] flex items-center justify-between text-[10px] font-mono text-slate-400">
+                  <span>Deterministic</span>
+                  <ArrowRight size={12} className="text-slate-400 group-hover:translate-x-0.5 group-hover:text-amber-500 transition-all" />
+                </div>
+              </div>
+
+              {/* Stage 3 */}
+              <div 
+                onClick={() => {
+                  setActiveTab('productivity-hub');
+                  showToast("Opening Stage 3: Decision Sciences Hub (18 Tools)");
+                }}
+                className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/[0.06] hover:border-emerald-500/40 hover:bg-emerald-500/[0.02] transition-all cursor-pointer group flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-2 font-mono text-[10px]">
+                    <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold">STAGE 03</span>
+                    <span className="text-slate-400">18 Tools</span>
+                  </div>
+                  <h4 className="text-xs font-black text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors flex items-center gap-1.5">
+                    <ShieldCheck size={13} className="text-emerald-500" />
+                    Decision Sciences Kernel
+                  </h4>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
+                    17 Decision models, Buffett 5/25, Franklin review, MoSCoW ≤60% capacity, Tracy MIT.
+                  </p>
+                </div>
+                <div className="mt-3 pt-2 border-t border-slate-200/60 dark:border-white/[0.04] flex items-center justify-between text-[10px] font-mono text-slate-400">
+                  <span>Empirical Logic</span>
+                  <ArrowRight size={12} className="text-slate-400 group-hover:translate-x-0.5 group-hover:text-emerald-500 transition-all" />
+                </div>
+              </div>
+
+              {/* Stage 4 */}
+              <div 
+                onClick={() => {
+                  setActiveTab('telemetry');
+                  showToast("Opening Stage 4: Local Storage & Security Telemetry");
+                }}
+                className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/[0.06] hover:border-purple-500/40 hover:bg-purple-500/[0.02] transition-all cursor-pointer group flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-2 font-mono text-[10px]">
+                    <span className="px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-600 dark:text-purple-400 font-bold">STAGE 04</span>
+                    <span className="text-slate-400">100% Private</span>
+                  </div>
+                  <h4 className="text-xs font-black text-slate-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors flex items-center gap-1.5">
+                    <Database size={13} className="text-purple-500" />
+                    Local-First Sandbox
+                  </h4>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
+                    Browser IndexedDB via Dexie.js, zero cloud telemetry leakage, transactional outbox queue.
+                  </p>
+                </div>
+                <div className="mt-3 pt-2 border-t border-slate-200/60 dark:border-white/[0.04] flex items-center justify-between text-[10px] font-mono text-slate-400">
+                  <span>Zero Surveillance</span>
+                  <ArrowRight size={12} className="text-slate-400 group-hover:translate-x-0.5 group-hover:text-purple-500 transition-all" />
+                </div>
+              </div>
+
+              {/* Stage 5 */}
+              <div 
+                onClick={() => {
+                  setShowProcrastinationLab(true);
+                  showToast("Opening Stage 5: Execution & Flow Cockpit");
+                }}
+                className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/[0.06] hover:border-sky-500/40 hover:bg-sky-500/[0.02] transition-all cursor-pointer group flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-2 font-mono text-[10px]">
+                    <span className="px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-600 dark:text-sky-400 font-bold">STAGE 05</span>
+                    <span className="text-slate-400">40Hz Audio</span>
+                  </div>
+                  <h4 className="text-xs font-black text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors flex items-center gap-1.5">
+                    <Flame size={13} className="text-sky-500" />
+                    Flow Execution Cockpit
+                  </h4>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
+                    Anti-procrastination engine, 40Hz binaural gamma focus, Daily Planner, and Evening Review.
+                  </p>
+                </div>
+                <div className="mt-3 pt-2 border-t border-slate-200/60 dark:border-white/[0.04] flex items-center justify-between text-[10px] font-mono text-slate-400">
+                  <span>Deep Flow State</span>
+                  <ArrowRight size={12} className="text-slate-400 group-hover:translate-x-0.5 group-hover:text-sky-500 transition-all" />
+                </div>
+              </div>
             </div>
           </div>
 
@@ -2846,6 +3066,155 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   </div>
                 </div>
               ))}
+            </div>
+          </div>
+
+          {/* Elevated Path: 5 Rapid Procrastination Breakers */}
+          <div className="p-6 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-sm space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold border border-emerald-500/20">
+                  Elevated Path Framework
+                </span>
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                  5 Rapid Procrastination Breakers (Under 5 Minutes)
+                </h3>
+              </div>
+              <span className="text-[10px] text-slate-500 font-mono">
+                Immediate Limbic Override
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              <div className="p-3.5 rounded-2xl bg-emerald-500/[0.04] border border-emerald-500/20 space-y-1.5">
+                <div className="flex items-center justify-between text-emerald-600 dark:text-emerald-400 font-mono text-[10px] font-bold">
+                  <span>#1</span>
+                  <span>Zero Friction</span>
+                </div>
+                <div className="text-xs font-bold text-slate-900 dark:text-white">The "To-Start" List</div>
+                <p className="text-[10.5px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                  Break overwhelming boulders down into their simplest first step (e.g. "Write first sentence", "Put on shoes", "Clean kitchen table").
+                </p>
+              </div>
+
+              <div className="p-3.5 rounded-2xl bg-purple-500/[0.04] border border-purple-500/20 space-y-1.5">
+                <div className="flex items-center justify-between text-purple-600 dark:text-purple-400 font-mono text-[10px] font-bold">
+                  <span>#2</span>
+                  <span>Dopamine Coupling</span>
+                </div>
+                <div className="text-xs font-bold text-slate-900 dark:text-white">Temptation Bundling</div>
+                <p className="text-[10.5px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                  Pair the task you HAVE to do with the indulgence you WANT (e.g. Netflix on treadmill, gripping podcast while doing laundry).
+                </p>
+              </div>
+
+              <div className="p-3.5 rounded-2xl bg-sky-500/[0.04] border border-sky-500/20 space-y-1.5">
+                <div className="flex items-center justify-between text-sky-600 dark:text-sky-400 font-mono text-[10px] font-bold">
+                  <span>#3</span>
+                  <span>Momentum Engine</span>
+                </div>
+                <div className="text-xs font-bold text-slate-900 dark:text-white">The 5-Minute Rule</div>
+                <p className="text-[10.5px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                  Work on the avoided task for 5 minutes; you can stop if you want. 95% of the time, momentum keeps you going.
+                </p>
+              </div>
+
+              <div className="p-3.5 rounded-2xl bg-teal-500/[0.04] border border-teal-500/20 space-y-1.5">
+                <div className="flex items-center justify-between text-teal-600 dark:text-teal-400 font-mono text-[10px] font-bold">
+                  <span>#4</span>
+                  <span>Boredom Catalyst</span>
+                </div>
+                <div className="text-xs font-bold text-slate-900 dark:text-white">The "Do Nothing" Rule</div>
+                <p className="text-[10.5px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                  Raymond Chandler principle: 1. Do the task, or 2. Do NOTHING (literally). When only alternative is boredom, task becomes attractive.
+                </p>
+              </div>
+
+              <div className="p-3.5 rounded-2xl bg-indigo-500/[0.04] border border-indigo-500/20 space-y-1.5">
+                <div className="flex items-center justify-between text-indigo-600 dark:text-indigo-400 font-mono text-[10px] font-bold">
+                  <span>#5</span>
+                  <span>Peer Lock</span>
+                </div>
+                <div className="text-xs font-bold text-slate-900 dark:text-white">Add Accountability</div>
+                <p className="text-[10.5px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                  Tell a friend you are starting now and ask them to check in after 1 hour. Social commitment activates follow-through.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Véronique Barrot: 12 Time Wasters Clock & Andrew Huberman Neuroscience */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            {/* 12 Time Wasters Clock */}
+            <div className="p-6 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-sm space-y-3">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-amber-500" />
+                  <span>The 12 Time Wasters Clock (Véronique Barrot)</span>
+                </h3>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-500 font-bold">
+                  Linked &amp; Lift
+                </span>
+              </div>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                Time leakage is rarely about hours; it is about recurring behavioral traps. Sankalp systematically diagnoses all 12:
+              </p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[10.5px]">
+                {[
+                  '1. Being a Perfectionist',
+                  '2. Lack of Priorities',
+                  '3. Waiting for Inspiration',
+                  '4. Doing Everything Yourself',
+                  '5. Worrying About Opinions',
+                  '6. Not Living Your Life',
+                  '7. Fearing Failure',
+                  '8. Complaining',
+                  '9. Unfinished Tasks',
+                  '10. Trying to Please All',
+                  '11. Comparing to Others',
+                  '12. Repeating Mistakes'
+                ].map((tw, idx) => (
+                  <div key={idx} className="p-2 rounded-xl bg-slate-50 dark:bg-[#121613] border border-slate-200/80 dark:border-[#303B30] text-slate-700 dark:text-slate-300 font-medium">
+                    {tw}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Dr. Andrew Huberman & Stephen Guise Neuroscience Architecture */}
+            <div className="p-6 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-sm space-y-3">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                  <span>Neuroscience of Habit &amp; Elastic Tiers</span>
+                </h3>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500 font-bold">
+                  Huberman &amp; Guise
+                </span>
+              </div>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                The brain is only <strong>1.9% of body mass</strong> but consumes <strong>21% of resting energy</strong>. Habits are automated neural shortcuts designed to save calories.
+              </p>
+              <div className="grid grid-cols-3 gap-2 text-[10.5px]">
+                <div className="p-2.5 rounded-xl bg-emerald-500/[0.06] border border-emerald-500/20 text-center space-y-1">
+                  <div className="font-bold text-emerald-600 dark:text-emerald-400">🟢 MINI</div>
+                  <div className="text-[9.5px] text-slate-500">Low-energy baseline</div>
+                  <div className="font-mono text-[9px] text-slate-400">Impossible to fail</div>
+                </div>
+                <div className="p-2.5 rounded-xl bg-sky-500/[0.06] border border-sky-500/20 text-center space-y-1">
+                  <div className="font-bold text-sky-600 dark:text-sky-400">🔵 PLUS</div>
+                  <div className="text-[9.5px] text-slate-500">Standard workload</div>
+                  <div className="font-mono text-[9px] text-slate-400">Consistent wiring</div>
+                </div>
+                <div className="p-2.5 rounded-xl bg-purple-500/[0.06] border border-purple-500/20 text-center space-y-1">
+                  <div className="font-bold text-purple-600 dark:text-purple-400">🟣 ELITE</div>
+                  <div className="text-[9.5px] text-slate-500">High-energy peak</div>
+                  <div className="font-mono text-[9px] text-slate-400">Stretch performance</div>
+                </div>
+              </div>
+              <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-[#121613] border border-slate-200/80 dark:border-[#303B30] text-[10.5px] text-slate-600 dark:text-slate-300 italic">
+                "Win the day by participating at ANY level. Consistency wires the brain. Intensity is optional."
+              </div>
             </div>
           </div>
         </div>

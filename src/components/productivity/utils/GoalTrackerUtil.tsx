@@ -28,7 +28,7 @@ export interface GoalItem {
   createdAt: number;
 }
 
-type GoalFilter = 'All' | 'Active' | 'Completed' | 'Overdue';
+type GoalFilter = 'All' | 'Active' | 'Completed' | 'Overdue' | 'Buffett 5/25';
 
 export const GoalTrackerUtil: React.FC = () => {
   const [goals, setGoals] = useState<GoalItem[]>(() => {
@@ -172,7 +172,13 @@ export const GoalTrackerUtil: React.FC = () => {
   };
 
   const filteredGoals = useMemo(() => {
-    return goals.filter(g => {
+    return goals.filter((g, idx) => {
+      if (filter === 'Buffett 5/25') {
+        // Under Buffett 5/25, show only top 5 active goals
+        const status = getGoalStatus(g);
+        if (status === 'Completed') return false;
+        return idx < 5;
+      }
       const status = getGoalStatus(g);
       if (filter === 'Active') return status === 'Not Started' || status === 'In Progress';
       if (filter === 'Completed') return status === 'Completed';
@@ -272,15 +278,45 @@ export const GoalTrackerUtil: React.FC = () => {
         </button>
       </form>
 
+      {/* WARREN BUFFETT 5/25 GUARDRAIL BANNER */}
+      {goals.length >= 5 && (
+        <div className="p-3.5 rounded-2xl bg-amber-500/[0.04] dark:bg-amber-500/[0.02] border border-amber-500/20 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-sans">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0 border border-amber-500/20">
+              <Star size={16} />
+            </div>
+            <div>
+              <span className="font-bold text-amber-500 font-mono text-[11px] uppercase tracking-wider block">
+                Warren Buffett 5/25 Rule Invariant
+              </span>
+              <p className="text-[11px] text-slate-400 leading-tight mt-0.5">
+                Focus strictly on your <strong>Top 5 Priorities</strong>. Goals #6–#{goals.length} become your <em>Avoid-At-All-Costs List</em> to prevent decision fatigue.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setFilter(f => f === 'Buffett 5/25' ? 'All' : 'Buffett 5/25')}
+            className={`px-3 py-1.5 rounded-xl font-bold font-mono text-[11px] transition-all cursor-pointer shrink-0 border ${
+              filter === 'Buffett 5/25'
+                ? 'bg-amber-500 text-slate-950 border-amber-400 shadow-xs'
+                : 'bg-amber-500/10 text-amber-500 hover:bg-amber-500/20 border-amber-500/30'
+            }`}
+          >
+            {filter === 'Buffett 5/25' ? '✓ Showing Top 5 Only' : 'Filter Top 5 Only'}
+          </button>
+        </div>
+      )}
+
       {/* FILTERS & STATUS ROW */}
       <div className="flex items-center justify-between pb-1">
-        <div className="flex items-center gap-1.5">
-          {(['All', 'Active', 'Completed', 'Overdue'] as const).map((tab) => (
+        <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+          {(['All', 'Active', 'Completed', 'Overdue', 'Buffett 5/25'] as const).map((tab) => (
             <button
               key={tab}
               type="button"
               onClick={() => setFilter(tab)}
-              className={`px-3 py-1 rounded-md text-xs font-medium cursor-pointer transition-colors ${
+              className={`px-3 py-1 rounded-md text-xs font-medium cursor-pointer transition-colors whitespace-nowrap ${
                 filter === tab
                   ? 'bg-[#2E7D5B] dark:bg-[#39845A] border border-[#2E7D5B] dark:border-[#39845A] text-white shadow-xs'
                   : 'text-slate-400 hover:text-slate-200 border border-transparent'
@@ -310,6 +346,7 @@ export const GoalTrackerUtil: React.FC = () => {
             const doneMilestones = goal.milestones.filter(m => m.isDone).length;
             const pct = totalMilestones > 0 ? Math.round((doneMilestones / totalMilestones) * 100) : 0;
             const isExpanded = expandedGoalId === goal.id;
+            const globalIndex = goals.findIndex(g => g.id === goal.id);
 
             return (
               <div
@@ -329,6 +366,16 @@ export const GoalTrackerUtil: React.FC = () => {
 
                     <div className="flex-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
+                        {globalIndex !== -1 && (
+                          <span className={`px-1.5 py-0.5 rounded text-[9.5px] font-mono font-bold ${
+                            globalIndex < 5
+                              ? 'bg-amber-500/15 text-amber-500 border border-amber-500/30'
+                              : 'bg-rose-500/10 text-rose-400 border border-rose-500/20'
+                          }`}>
+                            {globalIndex < 5 ? `#${globalIndex + 1} Top 5 Must-Win` : `#${globalIndex + 1} Avoid-At-All-Costs`}
+                          </span>
+                        )}
+
                         <span className="font-semibold text-sm text-slate-100 truncate">
                           {goal.title}
                         </span>

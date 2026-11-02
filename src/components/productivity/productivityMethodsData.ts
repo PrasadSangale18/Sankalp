@@ -536,11 +536,16 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
   // =========================================================================
   {
     id: 'feynman-technique',
-    name: 'The Feynman Technique',
-    tagline: 'Master any complex concept by explaining it in simple terms as if teaching a 12-year-old.',
-    origin: 'Richard Feynman (Nobel Laureate in Physics)',
-    rule: 'If you cannot explain it simply, you do not understand it well enough. Jargon conceals confusion.',
-    steps: ['1. Choose Target Concept', '2. Explain To A 12-Year-Old (No Jargon)', '3. Identify Gaps & Hand-Waving', '4. Review Source & Simplify with Analogy'],
+    name: 'The Feynman Technique (Learn Anything Faster)',
+    tagline: 'True understanding comes from being able to break down ideas into their simplest form—no jargon, no fluff.',
+    origin: 'Richard Feynman (Nobel Laureate in Physics) • Elevated Path 4-Step Framework',
+    rule: 'This forces deep understanding rather than simple memorization. If you struggle to make it clear, you have found a gap.',
+    steps: [
+      '1. Choose a Concept: Write topic & quickly brain dump existing knowledge',
+      '2. Teach It Simply: Explain to a 10-year-old child; spot clarity gaps',
+      '3. Identify Gaps & Go Back to the Source: Review until mastered',
+      '4. Simplify & Create Analogies: Formulate vivid mental models'
+    ],
     icon: 'brain',
     targetUtilId: 'note-taking-template',
     targetUtilName: 'Note Taking Template',
@@ -940,14 +945,19 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
   },
   {
     id: '5-5-rule',
-    name: '5/5 Rule',
-    tagline: 'Emotional cognitive filter: if it won’t matter in 5 years, don’t spend 5 minutes upset.',
-    origin: 'Cognitive Behavioral Reframing',
-    rule: 'Conserve prefrontal bandwidth by discarding low-stakes friction and micro-annoyances instantly.',
-    steps: ['Notice Stress Or Rumination', 'Ask: Will This Matter In 5 Years?', 'If No: Grant Maximum 5 Minutes Attention', 'Release Attention & Return To MIT'],
+    name: 'The 5x5 Rule (Perspective & Emotional Control)',
+    tagline: 'If it won’t matter in 5 years, don’t spend more than 5 minutes being upset about it.',
+    origin: 'Elevated Path Master Series #7 & Cognitive Behavioral Reframing',
+    rule: 'Conserve prefrontal bandwidth and eliminate overthinking. Pause before reacting, ask if this will matter in 5 years, and reframe instantly.',
+    steps: [
+      '1. Pause before reacting to stress or friction',
+      '2. Ask the 5x5 question: "Will this matter in 5 years?"',
+      '3. If No: Move on immediately with zero mental residue',
+      '4. Act, don\'t overthink; reframe instantly and repeat daily'
+    ],
     icon: 'compass',
     targetUtilId: 'daily-journal',
-    targetUtilName: 'Daily Journal & Reflections',
+    targetUtilName: 'Daily Journal & Perspective Filter',
     badgeColor: 'bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/30',
     is15Mastery: true,
     category: 'Stress & Energy'
@@ -1312,6 +1322,100 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     targetUtilName: 'Eisenhower Matrix & Simple Execution',
     badgeColor: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
     category: 'Time Mastery'
+  },
+  {
+    id: 'elastic-habits',
+    name: 'Elastic Habits: Mini • Plus • Elite',
+    tagline: 'Win the day by participating at any level. Consistency wires the brain; intensity is optional.',
+    origin: 'Stephen Guise & Andrew Huberman (Neuroscience of Habit)',
+    rule: 'Habits are automated brain shortcuts to conserve metabolic calories (brain consumes 21% of resting energy). Rigid all-or-nothing goals collapse under stress. Give yourself three tiers: Mini, Plus, and Elite.',
+    steps: [
+      '1. Mini Level: Low-energy baseline (e.g. 20 pushups, 2 pages) — impossible to fail',
+      '2. Plus Level: Moderate target (e.g. 20-min workout, 1 full chapter)',
+      '3. Elite Level: High-energy peak (e.g. 60-min session, deep sprint)',
+      '4. Win the day at ANY level; repetition cuts the neural trail in the forest'
+    ],
+    icon: 'flame',
+    targetUtilId: 'habit-tracker',
+    targetUtilName: 'Habit Tracker & Elastic Tiers',
+    badgeColor: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
+    category: 'Execution Flow',
+    is15Mastery: true
+  },
+  {
+    id: 'to-start-list',
+    name: 'The "To-Start" List',
+    tagline: 'Break overwhelming tasks down into their simplest, lowest-friction first step.',
+    origin: 'Elevated Path Procrastination Framework #1',
+    rule: 'The amygdala perceives massive tasks as a threat. Replace daunting outcome verbs with immediate physical starts (e.g., "Write article" → "Write first sentence").',
+    steps: [
+      '1. Identify the task you are avoiding on your to-do list',
+      '2. Ask: What is the very first physical action that takes <60 seconds?',
+      '3. Write ONLY the physical start (e.g. Put on running shoes, Open camera)',
+      '4. Execute the start; momentum dissolves the remaining resistance'
+    ],
+    icon: 'check',
+    targetUtilId: 'daily-planner',
+    targetUtilName: 'Daily Planner & To-Start List',
+    badgeColor: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
+    category: 'Execution Flow',
+    is15Mastery: true
+  },
+  {
+    id: 'temptation-bundling',
+    name: 'Temptation Bundling',
+    tagline: 'Pair the thing you HAVE to do with the thing you WANT to do.',
+    origin: 'Dr. Katy Milkman (Wharton) & Elevated Path Framework #2',
+    rule: 'Teach your brain to crave tough tasks by tying them inextricably to high-dopamine rewards (e.g. Watch favorite show only on treadmill; listen to mystery podcast only while doing laundry).',
+    steps: [
+      '1. List your avoided high-friction obligations (Exercise, Chores, Data entry)',
+      '2. List your guilt-inducing indulgences (Podcasts, Shows, Specialty coffees)',
+      '3. Create an inviolable bundle: Indulgence is strictly forbidden outside the task',
+      '4. Experience the dopamine reward during or immediately after the routine'
+    ],
+    icon: 'workflow',
+    targetUtilId: 'habit-tracker',
+    targetUtilName: 'Habit Tracker & Bundling',
+    badgeColor: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/30',
+    category: 'Stress & Energy'
+  },
+  {
+    id: 'do-nothing-principle',
+    name: 'The "Do Nothing" Principle',
+    tagline: 'Give yourself two options: 1. Do the task, or 2. Do NOTHING (literally sit with boredom).',
+    origin: 'Raymond Chandler & Elevated Path Framework #4',
+    rule: 'Novel writers and deep thinkers use this: You do not have to write, but you are not allowed to do anything else. When the only alternative is staring at a wall, the task suddenly becomes appealing.',
+    steps: [
+      '1. Clear away phone, browsers, tabs, snacks, and background music',
+      '2. Frame the binary rule: Either work on the designated task, or sit in silence',
+      '3. Allow healthy boredom to build executive dopamine pressure',
+      '4. Watch natural creative motivation ignite out of deep quiet'
+    ],
+    icon: 'compass',
+    targetUtilId: 'pomodoro',
+    targetUtilName: 'Focus Timer & Zen Silence',
+    badgeColor: 'bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/30',
+    category: 'Time Mastery'
+  },
+  {
+    id: '12-time-wasters',
+    name: '12 Time Wasters Diagnostic Wheel',
+    tagline: 'Identify and neutralize the 12 psychological leakages that drain time and energy.',
+    origin: 'Véronique Barrot (Linked & Lift)',
+    rule: 'Time waste is rarely lack of hours; it is cognitive traps: perfectionism, lack of priorities, waiting for inspiration, doing everything yourself, worrying about opinions, fearing failure, and complaining.',
+    steps: [
+      '1. Perfectionism: Recognize perfection is an illusion that hinders progress',
+      '2. Lack of Priorities: Without clear priorities, everything seems urgent',
+      '3. Waiting for Inspiration: Understand inspiration is cultivated through action',
+      '4. Doing Everything Yourself: Delegation is smart leadership, not weakness',
+      '5. Eliminate complaining and comparing; honour your unique trajectory'
+    ],
+    icon: 'sliders',
+    targetUtilId: 'eisenhower-matrix',
+    targetUtilName: 'Eisenhower Matrix & Time Diagnostics',
+    badgeColor: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30',
+    category: 'Anti-Patterns (Wasters)',
+    is15Mastery: true
   }
 ];
 

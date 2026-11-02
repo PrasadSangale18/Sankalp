@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import type { MindMapNodeData } from './HyperMindMapView';
 import { useStore } from '../../store';
+import { FiveMinuteBreakersTab } from './FiveMinuteBreakersTab';
 
 export interface ProcrastinationLabModalProps {
   isOpen: boolean;
@@ -234,7 +235,7 @@ export const ProcrastinationLabModal: React.FC<ProcrastinationLabModalProps> = (
   onStartFocus
 }) => {
   const { items, updateItem, addItem } = useStore();
-  const [activeTab, setActiveTab] = useState<'neuroscience' | 'archetypes' | 'converter' | 'study' | 'styles'>('neuroscience');
+  const [activeTab, setActiveTab] = useState<'neuroscience' | 'archetypes' | 'converter' | 'study' | 'styles' | 'breakers'>('neuroscience');
   const [selectedStyle, setSelectedStyle] = useState<'planner' | 'prioritizer' | 'arranger' | 'visualizer'>('planner');
   const [routineSavedFeedback, setRoutineSavedFeedback] = useState<string | null>(null);
   const [copiedNote, setCopiedNote] = useState(false);
@@ -440,7 +441,8 @@ export const ProcrastinationLabModal: React.FC<ProcrastinationLabModalProps> = (
             { id: 'archetypes', label: '2. The 4 Procrastinator Archetypes', icon: Target },
             { id: 'converter', label: '3. Boulder-to-Action Converter', icon: Zap },
             { id: 'study', label: '4. Flashcards & Self-Test Quiz', icon: HelpCircle },
-            { id: 'styles', label: '5. Working Styles Matrix & Routines', icon: Compass }
+            { id: 'styles', label: '5. Working Styles Matrix & Routines', icon: Compass },
+            { id: 'breakers', label: '6. 5-Min Breakers & 12 Time Wasters', icon: Flame }
           ].map(tab => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -1287,6 +1289,22 @@ export const ProcrastinationLabModal: React.FC<ProcrastinationLabModalProps> = (
               </div>
 
             </div>
+          )}
+
+          {/* TAB 6: 5-MINUTE RAPID BREAKERS & 12 TIME WASTERS */}
+          {activeTab === 'breakers' && (
+            <FiveMinuteBreakersTab
+              onStartFocus={onStartFocus}
+              onAddTask={async (title) => {
+                await addItem({
+                  title: `[ACTION] ${title}`,
+                  type: 'task',
+                  quadrant: 'do',
+                  pillar: 'mental',
+                  microStarter: title
+                });
+              }}
+            />
           )}
 
         </div>
