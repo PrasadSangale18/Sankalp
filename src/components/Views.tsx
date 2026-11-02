@@ -32,7 +32,7 @@ export const ListView = ({ onEditTask }: { onEditTask: (item: Item) => void }) =
   }, [tasks, search, filterPillar, filterStatus, filterDifficulty, filterDeadline, sortOption]);
 
   return (
-    <div className="w-full max-w-6xl 2xl:max-w-7xl mx-auto px-2 sm:px-4" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+    <div className="w-full px-1" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       {/* Search & Filters Toolbar */}
       <div 
         className="glass-panel" 
@@ -238,7 +238,7 @@ export const InboxView = ({ onEditTask }: { onEditTask: (item: Item) => void }) 
   const inboxItems = selectInboxItems(items, true);
 
   return (
-    <div className="w-full max-w-6xl 2xl:max-w-7xl mx-auto px-2 sm:px-4" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+    <div className="w-full px-1" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       {/* Header bar */}
       <div 
         className="glass-panel" 
@@ -364,7 +364,7 @@ export const TrashView = () => {
   const archived = items.filter(t => t.isArchived && !t.deletedAt);
 
   return (
-    <div className="w-full max-w-6xl 2xl:max-w-7xl mx-auto px-2 sm:px-4" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+    <div className="w-full px-1" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       {/* Tab Switcher & Banner */}
       <div 
         className="glass-panel" 

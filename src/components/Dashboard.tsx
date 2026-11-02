@@ -69,9 +69,16 @@ export const Dashboard: React.FC<DashboardProps> = ({
   onNavigateToUtils,
   onOpenDailyBriefing: _onOpenDailyBriefing,
   onNavigateSection,
-  onViewChange: _onViewChange
+  onViewChange
 }) => {
   const items = useStore(state => state.items);
+  const PILLAR_CYCLE: (PillarId | 'all')[] = ['all', 'physical', 'mental', 'relational', 'spiritual', 'financial'];
+  const handleCyclePillar = () => {
+    if (!onSelectPillar) return;
+    const currentIndex = PILLAR_CYCLE.indexOf(activePillar);
+    const nextIndex = (currentIndex + 1) % PILLAR_CYCLE.length;
+    onSelectPillar(PILLAR_CYCLE[nextIndex]);
+  };
 
   const user = useStore(state => state.user);
   const updateItem = useStore(state => state.updateItem);
@@ -207,7 +214,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
       onDragOver={handleDragOver}
       onDragEnd={handleDragEnd}
     >
-      <div className="w-full max-w-6xl 2xl:max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 flex flex-col gap-5">
+      <div className="w-full py-1 flex flex-col gap-5">
         {/* Executive Hero Greeting Banner — Architectural Curved Alcove */}
         <div className="relative overflow-hidden arch-alcove p-5 sm:p-6 md:p-7 rounded-[26px] sm:rounded-[32px] bg-white dark:bg-[#181F19] backdrop-blur-md border border-[#E1E8DF] dark:border-[#303B30] flex flex-col md:flex-row md:items-center justify-between gap-5 group shadow-[0_4px_24px_rgba(46,125,91,0.06)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.35)]">
           {/* Subtle Ambient Recessed Light Aura mimicking cove illumination */}
@@ -279,8 +286,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
           </div>
         )}
 
-        {/* Productivity Telemetry Strip (Improved Modern Glass Cards) */}
-        <div className={`grid gap-3.5 ${isMobile ? 'grid-cols-2' : 'grid-cols-4'}`}>
+        {/* Productivity Telemetry Strip (Wide Executive Glass Cards) */}
+        <div className={`grid gap-4 ${isMobile ? 'grid-cols-2' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'}`}>
           <MetricCard 
             title="Active Queue" 
             value={stats.totalActive} 
@@ -288,8 +295,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
             trendLabel="done"
             icon={CheckSquare} 
             colorScheme="green" 
-            subtitle="Pending across life pillars"
+            subtitle="Click to switch to active list view"
             progressPercent={stats.completionRate}
+            onClick={() => onViewChange ? onViewChange('list') : onAddTaskClick('do')}
           />
           <MetricCard 
             title="Q1 Do First" 
@@ -298,8 +306,16 @@ export const Dashboard: React.FC<DashboardProps> = ({
             trendLabel={stats.q1DoTasks > 6 ? '5–7 max' : undefined}
             icon={Flame} 
             colorScheme={stats.q1DoTasks > 6 ? 'red' : stats.q1DoTasks > 0 ? 'amber' : 'green'} 
-            subtitle={stats.q1DoTasks > 6 ? 'Over 5–7 item cognitive capacity' : 'Immediate high-leverage execution'}
+            subtitle={stats.q1DoTasks > 6 ? 'Over 5–7 cap · Click to start sprint' : 'Click to launch focus on top Q1 task'}
             progressPercent={stats.q1CapPercent}
+            onClick={() => {
+              if (morningFrog) {
+                setFlowTask(morningFrog);
+                setShowFlowCockpit(true);
+              } else {
+                onAddTaskClick('do');
+              }
+            }}
           />
           <MetricCard 
             title="7D Velocity" 
@@ -308,8 +324,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
             trendLabel="this week"
             icon={TrendingUp} 
             colorScheme="green" 
-            subtitle="Tasks finished in past 7 days"
+            subtitle="Click to view deep telemetry analytics"
             progressPercent={stats.velocityRate}
+            onClick={() => onNavigateSection?.('analytics')}
           />
           <MetricCard 
             title={activePillar === 'all' ? 'All Pillars Stream' : `${activePillar.charAt(0).toUpperCase() + activePillar.slice(1)} Stream`} 
@@ -318,8 +335,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
             trendLabel="share"
             icon={Target} 
             colorScheme="purple" 
-            subtitle={`${stats.pillarActive} active in ${activePillar === 'all' ? 'all pillars' : activePillar}`}
+            subtitle={`${stats.pillarActive} active · Click to cycle life pillars`}
             progressPercent={stats.pillarShare}
+            onClick={handleCyclePillar}
           />
         </div>
  
@@ -435,6 +453,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 isMobile={isMobile} 
                 onAddTaskClick={() => onAddTaskClick(q.id)} 
                 onEditTask={onEditTask} 
+                onSelectPillar={onSelectPillar} 
                 onStartFocus={(t) => {
                   setFlowTask(t);
                   setShowFlowCockpit(true);

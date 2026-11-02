@@ -1217,7 +1217,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
   ];
 
   return (
-    <div className="w-full max-w-7xl mx-auto space-y-6 pb-20 select-none animate-in fade-in duration-200">
+    <div className="w-full space-y-6 pb-20 select-none animate-in fade-in duration-200">
       
       {/* =========================================================================
           1. HERO HEADER: PRAHARI MISSION-GRADE ARCHITECTURE BANNER

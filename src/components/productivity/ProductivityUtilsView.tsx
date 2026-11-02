@@ -548,7 +548,7 @@ export const ProductivityUtilsView: React.FC<{
   const isFiltered = search.trim() !== '' || selectedCategory !== 'All' || showFavoritesOnly || sortOption !== 'default';
 
   return (
-    <div className="w-full max-w-7xl mx-auto space-y-6 pb-16">
+    <div className="w-full space-y-6 pb-16">
       {/* =========================================================================
           ACTIVE UTILITY VIEW (RUNNER)
          ========================================================================= */}

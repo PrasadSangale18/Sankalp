@@ -483,7 +483,7 @@ export const HabitsView: React.FC = () => {
   }, [habits]);
 
   return (
-    <div className="flex flex-col gap-6 w-full max-w-6xl mx-auto pb-20 animate-fade-in">
+    <div className="flex flex-col gap-6 w-full pb-20 animate-fade-in">
       {/* 1. Header Bar with Nature Green Identity */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>

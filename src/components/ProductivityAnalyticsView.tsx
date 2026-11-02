@@ -303,7 +303,7 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
   };
 
   return (
-    <div className="flex flex-col gap-6 max-w-6xl w-full mx-auto pb-16 font-sans">
+    <div className="flex flex-col gap-6 w-full pb-16 font-sans">
       {/* Toast Notification */}
       {feedbackMsg && (
         <div className="fixed top-5 right-5 z-50 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#181F19] text-[#72C68B] border border-[#303B30] shadow-xl text-xs font-semibold animate-in fade-in slide-in-from-top-2">

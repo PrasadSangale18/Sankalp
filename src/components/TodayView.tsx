@@ -368,7 +368,7 @@ export const TodayView = ({
   };
 
   return (
-    <div className="flex flex-col gap-6 max-w-7xl mx-auto w-full pb-12 font-sans select-none">
+    <div className="flex flex-col gap-6 w-full pb-12 font-sans select-none">
       
       {/* 1. HERO GREETING (Exact Prahari Reference Layout) */}
       <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 pt-1">
