@@ -480,10 +480,16 @@ export default function App() {
         }`}
       >
         {/* Scrollable Viewport with Sticky Liquid Glass TopBar */}
-        <div 
-          className={`flex-1 flex flex-col min-h-0 ${
+        <div
+          className={`flex-1 flex flex-col min-h-0 relative ${
             activeSection === 'mindmap' ? 'overflow-hidden' : 'overflow-y-auto overflow-x-hidden'
           }`}
+          style={activeSection === 'mindmap' ? undefined : {
+            backgroundImage: theme === 'dark'
+              ? 'linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px)'
+              : 'linear-gradient(to right, rgba(46, 125, 91, 0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(46, 125, 91, 0.035) 1px, transparent 1px)',
+            backgroundSize: '32px 32px'
+          }}
         >
           {/* Prahari Top Command Bar with Liquid Glass Color Spread */}
           <TopBar

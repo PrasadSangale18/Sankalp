@@ -210,7 +210,7 @@ export const ProjectsView = ({
   }, [projects, filterPillar, filterStatus, tasksByProject]);
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+    <div className="w-full max-w-6xl 2xl:max-w-7xl mx-auto px-2 sm:px-4" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       {/* Header bar */}
       <div 
         className="glass-panel" 

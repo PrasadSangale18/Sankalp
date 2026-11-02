@@ -24,6 +24,7 @@ import {
   BookOpen,
   Sparkles,
   Play,
+  Plus,
   CheckCircle2,
   ChevronRight,
   X,
@@ -201,9 +202,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
       onDragOver={handleDragOver}
       onDragEnd={handleDragEnd}
     >
-      <div className="flex flex-col gap-4 w-full">
+      <div className="w-full max-w-6xl 2xl:max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 flex flex-col gap-5">
         {/* Executive Hero Greeting Banner — Architectural Curved Alcove */}
-        <div className="relative overflow-hidden arch-alcove p-5 sm:p-6 md:p-7 bg-white dark:bg-[#181F19] backdrop-blur-md border border-[#E1E8DF] dark:border-[#303B30] flex flex-col md:flex-row md:items-center justify-between gap-5 group shadow-[0_4px_24px_rgba(46,125,91,0.06)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.35)]">
+        <div className="relative overflow-hidden arch-alcove p-5 sm:p-6 md:p-7 rounded-[26px] sm:rounded-[32px] bg-white dark:bg-[#181F19] backdrop-blur-md border border-[#E1E8DF] dark:border-[#303B30] flex flex-col md:flex-row md:items-center justify-between gap-5 group shadow-[0_4px_24px_rgba(46,125,91,0.06)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.35)]">
           {/* Subtle Ambient Recessed Light Aura mimicking cove illumination */}
           <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-[#2E7D5B]/15 via-[#4CAF50]/5 to-transparent rounded-full blur-3xl pointer-events-none -mr-16 -mt-16" />
 
@@ -218,6 +219,48 @@ export const Dashboard: React.FC<DashboardProps> = ({
             <p className="text-xs sm:text-sm text-[#667166] dark:text-slate-400 mt-1 max-w-2xl leading-relaxed font-medium">
               Five life pillars, Eisenhower execution, and a flow session when the hardest task is waiting.
             </p>
+          </div>
+
+          {/* Executive Action CTAs — Mirroring Prahari's Hero Bar */}
+          <div className="relative z-10 flex flex-wrap items-center gap-3 shrink-0 self-start md:self-center">
+            {morningFrog ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setFlowTask(morningFrog);
+                  setShowFlowCockpit(true);
+                }}
+                className="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#2E7D5B] to-[#1E563E] hover:from-[#246348] hover:to-[#174431] dark:from-[#39845A] dark:to-[#275c3e] text-white font-bold text-xs sm:text-sm flex items-center gap-2.5 shadow-[0_4px_20px_rgba(46,125,91,0.25)] hover:shadow-[0_6px_24px_rgba(46,125,91,0.35)] hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer border border-[#4CAF50]/30"
+                title="Launch Flow Cockpit Deep Work Session"
+              >
+                <Play size={14} className="fill-current text-emerald-200" />
+                <span>Launch Flow Session</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  const urgentTask = qTasks.find(t => t.quadrant === 'do' && t.status !== 'done' && !t.completedAt);
+                  if (urgentTask) setFlowTask(urgentTask);
+                  setShowFlowCockpit(true);
+                }}
+                className="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#2E7D5B] to-[#1E563E] hover:from-[#246348] hover:to-[#174431] dark:from-[#39845A] dark:to-[#275c3e] text-white font-bold text-xs sm:text-sm flex items-center gap-2.5 shadow-[0_4px_20px_rgba(46,125,91,0.25)] hover:shadow-[0_6px_24px_rgba(46,125,91,0.35)] hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer border border-[#4CAF50]/30"
+                title="Start Focused Work Sprint"
+              >
+                <Zap size={14} className="text-emerald-200" />
+                <span>Start Focus Session</span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={() => onAddTaskClick('do')}
+              className="px-4 py-2.5 rounded-2xl bg-white dark:bg-[#202922] hover:bg-[#F0F5EE] dark:hover:bg-[#28352b] text-[#2E7D5B] dark:text-[#72C68B] font-bold text-xs sm:text-sm flex items-center gap-2 border border-[#E1E8DF] dark:border-white/[0.08] shadow-2xs hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer"
+              title="Add task directly to Q1 Do First"
+            >
+              <Plus size={15} strokeWidth={2.5} />
+              <span className="hidden sm:inline">Add Task</span>
+            </button>
           </div>
         </div>
 
