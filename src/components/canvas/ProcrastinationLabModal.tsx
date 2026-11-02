@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { 
-  X, 
+  X,
+  Compass,
   Brain, 
   Flame, 
   Zap, 
@@ -233,7 +234,9 @@ export const ProcrastinationLabModal: React.FC<ProcrastinationLabModalProps> = (
   onStartFocus
 }) => {
   const { items, updateItem, addItem } = useStore();
-  const [activeTab, setActiveTab] = useState<'neuroscience' | 'archetypes' | 'converter' | 'study'>('neuroscience');
+  const [activeTab, setActiveTab] = useState<'neuroscience' | 'archetypes' | 'converter' | 'study' | 'styles'>('neuroscience');
+  const [selectedStyle, setSelectedStyle] = useState<'planner' | 'prioritizer' | 'arranger' | 'visualizer'>('planner');
+  const [routineSavedFeedback, setRoutineSavedFeedback] = useState<string | null>(null);
   const [copiedNote, setCopiedNote] = useState(false);
   const [selectedArchetype, setSelectedArchetype] = useState<'perfectionist' | 'avoider' | 'thrill' | 'overwhelmed'>('perfectionist');
 
@@ -436,7 +439,8 @@ export const ProcrastinationLabModal: React.FC<ProcrastinationLabModalProps> = (
             { id: 'neuroscience', label: '1. Neuroscience & Why We Delay', icon: Brain },
             { id: 'archetypes', label: '2. The 4 Procrastinator Archetypes', icon: Target },
             { id: 'converter', label: '3. Boulder-to-Action Converter', icon: Zap },
-            { id: 'study', label: '4. Flashcards & Self-Test Quiz', icon: HelpCircle }
+            { id: 'study', label: '4. Flashcards & Self-Test Quiz', icon: HelpCircle },
+            { id: 'styles', label: '5. Working Styles Matrix & Routines', icon: Compass }
           ].map(tab => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -883,6 +887,270 @@ export const ProcrastinationLabModal: React.FC<ProcrastinationLabModalProps> = (
                       <span>Launch 2-Min Focus Blast</span>
                     </button>
                   )}
+                </div>
+              </div>
+
+            </div>
+          )}
+
+
+          {/* TAB 5: WORKING STYLES ANTI-PROCRASTINATION MATRIX (Based on Infographic) */}
+          {activeTab === 'styles' && (
+            <div className="space-y-6 animate-in fade-in duration-200">
+              {/* Infographic Header Banner */}
+              <div className="p-6 rounded-3xl bg-gradient-to-br from-indigo-500/10 via-purple-500/5 to-emerald-500/10 border border-indigo-500/20 space-y-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                    <Compass size={16} />
+                    <span>Cognitive Ergonomics • Anti-Procrastination Protocol</span>
+                  </div>
+                  <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 font-bold border border-indigo-500/20 self-start sm:self-auto">
+                    4 Distinct Working Profiles
+                  </span>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+                  NO MORE PROCRASTINATION: Based on Your Working Style
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
+                  Procrastination isn't a character flaw—it's friction caused by using the wrong routine for your cognitive wiring. Calibrate your daily start rituals, deep work blocks, and wrap-up cadence to eliminate resistance.
+                </p>
+              </div>
+
+              {/* Matrix Table (Direct Grounding from Image) */}
+              <div className="p-5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/[0.06]">
+                  <div>
+                    <h4 className="text-sm font-bold text-slate-900 dark:text-white">The 4x4 Daily Routine Matrix</h4>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400">Compare how each cognitive archetype sequences their daily focus.</p>
+                  </div>
+                  <div className="text-[11px] font-mono font-bold text-slate-400">Click a style to adopt</div>
+                </div>
+
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs border-collapse">
+                    <thead>
+                      <tr className="border-b border-slate-200 dark:border-white/[0.08]">
+                        <th className="p-3 font-mono font-bold uppercase text-[10px] text-slate-400 w-32">Working Style</th>
+                        <th className="p-3 font-mono font-bold uppercase text-[10px] text-slate-400">Step 1 • Kickoff</th>
+                        <th className="p-3 font-mono font-bold uppercase text-[10px] text-slate-400">Step 2 • Sprint</th>
+                        <th className="p-3 font-mono font-bold uppercase text-[10px] text-slate-400">Step 3 • Reset</th>
+                        <th className="p-3 font-mono font-bold uppercase text-[10px] text-slate-400">Step 4 • Closeout</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 dark:divide-white/[0.04]">
+                      {/* Planner */}
+                      <tr 
+                        onClick={() => setSelectedStyle('planner')}
+                        className={`cursor-pointer transition-colors ${selectedStyle === 'planner' ? 'bg-indigo-50/70 dark:bg-indigo-900/20 font-medium' : 'hover:bg-slate-50 dark:hover:bg-white/[0.02]'}`}
+                      >
+                        <td className="p-3 font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-2">
+                          <span className="w-2.5 h-2.5 rounded-full bg-indigo-500 shrink-0" />
+                          <span>Planner</span>
+                        </td>
+                        <td className="p-3 text-slate-700 dark:text-slate-300">Plan your day hour by hour</td>
+                        <td className="p-3 text-slate-700 dark:text-slate-300 font-semibold">Deep work for 2 hours</td>
+                        <td className="p-3 text-slate-700 dark:text-slate-300">Take a stretching break</td>
+                        <td className="p-3 text-slate-700 dark:text-slate-300">Work on lighter tasks</td>
+                      </tr>
+
+                      {/* Prioritizer */}
+                      <tr 
+                        onClick={() => setSelectedStyle('prioritizer')}
+                        className={`cursor-pointer transition-colors ${selectedStyle === 'prioritizer' ? 'bg-sky-50/70 dark:bg-sky-900/20 font-medium' : 'hover:bg-slate-50 dark:hover:bg-white/[0.02]'}`}
+                      >
+                        <td className="p-3 font-bold text-sky-600 dark:text-sky-400 flex items-center gap-2">
+                          <span className="w-2.5 h-2.5 rounded-full bg-sky-500 shrink-0" />
+                          <span>Prioritizer</span>
+                        </td>
+                        <td className="p-3 text-slate-700 dark:text-slate-300">Write a to-do list</td>
+                        <td className="p-3 text-slate-700 dark:text-slate-300">Organize your calendar</td>
+                        <td className="p-3 text-slate-700 dark:text-slate-300 font-semibold text-amber-600 dark:text-amber-400">Start with hardest tasks first</td>
+                        <td className="p-3 text-slate-700 dark:text-slate-300 font-semibold">Deep work for 2 hours</td>
+                      </tr>
+
+                      {/* Arranger */}
+                      <tr 
+                        onClick={() => setSelectedStyle('arranger')}
+                        className={`cursor-pointer transition-colors ${selectedStyle === 'arranger' ? 'bg-rose-50/70 dark:bg-rose-900/20 font-medium' : 'hover:bg-slate-50 dark:hover:bg-white/[0.02]'}`}
+                      >
+                        <td className="p-3 font-bold text-rose-600 dark:text-rose-400 flex items-center gap-2">
+                          <span className="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0" />
+                          <span>Arranger</span>
+                        </td>
+                        <td className="p-3 text-slate-700 dark:text-slate-300">Plan your day hour by hour</td>
+                        <td className="p-3 text-slate-700 dark:text-slate-300 font-semibold">Deep work for 2 hours</td>
+                        <td className="p-3 text-slate-700 dark:text-slate-300">Take a stretching break</td>
+                        <td className="p-3 text-slate-700 dark:text-slate-300">Work on lighter tasks</td>
+                      </tr>
+
+                      {/* Visualizer */}
+                      <tr 
+                        onClick={() => setSelectedStyle('visualizer')}
+                        className={`cursor-pointer transition-colors ${selectedStyle === 'visualizer' ? 'bg-amber-50/70 dark:bg-amber-900/20 font-medium' : 'hover:bg-slate-50 dark:hover:bg-white/[0.02]'}`}
+                      >
+                        <td className="p-3 font-bold text-amber-600 dark:text-amber-400 flex items-center gap-2">
+                          <span className="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0" />
+                          <span>Visualizer</span>
+                        </td>
+                        <td className="p-3 text-slate-700 dark:text-slate-300 font-semibold text-emerald-600 dark:text-emerald-400">Decide on a priority for the day</td>
+                        <td className="p-3 text-slate-700 dark:text-slate-300">Write in your journal</td>
+                        <td className="p-3 text-slate-700 dark:text-slate-300 font-semibold">Use the Pomodoro technique</td>
+                        <td className="p-3 text-slate-700 dark:text-slate-300">End the day with light tasks</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* Selected Style Deep-Dive Card */}
+              {selectedStyle && (() => {
+                const styleDetails = {
+                  planner: {
+                    title: 'The Planner Archetype',
+                    tag: 'Hour-by-Hour Blueprint',
+                    color: 'text-indigo-600 dark:text-indigo-400',
+                    border: 'border-indigo-500/30',
+                    bg: 'bg-indigo-500/5',
+                    why: 'You dread ambiguous time. If a block has no clear objective, your executive function leaks into distraction. You thrive when the day is carved into predictable containers.',
+                    steps: [
+                      { num: '01', title: 'Plan day hour by hour', desc: 'Pre-allocate time blocks before opening email or Slack.' },
+                      { num: '02', title: 'Deep work for 2 hours', desc: 'No multi-tasking. Single-task on high-impact milestone.' },
+                      { num: '03', title: 'Take a stretching break', desc: 'Somatic reset to flush cortisol and re-oxygenate prefrontal cortex.' },
+                      { num: '04', title: 'Work on lighter tasks', desc: 'Batch admin, replies, and routine updates in the afternoon.' }
+                    ]
+                  },
+                  prioritizer: {
+                    title: 'The Prioritizer Archetype',
+                    tag: 'Hierarchical Execution',
+                    color: 'text-sky-600 dark:text-sky-400',
+                    border: 'border-sky-500/30',
+                    bg: 'bg-sky-500/5',
+                    why: 'You dread starting when all tasks scream with equal urgency. Once the hierarchy is established and the highest-friction frog is eaten, you enter unstoppable flow.',
+                    steps: [
+                      { num: '01', title: 'Write a comprehensive to-do list', desc: 'Externalize all pending obligations out of working memory.' },
+                      { num: '02', title: 'Organize your calendar', desc: 'Map your priorities into realistic open slots on your schedule.' },
+                      { num: '03', title: 'Start with the hardest tasks first', desc: 'Tackle the #1 friction task before lunch while willpower is peak.' },
+                      { num: '04', title: 'Deep work for 2 hours', desc: 'Execute the high-leverage block with protected focus.' }
+                    ]
+                  },
+                  arranger: {
+                    title: 'The Arranger Archetype',
+                    tag: 'Dynamic Coordination',
+                    color: 'text-rose-600 dark:text-rose-400',
+                    border: 'border-rose-500/30',
+                    bg: 'bg-rose-500/5',
+                    why: 'You thrive when balancing interdependent moving parts. You avoid procrastination by structuring your sprint rhythm and respecting somatic recovery breaks.',
+                    steps: [
+                      { num: '01', title: 'Plan your day hour by hour', desc: 'Sync cross-functional dependencies and milestones into clean blocks.' },
+                      { num: '02', title: 'Deep work for 2 hours', desc: 'Lock into pure production mode without interruptions.' },
+                      { num: '03', title: 'Take a stretching break', desc: 'Walk, hydrate, and stretch to prevent cognitive stagnation.' },
+                      { num: '04', title: 'Work on lighter tasks', desc: 'Process follow-ups, syncs, and documentation.' }
+                    ]
+                  },
+                  visualizer: {
+                    title: 'The Visualizer Archetype',
+                    tag: 'Single-Focus & Reflection',
+                    color: 'text-amber-600 dark:text-amber-400',
+                    border: 'border-amber-500/30',
+                    bg: 'bg-amber-500/5',
+                    why: 'Rigid spreadsheets make your brain shut down. You need a singular conceptual beacon (The One Big Thing), reflective journaling to ground your purpose, and gamified Pomodoros.',
+                    steps: [
+                      { num: '01', title: 'Decide on a priority for the day', desc: 'Pick the single domino that makes everything else easier or unnecessary.' },
+                      { num: '02', title: 'Write in your journal', desc: 'Clarify your mental landscape, obstacles, and execution intentions.' },
+                      { num: '03', title: 'Use the Pomodoro technique', desc: 'Work in 25-minute sprints with 5-minute rest intervals.' },
+                      { num: '04', title: 'End the day with light tasks', desc: 'Gentle wind-down with tidying, reading, and light review.' }
+                    ]
+                  }
+                }[selectedStyle];
+
+                return (
+                  <div className={`p-6 rounded-3xl border ${styleDetails.border} ${styleDetails.bg} space-y-5`}>
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div>
+                        <span className={`text-xs font-mono font-bold uppercase tracking-wider ${styleDetails.color}`}>
+                          Active Profile • {styleDetails.tag}
+                        </span>
+                        <h4 className="text-xl font-black text-slate-900 dark:text-white mt-1">
+                          {styleDetails.title}
+                        </h4>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (onSaveToNotes) {
+                            const markdown = `# Anti-Procrastination Routine: ${styleDetails.title}\n\n**Why this fits:** ${styleDetails.why}\n\n## Daily Execution Sequence\n` +
+                              styleDetails.steps.map(s => `- [${s.num}] **${s.title}**: ${s.desc}`).join('\n') +
+                              `\n\n*Calibrated in SANKALP Procrastination Lab*`;
+                            onSaveToNotes(`Daily Routine (${selectedStyle.toUpperCase()})`, markdown);
+                            setRoutineSavedFeedback(`Saved ${selectedStyle} protocol to Notes!`);
+                            setTimeout(() => setRoutineSavedFeedback(null), 3000);
+                          } else {
+                            setRoutineSavedFeedback(`${selectedStyle.toUpperCase()} sequence active!`);
+                            setTimeout(() => setRoutineSavedFeedback(null), 3000);
+                          }
+                        }}
+                        className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 text-xs font-bold transition-all flex items-center gap-2 cursor-pointer shadow-sm self-start sm:self-auto"
+                      >
+                        <Zap size={14} />
+                        <span>Save Protocol To Notes</span>
+                      </button>
+                    </div>
+
+                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed bg-white/60 dark:bg-black/20 p-3.5 rounded-2xl border border-slate-200/60 dark:border-white/[0.06]">
+                      <strong>Cognitive Diagnostic:</strong> {styleDetails.why}
+                    </p>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                      {styleDetails.steps.map((step) => (
+                        <div key={step.num} className="p-4 rounded-2xl bg-white dark:bg-[#161B22] border border-slate-200 dark:border-white/[0.08] shadow-xs space-y-2">
+                          <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/[0.06] ${styleDetails.color}`}>
+                            Step {step.num}
+                          </span>
+                          <h5 className="text-xs font-bold text-slate-900 dark:text-white leading-tight">
+                            {step.title}
+                          </h5>
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                            {step.desc}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+
+                    {routineSavedFeedback && (
+                      <div className="p-3 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 text-xs font-bold flex items-center gap-2 animate-in fade-in">
+                        <CheckCircle2 size={16} />
+                        <span>{routineSavedFeedback}</span>
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
+
+              {/* Take Quiz Mini Section */}
+              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="space-y-1">
+                  <div className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <Award size={15} className="text-emerald-500" />
+                    <span>Unsure of your working style?</span>
+                  </div>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    If you get overwhelmed by large lists → Visualizer. If you need clean linear ordering → Prioritizer. If you thrive on scheduled blocks → Planner.
+                  </p>
+                </div>
+                <div className="flex gap-2">
+                  {(['planner', 'prioritizer', 'arranger', 'visualizer'] as const).map(s => (
+                    <button
+                      key={s}
+                      onClick={() => setSelectedStyle(s)}
+                      className={`px-3 py-1.5 rounded-xl text-xs font-bold font-mono uppercase cursor-pointer transition-all ${
+                        selectedStyle === s 
+                          ? 'bg-emerald-600 text-white shadow-xs' 
+                          : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/[0.08]'
+                      }`}
+                    >
+                      {s}
+                    </button>
+                  ))}
                 </div>
               </div>
 

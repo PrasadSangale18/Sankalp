@@ -107,8 +107,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         { id: 'notes', name: 'Notes & Knowledge', icon: BookOpen, desc: 'Notion-grade Markdown Wiki' },
         { id: 'focus', name: 'Focus Timer', icon: Clock, desc: '40Hz Binaural Deep Work' },
         { id: 'analytics', name: 'Productivity Analytics', icon: BarChart3, desc: '7D Velocity & Pillar Telemetry' },
-        { id: 'habits', name: 'Habits & Routines', icon: Flame, desc: 'Atomic Streaks & Rituals' },
-        { id: 'architecture', name: 'System Architecture', icon: Layers, desc: 'Mission-Grade OS Blueprint' }
+        { id: 'habits', name: 'Habits & Routines', icon: Flame, desc: 'Atomic Streaks & Rituals' }
       ]
     }
   ];
@@ -285,6 +284,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     <span>Utilities & Preferences</span>
                   </button>
                 )}
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    onTabChange('architecture');
+                    setShowUserMenu(false);
+                    if (isMobile && onClose) onClose();
+                  }}
+                  className="w-full text-left px-2 py-1.5 text-[11.5px] font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors flex items-center gap-2 group cursor-pointer"
+                >
+                  <Layers className="w-3.5 h-3.5 text-[#2E7D5B] dark:text-[#72C68B] group-hover:scale-110 transition-transform" />
+                  <span>System Architecture</span>
+                </button>
 
                 <button
                   type="button"

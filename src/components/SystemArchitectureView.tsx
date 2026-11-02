@@ -3083,6 +3083,115 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             </div>
           </div>
 
+          {/* SECTION 9: TESLA MENTAL PROTOTYPING & BOYD'S OODA DECISION LOOP */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* Left: Nikola Tesla's Mental Prototyping */}
+            <div className="p-6 sm:p-7 rounded-3xl bg-white dark:bg-[#111827] border border-indigo-500/20 shadow-sm space-y-5">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/[0.06]">
+                <div>
+                  <div className="flex items-center gap-1.5 text-xs font-bold font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1">
+                    <Sparkles size={16} />
+                    <span>First-Principles Simulation • Nikola Tesla</span>
+                  </div>
+                  <h3 className="text-lg font-black text-slate-900 dark:text-white">
+                    Internal Mental Prototyping Engine
+                  </h3>
+                </div>
+                <span className="px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-mono text-[11px] font-bold border border-indigo-500/20">
+                  Zero Rework
+                </span>
+              </div>
+
+              <blockquote className="p-3.5 rounded-2xl bg-indigo-500/[0.04] border border-indigo-500/15 text-xs text-slate-700 dark:text-slate-300 italic leading-relaxed">
+                "I do not rush into actual work. When I get an idea, I build it up in my imagination, make improvements and operate the device entirely in my mind. When I see no fault anywhere, I put into concrete form the final product."
+                <span className="block mt-1 font-mono not-italic text-[10px] font-bold text-indigo-600 dark:text-indigo-400">— Nikola Tesla (My Inventions)</span>
+              </blockquote>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div className="p-3 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.06] space-y-1">
+                  <span className="text-[10px] font-mono font-bold text-indigo-500">01. Conceptualize</span>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">Pure Principles</div>
+                  <p className="text-[10.5px] text-slate-500 dark:text-slate-400">Strip away legacy biases; establish fundamental mathematical laws.</p>
+                </div>
+                <div className="p-3 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.06] space-y-1">
+                  <span className="text-[10px] font-mono font-bold text-indigo-500">02. Construct</span>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">3D Imagination</div>
+                  <p className="text-[10.5px] text-slate-500 dark:text-slate-400">Build complete assemblies and architecture purely inside working memory.</p>
+                </div>
+                <div className="p-3 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.06] space-y-1">
+                  <span className="text-[10px] font-mono font-bold text-indigo-500">03. Simulate</span>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">Dynamic Wear Test</div>
+                  <p className="text-[10.5px] text-slate-500 dark:text-slate-400">Run the system in thought over months; test edge cases and thermal limits.</p>
+                </div>
+                <div className="p-3 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.06] space-y-1">
+                  <span className="text-[10px] font-mono font-bold text-indigo-500">04. Materialize</span>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">Flawless Build</div>
+                  <p className="text-[10.5px] text-slate-500 dark:text-slate-400">Deploy code or hardware directly from a zero-defect mental blueprint.</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Col. John Boyd's OODA Loop */}
+            <div className="p-6 sm:p-7 rounded-3xl bg-white dark:bg-[#111827] border border-emerald-500/20 shadow-sm space-y-5">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/[0.06]">
+                <div>
+                  <div className="flex items-center gap-1.5 text-xs font-bold font-mono uppercase tracking-wider text-[#2E7D5B] dark:text-[#72C68B] mb-1">
+                    <Target size={16} />
+                    <span>Rapid Strategic Cycles • Col. John Boyd</span>
+                  </div>
+                  <h3 className="text-lg font-black text-slate-900 dark:text-white">
+                    The OODA Learning & Decision Loop
+                  </h3>
+                </div>
+                <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-[11px] font-bold border border-emerald-500/20">
+                  High-Tempo
+                </span>
+              </div>
+
+              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                A continuous feedback loop for operating inside the friction and reaction speed of volatile environments. The party that cycles through OODA fastest wins.
+              </p>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div className="p-3 rounded-xl bg-emerald-500/[0.04] border border-emerald-500/15 space-y-1">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400">1. OBSERVE</span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                  </div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">Active Telemetry</div>
+                  <p className="text-[10.5px] text-slate-500 dark:text-slate-400">Gather raw reality signals, metrics, and ground-truth telemetry without filtering.</p>
+                </div>
+
+                <div className="p-3 rounded-xl bg-sky-500/[0.04] border border-sky-500/15 space-y-1">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-mono font-bold text-sky-600 dark:text-sky-400">2. ORIENT</span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-sky-500" />
+                  </div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">Synthesize Models</div>
+                  <p className="text-[10.5px] text-slate-500 dark:text-slate-400">Deconstruct biases; integrate new information with mental models and previous lessons.</p>
+                </div>
+
+                <div className="p-3 rounded-xl bg-amber-500/[0.04] border border-amber-500/15 space-y-1">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-mono font-bold text-amber-600 dark:text-amber-400">3. DECIDE</span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                  </div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">Hypothesis Selection</div>
+                  <p className="text-[10.5px] text-slate-500 dark:text-slate-400">Commit to an actionable hypothesis immediately. Avoid analysis paralysis.</p>
+                </div>
+
+                <div className="p-3 rounded-xl bg-purple-500/[0.04] border border-purple-500/15 space-y-1">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-mono font-bold text-purple-600 dark:text-purple-400">4. ACT</span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-purple-500" />
+                  </div>
+                  <div className="text-xs font-bold text-slate-900 dark:text-white">High-Tempo Test</div>
+                  <p className="text-[10.5px] text-slate-500 dark:text-slate-400">Deploy the action rapidly; feed new environmental state changes back into Observe.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       )}
       {activeTab === 'problems' && (

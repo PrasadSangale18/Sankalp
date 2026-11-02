@@ -12,6 +12,9 @@ import {
   Flame, 
   Edit2, 
   Trash2, 
+  Sparkles, 
+  ChevronDown, 
+  ChevronUp 
 } from 'lucide-react';
 
 export interface HabitItem {
@@ -19,6 +22,11 @@ export interface HabitItem {
   name: string;
   completedDates: string[]; // YYYY-MM-DD
   createdAt: number;
+  cue?: string;        // Trigger that kicks brain into automatic mode
+  routine?: string;    // Action response
+  reward?: string;     // Prize telling brain cycle is worth continuing
+  ifThen?: string;     // "If-Then" contingency protocol
+  environment?: string;// Environment adjustment
 }
 
 type ViewMode = 'week' | 'month';
@@ -53,6 +61,12 @@ export const HabitTrackerUtil: React.FC = () => {
   });
 
   const [inputHabitName, setInputHabitName] = useState('');
+  const [showArchitectureBuilder, setShowArchitectureBuilder] = useState(false);
+  const [habitCue, setHabitCue] = useState('');
+  const [habitRoutine, setHabitRoutine] = useState('');
+  const [habitReward, setHabitReward] = useState('');
+  const [habitIfThen, setHabitIfThen] = useState('');
+  const [habitEnv, setHabitEnv] = useState('');
   const [viewMode, setViewMode] = useState<ViewMode>('week');
   const [anchorDate, setAnchorDate] = useState<Date>(() => new Date());
 
@@ -83,10 +97,21 @@ export const HabitTrackerUtil: React.FC = () => {
       id: Date.now().toString(),
       name: inputHabitName.trim(),
       completedDates: [],
-      createdAt: Date.now()
+      createdAt: Date.now(),
+      cue: habitCue.trim() || undefined,
+      routine: habitRoutine.trim() || undefined,
+      reward: habitReward.trim() || undefined,
+      ifThen: habitIfThen.trim() || undefined,
+      environment: habitEnv.trim() || undefined
     };
     saveHabits([...habits, newHabit]);
     setInputHabitName('');
+    setHabitCue('');
+    setHabitRoutine('');
+    setHabitReward('');
+    setHabitIfThen('');
+    setHabitEnv('');
+    setShowArchitectureBuilder(false);
   };
 
   const handleDeleteHabit = (id: string) => {
@@ -347,6 +372,123 @@ export const HabitTrackerUtil: React.FC = () => {
         >
           + Add
         </button>
+        {/* Architecture Expander Toggle */}
+        <div className="flex items-center justify-between text-xs pt-1">
+          <button
+            type="button"
+            onClick={() => setShowArchitectureBuilder(!showArchitectureBuilder)}
+            className="flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-bold transition-colors cursor-pointer select-none"
+          >
+            <Sparkles size={13} />
+            <span>{showArchitectureBuilder ? 'Hide 3-Pillar Habit Loop Builder' : 'Open 3-Pillar Habit Architecture (Cue • Routine • Reward • If-Then)'}</span>
+            {showArchitectureBuilder ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+          </button>
+          <span className="text-[11px] font-mono text-slate-500">Atomic Habits & Behavioral Flowchart</span>
+        </div>
+
+        {/* 3-Pillar Architecture Expansion Panel */}
+        {showArchitectureBuilder && (
+          <div className="p-4 rounded-xl bg-[#202120] border border-[#3e423e] space-y-4 animate-in fade-in duration-150">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {/* Pillar 1: Routine Development */}
+              <div className="space-y-2 p-3 rounded-lg bg-[#2a2b2a] border border-[#414441]">
+                <div className="flex items-center gap-1.5 text-[11px] font-bold text-sky-400 uppercase tracking-wider font-mono">
+                  <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
+                  <span>1. Routine Development</span>
+                </div>
+                <div>
+                  <label className="text-[10px] text-slate-400 font-medium block mb-1">Cue (Kicks brain into automatic mode)</label>
+                  <input
+                    type="text"
+                    value={habitCue}
+                    onChange={(e) => setHabitCue(e.target.value)}
+                    placeholder="e.g. Put workout clothes next to bed"
+                    className="w-full px-2.5 py-1.5 rounded bg-[#1c1d1c] border border-[#414441] text-xs text-slate-200 outline-none focus:border-sky-400"
+                  />
+                </div>
+                <div>
+                  <label className="text-[10px] text-slate-400 font-medium block mb-1">Reward (Prize for continuation)</label>
+                  <input
+                    type="text"
+                    value={habitReward}
+                    onChange={(e) => setHabitReward(e.target.value)}
+                    placeholder="e.g. Favorite protein smoothie / episode"
+                    className="w-full px-2.5 py-1.5 rounded bg-[#1c1d1c] border border-[#414441] text-xs text-slate-200 outline-none focus:border-sky-400"
+                  />
+                </div>
+              </div>
+
+              {/* Pillar 2: Support Systems */}
+              <div className="space-y-2 p-3 rounded-lg bg-[#2a2b2a] border border-[#414441]">
+                <div className="flex items-center gap-1.5 text-[11px] font-bold text-rose-400 uppercase tracking-wider font-mono">
+                  <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
+                  <span>2. Support Systems</span>
+                </div>
+                <div>
+                  <label className="text-[10px] text-slate-400 font-medium block mb-1">Adjust Environment (Remove friction/distraction)</label>
+                  <input
+                    type="text"
+                    value={habitEnv}
+                    onChange={(e) => setHabitEnv(e.target.value)}
+                    placeholder="e.g. Keep zero junk food in pantry"
+                    className="w-full px-2.5 py-1.5 rounded bg-[#1c1d1c] border border-[#414441] text-xs text-slate-200 outline-none focus:border-rose-400"
+                  />
+                </div>
+                <div>
+                  <label className="text-[10px] text-slate-400 font-medium block mb-1">Contingency: 'If-Then' Plan</label>
+                  <input
+                    type="text"
+                    value={habitIfThen}
+                    onChange={(e) => setHabitIfThen(e.target.value)}
+                    placeholder="e.g. If raining, then 20m indoor circuit"
+                    className="w-full px-2.5 py-1.5 rounded bg-[#1c1d1c] border border-[#414441] text-xs text-slate-200 outline-none focus:border-rose-400"
+                  />
+                </div>
+              </div>
+
+              {/* Pillar 3: Fast Blueprints */}
+              <div className="space-y-2 p-3 rounded-lg bg-[#2a2b2a] border border-[#414441] flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-400 uppercase tracking-wider font-mono mb-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    <span>3. One-Click Flowchart Blueprints</span>
+                  </div>
+                  <div className="space-y-1.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setInputHabitName('Morning Sweat Exercise');
+                        setHabitCue('Workout clothes next to bed before sleep');
+                        setHabitReward('Endorphin high + post-workout berry smoothie');
+                        setHabitIfThen('If fatigued, do 10 mins easy stretching instead of skipping');
+                        setHabitEnv('Phone stays charging in the kitchen overnight');
+                      }}
+                      className="w-full text-left px-2 py-1 rounded bg-[#1c1d1c] hover:bg-[#333533] border border-[#414441] text-[11px] text-slate-300 font-medium transition-colors"
+                    >
+                      ⚡ Morning Sweat Protocol
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setInputHabitName('2-Hour Deep Work Sprint');
+                        setHabitCue('Noise-canceling headphones on + Full-screen code');
+                        setHabitReward('15m open walk + fresh coffee');
+                        setHabitIfThen('If urge to check notifications strikes, write thought on scratchpad and keep sprinting');
+                        setHabitEnv('All desktop notifications silenced; Do Not Disturb mode');
+                      }}
+                      className="w-full text-left px-2 py-1 rounded bg-[#1c1d1c] hover:bg-[#333533] border border-[#414441] text-[11px] text-slate-300 font-medium transition-colors"
+                    >
+                      🎯 2H Deep Work Sprint
+                    </button>
+                  </div>
+                </div>
+                <div className="text-[10px] text-slate-500 font-mono">
+                  Grounding: Cue → Routine → Reward → "If-Then"
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </form>
 
       {/* TABS & SAVED STATUS ROW */}

@@ -143,6 +143,7 @@ const DEFAULT_CLASS_DATA: ClassNotesData = {
 };
 
 export const NoteTakingTemplateUtil: React.FC = () => {
+  const [copiedPromptIndex, setCopiedPromptIndex] = useState<number | null>(null);
   // Classes list
   const [classes, setClasses] = useState<string[]>(() => {
     try {
@@ -984,6 +985,131 @@ export const NoteTakingTemplateUtil: React.FC = () => {
               placeholder="One or two sentences synthesizing the breakthrough insight..."
               className="w-full p-3 rounded-lg bg-[#2a2b2a] border border-[#414441] text-xs text-slate-100 focus:outline-none focus:border-slate-400 leading-relaxed font-sans"
             />
+          </div>
+
+          {/* MORITZ KREMB'S 10 AI ACCELERATED LEARNING PROMPTS */}
+          <div className="pt-4 border-t border-[#414441] space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <div className="flex items-center gap-1.5 text-[11px] font-mono font-bold text-sky-400 uppercase tracking-wider">
+                  <Sparkles size={13} />
+                  <span>AI Learning Acceleration • Moritz Kremb Framework</span>
+                </div>
+                <h4 className="text-sm font-bold text-slate-100">
+                  10 AI Prompts to Learn Anything Faster
+                </h4>
+              </div>
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-500/10 text-sky-300 border border-sky-500/20 self-start sm:self-auto">
+                Topic-Aware One-Click Copy
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {[
+                {
+                  id: 1,
+                  title: "1. Explain Like I'm 5",
+                  desc: "Break down tough ideas so even a kid could get it.",
+                  template: (t: string) => `Explain ${t || '[insert concept or topic]'} as if you were talking to a 5-year-old child. Use simple language and everyday examples.`
+                },
+                {
+                  id: 2,
+                  title: "2. Examples & Analogies",
+                  desc: "Get real-world examples that make abstract ideas click.",
+                  template: (t: string) => `Explain ${t || '[insert concept or topic]'} using three different real-world examples or analogies that would be easy for a beginner to understand.`
+                },
+                {
+                  id: 3,
+                  title: "3. Motivation",
+                  desc: "Practical strategies to stay consistent when learning gets tough.",
+                  template: (t: string) => `I'm struggling to stay motivated while learning ${t || '[insert subject or skill]'}. Provide me with 5 practical strategies to boost my motivation and maintain consistency in my studies.`
+                },
+                {
+                  id: 4,
+                  title: "4. Role-Play",
+                  desc: "Act out realistic scenarios to practice what you've learned.",
+                  template: (t: string) => `Let's role-play a scenario where I'm [insert role] and you're [insert another role]. We'll practice ${t || '[insert skill or situation]'}. Begin the scenario, and I'll respond accordingly.`
+                },
+                {
+                  id: 5,
+                  title: "5. Study Plan",
+                  desc: "Map out your journey from start to finish without overwhelm.",
+                  template: (t: string) => `Create a detailed study plan for learning ${t || '[insert subject or skill]'} over the course of [insert time frame]. Include specific goals, resources, and milestones.`
+                },
+                {
+                  id: 6,
+                  title: "6. Quiz",
+                  desc: "Practice questions to verify you have actually mastered it.",
+                  template: (t: string) => `Generate a 10-question quiz on ${t || '[insert topic]'}, including a mix of multiple-choice, true/false, and short-answer questions. Provide answers and brief explanations for each question.`
+                },
+                {
+                  id: 7,
+                  title: "7. Mindmap",
+                  desc: "Sketch out thoughts to see how every branch connects.",
+                  template: (t: string) => `Create a detailed mind map for the topic ${t || '[insert topic]'}. Include main branches, sub-branches, and key concepts or ideas for each.`
+                },
+                {
+                  id: 8,
+                  title: "8. Expert Roundtable",
+                  desc: "Simulate a discussion between 3 world-class specialists.",
+                  template: (t: string) => `Simulate a roundtable discussion with me and three experts in this field discussing ${t || '[insert topic or question]'}. Present their different viewpoints and any potential areas of agreement or disagreement.`
+                },
+                {
+                  id: 9,
+                  title: "9. Mental Associations",
+                  desc: "Clever mnemonic tricks to lock facts into long-term memory.",
+                  template: (t: string) => `Help me create mental associations or mnemonic devices to remember key information about ${t || '[insert topic or concept]'}.`
+                },
+                {
+                  id: 10,
+                  title: "10. Improve What You Have",
+                  desc: "Critical feedback and polishing to elevate your drafts.",
+                  template: (t: string) => `Here's something I've written/created about ${t || '[insert work]'}: [paste work here]. Please provide specific suggestions to improve it, focusing on clarity, structure, and persuasiveness. Explain why each change would make it better.`
+                }
+              ].map(prompt => {
+                const topic = currentData.feynman?.topic?.trim() || '';
+                const generatedPrompt = prompt.template(topic);
+                const isCopied = copiedPromptIndex === prompt.id;
+
+                return (
+                  <div key={prompt.id} className="p-3 rounded-xl bg-[#202120] border border-[#3e423e] flex flex-col justify-between space-y-2">
+                    <div>
+                      <div className="flex items-center justify-between mb-1">
+                        <span className="text-xs font-bold text-slate-200">{prompt.title}</span>
+                        <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-400 font-bold">#{prompt.id}</span>
+                      </div>
+                      <p className="text-[11px] text-slate-400 leading-snug">{prompt.desc}</p>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard.writeText(generatedPrompt);
+                        setCopiedPromptIndex(prompt.id);
+                        setTimeout(() => setCopiedPromptIndex(null), 2500);
+                      }}
+                      className={`w-full py-1.5 px-2.5 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                        isCopied 
+                          ? 'bg-emerald-600 text-white' 
+                          : 'bg-[#2a2b2a] hover:bg-[#383a38] text-slate-200 border border-[#414441]'
+                      }`}
+                    >
+                      {isCopied ? (
+                        <>
+                          <Check size={13} />
+                          <span>Copied Prompt!</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy size={13} className="text-sky-400" />
+                          <span>Copy Prompt Template</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       )}

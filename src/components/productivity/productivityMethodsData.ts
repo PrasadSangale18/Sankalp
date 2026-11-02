@@ -1013,6 +1013,96 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     targetUtilName: 'Kanban Board & Flow Limiting',
     badgeColor: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/30',
     category: 'Accelerated Learning'
+  },
+  {
+    id: 'ooda-loop',
+    name: 'The OODA Loop: Rapid Learning & Decision Cycle',
+    tagline: 'Observe → Orient → Decide → Act in continuous high-tempo feedback loops.',
+    origin: 'Col. John Boyd (USAF Fighter Pilot & Strategic Theorist)',
+    rule: 'Operating inside the cycle time of confusion and friction guarantees mastery. Observe unfiltered reality, orient with multidimensional mental models, decide hypotheses, and act decisively.',
+    steps: [
+      'Observe: Gather active sensor telemetry, unfiltered signals, and empirical ground truth',
+      'Orient: Break mental models, synthesize previous experience, genetics, cultural bias, and new data',
+      'Decide: Select action hypothesis quickly without over-analysis paralysis',
+      'Act: Execute test action rapidly and feed resulting state changes back into Observe'
+    ],
+    icon: 'target',
+    targetUtilId: 'eisenhower-matrix',
+    targetUtilName: 'Eisenhower Matrix & Execution Loop',
+    badgeColor: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
+    category: 'Execution Flow'
+  },
+  {
+    id: 'tesla-mental-prototyping',
+    name: "Nikola Tesla's First-Principles Mental Prototyping",
+    tagline: 'Simulate, stress-test, and run systems entirely in imagination before touching physical/digital materials.',
+    origin: 'Nikola Tesla (My Inventions / First Principles Engineering)',
+    rule: '"When I get a new idea, I start at once building it up in my imagination, and make improvements and operate the device entirely in my mind. When I see no fault anywhere, I put into concrete form the final product."',
+    steps: [
+      'Conception: Define essential physical or mathematical principles without assumptions',
+      'Mental Construction: Build full 3D assembly and components purely in imagination',
+      'Dynamic Simulation: Mentally run the device over time, observing wear, friction, and thermal edge cases',
+      'Fault Elimination: Iterate in thought until zero flaws remain, then construct in reality flawlessly'
+    ],
+    icon: 'sparkles',
+    targetUtilId: 'cogniguide-maker',
+    targetUtilName: 'CogniGuide & Mental Prototyping Maker',
+    badgeColor: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/30',
+    category: 'Accelerated Learning'
+  },
+  {
+    id: 'working-styles-matrix',
+    name: '4 Working Styles Anti-Procrastination Matrix',
+    tagline: 'Calibrate your daily execution routine to your cognitive archetype: Planner, Prioritizer, Arranger, or Visualizer.',
+    origin: 'Cognitive Ergonomics & Working Style Dynamics',
+    rule: 'Procrastination occurs when execution routines mismatch cognitive styles. Match daily cadences (hour-by-hour planning, hardest tasks first, movement breaks, or visual journaling) to cognitive profiles.',
+    steps: [
+      'Planner Routine: Plan day hour-by-hour → 2h Deep Work Sprint → Stretching Break → Lighter Tasks',
+      'Prioritizer Routine: Write To-Do List → Organize Calendar → Start Hardest First → 2h Deep Work',
+      'Arranger Routine: Plan day hour-by-hour → 2h Deep Work Sprint → Stretching Break → Lighter Tasks',
+      'Visualizer Routine: Decide Day Priority → Write in Journal → Pomodoro 25/5 Cycles → End with Light Tasks'
+    ],
+    icon: 'compass',
+    targetUtilId: 'daily-planner',
+    targetUtilName: 'Daily Planner & Procrastination Lab',
+    badgeColor: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/30',
+    category: 'Time Mastery'
+  },
+  {
+    id: 'habit-loop-architecture',
+    name: '3-Pillar Habit Transformation Flowchart',
+    tagline: 'Ground lasting behavioral change across Routine Development, Specific Goals, and Support Systems.',
+    origin: 'Behavioral Psychology (@hustling.shark, Charles Duhigg & James Clear)',
+    rule: 'Habits survive when Cue kicks the brain into automatic mode, Routine satisfies the itch, Reward rewards the cycle, and Environmental Support removes friction.',
+    steps: [
+      'Routine Development: Clear Cue (e.g., shoes next to bed) → Automatic Routine → Tangible Reward (prize)',
+      'Specific Goals: Research best practices, identify deep motivations (career / regret), and monitor progress',
+      'Support Systems: Adjust physical environment (remove junk food / distractions) and inform allies',
+      'Accountability & If-Then: Implement pre-committed "If-Then" contingency plans and accountability partners'
+    ],
+    icon: 'flame',
+    targetUtilId: 'habit-tracker',
+    targetUtilName: 'Atomic Habit Tracker',
+    badgeColor: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30',
+    category: 'Execution Flow'
+  },
+  {
+    id: 'ai-learning-prompts-10x',
+    name: '10 AI Prompts to Learn Anything Faster',
+    tagline: 'Master any technical or theoretical domain in 1/10th the time with Moritz Kremb’s cognitive prompts.',
+    origin: 'Moritz Kremb (The Prompt Warrior - AI Accelerated Learning Framework)',
+    rule: 'Never passively consume textbooks. Force active learning through ELI5 simplification, cross-domain analogies, Socratic quizzes, expert roundtables, and critique iteration loops.',
+    steps: [
+      'Foundation: ELI5 distillation + 3 real-world analogies to make abstract concepts click',
+      'Action: Structured milestones study plan + interactive scenario role-playing',
+      'Retention: 10-question mixed quiz + mnemonic mental associations',
+      'Mastery: Expert roundtable multi-perspective debate + iterative work improvement critique'
+    ],
+    icon: 'book-open',
+    targetUtilId: 'note-taking-template',
+    targetUtilName: 'Feynman Note-Taking & AI Prompts',
+    badgeColor: 'bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/30',
+    category: 'Accelerated Learning'
   }
 ];
 
