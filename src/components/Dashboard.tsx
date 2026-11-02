@@ -39,11 +39,15 @@ import {
   Boxes,
   Workflow,
   Hourglass,
-  Brain
+  Brain,
+  Cpu,
+  Wrench,
+  BarChart3,
+  Layers
 } from 'lucide-react';
 import { HUB_TOOL_COUNT, PRODUCTIVITY_METHODS, type UtilityId } from './productivity/productivityMethodsData';
 import { DimensionFilter } from './DimensionFilter';
-import { Button, Badge } from './ui';
+import { Button } from './ui';
 
 const FlowCockpitModal = React.lazy(() => import('./focus/FlowCockpitModal').then(m => ({ default: m.FlowCockpitModal })));
 const ResistanceBusterModal = React.lazy(() => import('./productivity/ResistanceBusterModal').then(m => ({ default: m.ResistanceBusterModal })));
@@ -215,26 +219,19 @@ export const Dashboard: React.FC<DashboardProps> = ({
       onDragEnd={handleDragEnd}
     >
       <div className="w-full py-1 flex flex-col gap-5">
-        {/* Executive Hero Greeting Banner — Architectural Curved Alcove */}
-        <div className="relative overflow-hidden arch-alcove p-5 sm:p-6 md:p-7 rounded-[26px] sm:rounded-[32px] bg-white dark:bg-[#161B22] backdrop-blur-md border border-slate-200/80 dark:border-white/[0.08] flex flex-col md:flex-row md:items-center justify-between gap-5 group shadow-[0_4px_24px_rgba(0,0,0,0.03)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.35)]">
-          {/* Subtle Ambient Recessed Light Aura mimicking cove illumination */}
-          <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-[#2E7D5B]/15 via-[#4CAF50]/5 to-transparent rounded-full blur-3xl pointer-events-none -mr-16 -mt-16" />
-
-          <div className="relative z-10">
-            <Badge variant="sage" onClick={() => onNavigateSection?.('architecture')} className="mb-2.5 inline-flex items-center gap-2 px-3 py-1 text-xs font-bold shadow-2xs cursor-pointer hover:bg-[#EAF2E8] dark:hover:bg-[#243528] hover:border-[#2E7D5B]/50 transition-all active:scale-95" title="Click to open System Architecture">
-              <span className="w-2 h-2 rounded-full bg-[#4CAF50] animate-pulse" />
-              <span>SANKALP Autonomous OS</span>
-            </Badge>
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white font-sans">
-              Hello, {user?.name?.split(' ')[0] || 'there'}.
+        {/* Executive Hero Greeting — Prahari Open Canvas Architecture */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-1 pb-1">
+          <div className="max-w-3xl">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-slate-900 dark:text-white font-sans">
+              Hello, {user?.name || 'Prasad Sangale'}.
             </h1>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-2xl leading-relaxed font-medium">
-              Five life pillars, Eisenhower execution, and a flow session when the hardest task is waiting.
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed font-medium">
+              SANKALP Autonomous OS is online. Continuously calibrating 5 Life Pillars (Physical, Mental, Relational, Spiritual, Financial) with automated cognitive load balancing, Eisenhower matrix execution, and circadian flow telemetry.
             </p>
           </div>
 
-          {/* Executive Action CTAs — Mirroring Prahari's Hero Bar */}
-          <div className="relative z-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0 w-full md:w-auto">
+          {/* Primary Action Button (Matching Prahari's "Generate AI Toolbox Talk") */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0 w-full md:w-auto">
             {morningFrog ? (
               <button
                 type="button"
@@ -242,10 +239,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   setFlowTask(morningFrog);
                   setShowFlowCockpit(true);
                 }}
-                className="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#2E7D5B] to-[#1E563E] hover:from-[#246348] hover:to-[#174431] dark:from-[#39845A] dark:to-[#275c3e] text-white font-bold text-xs sm:text-sm flex items-center gap-2.5 shadow-[0_4px_20px_rgba(46,125,91,0.25)] hover:shadow-[0_6px_24px_rgba(46,125,91,0.35)] hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer border border-[#4CAF50]/30"
+                className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-[#2E7D5B] to-[#1E563E] hover:from-[#246348] hover:to-[#174431] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2.5 shadow-[0_4px_20px_rgba(46,125,91,0.25)] hover:shadow-[0_6px_24px_rgba(46,125,91,0.35)] hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer border border-[#4CAF50]/30"
                 title="Launch Flow Cockpit Deep Work Session"
               >
-                <Play size={14} className="fill-current text-emerald-200" />
+                <Zap size={15} className="fill-current text-emerald-200" />
                 <span>Launch Flow Session</span>
               </button>
             ) : (
@@ -256,10 +253,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   if (urgentTask) setFlowTask(urgentTask);
                   setShowFlowCockpit(true);
                 }}
-                className="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#2E7D5B] to-[#1E563E] hover:from-[#246348] hover:to-[#174431] dark:from-[#39845A] dark:to-[#275c3e] text-white font-bold text-xs sm:text-sm flex items-center gap-2.5 shadow-[0_4px_20px_rgba(46,125,91,0.25)] hover:shadow-[0_6px_24px_rgba(46,125,91,0.35)] hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer border border-[#4CAF50]/30"
+                className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-[#2E7D5B] to-[#1E563E] hover:from-[#246348] hover:to-[#174431] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2.5 shadow-[0_4px_20px_rgba(46,125,91,0.25)] hover:shadow-[0_6px_24px_rgba(46,125,91,0.35)] hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer border border-[#4CAF50]/30"
                 title="Start Focused Work Sprint"
               >
-                <Zap size={14} className="text-emerald-200" />
+                <Zap size={15} className="fill-current text-emerald-200" />
                 <span>Start Focus Session</span>
               </button>
             )}
@@ -267,13 +264,49 @@ export const Dashboard: React.FC<DashboardProps> = ({
             <button
               type="button"
               onClick={() => onAddTaskClick('do')}
-              className="px-4 py-2.5 rounded-2xl bg-white dark:bg-[#202922] hover:bg-[#F0F5EE] dark:hover:bg-[#28352b] text-[#2E7D5B] dark:text-[#72C68B] font-bold text-xs sm:text-sm flex items-center gap-2 border border-[#E1E8DF] dark:border-white/[0.08] shadow-2xs hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer"
+              className="w-full sm:w-auto px-4 py-3 rounded-2xl bg-white dark:bg-[#161B22] hover:bg-slate-50 dark:hover:bg-[#20262e] text-slate-800 dark:text-slate-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 border border-slate-200/80 dark:border-white/[0.08] shadow-xs hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer"
               title="Add task directly to Q1 Do First"
             >
-              <Plus size={15} strokeWidth={2.5} />
-              <span className="hidden sm:inline">Add Task</span>
+              <Plus size={15} strokeWidth={2.5} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+              <span>Add Task</span>
             </button>
           </div>
+        </div>
+
+        {/* Workspace Quick-Directory: Know Every Section Before Entering */}
+        <div className="flex items-center gap-2 overflow-x-auto py-1 [scrollbar-width:none]">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap shrink-0">
+            SECTIONS:
+          </span>
+          {[
+            { id: 'organizer', label: 'Organizer', desc: 'AI Bulk Intake', icon: Cpu },
+            { id: 'mindmap', label: 'Mind Map', desc: 'Knowledge Graph', icon: Compass },
+            { id: 'utils', label: 'Productivity Hub', desc: '18 Decision Models', icon: Wrench },
+            { id: 'notes', label: 'Notes', desc: 'Markdown Wiki', icon: BookOpen },
+            { id: 'focus', label: 'Focus Timer', desc: '40Hz Flow State', icon: Clock },
+            { id: 'analytics', label: 'Analytics', desc: 'Velocity Telemetry', icon: BarChart3 },
+            { id: 'habits', label: 'Habits', desc: 'Atomic Streaks', icon: Flame },
+            { id: 'architecture', label: 'Architecture', desc: 'System Blueprint', icon: Layers }
+          ].map(ws => {
+            const WIcon = ws.icon;
+            return (
+              <button
+                key={ws.id}
+                type="button"
+                onClick={() => onNavigateSection?.(ws.id)}
+                title={`${ws.label}: ${ws.desc} — Click to enter`}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.08] hover:border-[#2E7D5B] dark:hover:border-[#72C68B] shadow-2xs hover:shadow-xs text-left cursor-pointer transition-all shrink-0 group active:scale-95"
+              >
+                <WIcon className="w-3.5 h-3.5 text-[#2E7D5B] dark:text-[#72C68B] group-hover:scale-110 transition-transform" />
+                <span className="text-[11px] font-bold text-slate-700 dark:text-slate-200 group-hover:text-slate-900 dark:group-hover:text-white whitespace-nowrap">
+                  {ws.label}
+                </span>
+                <span className="text-[9.5px] font-medium text-slate-400 dark:text-slate-500 whitespace-nowrap hidden sm:inline">
+                  · {ws.desc}
+                </span>
+              </button>
+            );
+          })}
         </div>
 
         {/* 5 Life Dimensions Filter Pills (Clean row below Greeting Banner) */}

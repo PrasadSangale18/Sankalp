@@ -44,6 +44,7 @@ interface NavItem {
   id: string;
   name: string;
   icon: any;
+  desc?: string;
   count?: number;
   badge?: string;
 }
@@ -99,15 +100,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
     {
       category: '',
       items: [
-        { id: 'tasks', name: 'Dashboard', icon: CheckSquare },
-        { id: 'organizer', name: 'Smart Organizer', icon: Cpu },
-        { id: 'mindmap', name: 'Mind Map', icon: Compass },
-        { id: 'utils', name: 'Productivity Hub', icon: Wrench },
-        { id: 'notes', name: 'Notes & Knowledge', icon: BookOpen },
-        { id: 'focus', name: 'Focus Timer', icon: Clock },
-        { id: 'analytics', name: 'Productivity Analytics', icon: BarChart3 },
-        { id: 'habits', name: 'Habits & Routines', icon: Flame },
-        { id: 'architecture', name: 'System Architecture', icon: Layers }
+        { id: 'tasks', name: 'Dashboard', icon: CheckSquare, desc: 'Eisenhower 4-Quadrant Execution' },
+        { id: 'organizer', name: 'Smart Organizer', icon: Cpu, desc: 'AI Bulk Intake & Categorization' },
+        { id: 'mindmap', name: 'Mind Map', icon: Compass, desc: 'HyperOS Knowledge Graph' },
+        { id: 'utils', name: 'Productivity Hub', icon: Wrench, desc: '18 Decision Frameworks' },
+        { id: 'notes', name: 'Notes & Knowledge', icon: BookOpen, desc: 'Notion-grade Markdown Wiki' },
+        { id: 'focus', name: 'Focus Timer', icon: Clock, desc: '40Hz Binaural Deep Work' },
+        { id: 'analytics', name: 'Productivity Analytics', icon: BarChart3, desc: '7D Velocity & Pillar Telemetry' },
+        { id: 'habits', name: 'Habits & Routines', icon: Flame, desc: 'Atomic Streaks & Rituals' },
+        { id: 'architecture', name: 'System Architecture', icon: Layers, desc: 'Mission-Grade OS Blueprint' }
       ]
     }
   ];
@@ -188,16 +189,26 @@ export const Sidebar: React.FC<SidebarProps> = ({
                           onTabChange(item.id);
                           if (isMobile && onClose) onClose();
                         }}
-                        className={`w-full flex items-center gap-2.5 px-3 py-1.5 rounded-full text-[12px] transition-all group cursor-pointer ${
+                        title={`${item.name} — ${item.desc || ''}`}
+                        className={`w-full flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-[12px] transition-all group cursor-pointer ${
                           isActive
                             ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white font-bold shadow-xs shadow-[#2E7D5B]/25'
-                            : 'text-[#4A554A] dark:text-slate-400 font-medium hover:text-[#202820] dark:hover:text-slate-200 hover:bg-[#EAF2E8] dark:hover:bg-white/[0.05] border border-transparent'
+                            : 'text-slate-700 dark:text-slate-300 font-medium hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.05] border border-transparent'
                         }`}
                       >
-                        <Icon className={`w-3.5 h-3.5 transition-colors shrink-0 ${
-                          isActive ? 'text-white' : 'text-[#2E7D5B]/70 dark:text-slate-400 group-hover:text-[#2E7D5B] dark:group-hover:text-slate-300'
+                        <Icon className={`w-4 h-4 transition-colors shrink-0 ${
+                          isActive ? 'text-white' : 'text-[#2E7D5B] dark:text-[#72C68B] group-hover:scale-105'
                         }`} />
-                        <span className="flex-1 text-left truncate">{item.name}</span>
+                        <div className="flex-1 text-left min-w-0">
+                          <div className="truncate leading-tight font-semibold">{item.name}</div>
+                          {item.desc && (
+                            <div className={`text-[9px] truncate leading-none mt-0.5 font-medium ${
+                              isActive ? 'text-white/80' : 'text-slate-400 dark:text-slate-500'
+                            }`}>
+                              {item.desc}
+                            </div>
+                          )}
+                        </div>
                       </button>
                     );
                   })}

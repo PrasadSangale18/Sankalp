@@ -87,7 +87,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           </div>
         )}
 
-        <div className="hidden lg:flex items-center gap-2 whitespace-nowrap">
+        <div className="hidden sm:flex items-center gap-2 whitespace-nowrap">
           <h1 className="text-base font-bold text-slate-900 dark:text-white tracking-tight">
             {pageTitle}
           </h1>
