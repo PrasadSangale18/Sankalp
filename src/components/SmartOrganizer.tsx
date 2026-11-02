@@ -453,7 +453,7 @@ export const SmartOrganizer = () => {
                 />
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 12, color: "var(--text-tertiary)", padding: "0 4px" }}>
                   <span>{bulkText.split('\n').filter(l => l.trim()).length} item lines ready to parse</span>
-                  <span>{uploadedFileName ? `Loaded: ${uploadedFileName}` : 'Supports markdown bullets, tags like [urgent], and dates'}</span>
+                  <span>{uploadedFileName ? `Loaded: ${uploadedFileName}` : 'Supports markdown bullets, priorities, and dates'}</span>
                 </div>
               </div>
 

@@ -8,8 +8,7 @@ import {
   Star, 
   Archive, 
   Trash2, 
-  Folder, 
-  Tag, 
+  Folder,  
   FileText, 
   ChevronLeft, 
   Maximize2, 
@@ -70,7 +69,6 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
   // Navigation & View State
   const [selectedView, setSelectedView] = useState<MainViewType>('all');
   const [selectedNotebook, setSelectedNotebook] = useState<string | null>(null);
-  const [selectedTag, setSelectedTag] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [sortOption, setSortOption] = useState<SortOption>('updated');
   const [layoutMode, setLayoutMode] = useState<'list' | 'cards'>('list');
@@ -163,20 +161,7 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
     return Array.from(map.entries()).map(([name, count]) => ({ name, count }));
   }, [allNotes]);
 
-  // Extract all unique tags
-  const tags = useMemo(() => {
-    const map = new Map<string, number>();
-    allNotes.forEach(n => {
-      if (!n.deletedAt && !n.isArchived && n.tags) {
-        n.tags.forEach(t => {
-          map.set(t, (map.get(t) || 0) + 1);
-        });
-      }
-    });
-    return Array.from(map.entries()).map(([tag, count]) => ({ tag, count }));
-  }, [allNotes]);
-
-  // Counts for main sidebar views
+    // Counts for main sidebar views
   const viewCounts = useMemo(() => {
     return {
       all: allNotes.filter(n => !n.deletedAt && !n.isArchived).length,
@@ -215,12 +200,7 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
       result = result.filter(n => (n.category || 'Personal').toLowerCase() === selectedNotebook.toLowerCase());
     }
 
-    // Tag filter
-    if (selectedTag && selectedView !== 'trash') {
-      result = result.filter(n => n.tags?.includes(selectedTag));
-    }
-
-    // Search query
+    
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
       result = result.filter(n => 
@@ -247,7 +227,7 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
       }
       return a.title.localeCompare(b.title);
     });
-  }, [allNotes, selectedView, selectedNotebook, selectedTag, searchQuery, sortOption]);
+  }, [allNotes, selectedView, selectedNotebook, searchQuery, sortOption]);
 
   // Currently active note object
   const activeNote = useMemo(() => {
@@ -340,7 +320,7 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
       title: 'Untitled Note',
       body: '',
       category: newCategory,
-      tags: selectedTag ? [selectedTag] : ['notes'],
+      tags: ['notes'],
       pinned: selectedView === 'pinned',
       isFavorite: selectedView === 'favorites'
     });
@@ -590,14 +570,13 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
               { id: 'trash', label: 'Trash', icon: Trash2, count: viewCounts.trash, color: '#ef4444' }
             ].map(v => {
               const Icon = v.icon;
-              const isActive = selectedView === v.id && !selectedNotebook && !selectedTag;
+              const isActive = selectedView === v.id && !selectedNotebook;
               return (
                 <button
                   key={v.id}
                   onClick={() => {
                     setSelectedView(v.id as MainViewType);
                     setSelectedNotebook(null);
-                    setSelectedTag(null);
                     if (isMobile) setMobilePane('list');
                   }}
                   style={{
@@ -680,7 +659,6 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
                   key={nb.name}
                   onClick={() => {
                     setSelectedNotebook(nb.name);
-                    setSelectedTag(null);
                     if (selectedView === 'trash' || selectedView === 'archived') setSelectedView('all');
                     if (isMobile) setMobilePane('list');
                   }}
@@ -711,47 +689,7 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
             })}
           </div>
 
-          {/* Tags */}
-          {tags.length > 0 && (
-            <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-              <span style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: "0.06em", color: "var(--text-tertiary)", padding: "4px 8px", textTransform: "uppercase" }}>
-                Tags
-              </span>
-              {tags.slice(0, 10).map(t => {
-                const isActive = selectedTag === t.tag;
-                return (
-                  <button
-                    key={t.tag}
-                    onClick={() => {
-                      setSelectedTag(isActive ? null : t.tag);
-                      if (isMobile) setMobilePane('list');
-                    }}
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      padding: "5px 10px",
-                      borderRadius: 7,
-                      fontSize: 12,
-                      border: "none",
-                      cursor: "pointer",
-                      background: isActive ? "rgba(16, 185, 129, 0.12)" : "transparent",
-                      color: isActive ? "#10b981" : "var(--text-secondary)",
-                      transition: "all 0.12s ease"
-                    }}
-                  >
-                    <div style={{ display: "flex", alignItems: "center", gap: 7 }}>
-                      <Tag size={12} color={isActive ? "#10b981" : "var(--text-tertiary)"} />
-                      <span>#{t.tag}</span>
-                    </div>
-                    <span style={{ fontSize: 10.5, color: "var(--text-tertiary)", fontFamily: "var(--font-mono)" }}>
-                      {t.count}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          )}
+          
 
           {/* Footer: Storage Status */}
           <div style={{ marginTop: "auto", paddingTop: 12, borderTop: "1px solid var(--border-subtle)", display: "flex", alignItems: "center", gap: 6, fontSize: 11, color: "var(--text-tertiary)" }}>
@@ -787,7 +725,7 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
                 </button>
               )}
               <h2 style={{ fontSize: 14, fontWeight: 700, margin: 0, color: "var(--text-primary)" }}>
-                {selectedNotebook || (selectedTag ? `#${selectedTag}` : selectedView.toUpperCase())}
+                {selectedNotebook || selectedView.toUpperCase()}
               </h2>
               <span style={{ fontSize: 11, color: "var(--text-tertiary)", background: "var(--bg-surface-elevated)", padding: "1px 6px", borderRadius: 9999 }}>
                 {filteredNotes.length}
@@ -904,11 +842,7 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
                         {note.category}
                       </span>
                     )}
-                    {note.tags && note.tags.slice(0, 2).map(t => (
-                      <span key={t} style={{ color: "var(--accent-hover)" }}>
-                        #{t}
-                      </span>
-                    ))}
+                    
                   </div>
                 </div>
               );

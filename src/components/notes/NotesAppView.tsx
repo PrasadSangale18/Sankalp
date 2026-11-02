@@ -575,11 +575,7 @@ export const NotesAppView: React.FC<NotesAppViewProps> = ({
                       {note.category}
                     </span>
                   )}
-                  {note.tags && note.tags.length > 0 && (
-                    <span style={{ fontSize: 10, color: 'var(--text-tertiary)' }}>
-                      #{note.tags[0]}
-                    </span>
-                  )}
+                  
                 </div>
 
                 {/* Card Quick Action Bar (Google Keep style) */}

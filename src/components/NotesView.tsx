@@ -5,8 +5,7 @@ import ReactMarkdown from 'react-markdown';
 import { 
   Edit3, 
   Trash2, 
-  Pin, 
-  Tag, 
+  Pin,  
   ArrowUpRight, 
   Search, 
   Plus, 
@@ -34,29 +33,19 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
 
   const [viewMode, setViewMode] = useState<NoteViewMode>('board');
   const [searchQuery, setSearchQuery] = useState('');
-  const [activeTag, setActiveTag] = useState<string>('all');
   const [activePillar, setActivePillar] = useState<string>('all');
 
   const notes = useMemo(() => {
     return selectNotes(items, validTypes, true);
   }, [items]);
 
-  const allTags = useMemo(() => {
-    const tags = new Set<string>();
-    notes.forEach(n => n.tags?.forEach(t => tags.add(t)));
-    return Array.from(tags);
-  }, [notes]);
-
-  const activeVisibleItems = useMemo(() => {
+    const activeVisibleItems = useMemo(() => {
     return items.filter(i => !i.deletedAt && !i.isArchived);
   }, [items]);
 
   // Filtered notes
   const filteredNotes = useMemo(() => {
     let result = notes;
-    if (activeTag !== 'all') {
-      result = result.filter(n => n.tags?.includes(activeTag));
-    }
     if (activePillar !== 'all') {
       result = result.filter(n => n.pillar === activePillar);
     }
@@ -74,7 +63,7 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
       if (!a.pinned && b.pinned) return 1;
       return b.updatedAt - a.updatedAt;
     });
-  }, [notes, activeTag, activePillar, searchQuery]);
+  }, [notes, activePillar, searchQuery]);
 
   const handleTogglePin = (note: Item) => {
     updateItem(note.id, { pinned: !note.pinned });
@@ -182,7 +171,7 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
             <input 
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              placeholder="Search notes, tags..."
+              placeholder="Search notes..."
               className="ui-input"
               style={{ width: "100%", paddingLeft: 32, paddingRight: 10, height: 32, fontSize: 12.5 }}
             />
@@ -246,51 +235,7 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
                 </button>
               );
             })}
-
-            <div style={{ width: 1, height: 16, background: "var(--border-subtle)", margin: "0 4px" }} />
-
-            {/* Tag filter chips */}
-            <button 
-              onClick={() => setActiveTag('all')}
-              style={{ 
-                padding: "4px 10px", 
-                borderRadius: 9999, 
-                background: activeTag === 'all' ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.03)", 
-                color: activeTag === 'all' ? "#fff" : "var(--text-secondary)", 
-                border: `1px solid ${activeTag === 'all' ? "rgba(255,255,255,0.25)" : "var(--border-subtle)"}`, 
-                fontSize: 11.5,
-                cursor: "pointer",
-                whiteSpace: "nowrap"
-              }}
-            >
-              All Tags
-            </button>
-            {allTags.map(tag => {
-              const isSel = activeTag === tag;
-              return (
-                <button 
-                  key={tag} 
-                  onClick={() => setActiveTag(isSel ? 'all' : tag)}
-                  style={{ 
-                    padding: "4px 10px", 
-                    borderRadius: 9999, 
-                    background: isSel ? "rgba(16,185,129,0.18)" : "rgba(255,255,255,0.03)", 
-                    color: isSel ? "#10b981" : "var(--text-secondary)", 
-                    border: `1px solid ${isSel ? "rgba(16,185,129,0.4)" : "var(--border-subtle)"}`, 
-                    fontSize: 11.5,
-                    cursor: "pointer",
-                    whiteSpace: "nowrap",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 4
-                  }}
-                >
-                  <Tag size={10} />
-                  <span>#{tag}</span>
-                </button>
-              );
-            })}
-          </div>
+      </div>
 
       {/* MODE 1: Quick Notes (Xiaomi style clean readable mobile-first list) */}
       {viewMode === 'quick' && (
@@ -337,11 +282,7 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
                     <span className="text-meta" style={{ fontSize: 11 }}>
                       {new Date(note.updatedAt).toLocaleDateString()}
                     </span>
-                    {note.tags?.map(t => (
-                      <span key={t} className="text-meta" style={{ fontSize: 11, color: "var(--accent-hover)" }}>
-                        #{t}
-                      </span>
-                    ))}
+                    
                   </div>
                 </div>
 

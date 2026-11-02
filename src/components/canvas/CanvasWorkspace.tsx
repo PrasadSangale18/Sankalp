@@ -1750,16 +1750,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                         </p>
                       )}
 
-                      {/* Tags */}
-                      {node.tags && node.tags.length > 0 && (
-                        <div className="flex flex-wrap gap-1 mt-2.5 pt-2 border-t border-slate-100 dark:border-white/[0.06] pl-1.5">
-                          {node.tags.slice(0, 3).map(tag => (
-                            <span key={tag} className="text-[9.5px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-400 font-mono">
-                              #{tag}
-                            </span>
-                          ))}
-                        </div>
-                      )}
+                      
                     </div>
                   </div>
                 );

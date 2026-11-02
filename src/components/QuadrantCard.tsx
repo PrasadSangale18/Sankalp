@@ -25,6 +25,7 @@ interface QuadrantCardProps {
   isMobile: boolean;
   onAddTaskClick: () => void;
   onEditTask: (task: Item) => void;
+  onSelectPillar?: (pillar: PillarId | 'all') => void;
   onStartFocus?: (task: Item) => void;
   onBustResistance?: (task: Item) => void;
 }
@@ -36,6 +37,7 @@ interface SortableTaskItemProps {
   onToggle: () => void;
   onTrash: () => void;
   onEdit: () => void;
+  onSelectPillar?: (pillar: PillarId | 'all') => void;
   onStartFocus?: (task: Item) => void;
   onBustResistance?: (task: Item) => void;
   showPillarBadge?: boolean;
@@ -95,6 +97,7 @@ const SortableTaskItem = ({
   onToggle, 
   onTrash, 
   onEdit,
+  onSelectPillar,
   onStartFocus,
   onBustResistance,
   showPillarBadge
@@ -177,12 +180,13 @@ const SortableTaskItem = ({
         </span>
         
         {/* Meta Chips */}
-        {(task.difficulty || task.estMinutes || task.deadline || task.tags?.length || (showPillarBadge && task.pillar)) && (
+        {(task.difficulty || task.estMinutes || task.deadline || (showPillarBadge && task.pillar)) && (
           <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
 
             {showPillarBadge && task.pillar && (
               <span 
-                className="text-[9.5px] font-bold px-1.5 py-0.2 rounded capitalize"
+                onClick={(e) => { e.stopPropagation(); onSelectPillar?.(task.pillar as PillarId); }}
+                className="text-[9.5px] font-bold px-1.5 py-0.2 rounded capitalize cursor-pointer hover:scale-105 active:scale-95 transition-all"
                 style={{
                   backgroundColor: `${PILLARS.find(p => p.id === task.pillar)?.color || '#2E7D5B'}15`,
                   color: PILLARS.find(p => p.id === task.pillar)?.color || '#2E7D5B',
@@ -195,7 +199,8 @@ const SortableTaskItem = ({
 
             {task.difficulty && (
               <span 
-                className={`text-[10px] font-medium px-1.5 py-0.5 rounded border ${
+                onClick={(e) => { e.stopPropagation(); onBustResistance?.(task); }}
+                className={`text-[10px] font-medium px-1.5 py-0.5 rounded border cursor-pointer hover:scale-105 active:scale-95 transition-all ${
                   task.difficulty === 'Hard' ? 'bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/30' :
                   task.difficulty === 'Easy' ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30' :
                   'bg-slate-100 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/[0.06]'
@@ -206,7 +211,9 @@ const SortableTaskItem = ({
             )}
 
             {task.estMinutes && (
-              <span className="inline-flex items-center gap-1 text-[10.5px] font-mono text-slate-600 dark:text-slate-400 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.06] tabular-nums">
+              <span onClick={(e) => { e.stopPropagation(); onStartFocus?.(task); }}
+                className="inline-flex items-center gap-1 text-[10.5px] font-mono text-slate-600 dark:text-slate-400 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.06] tabular-nums cursor-pointer hover:bg-[#EAF2E8] dark:hover:bg-[#243528] hover:text-[#2E7D5B] dark:hover:text-[#72C68B] hover:scale-105 active:scale-95 transition-all"
+                title={`Launch ${task.estMinutes}m Flow Session for this task`}>
                 <Clock size={10} strokeWidth={1.75} className="text-slate-400" />
                 <span>{task.estMinutes}m</span>
               </span>
@@ -214,7 +221,8 @@ const SortableTaskItem = ({
 
             {task.deadline && (
               <span 
-                className={`inline-flex items-center gap-1 text-[10.5px] font-mono px-1.5 py-0.5 rounded border tabular-nums ${
+                onClick={(e) => { e.stopPropagation(); onEdit(); }}
+                className={`inline-flex items-center gap-1 text-[10.5px] font-mono px-1.5 py-0.5 rounded border tabular-nums cursor-pointer hover:border-slate-400 hover:scale-105 active:scale-95 transition-all ${
                   isOverdue 
                     ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/40 shadow-[0_0_8px_rgba(244,63,94,0.25)]' 
                     : 'bg-slate-100 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/[0.06]'
@@ -225,11 +233,7 @@ const SortableTaskItem = ({
               </span>
             )}
 
-            {task.tags && task.tags.length > 0 && (
-              <span className="text-[10px] text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-white/[0.03] px-1.5 py-0.5 rounded border border-slate-200 dark:border-white/[0.05]">
-                #{task.tags[0]}
-              </span>
-            )}
+            
           </div>
         )}
       </div>
@@ -288,6 +292,7 @@ export const QuadrantCard = ({
   isMobile, 
   onAddTaskClick, 
   onEditTask,
+  onSelectPillar,
   onStartFocus,
   onBustResistance
 }: QuadrantCardProps) => {
@@ -376,7 +381,9 @@ export const QuadrantCard = ({
         {/* Counter Badge & Add Button */}
         <div className="flex items-center gap-2">
           <span 
-            className="font-mono text-xs px-2.5 py-0.5 rounded-full border tabular-nums transition-colors font-bold shadow-2xs"
+            onClick={onAddTaskClick}
+            title="Click to add task to this quadrant"
+            className="font-mono text-xs px-2.5 py-0.5 rounded-full border tabular-nums transition-all font-bold shadow-2xs cursor-pointer hover:scale-105 active:scale-95"
             style={{
               backgroundColor: themeStyle.badgeBg,
               color: themeStyle.badgeText,
@@ -448,6 +455,7 @@ export const QuadrantCard = ({
                 onStartFocus={onStartFocus}
                 onBustResistance={onBustResistance}
                 showPillarBadge={activePillar === 'all'}
+                onSelectPillar={onSelectPillar}
               />
             ))}
           </AnimatePresence>

@@ -1329,33 +1329,7 @@ export const CogniGuideStudio: React.FC<CogniGuideStudioProps> = ({
                             {tpl.description}
                           </p>
 
-                          {/* Branch Tags Preview */}
-                          <div className="mt-3 flex flex-wrap gap-1.5">
-                            {tpl.tags.map(t => (
-                              <span
-                                key={t}
-                                className="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-[#131B26] border border-slate-200 dark:border-[#1E293B] text-[10px] font-medium text-slate-600 dark:text-slate-400"
-                              >
-                                #{t}
-                              </span>
-                            ))}
-                          </div>
-
-                          {/* Branches Structural Mini Preview */}
-                          <div className="mt-3 p-2.5 rounded-xl bg-slate-50 dark:bg-[#131B26] border border-slate-200/60 dark:border-[#1E293B]/60 text-xs">
-                            <span className="text-[10px] font-mono uppercase text-slate-400 block mb-1 font-bold">
-                              Branch Structure ({tpl.data.branches.length} branches):
-                            </span>
-                            <div className="space-y-1">
-                              {tpl.data.branches.map((b, bIdx) => (
-                                <div key={bIdx} className="flex items-center gap-1.5 text-[11px] text-slate-700 dark:text-slate-300">
-                                  <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: b.color || hub?.color || '#3B82F6' }} />
-                                  <span className="font-semibold">{b.title}:</span>
-                                  <span className="text-slate-500 dark:text-slate-400 truncate">{b.summary}</span>
-                                </div>
-                              ))}
-                            </div>
-                          </div>
+                          
                         </div>
 
                         {/* 4 One-Click Action Buttons */}

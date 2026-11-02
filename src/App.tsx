@@ -533,6 +533,8 @@ export default function App() {
                     isMobile={isMobile} 
                     onAddTaskClick={(q) => { setEditingTask(undefined); setCaptureTarget('quadrant'); setNewTaskQuadrant(q); setShowTaskModal(true); }}
                     onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }}
+                    onNavigateSection={(sec: string) => setActiveSection(sec)}
+                    onViewChange={(v: any) => setTaskViewMode(v)}
                     onNavigateToUtils={(utilId) => {
                       if (utilId && typeof window !== 'undefined') {
                         const url = new URL(window.location.href);

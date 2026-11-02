@@ -132,7 +132,7 @@ export const NotionImporterModal: React.FC<NotionImporterModalProps> = ({
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search notes, projects, tasks by title or tag..."
+                    placeholder="Search notes, projects, tasks..."
                     className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-[#F7F9F6] dark:bg-[#202A21] border border-[#E1E8DF] dark:border-[#303B30] text-xs font-medium text-[#202820] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2E7D5B] transition-colors"
                   />
                 </div>

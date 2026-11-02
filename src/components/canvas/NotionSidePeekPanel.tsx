@@ -3,8 +3,7 @@ import {
   X, 
   Copy, 
   Check, 
-  BookOpen, 
-  Tag, 
+  BookOpen,  
   Layers, 
   ChevronRight, 
   CheckSquare, 
@@ -37,7 +36,6 @@ export const NotionSidePeekPanel: React.FC<NotionSidePeekPanelProps> = ({
 }) => {
   const [title, setTitle] = useState(node?.text || '');
   const [notes, setNotes] = useState(node?.notes || '');
-  const [tagInput, setTagInput] = useState('');
   const [isPreview, setIsPreview] = useState(false);
   const [copied, setCopied] = useState(false);
   const [savedToDb, setSavedToDb] = useState(false);
@@ -71,21 +69,7 @@ export const NotionSidePeekPanel: React.FC<NotionSidePeekPanelProps> = ({
     onUpdateNotes(node.id, next);
   };
 
-  const handleAddTag = () => {
-    if (!tagInput.trim()) return;
-    const currentTags = node.tags || [];
-    if (!currentTags.includes(tagInput.trim())) {
-      onUpdateProperty(node.id, 'tags', [...currentTags, tagInput.trim()]);
-    }
-    setTagInput('');
-  };
-
-  const handleRemoveTag = (tagToRemove: string) => {
-    const currentTags = node.tags || [];
-    onUpdateProperty(node.id, 'tags', currentTags.filter(t => t !== tagToRemove));
-  };
-
-  const handleCopyMarkdown = () => {
+    const handleCopyMarkdown = () => {
     const fullMd = `# ${title}\n\n${notes || ''}`;
     navigator.clipboard.writeText(fullMd);
     setCopied(true);
@@ -217,42 +201,7 @@ export const NotionSidePeekPanel: React.FC<NotionSidePeekPanelProps> = ({
             </select>
           </div>
 
-          {/* Tags Property */}
-          <div className="pt-1 border-t border-[#E1E8DF] dark:border-[#263326]">
-            <div className="flex items-center justify-between mb-1.5">
-              <span className="flex items-center gap-1.5 text-[#667166] dark:text-slate-400 font-semibold">
-                <Tag size={13} />
-                <span>Tags</span>
-              </span>
-            </div>
-            <div className="flex flex-wrap items-center gap-1.5">
-              {node.tags && node.tags.map((tg) => (
-                <span
-                  key={tg}
-                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#EAF2E8] dark:bg-[#202C20] text-[11px] font-bold text-[#2E7D5B] dark:text-[#72C68B]"
-                >
-                  <span>#{tg}</span>
-                  <button
-                    type="button"
-                    onClick={() => handleRemoveTag(tg)}
-                    className="hover:text-rose-500 cursor-pointer"
-                  >
-                    ×
-                  </button>
-                </span>
-              ))}
-              <div className="inline-flex items-center gap-1">
-                <input
-                  type="text"
-                  value={tagInput}
-                  onChange={(e) => setTagInput(e.target.value)}
-                  onKeyDown={(e) => e.key === 'Enter' && handleAddTag()}
-                  placeholder="+ Add tag"
-                  className="bg-transparent text-[11px] px-1 py-0.5 outline-none border-b border-transparent focus:border-[#2E7D5B] w-16"
-                />
-              </div>
-            </div>
-          </div>
+          
         </div>
 
         {/* NOTION RICH BODY EDITOR */}

@@ -63,7 +63,7 @@ export const TaskModal = ({
   const [goalId] = useState(initialTask?.goalId || initialGoalId || '');
   
   const [body, setBody] = useState(initialTask?.body || '');
-  const [tags, setTags] = useState<string[]>(initialTask?.tags || []);
+  const [tags] = useState<string[]>(initialTask?.tags || []);
   const [isPrivate] = useState(initialTask?.isPrivate || false);
   const [showBreakdownModal, setShowBreakdownModal] = useState(false);
   const [showTaskPromptModal, setShowTaskPromptModal] = useState(false);
@@ -539,17 +539,7 @@ export const TaskModal = ({
           />
         </div>
 
-        {/* Tags (Full width, private checkbox removed) */}
-        <div style={{ marginBottom: 18 }}>
-          <input 
-            value={tags.join(', ')} 
-            onChange={e => setTags(e.target.value.split(',').map(t => t.trim()).filter(Boolean))} 
-            placeholder="Tags (comma separated, e.g. habit, deepwork)" 
-            className="ui-input"
-            style={{ width: "100%", padding: "9px 14px", fontSize: 13, borderRadius: 8 }}
-          />
-        </div>
-
+        
         {/* Action Buttons */}
         <div style={{ display: "flex", gap: 12 }}>
           <button 

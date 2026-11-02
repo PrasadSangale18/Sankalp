@@ -56,6 +56,8 @@ interface DashboardProps {
   onEditTask: (task: Item) => void;
   onNavigateToUtils?: (utilId?: UtilityId) => void;
   onOpenDailyBriefing?: () => void;
+  onNavigateSection?: (section: string) => void;
+  onViewChange?: (view: any) => void;
 }
 
 export const Dashboard: React.FC<DashboardProps> = ({ 
@@ -65,9 +67,12 @@ export const Dashboard: React.FC<DashboardProps> = ({
   onAddTaskClick, 
   onEditTask,
   onNavigateToUtils,
-  onOpenDailyBriefing: _onOpenDailyBriefing
+  onOpenDailyBriefing: _onOpenDailyBriefing,
+  onNavigateSection,
+  onViewChange: _onViewChange
 }) => {
   const items = useStore(state => state.items);
+
   const user = useStore(state => state.user);
   const updateItem = useStore(state => state.updateItem);
   const toggleTaskStatus = useStore(state => state.toggleTaskStatus);
@@ -209,7 +214,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
           <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-[#2E7D5B]/15 via-[#4CAF50]/5 to-transparent rounded-full blur-3xl pointer-events-none -mr-16 -mt-16" />
 
           <div className="relative z-10">
-            <Badge variant="sage" className="mb-2.5 inline-flex items-center gap-2 px-3 py-1 text-xs font-bold shadow-2xs">
+            <Badge variant="sage" onClick={() => onNavigateSection?.('architecture')} className="mb-2.5 inline-flex items-center gap-2 px-3 py-1 text-xs font-bold shadow-2xs cursor-pointer hover:bg-[#EAF2E8] dark:hover:bg-[#243528] hover:border-[#2E7D5B]/50 transition-all active:scale-95" title="Click to open System Architecture">
               <span className="w-2 h-2 rounded-full bg-[#4CAF50] animate-pulse" />
               <span>SANKALP Autonomous OS</span>
             </Badge>

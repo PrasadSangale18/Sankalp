@@ -331,7 +331,7 @@ export const SettingsView = () => {
         </div>
 
         <div className="text-secondary" style={{ fontSize: 13 }}>
-          Export your entire SANKALP workspace (tasks, notes, tags, metadata) to a standalone portable JSON file.
+          Export your entire SANKALP workspace (tasks, notes, projects, metadata) to a standalone portable JSON file.
         </div>
         <div className="text-meta" style={{ fontSize: 11 }}>
           Last backup: {backupDate}
