@@ -116,26 +116,26 @@
   --font-serif: 'DM Serif Display', Georgia, serif;
   --font-mono: 'JetBrains Mono', 'IBM Plex Mono', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Surfaces - Nature Green Light Theme */
-  --bg-base: #F7F9F6;
-  --bg-sidebar: #F2F6F0;
+  /* Surfaces - Executive Slate Canvas with Forest Emerald Accents (Prahari Grade) */
+  --bg-base: #F8FAFC;
+  --bg-sidebar: #FFFFFF;
   --bg-surface: #FFFFFF;
-  --bg-surface-elevated: #EAF2E8;
-  --bg-surface-hover: #E4EFE2;
-  --bg-surface-active: #D8E7D5;
-  --bg-overlay: rgba(32, 40, 32, 0.45);
+  --bg-surface-elevated: #F1F5F9;
+  --bg-surface-hover: #E2E8F0;
+  --bg-surface-active: #CBD5E1;
+  --bg-overlay: rgba(15, 23, 42, 0.5);
 
   /* Borders */
-  --border-subtle: #EDF2EC;
-  --border-default: #E1E8DF;
-  --border-strong: #A3B89B;
-  --border-focus: #2E7D5B;
+  --border-subtle: #F1F5F9;
+  --border-default: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --border-focus: #16A34A;
 
   /* Text Colors */
-  --text-primary: #202820;
-  --text-secondary: #667166;
-  --text-tertiary: #7D8E7C;
-  --text-muted: #96A695;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-tertiary: #64748B;
+  --text-muted: #94A3B8;
 
   /* Primary Action and Accents */
   --accent-primary: #2E7D5B;
@@ -171,11 +171,11 @@
   --shadow-modal: 0 24px 60px rgba(46, 125, 91, 0.12), 0 0 0 1px rgba(225, 232, 223, 0.8);
 
   /* Grid Line */
-  --grid-line: rgba(32, 40, 32, 0.035);
+  --grid-line: rgba(148, 163, 184, 0.12);
 
-  /* shadcn/ui design tokens - Nature Green Light Theme */
-  --background: #F7F9F6;
-  --foreground: #202820;
+  /* shadcn/ui design tokens - Executive Slate Light Theme */
+  --background: #F8FAFC;
+  --foreground: #0F172A;
   --card: #FFFFFF;
   --card-foreground: #202820;
   --popover: #FFFFFF;
@@ -773,32 +773,35 @@ button:active {
   border-radius: 9999px;
 }
 
-/* Nature-Green Light Mode Contrast & Token Enforcers */
+/* Executive Slate Contrast & Token Harmonization (Prahari Grade) */
 [data-theme="light"] .border-slate-200,
 .light .border-slate-200 {
-  border-color: #E1E8DF !important;
+  border-color: #E2E8F0 !important;
 }
 
 [data-theme="light"] .border-slate-100,
 .light .border-slate-100 {
-  border-color: #EDF2EC !important;
+  border-color: #F1F5F9 !important;
 }
 
 [data-theme="light"] .bg-slate-50,
 .light .bg-slate-50 {
-  background-color: #F7F9F6 !important;
+  background-color: #F8FAFC !important;
 }
 
 [data-theme="light"] .text-slate-900,
 .light .text-slate-900 {
-  color: #202820 !important;
+  color: #0F172A !important;
 }
 
 [data-theme="light"] .text-slate-600,
+.light .text-slate-600 {
+  color: #475569 !important;
+}
+
 [data-theme="light"] .text-slate-500,
-.light .text-slate-600,
 .light .text-slate-500 {
-  color: #667166 !important;
+  color: #64748B !important;
 }
 
 

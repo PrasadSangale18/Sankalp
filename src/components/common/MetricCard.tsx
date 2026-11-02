@@ -30,9 +30,9 @@ const COLOR_CLASSES: Record<MetricCardProps['colorScheme'], { iconBadge: string;
     progressBar: 'bg-amber-500'
   },
   green: {
-    iconBadge: 'bg-[#EAF2E8] dark:bg-[#202A21] text-[#2E7D5B] dark:text-[#72C68B] border-[#A3B89B]/40 dark:border-[#39845A]/40 shadow-xs',
+    iconBadge: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border-emerald-200/80 dark:border-emerald-800/60 shadow-xs',
     glow: 'bg-[radial-gradient(ellipse_at_top_right,rgba(46,125,91,0.12),transparent_70%)]',
-    progressBar: 'bg-[#2E7D5B] dark:bg-[#72C68B]'
+    progressBar: 'bg-emerald-500 dark:bg-emerald-400'
   },
   blue: {
     iconBadge: 'bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/25 shadow-xs',
@@ -80,7 +80,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
   return (
     <Component
       onClick={onClick}
-      className={`group relative flex flex-col justify-between p-5 rounded-[22px] sm:rounded-[26px] text-left transition-all duration-300 outline-none overflow-hidden bg-white/95 dark:bg-[#181F19] backdrop-blur-md border border-[#E1E8DF] dark:border-[#303B30] shadow-[0_4px_20px_rgba(46,125,91,0.04)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.3)] hover:shadow-[0_10px_32px_rgba(46,125,91,0.1)] dark:hover:shadow-[0_12px_36px_rgba(0,0,0,0.45)] hover:border-[#A3B89B] dark:hover:border-[#39845A]/70 hover:-translate-y-0.5 cursor-pointer ${className}`}
+      className={`group relative flex flex-col justify-between p-5 rounded-[22px] sm:rounded-[26px] text-left transition-all duration-300 outline-none overflow-hidden bg-white dark:bg-[#161B22] backdrop-blur-md border border-slate-200/80 dark:border-white/[0.08] shadow-[0_2px_14px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.3)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_12px_36px_rgba(0,0,0,0.45)] hover:border-slate-300 dark:hover:border-white/[0.18] hover:-translate-y-0.5 cursor-pointer ${className}`}
       style={style}
     >
       {/* Ambient Radial Color Glow */}
@@ -97,7 +97,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
           >
             <Icon size={14} strokeWidth={2.2} />
           </div>
-          <span className="text-[10.5px] font-bold text-[#667166] dark:text-[#A5B0A3] tracking-wider uppercase font-mono truncate">
+          <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 tracking-wider uppercase font-mono truncate">
             {title}
           </span>
         </div>
@@ -116,7 +116,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
 
       {/* Middle Row: Big Bold Stat Value */}
       <div className="relative z-10 my-2 flex items-baseline gap-1.5">
-        <div className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#202820] dark:text-white leading-none tabular-nums font-sans">
+        <div className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] dark:text-white leading-none tabular-nums font-sans">
           {loading ? '...' : value}
         </div>
         {unit && (
@@ -129,7 +129,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
       {/* Bottom Row: Contextual Subtitle & Micro Progress Track */}
       <div className="relative z-10 flex flex-col gap-1.5 mt-auto pt-0.5">
         {subtitle && (
-          <p className="text-[10.5px] font-medium text-[#667166] dark:text-[#A5B0A3] leading-snug truncate">
+          <p className="text-[11.5px] font-medium text-slate-500 dark:text-slate-400 leading-snug truncate">
             {subtitle}
           </p>
         )}

@@ -456,8 +456,8 @@ export default function App() {
           }`}
           style={activeSection === 'mindmap' ? undefined : {
             backgroundImage: theme === 'dark'
-              ? 'linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px)'
-              : 'linear-gradient(to right, rgba(46, 125, 91, 0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(46, 125, 91, 0.035) 1px, transparent 1px)',
+              ? 'linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px)'
+              : 'linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px)',
             backgroundSize: '32px 32px'
           }}
         >
@@ -808,7 +808,7 @@ export default function App() {
         {/* Mobile Fixed Bottom Navigation Bar - Exactly 4 Core Workspaces + Central Capture */}
         {isMobile && (
           <nav 
-            className="fixed bottom-0 left-0 right-0 h-16 bg-[#F7F9F6]/95 dark:bg-[#101510]/95 backdrop-blur-xl border-t border-[#E1E8DF] dark:border-[#303B30] flex items-center justify-around z-35 px-2 pb-[env(safe-area-inset-bottom,0px)] shadow-lg"
+            className="fixed bottom-0 left-0 right-0 h-16 bg-white/95 dark:bg-[#0D1117]/95 backdrop-blur-xl border-t border-slate-200/80 dark:border-white/[0.08] flex items-center justify-around z-35 px-2 pb-[env(safe-area-inset-bottom,0px)] shadow-[0_-4px_20px_rgba(0,0,0,0.05)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.3)]"
           >
             {/* 1. To-do list */}
             <button
@@ -821,7 +821,7 @@ export default function App() {
               }`}
             >
               <CheckSquare size={19} strokeWidth={activeSection === "tasks" ? 2.5 : 1.8} />
-              <span className="text-[10px] tracking-tight">To-do</span>
+              <span className="text-[10px] tracking-tight">Dashboard</span>
             </button>
 
             {/* 2. My Notes */}
@@ -848,7 +848,7 @@ export default function App() {
                 setShowTaskModal(true); 
               }}
               aria-label="Quick Capture"
-              className="w-12 h-12 rounded-full -translate-y-3 bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white flex items-center justify-center shadow-lg shadow-[#2E7D5B]/35 hover:scale-105 active:scale-95 transition-all cursor-pointer border-2 border-white dark:border-[#101510] shrink-0"
+              className="w-12 h-12 rounded-full -translate-y-3 bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white flex items-center justify-center shadow-lg shadow-[#2E7D5B]/35 hover:scale-105 active:scale-95 transition-all cursor-pointer border-2 border-white dark:border-[#0D1117] shrink-0"
             >
               <Plus size={22} strokeWidth={2.8} />
             </button>

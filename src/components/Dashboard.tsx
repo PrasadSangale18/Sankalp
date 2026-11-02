@@ -216,7 +216,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
     >
       <div className="w-full py-1 flex flex-col gap-5">
         {/* Executive Hero Greeting Banner — Architectural Curved Alcove */}
-        <div className="relative overflow-hidden arch-alcove p-5 sm:p-6 md:p-7 rounded-[26px] sm:rounded-[32px] bg-white dark:bg-[#181F19] backdrop-blur-md border border-[#E1E8DF] dark:border-[#303B30] flex flex-col md:flex-row md:items-center justify-between gap-5 group shadow-[0_4px_24px_rgba(46,125,91,0.06)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.35)]">
+        <div className="relative overflow-hidden arch-alcove p-5 sm:p-6 md:p-7 rounded-[26px] sm:rounded-[32px] bg-white dark:bg-[#161B22] backdrop-blur-md border border-slate-200/80 dark:border-white/[0.08] flex flex-col md:flex-row md:items-center justify-between gap-5 group shadow-[0_4px_24px_rgba(0,0,0,0.03)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.35)]">
           {/* Subtle Ambient Recessed Light Aura mimicking cove illumination */}
           <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-[#2E7D5B]/15 via-[#4CAF50]/5 to-transparent rounded-full blur-3xl pointer-events-none -mr-16 -mt-16" />
 
@@ -225,16 +225,16 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <span className="w-2 h-2 rounded-full bg-[#4CAF50] animate-pulse" />
               <span>SANKALP Autonomous OS</span>
             </Badge>
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#202820] dark:text-white font-sans">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white font-sans">
               Hello, {user?.name?.split(' ')[0] || 'there'}.
             </h1>
-            <p className="text-xs sm:text-sm text-[#667166] dark:text-slate-400 mt-1 max-w-2xl leading-relaxed font-medium">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-2xl leading-relaxed font-medium">
               Five life pillars, Eisenhower execution, and a flow session when the hardest task is waiting.
             </p>
           </div>
 
           {/* Executive Action CTAs — Mirroring Prahari's Hero Bar */}
-          <div className="relative z-10 flex flex-wrap items-center gap-3 shrink-0 self-start md:self-center">
+          <div className="relative z-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0 w-full md:w-auto">
             {morningFrog ? (
               <button
                 type="button"
@@ -287,7 +287,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
         )}
 
         {/* Productivity Telemetry Strip (Wide Executive Glass Cards) */}
-        <div className={`grid gap-4 ${isMobile ? 'grid-cols-2' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'}`}>
+        <div className="grid gap-3.5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           <MetricCard 
             title="Active Queue" 
             value={stats.totalActive} 

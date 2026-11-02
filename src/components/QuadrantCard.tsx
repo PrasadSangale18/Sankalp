@@ -129,7 +129,7 @@ const SortableTaskItem = ({
       className={`group/task relative flex items-start gap-2.5 p-3.5 rounded-2xl transition-all duration-200 cursor-pointer ${
         isDone 
           ? 'bg-[#EAF2E8]/60 dark:bg-white/[0.02] border border-[#E1E8DF] dark:border-white/[0.04]' 
-          : 'bg-[#F8FAF7] dark:bg-[#1E2530] border border-[#E1E8DF] dark:border-white/[0.08] shadow-[0_2px_8px_rgba(46,125,91,0.04)] hover:bg-[#EAF2E8] dark:hover:bg-[#252E3B] hover:border-[#A3B89B] dark:hover:border-white/[0.22] hover:shadow-xs hover:-translate-y-[1px]'
+          : 'bg-white dark:bg-[#1E2530] border border-slate-200/80 dark:border-white/[0.08] shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:bg-[#EAF2E8] dark:hover:bg-[#252E3B] hover:border-[#A3B89B] dark:hover:border-white/[0.22] hover:shadow-xs hover:-translate-y-[1px]'
       }`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -172,7 +172,7 @@ const SortableTaskItem = ({
           className={`text-[13px] leading-snug tracking-tight transition-all ${
             isDone 
               ? 'text-[#667166] dark:text-slate-500 line-through font-normal' 
-              : 'text-[#202820] dark:text-[#F8FAFC] font-semibold'
+              : 'text-slate-900 dark:text-[#F8FAFC] font-semibold'
           }`}
           style={{ wordBreak: 'break-word' }}
         >
@@ -342,7 +342,7 @@ export const QuadrantCard = ({
       className={`group/quadrant relative flex flex-col arch-alcove cove-lighting rounded-[28px] sm:rounded-[34px] bg-white dark:bg-[#161B22] border transition-all duration-300 overflow-hidden ${
         isOver 
           ? 'border-[#2E7D5B] ring-2 ring-[#2E7D5B]/30 shadow-lg' 
-          : 'border-[#E1E8DF] dark:border-white/[0.08] shadow-[0_6px_24px_rgba(46,125,91,0.05)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.25)] hover:border-[#A3B89B] dark:hover:border-white/[0.18]'
+          : 'border-slate-200/80 dark:border-white/[0.08] shadow-[0_4px_20px_rgba(0,0,0,0.03)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.25)] hover:border-[#A3B89B] dark:hover:border-white/[0.18]'
       }`}
       style={{ 
         height: isMobile ? 'auto' : '100%',
@@ -365,14 +365,14 @@ export const QuadrantCard = ({
           />
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-sm font-bold text-[#202820] dark:text-white tracking-tight">
+              <span className="text-sm font-bold text-slate-900 dark:text-white tracking-tight">
                 {q.name}
               </span>
-              <span className="text-[10px] uppercase font-bold tracking-wider text-[#667166] dark:text-slate-500 font-mono">
+              <span className="text-[10px] uppercase font-bold tracking-wider text-slate-500 dark:text-slate-400 font-mono">
                 {q.label}
               </span>
             </div>
-            <div className="text-xs text-[#667166] dark:text-slate-400 tracking-tight mt-0.5">
+            <div className="text-xs text-slate-500 dark:text-slate-400 tracking-tight mt-0.5">
               {q.hint}
             </div>
           </div>

@@ -95,11 +95,11 @@ export const TopBar: React.FC<TopBarProps> = ({
       </div>
 
       {/* Center: Brand Name SANKALP + Active Section Subtitle (Always Visible on Mobile & Desktop) */}
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center justify-center pointer-events-auto z-10">
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center justify-center pointer-events-auto z-20">
         <button
           type="button"
           onClick={onLogoClick}
-          className="text-base sm:text-lg md:text-xl font-black tracking-[0.24em] text-slate-900 dark:text-white uppercase font-mono select-none hover:text-[#2E7D5B] dark:hover:text-[#72C68B] transition-colors drop-shadow-sm whitespace-nowrap cursor-pointer bg-transparent border-0 p-0 focus:outline-none"
+          className="text-sm sm:text-base md:text-lg font-black tracking-[0.22em] text-slate-900 dark:text-white uppercase font-mono select-none hover:text-[#2E7D5B] dark:hover:text-[#72C68B] transition-colors drop-shadow-sm whitespace-nowrap cursor-pointer bg-transparent border-0 p-0 focus:outline-none"
         >
           SANKALP
         </button>

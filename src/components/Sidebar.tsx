@@ -224,9 +224,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   <p className="text-[9.5px] font-medium text-slate-500 dark:text-slate-400 mb-1 truncate">
                     {user?.email || 'prasad@lifeos.internal'}
                   </p>
-                  <span className="inline-flex items-center gap-1 text-[8.5px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20 uppercase tracking-wider">
-                    ID: LIFEOS-EXECUTIVE
-                  </span>
+                  
                 </div>
               </div>
 
@@ -280,19 +278,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 <button
                   type="button"
                   onClick={() => {
-                    onTabChange('architecture');
-                    setShowUserMenu(false);
-                    if (isMobile && onClose) onClose();
-                  }}
-                  className="w-full text-left px-2 py-1.5 text-[11.5px] font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors flex items-center gap-2 group cursor-pointer"
-                >
-                  <Layers className="w-3.5 h-3.5 text-[#2E7D5B] dark:text-[#72C68B] group-hover:scale-110 transition-transform" />
-                  <span>System Architecture</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
                     onTabChange('settings');
                     setShowUserMenu(false);
                     if (isMobile && onClose) onClose();
@@ -338,9 +323,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <span className="text-[11.5px] font-bold text-slate-800 dark:text-slate-200 block leading-tight truncate group-hover:text-slate-900 dark:group-hover:text-white">
                 {user?.name || 'Prasad Sangale'}
               </span>
-              <span className="text-[9.5px] text-slate-500 dark:text-slate-400 block leading-none truncate mt-0.5 font-medium">
-                {user?.role || 'Executive & Knowledge Lead'}
-              </span>
+              {user?.role && (
+                <span className="text-[9.5px] text-slate-500 dark:text-slate-400 block leading-none truncate mt-0.5 font-medium">
+                  {user.role}
+                </span>
+              )}
             </div>
             <ChevronDown className={`w-3.5 h-3.5 text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300 shrink-0 transition-transform duration-200 ${showUserMenu ? 'rotate-180' : ''}`} />
           </button>
