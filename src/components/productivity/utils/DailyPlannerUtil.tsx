@@ -8,7 +8,9 @@ import {
   Star, 
   Check, 
   X,
-  Sparkles
+  Sparkles,
+  RefreshCw,
+  Boxes
 } from 'lucide-react';
 
 export interface CircadianInfo {
@@ -72,6 +74,23 @@ export const DEVOT_SCHEDULE_TEMPLATE: Record<string, string> = {
   '3 PM – 4 PM': '📈 Feature Sprint & Architecture Execution',
   '4 PM – 5 PM': '🧹 Daily Backlog Grooming & Unfinished Loops Triage',
   '5 PM – 6 PM': '🌙 DEVOT Daily Shutdown Ritual: Log Defects & Review Next Day'
+};
+
+export const CHRIS_BAILEY_4_QUARTER_TEMPLATE: Record<string, string> = {
+  '6 AM – 7 AM': '🏃 #4 Start With Sweat: Exercise & Cold Hydration (Physical → Mental Prime)',
+  '7 AM – 8 AM': '🎯 Q1 Morning Setup: Select #1 Hardest Task (No email, zero distractions)',
+  '8 AM – 9 AM': '🐸 #6 Eat That Frog: Unbroken Deep Focus on #1 Critical Task',
+  '9 AM – 10 AM': '⚡ #6 Eat That Frog Phase 2: Flow state continuation (Zero notifications)',
+  '10 AM – 11 AM': '🛡️ Q1 Checkpoint: Frog complete. 25% of day already secured!',
+  '11 AM – 12 PM': '🚀 Q2 Midday Reset: Secondary Priorities & Architecture Deliverables',
+  '12 PM – 1 PM': '🍵 Q2 Recovery: Nutritious Lunch & Walk (Recharge Prefrontal Cortex)',
+  '1 PM – 2 PM': '📬 #9 Batch & Conquer: Comms Block (Emails, Slack, and Inboxes in one go)',
+  '2 PM – 3 PM': '📞 #9 Batch & Conquer: Calls Block (Sync meetings & stakeholder outreach)',
+  '3 PM – 4 PM': '📁 #9 Batch & Conquer: Admin Block (Invoicing, Docs, Files & Routine Tasks)',
+  '4 PM – 5 PM': '⚙️ Q3 Final Sprint: Deep execution on Core System features',
+  '5 PM – 6 PM': '🧹 Q4 Evening Reset: Backlog clearance & unresolved loops triage',
+  '6 PM – 7 PM': '📝 #8 Ivy Lee Method: Write strictly 6 Ordered Priorities for tomorrow',
+  '7 PM – 8 PM': '🌙 Digital Shutdown: Disconnect devices & protect evening attention capital'
 };
 
 export interface ThreeThreeThreeCapacity {
@@ -229,6 +248,20 @@ export const DailyPlannerUtil: React.FC = () => {
 
   const handleLoadDevotTemplate = () => {
     const dayObj = { ...(scheduleData[selectedDate] || {}), ...DEVOT_SCHEDULE_TEMPLATE };
+    const updated = {
+      ...scheduleData,
+      [selectedDate]: dayObj
+    };
+    setScheduleData(updated);
+    try {
+      localStorage.setItem('sankalp_util_daily_schedule', JSON.stringify(updated));
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
+  const handleLoad4QuarterTemplate = () => {
+    const dayObj = { ...(scheduleData[selectedDate] || {}), ...CHRIS_BAILEY_4_QUARTER_TEMPLATE };
     const updated = {
       ...scheduleData,
       [selectedDate]: dayObj
@@ -433,6 +466,91 @@ export const DailyPlannerUtil: React.FC = () => {
         </div>
       </div>
 
+      {/* 4-QUARTER COMEBACK CADENCE & BATCHING (Chris Bailey Hacks #9 & #10) */}
+      <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-sky-500/10 to-amber-500/10 border border-emerald-500/20 space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <RefreshCw size={15} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+            <span className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider font-mono">
+              The 4-Quarter Comeback & Task Batching
+            </span>
+            <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B] font-mono font-bold">
+              Hacks #9 & #10
+            </span>
+          </div>
+          <div className="text-[11px] text-slate-400 italic">
+            "Bad morning? Don't throw away the entire day. Reset at the next quarter."
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          {/* Q1 */}
+          <div className={`p-2.5 rounded-xl border transition-all ${
+            currentHour >= 6 && currentHour < 11 
+              ? 'bg-[#2E7D5B]/15 border-[#2E7D5B] shadow-xs' 
+              : currentHour >= 11 
+                ? 'bg-slate-800/40 border-slate-700/60 opacity-70' 
+                : 'bg-[#141A22] border-[#414441]'
+          }`}>
+            <div className="flex items-center justify-between text-[10px] font-mono font-bold">
+              <span className="text-emerald-400">Q1 Morning</span>
+              <span className="text-slate-400">06:00 – 11:00</span>
+            </div>
+            <div className="text-xs font-bold text-slate-200 mt-1">Sweat & Frog #1</div>
+            <div className="text-[10px] text-slate-400 mt-0.5">Physical prime + Deepest single task</div>
+          </div>
+
+          {/* Q2 */}
+          <div className={`p-2.5 rounded-xl border transition-all ${
+            currentHour >= 11 && currentHour < 14 
+              ? 'bg-sky-500/15 border-sky-500 shadow-xs' 
+              : currentHour >= 14 
+                ? 'bg-slate-800/40 border-slate-700/60 opacity-70' 
+                : 'bg-[#141A22] border-[#414441]'
+          }`}>
+            <div className="flex items-center justify-between text-[10px] font-mono font-bold">
+              <span className="text-sky-400">Q2 Midday</span>
+              <span className="text-slate-400">11:00 – 14:00</span>
+            </div>
+            <div className="text-xs font-bold text-slate-200 mt-1">High-Impact & Reset</div>
+            <div className="text-[10px] text-slate-400 mt-0.5">Core execution + Clean mental reboot</div>
+          </div>
+
+          {/* Q3 */}
+          <div className={`p-2.5 rounded-xl border transition-all ${
+            currentHour >= 14 && currentHour < 18 
+              ? 'bg-amber-500/15 border-amber-500 shadow-xs' 
+              : currentHour >= 18 
+                ? 'bg-slate-800/40 border-slate-700/60 opacity-70' 
+                : 'bg-[#141A22] border-[#414441]'
+          }`}>
+            <div className="flex items-center justify-between text-[10px] font-mono font-bold">
+              <span className="text-amber-400">Q3 Afternoon</span>
+              <span className="text-slate-400">14:00 – 18:00</span>
+            </div>
+            <div className="text-xs font-bold text-slate-200 mt-1 flex items-center gap-1">
+              <Boxes size={12} className="text-amber-400" />
+              <span>Batch & Conquer</span>
+            </div>
+            <div className="text-[10px] text-slate-400 mt-0.5">Emails, Calls, Admin in focused blocks</div>
+          </div>
+
+          {/* Q4 */}
+          <div className={`p-2.5 rounded-xl border transition-all ${
+            currentHour >= 18 && currentHour < 22 
+              ? 'bg-purple-500/15 border-purple-500 shadow-xs' 
+              : 'bg-[#141A22] border-[#414441]'
+          }`}>
+            <div className="flex items-center justify-between text-[10px] font-mono font-bold">
+              <span className="text-purple-400">Q4 Evening</span>
+              <span className="text-slate-400">18:00 – 22:00</span>
+            </div>
+            <div className="text-xs font-bold text-slate-200 mt-1">Ivy Lee Shutdown</div>
+            <div className="text-[10px] text-slate-400 mt-0.5">Order 6 tasks for tomorrow + unwind</div>
+          </div>
+        </div>
+      </div>
+
       {/* SCHEDULE TABLE */}
       <div className="space-y-3 pt-2">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -444,7 +562,16 @@ export const DailyPlannerUtil: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleLoad4QuarterTemplate}
+              className="px-2.5 py-1 rounded-md border border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+              title="Load Chris Bailey's 4-Quarter Comeback + Batch & Conquer Schedule"
+            >
+              <RefreshCw size={13} className="text-emerald-400" />
+              <span>Load 4-Quarter & Batching Plan</span>
+            </button>
             <button
               type="button"
               onClick={handleLoadDevotTemplate}
@@ -452,7 +579,7 @@ export const DailyPlannerUtil: React.FC = () => {
               title="Auto-load chronobiology time-blocked day based on DEVOT / Iva P. research"
             >
               <Sparkles size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
-              <span>Load DEVOT Science Schedule</span>
+              <span>DEVOT Schedule</span>
             </button>
             <button
               type="button"

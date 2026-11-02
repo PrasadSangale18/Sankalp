@@ -426,8 +426,182 @@ export const CHRIS_BAILEY_12_HACKS_MINDMAP_DATA: MindMapNodeData = {
   ]
 };
 
+export const WARREN_BUFFETT_5_RULES_MINDMAP_DATA: MindMapNodeData = {
+  id: 'root-warren-buffett-5-rules',
+  text: 'Warren Buffett: 5 Golden Rules for Effective Productivity',
+  icon: '⭐',
+  pillar: 'financial',
+  status: 'done',
+  color: '#2E7D5B',
+  notes: '# 5 Golden Rules for Effective Productivity\n\n**Author:** Warren Buffett (Investor & Entrepreneur)\n*Written by Elevated Path*\n\n### The Real Productivity Lesson:\n> "High productivity isn\'t about squeezing more tasks into your day. It\'s about making better decisions about where your limited attention goes."',
+  children: [
+    {
+      id: 'wb-rule-1-5-25',
+      text: '#1 The 5/25 Rule',
+      icon: '🎯',
+      pillar: 'mental',
+      color: '#10B981',
+      arrowLabel: 'Ruthless Focus',
+      status: 'done',
+      notes: 'Write down 25 goals you want to achieve. Choose your 5 most important ones. Focus on those 5. Everything else becomes a distraction until you\'ve made meaningful progress on your priorities.\n\n**Razor:** More goals ≠ more progress.',
+      children: [
+        {
+          id: 'wb-1-brainstorm',
+          text: '1. Write Down 25 Goals',
+          status: 'done',
+          notes: 'List every potential objective across career, business, and skill-building.'
+        },
+        {
+          id: 'wb-1-top-5',
+          text: '2. Select Top 5 Priorities',
+          status: 'done',
+          notes: 'Identify the top 5 highest-leverage goals that truly compound.'
+        },
+        {
+          id: 'wb-1-avoid-list',
+          text: '3. Avoid Other 20 at All Costs',
+          status: 'done',
+          notes: 'Secondary goals are your most dangerous distractions because they sound productive but dilute breakthrough progress.'
+        }
+      ]
+    },
+    {
+      id: 'wb-rule-2-keep-it-small',
+      text: '#2 Keep It Small',
+      icon: '🔍',
+      pillar: 'mental',
+      color: '#3B82F6',
+      arrowLabel: 'Radical Simplicity',
+      status: 'done',
+      notes: 'Complexity slows you down. Large systems can become: slow to think, resistant to change, hard to manage.\n\n**The Lesson:** Don\'t automatically make things bigger. Ask: "Can I make this simpler?" Less complexity can mean faster decisions and greater effectiveness.',
+      children: [
+        {
+          id: 'wb-2-complexity-penalty',
+          text: 'Large Systems Slow Down',
+          status: 'done',
+          notes: 'Bloated architectures lead to analysis paralysis and friction.'
+        },
+        {
+          id: 'wb-2-make-it-simpler',
+          text: 'Ask: "Can I make this simpler?"',
+          status: 'done',
+          notes: 'Constantly prune unnecessary steps, tools, and layers.'
+        },
+        {
+          id: 'wb-2-speed-advantage',
+          text: 'Speed & Agility Premium',
+          status: 'done',
+          notes: 'Small, modular systems decide and execute orders of magnitude faster.'
+        }
+      ]
+    },
+    {
+      id: 'wb-rule-3-be-different',
+      text: '#3 Be Different',
+      icon: '🧭',
+      pillar: 'relational',
+      color: '#F59E0B',
+      arrowLabel: 'Contrarian Edge',
+      status: 'done',
+      notes: 'Don\'t automatically copy what everyone else is doing. The obvious path is simply the crowded path.\n\n**Insight:** True alpha and asymmetric outcomes emerge from independent thinking, not following herd consensus.',
+      children: [
+        {
+          id: 'wb-3-crowded-path',
+          text: 'Avoid the Crowded Path',
+          status: 'done',
+          notes: 'If everyone is doing it the same way, the competitive advantage is zero.'
+        },
+        {
+          id: 'wb-3-independent-conviction',
+          text: 'Independent Conviction',
+          status: 'done',
+          notes: 'Think from first principles rather than social proof.'
+        }
+      ]
+    },
+    {
+      id: 'wb-rule-4-never-suck-thumb',
+      text: '#4 Never Suck Your Thumb',
+      icon: '⚡',
+      pillar: 'physical',
+      color: '#EC4899',
+      arrowLabel: 'Decisive Action',
+      status: 'done',
+      notes: 'Any unnecessary sitting and thinking is "thumb sucking".\n\n**Cadence:** Evaluate → Decide → Then act. End hesitation and overthinking. Movement generates empirical signal.',
+      children: [
+        {
+          id: 'wb-4-evaluate-promptly',
+          text: 'Evaluate Efficiently',
+          status: 'done',
+          notes: 'Gather core facts without waiting for impossible 100% certainty.'
+        },
+        {
+          id: 'wb-4-make-the-call',
+          text: 'Decide With Finality',
+          status: 'done',
+          notes: 'Make the decision cleanly and commit resources.'
+        },
+        {
+          id: 'wb-4-bias-for-action',
+          text: 'Then Act Immediately',
+          status: 'done',
+          notes: 'Inaction disguised as contemplation is pure procrastination.'
+        }
+      ]
+    },
+    {
+      id: 'wb-rule-5-know-when-to-quit',
+      text: '#5 Know When to Quit',
+      icon: '🛑',
+      pillar: 'spiritual',
+      color: '#8B5CF6',
+      arrowLabel: 'Protect Compounding',
+      status: 'done',
+      notes: 'Not every loss deserves another attempt. Repeating the same mistake makes the loss bigger.\n\n**The Strategy:** Quitting the wrong path protects future progress and preserves compounding energy.',
+      children: [
+        {
+          id: 'wb-5-cut-losses',
+          text: 'Stop Digging Holes',
+          status: 'done',
+          notes: 'Recognize sunk-cost fallacies early and terminate unviable experiments.'
+        },
+        {
+          id: 'wb-5-protect-compounding',
+          text: 'Protect Compounding Energy',
+          status: 'done',
+          notes: 'Reallocate capital and attention to paths with structural tailwinds.'
+        }
+      ]
+    },
+    {
+      id: 'wb-core-lesson-attention',
+      text: 'Summary: Real Productivity Lesson',
+      icon: '✨',
+      pillar: 'mental',
+      color: '#065F46',
+      arrowLabel: 'Attention as Rare Asset',
+      status: 'done',
+      notes: '"High productivity isn\'t about squeezing more tasks into your day. It\'s about making better decisions about where your limited attention goes."',
+      children: [
+        {
+          id: 'wb-lesson-decision-quality',
+          text: 'Better Decisions > More Hours',
+          status: 'done',
+          notes: 'Output is governed by the leverage of your decisions, not the quantity of calendar slots filled.'
+        }
+      ]
+    }
+  ]
+};
+
 // Preset Templates
 const TEMPLATES: Record<string, { name: string; description: string; data: MindMapNodeData }> = {
+  'warren-buffett-5-rules': {
+    name: 'Warren Buffett: 5 Golden Rules for Effective Productivity',
+    description: 'The 5/25 Rule, Keep It Small, Be Different, Never Suck Your Thumb, and Know When to Quit',
+    data: WARREN_BUFFETT_5_RULES_MINDMAP_DATA
+  },
+
   'chris-bailey-12-hacks': {
     name: 'Chris Bailey: 12 Hacks for Extreme Productivity',
     description: 'The Attention Engine: Overcome meetings, task switching, and procrastination with 12 battle-tested rules',

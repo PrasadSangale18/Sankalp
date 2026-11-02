@@ -26,7 +26,8 @@ import {
   Calendar,
   Share2,
   Flame,
-  Brain
+  Brain,
+  Star
 } from 'lucide-react';
 import { useStore } from '../store';
 import { ProcrastinationLabModal } from './canvas/ProcrastinationLabModal';
@@ -2984,10 +2985,10 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   <span>Execution Cadence • Daily Attention Protocol</span>
                 </div>
                 <h3 className="text-xl font-black text-slate-900 dark:text-white tracking-tight">
-                  The 5-Step Extreme Focus Pipeline (Hacks #4 through #8)
+                  The Extreme Focus Pipeline (Chris Bailey Hacks #4 through #10)
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-2xl leading-relaxed">
-                  How high performers bridge biological readiness and task completion without attention residue or perfectionist paralysis.
+                  How high performers bridge biological readiness, single-task execution, task batching, and daily reset cadences.
                 </p>
               </div>
               <span className="px-3 py-1 rounded-full bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20 font-mono text-xs font-bold self-start md:self-auto">
@@ -2995,200 +2996,528 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
               </span>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3">
               {/* Step 1: Start With Sweat */}
-              <div className="p-4 rounded-2xl bg-rose-500/[0.04] dark:bg-rose-500/[0.02] border border-rose-500/20 space-y-2 flex flex-col justify-between">
+              <div className="p-3.5 rounded-2xl bg-rose-500/[0.04] dark:bg-rose-500/[0.02] border border-rose-500/20 space-y-2 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-[10px] font-mono font-bold text-rose-600 dark:text-rose-400 uppercase">#4 Movement</span>
                     <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-700 dark:text-rose-300">Phase 1</span>
                   </div>
                   <h4 className="text-xs font-bold text-slate-900 dark:text-white">Start With Sweat</h4>
-                  <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                  <p className="text-[10.5px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
                     Before demanding from your brain, move your body. Morning exercise boosts energy, clarity, and momentum.
                   </p>
                 </div>
-                <div className="pt-2 border-t border-rose-500/10 text-[9.5px] font-mono font-bold text-rose-700 dark:text-rose-400">
-                  Physical → Mental Prime
+                <div className="pt-2 border-t border-rose-500/10 text-[9px] font-mono font-bold text-rose-700 dark:text-rose-400">
+                  Physical → Mental
                 </div>
               </div>
 
               {/* Step 2: Eat That Frog */}
-              <div className="p-4 rounded-2xl bg-amber-500/[0.04] dark:bg-amber-500/[0.02] border border-amber-500/20 space-y-2 flex flex-col justify-between">
+              <div className="p-3.5 rounded-2xl bg-amber-500/[0.04] dark:bg-amber-500/[0.02] border border-amber-500/20 space-y-2 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-[10px] font-mono font-bold text-amber-600 dark:text-amber-400 uppercase">#6 Hardest First</span>
                     <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-700 dark:text-amber-300">Phase 2</span>
                   </div>
                   <h4 className="text-xs font-bold text-slate-900 dark:text-white">Eat That Frog</h4>
-                  <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
-                    There is usually one task you really do not want to do. Do that one first. Once finished, everything else feels lighter.
+                  <p className="text-[10.5px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                    One task you do not want to do. Do that one first. Once finished, everything else feels lighter.
                   </p>
                 </div>
-                <div className="pt-2 border-t border-amber-500/10 text-[9.5px] font-mono font-bold text-amber-700 dark:text-amber-400">
+                <div className="pt-2 border-t border-amber-500/10 text-[9px] font-mono font-bold text-amber-700 dark:text-amber-400">
                   Win Before Noon
                 </div>
               </div>
 
               {/* Step 3: Ditch Perfectionism */}
-              <div className="p-4 rounded-2xl bg-sky-500/[0.04] dark:bg-sky-500/[0.02] border border-sky-500/20 space-y-2 flex flex-col justify-between">
+              <div className="p-3.5 rounded-2xl bg-sky-500/[0.04] dark:bg-sky-500/[0.02] border border-sky-500/20 space-y-2 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-[10px] font-mono font-bold text-sky-600 dark:text-sky-400 uppercase">#5 Momentum</span>
                     <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-700 dark:text-sky-300">Phase 3</span>
                   </div>
                   <h4 className="text-xs font-bold text-slate-900 dark:text-white">Ditch Perfectionism</h4>
-                  <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
-                    Perfectionism feels productive, but keeps you stuck. Aim for: <strong>Good enough → Done → Improve</strong>.
+                  <p className="text-[10.5px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                    Aim for: <strong>Good enough → Done → Improve</strong>. Progress creates momentum; perfectionism delays.
                   </p>
                 </div>
-                <div className="pt-2 border-t border-sky-500/10 text-[9.5px] font-mono font-bold text-sky-700 dark:text-sky-400">
-                  Progress &gt; Perfection
+                <div className="pt-2 border-t border-sky-500/10 text-[9px] font-mono font-bold text-sky-700 dark:text-sky-400">
+                  Done &gt; Perfect
                 </div>
               </div>
 
               {/* Step 4: Say "No Because..." */}
-              <div className="p-4 rounded-2xl bg-purple-500/[0.04] dark:bg-purple-500/[0.02] border border-purple-500/20 space-y-2 flex flex-col justify-between">
+              <div className="p-3.5 rounded-2xl bg-purple-500/[0.04] dark:bg-purple-500/[0.02] border border-purple-500/20 space-y-2 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-[10px] font-mono font-bold text-purple-600 dark:text-purple-400 uppercase">#7 Guard Time</span>
                     <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-700 dark:text-purple-300">Phase 4</span>
                   </div>
                   <h4 className="text-xs font-bold text-slate-900 dark:text-white">Say "No Because..."</h4>
-                  <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
-                    Every yes takes something: time, attention, energy. If it does not align with priorities, decline and protect your time.
+                  <p className="text-[10.5px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                    Every yes takes attention. If it does not align with priorities, decline cleanly and protect your time.
                   </p>
                 </div>
-                <div className="pt-2 border-t border-purple-500/10 text-[9.5px] font-mono font-bold text-purple-700 dark:text-purple-400">
-                  Defend The Fortress
+                <div className="pt-2 border-t border-purple-500/10 text-[9px] font-mono font-bold text-purple-700 dark:text-purple-400">
+                  Defend Time
                 </div>
               </div>
 
               {/* Step 5: Ivy Lee It */}
-              <div className="p-4 rounded-2xl bg-emerald-500/[0.04] dark:bg-emerald-500/[0.02] border border-emerald-500/20 space-y-2 flex flex-col justify-between">
+              <div className="p-3.5 rounded-2xl bg-emerald-500/[0.04] dark:bg-emerald-500/[0.02] border border-emerald-500/20 space-y-2 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase">#8 Linear Order</span>
                     <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">Phase 5</span>
                   </div>
                   <h4 className="text-xs font-bold text-slate-900 dark:text-white">Ivy Lee It</h4>
-                  <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
-                    Write down 6 priorities. Execute #1 → #2 → #3 → #4 → #5 → #6. Do not jump around. Finish one before starting another.
+                  <p className="text-[10.5px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                    Order 6 tasks. Execute #1 → #2 → #3 → #4 → #5 → #6. Do not jump around. Finish one before starting another.
                   </p>
                 </div>
-                <div className="pt-2 border-t border-emerald-500/10 text-[9.5px] font-mono font-bold text-emerald-700 dark:text-emerald-400">
-                  Zero Task-Jumping
+                <div className="pt-2 border-t border-emerald-500/10 text-[9px] font-mono font-bold text-emerald-700 dark:text-emerald-400">
+                  Strict Order
+                </div>
+              </div>
+
+              {/* Step 6: Batch & Conquer */}
+              <div className="p-3.5 rounded-2xl bg-teal-500/[0.04] dark:bg-teal-500/[0.02] border border-teal-500/20 space-y-2 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[10px] font-mono font-bold text-teal-600 dark:text-teal-400 uppercase">#9 Batching</span>
+                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-teal-500/10 text-teal-700 dark:text-teal-300">Phase 6</span>
+                  </div>
+                  <h4 className="text-xs font-bold text-slate-900 dark:text-white">Batch & Conquer</h4>
+                  <p className="text-[10.5px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                    Constant switching feels productive. It isn't. Group similar tasks together: Emails, Calls, Admin.
+                  </p>
+                </div>
+                <div className="pt-2 border-t border-teal-500/10 text-[9px] font-mono font-bold text-teal-700 dark:text-teal-400">
+                  Fewer Switches
+                </div>
+              </div>
+
+              {/* Step 7: The 4-Quarter Comeback */}
+              <div className="p-3.5 rounded-2xl bg-indigo-500/[0.04] dark:bg-indigo-500/[0.02] border border-indigo-500/20 space-y-2 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[10px] font-mono font-bold text-indigo-600 dark:text-indigo-400 uppercase">#10 Day Reset</span>
+                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-700 dark:text-indigo-300">Phase 7</span>
+                  </div>
+                  <h4 className="text-xs font-bold text-slate-900 dark:text-white">4-Quarter Reset</h4>
+                  <p className="text-[10.5px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                    Bad morning? Divide day into 4 quarters. Missed one? Reset at the next. You don't need to wait for tomorrow.
+                  </p>
+                </div>
+                <div className="pt-2 border-t border-indigo-500/10 text-[9px] font-mono font-bold text-indigo-700 dark:text-indigo-400">
+                  Instant Comeback
                 </div>
               </div>
             </div>
           </div>
 
-          {/* SECTION 9: TESLA MENTAL PROTOTYPING & BOYD'S OODA DECISION LOOP */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {/* Left: Nikola Tesla's Mental Prototyping */}
-            <div className="p-6 sm:p-7 rounded-3xl bg-white dark:bg-[#111827] border border-indigo-500/20 shadow-sm space-y-5">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/[0.06]">
-                <div>
-                  <div className="flex items-center gap-1.5 text-xs font-bold font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1">
-                    <Sparkles size={16} />
-                    <span>First-Principles Simulation • Nikola Tesla</span>
-                  </div>
-                  <h3 className="text-lg font-black text-slate-900 dark:text-white">
-                    Internal Mental Prototyping Engine
-                  </h3>
+          {/* SECTION 8B: WARREN BUFFETT'S 5 GOLDEN RULES FOR EFFECTIVE PRODUCTIVITY */}
+          <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#111827] border border-amber-500/20 shadow-sm space-y-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-white/[0.06]">
+              <div>
+                <div className="flex items-center gap-2 text-xs font-bold font-mono uppercase tracking-wider text-amber-500 mb-1">
+                  <Star size={16} />
+                  <span>Executive Wisdom • Warren Buffett (Elevated Path)</span>
                 </div>
-                <span className="px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-mono text-[11px] font-bold border border-indigo-500/20">
-                  Zero Rework
-                </span>
+                <h3 className="text-xl font-black text-slate-900 dark:text-white tracking-tight">
+                  5 Golden Rules for Effective Productivity
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-2xl leading-relaxed">
+                  The investment titan's operational mental models: radical prioritization, anti-complexity, contrarian paths, and decisive action.
+                </p>
+              </div>
+              <span className="px-3 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 font-mono text-xs font-bold self-start md:self-auto">
+                5 Golden Rules
+              </span>
+            </div>
+
+            {/* Core Lesson Banner */}
+            <blockquote className="p-4 rounded-2xl bg-gradient-to-r from-amber-500/10 via-emerald-500/5 to-teal-500/10 border border-amber-500/20 space-y-1">
+              <div className="text-[10.5px] font-mono font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">
+                The Real Productivity Lesson
+              </div>
+              <p className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 italic">
+                "High productivity isn't about squeezing more tasks into your day. It's about making better decisions about where your limited attention goes."
+              </p>
+              <div className="text-[10px] text-slate-500 dark:text-slate-400 pt-1">
+                Choose fewer priorities • Simplify • Think independently • Act when it matters • Quit what keeps hurting you
+              </div>
+            </blockquote>
+
+            {/* The 5 Rules Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+              {/* Rule #1 */}
+              <div className="p-4 rounded-2xl bg-amber-500/[0.04] dark:bg-amber-500/[0.02] border border-amber-500/20 space-y-2 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[10px] font-mono font-bold text-amber-600 dark:text-amber-400 uppercase">Rule #1</span>
+                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-700 dark:text-amber-300">Prioritization</span>
+                  </div>
+                  <h4 className="text-xs font-bold text-slate-900 dark:text-white">The 5/25 Rule</h4>
+                  <p className="text-[10.5px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                    Write down 25 goals. Choose top 5. Focus on those 5. Everything else is a distraction until you've made progress. <strong>More goals ≠ more progress.</strong>
+                  </p>
+                </div>
+                <div className="pt-2 border-t border-amber-500/10 text-[9px] font-mono font-bold text-amber-700 dark:text-amber-400">
+                  Avoid 6-25 at All Costs
+                </div>
               </div>
 
-              <blockquote className="p-3.5 rounded-2xl bg-indigo-500/[0.04] border border-indigo-500/15 text-xs text-slate-700 dark:text-slate-300 italic leading-relaxed">
-                "I do not rush into actual work. When I get an idea, I build it up in my imagination, make improvements and operate the device entirely in my mind. When I see no fault anywhere, I put into concrete form the final product."
-                <span className="block mt-1 font-mono not-italic text-[10px] font-bold text-indigo-600 dark:text-indigo-400">— Nikola Tesla (My Inventions)</span>
-              </blockquote>
+              {/* Rule #2 */}
+              <div className="p-4 rounded-2xl bg-blue-500/[0.04] dark:bg-blue-500/[0.02] border border-blue-500/20 space-y-2 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[10px] font-mono font-bold text-blue-600 dark:text-blue-400 uppercase">Rule #2</span>
+                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-700 dark:text-blue-300">Simplicity</span>
+                  </div>
+                  <h4 className="text-xs font-bold text-slate-900 dark:text-white">Keep It Small</h4>
+                  <p className="text-[10.5px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                    Complexity slows you down. Large systems become slow to think, resistant to change, hard to manage. Ask: <em>"Can I make this simpler?"</em>
+                  </p>
+                </div>
+                <div className="pt-2 border-t border-blue-500/10 text-[9px] font-mono font-bold text-blue-700 dark:text-blue-400">
+                  Less Complexity = Fast Speed
+                </div>
+              </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div className="p-3 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.06] space-y-1">
-                  <span className="text-[10px] font-mono font-bold text-indigo-500">01. Conceptualize</span>
-                  <div className="text-xs font-bold text-slate-900 dark:text-white">Pure Principles</div>
-                  <p className="text-[10.5px] text-slate-500 dark:text-slate-400">Strip away legacy biases; establish fundamental mathematical laws.</p>
+              {/* Rule #3 */}
+              <div className="p-4 rounded-2xl bg-emerald-500/[0.04] dark:bg-emerald-500/[0.02] border border-emerald-500/20 space-y-2 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase">Rule #3</span>
+                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">Edge</span>
+                  </div>
+                  <h4 className="text-xs font-bold text-slate-900 dark:text-white">Be Different</h4>
+                  <p className="text-[10.5px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                    Don't automatically copy what everyone else is doing. The obvious path is simply the crowded path where asymmetric returns vanish.
+                  </p>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.06] space-y-1">
-                  <span className="text-[10px] font-mono font-bold text-indigo-500">02. Construct</span>
-                  <div className="text-xs font-bold text-slate-900 dark:text-white">3D Imagination</div>
-                  <p className="text-[10.5px] text-slate-500 dark:text-slate-400">Build complete assemblies and architecture purely inside working memory.</p>
+                <div className="pt-2 border-t border-emerald-500/10 text-[9px] font-mono font-bold text-emerald-700 dark:text-emerald-400">
+                  Uncrowded Paths
                 </div>
-                <div className="p-3 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.06] space-y-1">
-                  <span className="text-[10px] font-mono font-bold text-indigo-500">03. Simulate</span>
-                  <div className="text-xs font-bold text-slate-900 dark:text-white">Dynamic Wear Test</div>
-                  <p className="text-[10.5px] text-slate-500 dark:text-slate-400">Run the system in thought over months; test edge cases and thermal limits.</p>
+              </div>
+
+              {/* Rule #4 */}
+              <div className="p-4 rounded-2xl bg-rose-500/[0.04] dark:bg-rose-500/[0.02] border border-rose-500/20 space-y-2 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[10px] font-mono font-bold text-rose-600 dark:text-rose-400 uppercase">Rule #4</span>
+                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-700 dark:text-rose-300">Action</span>
+                  </div>
+                  <h4 className="text-xs font-bold text-slate-900 dark:text-white">Never Suck Thumb</h4>
+                  <p className="text-[10.5px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                    Any unnecessary sitting and thinking is "thumb sucking". <strong>Evaluate → Decide → Then act.</strong> Inaction disguised as contemplation is delay.
+                  </p>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.06] space-y-1">
-                  <span className="text-[10px] font-mono font-bold text-indigo-500">04. Materialize</span>
-                  <div className="text-xs font-bold text-slate-900 dark:text-white">Flawless Build</div>
-                  <p className="text-[10.5px] text-slate-500 dark:text-slate-400">Deploy code or hardware directly from a zero-defect mental blueprint.</p>
+                <div className="pt-2 border-t border-rose-500/10 text-[9px] font-mono font-bold text-rose-700 dark:text-rose-400">
+                  Zero Delay Latency
+                </div>
+              </div>
+
+              {/* Rule #5 */}
+              <div className="p-4 rounded-2xl bg-purple-500/[0.04] dark:bg-purple-500/[0.02] border border-purple-500/20 space-y-2 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[10px] font-mono font-bold text-purple-600 dark:text-purple-400 uppercase">Rule #5</span>
+                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-700 dark:text-purple-300">Compounding</span>
+                  </div>
+                  <h4 className="text-xs font-bold text-slate-900 dark:text-white">Know When to Quit</h4>
+                  <p className="text-[10.5px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                    Not every loss deserves another attempt. Repeating mistakes makes losses bigger. Quitting the wrong path protects future compounding.
+                  </p>
+                </div>
+                <div className="pt-2 border-t border-purple-500/10 text-[9px] font-mono font-bold text-purple-700 dark:text-purple-400">
+                  Stop Digging Holes
                 </div>
               </div>
             </div>
+          </div>
 
-            {/* Right: Col. John Boyd's OODA Loop */}
-            <div className="p-6 sm:p-7 rounded-3xl bg-white dark:bg-[#111827] border border-emerald-500/20 shadow-sm space-y-5">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/[0.06]">
-                <div>
-                  <div className="flex items-center gap-1.5 text-xs font-bold font-mono uppercase tracking-wider text-[#2E7D5B] dark:text-[#72C68B] mb-1">
-                    <Target size={16} />
-                    <span>Rapid Strategic Cycles • Col. John Boyd</span>
-                  </div>
-                  <h3 className="text-lg font-black text-slate-900 dark:text-white">
-                    The OODA Learning & Decision Loop
-                  </h3>
+          {/* SECTION 9: MASTER PROBLEM SOLVING — THE 7 FOUNDATIONAL MENTAL MODELS (Elevated Path Architecture) */}
+          <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm space-y-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-white/[0.06]">
+              <div>
+                <div className="flex items-center gap-2 text-xs font-bold font-mono uppercase tracking-wider text-[#2E7D5B] dark:text-[#72C68B] mb-1">
+                  <Brain size={16} />
+                  <span>Mental Models Suite • Elevated Path Decision Frameworks</span>
                 </div>
-                <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-[11px] font-bold border border-emerald-500/20">
-                  High-Tempo
-                </span>
+                <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+                  Master Problem Solving: The 7 Mental Models to Make Better Decisions
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-3xl leading-relaxed">
+                  How high-leverage thinkers deconstruct reality, eliminate convoluted assumptions, switch cognitive modes, and execute high-tempo feedback loops.
+                </p>
+              </div>
+              <span className="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 font-mono text-xs font-bold self-start md:self-auto">
+                7 Essential Models
+              </span>
+            </div>
+
+            {/* Grid of All 7 Mental Models */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+              {/* MODEL #1: NIKOLA TESLA'S MENTAL PROTOTYPING */}
+              <div className="p-6 rounded-2xl bg-slate-50/70 dark:bg-white/[0.02] border border-indigo-500/20 space-y-4 flex flex-col justify-between">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-mono font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">#1 First-Principles Simulation</span>
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 font-bold border border-indigo-500/20">Nikola Tesla</span>
+                  </div>
+                  <h4 className="text-base font-bold text-slate-900 dark:text-white">Internal Mental Prototyping Engine</h4>
+                  <blockquote className="p-3 rounded-xl bg-indigo-500/[0.05] border border-indigo-500/15 text-xs text-slate-700 dark:text-slate-300 italic leading-relaxed">
+                    "When I get a new idea, I start at once building it up in my imagination, and make improvements and operate the device entirely in my mind. When I see no fault anywhere, I put into concrete form the final product."
+                  </blockquote>
+                  <div className="grid grid-cols-2 gap-2 text-left">
+                    <div className="p-2.5 rounded-lg bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.06]">
+                      <span className="text-[9.5px] font-mono font-bold text-indigo-500 block">01. Conceptualize</span>
+                      <span className="text-[11px] font-bold text-slate-900 dark:text-white">Pure Principles</span>
+                    </div>
+                    <div className="p-2.5 rounded-lg bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.06]">
+                      <span className="text-[9.5px] font-mono font-bold text-indigo-500 block">02. Construct</span>
+                      <span className="text-[11px] font-bold text-slate-900 dark:text-white">3D Imagination</span>
+                    </div>
+                    <div className="p-2.5 rounded-lg bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.06]">
+                      <span className="text-[9.5px] font-mono font-bold text-indigo-500 block">03. Simulate</span>
+                      <span className="text-[11px] font-bold text-slate-900 dark:text-white">Dynamic Wear Test</span>
+                    </div>
+                    <div className="p-2.5 rounded-lg bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.06]">
+                      <span className="text-[9.5px] font-mono font-bold text-indigo-500 block">04. Materialize</span>
+                      <span className="text-[11px] font-bold text-slate-900 dark:text-white">Zero-Defect Build</span>
+                    </div>
+                  </div>
+                </div>
+                <div className="text-[10px] font-mono text-slate-400 pt-2 border-t border-slate-200 dark:border-white/[0.06]">
+                  Useful For: High-stakes hardware/software architectures, zero-waste engineering.
+                </div>
               </div>
 
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                A continuous feedback loop for operating inside the friction and reaction speed of volatile environments. The party that cycles through OODA fastest wins.
-              </p>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div className="p-3 rounded-xl bg-emerald-500/[0.04] border border-emerald-500/15 space-y-1">
+              {/* MODEL #2: FIRST PRINCIPLES THINKING */}
+              <div className="p-6 rounded-2xl bg-slate-50/70 dark:bg-white/[0.02] border border-cyan-500/20 space-y-4 flex flex-col justify-between">
+                <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400">1. OBSERVE</span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                    <span className="text-[11px] font-mono font-bold text-cyan-600 dark:text-cyan-400 uppercase tracking-wider">#2 Deconstruction</span>
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 font-bold border border-cyan-500/20">Aristotle & Musk</span>
                   </div>
-                  <div className="text-xs font-bold text-slate-900 dark:text-white">Active Telemetry</div>
-                  <p className="text-[10.5px] text-slate-500 dark:text-slate-400">Gather raw reality signals, metrics, and ground-truth telemetry without filtering.</p>
+                  <h4 className="text-base font-bold text-slate-900 dark:text-white">First Principles Thinking</h4>
+                  <div className="p-3 rounded-xl bg-cyan-500/[0.05] border border-cyan-500/15 space-y-1.5">
+                    <div className="text-xs font-bold text-cyan-700 dark:text-cyan-300">
+                      "Question Everything Until Only Truth Remains."
+                    </div>
+                    <p className="text-[11px] text-slate-600 dark:text-slate-400">
+                      Boil problems down to their most fundamental truths: <span className="font-mono font-semibold text-cyan-600 dark:text-cyan-400">Molecule → Atom → Nucleus → Proton → Quark</span>.
+                    </p>
+                  </div>
+                  <ol className="text-xs space-y-1 text-slate-700 dark:text-slate-300 pl-4 list-decimal">
+                    <li><strong>Identify the problem</strong> you want to solve.</li>
+                    <li><strong>Break it down</strong> into irreducible fundamental pieces.</li>
+                    <li><strong>Question and challenge</strong> your assumptions and conventions.</li>
+                    <li><strong>Create a new solution</strong> from the ground up.</li>
+                  </ol>
                 </div>
-
-                <div className="p-3 rounded-xl bg-sky-500/[0.04] border border-sky-500/15 space-y-1">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono font-bold text-sky-600 dark:text-sky-400">2. ORIENT</span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-sky-500" />
-                  </div>
-                  <div className="text-xs font-bold text-slate-900 dark:text-white">Synthesize Models</div>
-                  <p className="text-[10.5px] text-slate-500 dark:text-slate-400">Deconstruct biases; integrate new information with mental models and previous lessons.</p>
-                </div>
-
-                <div className="p-3 rounded-xl bg-amber-500/[0.04] border border-amber-500/15 space-y-1">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono font-bold text-amber-600 dark:text-amber-400">3. DECIDE</span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-                  </div>
-                  <div className="text-xs font-bold text-slate-900 dark:text-white">Hypothesis Selection</div>
-                  <p className="text-[10.5px] text-slate-500 dark:text-slate-400">Commit to an actionable hypothesis immediately. Avoid analysis paralysis.</p>
-                </div>
-
-                <div className="p-3 rounded-xl bg-purple-500/[0.04] border border-purple-500/15 space-y-1">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono font-bold text-purple-600 dark:text-purple-400">4. ACT</span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-purple-500" />
-                  </div>
-                  <div className="text-xs font-bold text-slate-900 dark:text-white">High-Tempo Test</div>
-                  <p className="text-[10.5px] text-slate-500 dark:text-slate-400">Deploy the action rapidly; feed new environmental state changes back into Observe.</p>
+                <div className="text-[10px] font-mono text-slate-400 pt-2 border-t border-slate-200 dark:border-white/[0.06]">
+                  Useful For: Breakthrough innovation, product design, creative problem solving.
                 </div>
               </div>
+
+              {/* MODEL #3: SIX THINKING HATS MODEL */}
+              <div className="p-6 rounded-2xl bg-slate-50/70 dark:bg-white/[0.02] border border-amber-500/20 space-y-4 flex flex-col justify-between">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-mono font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">#3 Cognitive Mode Switching</span>
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-300 font-bold border border-amber-500/20">Edward De Bono</span>
+                  </div>
+                  <h4 className="text-base font-bold text-slate-900 dark:text-white">Six Thinking Hats Model</h4>
+                  <p className="text-xs text-slate-600 dark:text-slate-300">
+                    Switch between distinct modes of thinking instead of mixing them all at once as a team.
+                  </p>
+                  <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5 text-center">
+                    <div className="p-2 rounded-lg bg-yellow-500/10 border border-yellow-500/20">
+                      <div className="text-sm">🟡</div>
+                      <div className="text-[10px] font-bold text-yellow-700 dark:text-yellow-400">Yellow</div>
+                      <div className="text-[9px] text-slate-500">Positivity</div>
+                    </div>
+                    <div className="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
+                      <div className="text-sm">🟢</div>
+                      <div className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400">Green</div>
+                      <div className="text-[9px] text-slate-500">Creativity</div>
+                    </div>
+                    <div className="p-2 rounded-lg bg-rose-500/10 border border-rose-500/20">
+                      <div className="text-sm">🔴</div>
+                      <div className="text-[10px] font-bold text-rose-700 dark:text-rose-400">Red</div>
+                      <div className="text-[9px] text-slate-500">Emotions</div>
+                    </div>
+                    <div className="p-2 rounded-lg bg-slate-200/60 dark:bg-slate-700/30 border border-slate-300 dark:border-white/[0.1]">
+                      <div className="text-sm">⚪</div>
+                      <div className="text-[10px] font-bold text-slate-700 dark:text-slate-300">White</div>
+                      <div className="text-[9px] text-slate-500">Data & Facts</div>
+                    </div>
+                    <div className="p-2 rounded-lg bg-slate-900/10 dark:bg-black/40 border border-slate-800/30">
+                      <div className="text-sm">⚫</div>
+                      <div className="text-[10px] font-bold text-slate-900 dark:text-slate-200">Black</div>
+                      <div className="text-[9px] text-slate-500">Caution/Risk</div>
+                    </div>
+                    <div className="p-2 rounded-lg bg-blue-500/10 border border-blue-500/20">
+                      <div className="text-sm">🔵</div>
+                      <div className="text-[10px] font-bold text-blue-700 dark:text-blue-400">Blue</div>
+                      <div className="text-[9px] text-slate-500">Process/Action</div>
+                    </div>
+                  </div>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
+                    Protocol: Define problem → Rotate hats in unison → Summarize under Blue Hat → End with action plan.
+                  </p>
+                </div>
+                <div className="text-[10px] font-mono text-slate-400 pt-2 border-t border-slate-200 dark:border-white/[0.06]">
+                  Useful For: Brainstorming sessions, team strategy meetings, conflict resolution.
+                </div>
+              </div>
+
+              {/* MODEL #4: THE 80/20 PRINCIPLE */}
+              <div className="p-6 rounded-2xl bg-slate-50/70 dark:bg-white/[0.02] border border-emerald-500/20 space-y-4 flex flex-col justify-between">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">#4 Vital Leverage</span>
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-bold border border-emerald-500/20">Vilfredo Pareto</span>
+                  </div>
+                  <h4 className="text-base font-bold text-slate-900 dark:text-white">The 80/20 Principle (Pareto Law)</h4>
+                  <div className="flex items-center gap-3 p-3 rounded-xl bg-emerald-500/[0.05] border border-emerald-500/15">
+                    <div className="text-2xl font-black font-mono text-emerald-600 dark:text-emerald-400 shrink-0">20% → 80%</div>
+                    <p className="text-[11.5px] text-slate-600 dark:text-slate-300 leading-snug">
+                      Identify the small number of inputs that create the vast majority of results.
+                    </p>
+                  </div>
+                  <ol className="text-xs space-y-1 text-slate-700 dark:text-slate-300 pl-4 list-decimal">
+                    <li><strong>List all activities or tasks</strong> in your workspace.</li>
+                    <li><strong>Measure outcomes:</strong> revenue, speed, conversion, leverage.</li>
+                    <li><strong>Identify the 20%</strong> driving 80% of results.</li>
+                    <li><strong>Double down</strong> on those vital 20% activities.</li>
+                    <li><strong>Eliminate, automate, or delegate</strong> the remaining 80%.</li>
+                  </ol>
+                </div>
+                <div className="text-[10px] font-mono text-slate-400 pt-2 border-t border-slate-200 dark:border-white/[0.06]">
+                  Useful For: Optimizing systems, scaling operations, weekly reviews.
+                </div>
+              </div>
+
+              {/* MODEL #5: ROOT CAUSE ANALYSIS */}
+              <div className="p-6 rounded-2xl bg-slate-50/70 dark:bg-white/[0.02] border border-rose-500/20 space-y-4 flex flex-col justify-between">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-mono font-bold text-rose-600 dark:text-rose-400 uppercase tracking-wider">#5 Systemic Diagnosis</span>
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-700 dark:text-rose-300 font-bold border border-rose-500/20">Sakichi Toyoda</span>
+                  </div>
+                  <h4 className="text-base font-bold text-slate-900 dark:text-white">Root Cause Analysis (RCA Tree)</h4>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 font-medium">
+                    <em>"Most problems don't need more effort. They need better diagnosis."</em>
+                  </p>
+                  <div className="p-3 rounded-xl bg-rose-500/[0.05] border border-rose-500/15 space-y-1.5">
+                    <span className="text-[10px] font-mono font-bold text-rose-600 dark:text-rose-400 uppercase">10 Clinical RCA Methods:</span>
+                    <div className="flex flex-wrap gap-1.5 text-[10px]">
+                      {['The 5 Whys', 'Fishbone (Ishikawa)', 'FMEA', 'Barrier Analysis', 'Change Analysis', 'Fault-Tree', 'Risk Tree', 'Casual Factor', 'Parent Analysis', 'Management Oversight'].map(m => (
+                        <span key={m} className="px-1.5 py-0.5 rounded bg-white dark:bg-[#161B22] border border-slate-200 dark:border-white/[0.06] text-slate-700 dark:text-slate-300 font-medium">
+                          {m}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
+                    Protocol: Define Problem → Identify Possible Causes → Validate Root Cause → Design Solution → Gather Data.
+                  </p>
+                </div>
+                <div className="text-[10px] font-mono text-slate-400 pt-2 border-t border-slate-200 dark:border-white/[0.06]">
+                  Useful For: Persistent recurring bugs, system outages, post-mortems.
+                </div>
+              </div>
+
+              {/* MODEL #6: OCCAM'S RAZOR */}
+              <div className="p-6 rounded-2xl bg-slate-50/70 dark:bg-white/[0.02] border border-teal-500/20 space-y-4 flex flex-col justify-between">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-mono font-bold text-teal-600 dark:text-teal-400 uppercase tracking-wider">#6 Parsimony & Simplicity</span>
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-teal-500/10 text-teal-700 dark:text-teal-300 font-bold border border-teal-500/20">William of Ockham</span>
+                  </div>
+                  <h4 className="text-base font-bold text-slate-900 dark:text-white">Occam's Razor</h4>
+                  <div className="p-3 rounded-xl bg-teal-500/[0.05] border border-teal-500/15 space-y-1">
+                    <div className="text-xs font-bold text-teal-700 dark:text-teal-300">
+                      "When faced with two equally good hypotheses, always choose the simpler."
+                    </div>
+                    <p className="text-[11px] text-slate-600 dark:text-slate-400">
+                      Eliminate convoluted detours (A → Fire → UFO → B). The direct line (A → B) requiring fewest assumptions is almost always correct.
+                    </p>
+                  </div>
+                  <ol className="text-xs space-y-1 text-slate-700 dark:text-slate-300 pl-4 list-decimal">
+                    <li><strong>Define the problem</strong> or anomaly clearly.</li>
+                    <li><strong>List all possible explanations</strong> or solutions.</li>
+                    <li><strong>Apply the razor:</strong> Which requires the fewest assumptions?</li>
+                    <li><strong>Act on the Simplest Viable Answer</strong> immediately.</li>
+                  </ol>
+                </div>
+                <div className="text-[10px] font-mono text-slate-400 pt-2 border-t border-slate-200 dark:border-white/[0.06]">
+                  Useful For: Diagnosing poor performance, streamlining strategy, evaluating data.
+                </div>
+              </div>
+
+              {/* MODEL #7: COL. JOHN BOYD'S OODA LOOP (Full Width Span) */}
+              <div className="p-6 rounded-2xl bg-slate-50/70 dark:bg-white/[0.02] border border-emerald-500/20 space-y-4 lg:col-span-2">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <span className="text-[11px] font-mono font-bold text-[#2E7D5B] dark:text-[#72C68B] uppercase tracking-wider">#7 High-Speed Execution Cycles</span>
+                    <h4 className="text-base font-bold text-slate-900 dark:text-white">The OODA Loop: Rapid Learning & Decision Cycle</h4>
+                  </div>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-bold border border-emerald-500/20 self-start sm:self-auto">
+                    Col. John Boyd (USAF)
+                  </span>
+                </div>
+
+                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  A continuous feedback loop for operating inside the friction and reaction speed of volatile environments. The party that cycles through OODA fastest wins.
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  <div className="p-3.5 rounded-xl bg-emerald-500/[0.05] border border-emerald-500/15 space-y-1">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase">1. OBSERVE</span>
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                    </div>
+                    <div className="text-xs font-bold text-slate-900 dark:text-white">Active Telemetry</div>
+                    <p className="text-[10.5px] text-slate-500 dark:text-slate-400 leading-snug">Gather raw reality signals, metrics, and ground-truth telemetry without filtering.</p>
+                  </div>
+
+                  <div className="p-3.5 rounded-xl bg-sky-500/[0.05] border border-sky-500/15 space-y-1">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-mono font-bold text-sky-600 dark:text-sky-400 uppercase">2. ORIENT</span>
+                      <span className="w-1.5 h-1.5 rounded-full bg-sky-500" />
+                    </div>
+                    <div className="text-xs font-bold text-slate-900 dark:text-white">Synthesize Models</div>
+                    <p className="text-[10.5px] text-slate-500 dark:text-slate-400 leading-snug">Deconstruct biases; integrate new information with mental models and previous lessons.</p>
+                  </div>
+
+                  <div className="p-3.5 rounded-xl bg-amber-500/[0.05] border border-amber-500/15 space-y-1">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-mono font-bold text-amber-600 dark:text-amber-400 uppercase">3. DECIDE</span>
+                      <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                    </div>
+                    <div className="text-xs font-bold text-slate-900 dark:text-white">Hypothesis Selection</div>
+                    <p className="text-[10.5px] text-slate-500 dark:text-slate-400 leading-snug">Commit to an actionable hypothesis immediately. Avoid analysis paralysis.</p>
+                  </div>
+
+                  <div className="p-3.5 rounded-xl bg-purple-500/[0.05] border border-purple-500/15 space-y-1">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-mono font-bold text-purple-600 dark:text-purple-400 uppercase">4. ACT</span>
+                      <span className="w-1.5 h-1.5 rounded-full bg-purple-500" />
+                    </div>
+                    <div className="text-xs font-bold text-slate-900 dark:text-white">High-Tempo Test</div>
+                    <p className="text-[10.5px] text-slate-500 dark:text-slate-400 leading-snug">Deploy the action rapidly; feed new environmental state changes back into Observe.</p>
+                  </div>
+                </div>
+              </div>
+
             </div>
           </div>
 

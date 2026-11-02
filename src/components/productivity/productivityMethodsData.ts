@@ -187,6 +187,21 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     is15Mastery: true
   },
 
+  {
+    id: 'batch-and-conquer',
+    name: "Batch & Conquer (Chris Bailey)",
+    tagline: "Constant switching feels productive. It isn't. Group similar tasks together in one block.",
+    origin: "Chris Bailey (12 Hacks for Extreme Productivity)",
+    rule: "Group similar tasks together in one block: Emails, Calls, Admin. Fewer switches mean more attention stays on the work.",
+    steps: ["Group Similar Cognitive Tasks", "Block 1: Batch All Emails", "Block 2: Batch All Calls", "Block 3: Batch All Admin & Invoicing"],
+    icon: 'boxes',
+    targetUtilId: 'daily-planner',
+    targetUtilName: 'Daily Planner & Time Blocking',
+    badgeColor: 'bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/30',
+    category: 'Execution Flow',
+    is15Mastery: true
+  },
+
   // =========================================================================
   // --- 1. TIME MASTERY SERIES (Infographic 2: 12 Techniques to Master Time) ---
   // =========================================================================
@@ -374,15 +389,85 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
   },
   {
     id: 'warren-buffett-5-25',
-    name: "Warren Buffett's 5/25 Rule",
+    name: "Warren Buffett's 5/25 Rule (Rule #1)",
     tagline: 'Ruthlessly avoid good goals to protect your absolute best goals from fragmentation.',
-    origin: 'Warren Buffett',
-    rule: 'Items 6 through 25 are your "Avoid at All Costs List" until the top 5 are fully accomplished.',
+    origin: 'Warren Buffett (Elevated Path)',
+    rule: 'Write down 25 goals you want to achieve. Choose your 5 most important ones. Focus on those 5. Everything else becomes a distraction until you\'ve made meaningful progress. More goals ≠ more progress.',
     steps: ['List 25 Goals', 'Prioritize By Importance', 'Only Focus On The Top 5 Tasks', 'Ignore The Remaining 20 Tasks'],
     icon: 'target',
     targetUtilId: 'goal-tracker',
     targetUtilName: 'Goal Tracker & Milestones',
     badgeColor: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30',
+    is15Mastery: true,
+    category: 'Time Mastery'
+  },
+  {
+    id: 'warren-buffett-keep-it-small',
+    name: "Warren Buffett's Rule #2: Keep It Small",
+    tagline: 'Complexity slows you down. Ask: "Can I make this simpler?" Less complexity = faster decisions.',
+    origin: 'Warren Buffett (Elevated Path)',
+    rule: "Large systems can become slow to think, resistant to change, and hard to manage. Don't automatically make things bigger. Less complexity means faster decisions and greater effectiveness.",
+    steps: ['Audit System for Creeping Bloat', 'Ask: Can I make this simpler?', 'Eliminate Superfluous Steps & Tools', 'Maximize Execution Velocity'],
+    icon: 'minimize-2',
+    targetUtilId: 'impact-effort',
+    targetUtilName: 'Impact vs Effort Matrix',
+    badgeColor: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/30',
+    is15Mastery: true,
+    category: 'Execution Flow'
+  },
+  {
+    id: 'warren-buffett-be-different',
+    name: "Warren Buffett's Rule #3: Be Different",
+    tagline: "Don't automatically copy what everyone else is doing. The obvious path is simply the crowded path.",
+    origin: 'Warren Buffett (Elevated Path)',
+    rule: 'The obvious path is simply the crowded path. Cultivate non-consensus insights and avoid following herd consensus where edge is zero.',
+    steps: ['Identify Where The Herd Is Crowded', 'Think Back To First Principles', 'Choose Uncrowded High-Conviction Path', 'Sustain Independent Patience'],
+    icon: 'compass',
+    targetUtilId: 'impact-effort',
+    targetUtilName: 'Impact vs Effort Matrix',
+    badgeColor: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30',
+    is15Mastery: true,
+    category: 'Accelerated Learning'
+  },
+  {
+    id: 'warren-buffett-never-suck-thumb',
+    name: "Warren Buffett's Rule #4: Never Suck Your Thumb",
+    tagline: 'Any unnecessary sitting and thinking is "thumb sucking". Evaluate → Decide → Then act.',
+    origin: 'Warren Buffett (Elevated Path)',
+    rule: 'Inaction disguised as contemplation is procrastination. Evaluate key facts, make the clean decision, then execute with zero latency.',
+    steps: ['Gather Core Facts Promptly', 'Evaluate Decisively', 'Make The Call With Conviction', 'Act Immediately Without Thumb-Sucking'],
+    icon: 'zap',
+    targetUtilId: 'todo-list',
+    targetUtilName: 'Action List',
+    badgeColor: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/30',
+    is15Mastery: true,
+    category: 'Execution Flow'
+  },
+  {
+    id: 'warren-buffett-know-when-to-quit',
+    name: "Warren Buffett's Rule #5: Know When to Quit",
+    tagline: 'Not every loss deserves another attempt. Quitting the wrong path protects future progress.',
+    origin: 'Warren Buffett (Elevated Path)',
+    rule: 'Repeating the same mistake makes the loss bigger. When you find yourself in a hole, stop digging. Quitting dead ends preserves compounding energy.',
+    steps: ['Recognize Sunk-Cost Fallacies', 'Evaluate Honest Trajectory', 'Stop Digging If The Path Is Broken', 'Reallocate Focus To Compounding Wins'],
+    icon: 'slash',
+    targetUtilId: 'eisenhower-matrix',
+    targetUtilName: 'Eisenhower Matrix (Delete Quadrant)',
+    badgeColor: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/30',
+    is15Mastery: true,
+    category: 'Time Mastery'
+  },
+  {
+    id: 'warren-buffett-real-productivity-lesson',
+    name: "Warren Buffett: The Real Productivity Lesson",
+    tagline: "High productivity isn't about squeezing more tasks into your day. It's about better decisions about where your limited attention goes.",
+    origin: 'Warren Buffett (Elevated Path)',
+    rule: 'Output is governed by where you allocate your scarce attention, not the sheer volume of low-leverage tasks completed.',
+    steps: ['Treat Attention As Scarce Capital', 'Say No To Almost Everything', 'Invest Deeply In Top 5 Priorities', 'Protect Time For Compounding Thinking'],
+    icon: 'star',
+    targetUtilId: 'goal-tracker',
+    targetUtilName: 'Goal Tracker & Milestones',
+    badgeColor: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
     is15Mastery: true,
     category: 'Time Mastery'
   },
@@ -852,11 +937,17 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
   },
   {
     id: '80-20-rule',
-    name: '80/20 Rule (Pareto Principle)',
-    tagline: 'Focus on what matters: 20% of inputs produce 80% of meaningful results.',
-    origin: 'Vilfredo Pareto & Richard Koch',
-    rule: 'Identify the vital 20% of tasks that produce 80% of your progress. The remaining 80% of tasks yield only 20% of output.',
-    steps: ['Audit All Tasks In Queue', 'Isolate Vital 20% Tasks (High-Yield Results)', 'Timebox Deep Focus On Vital 20%', 'Automate, Trim, or Defer Remaining 80%'],
+    name: 'The 80/20 Principle (Vilfredo Pareto)',
+    tagline: 'Identify the small number of inputs that create the majority of your results.',
+    origin: 'Vilfredo Pareto (Elevated Path Master Series #4)',
+    rule: '20% of effort generates 80% of results. Measure outcomes rigorously, double down on the vital 20% drivers, and eliminate, automate, or delegate the rest.',
+    steps: [
+      '1. List all your activities or tasks in queue',
+      '2. Measure outcomes: revenue, engagement, output, or speed',
+      '3. Identify the vital 20% driving most of the results',
+      '4. Double down on those highest-leverage activities',
+      '5. Eliminate, automate, or delegate the remaining 80%'
+    ],
     icon: 'trending',
     targetUtilId: 'rice-scorer',
     targetUtilName: 'RICE Priority Scorer',
@@ -1103,6 +1194,79 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     targetUtilName: 'Feynman Note-Taking & AI Prompts',
     badgeColor: 'bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/30',
     category: 'Accelerated Learning'
+  },
+  {
+    id: 'first-principles-thinking',
+    name: 'First Principles Thinking: Deconstruct to Core Truths',
+    tagline: 'Question everything until only foundational, indubitable truth remains.',
+    origin: 'Elevated Path Master Series #2 (Aristotle & First Principles Physics)',
+    rule: '"Boiling problems down to their most fundamental truths." Strip away analogy, hearsay, and convention. Deconstruct from Molecule → Atom → Nucleus → Proton → Quark, then engineer upward.',
+    steps: [
+      '1. Identify the problem you want to solve',
+      '2. Break it down into the fundamental pieces (Molecule → Quark)',
+      '3. Question and challenge all implicit assumptions',
+      '4. Create a new solution from the ground up'
+    ],
+    icon: 'sparkles',
+    targetUtilId: 'cogniguide-maker',
+    targetUtilName: 'CogniGuide & Mental Prototyping Maker',
+    badgeColor: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/30',
+    category: 'Accelerated Learning'
+  },
+  {
+    id: 'six-thinking-hats',
+    name: 'Six Thinking Hats: Parallel Cognitive Mode Switching',
+    tagline: 'Switch between distinct modes of thinking instead of mixing them all at once as a team.',
+    origin: 'Edward De Bono (Elevated Path Master Series #3)',
+    rule: 'Never argue from opposing cognitive states simultaneously. Separate ego from idea by wearing one colored hat at a time (Yellow, Green, Red, White, Black, Blue) in coordinated sequence.',
+    steps: [
+      'Define the problem or decision clearly',
+      'Assign or rotate hats: White (Data/Rationality), Red (Emotions), Black (Negativity/Caution), Yellow (Positivity), Green (Creativity)',
+      'Cycle through all six, then summarize findings under the Blue Hat (Process/Control)',
+      'End with a concrete decision and actionable plan'
+    ],
+    icon: 'compass',
+    targetUtilId: 'kanban-board',
+    targetUtilName: 'Kanban Board & Thinking Hats',
+    badgeColor: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30',
+    category: 'Execution Flow'
+  },
+  {
+    id: 'root-cause-toyoda',
+    name: 'Root Cause Analysis: Better Diagnosis > More Effort',
+    tagline: 'Uncover why something happened, not just what happened, using 10 clinical RCA methods.',
+    origin: 'Sakichi Toyoda (Elevated Path Master Series #5 & Lean Engineering)',
+    rule: '"Most problems don\'t need more effort. They need better diagnosis." Deploy the 5 Whys, Fishbone Diagram, FMEA, Barrier Analysis, and Fault-Trees to eradicate systemic failure modes.',
+    steps: [
+      '1. Define The Problem with empirical precision',
+      '2. Identify Possible Causes (Fishbone Diagram & Barrier Analysis)',
+      '3. Validate The Root Cause (The 5 Whys & Fault-Tree verification)',
+      '4. Design The Solution to permanently prevent recurrence',
+      '5. Gather The Telemetry Data to confirm resolution'
+    ],
+    icon: 'target',
+    targetUtilId: 'impact-effort',
+    targetUtilName: 'Action Priority Matrix & RCA',
+    badgeColor: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/30',
+    category: 'Accelerated Learning'
+  },
+  {
+    id: 'occams-razor',
+    name: "Occam's Razor: The Simplest Viable Answer",
+    tagline: 'When multiple explanations or solutions exist, the simplest one is usually correct.',
+    origin: 'William of Ockham (Elevated Path Master Series #6)',
+    rule: '"When faced with two equally good hypotheses, always choose the simpler." Shave away convoluted assumptions, imaginary conspiracies, and over-engineered architectures.',
+    steps: [
+      '1. Define the problem clearly',
+      '2. List all possible explanations or solution pathways',
+      '3. Apply the Razor: Which explanation requires the fewest assumptions?',
+      '4. Act decisively on the Simplest Viable Answer'
+    ],
+    icon: 'zap',
+    targetUtilId: 'eisenhower-matrix',
+    targetUtilName: 'Eisenhower Matrix & Simple Execution',
+    badgeColor: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
+    category: 'Time Mastery'
   }
 ];
 
