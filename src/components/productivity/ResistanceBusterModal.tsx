@@ -44,7 +44,7 @@ export const ResistanceBusterModal: React.FC<ResistanceBusterModalProps> = ({
           archetype: 'The Perfectionist',
           diagnostic: 'Fear of flaw / mistake threat. Starting forces confronting imperfect reality instead of infinite untarnished potential.',
           starter: `Draft a deliberately messy 3-bullet outline for "${title}" without editing (2 mins)`,
-          prescription: 'Permission to make a messy first draft drops emotional stakes to zero.'
+          prescription: 'Aim for: Good enough → Done → Improve. Progress creates momentum; perfectionism often delays it.'
         };
       case 'anxiety':
       case 'dread':

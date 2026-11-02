@@ -2974,6 +2974,115 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
               </div>
             </div>
           </div>
+
+          {/* SECTION 8: CHRIS BAILEY'S 5-STEP DAILY ATTENTION CADENCE */}
+          <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm space-y-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-white/[0.06]">
+              <div>
+                <div className="flex items-center gap-2 text-xs font-bold font-mono uppercase tracking-wider text-[#2E7D5B] dark:text-[#72C68B] mb-1">
+                  <Flame size={16} />
+                  <span>Execution Cadence • Daily Attention Protocol</span>
+                </div>
+                <h3 className="text-xl font-black text-slate-900 dark:text-white tracking-tight">
+                  The 5-Step Extreme Focus Pipeline (Hacks #4 through #8)
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-2xl leading-relaxed">
+                  How high performers bridge biological readiness and task completion without attention residue or perfectionist paralysis.
+                </p>
+              </div>
+              <span className="px-3 py-1 rounded-full bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20 font-mono text-xs font-bold self-start md:self-auto">
+                Daily Sequence
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+              {/* Step 1: Start With Sweat */}
+              <div className="p-4 rounded-2xl bg-rose-500/[0.04] dark:bg-rose-500/[0.02] border border-rose-500/20 space-y-2 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[10px] font-mono font-bold text-rose-600 dark:text-rose-400 uppercase">#4 Movement</span>
+                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-700 dark:text-rose-300">Phase 1</span>
+                  </div>
+                  <h4 className="text-xs font-bold text-slate-900 dark:text-white">Start With Sweat</h4>
+                  <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                    Before demanding from your brain, move your body. Morning exercise boosts energy, clarity, and momentum.
+                  </p>
+                </div>
+                <div className="pt-2 border-t border-rose-500/10 text-[9.5px] font-mono font-bold text-rose-700 dark:text-rose-400">
+                  Physical → Mental Prime
+                </div>
+              </div>
+
+              {/* Step 2: Eat That Frog */}
+              <div className="p-4 rounded-2xl bg-amber-500/[0.04] dark:bg-amber-500/[0.02] border border-amber-500/20 space-y-2 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[10px] font-mono font-bold text-amber-600 dark:text-amber-400 uppercase">#6 Hardest First</span>
+                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-700 dark:text-amber-300">Phase 2</span>
+                  </div>
+                  <h4 className="text-xs font-bold text-slate-900 dark:text-white">Eat That Frog</h4>
+                  <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                    There is usually one task you really do not want to do. Do that one first. Once finished, everything else feels lighter.
+                  </p>
+                </div>
+                <div className="pt-2 border-t border-amber-500/10 text-[9.5px] font-mono font-bold text-amber-700 dark:text-amber-400">
+                  Win Before Noon
+                </div>
+              </div>
+
+              {/* Step 3: Ditch Perfectionism */}
+              <div className="p-4 rounded-2xl bg-sky-500/[0.04] dark:bg-sky-500/[0.02] border border-sky-500/20 space-y-2 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[10px] font-mono font-bold text-sky-600 dark:text-sky-400 uppercase">#5 Momentum</span>
+                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-700 dark:text-sky-300">Phase 3</span>
+                  </div>
+                  <h4 className="text-xs font-bold text-slate-900 dark:text-white">Ditch Perfectionism</h4>
+                  <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                    Perfectionism feels productive, but keeps you stuck. Aim for: <strong>Good enough → Done → Improve</strong>.
+                  </p>
+                </div>
+                <div className="pt-2 border-t border-sky-500/10 text-[9.5px] font-mono font-bold text-sky-700 dark:text-sky-400">
+                  Progress &gt; Perfection
+                </div>
+              </div>
+
+              {/* Step 4: Say "No Because..." */}
+              <div className="p-4 rounded-2xl bg-purple-500/[0.04] dark:bg-purple-500/[0.02] border border-purple-500/20 space-y-2 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[10px] font-mono font-bold text-purple-600 dark:text-purple-400 uppercase">#7 Guard Time</span>
+                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-700 dark:text-purple-300">Phase 4</span>
+                  </div>
+                  <h4 className="text-xs font-bold text-slate-900 dark:text-white">Say "No Because..."</h4>
+                  <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                    Every yes takes something: time, attention, energy. If it does not align with priorities, decline and protect your time.
+                  </p>
+                </div>
+                <div className="pt-2 border-t border-purple-500/10 text-[9.5px] font-mono font-bold text-purple-700 dark:text-purple-400">
+                  Defend The Fortress
+                </div>
+              </div>
+
+              {/* Step 5: Ivy Lee It */}
+              <div className="p-4 rounded-2xl bg-emerald-500/[0.04] dark:bg-emerald-500/[0.02] border border-emerald-500/20 space-y-2 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase">#8 Linear Order</span>
+                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">Phase 5</span>
+                  </div>
+                  <h4 className="text-xs font-bold text-slate-900 dark:text-white">Ivy Lee It</h4>
+                  <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                    Write down 6 priorities. Execute #1 → #2 → #3 → #4 → #5 → #6. Do not jump around. Finish one before starting another.
+                  </p>
+                </div>
+                <div className="pt-2 border-t border-emerald-500/10 text-[9.5px] font-mono font-bold text-emerald-700 dark:text-emerald-400">
+                  Zero Task-Jumping
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       )}
       {activeTab === 'problems' && (
