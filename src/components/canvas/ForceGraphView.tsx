@@ -5,7 +5,7 @@ import { forceSimulation, forceLink, forceManyBody, forceCenter, forceCollide } 
 import { drag } from 'd3-drag';
 import { generateMindMapData } from '../../utils/mindMapLogic';
 import type { Item } from '../../types';
-import { ZoomIn, ZoomOut, RotateCcw, ExternalLink } from 'lucide-react';
+import { ZoomIn, ZoomOut, RotateCcw, ExternalLink, Maximize2 } from 'lucide-react';
 
 interface ForceGraphViewProps {
   items: Item[];
@@ -27,6 +27,7 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
   const containerRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const zoomBehaviorRef = useRef<any>(null);
+  const currentNodesRef = useRef<any[]>([]);
   const [hoveredNode, setHoveredNode] = useState<any>(null);
   const [tooltipPos, setTooltipPos] = useState<{ x: number; y: number } | null>(null);
   const [dimensions, setDimensions] = useState({ width: 1000, height: 700 });
@@ -100,8 +101,8 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
     pattern.append('circle')
       .attr('cx', 16)
       .attr('cy', 16)
-      .attr('r', 1)
-      .attr('fill', isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(46, 125, 91, 0.2)');
+      .attr('r', 1.5)
+      .attr('fill', isDark ? 'rgba(255, 255, 255, 0.28)' : 'rgba(46, 125, 91, 0.35)');
 
     // Background rect
     svg.append('rect')
@@ -123,19 +124,42 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
     svg.call(zoom);
     zoomBehaviorRef.current = zoom;
 
-    // Center root initially
+    currentNodesRef.current = nodes;
+
+    // Distribute Root and 5 Pillars radially for expansive natural layout
     const rootNode = nodes.find(n => n.isRoot);
     if (rootNode) {
       rootNode.fx = width / 2;
       rootNode.fy = height / 2;
+      rootNode.x = width / 2;
+      rootNode.y = height / 2;
     }
 
-    // Force Simulation
+    const pillars = nodes.filter(n => n.isPillar);
+    const pillarRadius = Math.min(width, height) * 0.32;
+    pillars.forEach((p, i) => {
+      const angle = (i / pillars.length) * 2 * Math.PI - Math.PI / 2;
+      p.x = (width / 2) + Math.cos(angle) * pillarRadius;
+      p.y = (height / 2) + Math.sin(angle) * pillarRadius;
+    });
+
+    // Seed child nodes near their parent pillar
+    nodes.filter(n => !n.isRoot && !n.isPillar).forEach((itemNode: any) => {
+      const parentPillar = pillars.find(p => p.id === itemNode.pillarId || (p.title && itemNode.pillarName && p.title.toLowerCase() === itemNode.pillarName.toLowerCase()));
+      if (parentPillar && parentPillar.x !== undefined && parentPillar.y !== undefined) {
+        const jitterAngle = Math.random() * 2 * Math.PI;
+        const jitterRadius = 60 + Math.random() * 120;
+        itemNode.x = parentPillar.x + Math.cos(jitterAngle) * jitterRadius;
+        itemNode.y = parentPillar.y + Math.sin(jitterAngle) * jitterRadius;
+      }
+    });
+
+    // Force Simulation with expansive repulsive charge
     const simulation = forceSimulation(nodes)
-      .force('link', forceLink(links).id((d: any) => d.id).distance((d: any) => d.type === 'reference' ? 130 : 95))
-      .force('charge', forceManyBody().strength(-360).distanceMax(600))
+      .force('link', forceLink(links).id((d: any) => d.id).distance((d: any) => d.type === 'reference' ? 150 : 110))
+      .force('charge', forceManyBody().strength((d: any) => d.isRoot ? -1000 : d.isPillar ? -650 : -200).distanceMax(1200))
       .force('center', forceCenter(width / 2, height / 2))
-      .force('collide', forceCollide().radius((d: any) => d.isRoot ? 46 : d.isPillar ? 34 : 22));
+      .force('collide', forceCollide().radius((d: any) => d.isRoot ? 50 : d.isPillar ? 36 : 22));
 
     // Links Rendering - Dynamic high-contrast stroke for both light and dark modes
     const link = g.append('g')
@@ -235,8 +259,10 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
       .attr('fill', isDark ? '#A5B0A3' : '#667166')
       .attr('pointer-events', 'none');
 
-    // Tick update loop
+    // Tick update loop with auto-fit framing
+    let tickCount = 0;
     simulation.on('tick', () => {
+      tickCount++;
       link
         .attr('x1', (d: any) => d.source.x)
         .attr('y1', (d: any) => d.source.y)
@@ -244,7 +270,41 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
         .attr('y2', (d: any) => d.target.y);
 
       node.attr('transform', (d: any) => `translate(${d.x},${d.y})`);
+
+      // Automatically frame nodes nicely after initial layout settles
+      if (tickCount === 60 && nodes.length > 0) {
+        autoFitBounds();
+      }
     });
+
+    function autoFitBounds() {
+      if (!svgRef.current || !zoomBehaviorRef.current || nodes.length === 0) return;
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      nodes.forEach(n => {
+        if (n.x !== undefined && n.y !== undefined) {
+          if (n.x < minX) minX = n.x;
+          if (n.x > maxX) maxX = n.x;
+          if (n.y < minY) minY = n.y;
+          if (n.y > maxY) maxY = n.y;
+        }
+      });
+      const nodeWidth = maxX - minX || 1;
+      const nodeHeight = maxY - minY || 1;
+      const padding = 100;
+      const scale = Math.min(
+        (width - padding) / nodeWidth,
+        (height - padding) / nodeHeight,
+        1.2
+      );
+      if (scale > 0.1 && scale < 3.0) {
+        const midX = (minX + maxX) / 2;
+        const midY = (minY + maxY) / 2;
+        const transform = zoomIdentity
+          .translate(width / 2 - midX * scale, height / 2 - midY * scale)
+          .scale(scale);
+        (select(svgRef.current) as any).transition().duration(500).call(zoomBehaviorRef.current.transform, transform);
+      }
+    }
 
     // Drag handlers
     function dragstarted(event: any, d: any) {
@@ -285,8 +345,45 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
     select(svgRef.current).call(zoomBehaviorRef.current.transform, zoomIdentity);
   };
 
+  const handleFitToScreen = () => {
+    if (!svgRef.current || !zoomBehaviorRef.current || currentNodesRef.current.length === 0) return;
+    const nodes = currentNodesRef.current;
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    nodes.forEach(n => {
+      if (n.x !== undefined && n.y !== undefined) {
+        if (n.x < minX) minX = n.x;
+        if (n.x > maxX) maxX = n.x;
+        if (n.y < minY) minY = n.y;
+        if (n.y > maxY) maxY = n.y;
+      }
+    });
+    const nodeWidth = maxX - minX || 1;
+    const nodeHeight = maxY - minY || 1;
+    const padding = 80;
+    const scale = Math.min(
+      (dimensions.width - padding) / nodeWidth,
+      (dimensions.height - padding) / nodeHeight,
+      1.2
+    );
+    if (scale > 0.1 && scale < 3.0) {
+      const midX = (minX + maxX) / 2;
+      const midY = (minY + maxY) / 2;
+      const transform = zoomIdentity
+        .translate(dimensions.width / 2 - midX * scale, dimensions.height / 2 - midY * scale)
+        .scale(scale);
+      (select(svgRef.current) as any).transition().duration(400).call(zoomBehaviorRef.current.transform, transform);
+    }
+  };
+
   return (
-    <div ref={containerRef} className="w-full h-full relative overflow-hidden select-none bg-[#F7F9F6] dark:bg-[#101510] transition-colors">
+    <div 
+      ref={containerRef} 
+      className="w-full h-full relative overflow-hidden select-none bg-[#F7F9F6] dark:bg-[#101510] text-[#2E7D5B]/30 dark:text-emerald-500/25 transition-colors"
+      style={{
+        backgroundImage: showGrid ? 'radial-gradient(currentColor 1.25px, transparent 1.25px)' : 'none',
+        backgroundSize: '32px 32px'
+      }}
+    >
       {/* SVG Container */}
       <svg ref={svgRef} className="w-full h-full block cursor-grab active:cursor-grabbing" />
 
@@ -364,6 +461,14 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
           <ZoomIn size={13} />
         </button>
         <div className="w-[1px] h-3 bg-slate-200 dark:bg-white/[0.1] mx-1" />
+        <button
+          type="button"
+          onClick={handleFitToScreen}
+          className="p-1 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-colors cursor-pointer"
+          title="Fit to Screen"
+        >
+          <Maximize2 size={13} />
+        </button>
         <button
           type="button"
           onClick={handleResetCenter}

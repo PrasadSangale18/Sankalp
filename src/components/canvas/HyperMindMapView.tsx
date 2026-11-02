@@ -136,8 +136,163 @@ export const NOTION_DATABASE_TARGETS: DatabaseTarget[] = [
   }
 ];
 
+
+export const PRODUCTIVITY_MAP_MINDMAP_DATA: MindMapNodeData = {
+  id: 'root-map-of-productivity',
+  text: 'Productive Work',
+  icon: 'workflow',
+  pillar: 'mental',
+  status: 'in-progress',
+  color: '#2E7D5B',
+  notes: '# The Map of Productivity\n\nProductive Work is the compound multiplier between **Efficiency** (how fast and cleanly you work) and **Effectiveness** (how high-yield and compounding your direction is).\n\n$\\text{Productive Work} = \\text{Efficiency} \\times \\text{Effectiveness}$',
+  children: [
+    {
+      id: 'branch-efficiency',
+      text: 'Efficiency (Time Worked × Speed)',
+      icon: 'zap',
+      pillar: 'physical',
+      color: '#E11D48',
+      arrowLabel: 'Execution Speed',
+      status: 'in-progress',
+      notes: '## Efficiency Engine\nDoing things right. Compressing execution cycles through biological discipline, friction-free systems, and AI leverage.',
+      children: [
+        {
+          id: 'eff-time-worked',
+          text: 'Time Worked',
+          color: '#E11D48',
+          status: 'in-progress',
+          children: [
+            {
+              id: 'eff-discipline',
+              text: 'Discipline & Focus',
+              status: 'done',
+              notes: 'Daily habit consistency, eliminating low-value distractions, single-tasking protocol.'
+            },
+            {
+              id: 'eff-energy',
+              text: 'Energy & Circadian Sharpness',
+              status: 'in-progress',
+              notes: 'Biological prime time scheduling (DEVOT framework), sleep hygiene, 40Hz binaural beats.'
+            }
+          ]
+        },
+        {
+          id: 'eff-speed',
+          text: 'Speed of Output',
+          color: '#E11D48',
+          status: 'in-progress',
+          children: [
+            {
+              id: 'eff-systems',
+              text: 'Systems & SOPs',
+              status: 'done',
+              notes: 'Clear operational checklists, zero-friction task intake, deterministic triage.'
+            },
+            {
+              id: 'eff-skills',
+              text: 'Skill Mastery',
+              status: 'in-progress',
+              notes: 'Deliberate practice, fluid muscle memory, rapid prototyping workflows.'
+            },
+            {
+              id: 'eff-tools',
+              text: 'Tools & AI Leverage',
+              status: 'in-progress',
+              notes: 'Using modern AI agents, automated atomizers, and battle-tested scaffolds.',
+              children: [
+                {
+                  id: 'eff-tools-ai',
+                  text: 'AI Accelerators',
+                  status: 'done',
+                  notes: 'Sankalp AI atomizer, prompt-wise decomposition, automated cognitive triage.'
+                },
+                {
+                  id: 'eff-tools-templates',
+                  text: 'Reusable Templates',
+                  status: 'done',
+                  notes: 'Pre-structured mind maps, Notion database schema templates, GTD pipelines.'
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'branch-effectiveness',
+      text: 'Effectiveness (Output ÷ Input ROI)',
+      icon: 'target',
+      pillar: 'financial',
+      color: '#2563EB',
+      arrowLabel: 'Strategic Yield',
+      status: 'in-progress',
+      notes: '## Effectiveness Compass\nDoing the right things. Selecting disproportionately high-leverage problems where 20% of effort compounds into 80% of systemic outcomes.',
+      children: [
+        {
+          id: 'eff-opportunities',
+          text: 'High-Leverage Opportunities',
+          color: '#2563EB',
+          status: 'in-progress',
+          children: [
+            {
+              id: 'eff-pareto-8020',
+              text: '80/20 Rule (Pareto Principle)',
+              status: 'done',
+              notes: 'Isolate the 20% vital needle-movers yielding 80% of breakthrough results. Ruthlessly prune the trivial 80%.'
+            },
+            {
+              id: 'eff-asymmetry',
+              text: 'Asymmetric Compounding',
+              status: 'in-progress',
+              notes: 'Invest in assets with uncapped upside: scalable software, evergreen documentation, and automated systems.'
+            },
+            {
+              id: 'eff-distribution',
+              text: 'Scalable Systems & Network Effects',
+              status: 'in-progress',
+              notes: 'Building architectures that serve 10x or 100x scale without linear operational drag.'
+            }
+          ]
+        },
+        {
+          id: 'eff-feedback-loops',
+          text: 'Tight Feedback Loops',
+          color: '#2563EB',
+          status: 'in-progress',
+          children: [
+            {
+              id: 'eff-rapid-telemetry',
+              text: 'Rapid Telemetry & Iteration',
+              status: 'done',
+              notes: 'Real-time 7-day velocity charts, friction defect logs, continuous calibration.'
+            },
+            {
+              id: 'eff-mentorship',
+              text: 'Mentorship & Model Validation',
+              status: 'in-progress',
+              notes: 'Reviewing against battle-tested models, peer retrospectives, removing blind spots.'
+            },
+            {
+              id: 'eff-parkinsons-deadlines',
+              text: "Parkinson's Law Timeboxing",
+              status: 'done',
+              notes: 'Artificially compressed deadlines (e.g. 2h vs 8h) forcing focus onto the essential critical path.'
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
 // Preset Templates
 const TEMPLATES: Record<string, { name: string; description: string; data: MindMapNodeData }> = {
+  'map-of-productivity': {
+    name: 'The Map of Productivity (Efficiency × Effectiveness)',
+    description: 'Cognitive Science Framework balancing Speed/Systems/AI with High-Leverage 80/20 & Parkinson Deadlines',
+    data: PRODUCTIVITY_MAP_MINDMAP_DATA
+  },
+
   'systems-thinking': {
     name: 'Systems Thinking: See the Whole. Solve the Real.',
     description: '10 Core Principles: The Iceberg Model, Feedback Loops, Bottlenecks & Flow Management',

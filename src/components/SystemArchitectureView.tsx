@@ -1508,7 +1508,327 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
               </span>
             </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+          {/* SECTION 5: SANKALP BRAND ARCHITECTURE & VISUAL IDENTITY (THE FRAME MODEL) */}
+          <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm space-y-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-white/[0.06]">
+              <div>
+                <div className="flex items-center gap-2 text-xs font-bold font-mono uppercase tracking-wider text-[#2E7D5B] dark:text-[#72C68B] mb-1">
+                  <ShieldCheck size={16} />
+                  <span>The Frame Model • Brand Architecture</span>
+                </div>
+                <h3 className="text-xl font-black text-slate-900 dark:text-white tracking-tight">
+                  Visual Identity vs. Substantive Brand
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-2xl leading-relaxed">
+                  Why premium software feels effortless: Form is merely the surface of visual identity. True brand is the felt reality of zero cognitive friction, private execution, and mission reliability.
+                </p>
+              </div>
+              <div className="flex items-center gap-2 self-start md:self-auto font-mono text-[11px]">
+                <span className="px-3 py-1 rounded-full bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20 font-bold">
+                  The Frame Framework
+                </span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              {/* Left: Concentric Circles Diagram */}
+              <div className="lg:col-span-5 flex flex-col items-center justify-center p-6 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/60 dark:border-white/[0.04]">
+                <div className="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center">
+                  {/* Outer Sphere: Branding */}
+                  <div className="absolute inset-0 rounded-full border-2 border-dashed border-[#2E7D5B]/30 dark:border-[#72C68B]/30 bg-[#2E7D5B]/[0.03] dark:bg-[#72C68B]/[0.02] flex items-start justify-center pt-2">
+                    <span className="text-[10px] font-mono uppercase font-bold tracking-widest text-[#2E7D5B] dark:text-[#72C68B]">
+                      1. BRANDING (Values • Privacy • Tone)
+                    </span>
+                  </div>
+
+                  {/* Middle Sphere: Visual Identity */}
+                  <div className="absolute inset-10 rounded-full border border-slate-300 dark:border-white/10 bg-white dark:bg-[#161B22] shadow-sm flex items-start justify-center pt-2">
+                    <span className="text-[9.5px] font-mono uppercase font-bold tracking-wider text-slate-600 dark:text-slate-300">
+                      2. VISUAL IDENTITY (Space • Grid • Colors)
+                    </span>
+                  </div>
+
+                  {/* Core Sphere: Logo */}
+                  <div className="absolute inset-24 rounded-full bg-gradient-to-br from-[#2E7D5B] to-[#1E563E] text-white shadow-lg flex flex-col items-center justify-center text-center p-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-300 animate-ping mb-1" />
+                    <span className="text-xs font-black tracking-widest uppercase font-mono">
+                      SANKALP
+                    </span>
+                    <span className="text-[8.5px] text-white/80 font-medium">Core Kernel</span>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-3 gap-2 w-full mt-4 text-center font-mono text-[9.5px]">
+                  <div className="p-2 rounded-lg bg-white dark:bg-white/[0.04] border border-slate-200 dark:border-white/5">
+                    <span className="font-bold text-[#2E7D5B] dark:text-[#72C68B] block">Airy Space</span>
+                    <span className="text-slate-400">Zero Cramping</span>
+                  </div>
+                  <div className="p-2 rounded-lg bg-white dark:bg-white/[0.04] border border-slate-200 dark:border-white/5">
+                    <span className="font-bold text-[#2E7D5B] dark:text-[#72C68B] block">Palette</span>
+                    <span className="text-slate-400">#2E7D5B Sage</span>
+                  </div>
+                  <div className="p-2 rounded-lg bg-white dark:bg-white/[0.04] border border-slate-200 dark:border-white/5">
+                    <span className="font-bold text-[#2E7D5B] dark:text-[#72C68B] block">Typography</span>
+                    <span className="text-slate-400">Inter &amp; Mono</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right: Branding vs. Brand Matrix */}
+              <div className="lg:col-span-7 space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {/* Branding Card */}
+                  <div className="p-5 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/10 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        Branding (The Form)
+                      </span>
+                      <span className="text-[10px] px-2 py-0.5 rounded bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-slate-300 font-mono">
+                        Aesthetics
+                      </span>
+                    </div>
+                    <ul className="space-y-2 text-xs text-slate-600 dark:text-slate-300">
+                      <li className="flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#2E7D5B]" />
+                        <span><strong>Your Logo:</strong> Sankalp Shield &amp; Pulse</span>
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#2E7D5B]" />
+                        <span><strong>Your Website:</strong> Full-Width Clean Grid</span>
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#2E7D5B]" />
+                        <span><strong>Colors You Use:</strong> Nature Sage &amp; Deep Obsidian</span>
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#2E7D5B]" />
+                        <span><strong>Your Tagline:</strong> Autonomous Life OS</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  {/* Brand Card */}
+                  <div className="p-5 rounded-2xl bg-[#2E7D5B]/[0.05] dark:bg-[#72C68B]/[0.04] border border-[#2E7D5B]/20 dark:border-[#72C68B]/20 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#2E7D5B] dark:text-[#72C68B]">
+                        Brand (The Reality)
+                      </span>
+                      <span className="text-[10px] px-2 py-0.5 rounded bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] font-mono font-bold">
+                        Reputation
+                      </span>
+                    </div>
+                    <ul className="space-y-2 text-xs text-slate-700 dark:text-slate-200">
+                      <li className="flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                        <span><strong>How users perceive it:</strong> Bulletproof, unbloated focus</span>
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                        <span><strong>What users say:</strong> "Finally, an OS that doesn\'t guilt-trip me."</span>
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                        <span><strong>How we treat user data:</strong> 100% Client-Side zero surveillance</span>
+                      </li>
+                      <li className="flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                        <span><strong>Why we build it:</strong> Eliminating the 8-app fragmentation tax</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="p-3.5 rounded-xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/5 text-[11px] text-slate-600 dark:text-slate-400 flex items-center justify-between">
+                  <span>Want to explore all 18 actionable decision frameworks?</span>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('productivity-hub')}
+                    className="font-bold text-[#2E7D5B] dark:text-[#72C68B] hover:underline flex items-center gap-1 cursor-pointer"
+                  >
+                    <span>Open Productivity Hub</span>
+                    <ArrowRight size={12} />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* SECTION 6: VISUAL DECISION RAZORS (80/20 RULE & PARKINSON'S LAW) */}
+          <div className="space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <div className="flex items-center gap-2 text-xs font-bold font-mono uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                  <Flame size={15} />
+                  <span>Cognitive Razors • Mental Models</span>
+                </div>
+                <h3 className="text-xl font-black text-slate-900 dark:text-white tracking-tight mt-0.5">
+                  Visual Decision Razors: Focus on What Truly Moves the Needle
+                </h3>
+              </div>
+              <span className="text-xs font-mono text-slate-400 hidden sm:inline">
+                Simplify Your Decisions with Razors
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {/* Razor 1: The 80/20 Rule (Pareto Principle) */}
+              <div className="p-6 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm flex flex-col justify-between space-y-5">
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                      The 80/20 Rule
+                    </span>
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-amber-500/10 text-amber-700 dark:text-amber-300 font-bold">
+                      Pareto Principle
+                    </span>
+                  </div>
+                  <h4 className="text-base font-extrabold text-slate-900 dark:text-white">
+                    Focus on What Matters
+                  </h4>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                    20% of high-leverage tasks yield 80% of cumulative breakthroughs. The remaining 80% of trivial urgent busywork yields only 20% of residual value.
+                  </p>
+                </div>
+
+                {/* 80/20 Visual Bar Chart Comparison */}
+                <div className="p-5 rounded-2xl bg-amber-500/[0.03] border border-amber-500/20 flex items-center justify-center gap-6">
+                  {/* Tasks Column */}
+                  <div className="flex flex-col items-center gap-1.5">
+                    <span className="text-[10px] font-mono uppercase font-bold text-slate-500 dark:text-slate-400">
+                      Tasks In Queue
+                    </span>
+                    <div className="w-16 sm:w-20 h-44 rounded-xl border border-slate-300 dark:border-white/10 overflow-hidden flex flex-col shadow-inner">
+                      {/* Top 20% Vital */}
+                      <div className="h-[20%] bg-amber-400 dark:bg-amber-500 flex items-center justify-center text-slate-950 font-black text-xs font-mono">
+                        20%
+                      </div>
+                      {/* Bottom 80% Trivial */}
+                      <div className="h-[80%] bg-sky-200/80 dark:bg-sky-950/60 flex items-center justify-center text-slate-700 dark:text-slate-400 font-bold text-xs font-mono border-t border-slate-300/60 dark:border-white/10">
+                        80%
+                      </div>
+                    </div>
+                    <span className="text-[9px] font-mono text-amber-700 dark:text-amber-300 font-bold text-center">
+                      Top 20% Vital
+                    </span>
+                  </div>
+
+                  {/* Transfer Vector Arrow */}
+                  <div className="flex flex-col items-center text-amber-600 dark:text-amber-400">
+                    <ArrowRight size={24} className="animate-pulse" />
+                    <span className="text-[9px] font-mono font-bold mt-1 text-center">
+                      Compounds Into
+                    </span>
+                  </div>
+
+                  {/* Results Column */}
+                  <div className="flex flex-col items-center gap-1.5">
+                    <span className="text-[10px] font-mono uppercase font-bold text-slate-500 dark:text-slate-400">
+                      Actual Results
+                    </span>
+                    <div className="w-16 sm:w-20 h-44 rounded-xl border border-slate-300 dark:border-white/10 overflow-hidden flex flex-col shadow-inner">
+                      {/* Top 80% Breakthrough Results */}
+                      <div className="h-[80%] bg-amber-400 dark:bg-amber-500 flex items-center justify-center text-slate-950 font-black text-xs font-mono">
+                        80%
+                      </div>
+                      {/* Bottom 20% Residual Results */}
+                      <div className="h-[20%] bg-sky-200/80 dark:bg-sky-950/60 flex items-center justify-center text-slate-700 dark:text-slate-400 font-bold text-xs font-mono border-t border-slate-300/60 dark:border-white/10">
+                        20%
+                      </div>
+                    </div>
+                    <span className="text-[9px] font-mono text-amber-700 dark:text-amber-300 font-bold text-center">
+                      80% Compounding
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between pt-1 border-t border-slate-100 dark:border-white/[0.06] text-xs">
+                  <span className="font-mono text-slate-500 dark:text-slate-400 italic">
+                    # the few tasks that matter most
+                  </span>
+                  <span className="font-bold text-[#2E7D5B] dark:text-[#72C68B]">
+                    Clear &amp; Productive
+                  </span>
+                </div>
+              </div>
+
+              {/* Razor 2: Parkinson's Law */}
+              <div className="p-6 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm flex flex-col justify-between space-y-5">
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-xs font-mono font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">
+                      Parkinson's Law
+                    </span>
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-rose-500/10 text-rose-700 dark:text-rose-300 font-bold">
+                      Effort Compression
+                    </span>
+                  </div>
+                  <h4 className="text-base font-extrabold text-slate-900 dark:text-white">
+                    "Work expands to fill the time available for its completion."
+                  </h4>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                    Setting tighter deadlines gets tasks done more quickly and efficiently. If you have one day to finish a task, it takes one day; give yourself 2 hours, and you finish in 2.
+                  </p>
+                </div>
+
+                {/* Parkinson's Law Effort Distribution Curves */}
+                <div className="p-5 rounded-2xl bg-rose-500/[0.03] border border-rose-500/20 space-y-3">
+                  <div className="flex items-center justify-between text-[10px] font-mono text-slate-500 dark:text-slate-400">
+                    <span>Effort vs Time Horizon</span>
+                    <span className="text-rose-600 dark:text-rose-400 font-bold">Compressed Peak Velocity</span>
+                  </div>
+
+                  <svg viewBox="0 0 360 110" className="w-full h-24 overflow-visible">
+                    {/* Axes */}
+                    <line x1="20" y1="95" x2="350" y2="95" stroke="currentColor" className="text-slate-300 dark:text-white/20" strokeWidth="1.5" />
+                    <line x1="20" y1="95" x2="20" y2="10" stroke="currentColor" className="text-slate-300 dark:text-white/20" strokeWidth="1.5" />
+                    <text x="12" y="15" fill="currentColor" className="text-slate-400 dark:text-slate-500 text-[8px] font-mono" textAnchor="end">Effort</text>
+                    <text x="350" y="105" fill="currentColor" className="text-slate-400 dark:text-slate-500 text-[8px] font-mono" textAnchor="end">Time →</text>
+
+                    {/* Window 1: 2 Hours (Tall concentrated spike) */}
+                    <path
+                      d="M 25 95 Q 60 15 95 95 Z"
+                      fill="rgba(225, 29, 72, 0.45)"
+                      stroke="#E11D48"
+                      strokeWidth="2"
+                    />
+                    <line x1="100" y1="20" x2="100" y2="95" stroke="currentColor" className="text-slate-300 dark:text-white/20" strokeDasharray="3 3" />
+                    <text x="60" y="80" textAnchor="middle" fill="#FFFFFF" className="text-[9px] font-mono font-black">2h Peak</text>
+
+                    {/* Window 2: 3 Hours (Medium rounded spike) */}
+                    <path
+                      d="M 105 95 Q 155 45 205 95 Z"
+                      fill="rgba(225, 29, 72, 0.3)"
+                      stroke="#E11D48"
+                      strokeWidth="1.8"
+                    />
+                    <line x1="210" y1="20" x2="210" y2="95" stroke="currentColor" className="text-slate-300 dark:text-white/20" strokeDasharray="3 3" />
+                    <text x="155" y="85" textAnchor="middle" fill="currentColor" className="text-slate-800 dark:text-white text-[9px] font-mono font-bold">3h</text>
+
+                    {/* Window 3: 8 Hours (Flat, dragged-out curve) */}
+                    <path
+                      d="M 215 95 Q 280 75 345 95 Z"
+                      fill="rgba(225, 29, 72, 0.15)"
+                      stroke="#E11D48"
+                      strokeWidth="1.5"
+                    />
+                    <text x="280" y="90" textAnchor="middle" fill="currentColor" className="text-slate-800 dark:text-white text-[9px] font-mono font-bold">8h Dilated</text>
+                  </svg>
+                </div>
+
+                <div className="flex items-center justify-between pt-1 border-t border-slate-100 dark:border-white/[0.06] text-xs">
+                  <span className="font-mono text-slate-500 dark:text-slate-400 italic">
+                    Compress time to eliminate drift
+                  </span>
+                  <span className="font-bold text-rose-600 dark:text-rose-400">
+                    Tight Horizons Win
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {/* Mission Pillar 1 */}
             <div className="p-6 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm space-y-3">
               <div className="w-10 h-10 rounded-xl bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] flex items-center justify-center border border-[#2E7D5B]/20">
