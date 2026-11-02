@@ -49,10 +49,10 @@ export const ResistanceBusterModal: React.FC<ResistanceBusterModalProps> = ({
       case 'anxiety':
       case 'dread':
         return {
-          archetype: 'The Avoider',
-          diagnostic: 'The amygdala perceives this task as emotionally taxing, uncomfortable, or vulnerability-inducing.',
-          starter: `Set a timer for 120 seconds, open the file for "${title}", write 1 line, then stop if you want`,
-          prescription: 'Action cures anxiety. Permission to quit after 2 minutes breaks activation resistance.'
+          archetype: 'The Avoider & Overthinker',
+          diagnostic: 'The amygdala perceives this task as emotionally taxing. Apply The 5x5 Rule: "Will this matter in 5 years? If no, do not spend more than 5 minutes upset."',
+          starter: `Apply the 5x5 Rule: Pause, ask if "${title}" will matter in 5 years, take 1 breath, write 1 line, then stop if you want (2 mins)`,
+          prescription: 'Action cures anxiety. The 5x5 Rule breaks emotional overthinking instantly.'
         };
       case 'scale':
         return {

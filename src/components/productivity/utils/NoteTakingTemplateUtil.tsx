@@ -56,6 +56,7 @@ interface ChartingData {
 
 interface FeynmanData {
   topic: string;
+  brainDump?: string;
   simpleExplanation: string;
   knowledgeGaps: string;
   analogy: string;
@@ -128,6 +129,7 @@ const DEFAULT_CHARTING: ChartingData = {
 
 const DEFAULT_FEYNMAN: FeynmanData = {
   topic: 'Asynchronous Event Loop in JavaScript',
+  brainDump: 'JS is single-threaded. It has a call stack. If an alert() triggers it freezes the UI. But setTimeout and fetch() don\'t freeze the browser, so how does concurrency actually work under the hood?',
   simpleExplanation: 'Imagine a restaurant with one busy waiter (the single thread). When a customer orders a pizza that takes 20 minutes to bake, the waiter does not freeze in place. He hands the ticket to the kitchen (Web APIs/Background) and continues serving drinks to other tables. When the oven timer dings, the kitchen puts a pickup ticket on the counter (Callback Queue). When the waiter finishes his current table (Call Stack empty), he picks up the ticket and serves the pizza.',
   knowledgeGaps: 'Initially struggled to explain microtasks vs macrotasks. Key distinction: Microtasks (Promises/queueMicrotask) always cut the queue and resolve BEFORE the next macrotask (setTimeout).',
   analogy: 'A restaurant waiter who never stops serving tables while food is baking in the background kitchen.',
@@ -916,74 +918,112 @@ export const NoteTakingTemplateUtil: React.FC = () => {
       )}
 
       
-      {/* METHOD 5: FEYNMAN TECHNIQUE (10x Accelerated Learning) */}
+      {/* METHOD 5: FEYNMAN TECHNIQUE (Elevated Path 4-Step Framework) */}
       {activeMethod === 'feynman' && (
         <div className="space-y-4">
-          <div className="p-3 rounded-xl bg-sky-500/10 border border-sky-500/20 text-xs text-sky-700 dark:text-sky-300 flex items-start gap-2.5">
-            <Sparkles size={16} className="text-sky-500 shrink-0 mt-0.5" />
-            <div>
-              <span className="font-bold block">The Feynman Technique (Natan Mohart & Richard Feynman)</span>
-              <span>1. Choose a concept &bull; 2. Explain to a 12-year-old without jargon &bull; 3. Pinpoint where you stumble &bull; 4. Simplify with a vivid analogy.</span>
+          <div className="p-4 rounded-xl bg-gradient-to-r from-sky-500/10 via-indigo-500/5 to-emerald-500/10 border border-sky-500/20 text-xs space-y-1.5">
+            <div className="flex items-center justify-between">
+              <span className="font-bold text-sky-400 flex items-center gap-1.5">
+                <Sparkles size={15} />
+                <span>The Feynman Technique • How to Learn Anything Faster</span>
+              </span>
+              <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 font-bold">
+                Richard Feynman • Elevated Path
+              </span>
             </div>
+            <p className="text-slate-300 leading-relaxed">
+              True understanding comes from being able to <strong>break down ideas into their simplest form</strong>. No jargon, no fluff. This forces deep understanding rather than simple memorization.
+            </p>
           </div>
 
-          <div className="space-y-1.5">
-            <label className="text-xs text-slate-400 block font-medium">1. Target Concept / Topic to Master</label>
+          {/* STEP 1: CHOOSE A CONCEPT & BRAIN DUMP */}
+          <div className="p-4 rounded-xl bg-[#202120] border border-[#3e423e] space-y-3">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-sky-500/10 text-sky-400 uppercase">Step 1</span>
+                <label className="text-xs text-slate-200 font-bold">Choose a Concept & Brain Dump</label>
+              </div>
+              <span className="text-[10px] text-slate-500 font-mono">Dump existing knowledge</span>
+            </div>
             <input
               type="text"
               value={currentData.feynman?.topic ?? ''}
               onChange={(e) => updateMethodData('feynman', { ...(currentData.feynman || DEFAULT_FEYNMAN), topic: e.target.value })}
-              placeholder="e.g. Asynchronous Event Loop in JavaScript"
-              className="w-full px-3.5 py-2 rounded-lg bg-[#2a2b2a] border border-[#414441] text-sm text-slate-100 focus:outline-none focus:border-slate-400"
+              placeholder="Write chosen topic at the top (e.g. Asynchronous Event Loop in JavaScript)"
+              className="w-full px-3.5 py-2 rounded-lg bg-[#2a2b2a] border border-[#414441] text-sm text-slate-100 focus:outline-none focus:border-sky-400 font-medium"
             />
+            <div>
+              <label className="text-[11px] text-slate-400 block mb-1">Quick Brain Dump (Everything you know about it already without filtering)</label>
+              <textarea
+                rows={2}
+                value={currentData.feynman?.brainDump ?? ''}
+                onChange={(e) => updateMethodData('feynman', { ...(currentData.feynman || DEFAULT_FEYNMAN), brainDump: e.target.value })}
+                placeholder="Quickly brain dump all thoughts, fragments, and associations..."
+                className="w-full p-2.5 rounded-lg bg-[#2a2b2a] border border-[#414441] text-xs text-slate-200 focus:outline-none focus:border-sky-400 font-sans"
+              />
+            </div>
           </div>
 
-          <div className="space-y-1.5">
+          {/* STEP 2: TEACH IT SIMPLY */}
+          <div className="p-4 rounded-xl bg-[#202120] border border-[#3e423e] space-y-2">
             <div className="flex items-center justify-between">
-              <label className="text-xs text-slate-400 block font-medium">2. Plain Explanation (As if teaching a 12-year-old, ZERO jargon)</label>
-              <span className="text-[10px] text-slate-500 font-mono">No buzzwords allowed</span>
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 uppercase">Step 2</span>
+                <label className="text-xs text-slate-200 font-bold">Teach It Simply (To a 10-Year-Old Child)</label>
+              </div>
+              <span className="text-[10px] text-amber-400/90 font-mono">Plain language • Spot clarity gaps</span>
             </div>
             <textarea
               rows={4}
               value={currentData.feynman?.simpleExplanation ?? ''}
               onChange={(e) => updateMethodData('feynman', { ...(currentData.feynman || DEFAULT_FEYNMAN), simpleExplanation: e.target.value })}
-              placeholder="Explain the idea using everyday words that anyone in middle school could follow..."
-              className="w-full p-3 rounded-lg bg-[#2a2b2a] border border-[#414441] text-sm text-slate-100 focus:outline-none focus:border-slate-400 leading-relaxed font-sans"
+              placeholder="Write out an explanation as if teaching it to a 10-year-old child. Use plain, simple language. Any time you struggle to make it clear, you have found a gap."
+              className="w-full p-3 rounded-lg bg-[#2a2b2a] border border-[#414441] text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-amber-400 leading-relaxed font-sans"
             />
           </div>
 
+          {/* STEP 3 & 4 GRID */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <label className="text-xs text-slate-400 block font-medium">3. Knowledge Gaps & Stumble Points</label>
+            {/* STEP 3: FIND GAPS & GO BACK TO SOURCE */}
+            <div className="p-4 rounded-xl bg-[#202120] border border-[#3e423e] space-y-2">
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-rose-500/10 text-rose-400 uppercase">Step 3</span>
+                <label className="text-xs text-slate-200 font-bold">Find Gaps & Review Source</label>
+              </div>
               <textarea
                 rows={3}
                 value={currentData.feynman?.knowledgeGaps ?? ''}
                 onChange={(e) => updateMethodData('feynman', { ...(currentData.feynman || DEFAULT_FEYNMAN), knowledgeGaps: e.target.value })}
-                placeholder="Where did you hesitate? Which definition did you have to look up again?"
-                className="w-full p-3 rounded-lg bg-[#2a2b2a] border border-[#414441] text-xs text-slate-100 focus:outline-none focus:border-slate-400 leading-relaxed font-sans"
+                placeholder="Where did you hesitate? Which concepts did you have to look up again? Go back to source material until clear."
+                className="w-full p-2.5 rounded-lg bg-[#2a2b2a] border border-[#414441] text-xs text-slate-100 focus:outline-none focus:border-rose-400 leading-relaxed font-sans"
               />
             </div>
 
-            <div className="space-y-1.5">
-              <label className="text-xs text-slate-400 block font-medium">4. Real-World Analogy & Metaphor</label>
+            {/* STEP 4: SIMPLIFY & CREATE ANALOGIES */}
+            <div className="p-4 rounded-xl bg-[#202120] border border-[#3e423e] space-y-2">
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 uppercase">Step 4</span>
+                <label className="text-xs text-slate-200 font-bold">Simplify & Create Analogies</label>
+              </div>
               <textarea
                 rows={3}
                 value={currentData.feynman?.analogy ?? ''}
                 onChange={(e) => updateMethodData('feynman', { ...(currentData.feynman || DEFAULT_FEYNMAN), analogy: e.target.value })}
                 placeholder="e.g. A busy restaurant waiter serving tables while food is baking in the kitchen..."
-                className="w-full p-3 rounded-lg bg-[#2a2b2a] border border-[#414441] text-xs text-slate-100 focus:outline-none focus:border-slate-400 leading-relaxed font-sans"
+                className="w-full p-2.5 rounded-lg bg-[#2a2b2a] border border-[#414441] text-xs text-slate-100 focus:outline-none focus:border-emerald-400 leading-relaxed font-sans"
               />
             </div>
           </div>
 
-          <div className="space-y-1.5">
-            <label className="text-xs text-slate-400 block font-medium">5. Refined Crystal-Clear Summary</label>
+          {/* FINAL REFINED SYNTHESIS */}
+          <div className="p-3.5 rounded-xl bg-[#202120] border border-[#3e423e] space-y-1.5">
+            <label className="text-xs text-slate-300 block font-bold">Refined Crystal-Clear Summary</label>
             <textarea
               rows={2}
               value={currentData.feynman?.refinedSummary ?? ''}
               onChange={(e) => updateMethodData('feynman', { ...(currentData.feynman || DEFAULT_FEYNMAN), refinedSummary: e.target.value })}
-              placeholder="One or two sentences synthesizing the breakthrough insight..."
-              className="w-full p-3 rounded-lg bg-[#2a2b2a] border border-[#414441] text-xs text-slate-100 focus:outline-none focus:border-slate-400 leading-relaxed font-sans"
+              placeholder="One or two sentences synthesizing the breakthrough insight without any fluff..."
+              className="w-full p-2.5 rounded-lg bg-[#2a2b2a] border border-[#414441] text-xs text-slate-100 focus:outline-none focus:border-emerald-400 leading-relaxed font-sans"
             />
           </div>
 

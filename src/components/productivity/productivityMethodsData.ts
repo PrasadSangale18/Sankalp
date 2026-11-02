@@ -158,6 +158,51 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
   },
 
   {
+    id: 'bruce-lee-10000-attempts',
+    name: "The 10,000 Attempts Rule (Deliberate Practice)",
+    tagline: "Don't fear failure; fear not practicing enough. Mastery comes from deliberate repetition with active feedback.",
+    origin: "Bruce Lee",
+    rule: "Mastery doesn't come from talent alone. It comes from deliberate practice: repeating a skill, receiving feedback, correcting mistakes, and improving each attempt. Every repetition teaches your brain what to keep and what to change.",
+    steps: ["Deconstruct Complex Skill into Single Mechanics", "Execute High-Repetition Deliberate Practice", "Gather Immediate Feedback on Errors", "Refine & Repeat 10,000 Times"],
+    icon: 'target',
+    targetUtilId: 'habit-tracker',
+    targetUtilName: 'Habit Tracker & Rituals',
+    badgeColor: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/30',
+    category: 'Accelerated Learning',
+    is15Mastery: true
+  },
+
+  {
+    id: 'biological-scheduling',
+    name: "Biological Scheduling (Chronobiology)",
+    tagline: "Align task difficulty with circadian energy: 10 AM Hardest Tasks, 12 PM Creative, 2 PM Admin, 4 PM Meetings.",
+    origin: "Chronobiology Science & Elevated Path",
+    rule: "Identify peak productivity hours based on natural energy cycles. Schedule your most important tasks in your high-energy periods, not when depleted.",
+    steps: ["10 AM: Hardest Tasks (Peak Willpower)", "12 PM: Creative Problem Solving", "2 PM: Administrative & Email Batching", "4 PM: Meetings & Team Collaboration"],
+    icon: 'clock',
+    targetUtilId: 'daily-planner',
+    targetUtilName: 'Daily Planner & Chronobiology',
+    badgeColor: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
+    category: 'Time Mastery',
+    is15Mastery: true
+  },
+
+  {
+    id: 'digital-detox-protocol',
+    name: "Digital Detox (Screen-Free Micro Resets)",
+    tagline: "Schedule regular screen-free periods throughout the day to return with superior mental clarity.",
+    origin: "Cognitive Ergonomics & Elevated Path",
+    rule: "Aim to step away from screens a few times per day: go for a walk, grab a coffee, or chat screen-free. It gives your nervous system time to reset and attack your next work block.",
+    steps: ["Schedule Screen-Free Breaks Every 90-120 Min", "Go For A Walk Without Devices", "Rehydrate & Rest Optical Nerves", "Re-enter Work With Restored Prefrontal Focus"],
+    icon: 'shield',
+    targetUtilId: 'focus-timer',
+    targetUtilName: 'Focus Timer & Deep Rest',
+    badgeColor: 'bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/30',
+    category: 'Stress & Energy',
+    is15Mastery: true
+  },
+
+  {
     id: 'be-selfish-daily',
     name: "Be Selfish Daily (The Attention Fortress)",
     tagline: "You don't need 8 hours of uninterrupted productivity; you need periods where nothing else gets your attention.",

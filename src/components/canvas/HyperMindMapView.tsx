@@ -594,8 +594,308 @@ export const WARREN_BUFFETT_5_RULES_MINDMAP_DATA: MindMapNodeData = {
   ]
 };
 
+export const FAMOUS_PEOPLE_7_TECHNIQUES_MINDMAP_DATA: MindMapNodeData = {
+  id: 'root-famous-people-7-techniques',
+  text: 'Master Productivity: 7 Best Techniques (Famous Founders)',
+  icon: '🚀',
+  pillar: 'mental',
+  status: 'done',
+  color: '#2E7D5B',
+  notes: '# 7 Best Productivity Techniques Shared by Famous People\n\n**Curated by:** Elevated Path\n**Featuring:** Steve Jobs, Warren Buffett, Benjamin Franklin, Bill Gates, Jeff Bezos, Bruce Lee, Richard Branson\n\n> "True productivity is not working harder, but architecting your focus around high-leverage principles that scale."',
+  children: [
+    {
+      id: 'fp-1-buffett-5-25',
+      text: '#1 Warren Buffett: The 5/25 Rule',
+      icon: '🎯',
+      pillar: 'mental',
+      color: '#10B981',
+      arrowLabel: 'Protect Attention',
+      status: 'done',
+      notes: 'Your brain has limited attention. Every goal competes for your mental resources, making progress slower. Focusing on fewer priorities reduces decision fatigue and allows deeper work on what matters most.\n\n**Apply It:**\n• List top 25 goals.\n• Circle the 5 that matter most.\n• Avoid the remaining 20 until the first 5 are complete.',
+      children: [
+        {
+          id: 'fp-1-sub-list-25',
+          text: 'List Top 25 Goals',
+          status: 'done',
+          notes: 'Externalize all ambitions across professional and personal vectors.'
+        },
+        {
+          id: 'fp-1-sub-circle-5',
+          text: 'Circle 5 Must-Wins',
+          status: 'done',
+          notes: 'Select the 5 compounding drivers that render everything else secondary.'
+        },
+        {
+          id: 'fp-1-sub-avoid-20',
+          text: 'Avoid 20 At All Costs',
+          status: 'done',
+          notes: 'Never touch items 6-25; they are seductive time-traps that dilute top performance.'
+        }
+      ]
+    },
+    {
+      id: 'fp-2-franklin-two-questions',
+      text: '#2 Benjamin Franklin: Two Questions Technique',
+      icon: '❓',
+      pillar: 'mental',
+      color: '#F59E0B',
+      arrowLabel: 'Daily Reflection',
+      status: 'done',
+      notes: 'Regular self-reflection improves self-awareness. Research shows people who review their actions learn faster because reflection helps the brain recognize mistakes, reinforce good decisions, and build better habits over time.\n\n**Ask Yourself:**\n• Morning: "What good shall I do today?"\n• Evening: "What good have I done today?"',
+      children: [
+        {
+          id: 'fp-2-sub-morning',
+          text: 'Morning: "What good shall I do today?"',
+          status: 'done',
+          notes: 'Sets proactive intentional direction before reactive firefighting starts.'
+        },
+        {
+          id: 'fp-2-sub-evening',
+          text: 'Evening: "What good have I done today?"',
+          status: 'done',
+          notes: 'Honest audit of compounding habits, errors caught, and progress locked in.'
+        }
+      ]
+    },
+    {
+      id: 'fp-3-jobs-keep-it-simple',
+      text: '#3 Steve Jobs: Keep It Simple Rule',
+      icon: '🔍',
+      pillar: 'mental',
+      color: '#3B82F6',
+      arrowLabel: 'Subtractive Design',
+      status: 'done',
+      notes: 'Complexity increases cognitive load, forcing your brain to process unnecessary information. Simplicity removes distractions, making decisions faster and execution easier. The best systems aren\'t those with the most features - they\'re the easiest to use.\n\n**Ask Yourself:**\n"What can I remove instead of adding more?"',
+      children: [
+        {
+          id: 'fp-3-sub-cognitive-load',
+          text: 'Cut Cognitive Overload',
+          status: 'done',
+          notes: 'Excessive options and intricate systems paralyze executive action.'
+        },
+        {
+          id: 'fp-3-sub-what-to-remove',
+          text: 'Ask: "What can I remove?"',
+          status: 'done',
+          notes: 'Ruthlessly strip out redundant meetings, tasks, and code dependencies.'
+        }
+      ]
+    },
+    {
+      id: 'fp-4-gates-four-buckets',
+      text: '#4 Bill Gates: The Four Buckets Rule',
+      icon: '🪣',
+      pillar: 'mental',
+      color: '#EC4899',
+      arrowLabel: 'Attention Residue Guard',
+      status: 'done',
+      notes: 'Constantly switching between unrelated tasks drains focus. Psychologists call this attention residue, part of your mind stays stuck on the previous task. Grouping similar work helps your brain stay focused longer and perform better.\n\n**Apply It:**\nDivide your day into four dedicated blocks, with each block focused on one type of work.',
+      children: [
+        {
+          id: 'fp-4-sub-residue',
+          text: 'Zero Attention Residue',
+          status: 'done',
+          notes: 'Context switches incur a 23-minute mental penalty; keep like with like.'
+        },
+        {
+          id: 'fp-4-sub-dedicated-blocks',
+          text: '4 Dedicated Daily Buckets',
+          status: 'done',
+          notes: 'Bucket 1 Deep Work, Bucket 2 Meetings, Bucket 3 Comms, Bucket 4 Strategy.'
+        }
+      ]
+    },
+    {
+      id: 'fp-5-bezos-two-pizza',
+      text: '#5 Jeff Bezos: The Two-Pizza Rule',
+      icon: '🍕',
+      pillar: 'relational',
+      color: '#EF4444',
+      arrowLabel: 'Lean Coordination',
+      status: 'done',
+      notes: 'As teams grow larger, communication becomes more complicated. More people create more conversations, slower decisions, and less accountability. Smaller teams move faster because everyone stays involved and information flows more efficiently.\n\n**Rule:**\nIf two pizzas can\'t feed the team, it\'s probably too big. (Optimal: 5-8 people)',
+      children: [
+        {
+          id: 'fp-5-sub-size',
+          text: 'Optimal 5-8 Person Units',
+          status: 'done',
+          notes: 'High cohesion, instant peer alignment, and zero bureaucratic bloat.'
+        },
+        {
+          id: 'fp-5-sub-velocity',
+          text: 'High Execution Velocity',
+          status: 'done',
+          notes: 'Decentralized autonomous cells decide and ship without consensus dragging.'
+        }
+      ]
+    },
+    {
+      id: 'fp-6-lee-10000-attempts',
+      text: '#6 Bruce Lee: The 10,000 Attempts Rule',
+      icon: '🥋',
+      pillar: 'physical',
+      color: '#8B5CF6',
+      arrowLabel: 'Deliberate Practice',
+      status: 'done',
+      notes: 'Mastery doesn\'t come from talent alone. It comes from deliberate practice repeating a skill, receiving feedback, correcting mistakes, and improving each attempt. Every repetition teaches your brain what to keep and what to change.\n\n**Remember:**\nDon\'t fear failure. Fear not practicing enough.',
+      children: [
+        {
+          id: 'fp-6-sub-reps',
+          text: 'Deliberate Repetition',
+          status: 'done',
+          notes: 'Repetition with active feedback loops shapes automatic neural mastery.'
+        },
+        {
+          id: 'fp-6-sub-fear',
+          text: 'Fear Not Practicing Enough',
+          status: 'done',
+          notes: 'Mistakes are feedback; inaction is failure.'
+        }
+      ]
+    },
+    {
+      id: 'fp-7-branson-10-min-meeting',
+      text: '#7 Richard Branson: The 10-Minute Meeting Rule',
+      icon: '⏱️',
+      pillar: 'financial',
+      color: '#065F46',
+      arrowLabel: 'Parkinson Enforcement',
+      status: 'done',
+      notes: 'Meetings often become longer simply because more time is available. This reflects Parkinson\'s Law: work expands to fill the time allotted. Short meetings force clearer thinking, quicker decisions, and better preparation.\n\n**Rule:**\n• One topic.\n• One decision.\n• 10 minutes.',
+      children: [
+        {
+          id: 'fp-7-sub-parkinson',
+          text: 'Parkinson\'s Law Defense',
+          status: 'done',
+          notes: 'Tight artificial constraints compress rambling into dense clarity.'
+        },
+        {
+          id: 'fp-7-sub-one-topic-one-decision',
+          text: '1 Topic • 1 Decision • 10 Mins',
+          status: 'done',
+          notes: 'Enter with clear context; leave with committed ownership.'
+        }
+      ]
+    }
+  ]
+};
+
+export const TOP_PERFORMERS_10_FRAMEWORKS_MINDMAP_DATA: MindMapNodeData = {
+  id: 'root-top-performers-10-frameworks',
+  text: '10 Frameworks Used for Time Management (Top Performers)',
+  icon: '⏳',
+  pillar: 'mental',
+  status: 'done',
+  color: '#2E7D5B',
+  notes: '# 10 Frameworks Used for Time Management (by Top Performers)\n\n**Curated by:** Elevated Path\n**Cover:** Steve Jobs\n\n> "Time management is not about filling every second with frantic action. It is about protecting your cognitive prime, setting boundary horizons, and eliminating friction."',
+  children: [
+    {
+      id: 'tm-1-eisenhower',
+      text: '#1 The Eisenhower Matrix',
+      icon: '🔲',
+      pillar: 'mental',
+      color: '#EF4444',
+      status: 'done',
+      notes: 'Categorize tasks into four boxes: Do It Now (Urgent + Important), Schedule It (Important, Not Urgent), Delegate It (Urgent, Not Important), Eliminate It (Not Urgent, Not Important).'
+    },
+    {
+      id: 'tm-2-batching',
+      text: '#2 Task Batching',
+      icon: '📦',
+      pillar: 'mental',
+      color: '#3B82F6',
+      status: 'done',
+      notes: 'Work expands to fill time given. Set tight deadlines. Group into: Batch One (Admin), Batch Two (Sales Calls), Batch Three (Face-to-Face Meetings), Batch Four (Product Development).'
+    },
+    {
+      id: 'tm-3-seinfeld',
+      text: '#3 The Seinfeld Strategy',
+      icon: '🗓️',
+      pillar: 'habit',
+      color: '#10B981',
+      status: 'done',
+      notes: 'Manage time by turning goals into daily measurable habits. Keep up the daily streak for as long as you can and never take 2 days off. One day is okay, two days are not.'
+    },
+    {
+      id: 'tm-4-pomodoro',
+      text: '#4 The Pomodoro Technique',
+      icon: '🍅',
+      pillar: 'mental',
+      color: '#F59E0B',
+      status: 'done',
+      notes: 'Work in 25-minute sprints, then take a 5-minute rest without screens. Pair this with task batching to power through your to-do list with uninterrupted cadence.'
+    },
+    {
+      id: 'tm-5-333-method',
+      text: '#5 The 3/3/3 Method',
+      icon: '🎯',
+      pillar: 'mental',
+      color: '#8B5CF6',
+      status: 'done',
+      notes: 'Oliver Burkeman (Four Thousand Weeks): Spend 3 hours on your most important thing, complete 3 shorter tasks you\'ve been avoiding, and work on 3 maintenance activities to keep life in order.'
+    },
+    {
+      id: 'tm-6-2-minute-rule',
+      text: '#6 The 2-Minute Rule',
+      icon: '⚡',
+      pillar: 'mental',
+      color: '#EC4899',
+      status: 'done',
+      notes: 'If a task can be completed in 2 minutes, do it now. Beating procrastination doesn\'t come from big wins; it comes from small regular wins that build momentum and clear mental clutter.'
+    },
+    {
+      id: 'tm-7-biological-scheduling',
+      text: '#7 Biological Scheduling',
+      icon: '⏰',
+      pillar: 'physical',
+      color: '#065F46',
+      status: 'done',
+      notes: 'Identify peak productivity hours based on your natural energy cycles: 10 AM Hardest Tasks (Peak Focus), 12 PM Creative Tasks, 2 PM Admin Tasks, 4 PM Meetings.'
+    },
+    {
+      id: 'tm-8-digital-detox',
+      text: '#8 Digital Detox',
+      icon: '🧘',
+      pillar: 'spiritual',
+      color: '#14B8A6',
+      status: 'done',
+      notes: 'Schedule regular periods of time away from digital devices a few times per day (walk, coffee, chat without screens) to restore superior mental clarity before attacking the next work block.'
+    },
+    {
+      id: 'tm-9-time-blocking',
+      text: '#9 Time Blocking',
+      icon: '🧱',
+      pillar: 'mental',
+      color: '#6366F1',
+      status: 'done',
+      notes: 'Set aside certain chunks of time on your calendar to focus on a specific task or activity, and commit to it (e.g. 9 AM–11 AM first draft). Protect boundaries.'
+    },
+    {
+      id: 'tm-10-888-rule',
+      text: '#10 The 8/8/8 Rule',
+      icon: '🧭',
+      pillar: 'mental',
+      color: '#D97706',
+      status: 'done',
+      notes: 'When choosing tasks to spend time on, ask yourself how you will feel in: 8 Minutes, 8 Months, and 8 Years. This long-horizon razor filters trivial fires from true compounding investments.'
+    }
+  ]
+};
+
 // Preset Templates
 const TEMPLATES: Record<string, { name: string; description: string; data: MindMapNodeData }> = {
+  'famous-people-7-techniques': {
+    name: 'Master Productivity: 7 Best Techniques (Famous Founders)',
+    description: 'Steve Jobs, Warren Buffett, Benjamin Franklin, Bill Gates, Jeff Bezos, Bruce Lee & Richard Branson',
+    data: FAMOUS_PEOPLE_7_TECHNIQUES_MINDMAP_DATA
+  },
+
+  'top-performers-10-frameworks': {
+    name: '10 Frameworks Used for Time Management (Top Performers)',
+    description: 'Eisenhower, Batching, Seinfeld, Pomodoro, 3/3/3, 2-Minute Rule, Biological Scheduling & 8/8/8 Rule',
+    data: TOP_PERFORMERS_10_FRAMEWORKS_MINDMAP_DATA
+  },
+
   'warren-buffett-5-rules': {
     name: 'Warren Buffett: 5 Golden Rules for Effective Productivity',
     description: 'The 5/25 Rule, Keep It Small, Be Different, Never Suck Your Thumb, and Know When to Quit',
