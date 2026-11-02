@@ -31,6 +31,8 @@ import { useStore } from '../store';
 import { ProcrastinationLabModal } from './canvas/ProcrastinationLabModal';
 import { AIReasoningLabModal } from './canvas/AIReasoningLabModal';
 import { SystemsThinkingLabModal } from './canvas/SystemsThinkingLabModal';
+import { ProductivityUtilsView, UTILITIES_REGISTRY } from './productivity/ProductivityUtilsView';
+import type { UtilityId } from './productivity/productivityMethodsData';
 
 export interface ResearchArticle {
   id: string;
@@ -881,8 +883,19 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
   const items = useStore(state => state.items);
   const addItem = useStore(state => state.addItem);
 
-  // Active architecture tab: 'overview' | 'task-roadmap' | 'systems-thinking' | 'procrastination-lab' | 'reasoning-lab' | 'problems' | 'articles' | 'layers' | 'data-flow' | 'telemetry'
-  const [activeTab, setActiveTab] = useState<'overview' | 'task-roadmap' | 'systems-thinking' | 'procrastination-lab' | 'reasoning-lab' | 'problems' | 'articles' | 'layers' | 'data-flow' | 'telemetry'>('task-roadmap');
+  // Active architecture tab: 'overview' | 'task-roadmap' | 'productivity-hub' | 'systems-thinking' | 'procrastination-lab' | 'reasoning-lab' | 'problems' | 'articles' | 'layers' | 'data-flow' | 'telemetry'
+  const [activeTab, setActiveTab] = useState<'overview' | 'task-roadmap' | 'productivity-hub' | 'systems-thinking' | 'procrastination-lab' | 'reasoning-lab' | 'problems' | 'articles' | 'layers' | 'data-flow' | 'telemetry'>('task-roadmap');
+
+  const [hubTargetUtilId, setHubTargetUtilId] = useState<UtilityId | null>(null);
+
+  const normalizeToolId = (id?: string): UtilityId | null => {
+    if (!id) return null;
+    if (id === 'simple-todo') return 'todo-list';
+    if (id === 'decision-duel') return 'eisenhower-matrix';
+    if (id === 'task-estimator') return 'deadline-buffer-planner';
+    if (UTILITIES_REGISTRY.some(u => u.id === id)) return id as UtilityId;
+    return null;
+  };
 
   const [showSystemsThinkingLab, setShowSystemsThinkingLab] = useState(false);
   const [showProcrastinationLab, setShowProcrastinationLab] = useState(false);
@@ -1038,12 +1051,10 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
   }, [roadmapQuery]);
 
   const handleLaunchTool = (toolId?: string) => {
-    if (typeof window !== 'undefined' && toolId) {
-      window.location.hash = `#${toolId}`;
-    }
-    if (onNavigateSection) {
-      onNavigateSection('utils');
-    }
+    const normalized = normalizeToolId(toolId);
+    setHubTargetUtilId(normalized || 'todo-list');
+    setActiveTab('productivity-hub');
+    showToast(`Launching ${normalized || toolId || 'tool'} inside Productivity Hub`);
   };
 
   const filteredArticles = useMemo(() => {
@@ -1288,16 +1299,20 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
               <span>Systems Thinking Lab</span>
             </button>
 
-            {onNavigateSection && (
-              <button
-                type="button"
-                onClick={() => onNavigateSection('utils')}
-                className="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-[#090d16] hover:bg-slate-200 dark:hover:bg-[#2a2b2a] text-slate-700 dark:text-slate-300 font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer border border-slate-200 dark:border-white/[0.08]"
-              >
-                <Layers size={14} className="text-[#2E7D5B] dark:text-[#72C68B]" />
-                <span>Open Productivity Hub</span>
-              </button>
-            )}
+            {/* Integrated Productivity Hub Action */}
+            <button
+              type="button"
+              onClick={() => {
+                setHubTargetUtilId(null);
+                setActiveTab('productivity-hub');
+                showToast("Opening Integrated Productivity Hub (18 Tools)");
+              }}
+              className="px-3.5 py-2.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-[#2E7D5B] dark:text-[#72C68B] font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer border border-[#2E7D5B]/25 shadow-xs"
+              title="Launch Integrated Productivity Hub (18 Tools)"
+            >
+              <Layers size={14} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+              <span>Productivity Hub (18 Tools)</span>
+            </button>
           </div>
         </div>
 
@@ -1341,6 +1356,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
         {[
           { id: 'overview', label: 'Overview & Mission', icon: Fingerprint },
           { id: 'task-roadmap', label: 'Task Organization Roadmap', icon: Target },
+          { id: 'productivity-hub', label: 'Productivity Hub (18 Tools)', icon: Layers },
           { id: 'systems-thinking', label: 'Systems Thinking (10 Laws)', icon: Workflow },
           { id: 'procrastination-lab', label: 'Anti-Procrastination Engine', icon: Flame },
           { id: 'reasoning-lab', label: 'AI Cognitive Reasoning', icon: Brain },
@@ -1436,6 +1452,18 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 >
                   <Target size={13} />
                   <span>Task Execution Roadmap (e.g. &ldquo;Write an assignment&rdquo;)</span>
+                  <ChevronRight size={13} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setHubTargetUtilId(null);
+                    setActiveTab('productivity-hub');
+                  }}
+                  className="px-3.5 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/30 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                >
+                  <Layers size={13} />
+                  <span>Productivity Hub (18 Tools)</span>
                   <ChevronRight size={13} />
                 </button>
                 <button
@@ -1954,6 +1982,66 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* =========================================================================
+          TAB: INTEGRATED PRODUCTIVITY HUB (18 OFFLINE-FIRST TOOLS)
+         ========================================================================= */}
+      {activeTab === 'productivity-hub' && (
+        <div className="space-y-6 animate-in fade-in">
+          {/* Architecture Bridge Banner */}
+          <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-2xl">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20 text-[10px] font-mono font-bold uppercase tracking-wider">
+                  Operational Core • Layer 1 &amp; 2 Execution
+                </span>
+                <span className="text-xs text-slate-400 font-mono hidden sm:inline-block">18 Offline Tools • 6 Cognitive Tiers</span>
+              </div>
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
+                <Layers className="text-[#2E7D5B] dark:text-[#72C68B]" size={26} />
+                <span>Integrated Productivity Hub</span>
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                Direct execution surface embedded inside System Architecture. All 18 tools run zero-latency, local-first in your browser IndexedDB with zero cloud telemetry, complete data privacy, and immediate state persistence.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  setHubTargetUtilId(null);
+                  showToast("Showing all 18 tools catalog");
+                }}
+                className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-[#202922] dark:hover:bg-[#29362c] text-slate-700 dark:text-slate-300 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer border border-slate-200 dark:border-white/[0.08]"
+              >
+                <Grid size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+                <span>All 18 Tools</span>
+              </button>
+
+              {onNavigateSection && (
+                <button
+                  type="button"
+                  onClick={() => onNavigateSection('utils')}
+                  className="px-3.5 py-2 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                  title="Open Productivity Hub in Dedicated Fullscreen Workspace"
+                >
+                  <ArrowRight size={13} />
+                  <span>Open Fullscreen Workspace</span>
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Embedded Productivity Hub View */}
+          <div className="rounded-3xl">
+            <ProductivityUtilsView 
+              initialActiveUtil={hubTargetUtilId}
+              onNavigateBack={() => setHubTargetUtilId(null)}
+            />
           </div>
         </div>
       )}
