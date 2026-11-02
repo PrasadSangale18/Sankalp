@@ -1,12 +1,36 @@
 import { PILLARS } from '../theme/tokens';
 import type { Item } from '../types';
-import { extractWikiLinks, findItemByTitle } from './wikiLinks';
+
+/**
+ * Filter out synthetic Mind Map / Star Map container nodes
+ * (e.g. 'Notion Workspace', 'RELATIONAL Hub', 'SPIRITUAL Hub', etc.)
+ * so the Force Graph maintains its pure, clean 5-Pillar topology.
+ */
+function isSyntheticContainer(item: Item): boolean {
+  const t = (item.title || '').trim();
+  if (t === 'Notion Workspace' || t === 'root-notion-star') return true;
+  if (/^(RELATIONAL|SPIRITUAL|MENTAL|PHYSICAL|FINANCIAL)\s+Hub$/i.test(t)) return true;
+  if (item.tags?.includes('mindmap') && [
+    'Knowledge Base', 'Personal Organization', 'Professional Use',
+    'Collaborative Work', 'Creative Writing', 'Academic Purpose',
+    'SKILLS', 'SOCIAL', 'LIFESTYLE & BODY', 'WORLD'
+  ].includes(t)) {
+    return true;
+  }
+  return false;
+}
 
 export function generateMindMapData(items: Item[], showPrivate: boolean) {
   const nodes: any[] = [];
   const links: any[] = [];
 
-  const validItems = items.filter(i => !i.deletedAt && !i.isArchived && (showPrivate || !i.isPrivate));
+  // Filter out deleted, archived, private (if hidden), and synthetic container hubs
+  const validItems = items.filter(i => 
+    !i.deletedAt && 
+    !i.isArchived && 
+    (showPrivate || !i.isPrivate) &&
+    !isSyntheticContainer(i)
+  );
   const validById = new Map<string, Item>(validItems.map(i => [i.id, i]));
   const pillarIdSet = new Set<string>(PILLARS.map(p => p.id));
 
@@ -53,7 +77,7 @@ export function generateMindMapData(items: Item[], showPrivate: boolean) {
       group: isKnownPillar ? item.pillar : 'inbox'
     });
     
-    // Real hierarchy: Task/Note -> Project -> Goal -> Pillar -> ROOT
+    // Strict Tree Hierarchy: Each node has strictly ONE canonical link (never link twice)
     if (item.projectId && validById.has(item.projectId)) {
       links.push({ source: item.projectId, target: item.id, type: 'hierarchy' });
     } else if (item.goalId && validById.has(item.goalId)) {
@@ -63,20 +87,6 @@ export function generateMindMapData(items: Item[], showPrivate: boolean) {
     } else {
       links.push({ source: 'ROOT', target: item.id, type: 'hierarchy' });
     }
-
-    const wLinks = extractWikiLinks(item.body || '');
-    wLinks.forEach(targetTitle => {
-      const targetItem = findItemByTitle(validItems, targetTitle);
-      if (targetItem && targetItem.id !== item.id) {
-        const alreadyLinked = links.some(
-          l => (l.source === item.id && l.target === targetItem.id) ||
-               (l.source === targetItem.id && l.target === item.id)
-        );
-        if (!alreadyLinked) {
-          links.push({ source: item.id, target: targetItem.id, type: 'reference' });
-        }
-      }
-    });
   });
 
   // Strict link safety: Guarantee both source and target exist in nodes to prevent D3 crashes

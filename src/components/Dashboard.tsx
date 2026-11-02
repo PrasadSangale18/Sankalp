@@ -26,7 +26,19 @@ import {
   Play,
   CheckCircle2,
   ChevronRight,
-  X
+  X,
+  Timer,
+  Grid3X3,
+  Zap,
+  ListOrdered,
+  Clock,
+  Calendar,
+  Compass,
+  Sliders,
+  Boxes,
+  Workflow,
+  Hourglass,
+  Brain
 } from 'lucide-react';
 import { HUB_TOOL_COUNT, PRODUCTIVITY_METHODS, type UtilityId } from './productivity/productivityMethodsData';
 import { DimensionFilter } from './DimensionFilter';
@@ -64,6 +76,29 @@ export const Dashboard: React.FC<DashboardProps> = ({
   const [resistanceTask, setResistanceTask] = useState<Item | null>(null);
   const [showResistanceBuster, setShowResistanceBuster] = useState(false);
   const [showPlaybook, setShowPlaybook] = useState(false);
+  const [playbookTab, setPlaybookTab] = useState<'15-mastery' | 'all'>('15-mastery');
+
+  const renderMethodIcon = (iconName: string) => {
+    switch (iconName) {
+      case 'timer': return <Timer size={15} className="text-rose-500" />;
+      case 'grid': return <Grid3X3 size={15} className="text-emerald-500" />;
+      case 'target': return <Target size={15} className="text-amber-500" />;
+      case 'zap': return <Zap size={15} className="text-amber-400" />;
+      case 'list': return <ListOrdered size={15} className="text-indigo-500" />;
+      case 'clock': return <Clock size={15} className="text-sky-500" />;
+      case 'calendar': return <Calendar size={15} className="text-cyan-500" />;
+      case 'check': return <CheckCircle2 size={15} className="text-emerald-500" />;
+      case 'compass': return <Compass size={15} className="text-teal-500" />;
+      case 'sliders': return <Sliders size={15} className="text-purple-500" />;
+      case 'boxes': return <Boxes size={15} className="text-blue-500" />;
+      case 'flame': return <Flame size={15} className="text-emerald-500" />;
+      case 'workflow': return <Workflow size={15} className="text-indigo-500" />;
+      case 'trending': return <TrendingUp size={15} className="text-amber-500" />;
+      case 'hourglass': return <Hourglass size={15} className="text-purple-500" />;
+      case 'brain': return <Brain size={15} className="text-cyan-500" />;
+      default: return <Sparkles size={15} className="text-[#2E7D5B]" />;
+    }
+  };
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
@@ -401,54 +436,85 @@ export const Dashboard: React.FC<DashboardProps> = ({
         </React.Suspense>
       )}
 
-      {/* PRODUCTIVITY METHODS & RULES PLAYBOOK MODAL */}
+      {/* PRODUCTIVITY METHODS & RULES PLAYBOOK MODAL (Interactive 15 Methods & Frameworks) */}
       {showPlaybook && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
           <div className="w-full max-w-4xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] rounded-3xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150 max-h-[90vh] flex flex-col my-auto">
             {/* Header */}
-            <div className="p-5 sm:p-6 border-b border-slate-200 dark:border-[#303B30] flex items-center justify-between gap-4 shrink-0 bg-slate-50/50 dark:bg-[#101510]/50">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-[#2E7D5B]/10 border border-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] flex items-center justify-center shrink-0">
-                  <BookOpen size={20} />
+            <div className="p-5 sm:p-6 border-b border-slate-200 dark:border-[#303B30] flex flex-col gap-4 shrink-0 bg-slate-50/50 dark:bg-[#101510]/50">
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-2xl bg-[#2E7D5B]/10 border border-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] flex items-center justify-center shrink-0">
+                    <BookOpen size={20} />
+                  </div>
+                  <div>
+                    <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                      <span>15 Methods to Master Your Time</span>
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20">
+                        {playbookTab === "15-mastery" ? "15 Core Methods" : `${PRODUCTIVITY_METHODS.length} Frameworks`}
+                      </span>
+                    </h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                      Curated from cognitive psychology, time-boxing science, and high-performance workflow systems.
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <span>Productivity Methods & Rules Playbook</span>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20">
-                      {PRODUCTIVITY_METHODS.length} Science-Backed Frameworks
-                    </span>
-                  </h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                    Grounded in cognitive science, management research, and decision theory. Pick any method to launch its paired utility.
-                  </p>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowPlaybook(false)}
+                  className="text-slate-400 hover:text-slate-600 dark:hover:text-white p-2 rounded-xl bg-slate-100 dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] cursor-pointer transition-colors shrink-0"
+                >
+                  <X size={16} />
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setShowPlaybook(false)}
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-white p-2 rounded-xl bg-slate-100 dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] cursor-pointer transition-colors shrink-0"
-              >
-                <X size={16} />
-              </button>
+
+              {/* View Filter Switcher: 15 Core Methods vs All Frameworks */}
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setPlaybookTab("15-mastery")}
+                  className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                    playbookTab === "15-mastery"
+                      ? "bg-[#2E7D5B] text-white shadow-xs"
+                      : "bg-white dark:bg-[#202A21] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-[#303B30] hover:border-[#2E7D5B]"
+                  }`}
+                >
+                  ⭐ 15 Methods to Master Time (15)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPlaybookTab("all")}
+                  className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                    playbookTab === "all"
+                      ? "bg-[#2E7D5B] text-white shadow-xs"
+                      : "bg-white dark:bg-[#202A21] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-[#303B30] hover:border-[#2E7D5B]"
+                  }`}
+                >
+                  All Cognitive Frameworks ({PRODUCTIVITY_METHODS.length})
+                </button>
+              </div>
             </div>
 
             {/* Playbook Cards Grid */}
             <div className="p-4 sm:p-6 overflow-y-auto space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {PRODUCTIVITY_METHODS.map((method, index) => (
+                {PRODUCTIVITY_METHODS.filter(m => playbookTab === "all" || m.is15Mastery).map((method, index) => (
                   <div
                     key={method.id}
                     className="p-4 rounded-2xl bg-slate-50 dark:bg-[#202A21] border border-slate-200/80 dark:border-[#303B30] hover:border-[#2E7D5B]/60 transition-all flex flex-col justify-between group"
                   >
-                    <div className="space-y-2">
+                    <div className="space-y-2.5">
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <span className="w-5 h-5 rounded-full bg-slate-200 dark:bg-[#181F19] text-slate-600 dark:text-[#A5B0A3] text-[10px] font-mono font-bold flex items-center justify-center shrink-0">
-                            {index + 1}
-                          </span>
-                          <h4 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-[#2E7D5B] dark:group-hover:text-[#72C68B] transition-colors">
-                            {method.name}
-                          </h4>
+                          <div className="w-7 h-7 rounded-lg bg-white dark:bg-[#181F19] border border-slate-200/70 dark:border-[#303B30] flex items-center justify-center shrink-0 shadow-2xs">
+                            {renderMethodIcon(method.icon)}
+                          </div>
+                          <div>
+                            <span className="text-[10px] font-mono text-slate-400 block -mb-0.5">#{index + 1}</span>
+                            <h4 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-[#2E7D5B] dark:group-hover:text-[#72C68B] transition-colors leading-tight">
+                              {method.name}
+                            </h4>
+                          </div>
                         </div>
                         <span className={`px-2 py-0.5 rounded text-[10px] font-bold font-mono border ${method.badgeColor} shrink-0`}>
                           {method.targetUtilName}
@@ -458,6 +524,21 @@ export const Dashboard: React.FC<DashboardProps> = ({
                       <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
                         {method.tagline}
                       </p>
+
+                      {/* Infographic Actionable Steps / Micro-Bullets */}
+                      {method.steps && method.steps.length > 0 && (
+                        <div className="grid grid-cols-2 gap-1.5 pt-0.5">
+                          {method.steps.map((step, sIdx) => (
+                            <div 
+                              key={sIdx}
+                              className="px-2 py-1 rounded-lg bg-white/80 dark:bg-[#181F19]/80 border border-slate-200/60 dark:border-[#303B30] text-[10.5px] font-medium text-slate-700 dark:text-slate-300 flex items-center gap-1.5"
+                            >
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#2E7D5B] dark:bg-[#72C68B] shrink-0" />
+                              <span className="truncate">{step}</span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
 
                       <div className="p-2.5 rounded-xl bg-white dark:bg-[#181F19] border border-slate-200/60 dark:border-[#303B30] space-y-1">
                         <div className="flex items-center gap-1.5 text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
@@ -480,7 +561,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                           setShowPlaybook(false);
                           if (onNavigateToUtils) {
                             onNavigateToUtils(method.targetUtilId);
-                          } else if (typeof window !== 'undefined') {
+                          } else if (typeof window !== "undefined") {
                             window.location.href = `/productivity?util=${method.targetUtilId}`;
                           }
                         }}
@@ -497,7 +578,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
             {/* Footer */}
             <div className="p-4 border-t border-slate-200 dark:border-[#414441] bg-slate-50/50 dark:bg-[#0a0a0a]/50 flex items-center justify-between text-xs text-slate-400">
-              <span className="font-mono">{PRODUCTIVITY_METHODS.length} Science-Backed Rules • Integrated with 15 Offline Utilities</span>
+              <span className="font-mono">
+                {playbookTab === "15-mastery" ? "15 Time Mastery Methods" : `${PRODUCTIVITY_METHODS.length} Science-Backed Frameworks`} • Integrated with 18 Offline Utilities
+              </span>
               <button
                 type="button"
                 onClick={() => setShowPlaybook(false)}
@@ -509,6 +592,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
           </div>
         </div>
       )}
-    </DndContext>
+
+      </DndContext>
   );
 };

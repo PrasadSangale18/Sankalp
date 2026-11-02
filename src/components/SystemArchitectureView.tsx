@@ -30,6 +30,7 @@ import {
 import { useStore } from '../store';
 import { ProcrastinationLabModal } from './canvas/ProcrastinationLabModal';
 import { AIReasoningLabModal } from './canvas/AIReasoningLabModal';
+import { SystemsThinkingLabModal } from './canvas/SystemsThinkingLabModal';
 
 export interface ResearchArticle {
   id: string;
@@ -880,9 +881,10 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
   const items = useStore(state => state.items);
   const addItem = useStore(state => state.addItem);
 
-  // Active architecture tab: 'overview' | 'task-roadmap' | 'procrastination-lab' | 'reasoning-lab' | 'problems' | 'articles' | 'layers' | 'data-flow' | 'telemetry'
-  const [activeTab, setActiveTab] = useState<'overview' | 'task-roadmap' | 'procrastination-lab' | 'reasoning-lab' | 'problems' | 'articles' | 'layers' | 'data-flow' | 'telemetry'>('task-roadmap');
+  // Active architecture tab: 'overview' | 'task-roadmap' | 'systems-thinking' | 'procrastination-lab' | 'reasoning-lab' | 'problems' | 'articles' | 'layers' | 'data-flow' | 'telemetry'
+  const [activeTab, setActiveTab] = useState<'overview' | 'task-roadmap' | 'systems-thinking' | 'procrastination-lab' | 'reasoning-lab' | 'problems' | 'articles' | 'layers' | 'data-flow' | 'telemetry'>('task-roadmap');
 
+  const [showSystemsThinkingLab, setShowSystemsThinkingLab] = useState(false);
   const [showProcrastinationLab, setShowProcrastinationLab] = useState(false);
   const [showReasoningLab, setShowReasoningLab] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -1275,6 +1277,17 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
               <span>AI Reasoning Lab</span>
             </button>
 
+            {/* Systems Thinking Architecture Lab Action */}
+            <button
+              type="button"
+              onClick={() => setShowSystemsThinkingLab(true)}
+              className="px-3.5 py-2.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer border border-cyan-500/25 shadow-xs"
+              title="Launch Systems Thinking Architecture Lab (10 Principles)"
+            >
+              <Workflow size={14} className="text-cyan-500" />
+              <span>Systems Thinking Lab</span>
+            </button>
+
             {onNavigateSection && (
               <button
                 type="button"
@@ -1328,6 +1341,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
         {[
           { id: 'overview', label: 'Overview & Mission', icon: Fingerprint },
           { id: 'task-roadmap', label: 'Task Organization Roadmap', icon: Target },
+          { id: 'systems-thinking', label: 'Systems Thinking (10 Laws)', icon: Workflow },
           { id: 'procrastination-lab', label: 'Anti-Procrastination Engine', icon: Flame },
           { id: 'reasoning-lab', label: 'AI Cognitive Reasoning', icon: Brain },
           { id: 'problems', label: 'Problems Solved (5)', icon: AlertTriangle },
@@ -1940,6 +1954,86 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* =========================================================================
+          TAB: SYSTEMS THINKING ARCHITECTURE (10 LAWS)
+         ========================================================================= */}
+      {activeTab === 'systems-thinking' && (
+        <div className="space-y-6 animate-in fade-in">
+          {/* Hero Banner */}
+          <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-2xl">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20 text-[10px] font-mono font-bold uppercase tracking-wider">
+                  System Dynamics & Flow Architecture
+                </span>
+                <span className="text-slate-400 text-xs font-mono">Pillars: All 5 Universal Life Dimensions</span>
+              </div>
+              <h2 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2.5">
+                <Workflow className="w-6 h-6 text-cyan-500" />
+                Systems Thinking: See the Whole. Solve the Real.
+              </h2>
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                Systems Thinking is the ability to look at the <strong className="text-cyan-600 dark:text-cyan-400">BIG PICTURE</strong>, understand how parts connect, and solve problems at the root not just the surface.
+                <em className="block mt-1 text-slate-500 dark:text-slate-400">"Don't just fix the problem. IMPROVE THE SYSTEM."</em>
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row md:flex-col gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setShowSystemsThinkingLab(true)}
+                className="px-5 py-3 rounded-2xl bg-gradient-to-r from-cyan-600 to-teal-600 hover:opacity-90 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-cyan-500/25 active:scale-95"
+              >
+                <Workflow size={15} />
+                <span>Launch Interactive Systems Lab</span>
+              </button>
+              {onNavigateSection && (
+                <button
+                  type="button"
+                  onClick={() => onNavigateSection('mindmap')}
+                  className="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                >
+                  <Compass size={14} className="text-cyan-500" />
+                  <span>Open Systems Mind Map</span>
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* 10 Core Ideas Quick Visual Atlas */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+            {[
+              { id: '1', title: '1. Hidden Causes', sub: 'The Iceberg Model: Events vs Patterns vs Structures vs Mental Models' },
+              { id: '2', title: '2. Chain Reactions', sub: 'Second-Order Thinking: Cross-pillar ripple consequences' },
+              { id: '3', title: '3. Bottlenecks', sub: "Theory of Constraints: Goldratt's Rule for system throughput" },
+              { id: '4', title: '4. Feedback Loops', sub: '(+) Compounding growth spirals vs (-) Balancing equilibrium' },
+              { id: '5', title: '5. Optimization', sub: 'The Fulcrum & Lever: Maximum outcome per unit of energy' },
+              { id: '6', title: '6. Logic', sub: 'Cause & Effect dependencies and 5-Whys root cause analysis' },
+              { id: '7', title: '7. Flow Management', sub: "Little's Law: Limit active WIP to accelerate delivery velocity" },
+              { id: '8', title: '8. Bottleneck Detection', sub: 'Identify the single narrowest choke point before expanding work' },
+              { id: '9', title: '9. Scalability', sub: 'Modularity & Antifragile habits that strengthen under pressure' },
+              { id: '10', title: '10. Resource Planning', sub: '4D Allocation: Time (Chronos), Energy, Capital & Focus' }
+            ].map(item => (
+              <div 
+                key={item.id} 
+                onClick={() => setShowSystemsThinkingLab(true)}
+                className="p-4 rounded-2xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] hover:border-cyan-500/50 transition-all cursor-pointer shadow-2xs group flex flex-col justify-between"
+              >
+                <div>
+                  <span className="text-[10px] font-mono font-bold text-cyan-600 dark:text-cyan-400">PRINCIPLE {item.id}</span>
+                  <h4 className="text-xs font-bold text-slate-900 dark:text-white mt-1 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">{item.title}</h4>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">{item.sub}</p>
+                </div>
+                <div className="pt-2 mt-2 border-t border-slate-100 dark:border-white/[0.04] text-[10px] text-cyan-600 dark:text-cyan-400 font-bold flex items-center gap-1">
+                  <span>Explore principle</span>
+                  <ArrowRight size={10} />
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       )}
@@ -2709,7 +2803,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             setShowProcrastinationLab(false);
             onNavigateSection?.('mindmap');
           }}
-          onSaveToNotes={async (title, noteContent) => {
+          onSaveToNotes={async (title: string, noteContent: string) => {
             await addItem({
               title,
               body: noteContent,
@@ -2736,13 +2830,35 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             setShowReasoningLab(false);
             onNavigateSection?.('mindmap');
           }}
-          onSaveToNotes={async (title, noteContent) => {
+          onSaveToNotes={async (title: string, noteContent: string) => {
             await addItem({
               title,
               body: noteContent,
               type: 'note',
               pillar: 'mental',
               tags: ['ai-reasoning', 'inference-engine', 'system-architecture']
+            });
+            showToast("Saved " + title + " to your Notes! 📝");
+          }}
+        />
+      )}
+
+      {/* Systems Thinking Lab Modal */}
+      {showSystemsThinkingLab && (
+        <SystemsThinkingLabModal
+          isOpen={showSystemsThinkingLab}
+          onClose={() => setShowSystemsThinkingLab(false)}
+          onLoadAsMindMap={() => {
+            setShowSystemsThinkingLab(false);
+            onNavigateSection?.('mindmap');
+          }}
+          onSaveToNotes={async (title: string, noteContent: string) => {
+            await addItem({
+              title,
+              body: noteContent,
+              type: 'note',
+              pillar: 'mental',
+              tags: ['systems-thinking', 'iceberg-model', 'system-architecture', 'feedback-loops']
             });
             showToast("Saved " + title + " to your Notes! 📝");
           }}

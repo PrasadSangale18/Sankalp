@@ -26,7 +26,8 @@ import {
   Search,
   ArrowLeft,
   Brain,
-  Flame
+  Flame,
+  Workflow
 } from 'lucide-react';
 import { useStore } from '../../store';
 import { PILLARS, type PillarId } from '../../theme/tokens';
@@ -1250,7 +1251,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
   // Method 3: ThoughtFlow Recursive Push to Second Brain DB
   const handlePushToDatabaseRecursive = useCallback((targetNode: MindMapNodeData) => {
     const pushNodeAndChildren = (n: MindMapNodeData, parentTitle?: string) => {
-      const bodyWithHierarchy = `${n.notes || ''}${parentTitle ? `\n\n*Parent Branch: [[${parentTitle}]]*` : ''}`;
+      const bodyWithHierarchy = `${n.notes || ''}${parentTitle ? `\n\n*Parent Branch: ${parentTitle}*` : ''}`;
       
       if (n.noteId) {
         updateItem(n.noteId, {
@@ -3005,6 +3006,30 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
           onStartFocus={(taskTitle) => {
             setShowProcrastinationLab(false);
             showToast(`Focus initiated on "${taskTitle}"! 🚀`);
+          }}
+        />
+      )}
+
+      {/* Systems Thinking Lab Modal (See the Whole. Solve the Real.) */}
+      {showSystemsThinkingLab && (
+        <SystemsThinkingLabModal
+          isOpen={showSystemsThinkingLab}
+          onClose={() => setShowSystemsThinkingLab(false)}
+          onLoadAsMindMap={(data) => {
+            setRootData(data);
+            setSelectedNodeId(data.id);
+            setShowSystemsThinkingLab(false);
+            showToast('Loaded Systems Thinking Architecture into Mind Map! 🌐');
+          }}
+          onSaveToNotes={async (title, content) => {
+            await addItem({
+              title,
+              body: content,
+              type: 'note',
+              pillar: 'mental',
+              tags: ['systems-thinking', 'mental-models', 'iceberg-model', 'flow-management']
+            });
+            showToast(`Saved "${title}" into your AISANKALP Notes! 📝`);
           }}
         />
       )}

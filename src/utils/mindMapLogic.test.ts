@@ -79,4 +79,37 @@ describe('Mind Map Logic', () => {
     const taskLink = links.find(l => l.target === 't1' && l.type === 'hierarchy');
     expect(taskLink?.source).toBe('p1');
   });
+
+  it('guarantees no node is ever linked twice', () => {
+    const item1: Item = {
+      ...baseItem,
+      id: 'item-1',
+      type: 'task',
+      title: 'Item with wiki links',
+      body: 'See also [[Item with wiki links]] and *Parent Branch: [[RELATIONAL Hub]]*',
+      pillar: 'mental',
+      createdAt: 1000,
+      updatedAt: 1000
+    } as Item;
+
+    const { links } = generateMindMapData([item1], true);
+    const itemLinks = links.filter(l => l.target === 'item-1');
+    expect(itemLinks.length).toBe(1);
+    expect(itemLinks[0].source).toBe('pillar-mental');
+  });
+
+  it('filters out synthetic star-map containers and hubs', () => {
+    const fakeHubs: Item[] = [
+      { ...baseItem, id: 'h1', title: 'Notion Workspace', pillar: 'mental', tags: ['mindmap'] } as Item,
+      { ...baseItem, id: 'h2', title: 'RELATIONAL Hub', pillar: 'relational', tags: ['mindmap'] } as Item,
+      { ...baseItem, id: 'h3', title: 'SPIRITUAL Hub', pillar: 'spiritual', tags: ['mindmap'] } as Item,
+      { ...baseItem, id: 'real1', title: 'Meditate 10 mins', pillar: 'spiritual' } as Item,
+    ];
+
+    const data = generateMindMapData(fakeHubs, true);
+    expect(data.nodes.find(n => n.id === 'h1')).toBeUndefined();
+    expect(data.nodes.find(n => n.id === 'h2')).toBeUndefined();
+    expect(data.nodes.find(n => n.id === 'h3')).toBeUndefined();
+    expect(data.nodes.find(n => n.id === 'real1')).toBeDefined();
+  });
 });
