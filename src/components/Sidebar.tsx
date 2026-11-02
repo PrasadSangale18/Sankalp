@@ -98,7 +98,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   const navGroups: NavGroup[] = [
     {
-      category: 'CONTROL ROOM',
+      category: '',
       items: [
         { id: 'tasks', name: 'Dashboard', icon: CheckSquare },
         { id: 'organizer', name: 'Smart Organizer', icon: Cpu },
@@ -175,15 +175,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
           </div>
 
-          {/* Categorized Navigation Groups - Clean, spacious single-line SaaS standard */}
+          {/* Navigation Groups - Clean, spacious single-line SaaS standard */}
           <nav className="px-3 py-3 space-y-4 flex-1">
-            {navGroups.map((group) => (
-              <div key={group.category} className="space-y-1">
-                <div className="px-3 py-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#667166] dark:text-slate-500 font-mono">
-                    {group.category}
-                  </span>
-                </div>
+            {navGroups.map((group, idx) => (
+              <div key={group.category || idx} className="space-y-1">
+                {group.category ? (
+                  <div className="px-3 py-1">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#667166] dark:text-slate-500 font-mono">
+                      {group.category}
+                    </span>
+                  </div>
+                ) : null}
 
                 <div className="space-y-1">
                   {group.items.map((item) => {
