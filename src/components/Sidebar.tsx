@@ -8,7 +8,6 @@ import {
   Clock,
   BarChart3,
   Cpu,
-  X,
   ChevronDown,
   Settings as SettingsIcon,
   LogOut,
@@ -161,16 +160,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     ariaLabel={isPinned ? "Collapse sidebar (Ctrl+Shift+S)" : "Pin sidebar (Ctrl+Shift+S)"}
                   />
                 </div>
-              )}
-              {onClose && (
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="lg:hidden p-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-400 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
-                  aria-label="Close Mobile Navigation"
-                >
-                  <X className="w-5 h-5" />
-                </button>
               )}
             </div>
           </div>
