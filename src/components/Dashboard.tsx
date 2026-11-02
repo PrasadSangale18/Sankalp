@@ -329,7 +329,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             onClick={() => onNavigateSection?.('analytics')}
           />
           <MetricCard 
-            title={activePillar === 'all' ? 'All Pillars Stream' : `${activePillar.charAt(0).toUpperCase() + activePillar.slice(1)} Stream`} 
+            title={activePillar === 'all' ? 'All Pillars' : `${activePillar.charAt(0).toUpperCase() + activePillar.slice(1)}`} 
             value={stats.pillarActive} 
             trend={`${stats.pillarShare}%`}
             trendLabel="share"

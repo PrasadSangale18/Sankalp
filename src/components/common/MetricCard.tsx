@@ -97,14 +97,14 @@ export const MetricCard: React.FC<MetricCardProps> = ({
           >
             <Icon size={14} strokeWidth={2.2} />
           </div>
-          <span className="text-xs font-bold text-[#667166] dark:text-[#A5B0A3] tracking-wider uppercase font-mono truncate">
+          <span className="text-[10.5px] font-bold text-[#667166] dark:text-[#A5B0A3] tracking-wider uppercase font-mono truncate">
             {title}
           </span>
         </div>
 
         {trend && (
           <div 
-            className={`inline-flex items-center gap-1 text-[10.5px] font-bold px-2 py-0.5 rounded-full border tabular-nums shrink-0 transition-colors ${badgeStyle}`}
+            className={`inline-flex items-center gap-1 text-[9.5px] font-bold px-1.5 py-0.5 rounded-full border tabular-nums shrink-0 transition-colors ${badgeStyle}`}
           >
             {isUp && <TrendingUp size={11} strokeWidth={2.5} />}
             {isDown && <TrendingDown size={11} strokeWidth={2.5} />}
@@ -129,7 +129,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
       {/* Bottom Row: Contextual Subtitle & Micro Progress Track */}
       <div className="relative z-10 flex flex-col gap-1.5 mt-auto pt-0.5">
         {subtitle && (
-          <p className="text-[11px] font-medium text-[#667166] dark:text-[#A5B0A3] leading-snug truncate">
+          <p className="text-[10.5px] font-medium text-[#667166] dark:text-[#A5B0A3] leading-snug truncate">
             {subtitle}
           </p>
         )}

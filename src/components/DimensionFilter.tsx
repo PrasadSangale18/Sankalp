@@ -34,10 +34,10 @@ export const DimensionFilter: React.FC<DimensionFilterProps> = ({
               key={dim.id}
               type="button"
               onClick={() => onSelectDimension(dim.id)}
-              className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
+              className={`flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11.5px] transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0 ${
                 isActive
-                  ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white font-bold shadow-sm shadow-[#2E7D5B]/30 scale-[1.02]'
-                  : 'text-[#667166] dark:text-[#A5B0A3] hover:text-[#202820] dark:hover:text-white hover:bg-[#EAF2E8] dark:hover:bg-[#202A21] font-semibold'
+                  ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white font-bold text-xs shadow-sm shadow-[#2E7D5B]/30 scale-[1.02]'
+                  : 'text-[#667166] dark:text-[#A5B0A3] hover:text-[#202820] dark:hover:text-white hover:bg-[#EAF2E8] dark:hover:bg-[#202A21] font-medium'
               }`}
             >
               <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-white' : dim.color}`} strokeWidth={isActive ? 2.2 : 1.8} />

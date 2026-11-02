@@ -446,7 +446,7 @@ export default function App() {
       {/* Main Content Area with Dynamic 3-Column Split Offsets */}
       <main 
         className={`flex-1 flex flex-col h-screen relative z-1 overflow-hidden transition-all duration-300 ease-in-out ${
-          isPinned ? 'lg:pl-[272px]' : 'lg:pl-0'
+          isPinned ? 'lg:pl-[214px]' : 'lg:pl-0'
         }`}
       >
         {/* Scrollable Viewport with Sticky Liquid Glass TopBar */}
