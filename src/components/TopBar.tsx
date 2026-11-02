@@ -53,11 +53,11 @@ export const TopBar: React.FC<TopBarProps> = ({
   children
 }) => {
   return (
-    <header className="relative sticky top-0 z-30 h-16 bg-[#F7F9F6]/95 dark:bg-[#101510]/90 backdrop-blur-xl border-b border-[#E1E8DF] dark:border-[#303B30] px-3 sm:px-4 md:px-8 flex items-center justify-between transition-colors shadow-2xs select-none">
+    <header className="relative sticky top-0 z-30 h-16 bg-white/95 dark:bg-[#0D1117]/95 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/[0.08] px-3 sm:px-4 md:px-8 flex items-center justify-between transition-colors shadow-2xs select-none">
       {/* Specular top highlight line */}
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-slate-200/60 dark:via-white/10 to-transparent pointer-events-none" />
 
-      {/* Left: Sidebar Toggle + Dashboard Page Title */}
+      {/* Left: Sidebar Toggle + Desktop Section Title */}
       <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
         {(onMenuToggle || onToggleSidebar) && (
           <div className="lg:hidden">
@@ -87,38 +87,41 @@ export const TopBar: React.FC<TopBarProps> = ({
           </div>
         )}
 
-        <h1 className="text-base font-extrabold text-slate-900 dark:text-white tracking-tight hidden sm:flex items-center gap-2 whitespace-nowrap">
-          {pageTitle}
-        </h1>
+        <div className="hidden lg:flex items-center gap-2 whitespace-nowrap">
+          <h1 className="text-base font-bold text-slate-900 dark:text-white tracking-tight">
+            {pageTitle}
+          </h1>
+        </div>
       </div>
 
-      {/* Center: Big Capital SANKALP Brand Title (Hidden when viewport is constrained or Copilot panel is open to avoid collision with controls) */}
-      <div className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center justify-center pointer-events-auto z-10 ${
-        'hidden lg:flex'
-      }`}>
+      {/* Center: Brand Name SANKALP + Active Section Subtitle (Always Visible on Mobile & Desktop) */}
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center justify-center pointer-events-auto z-10">
         <button
           type="button"
           onClick={onLogoClick}
-          className="text-base sm:text-xl md:text-2xl font-black tracking-[0.18em] sm:tracking-[0.25em] text-slate-900 dark:text-white uppercase font-mono select-none hover:text-[#2E7D5B] dark:hover:text-[#72C68B] transition-colors drop-shadow-sm whitespace-nowrap cursor-pointer bg-transparent border-0 p-0 focus:outline-none"
+          className="text-base sm:text-lg md:text-xl font-black tracking-[0.24em] text-slate-900 dark:text-white uppercase font-mono select-none hover:text-[#2E7D5B] dark:hover:text-[#72C68B] transition-colors drop-shadow-sm whitespace-nowrap cursor-pointer bg-transparent border-0 p-0 focus:outline-none"
         >
           SANKALP
         </button>
+        <span className="text-[9px] sm:text-[10px] font-bold tracking-wider text-[#2E7D5B] dark:text-[#72C68B] font-mono uppercase mt-0.5 leading-none">
+          {pageTitle}
+        </span>
       </div>
 
-      {/* Right Controls: Search, Quick Capture, Theme Toggle, Bell (with subtle red dot) */}
+      {/* Right Controls: Search, Quick Capture, Theme Toggle */}
       <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 justify-end z-20">
         {onSearchClick && (
           <button
             type="button"
             onClick={onSearchClick}
-            className="p-2 rounded-xl text-[#202820] hover:text-[#2E7D5B] dark:text-slate-300 dark:hover:text-white hover:bg-[#EAF2E8] dark:hover:bg-white/[0.08] border border-transparent hover:border-[#E1E8DF] dark:hover:border-white/[0.1] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0"
+            className="p-2 rounded-xl text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] border border-transparent hover:border-slate-200 dark:hover:border-white/[0.1] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0"
             title="Search (⌘ K)"
           >
             <Search className="w-5 h-5" strokeWidth={2} />
           </button>
         )}
 
-        {/* Cirrus Quick Capture Pill Button (Nature-Inspired Forest Green via Shadcn Button) */}
+        {/* Cirrus Quick Capture Pill Button */}
         {onQuickCapture && (
           <Button
             type="button"
@@ -133,21 +136,26 @@ export const TopBar: React.FC<TopBarProps> = ({
           </Button>
         )}
 
-        {/* Theme Toggle Button - Borderless (Same style as Sidebar Toggle Button) */}
+        {/* Theme Toggle Button - Borderless Rounded Pill */}
         <button
           type="button"
           onClick={onToggleDarkMode}
-          className="p-2 rounded-xl text-[#202820] hover:text-[#2E7D5B] dark:text-slate-300 dark:hover:text-white hover:bg-[#EAF2E8] dark:hover:bg-white/[0.08] border border-transparent hover:border-[#E1E8DF] dark:hover:border-white/[0.1] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0"
+          className="p-2 rounded-xl text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] border border-transparent hover:border-slate-200 dark:hover:border-white/[0.1] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0"
           title={isDarkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
         >
           {isDarkMode ? (
             <Sun className="w-5 h-5 text-slate-400 hover:text-amber-400 transition-colors" strokeWidth={2} />
           ) : (
-            <Moon className="w-5 h-5 text-[#202820] hover:text-[#2E7D5B] transition-colors" strokeWidth={2} />
+            <Moon className="w-5 h-5 text-slate-600 hover:text-[#2E7D5B] transition-colors" strokeWidth={2} />
           )}
         </button>
 
-        
+        {/* Status Chip */}
+        <div className="hidden xl:flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-500/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          <span>AUTONOMOUS OS</span>
+        </div>
+
         {/* Optional Right Action Slot */}
         {children && (
           <div className="hidden md:flex items-center">
