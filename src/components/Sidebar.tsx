@@ -289,6 +289,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 <button
                   type="button"
                   onClick={() => {
+                    onTabChange('architecture');
+                    setShowUserMenu(false);
+                    if (isMobile && onClose) onClose();
+                  }}
+                  className="w-full text-left px-2.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors flex items-center gap-2.5 group cursor-pointer"
+                >
+                  <Layers className="w-4 h-4 text-[#2E7D5B] dark:text-[#72C68B] group-hover:scale-110 transition-transform" />
+                  <span>System Architecture</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
                     onTabChange('settings');
                     setShowUserMenu(false);
                     if (isMobile && onClose) onClose();

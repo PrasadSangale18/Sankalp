@@ -7,7 +7,8 @@ import {
   Sparkles, 
   ChevronDown,
   Sliders,
-  Share2
+  Share2,
+  Layers
 } from 'lucide-react';
 
 interface UserProfileMenuProps {
@@ -17,6 +18,7 @@ interface UserProfileMenuProps {
   onOpenExport: () => void;
   onOpenPrompt: () => void;
   onOpenUtilities?: () => void;
+  onOpenArchitecture?: () => void;
 }
 
 export const UserProfileMenu = ({
@@ -25,7 +27,8 @@ export const UserProfileMenu = ({
   onOpenSettings,
   onOpenExport,
   onOpenPrompt,
-  onOpenUtilities
+  onOpenUtilities,
+  onOpenArchitecture
 }: UserProfileMenuProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -250,6 +253,38 @@ export const UserProfileMenu = ({
             >
               <Sliders size={14} color="#8b5cf6" />
               <span>Utilities & Preferences</span>
+            </button>
+          )}
+
+          {onOpenArchitecture && (
+            <button
+              type="button"
+              onClick={() => { setIsOpen(false); onOpenArchitecture(); }}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 9,
+                padding: "8px 10px",
+                borderRadius: 7,
+                background: "transparent",
+                border: "none",
+                color: "var(--text-secondary)",
+                fontSize: 12.5,
+                cursor: "pointer",
+                textAlign: "left",
+                transition: "all 0.12s ease"
+              }}
+              onMouseEnter={e => {
+                e.currentTarget.style.background = "var(--bg-surface-hover)";
+                e.currentTarget.style.color = "var(--text-primary)";
+              }}
+              onMouseLeave={e => {
+                e.currentTarget.style.background = "transparent";
+                e.currentTarget.style.color = "var(--text-secondary)";
+              }}
+            >
+              <Layers size={14} color="#2E7D5B" />
+              <span>System Architecture</span>
             </button>
           )}
 

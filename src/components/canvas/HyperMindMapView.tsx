@@ -2155,7 +2155,15 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
             onMouseMove={handleCanvasMouseMove}
             onMouseUp={handleCanvasMouseUp}
           >
-            {/* Clean clear background canvas */}
+            {/* Subtle Grid Dots Pattern (Synchronized with Pan & Zoom) */}
+            <div 
+              className="absolute inset-0 pointer-events-none opacity-30 text-slate-400 dark:text-white"
+              style={{
+                backgroundImage: 'radial-gradient(currentColor 1.2px, transparent 1.2px)',
+                backgroundSize: `${32 * zoom}px ${32 * zoom}px`,
+                backgroundPosition: `${pan.x}px ${pan.y}px`
+              }}
+            />
 
             {/* Transform Canvas Layer */}
             <div
