@@ -273,10 +273,10 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(result2.isOverloaded).toBe(false);
   });
 
-  it('validates the A-Z Empirical Literature & Articles Archive (27 foundational articles)', async () => {
+  it('validates the A-Z Empirical Literature & Articles Archive (29 foundational articles)', async () => {
     const { RESEARCH_ARTICLES, AVAILABLE_LETTERS } = await import('../components/SystemArchitectureView');
 
-    expect(RESEARCH_ARTICLES.length).toBe(27);
+    expect(RESEARCH_ARTICLES.length).toBe(29);
     expect(AVAILABLE_LETTERS).toContain('A');
     expect(AVAILABLE_LETTERS).toContain('C');
     expect(AVAILABLE_LETTERS).toContain('D');
@@ -290,6 +290,7 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(AVAILABLE_LETTERS).toContain('S');
     expect(AVAILABLE_LETTERS).toContain('T');
     expect(AVAILABLE_LETTERS).toContain('U');
+    expect(AVAILABLE_LETTERS).toContain('W');
 
     // Verify key authors and publications
     const authorsList = RESEARCH_ARTICLES.map(a => a.authors);
@@ -300,6 +301,8 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
     expect(authorsList.some(a => a.includes('Asana') || a.includes('Everhour'))).toBe(true);
     expect(authorsList.some(a => a.includes('CFI') || a.includes('Corporate Finance Institute'))).toBe(true);
     expect(authorsList.some(a => a.includes('Dan Silvestre'))).toBe(true);
+    expect(authorsList.some(a => a.includes('Chris Bailey'))).toBe(true);
+    expect(authorsList.some(a => a.includes('Warren Buffett'))).toBe(true);
     expect(authorsList.some(a => a.includes('Franchesca Tan'))).toBe(true);
     expect(authorsList.some(a => a.includes('Jacob') || a.includes('Daily Checklist'))).toBe(true);
     expect(authorsList.some(a => a.includes('Jeremy Jarvis') || a.includes('Mind Clarity'))).toBe(true);

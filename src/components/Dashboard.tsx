@@ -43,7 +43,8 @@ import {
   Cpu,
   Wrench,
   BarChart3,
-  Layers
+  Layers,
+  Search
 } from 'lucide-react';
 import { HUB_TOOL_COUNT, PRODUCTIVITY_METHODS, type UtilityId } from './productivity/productivityMethodsData';
 import { DimensionFilter } from './DimensionFilter';
@@ -93,7 +94,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
   const [resistanceTask, setResistanceTask] = useState<Item | null>(null);
   const [showResistanceBuster, setShowResistanceBuster] = useState(false);
   const [showPlaybook, setShowPlaybook] = useState(false);
-  const [playbookTab, setPlaybookTab] = useState<'15-mastery' | 'all'>('15-mastery');
+  const [playbookCategory, setPlaybookCategory] = useState<string>('all');
+  const [playbookSearch, setPlaybookSearch] = useState<string>('');
 
   const renderMethodIcon = (iconName: string) => {
     switch (iconName) {
@@ -551,7 +553,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                     <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
                       <span>15 Methods to Master Your Time</span>
                       <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20">
-                        {playbookTab === "15-mastery" ? "15 Core Methods" : `${PRODUCTIVITY_METHODS.length} Frameworks`}
+                        {playbookCategory === "all" ? `${PRODUCTIVITY_METHODS.length} Frameworks` : playbookCategory === "15-mastery" ? "15 Core Methods" : playbookCategory}
                       </span>
                     </h3>
                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -568,37 +570,61 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 </button>
               </div>
 
-              {/* View Filter Switcher: 15 Core Methods vs All Frameworks */}
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setPlaybookTab("15-mastery")}
-                  className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                    playbookTab === "15-mastery"
-                      ? "bg-[#2E7D5B] text-white shadow-xs"
-                      : "bg-white dark:bg-[#202A21] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-[#303B30] hover:border-[#2E7D5B]"
-                  }`}
-                >
-                  ⭐ 15 Methods to Master Time (15)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPlaybookTab("all")}
-                  className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                    playbookTab === "all"
-                      ? "bg-[#2E7D5B] text-white shadow-xs"
-                      : "bg-white dark:bg-[#202A21] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-[#303B30] hover:border-[#2E7D5B]"
-                  }`}
-                >
-                  All Cognitive Frameworks ({PRODUCTIVITY_METHODS.length})
-                </button>
+              {/* View Filter Switcher & Search Bar */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
+                  {[
+                    { id: 'all', label: `All (${PRODUCTIVITY_METHODS.length})` },
+                    { id: 'Time Mastery', label: '⏱️ Time Mastery' },
+                    { id: 'Accelerated Learning', label: '🧠 10x Learning' },
+                    { id: 'Stress & Energy', label: '🛡️ Stress & Energy' },
+                    { id: 'Anti-Patterns (Wasters)', label: '⚠️ 12 Time Wasters' },
+                    { id: 'Execution Flow', label: '🚀 Execution Flow' },
+                    { id: '15-mastery', label: '⭐ 15 Core' }
+                  ].map(tab => (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setPlaybookCategory(tab.id)}
+                      className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                        playbookCategory === tab.id
+                          ? "bg-[#2E7D5B] text-white shadow-xs"
+                          : "bg-white dark:bg-[#202A21] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-[#303B30] hover:border-[#2E7D5B]"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+                <div className="relative w-full sm:w-64">
+                  <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <input
+                    type="text"
+                    value={playbookSearch}
+                    onChange={(e) => setPlaybookSearch(e.target.value)}
+                    placeholder="Search 38+ methods, authors, rules..."
+                    className="w-full pl-8 pr-3 py-1.5 rounded-full text-xs bg-slate-100 dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] text-slate-900 dark:text-white outline-none focus:border-[#2E7D5B]"
+                  />
+                </div>
               </div>
             </div>
 
             {/* Playbook Cards Grid */}
             <div className="p-4 sm:p-6 overflow-y-auto space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {PRODUCTIVITY_METHODS.filter(m => playbookTab === "all" || m.is15Mastery).map((method, index) => (
+                {PRODUCTIVITY_METHODS.filter(m => {
+                  const catMatch = playbookCategory === 'all' ? true : playbookCategory === '15-mastery' ? m.is15Mastery : m.category === playbookCategory;
+                  const q = playbookSearch.toLowerCase().trim();
+                  const searchMatch = !q ? true : (
+                    m.name.toLowerCase().includes(q) ||
+                    m.tagline.toLowerCase().includes(q) ||
+                    m.origin.toLowerCase().includes(q) ||
+                    m.rule.toLowerCase().includes(q) ||
+                    (m.category && m.category.toLowerCase().includes(q)) ||
+                    m.targetUtilName.toLowerCase().includes(q)
+                  );
+                  return catMatch && searchMatch;
+                }).map((method, index) => (
                   <div
                     key={method.id}
                     className="p-4 rounded-2xl bg-slate-50 dark:bg-[#202A21] border border-slate-200/80 dark:border-[#303B30] hover:border-[#2E7D5B]/60 transition-all flex flex-col justify-between group"
@@ -679,7 +705,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             {/* Footer */}
             <div className="p-4 border-t border-slate-200 dark:border-[#414441] bg-slate-50/50 dark:bg-[#0a0a0a]/50 flex items-center justify-between text-xs text-slate-400">
               <span className="font-mono">
-                {playbookTab === "15-mastery" ? "15 Time Mastery Methods" : `${PRODUCTIVITY_METHODS.length} Science-Backed Frameworks`} • Integrated with 18 Offline Utilities
+                {playbookCategory === "all" ? `${PRODUCTIVITY_METHODS.length} Science-Backed Frameworks` : playbookCategory === "15-mastery" ? "15 Time Mastery Methods" : `${playbookCategory} Frameworks`} • Integrated with 18 Offline Utilities
               </span>
               <button
                 type="button"

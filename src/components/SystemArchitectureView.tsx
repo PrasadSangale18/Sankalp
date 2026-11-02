@@ -53,7 +53,7 @@ export interface ResearchArticle {
   directQuote: string;
 }
 
-export const AVAILABLE_LETTERS = ['A', 'C', 'D', 'E', 'F', 'J', 'K', 'L', 'M', 'P', 'R', 'S', 'T', 'U'];
+export const AVAILABLE_LETTERS = ['A', 'C', 'D', 'E', 'F', 'J', 'K', 'L', 'M', 'P', 'R', 'S', 'T', 'U', 'W'];
 
 export const RESEARCH_ARTICLES: ResearchArticle[] = [
   {
@@ -234,6 +234,36 @@ export const RESEARCH_ARTICLES: ResearchArticle[] = [
     sankalpToolName: 'Task Estimator & Capacity Planner',
     sankalpFeatureMapping: 'Task Estimator (Tool #16) with PERT 3-point estimation and CFI capacity deficit calculator, Daily Planner (Tool #4) for sequential batching, and Goal Tracker (Tool #7) for SMART criteria evaluation.',
     directQuote: 'Time management is the process of planning and controlling how much time to spend on specific activities. Good time management enables an individual to complete more in a shorter period of time, lowers stress, and leads to career success. If clients cannot rely on you to get something done on time, they will likely take their business elsewhere.'
+  },
+  {
+    id: 'chris-bailey-hyperfocus',
+    indexLetter: 'C',
+    title: '12 Hacks Used for Extreme Productivity: The Attention Management Engine',
+    authors: 'Chris Bailey',
+    authorRole: 'Productivity Researcher & Author of The Productivity Project and Hyperfocus',
+    publication: 'Elevated Path Executive Insights & Hyperfocus Research',
+    date: '2026',
+    category: 'Time Systems',
+    problemSolved: 'The Attention Deficit Trap: Professionals assume they suffer from a time or productivity deficit, when their real bottleneck is attentional fragmentation caused by meeting bloat, endless notifications, task switching, and lack of deliberate artificial deadlines.',
+    coreFrameworks: [
+      'The Attention Invariant: Productivity = Time × Energy × Attention',
+      'The 4-Quarter Comeback (Never abandon a day; reset momentum across 4 quarters)',
+      'Be Selfish Daily (90-120 minute sacred zero-interruption focus fortress)',
+      'Create a Mini Crisis (Artificially tight deadlines to compress work expansion)',
+      'Have Fewer Meetings (Cancel unnecessary ones; enforce 10-minute 1-decision caps)',
+      'Start with Sweat (Morning movement to prime mental clarity and neurochemistry)',
+      'Ditch Perfectionism (Aim for Good Enough -> Done -> Improve)',
+      'Batch & Conquer (Group emails, calls, and admin to eradicate attention residue)'
+    ],
+    keyRulesOrFormulas: [
+      'Core Axiom: "You don\'t always have a productivity problem. Sometimes you have an attention problem. Too many meetings. Too many tasks. Too much switching. Make your work easier to focus on."',
+      'Mini-Crisis Formula: Allocate half the expected time window to force immediate isolation of the critical path.',
+      '4-Quarter Rule: If Q1 or Q2 is derailed, execute an immediate mental reset at Q3 without guilt or delay.'
+    ],
+    sankalpToolId: 'focus-timer',
+    sankalpToolName: 'Focus Timer & Flow Cockpit',
+    sankalpFeatureMapping: 'Flow Cockpit with 40Hz binaural synthesis, Daily Planner with 4-Quarter Day Theming, Focus Mode Timer with sacred distraction lockouts, and Habit Tracker.',
+    directQuote: 'You don\'t always have a productivity problem. Sometimes you have an attention problem. Too many meetings. Too many tasks. Too much switching. So instead of working harder, make your work easier to focus on.'
   },
   {
     id: 'dan-silvestre-prioritization',
@@ -869,7 +899,34 @@ export const RESEARCH_ARTICLES: ResearchArticle[] = [
     sankalpToolName: 'Pomodoro Timer',
     sankalpFeatureMapping: 'Pomodoro Timer (Tool #3), Focus Mode Timer (Tool #8) with 52/17 presets, Time Tracker (Tool #10) with Flowtime mode, Habit Tracker (Tool #2) with Seinfeld streaks, and Sticky Notes (Tool #14) with OHIO presets.',
     directQuote: 'Time management isn’t about cramming more hours into your day; it’s about making your hours count so you can scale productivity beyond yourself and sustain long-term balance.'
-  }
+  },
+  {
+    id: 'warren-buffett-5-golden-rules',
+    indexLetter: 'W',
+    title: '5 Golden Rules for Effective Productivity: Radical Simplicity & The 5/25 Executive Filter',
+    authors: 'Warren Buffett',
+    authorRole: 'Chairman & CEO of Berkshire Hathaway',
+    publication: 'Elevated Path Leadership Wisdom',
+    date: '2026',
+    category: 'Executive Strategy',
+    problemSolved: 'The Ambition Dilution Paradox: Driven professionals attempt to juggle 25 goals at once, spreading their finite attention so thin that none reach breakthrough velocity. Without ruthless elimination of "good" opportunities, great ones are starved of capital and focus.',
+    coreFrameworks: [
+      'The 5/25 Rule (List 25 goals, circle Top 5, treat remaining 20 as active distractions to avoid at all costs)',
+      'Keep It Small (Less complexity = faster decisions and higher organizational velocity)',
+      'Be Different (The obvious path is often simply the crowded path; cultivate independent non-consensus clarity)',
+      'Never Suck Your Thumb (Evaluate -> Decide -> Act; eliminate circular discussion and paralysis)',
+      'Know When to Quit (Cut losses early; quitting the wrong path protects future compounding)'
+    ],
+    keyRulesOrFormulas: [
+      'Core Axiom: "More goals ≠ more progress."',
+      'Simplification Test: "Can I make this simpler? What can I remove instead of adding more?"',
+      'The Real Productivity Lesson: "High productivity isn\'t about squeezing more tasks into your day. It\'s about making better decisions about where your limited attention goes."'
+    ],
+    sankalpToolId: 'goal-tracker',
+    sankalpToolName: 'Goal Tracker & 5/25 Filter',
+    sankalpFeatureMapping: 'Goal Tracker (Tool #7) with strict 5-item active goal caps, Action Priority Matrix (Tool #11) with $10K leverage tiering, and Eisenhower Matrix Q1-Q4 auto-triage.',
+    directQuote: 'High productivity isn\'t about squeezing more tasks into your day. It\'s about making better decisions about where your limited attention goes: Choose fewer priorities. Simplify. Think independently. Act when it matters. Quit what keeps hurting you.'
+  },
 ];
 
 interface SystemArchitectureViewProps {
@@ -1827,6 +1884,109 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
               </div>
             </div>
           </div>
+
+          {/* SECTION 7: EXECUTIVE ATTENTION & RADICAL SIMPLICITY MANIFESTO */}
+          <div className="p-6 sm:p-8 rounded-3xl bg-slate-900 text-white shadow-xl space-y-6 relative overflow-hidden border border-slate-800">
+            {/* Background Ambient Glow */}
+            <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-emerald-500/10 via-[#2E7D5B]/5 to-transparent rounded-full blur-3xl pointer-events-none" />
+
+            <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-white/10">
+              <div>
+                <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-emerald-400 mb-1">
+                  <Brain size={16} />
+                  <span>The Real Problem • Attention &amp; Radical Simplicity</span>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-black tracking-tight">
+                  "You Don't Have a Productivity Problem. You Have an Attention Problem."
+                </h3>
+                <p className="text-xs text-slate-400 mt-1 max-w-2xl leading-relaxed">
+                  Grounding Sankalp in the core insights of Chris Bailey (Hyperfocus), Steve Jobs (Subtractive Simplicity), and Warren Buffett (5/25 Executive Filter).
+                </p>
+              </div>
+              <span className="self-start md:self-auto px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-mono font-bold">
+                Chris Bailey • Jobs • Buffett
+              </span>
+            </div>
+
+            {/* 3 Executive Pillars */}
+            <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+              {/* Pillar 1: Chris Bailey's Attention Engine */}
+              <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 space-y-3 flex flex-col justify-between">
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-mono uppercase font-bold text-emerald-400 tracking-wider">
+                      Chris Bailey
+                    </span>
+                    <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono">
+                      Attention Shield
+                    </span>
+                  </div>
+                  <h4 className="text-sm font-bold text-white">
+                    Make Work Easier to Focus On
+                  </h4>
+                  <p className="text-xs text-slate-300 leading-relaxed">
+                    "Too many meetings. Too many tasks. Too much switching. Instead of working harder, make your work easier to focus on. You don\'t need 8 hours of uninterrupted productivity; you need periods where nothing else gets your attention."
+                  </p>
+                </div>
+                <div className="pt-2 border-t border-white/5 flex flex-wrap gap-1.5 font-mono text-[9px] text-slate-400">
+                  <span className="px-2 py-0.5 rounded bg-white/5 text-slate-300">#1 Fewer Meetings</span>
+                  <span className="px-2 py-0.5 rounded bg-white/5 text-slate-300">#2 Mini Crisis</span>
+                  <span className="px-2 py-0.5 rounded bg-white/5 text-slate-300">#3 Be Selfish Daily</span>
+                </div>
+              </div>
+
+              {/* Pillar 2: Steve Jobs' Subtractive Design */}
+              <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 space-y-3 flex flex-col justify-between">
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-mono uppercase font-bold text-sky-400 tracking-wider">
+                      Steve Jobs
+                    </span>
+                    <span className="text-[10px] px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-mono">
+                      Subtractive Razor
+                    </span>
+                  </div>
+                  <h4 className="text-sm font-bold text-white">
+                    "What Can I Remove Instead of Adding More?"
+                  </h4>
+                  <p className="text-xs text-slate-300 leading-relaxed">
+                    "Complexity increases cognitive load, forcing your brain to process unnecessary information. Simplicity removes distractions, making decisions faster and execution easier. The best systems aren\'t those with the most features—they\'re the easiest to use."
+                  </p>
+                </div>
+                <div className="pt-2 border-t border-white/5 flex flex-wrap gap-1.5 font-mono text-[9px] text-slate-400">
+                  <span className="px-2 py-0.5 rounded bg-white/5 text-slate-300">Keep It Simple</span>
+                  <span className="px-2 py-0.5 rounded bg-white/5 text-slate-300">Zero Feature Bloat</span>
+                  <span className="px-2 py-0.5 rounded bg-white/5 text-slate-300">Instant Execution</span>
+                </div>
+              </div>
+
+              {/* Pillar 3: Warren Buffett's 5/25 Executive Filter */}
+              <div className="p-5 rounded-2xl bg-white/[0.04] border border-white/10 space-y-3 flex flex-col justify-between">
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-mono uppercase font-bold text-amber-400 tracking-wider">
+                      Warren Buffett
+                    </span>
+                    <span className="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono">
+                      5/25 Rule
+                    </span>
+                  </div>
+                  <h4 className="text-sm font-bold text-white">
+                    High Productivity = Better Attention Decisions
+                  </h4>
+                  <p className="text-xs text-slate-300 leading-relaxed">
+                    "High productivity isn\'t about squeezing more tasks into your day. It\'s about making better decisions about where your limited attention goes. List 25 goals, circle the top 5, and ruthlessly avoid the remaining 20. More goals ≠ more progress."
+                  </p>
+                </div>
+                <div className="pt-2 border-t border-white/5 flex flex-wrap gap-1.5 font-mono text-[9px] text-slate-400">
+                  <span className="px-2 py-0.5 rounded bg-white/5 text-slate-300">Top 5 Only</span>
+                  <span className="px-2 py-0.5 rounded bg-white/5 text-slate-300">Never Suck Thumb</span>
+                  <span className="px-2 py-0.5 rounded bg-white/5 text-slate-300">Know When to Quit</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {/* Mission Pillar 1 */}

@@ -34,6 +34,23 @@ export const CATEGORIES: (UtilityCategory | 'All')[] = [
   'More Tools'
 ];
 
+export type MethodCategory =
+  | 'All'
+  | 'Time Mastery'
+  | 'Accelerated Learning'
+  | 'Stress & Energy'
+  | 'Anti-Patterns (Wasters)'
+  | 'Execution Flow';
+
+export const METHOD_CATEGORIES: MethodCategory[] = [
+  'All',
+  'Time Mastery',
+  'Accelerated Learning',
+  'Stress & Energy',
+  'Anti-Patterns (Wasters)',
+  'Execution Flow'
+];
+
 export interface ProductivityMethod {
   id: string;
   name: string;
@@ -46,10 +63,133 @@ export interface ProductivityMethod {
   targetUtilName: string;
   badgeColor: string;
   is15Mastery?: boolean;
+  category?: MethodCategory;
 }
 
 export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
-  // --- 15 METHODS TO MASTER YOUR TIME (Pinterest Time Mastery Series) ---
+  {
+    id: 'eight-eight-eight-rule',
+    name: "The 8/8/8 Rule (Perspective Filter)",
+    tagline: "When choosing tasks to spend time on, ask how you will feel in: 8 Mins, 8 Months, 8 Years.",
+    origin: "Perspective Architecture",
+    rule: "Eliminate short-term panic and impulse busywork by projecting long-term emotional payoff across 8 minutes, 8 months, and 8 years.",
+    steps: ["Review Incoming Urgent Demand","Ask: How will I feel about this in 8 minutes?","Ask: How will I feel about this in 8 months?","Ask: How will I feel about this in 8 years?"],
+    icon: 'eye',
+    targetUtilId: 'daily-journal',
+    targetUtilName: 'Daily Journal',
+    badgeColor: 'bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/30',
+    category: 'Accelerated Learning',
+    is15Mastery: true
+  },
+
+  {
+    id: 'two-pizza-rule',
+    name: "The Two-Pizza Rule",
+    tagline: "If two pizzas can't feed the team, it's too big. Keep units to 5-8 people to maximize velocity.",
+    origin: "Jeff Bezos (Amazon)",
+    rule: "More people create more conversations, slower decisions, and diluted accountability. Small 5-8 person cells move 10x faster.",
+    steps: ["Audit Group or Project Headcount","Identify Communication Overhead","Split Work into Autonomous 2-Pizza Cells","Decouple Dependencies"],
+    icon: 'users',
+    targetUtilId: 'kanban-board',
+    targetUtilName: 'Kanban Board',
+    badgeColor: 'bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/30',
+    category: 'Execution Flow',
+    is15Mastery: true
+  },
+
+  {
+    id: 'ten-minute-meeting-rule',
+    name: "The 10-Minute Meeting Rule",
+    tagline: "One topic. One decision. 10 minutes. Short meetings force clearer thinking and quicker decisions.",
+    origin: "Richard Branson (Virgin)",
+    rule: "Work expands to fill meeting duration. Cap meetings at 10 minutes with exactly one agenda item and one mandatory decision.",
+    steps: ["Define 1 Specific Topic","Enforce Strict 10-Minute Timer","Force 1 Clear Operational Decision","Adjourn Immediately"],
+    icon: 'clock',
+    targetUtilId: 'focus-timer',
+    targetUtilName: 'Focus Timer',
+    badgeColor: 'bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/30',
+    category: 'Execution Flow',
+    is15Mastery: true
+  },
+
+  {
+    id: 'four-buckets-rule',
+    name: "The Four Buckets Rule (Attention Residue)",
+    tagline: "Constantly switching between unrelated tasks drains focus. Group similar work into 4 dedicated blocks.",
+    origin: "Bill Gates (Microsoft)",
+    rule: "Attention residue happens when part of your mind stays stuck on previous tasks. Divide your day into 4 dedicated blocks for 4 work types.",
+    steps: ["Categorize Day into 4 Work Buckets","Assign Deep Work, Meetings, Admin, Strategic","Eliminate Switching Within Any Bucket","Reap Zero Attention Residue"],
+    icon: 'layers',
+    targetUtilId: 'daily-planner',
+    targetUtilName: 'Daily Planner & Time Blocking',
+    badgeColor: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/30',
+    category: 'Time Mastery',
+    is15Mastery: true
+  },
+
+  {
+    id: 'keep-it-simple-rule',
+    name: "Keep It Simple Rule (Subtractive Design)",
+    tagline: "Complexity increases cognitive load. Ask: \"What can I remove instead of adding more?\"",
+    origin: "Steve Jobs (Apple)",
+    rule: "The best systems aren't those with the most features—they're the easiest to use. Simplicity removes distractions and makes execution effortless.",
+    steps: ["Audit Task & System Complexity","Ask: What can I remove instead of adding?","Eliminate Low-Value Friction & Chores","Execute with Pure Clarity"],
+    icon: 'sliders',
+    targetUtilId: 'impact-effort',
+    targetUtilName: 'Impact vs Effort Matrix',
+    badgeColor: 'bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/30',
+    category: 'Time Mastery',
+    is15Mastery: true
+  },
+
+  {
+    id: 'two-questions-technique',
+    name: "The Two Questions Technique",
+    tagline: "Morning: \"What good shall I do today?\" Evening: \"What good have I done today?\"",
+    origin: "Benjamin Franklin",
+    rule: "Regular self-reflection improves self-awareness. Bookend your day with these two questions to recognize mistakes and reinforce compound habits.",
+    steps: ["Morning Intention: What good shall I do today?","Focus Daily Action on Stated Intent","Evening Review: What good have I done today?","Calibrate Habits for Tomorrow"],
+    icon: 'book-open',
+    targetUtilId: 'daily-journal',
+    targetUtilName: 'Daily Journal & Chronicle',
+    badgeColor: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30',
+    category: 'Accelerated Learning',
+    is15Mastery: true
+  },
+
+  {
+    id: 'be-selfish-daily',
+    name: "Be Selfish Daily (The Attention Fortress)",
+    tagline: "You don't need 8 hours of uninterrupted productivity; you need periods where nothing else gets your attention.",
+    origin: "Chris Bailey",
+    rule: "Carve out a sacred daily 90-120 minute window. Shut out the world, put all distractions away, and work deeply on what matters most.",
+    steps: ["Pick 1 Biological Prime Time Window","Silence All Notifications & Tabs","Lock Out External Distractions","Work Deeply on Vital #1 Priority"],
+    icon: 'shield',
+    targetUtilId: 'focus-timer',
+    targetUtilName: 'Focus Timer & Flow Cockpit',
+    badgeColor: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/30',
+    category: 'Execution Flow',
+    is15Mastery: true
+  },
+
+  {
+    id: 'four-quarter-comeback',
+    name: "The 4-Quarter Comeback",
+    tagline: "Bad morning? Divide your day into 4 quarters and reset immediately at the next.",
+    origin: "Chris Bailey (Hyperfocus)",
+    rule: "Never write off an entire day because of an unproductive morning. Treat each day as 4 quarters: Q1 Morning, Q2 Midday, Q3 Afternoon, Q4 Evening. Missed one? Reset at the next.",
+    steps: ["Divide Day Into 4 Quarters","Assess Morning Performance Without Guilt","Execute Clean Mental Reset At Next Quarter","Attack Next Block With Fresh Momentum"],
+    icon: 'refresh-cw',
+    targetUtilId: 'daily-planner',
+    targetUtilName: 'Daily Planner',
+    badgeColor: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
+    category: 'Time Mastery',
+    is15Mastery: true
+  },
+
+  // =========================================================================
+  // --- 1. TIME MASTERY SERIES (Infographic 2: 12 Techniques to Master Time) ---
+  // =========================================================================
   {
     id: 'pomodoro-technique',
     name: 'Pomodoro Technique',
@@ -61,7 +201,8 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     targetUtilId: 'pomodoro',
     targetUtilName: 'Pomodoro Timer',
     badgeColor: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/30',
-    is15Mastery: true
+    is15Mastery: true,
+    category: 'Time Mastery'
   },
   {
     id: 'eisenhower-matrix',
@@ -74,33 +215,36 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     targetUtilId: 'eisenhower-matrix',
     targetUtilName: 'Eisenhower Matrix',
     badgeColor: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
-    is15Mastery: true
+    is15Mastery: true,
+    category: 'Time Mastery'
   },
   {
-    id: 'warren-buffett-5-25',
-    name: "Warren Buffett's 5/25 Rule",
-    tagline: 'Ruthlessly avoid good goals to protect your absolute best goals from fragmentation.',
-    origin: 'Warren Buffett',
-    rule: 'Items 6 through 25 are your "Avoid at All Costs List" until the top 5 are fully accomplished.',
-    steps: ['List 25 Goals', 'Prioritize By Importance', 'Only Focus On The Top 5 Tasks', 'Ignore The Remaining 20 Tasks'],
+    id: 'smart-goals',
+    name: 'S.M.A.R.T Goals Framework',
+    tagline: 'Specific, Measurable, Attainable, Relevant, and Time-bound goal architecture.',
+    origin: 'George T. Doran',
+    rule: 'A vague goal generates vague effort. Crystal clarity on target numbers and calendar deadlines produces crisp execution.',
+    steps: ['Specific: Precise outcome defined', 'Measurable: Exact metric tracked', 'Attainable: Realistic scope verified', 'Relevant: Aligned with core mission', 'Time-bound: Firm calendar deadline'],
     icon: 'target',
     targetUtilId: 'goal-tracker',
     targetUtilName: 'Goal Tracker & Milestones',
-    badgeColor: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30',
-    is15Mastery: true
+    badgeColor: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/30',
+    is15Mastery: true,
+    category: 'Time Mastery'
   },
   {
-    id: 'wiseman-method',
-    name: 'Wiseman Method (5-Second Rule)',
-    tagline: 'Bypass hesitation and amygdala paralysis with an immediate countdown to action.',
-    origin: 'Mel Robbins & Dr. Richard Wiseman',
-    rule: 'The moment you have an instinct to act on a goal, count 5-4-3-2-1 and physically move before your brain invents an excuse.',
-    steps: ['Feel Hesitation Or Resistance', 'Count Down: 5 - 4 - 3 - 2 - 1', 'Physically Move & Initiate Action', 'Bypass Prefrontal Rationalization'],
-    icon: 'zap',
-    targetUtilId: 'focus-timer',
-    targetUtilName: 'Focus Mode Timer',
-    badgeColor: 'bg-amber-500/10 text-amber-500 dark:text-amber-300 border-amber-500/30',
-    is15Mastery: true
+    id: 'time-blocking',
+    name: 'Timeboxing & Time Blocking',
+    tagline: 'Allocate dedicated calendar containers for specific deep work and admin themes.',
+    origin: 'Cal Newport & Nir Eyal',
+    rule: 'A 40-hour time-blocked work week produces the same high-quality output as a 60+ hour unstructured week.',
+    steps: ['Group Similar Objectives', 'Assign Exact Time Windows', 'Treat Blocks As Unbreakable Meetings', 'Protect Buffer Time Between Blocks'],
+    icon: 'calendar',
+    targetUtilId: 'daily-planner',
+    targetUtilName: 'Daily Planner',
+    badgeColor: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/30',
+    is15Mastery: true,
+    category: 'Time Mastery'
   },
   {
     id: 'abcde-method',
@@ -113,85 +257,22 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     targetUtilId: 'todo-list',
     targetUtilName: 'To-Do List',
     badgeColor: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/30',
-    is15Mastery: true
+    is15Mastery: true,
+    category: 'Time Mastery'
   },
   {
-    id: '3-3-3-method',
-    name: '3-3-3 Method',
-    tagline: 'A balanced daily container: 3 hours of deep work, 3 medium tasks, 3 micro tasks.',
-    origin: 'Oliver Burkeman (Four Thousand Weeks)',
-    rule: 'Protect 3 uninterrupted morning hours for your primary project before touching administrative overhead.',
-    steps: ['3 Hrs Deep Work (Main Project)', '3 Medium Tasks (Urgent/Operational)', '3 Small Tasks (Admin/Maintenance)'],
-    icon: 'clock',
-    targetUtilId: 'daily-planner',
-    targetUtilName: 'Daily Planner',
-    badgeColor: 'bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/30',
-    is15Mastery: true
-  },
-  {
-    id: 'time-blocking',
-    name: 'Time Blocking',
-    tagline: 'Allocate dedicated calendar containers for specific focus themes.',
-    origin: 'Cal Newport & Elon Musk',
-    rule: 'A 40-hour time-blocked work week produces the same high-quality output as a 60+ hour unstructured week.',
-    steps: ['Group Similar Objectives', 'Assign Exact Time Windows', 'Treat Blocks As Unbreakable Meetings', 'Protect Buffer Time Between Blocks'],
-    icon: 'calendar',
-    targetUtilId: 'daily-planner',
-    targetUtilName: 'Daily Planner',
-    badgeColor: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/30',
-    is15Mastery: true
-  },
-  {
-    id: '2-minute-rule',
-    name: '2-Minute Rule',
-    tagline: 'If an actionable item takes less than 2 minutes, execute it immediately.',
-    origin: 'David Allen (Getting Things Done)',
-    rule: 'Never store, log, or categorize an action that takes less time to finish than it takes to write down.',
-    steps: ['Receive Incoming Item', 'Evaluate: Takes < 2 Minutes?', 'If Yes: Do It Immediately', 'If No: Delegate Or Defer To Matrix'],
-    icon: 'check',
-    targetUtilId: 'todo-list',
-    targetUtilName: 'To-Do List',
-    badgeColor: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
-    is15Mastery: true
-  },
-  {
-    id: '5-5-rule',
-    name: '5/5 Rule',
-    tagline: 'Emotional cognitive filter: if it won’t matter in 5 years, don’t spend 5 minutes upset.',
-    origin: 'Cognitive Behavioral Reframing',
-    rule: 'Conserve prefrontal bandwidth by discarding low-stakes friction and micro-annoyances instantly.',
-    steps: ['Notice Stress Or Rumination', 'Ask: Will This Matter In 5 Years?', 'If No: Grant Maximum 5 Minutes Attention', 'Release Attention & Return To MIT'],
-    icon: 'compass',
-    targetUtilId: 'daily-journal',
-    targetUtilName: 'Daily Journal & Reflections',
-    badgeColor: 'bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/30',
-    is15Mastery: true
-  },
-  {
-    id: 'williams-method',
-    name: 'Williams Method',
-    tagline: 'Categorize incoming work into Major, Medium, and Minor streams.',
-    origin: 'Williams Operational Work Classification',
-    rule: 'Never let Minor tasks masquerade as progress while Major deliverables stall.',
-    steps: ['Major = High Strategic Leverage', 'Medium = Standard Operational Deadlines', 'Minor = Micro Chores & Housekeeping'],
-    icon: 'sliders',
-    targetUtilId: 'impact-effort',
-    targetUtilName: 'Impact vs. Effort Matrix',
-    badgeColor: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/30',
-    is15Mastery: true
-  },
-  {
-    id: 'task-batching',
-    name: 'Task Batching',
-    tagline: 'Group similar cognitive tasks together to drastically cut context switching.',
-    origin: 'Cognitive Ergonomics & Flow Science',
-    rule: 'Every context switch incurs a 23-minute cognitive penalty. Batch all emails, phone calls, or reviews into single sessions.',
-    steps: ['Group Similar Tasks Together', 'Batch All Communications At Once', 'Batch All Invoicing & Admin In One Window', 'Reduce Distractions & Increase Efficiency'],
-    icon: 'boxes',
+    id: 'kanban-flow',
+    name: 'Kanban Workflow & WIP Limits',
+    tagline: 'Visualize workflow stages and enforce strict Work-In-Progress limits.',
+    origin: 'Taiichi Ohno (Toyota Production System)',
+    rule: 'Stop starting, start finishing. Limit In-Progress column to maximum 3 items to preserve velocity.',
+    steps: ['Visualize Tasks On Board', 'Set Strict WIP Limit (Max 3 Active)', 'Pull Next Task Only When Active Is Done', 'Eliminate Bottlenecks Fast'],
+    icon: 'workflow',
     targetUtilId: 'kanban-board',
     targetUtilName: 'Kanban Board & Flow Limiting',
     badgeColor: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/30',
-    is15Mastery: true
+    is15Mastery: true,
+    category: 'Time Mastery'
   },
   {
     id: 'eat-that-frog',
@@ -204,7 +285,64 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     targetUtilId: 'focus-timer',
     targetUtilName: 'Focus Mode Timer',
     badgeColor: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
-    is15Mastery: true
+    is15Mastery: true,
+    category: 'Time Mastery'
+  },
+  {
+    id: 'rule-1-3-5',
+    name: '1-3-5 Daily Rule',
+    tagline: 'Structure your daily queue into 1 Big Task, 3 Medium Tasks, and 5 Little Tasks.',
+    origin: 'Alex Cavoulacos & Dr. Miro Bada',
+    rule: 'You cannot accomplish 20 things in one day. Focus on 1 needle-mover, 3 operational deliverables, and 5 housekeeping tasks.',
+    steps: ['1 Big Task (Highest Leverage)', '3 Medium Tasks (Key Deliverables)', '5 Little Tasks (Admin / Quick Wins)', 'Complete 1 Big Before Anything Else'],
+    icon: 'list',
+    targetUtilId: 'daily-planner',
+    targetUtilName: 'Daily Planner',
+    badgeColor: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/30',
+    is15Mastery: true,
+    category: 'Time Mastery'
+  },
+  {
+    id: 'moscow-prioritization',
+    name: 'MoSCoW Prioritization',
+    tagline: "Classify deliverables: Must have, Should have, Could have, Won't have.",
+    origin: 'Dai Clegg (Dynamic Systems Development)',
+    rule: 'Must-haves should never exceed 60% of total sprint capacity to avoid catastrophic crunch.',
+    steps: ['Must Have = Non-Negotiable Core', 'Should Have = Important But Workaround Exists', 'Could Have = Delight Features', "Won't Have = Explicitly Deferred"],
+    icon: 'list',
+    targetUtilId: 'todo-list',
+    targetUtilName: 'To-Do List',
+    badgeColor: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/30',
+    is15Mastery: true,
+    category: 'Time Mastery'
+  },
+  {
+    id: 'time-tracking-168',
+    name: '168 Hours Time Tracking',
+    tagline: 'Audit your complete weekly 168-hour budget across work, rest, relationships, and health.',
+    origin: 'Laura Vanderkam (168 Hours)',
+    rule: 'You have 168 hours every week. Subtract 56 for sleep, 45 for work—you have 67 discretionary hours to design intentionally.',
+    steps: ['Log Every Hour For 7 Days', 'Calculate Category Totals', 'Uncover Hidden 15+ Lost Hours', 'Re-Architect Weekly Schedule'],
+    icon: 'hourglass',
+    targetUtilId: 'time-tracker',
+    targetUtilName: 'Time Tracker',
+    badgeColor: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30',
+    is15Mastery: true,
+    category: 'Time Mastery'
+  },
+  {
+    id: 'warren-buffett-5-25',
+    name: "Warren Buffett's 5/25 Rule",
+    tagline: 'Ruthlessly avoid good goals to protect your absolute best goals from fragmentation.',
+    origin: 'Warren Buffett',
+    rule: 'Items 6 through 25 are your "Avoid at All Costs List" until the top 5 are fully accomplished.',
+    steps: ['List 25 Goals', 'Prioritize By Importance', 'Only Focus On The Top 5 Tasks', 'Ignore The Remaining 20 Tasks'],
+    icon: 'target',
+    targetUtilId: 'goal-tracker',
+    targetUtilName: 'Goal Tracker & Milestones',
+    badgeColor: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30',
+    is15Mastery: true,
+    category: 'Time Mastery'
   },
   {
     id: 'getting-things-done',
@@ -217,7 +355,458 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     targetUtilId: 'kanban-board',
     targetUtilName: 'Kanban Board & Flow Limiting',
     badgeColor: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/30',
-    is15Mastery: true
+    is15Mastery: true,
+    category: 'Time Mastery'
+  },
+
+  // =========================================================================
+  // --- 2. ACCELERATED LEARNING (Infographic 3: How to Learn 10x Faster) ---
+  // =========================================================================
+  {
+    id: 'feynman-technique',
+    name: 'The Feynman Technique',
+    tagline: 'Master any complex concept by explaining it in simple terms as if teaching a 12-year-old.',
+    origin: 'Richard Feynman (Nobel Laureate in Physics)',
+    rule: 'If you cannot explain it simply, you do not understand it well enough. Jargon conceals confusion.',
+    steps: ['1. Choose Target Concept', '2. Explain To A 12-Year-Old (No Jargon)', '3. Identify Gaps & Hand-Waving', '4. Review Source & Simplify with Analogy'],
+    icon: 'brain',
+    targetUtilId: 'note-taking-template',
+    targetUtilName: 'Note Taking Template',
+    badgeColor: 'bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/30',
+    is15Mastery: false,
+    category: 'Accelerated Learning'
+  },
+  {
+    id: 'active-recall',
+    name: 'Active Recall Retrieval',
+    tagline: 'Strengthen neural synapses by forcing your brain to retrieve knowledge without notes.',
+    origin: 'Cognitive Science & Natan Mohart',
+    rule: 'Passive re-reading creates an illusion of competence. Only effortful retrieval builds permanent mental pathways.',
+    steps: ['Read Material Intently Once', 'Close Material Completely', 'Force Brain To Retrieve & Write Summary', 'Check Gaps & Re-test Weak Points'],
+    icon: 'zap',
+    targetUtilId: 'habit-tracker',
+    targetUtilName: 'Habit Tracker',
+    badgeColor: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
+    is15Mastery: false,
+    category: 'Accelerated Learning'
+  },
+  {
+    id: 'spaced-repetition',
+    name: 'Spaced Repetition System (SRS)',
+    tagline: 'Review knowledge at expanding temporal intervals (Day 1, 3, 7, 21) to halt Ebbinghaus decay.',
+    origin: 'Hermann Ebbinghaus & SuperMemo',
+    rule: 'Memory decays exponentially unless retrieved right before the forgetting cliff. Expand spacing to cement retention.',
+    steps: ['Day 1: Initial Deep Encoding', 'Day 3: Rapid 5-Min Memory Retrieval', 'Day 7: Application & Problem Solving', 'Day 21: Final Consolidation Review'],
+    icon: 'clock',
+    targetUtilId: 'habit-tracker',
+    targetUtilName: 'Habit Tracker',
+    badgeColor: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/30',
+    is15Mastery: false,
+    category: 'Accelerated Learning'
+  },
+  {
+    id: 'harvard-learning-5',
+    name: '5 Harvard Learning Techniques',
+    tagline: 'Spaced Repetition, Practice Testing, Teaching Others, Active Note-Taking, and Feedback Loops.',
+    origin: 'Harvard Graduate School of Education',
+    rule: 'Synthesize outlines and concept maps; test yourself constantly; teach peers; seek rapid critical feedback.',
+    steps: ['1. Spaced Repetition Intervals', '2. High-Frequency Practice Testing', '3. Teaching Concepts To Peers', '4. Visual Concept Mapping', '5. Rapid Iterative Feedback Loops'],
+    icon: 'workflow',
+    targetUtilId: 'cogniguide-maker',
+    targetUtilName: 'CogniGuide Mind Map Studio',
+    badgeColor: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/30',
+    is15Mastery: false,
+    category: 'Accelerated Learning'
+  },
+  {
+    id: 'pareto-learning',
+    name: 'Pareto Principle in Accelerated Learning',
+    tagline: 'Identify the 20% core foundational concepts that solve 80% of real-world problems.',
+    origin: 'Vilfredo Pareto & Natan Mohart',
+    rule: 'In coding: arrays, strings, hash maps solve 80% of interview problems. Master fundamentals before obscure edge cases.',
+    steps: ['Analyze Problem Domain Distribution', 'Isolate Core 20% Foundational Mechanics', 'Drill Foundations To 95% Mastery', 'Ignore Peripheral Edge Cases Early'],
+    icon: 'trending',
+    targetUtilId: 'rice-scorer',
+    targetUtilName: 'RICE Priority Scorer',
+    badgeColor: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30',
+    is15Mastery: false,
+    category: 'Accelerated Learning'
+  },
+
+  // =========================================================================
+  // --- 3. STRESS & RESILIENCE (Infographic 5: Strategic Cheat Sheet for CEOs) ---
+  // =========================================================================
+  {
+    id: 'yerkes-dodson-law',
+    name: 'Yerkes-Dodson Law: The Stress Sweet Spot',
+    tagline: 'The Inverted-U Performance Curve: Modulate arousal to stay in optimal flow and prevent burnout.',
+    origin: 'Robert Yerkes & John Dodson (Harvard, 1908)',
+    rule: 'Stress is not the enemy—overload is. Too little stress triggers boredom; optimum stress triggers peak flow; excess triggers exhaustion.',
+    steps: ['Too Little Stress: Bored / Distracted', 'Optimum Stress: Peak Cognitive Performance', 'Too Much Stress: Mental Fatigue & Whacking', 'Excess Stress: Exhaustion & Severe Burnout'],
+    icon: 'brain',
+    targetUtilId: 'focus-timer',
+    targetUtilName: 'Focus Mode Timer',
+    badgeColor: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/30',
+    is15Mastery: false,
+    category: 'Stress & Energy'
+  },
+  {
+    id: 'four-as-stress-model',
+    name: 'The 4 A’s Stress Management Model',
+    tagline: 'Choose your stress response strategically: Avoid, Alter, Adapt, or Accept.',
+    origin: 'American Psychological Association & Eric Partaker',
+    rule: 'It is not about working harder; it is about responding strategically. Match the right A to every stress trigger.',
+    steps: ['Avoid: Cut unnecessary meetings & drop low-impact tasks', 'Alter: Delegate smarter & improve broken workflows', 'Adapt: Reframe stress as fuel ("why me" to "what now?")', 'Accept: Recognize what you cannot change today'],
+    icon: 'compass',
+    targetUtilId: 'daily-journal',
+    targetUtilName: 'Daily Journal & Reflections',
+    badgeColor: 'bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/30',
+    is15Mastery: false,
+    category: 'Stress & Energy'
+  },
+  {
+    id: 'tactical-micro-recovery',
+    name: 'Tactical Stress & Micro-Recovery Protocol',
+    tagline: '90-minute ultradian timeboxes paired with 5-10 minute nervous system resets (walk, breathe, think).',
+    origin: 'Eric Partaker (CEO Coach)',
+    rule: 'Executive function is directly proportional to micro-recovery frequency. 5 minutes of stillness clears cortisol.',
+    steps: ['Timeboxing: Block 90-min focus zones (no alerts)', 'Micro-Recovery Breaks: 5-10 min to reset between tasks', 'Exercise = Executive Function: 20 min non-negotiable', 'Guard Evening Circadian Boundaries'],
+    icon: 'timer',
+    targetUtilId: 'focus-timer',
+    targetUtilName: 'Focus Mode Timer',
+    badgeColor: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
+    is15Mastery: false,
+    category: 'Stress & Energy'
+  },
+  {
+    id: 'executive-weekly-debrief',
+    name: 'Executive Weekly Debrief (3 Questions)',
+    tagline: 'End each week with 3 strategic questions: What worked? What drained me? What needs to change?',
+    origin: 'Eric Partaker (The Strategic Cheat Sheet for CEOs)',
+    rule: 'Without structured retrospection, you repeat the same structural stress patterns week after week.',
+    steps: ['Q1: What worked exceptionally well this week?', 'Q2: What drained my cognitive & emotional energy?', 'Q3: What 1 systemic change will I make next week?', 'Archive Insights in Journal & Reset Capacity'],
+    icon: 'list',
+    targetUtilId: 'daily-journal',
+    targetUtilName: 'Daily Journal & Reflections',
+    badgeColor: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/30',
+    is15Mastery: false,
+    category: 'Stress & Energy'
+  },
+  {
+    id: 'strategic-no',
+    name: 'The Strategic "No" & Guarded Focus',
+    tagline: 'Every "yes" steals executive energy. Guard your focus capital like corporate treasury.',
+    origin: 'Eric Partaker & Warren Buffett',
+    rule: 'The difference between successful and elite performers is that elite performers say no to almost everything.',
+    steps: ['Pause Before Committing To Any New Request', 'Calculate Hidden Hours & Energy Cost', 'Deliver Clean, Respectful Boundary', 'Channel Reclaimed Time Into #1 Priority'],
+    icon: 'target',
+    targetUtilId: 'daily-journal',
+    targetUtilName: 'Daily Journal & Reflections',
+    badgeColor: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30',
+    is15Mastery: false,
+    category: 'Stress & Energy'
+  },
+
+  // =========================================================================
+  // --- 4. ANTI-PATTERNS & TIME WASTERS (Infographic 1: 12 Time Wasters) ---
+  // =========================================================================
+  {
+    id: 'tw-perfectionism',
+    name: 'Anti-Pattern: Perfectionism Paralysis',
+    tagline: 'Perfection is an illusion that hinders progress and creativity.',
+    origin: 'Véronique Barrot',
+    rule: 'Ship the messy v1. A good plan executed violently today is far better than a perfect plan next week.',
+    steps: ['Notice Perfectionist Hesitation', 'Lower Scope to "Ugly V1"', 'Timebox 15-Minute Draft', 'Ship & Iterate From Real Feedback'],
+    icon: 'boxes',
+    targetUtilId: 'todo-list',
+    targetUtilName: 'To-Do List',
+    badgeColor: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/30',
+    is15Mastery: false,
+    category: 'Anti-Patterns (Wasters)'
+  },
+  {
+    id: 'tw-lack-of-priorities',
+    name: 'Anti-Pattern: Lack of Priorities',
+    tagline: 'Without clear priorities, everything seems important and urgent.',
+    origin: 'Véronique Barrot',
+    rule: 'If you have more than 3 priorities, you have none. Anchor to your #1 Most Important Task (MIT).',
+    steps: ['Audit Flooded Queue', 'Force Rank by Strategic Leverage', 'Isolate Top 1 MIT', 'Fence Calendar For MIT Execution'],
+    icon: 'grid',
+    targetUtilId: 'eisenhower-matrix',
+    targetUtilName: 'Eisenhower Matrix',
+    badgeColor: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30',
+    is15Mastery: false,
+    category: 'Anti-Patterns (Wasters)'
+  },
+  {
+    id: 'tw-waiting-for-inspiration',
+    name: 'Anti-Pattern: Waiting for Inspiration',
+    tagline: 'Inspiration is cultivated through physical action, never idle waiting.',
+    origin: 'Véronique Barrot',
+    rule: 'Amateurs sit and wait for inspiration; professionals just sit down and go to work.',
+    steps: ['Acknowledge Mental Inertia', 'Engage 5-Second Countdown (5-4-3-2-1)', 'Type First Incomplete Sentence', 'Momentum Ignites Neural Flow'],
+    icon: 'zap',
+    targetUtilId: 'focus-timer',
+    targetUtilName: 'Focus Mode Timer',
+    badgeColor: 'bg-amber-500/10 text-amber-500 dark:text-amber-300 border-amber-500/30',
+    is15Mastery: false,
+    category: 'Anti-Patterns (Wasters)'
+  },
+  {
+    id: 'tw-doing-everything-yourself',
+    name: 'Anti-Pattern: Doing Everything Yourself',
+    tagline: 'Delegation is not a sign of weakness but of high-leverage smart leadership.',
+    origin: 'Véronique Barrot',
+    rule: 'Focus strictly on your zone of genius. Delegate or automate tasks where someone else or AI is 80% as capable.',
+    steps: ['Identify Low-ROI Repetitive Tasks', 'Document Quick 3-Step SOP', 'Delegate or Automate via AI Scripts', 'Inspect Outputs Weekly'],
+    icon: 'sliders',
+    targetUtilId: 'impact-effort',
+    targetUtilName: 'Impact vs. Effort Matrix',
+    badgeColor: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/30',
+    is15Mastery: false,
+    category: 'Anti-Patterns (Wasters)'
+  },
+  {
+    id: 'tw-unfinished-tasks',
+    name: 'Anti-Pattern: Clutter of Unfinished Tasks',
+    tagline: 'Each open loop and unfinished task clutters your cognitive working memory.',
+    origin: 'Véronique Barrot & Bluma Zeigarnik',
+    rule: 'Close open loops ruthlessly. Either finish the task, defer it with an explicit calendar date, or formally kill it.',
+    steps: ['List All Dangling Half-Finished Loops', 'Kill 50% Obsolete Items Immediately', 'Sprint Finish <15m Items Today', 'Schedule Remaining 20% on Calendar'],
+    icon: 'list',
+    targetUtilId: 'todo-list',
+    targetUtilName: 'To-Do List',
+    badgeColor: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/30',
+    is15Mastery: false,
+    category: 'Anti-Patterns (Wasters)'
+  },
+  {
+    id: 'tw-pleasing-everybody',
+    name: 'Anti-Pattern: Trying to Please Everybody',
+    tagline: 'It is an impossible task that diverts you from your true path.',
+    origin: 'Véronique Barrot',
+    rule: 'Saying yes to someone else’s minor request is saying no to your life’s major objective.',
+    steps: ['Pause Before Agreeing Automatically', 'Evaluate Request Against Quarterly Goals', 'Deliver Firm, Polite Boundary', 'Re-anchor Focus on Personal Mission'],
+    icon: 'compass',
+    targetUtilId: 'daily-journal',
+    targetUtilName: 'Daily Journal & Reflections',
+    badgeColor: 'bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/30',
+    is15Mastery: false,
+    category: 'Anti-Patterns (Wasters)'
+  },
+  {
+    id: 'tw-complaining-energy-drain',
+    name: 'Anti-Pattern: Complaining & Rumination',
+    tagline: 'It drains mental energy and solves nothing. Action does.',
+    origin: 'Véronique Barrot & Marcus Aurelius',
+    rule: 'Separate what is in your control from what is not. Pivot immediately from "Why me?" to "What is my next action?"',
+    steps: ['Catch First Complaint Thought', 'Ask: Is This In My Direct Control?', 'Discard Uncontrollables Instantly', 'Execute Next Practical Step'],
+    icon: 'check',
+    targetUtilId: 'daily-journal',
+    targetUtilName: 'Daily Journal & Reflections',
+    badgeColor: 'bg-slate-500/10 text-slate-600 dark:text-slate-400 border-slate-500/30',
+    is15Mastery: false,
+    category: 'Anti-Patterns (Wasters)'
+  },
+  {
+    id: 'tw-repeating-same-mistakes',
+    name: 'Anti-Pattern: Repeating the Same Mistakes',
+    tagline: 'Repeating the same mistakes keeps you stuck in place without compounding.',
+    origin: 'Véronique Barrot & Ray Dalio',
+    rule: 'Pain + Reflection = Progress. Run a 5-minute post-mortem on every breakdown to build a permanent defensive heuristic.',
+    steps: ['Log Point of Failure Honestly', 'Identify Root Cause Structural Trigger', 'Write 1 System Rule To Prevent Recurrence', 'Add To Daily Execution Checklist'],
+    icon: 'workflow',
+    targetUtilId: 'daily-journal',
+    targetUtilName: 'Daily Journal & Reflections',
+    badgeColor: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/30',
+    is15Mastery: false,
+    category: 'Anti-Patterns (Wasters)'
+  },
+
+  // =========================================================================
+  // --- 5. EXECUTION & DAILY FLOW (Infographic 4: Time Management Cheatsheet) ---
+  // =========================================================================
+  {
+    id: 'domino-effect',
+    name: 'The Domino Effect (The ONE Thing)',
+    tagline: 'Order tasks so that knocking down the lead domino automatically topples subsequent obstacles.',
+    origin: 'Gary Keller & Jay Papasan',
+    rule: 'Ask: "What is the ONE thing I can do such that by doing it, everything else will be easier or unnecessary?"',
+    steps: ['Identify All Pending Deliverables', 'Ask The Keystone Question', 'Isolate Lead Keystone Domino', 'Execute With 100% Focus'],
+    icon: 'workflow',
+    targetUtilId: 'eisenhower-matrix',
+    targetUtilName: 'Eisenhower Matrix',
+    badgeColor: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
+    is15Mastery: false,
+    category: 'Execution Flow'
+  },
+  {
+    id: 'not-to-do-list',
+    name: 'The Not-To-Do List',
+    tagline: 'Explicitly ban low-leverage, non-essential tasks: Automate, Delegate, or Eliminate.',
+    origin: 'Tim Ferriss & Dr. Miro Bada',
+    rule: 'What you don’t do determines what you can do. A Not-To-Do list protects you from productive procrastination.',
+    steps: ['List Recurring Time Drains', 'Classify: Automate / Delegate / Kill', 'Post List In Visual Sight', 'Refuse Entry Into Daily Queue'],
+    icon: 'list',
+    targetUtilId: 'todo-list',
+    targetUtilName: 'To-Do List',
+    badgeColor: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/30',
+    is15Mastery: false,
+    category: 'Execution Flow'
+  },
+  {
+    id: 'airplane-mode',
+    name: 'Airplane Mode Focus Protocol',
+    tagline: 'Total digital quarantine: sever all alerts, chimes, and notifications during focus sprints.',
+    origin: 'Cal Newport (Deep Work) & Dr. Miro Bada',
+    rule: 'A single notification ping breaks working memory and takes 23 minutes to fully recover.',
+    steps: ['Toggle Phone to Airplane Mode', 'Close Slack, Email, and Social Tabs', 'Engage Full-Screen Single Window', 'Sprint With Zero Distractions'],
+    icon: 'zap',
+    targetUtilId: 'focus-timer',
+    targetUtilName: 'Focus Mode Timer',
+    badgeColor: 'bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/30',
+    is15Mastery: false,
+    category: 'Execution Flow'
+  },
+  {
+    id: 'power-hour',
+    name: 'The Power Hour',
+    tagline: 'Block 60 uninterrupted minutes focused exclusively on a major needle-moving deliverable.',
+    origin: 'Dr. Miro Bada (Peak Protocol)',
+    rule: '60 minutes of unbroken immersion achieves more than 5 hours of distracted multitasking.',
+    steps: ['Define Single Deliverable Scope', 'Lock Door & Disable Notifications', 'Set 60-Minute Countdown Timer', 'Execute Relentlessly Until Chime'],
+    icon: 'flame',
+    targetUtilId: 'focus-timer',
+    targetUtilName: 'Focus Mode Timer',
+    badgeColor: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30',
+    is15Mastery: false,
+    category: 'Execution Flow'
+  },
+  {
+    id: 'closing-the-day',
+    name: 'Closing The Day (Shutdown Ritual)',
+    tagline: 'Dedicated evening shutdown: wrap pending tasks, review wins, and stage tomorrow’s top 3.',
+    origin: 'Cal Newport & Peak Protocol',
+    rule: 'Never end the day with open cognitive loops. Formally shut down work to allow deep neurological recovery.',
+    steps: ['Review Completed Daily Tasks', 'Update In-Progress Items & Notes', 'Select Tomorrow’s Top 3 Priorities', 'Say "Shutdown Complete" & Disconnect'],
+    icon: 'clock',
+    targetUtilId: 'daily-journal',
+    targetUtilName: 'Daily Journal & Reflections',
+    badgeColor: 'bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/30',
+    is15Mastery: false,
+    category: 'Execution Flow'
+  },
+  {
+    id: 'unfinished-symphony',
+    name: 'The Unfinished Symphony (Zeigarnik Starter)',
+    tagline: 'Intentionally start intimidating tasks to harness psychological tension that drives completion.',
+    origin: 'Dr. Bluma Zeigarnik & Peak Protocol',
+    rule: 'The human mind hates unfinished tasks. Starting for just 5 minutes creates cognitive pull to see it through.',
+    steps: ['Pick Most Intimidating Task', 'Commit to Working Only 5 Minutes', 'Create Imperfect Open Loop', 'Let Zeigarnik Drive Momentum'],
+    icon: 'hourglass',
+    targetUtilId: 'focus-timer',
+    targetUtilName: 'Focus Mode Timer',
+    badgeColor: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/30',
+    is15Mastery: false,
+    category: 'Execution Flow'
+  },
+  {
+    id: 'seesaw-system',
+    name: 'The Seesaw System',
+    tagline: 'Rhythmically balance high-intensity cognitive sprints with low-stress restorative recovery.',
+    origin: 'Dr. Miro Bada (Peak Protocol)',
+    rule: 'You cannot sprint all day. Alternate intense problem solving with physical movement, hydration, or walk breaks.',
+    steps: ['Sprint 90 Mins Deep Work', 'Seesaw to 15 Mins Physical Motion', 'Batch Low-Cognitive Housekeeping', 'Protect Evening Cognitive Downtime'],
+    icon: 'sliders',
+    targetUtilId: 'habit-tracker',
+    targetUtilName: 'Habit Tracker',
+    badgeColor: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
+    is15Mastery: false,
+    category: 'Execution Flow'
+  },
+  {
+    id: 'wiseman-method',
+    name: 'The 5-Second Rule',
+    tagline: 'Bypass hesitation and amygdala paralysis with an immediate 5-4-3-2-1 countdown to action.',
+    origin: 'Mel Robbins & Dr. Miro Bada',
+    rule: 'The moment you have an instinct to act on a goal, count 5-4-3-2-1 and physically move before your brain invents an excuse.',
+    steps: ['Feel Hesitation Or Resistance', 'Count Down: 5 - 4 - 3 - 2 - 1', 'Physically Move & Initiate Action', 'Bypass Prefrontal Rationalization'],
+    icon: 'zap',
+    targetUtilId: 'focus-timer',
+    targetUtilName: 'Focus Mode Timer',
+    badgeColor: 'bg-amber-500/10 text-amber-500 dark:text-amber-300 border-amber-500/30',
+    is15Mastery: true,
+    category: 'Execution Flow'
+  },
+  {
+    id: '3-3-3-method',
+    name: '3-3-3 Method',
+    tagline: 'A balanced daily container: 3 hours of deep work, 3 medium tasks, 3 micro tasks.',
+    origin: 'Oliver Burkeman (Four Thousand Weeks)',
+    rule: 'Protect 3 uninterrupted morning hours for your primary project before touching administrative overhead.',
+    steps: ['3 Hrs Deep Work (Main Project)', '3 Medium Tasks (Urgent/Operational)', '3 Small Tasks (Admin/Maintenance)'],
+    icon: 'clock',
+    targetUtilId: 'daily-planner',
+    targetUtilName: 'Daily Planner',
+    badgeColor: 'bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/30',
+    is15Mastery: true,
+    category: 'Execution Flow'
+  },
+  {
+    id: '2-minute-rule',
+    name: '2-Minute Rule',
+    tagline: 'If an actionable item takes less than 2 minutes, execute it immediately.',
+    origin: 'David Allen (Getting Things Done)',
+    rule: 'Never store, log, or categorize an action that takes less time to finish than it takes to write down.',
+    steps: ['Receive Incoming Item', 'Evaluate: Takes < 2 Minutes?', 'If Yes: Do It Immediately', 'If No: Delegate Or Defer To Matrix'],
+    icon: 'check',
+    targetUtilId: 'todo-list',
+    targetUtilName: 'To-Do List',
+    badgeColor: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
+    is15Mastery: true,
+    category: 'Execution Flow'
+  },
+  {
+    id: '5-5-rule',
+    name: '5/5 Rule',
+    tagline: 'Emotional cognitive filter: if it won’t matter in 5 years, don’t spend 5 minutes upset.',
+    origin: 'Cognitive Behavioral Reframing',
+    rule: 'Conserve prefrontal bandwidth by discarding low-stakes friction and micro-annoyances instantly.',
+    steps: ['Notice Stress Or Rumination', 'Ask: Will This Matter In 5 Years?', 'If No: Grant Maximum 5 Minutes Attention', 'Release Attention & Return To MIT'],
+    icon: 'compass',
+    targetUtilId: 'daily-journal',
+    targetUtilName: 'Daily Journal & Reflections',
+    badgeColor: 'bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/30',
+    is15Mastery: true,
+    category: 'Stress & Energy'
+  },
+  {
+    id: 'williams-method',
+    name: 'Williams Method',
+    tagline: 'Categorize incoming work into Major, Medium, and Minor streams.',
+    origin: 'Williams Operational Work Classification',
+    rule: 'Never let Minor tasks masquerade as progress while Major deliverables stall.',
+    steps: ['Major = High Strategic Leverage', 'Medium = Standard Operational Deadlines', 'Minor = Micro Chores & Housekeeping'],
+    icon: 'sliders',
+    targetUtilId: 'impact-effort',
+    targetUtilName: 'Impact vs. Effort Matrix',
+    badgeColor: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/30',
+    is15Mastery: true,
+    category: 'Execution Flow'
+  },
+  {
+    id: 'task-batching',
+    name: 'Task Batching',
+    tagline: 'Group similar cognitive tasks together to drastically cut context switching.',
+    origin: 'Cognitive Ergonomics & Flow Science',
+    rule: 'Every context switch incurs a 23-minute cognitive penalty. Batch all emails, phone calls, or reviews into single sessions.',
+    steps: ['Group Similar Tasks Together', 'Batch All Communications At Once', 'Batch All Invoicing & Admin In One Window', 'Reduce Distractions & Increase Efficiency'],
+    icon: 'boxes',
+    targetUtilId: 'kanban-board',
+    targetUtilName: 'Kanban Board & Flow Limiting',
+    badgeColor: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/30',
+    is15Mastery: true,
+    category: 'Time Mastery'
   },
   {
     id: '80-20-rule',
@@ -230,7 +819,8 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     targetUtilId: 'rice-scorer',
     targetUtilName: 'RICE Priority Scorer',
     badgeColor: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30',
-    is15Mastery: true
+    is15Mastery: true,
+    category: 'Time Mastery'
   },
   {
     id: 'parkinsons-law',
@@ -243,7 +833,8 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     targetUtilId: 'deadline-buffer-planner',
     targetUtilName: 'Deadline Buffer Planner',
     badgeColor: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/30',
-    is15Mastery: true
+    is15Mastery: true,
+    category: 'Time Mastery'
   },
   {
     id: 'map-of-productivity',
@@ -256,7 +847,8 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     targetUtilId: 'cogniguide-maker',
     targetUtilName: 'CogniGuide Mind Map Studio',
     badgeColor: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/30',
-    is15Mastery: true
+    is15Mastery: true,
+    category: 'Time Mastery'
   },
   {
     id: 'time-audit',
@@ -269,10 +861,13 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     targetUtilId: 'time-tracker',
     targetUtilName: 'Time Tracker',
     badgeColor: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/30',
-    is15Mastery: true
+    is15Mastery: true,
+    category: 'Time Mastery'
   },
 
-  // --- ADVANCED COGNITIVE & ARCHITECTURAL FRAMEWORKS ---
+  // =========================================================================
+  // --- 6. ADVANCED COGNITIVE & ARCHITECTURAL FRAMEWORKS ---
+  // =========================================================================
   {
     id: 'the-ivy-lee-method',
     name: 'The Ivy Lee Method',
@@ -283,19 +878,8 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     icon: 'list',
     targetUtilId: 'todo-list',
     targetUtilName: 'To-Do List',
-    badgeColor: 'bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border-[#2E7D5B]/30'
-  },
-  {
-    id: 'kanban-flow',
-    name: 'Kanban Flow & WIP Limits',
-    tagline: 'Visualize workflow stages and enforce strict Work-In-Progress limits.',
-    origin: 'Taiichi Ohno (Toyota Production System)',
-    rule: 'Stop starting, start finishing. Limit In-Progress column to maximum 3 items to preserve velocity.',
-    steps: ['Visualize Tasks On Board', 'Set Strict WIP Limit (Max 3 Active)', 'Pull Next Task Only When Active Is Done', 'Eliminate Bottlenecks Fast'],
-    icon: 'workflow',
-    targetUtilId: 'kanban-board',
-    targetUtilName: 'Kanban Board & Flow Limiting',
-    badgeColor: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/30'
+    badgeColor: 'bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border-[#2E7D5B]/30',
+    category: 'Execution Flow'
   },
   {
     id: 'pickle-jar-theory',
@@ -307,7 +891,8 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     icon: 'boxes',
     targetUtilId: 'daily-planner',
     targetUtilName: 'Daily Planner',
-    badgeColor: 'bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/30'
+    badgeColor: 'bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/30',
+    category: 'Execution Flow'
   },
   {
     id: 'habit-stacking',
@@ -319,7 +904,8 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     icon: 'compass',
     targetUtilId: 'habit-tracker',
     targetUtilName: 'Habit Tracker',
-    badgeColor: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
+    badgeColor: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
+    category: 'Execution Flow'
   },
   {
     id: 'rice-scoring',
@@ -331,19 +917,8 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     icon: 'sliders',
     targetUtilId: 'rice-scorer',
     targetUtilName: 'RICE Priority Scorer',
-    badgeColor: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/30'
-  },
-  {
-    id: 'moscow-prioritization',
-    name: 'MoSCoW Prioritization',
-    tagline: 'Classify deliverables: Must have, Should have, Could have, Won’t have.',
-    origin: 'Dai Clegg (Dynamic Systems Development)',
-    rule: 'Must-haves should never exceed 60% of total sprint capacity to avoid catastrophic crunch.',
-    steps: ['Must Have = Non-Negotiable Core', 'Should Have = Important But Workaround Exists', 'Could Have = Delight Features', 'Won’t Have = Explicitly Deferred'],
-    icon: 'list',
-    targetUtilId: 'todo-list',
-    targetUtilName: 'To-Do List',
-    badgeColor: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/30'
+    badgeColor: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/30',
+    category: 'Time Mastery'
   },
   {
     id: 'impact-effort-matrix',
@@ -355,7 +930,8 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     icon: 'grid',
     targetUtilId: 'impact-effort',
     targetUtilName: 'Impact vs. Effort Matrix',
-    badgeColor: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30'
+    badgeColor: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30',
+    category: 'Time Mastery'
   },
   {
     id: 'dependency-unblocking',
@@ -367,7 +943,8 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     icon: 'workflow',
     targetUtilId: 'kanban-board',
     targetUtilName: 'Kanban Board & Flow Limiting',
-    badgeColor: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/30'
+    badgeColor: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/30',
+    category: 'Execution Flow'
   },
   {
     id: 'deadline-buffer-planning',
@@ -379,7 +956,8 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     icon: 'calendar',
     targetUtilId: 'deadline-buffer-planner',
     targetUtilName: 'Deadline & Buffer Planner',
-    badgeColor: 'bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border-[#2E7D5B]/30'
+    badgeColor: 'bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border-[#2E7D5B]/30',
+    category: 'Time Mastery'
   },
   {
     id: 'systems-thinking',
@@ -391,7 +969,8 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     icon: 'brain',
     targetUtilId: 'kanban-board',
     targetUtilName: 'Kanban Board & Flow Limiting',
-    badgeColor: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/30'
+    badgeColor: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/30',
+    category: 'Accelerated Learning'
   }
 ];
 

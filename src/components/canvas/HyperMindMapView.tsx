@@ -285,8 +285,155 @@ export const PRODUCTIVITY_MAP_MINDMAP_DATA: MindMapNodeData = {
   ]
 };
 
+
+export const CHRIS_BAILEY_12_HACKS_MINDMAP_DATA: MindMapNodeData = {
+  id: 'root-chris-bailey-12-hacks',
+  text: '12 Hacks for Extreme Productivity (Chris Bailey)',
+  icon: 'zap',
+  pillar: 'mental',
+  status: 'in-progress',
+  color: '#2E7D5B',
+  notes: '# 12 Hacks for Extreme Productivity\n\n**Author:** Chris Bailey (*The Productivity Project* & *Hyperfocus*)\n\n### The Core Axiom:\n> \"You don\'t always have a productivity problem. Sometimes you have an **attention problem**.\\n> Too many meetings. Too many tasks. Too much switching.\\n> So instead of working harder, make your work easier to focus on.\"',
+  children: [
+    {
+      id: 'cb-branch-attention-shields',
+      text: '1. Attention Shields & Boundaries',
+      icon: 'shield',
+      pillar: 'mental',
+      color: '#0EA5E9',
+      arrowLabel: 'Protect Focus',
+      status: 'in-progress',
+      children: [
+        {
+          id: 'cb-fewer-meetings',
+          text: '#1 Have Fewer Meetings',
+          status: 'done',
+          notes: 'Meetings quietly consume the time you need to actually work. Ask: \"Does this really need a meeting?\" Cancel the unnecessary ones. Keep the essential ones short and focused.'
+        },
+        {
+          id: 'cb-be-selfish',
+          text: '#3 Be Selfish Daily',
+          status: 'done',
+          notes: 'You don\'t need 8 hours of uninterrupted productivity. You need periods where nothing else gets your attention. Shut out the world, put distractions away, and work deeply on what matters most.'
+        },
+        {
+          id: 'cb-say-no',
+          text: '#7 Say \"No Because...\"',
+          status: 'done',
+          notes: 'Every yes takes your time, attention, and energy. If something doesn\'t align with your priorities, it\'s okay to decline. Protect your time before others spend it for you.'
+        },
+        {
+          id: 'cb-digital-detox',
+          text: '#8 Digital Detox',
+          status: 'done',
+          notes: 'Schedule regular periods away from digital screens. Go for a walk, get coffee, or chat without any devices. Reset mental clarity to attack the next block.'
+        }
+      ]
+    },
+    {
+      id: 'cb-branch-urgency',
+      text: '2. Urgency & Time Horizons',
+      icon: 'clock',
+      pillar: 'financial',
+      color: '#E11D48',
+      arrowLabel: 'Compress Time',
+      status: 'in-progress',
+      children: [
+        {
+          id: 'cb-mini-crisis',
+          text: '#2 Create a Mini Crisis',
+          status: 'done',
+          notes: 'Give yourself unlimited time and work tends to expand. Instead: Set a deadline. Work inside that smaller window. A little pressure forces you to notice what actually matters. Less time. More focus.'
+        },
+        {
+          id: 'cb-10min-meeting',
+          text: '#7b Richard Branson\'s 10-Minute Meeting',
+          status: 'done',
+          notes: 'One topic. One decision. 10 minutes. Short meetings force clearer thinking, quicker decisions, and better preparation.'
+        },
+        {
+          id: 'cb-time-blocking',
+          text: '#9 Time Blocking',
+          status: 'done',
+          notes: 'Set aside dedicated chunks of time for specific activities. Plan your day in blocks and commit to each window.'
+        }
+      ]
+    },
+    {
+      id: 'cb-branch-energy',
+      text: '3. Energy & Biological State',
+      icon: 'flame',
+      pillar: 'physical',
+      color: '#F59E0B',
+      arrowLabel: 'Body & Neurochemistry',
+      status: 'in-progress',
+      children: [
+        {
+          id: 'cb-sweat',
+          text: '#4 Start With Sweat',
+          status: 'done',
+          notes: 'Before demanding more from your brain, move your body. Morning exercise boosts energy, clarity, and momentum. Don\'t underestimate what changing your physical state does for your mental state.'
+        },
+        {
+          id: 'cb-biological-scheduling',
+          text: '#7c Biological Prime Time Scheduling',
+          status: 'done',
+          notes: '10 AM: Hardest Tasks (Peak energy), 12 PM: Creative Tasks, 2 PM: Admin Tasks, 4 PM: Meetings and Low-Cognition syncs.'
+        }
+      ]
+    },
+    {
+      id: 'cb-branch-execution',
+      text: '4. Execution Momentum & Antifragility',
+      icon: 'target',
+      pillar: 'mental',
+      color: '#10B981',
+      arrowLabel: 'Momentum',
+      status: 'in-progress',
+      children: [
+        {
+          id: 'cb-ditch-perfection',
+          text: '#5 Ditch Perfectionism',
+          status: 'done',
+          notes: 'Perfectionism feels productive, but waiting until everything is perfect keeps you stuck. Aim for: Good enough -> Done -> Improve. Progress creates momentum.'
+        },
+        {
+          id: 'cb-eat-frog',
+          text: '#6 Eat That Frog',
+          status: 'done',
+          notes: 'Do the one task you really don\'t want to do first. Start with the hardest task. Once it\'s finished, everything else feels lighter.'
+        },
+        {
+          id: 'cb-ivy-lee',
+          text: '#8b Ivy Lee It (#1 to #6)',
+          status: 'done',
+          notes: 'Before tomorrow begins, write down 6 priorities. Execute strictly #1 -> #2 -> #3 -> #4 -> #5 -> #6 in order. Don\'t jump around. Move unfinished tasks to tomorrow.'
+        },
+        {
+          id: 'cb-batch-conquer',
+          text: '#9b Batch & Conquer',
+          status: 'done',
+          notes: 'Constant switching drains mental energy. Group similar tasks: Emails, Calls, Admin. Fewer switches mean more attention stays on the work.'
+        },
+        {
+          id: 'cb-4-quarter',
+          text: '#10 The 4-Quarter Comeback',
+          status: 'done',
+          notes: 'Bad morning? Don\'t throw away the entire day. Divide your day into 4 quarters. Missed one? Reset at the next. You don\'t need to wait for tomorrow to get back on track.'
+        }
+      ]
+    }
+  ]
+};
+
 // Preset Templates
 const TEMPLATES: Record<string, { name: string; description: string; data: MindMapNodeData }> = {
+  'chris-bailey-12-hacks': {
+    name: 'Chris Bailey: 12 Hacks for Extreme Productivity',
+    description: 'The Attention Engine: Overcome meetings, task switching, and procrastination with 12 battle-tested rules',
+    data: CHRIS_BAILEY_12_HACKS_MINDMAP_DATA
+  },
+
   'map-of-productivity': {
     name: 'The Map of Productivity (Efficiency × Effectiveness)',
     description: 'Cognitive Science Framework balancing Speed/Systems/AI with High-Leverage 80/20 & Parkinson Deadlines',

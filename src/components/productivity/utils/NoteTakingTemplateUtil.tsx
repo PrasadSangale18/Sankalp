@@ -18,10 +18,11 @@ import {
   Check, 
   ChevronDown, 
   RotateCcw,
-  PlusCircle
+  PlusCircle,
+  Sparkles
 } from 'lucide-react';
 
-export type NoteMethod = 'cornell' | 'outline' | 'mindmap' | 'charting';
+export type NoteMethod = 'cornell' | 'outline' | 'mindmap' | 'charting' | 'feynman';
 
 interface CornellData {
   topic: string;
@@ -52,11 +53,21 @@ interface ChartingData {
   rows: string[][];
 }
 
+
+interface FeynmanData {
+  topic: string;
+  simpleExplanation: string;
+  knowledgeGaps: string;
+  analogy: string;
+  refinedSummary: string;
+}
+
 interface ClassNotesData {
   cornell: CornellData;
   outline: OutlineData;
   mindmap: MindMapData;
   charting: ChartingData;
+  feynman: FeynmanData;
 }
 
 const DEFAULT_CORNELL: CornellData = {
@@ -114,11 +125,21 @@ const DEFAULT_CHARTING: ChartingData = {
   ]
 };
 
+
+const DEFAULT_FEYNMAN: FeynmanData = {
+  topic: 'Asynchronous Event Loop in JavaScript',
+  simpleExplanation: 'Imagine a restaurant with one busy waiter (the single thread). When a customer orders a pizza that takes 20 minutes to bake, the waiter does not freeze in place. He hands the ticket to the kitchen (Web APIs/Background) and continues serving drinks to other tables. When the oven timer dings, the kitchen puts a pickup ticket on the counter (Callback Queue). When the waiter finishes his current table (Call Stack empty), he picks up the ticket and serves the pizza.',
+  knowledgeGaps: 'Initially struggled to explain microtasks vs macrotasks. Key distinction: Microtasks (Promises/queueMicrotask) always cut the queue and resolve BEFORE the next macrotask (setTimeout).',
+  analogy: 'A restaurant waiter who never stops serving tables while food is baking in the background kitchen.',
+  refinedSummary: 'Non-blocking single-threaded concurrency achieved by delegating I/O and polling the task queue whenever the execution call stack becomes idle.'
+};
+
 const DEFAULT_CLASS_DATA: ClassNotesData = {
   cornell: DEFAULT_CORNELL,
   outline: DEFAULT_OUTLINE,
   mindmap: DEFAULT_MINDMAP,
-  charting: DEFAULT_CHARTING
+  charting: DEFAULT_CHARTING,
+  feynman: DEFAULT_FEYNMAN
 };
 
 export const NoteTakingTemplateUtil: React.FC = () => {
@@ -211,7 +232,8 @@ export const NoteTakingTemplateUtil: React.FC = () => {
         cornell: { topic: '', cues: '', notes: '', summary: '' },
         outline: { topic: '', content: '' },
         mindmap: { topic: '', branches: [{ id: Date.now().toString(), title: 'Main Branch', items: ['Point 1'] }] },
-        charting: { topic: '', headers: ['Category', 'Key Points', 'Remarks'], rows: [['', '', '']] }
+        charting: { topic: '', headers: ['Category', 'Key Points', 'Remarks'], rows: [['', '', '']] },
+        feynman: { topic: '', simpleExplanation: '', knowledgeGaps: '', analogy: '', refinedSummary: '' }
       };
       saveAllNotes({ ...allNotes, [trimmed]: initial });
     }
@@ -502,7 +524,8 @@ export const NoteTakingTemplateUtil: React.FC = () => {
           { id: 'cornell', label: 'Cornell' },
           { id: 'outline', label: 'Outline' },
           { id: 'mindmap', label: 'Mind Map' },
-          { id: 'charting', label: 'Charting' }
+          { id: 'charting', label: 'Charting' },
+          { id: 'feynman', label: '🧠 Feynman (10x Learn)' }
         ].map(t => (
           <button
             key={t.id}
@@ -887,6 +910,80 @@ export const NoteTakingTemplateUtil: React.FC = () => {
                 </tbody>
               </table>
             </div>
+          </div>
+        </div>
+      )}
+
+      
+      {/* METHOD 5: FEYNMAN TECHNIQUE (10x Accelerated Learning) */}
+      {activeMethod === 'feynman' && (
+        <div className="space-y-4">
+          <div className="p-3 rounded-xl bg-sky-500/10 border border-sky-500/20 text-xs text-sky-700 dark:text-sky-300 flex items-start gap-2.5">
+            <Sparkles size={16} className="text-sky-500 shrink-0 mt-0.5" />
+            <div>
+              <span className="font-bold block">The Feynman Technique (Natan Mohart & Richard Feynman)</span>
+              <span>1. Choose a concept &bull; 2. Explain to a 12-year-old without jargon &bull; 3. Pinpoint where you stumble &bull; 4. Simplify with a vivid analogy.</span>
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="text-xs text-slate-400 block font-medium">1. Target Concept / Topic to Master</label>
+            <input
+              type="text"
+              value={currentData.feynman?.topic ?? ''}
+              onChange={(e) => updateMethodData('feynman', { ...(currentData.feynman || DEFAULT_FEYNMAN), topic: e.target.value })}
+              placeholder="e.g. Asynchronous Event Loop in JavaScript"
+              className="w-full px-3.5 py-2 rounded-lg bg-[#2a2b2a] border border-[#414441] text-sm text-slate-100 focus:outline-none focus:border-slate-400"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between">
+              <label className="text-xs text-slate-400 block font-medium">2. Plain Explanation (As if teaching a 12-year-old, ZERO jargon)</label>
+              <span className="text-[10px] text-slate-500 font-mono">No buzzwords allowed</span>
+            </div>
+            <textarea
+              rows={4}
+              value={currentData.feynman?.simpleExplanation ?? ''}
+              onChange={(e) => updateMethodData('feynman', { ...(currentData.feynman || DEFAULT_FEYNMAN), simpleExplanation: e.target.value })}
+              placeholder="Explain the idea using everyday words that anyone in middle school could follow..."
+              className="w-full p-3 rounded-lg bg-[#2a2b2a] border border-[#414441] text-sm text-slate-100 focus:outline-none focus:border-slate-400 leading-relaxed font-sans"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-1.5">
+              <label className="text-xs text-slate-400 block font-medium">3. Knowledge Gaps & Stumble Points</label>
+              <textarea
+                rows={3}
+                value={currentData.feynman?.knowledgeGaps ?? ''}
+                onChange={(e) => updateMethodData('feynman', { ...(currentData.feynman || DEFAULT_FEYNMAN), knowledgeGaps: e.target.value })}
+                placeholder="Where did you hesitate? Which definition did you have to look up again?"
+                className="w-full p-3 rounded-lg bg-[#2a2b2a] border border-[#414441] text-xs text-slate-100 focus:outline-none focus:border-slate-400 leading-relaxed font-sans"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="text-xs text-slate-400 block font-medium">4. Real-World Analogy & Metaphor</label>
+              <textarea
+                rows={3}
+                value={currentData.feynman?.analogy ?? ''}
+                onChange={(e) => updateMethodData('feynman', { ...(currentData.feynman || DEFAULT_FEYNMAN), analogy: e.target.value })}
+                placeholder="e.g. A busy restaurant waiter serving tables while food is baking in the kitchen..."
+                className="w-full p-3 rounded-lg bg-[#2a2b2a] border border-[#414441] text-xs text-slate-100 focus:outline-none focus:border-slate-400 leading-relaxed font-sans"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="text-xs text-slate-400 block font-medium">5. Refined Crystal-Clear Summary</label>
+            <textarea
+              rows={2}
+              value={currentData.feynman?.refinedSummary ?? ''}
+              onChange={(e) => updateMethodData('feynman', { ...(currentData.feynman || DEFAULT_FEYNMAN), refinedSummary: e.target.value })}
+              placeholder="One or two sentences synthesizing the breakthrough insight..."
+              className="w-full p-3 rounded-lg bg-[#2a2b2a] border border-[#414441] text-xs text-slate-100 focus:outline-none focus:border-slate-400 leading-relaxed font-sans"
+            />
           </div>
         </div>
       )}
