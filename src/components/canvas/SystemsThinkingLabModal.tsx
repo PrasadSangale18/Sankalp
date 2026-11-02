@@ -207,7 +207,9 @@ export const SystemsThinkingLabModal: React.FC<SystemsThinkingLabModalProps> = (
 }) => {
   const items = useStore(state => state.items);
   const [selectedConceptIndex, setSelectedConceptIndex] = useState<number>(0);
-  const [activeTab, setActiveTab] = useState<'principles' | 'diagnosis' | 'mindmap-preview'>('principles');
+  const [activeTab, setActiveTab] = useState<'principles' | 'diagnosis' | 'mental-models' | 'mindmap-preview'>('principles');
+  const [selectedHat, setSelectedHat] = useState<'white' | 'red' | 'black' | 'yellow' | 'green' | 'blue'>('white');
+  const [modelSavedToast, setModelSavedToast] = useState<string | null>(null);
   const [hasCopied, setHasCopied] = useState(false);
 
   // Live System Diagnostic Telemetry derived from real user items in store
@@ -499,6 +501,19 @@ ${concepts.map(c => `## ${c.id}. ${c.name}
                 <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
               )}
             </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('mental-models')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 ${
+                activeTab === 'mental-models'
+                  ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-semibold'
+                  : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
+              }`}
+            >
+              <Compass className="w-3.5 h-3.5" />
+              <span>7 Mental Models & RCA Tree</span>
+            </button>
           </div>
 
           <div className="flex items-center gap-2">
@@ -640,6 +655,167 @@ ${concepts.map(c => `## ${c.id}. ${c.name}
         )}
 
         {/* Tab 2: Live Life System Diagnostic */}
+        {/* TAB 3: 7 MENTAL MODELS & ROOT CAUSE ANALYSIS (Elevated Path) */}
+        {activeTab === 'mental-models' && (
+          <div className="p-6 space-y-6 max-w-6xl mx-auto animate-in fade-in duration-150">
+            {/* Header Banner */}
+            <div className="p-6 rounded-2xl bg-gradient-to-r from-indigo-500/15 via-purple-500/10 to-cyan-500/15 border border-indigo-500/20 space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-indigo-400">
+                  Elevated Path • Master Problem Solving
+                </span>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 font-bold">
+                  7 Core Schemas
+                </span>
+              </div>
+              <h3 className="text-xl font-black text-white tracking-tight">
+                The 7 Mental Models to Make Better Decisions
+              </h3>
+              <p className="text-xs text-slate-300 max-w-3xl leading-relaxed">
+                Deconstruct reality into first principles, separate team ego via De Bono's six hats, pinpoint system root causes, leverage Pareto's 80/20, apply Occam's razor, and execute inside the OODA loop.
+              </p>
+            </div>
+
+            {/* Interactive Six Thinking Hats Studio */}
+            <div className="p-5 rounded-2xl bg-[#141A22] border border-white/[0.08] space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-white/[0.06]">
+                <div>
+                  <span className="text-[10px] font-mono font-bold text-amber-400 uppercase">Interactive Studio • Model #3</span>
+                  <h4 className="text-sm font-bold text-white">Six Thinking Hats: Parallel Cognitive Mode Switcher</h4>
+                </div>
+                <div className="text-[11px] text-slate-400">Click a hat to focus collective intelligence:</div>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-6 gap-2">
+                {[
+                  { id: 'white', name: 'White Hat', role: 'Data & Facts', emoji: '⚪', color: 'border-slate-300 text-slate-200 bg-white/[0.05]', prompt: 'What information do we have? What data is missing? What are the verifiable objective facts?' },
+                  { id: 'red', name: 'Red Hat', role: 'Emotions & Gut', emoji: '🔴', color: 'border-rose-500/40 text-rose-300 bg-rose-500/10', prompt: 'What are our visceral feelings, hunches, and emotional reactions without justification or apology?' },
+                  { id: 'black', name: 'Black Hat', role: 'Caution & Risk', emoji: '⚫', color: 'border-slate-700 text-slate-300 bg-black/40', prompt: 'What could go wrong? What are the fatal risks, worst-case vulnerabilities, and regulatory pitfalls?' },
+                  { id: 'yellow', name: 'Yellow Hat', role: 'Optimism & Value', emoji: '🟡', color: 'border-yellow-500/40 text-yellow-300 bg-yellow-500/10', prompt: 'What are the best-case upsides, long-term benefits, and highest-value opportunities if this succeeds?' },
+                  { id: 'green', name: 'Green Hat', role: 'Creativity & Ideas', emoji: '🟢', color: 'border-emerald-500/40 text-emerald-300 bg-emerald-500/10', prompt: 'What unconventional out-of-the-box alternatives exist? How can we bypass legacy constraints?' },
+                  { id: 'blue', name: 'Blue Hat', role: 'Process & Control', emoji: '🔵', color: 'border-blue-500/40 text-blue-300 bg-blue-500/10', prompt: 'What is our synthesis? What is our decision, execution roadmap, and next concrete action?' }
+                ].map(hat => (
+                  <button
+                    key={hat.id}
+                    type="button"
+                    onClick={() => setSelectedHat(hat.id as any)}
+                    className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${hat.color} ${
+                      selectedHat === hat.id ? 'ring-2 ring-white/50 shadow-md scale-[1.02]' : 'opacity-70 hover:opacity-100'
+                    }`}
+                  >
+                    <div className="text-xl mb-1">{hat.emoji}</div>
+                    <div className="text-xs font-bold">{hat.name}</div>
+                    <div className="text-[10px] text-slate-400">{hat.role}</div>
+                  </button>
+                ))}
+              </div>
+
+              {/* Active Hat Guide */}
+              {(() => {
+                const hatDetails = {
+                  white: { name: 'White Hat (Data & Rationality)', prompt: 'What empirical metrics, telemetry, and unarguable facts exist? Where are the knowledge gaps?', action: 'Audit analytics, review error logs, and list ground-truth baseline numbers.' },
+                  red: { name: 'Red Hat (Intuition & Emotional Bandwidth)', prompt: 'How does this decision feel emotionally? What does fear or excitation tell us about hidden stakes?', action: 'Express emotional hesitation without needing to defend it logically.' },
+                  black: { name: 'Black Hat (Critical Risk Assessment)', prompt: 'Why might this fail? Where are the single points of failure, resource drains, and security risks?', action: 'Perform pre-mortem: assume complete catastrophe in 6 months; reverse-engineer causes.' },
+                  yellow: { name: 'Yellow Hat (Value & Positive Leverage)', prompt: 'What is the highest-order payoff? Why is this problem worth solving at all?', action: 'Map out 10x multiplier scenarios and compound benefits across life pillars.' },
+                  green: { name: 'Green Hat (Lateral & Creative Ideation)', prompt: 'What if all existing rules were abolished? What novel synthesis solves this effortlessly?', action: 'Generate 5 wild hypotheses; apply SCAMPER and cross-domain pollination.' },
+                  blue: { name: 'Blue Hat (Orchestration & Decision Synthesis)', prompt: 'Summarize all perspectives. What is the final unambiguous verdict and next physical step?', action: 'Draft the definitive 1-page decision memorandum with allocated owners.' }
+                }[selectedHat];
+
+                return (
+                  <div className="p-4 rounded-xl bg-black/30 border border-white/[0.06] space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold text-white">{hatDetails.name} Protocol</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (onSaveToNotes) {
+                            onSaveToNotes(`Six Thinking Hats: ${hatDetails.name}`, `# Six Thinking Hats Decision Session\n\n**Active Mode:** ${hatDetails.name}\n\n**Key Question:** ${hatDetails.prompt}\n\n**Prescribed Action:** ${hatDetails.action}\n\n*Grounded in Edward De Bono & Elevated Path Systems Architecture*`);
+                            setModelSavedToast('Saved Hat protocol to Notes!');
+                            setTimeout(() => setModelSavedToast(null), 2500);
+                          }
+                        }}
+                        className="px-2.5 py-1 rounded bg-white/[0.08] hover:bg-white/[0.14] text-[10px] text-slate-200 font-medium transition-colors cursor-pointer"
+                      >
+                        Save Mode to Notes
+                      </button>
+                    </div>
+                    <p className="text-xs text-slate-300 font-medium">{hatDetails.prompt}</p>
+                    <div className="text-[11px] text-slate-400 font-mono">Action: {hatDetails.action}</div>
+                  </div>
+                );
+              })()}
+            </div>
+
+            {/* 10 Root Cause Analysis Methods Tree */}
+            <div className="p-5 rounded-2xl bg-[#141A22] border border-white/[0.08] space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
+                <div>
+                  <span className="text-[10px] font-mono font-bold text-rose-400 uppercase">Sakichi Toyoda • Model #5</span>
+                  <h4 className="text-sm font-bold text-white">Root Cause Analysis: 10 Diagnostic Methods</h4>
+                </div>
+                <span className="text-[11px] font-mono text-slate-400">Better Diagnosis &gt; More Effort</span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+                {[
+                  { name: 'The 5 Whys', desc: 'Ask "Why?" 5 times iteratively to penetrate past symptoms to core failure.' },
+                  { name: 'Fishbone Diagram', desc: 'Ishikawa diagram categorizing causes across People, Process, Machine, Environment.' },
+                  { name: 'FMEA', desc: 'Failure Mode & Effects Analysis: score Severity x Occurrence x Detection.' },
+                  { name: 'Barrier Analysis', desc: 'Identify which defensive barriers failed or were missing during breakdown.' },
+                  { name: 'Change Analysis', desc: 'Compare baseline stable state vs failed state to isolate the single variable change.' },
+                  { name: 'Fault-Tree Analysis', desc: 'Top-down deductive logic tree using Boolean gates (AND/OR) to trace failure.' },
+                  { name: 'Risk Tree', desc: 'Probabilistic tree mapping cascading secondary and tertiary hazards.' },
+                  { name: 'Casual Factor Tree', desc: 'Sequential timeline chart illustrating all contributor factors in event chain.' },
+                  { name: 'Parent Analysis', desc: 'Group disparate minor incidents into overarching parent systemic dysfunctions.' },
+                  { name: 'Management Oversight', desc: 'Evaluate organizational policies, review cadences, and leadership blindspots.' }
+                ].map((rca, idx) => (
+                  <div key={rca.name} className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06] space-y-1">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[9px] font-mono font-bold text-rose-400">#{idx + 1}</span>
+                    </div>
+                    <div className="text-xs font-bold text-slate-200">{rca.name}</div>
+                    <p className="text-[10.5px] text-slate-400 leading-snug">{rca.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* First Principles & Occam's Razor Comparison */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* First Principles */}
+              <div className="p-5 rounded-2xl bg-[#141A22] border border-cyan-500/20 space-y-3">
+                <span className="text-[10px] font-mono font-bold text-cyan-400 uppercase">Model #2</span>
+                <h4 className="text-sm font-bold text-white">First Principles Deconstruction</h4>
+                <blockquote className="p-2.5 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-xs text-cyan-200 italic">
+                  "Question everything until only truth remains. Molecule → Atom → Nucleus → Proton → Quark."
+                </blockquote>
+                <p className="text-[11px] text-slate-400 leading-relaxed">
+                  Break down your project into physical/mathematical invariants. Strip away analogical reasoning ("we do this because competitors do it"). Build from ground truth.
+                </p>
+              </div>
+
+              {/* Occam's Razor */}
+              <div className="p-5 rounded-2xl bg-[#141A22] border border-emerald-500/20 space-y-3">
+                <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase">Model #6</span>
+                <h4 className="text-sm font-bold text-white">Occam's Razor (Parsimony)</h4>
+                <blockquote className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-200 italic">
+                  "When faced with two equally good hypotheses, always choose the simpler."
+                </blockquote>
+                <p className="text-[11px] text-slate-400 leading-relaxed">
+                  Avoid convoluted explanations with 5 hidden assumptions. The direct path with the fewest hypothetical leaps is overwhelmingly the true reality.
+                </p>
+              </div>
+            </div>
+
+            {modelSavedToast && (
+              <div className="p-3 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold flex items-center gap-2">
+                <CheckCircle2 size={16} />
+                <span>{modelSavedToast}</span>
+              </div>
+            )}
+          </div>
+        )}
+
         {activeTab === 'diagnosis' && (
           <div className="p-6 sm:p-8 flex flex-col gap-6">
             
