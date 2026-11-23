@@ -93,6 +93,18 @@ export const CHRIS_BAILEY_4_QUARTER_TEMPLATE: Record<string, string> = {
   '7 PM – 8 PM': '🌙 Digital Shutdown: Disconnect devices & protect evening attention capital'
 };
 
+export const TOP_PERFORMER_TASK_BATCHING_TEMPLATE: Record<string, string> = {
+  '8 AM – 9 AM': '🟣 Focused Work (Batch 4: Product Development & Core Architecture)',
+  '9 AM – 10 AM': '🟣 Focused Work (Batch 4: Uninterrupted Deep Work)',
+  '10 AM – 11 AM': '🟣 Focused Work (Batch 4: Core Deliverable Sprint)',
+  '11 AM – 12 PM': '🟣 Focused Work (Batch 4: Wrap Strategic Feature)',
+  '12 PM – 1 PM': '🍵 Break & Recovery: Lunch & Screen-Free Rest',
+  '1 PM – 2 PM': '⚪ Batch 3: Face to Face Meetings & Stakeholder Alignment',
+  '2 PM – 3 PM': '🌸 Batch 2: Sales Calls & Inbound Email Triage (Tight Deadline)',
+  '3 PM – 4 PM': '📁 Batch 1: Administrative Tasks, Invoicing & Documentation',
+  '4 PM – 5 PM': '🍑 Planning Time: Daily Shutdown, Review & Tomorrow\'s Ordered List'
+};
+
 export interface ThreeThreeThreeCapacity {
   deepWorkHours: number;   // Target 3 hours on one main project
   urgentTasks: number;     // Target 3 shorter urgent tasks
@@ -262,6 +274,20 @@ export const DailyPlannerUtil: React.FC = () => {
 
   const handleLoad4QuarterTemplate = () => {
     const dayObj = { ...(scheduleData[selectedDate] || {}), ...CHRIS_BAILEY_4_QUARTER_TEMPLATE };
+    const updated = {
+      ...scheduleData,
+      [selectedDate]: dayObj
+    };
+    setScheduleData(updated);
+    try {
+      localStorage.setItem('sankalp_util_daily_schedule', JSON.stringify(updated));
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
+  const handleLoadTopPerformerBatching = () => {
+    const dayObj = { ...(scheduleData[selectedDate] || {}), ...TOP_PERFORMER_TASK_BATCHING_TEMPLATE };
     const updated = {
       ...scheduleData,
       [selectedDate]: dayObj
@@ -563,6 +589,15 @@ export const DailyPlannerUtil: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleLoadTopPerformerBatching}
+              className="px-2.5 py-1 rounded-md border border-purple-500/40 bg-purple-500/10 hover:bg-purple-500/20 text-purple-400 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+              title="Load Top Performer 4-Batch Schedule (Product Dev, Meetings, Sales/Emails, Admin)"
+            >
+              <Sparkles size={13} className="text-purple-400" />
+              <span>Top Performer Batching</span>
+            </button>
             <button
               type="button"
               onClick={handleLoad4QuarterTemplate}

@@ -202,6 +202,34 @@ export const DailyJournalUtil: React.FC = () => {
     handleContentChange(newContent);
   };
 
+  const handleInsert888 = () => {
+    if (!activeEntry) return;
+    const template888 = `## ⏳ The 8/8/8 Rule (Perspective Filter)
+**When choosing what to spend time on or stressing over an urgent demand, ask:**
+- ⏱️ **How will I feel in 8 Minutes?** (Acute emotional spike): 
+- 📅 **How will I feel in 8 Months?** (Medium-term trajectory): 
+- 🌟 **How will I feel in 8 Years?** (Lifelong legacy & compounding): 
+`;
+    const newContent = activeEntry.content
+      ? `${activeEntry.content}\n\n${template888}`
+      : template888;
+    handleContentChange(newContent);
+  };
+
+  const handleInsertBeDifferent = () => {
+    if (!activeEntry) return;
+    const templateDiff = `## 🌟 Warren Buffett: Be Different
+*"Don't automatically copy what everyone else is doing. Sometimes the obvious path is simply the crowded path."*
+- 👥 **The Crowded Path (What others default to):** 
+- 🎯 **My Independent Approach:** 
+- 🛡️ **Why I Stay With It (Patience & Edge):** 
+`;
+    const newContent = activeEntry.content
+      ? `${activeEntry.content}\n\n${templateDiff}`
+      : templateDiff;
+    handleContentChange(newContent);
+  };
+
   // Change date for active entry (One entry per date rule)
   const handleDateChange = (newDate: string) => {
     if (!activeEntry || !newDate || newDate === activeEntry.date) return;
@@ -642,6 +670,22 @@ export const DailyJournalUtil: React.FC = () => {
                 title="Insert 5x5 Perspective Filter (Will this matter in 5 years?)"
               >
                 <span>🧭 5x5 Rule Reframe</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleInsert888}
+                className="px-2.5 py-1 rounded-md bg-purple-500/10 hover:bg-purple-500/20 text-purple-400 border border-purple-500/30 text-[11px] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                title="Insert 8/8/8 Rule (8 Mins, 8 Months, 8 Years)"
+              >
+                <span>⏳ 8/8/8 Rule Filter</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleInsertBeDifferent}
+                className="px-2.5 py-1 rounded-md bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[11px] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                title="Insert Warren Buffett 'Be Different' reflection"
+              >
+                <span>🌟 Buffett: Be Different</span>
               </button>
             </div>
           )}

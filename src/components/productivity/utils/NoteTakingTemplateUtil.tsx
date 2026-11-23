@@ -193,6 +193,8 @@ export const NoteTakingTemplateUtil: React.FC = () => {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [isStarred, setIsStarred] = useState(false);
+  const [hideNotesTestMode, setHideNotesTestMode] = useState(false);
+  const [archivedFeedback, setArchivedFeedback] = useState(false);
 
   // Current active note data for the selected class
   const currentData: ClassNotesData = allNotes[activeClass] || DEFAULT_CLASS_DATA;
@@ -984,40 +986,78 @@ export const NoteTakingTemplateUtil: React.FC = () => {
 
           {/* STEP 3 & 4 GRID */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {/* STEP 3: FIND GAPS & GO BACK TO SOURCE */}
+            {/* STEP 3: FILL IN THE GAPS */}
             <div className="p-4 rounded-xl bg-[#202120] border border-[#3e423e] space-y-2">
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-rose-500/10 text-rose-400 uppercase">Step 3</span>
-                <label className="text-xs text-slate-200 font-bold">Find Gaps & Review Source</label>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-rose-500/10 text-rose-400 uppercase">Step 3</span>
+                  <label className="text-xs text-slate-200 font-bold">3. Fill In The Gaps</label>
+                </div>
+                <span className="text-[10px] text-rose-400 font-mono">Return to Source</span>
               </div>
+              <p className="text-[11px] text-slate-400">
+                Go back through your explanation. Which parts were unclear? Return to source material, study those areas, and rewrite them in simpler terms.
+              </p>
               <textarea
                 rows={3}
                 value={currentData.feynman?.knowledgeGaps ?? ''}
                 onChange={(e) => updateMethodData('feynman', { ...(currentData.feynman || DEFAULT_FEYNMAN), knowledgeGaps: e.target.value })}
-                placeholder="Where did you hesitate? Which concepts did you have to look up again? Go back to source material until clear."
+                placeholder="Where did you hesitate? Which concepts did you look up again? Rewrite them in plain terms..."
                 className="w-full p-2.5 rounded-lg bg-[#2a2b2a] border border-[#414441] text-xs text-slate-100 focus:outline-none focus:border-rose-400 leading-relaxed font-sans"
               />
             </div>
 
-            {/* STEP 4: SIMPLIFY & CREATE ANALOGIES */}
+            {/* STEP 4: TEST & ARCHIVE */}
             <div className="p-4 rounded-xl bg-[#202120] border border-[#3e423e] space-y-2">
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 uppercase">Step 4</span>
-                <label className="text-xs text-slate-200 font-bold">Simplify & Create Analogies</label>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 uppercase">Step 4</span>
+                  <label className="text-xs text-slate-200 font-bold">4. Test &amp; Archive</label>
+                </div>
+                <span className="text-[10px] text-emerald-400 font-mono">No Notes Test</span>
               </div>
+              <p className="text-[11px] text-slate-400">
+                Test yourself by explaining the concept to someone else without looking at your notes. If you can't do it smoothly, go back and refine.
+              </p>
               <textarea
                 rows={3}
                 value={currentData.feynman?.analogy ?? ''}
                 onChange={(e) => updateMethodData('feynman', { ...(currentData.feynman || DEFAULT_FEYNMAN), analogy: e.target.value })}
-                placeholder="e.g. A busy restaurant waiter serving tables while food is baking in the kitchen..."
+                placeholder="Formulate vivid analogies and simple metaphors (e.g. A busy restaurant waiter serving tables while food is baking in the kitchen...)"
                 className="w-full p-2.5 rounded-lg bg-[#2a2b2a] border border-[#414441] text-xs text-slate-100 focus:outline-none focus:border-emerald-400 leading-relaxed font-sans"
               />
             </div>
           </div>
 
-          {/* FINAL REFINED SYNTHESIS */}
-          <div className="p-3.5 rounded-xl bg-[#202120] border border-[#3e423e] space-y-1.5">
-            <label className="text-xs text-slate-300 block font-bold">Refined Crystal-Clear Summary</label>
+          {/* FINAL REFINED SYNTHESIS & ARCHIVE CONTROLS */}
+          <div className="p-4 rounded-xl bg-[#202120] border border-[#3e423e] space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <label className="text-xs text-slate-200 block font-bold">Refined Crystal-Clear Summary</label>
+                <span className="text-[10px] text-slate-400">Once satisfied, archive your explanation and review as needed.</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setHideNotesTestMode(!hideNotesTestMode)}
+                  className={"px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer " + (hideNotesTestMode ? "bg-amber-600 text-white" : "bg-[#2a2b2a] border border-[#414441] text-slate-300 hover:text-white")}
+                >
+                  {hideNotesTestMode ? '👁️ Exit Test Mode' : '🙈 Test Yourself (Hide Notes)'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const md = "# Feynman Technique: " + (currentData.feynman?.topic || "Untitled") + "\n\n## 1. Quick Brain Dump\n" + (currentData.feynman?.brainDump || "") + "\n\n## 2. Teach Simply (To 10-Year-Old)\n" + (currentData.feynman?.simpleExplanation || "") + "\n\n## 3. Knowledge Gaps & Source Review\n" + (currentData.feynman?.knowledgeGaps || "") + "\n\n## 4. Analogy & Real-World Metaphor\n" + (currentData.feynman?.analogy || "") + "\n\n## Crystal Summary\n" + (currentData.feynman?.refinedSummary || "");
+                    navigator.clipboard.writeText(md);
+                    setArchivedFeedback(true);
+                    setTimeout(() => setArchivedFeedback(false), 2000);
+                  }}
+                  className="px-3 py-1.5 rounded-lg bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white text-xs font-bold transition-all cursor-pointer"
+                >
+                  {archivedFeedback ? '✓ Archived to Clipboard!' : '📥 Archive Explanation'}
+                </button>
+              </div>
+            </div>
             <textarea
               rows={2}
               value={currentData.feynman?.refinedSummary ?? ''}
@@ -1025,6 +1065,25 @@ export const NoteTakingTemplateUtil: React.FC = () => {
               placeholder="One or two sentences synthesizing the breakthrough insight without any fluff..."
               className="w-full p-2.5 rounded-lg bg-[#2a2b2a] border border-[#414441] text-xs text-slate-100 focus:outline-none focus:border-emerald-400 leading-relaxed font-sans"
             />
+
+            {/* This Can Be Used For Pill Bar (Elevated Path Infographic) */}
+            <div className="pt-2 border-t border-[#3e423e] flex flex-wrap items-center gap-2 text-[10.5px]">
+              <span className="font-mono text-slate-500 font-bold uppercase">This can be used for:</span>
+              {[
+                '📖 Learning a book chapter',
+                '⚡ Mastering a new skill',
+                '🧠 Remembering a concept',
+                '🎓 Preparing for an exam',
+                '🧩 Simplifying complex ideas'
+              ].map((useCase, uIdx) => (
+                <span key={uIdx} className="px-2.5 py-0.5 rounded-full bg-[#2a2b2a] border border-[#414441] text-slate-300">
+                  {useCase}
+                </span>
+              ))}
+              <span className="text-emerald-400 font-mono italic ml-auto hidden sm:inline">
+                "Keep it simple, make it stick."
+              </span>
+            </div>
           </div>
 
           {/* MORITZ KREMB'S 10 AI ACCELERATED LEARNING PROMPTS */}

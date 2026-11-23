@@ -882,8 +882,183 @@ export const TOP_PERFORMERS_10_FRAMEWORKS_MINDMAP_DATA: MindMapNodeData = {
   ]
 };
 
+export const ELEVATED_PATH_MINDMAP_DATA: MindMapNodeData = {
+  id: 'root-elevated-path',
+  text: 'Elevated Path: Neuroscience & Mastery',
+  icon: 'brain',
+  pillar: 'mental',
+  color: '#2E7D5B',
+  status: 'in-progress',
+  notes: '# Elevated Path: Neuroscience, Habits & Rapid Mastery\n\nCurated behavioral psychology, brain energy economics, and high-velocity frameworks from Elevated Path (elev8tedpath).\n\nKey Tenet: **"When you work with the nervous system instead of against it, behavior change becomes sustainable and performance improves naturally."**',
+  children: [
+    {
+      id: 'ep-neuroscience-habits',
+      text: '1. Neuroscience of Habits (Dr. Andrew Huberman)',
+      icon: 'flame',
+      pillar: 'physical',
+      color: '#10B981',
+      arrowLabel: 'Calorie Conservation',
+      notes: '## Dr. Andrew Huberman: How to Build Habits Using Neuroscience\n\n- **Habits are not built in 21 days**: They are automated brain shortcuts, not continuous willpower decisions.\n- **Brain Energy Economics**: The brain accounts for only **1.9% of total body mass**, yet consumes **21% of resting metabolic energy** (Kidney: 8%, Heart: 8.9%, Skeletal Muscle: 21.2%, Adipose: 5.4%, Liver: 17.6%, Other: 17.9%).\n- **Calorie Conservation Drive**: Learning new behaviors is metabolically expensive. When repeated in the same context, the nervous system automates them to make them *cheaper and faster to run*.\n- **Forest Trail Metaphor**: Repetition carves a clear path. Eventually, the cue activates the circuit before you consciously decide.',
+      children: [
+        {
+          id: 'ep-neurological-loop',
+          text: 'The 4-Stage Neurological Loop',
+          notes: '1. **Cue (Trigger)**: Sensory context that kicks brain into auto mode.\n2. **Craving (Stimulation)**: Anticipation of neurochemical reward.\n3. **Routine (Action/Movement)**: The physical or cognitive execution.\n4. **Reward (Outcome)**: Reinforces neural pathways for future repetition.'
+        },
+        {
+          id: 'ep-why-habits-fail',
+          text: 'Why Habit Plans Fail (All-or-Nothing Trap)',
+          notes: 'Big, rigid habit goals spike perceived threat in the amygdala. When energy drops, the nervous system defaults to familiar comfort patterns. Solution: Lower the threat level and make the habit impossible to fail.'
+        },
+        {
+          id: 'ep-smarter-neural-design',
+          text: 'Smarter Neural Design Protocol',
+          notes: '1. **Control the Cue**: Anchor trigger to existing physical environment.\n2. **Reduce Friction**: Remove starting obstacles in advance.\n3. **Lower Threat Level**: Start with trivial micro-actions.'
+        }
+      ]
+    },
+    {
+      id: 'ep-elastic-habits',
+      text: '2. Elastic Habits: Mini • Plus • Elite (Stephen Guise)',
+      icon: 'sliders',
+      pillar: 'mental',
+      color: '#F59E0B',
+      arrowLabel: '3-Level System',
+      notes: '## The 3-Level Elastic Habit System (Stephen Guise)\n\nNever break the chain due to fatigue. Win the day by participating at any level:\n\n- **🟢 Mini**: Low-energy baseline (e.g. 20 push-ups, 2 pages read, 2 min stretching). *Impossible to fail.*\n- **🔵 Plus**: Moderate standard target (e.g. 20-min workout, 1 full chapter). *Consistent wiring.*\n- **🟣 Elite**: High-energy peak (e.g. 60-min training session, 1 entire module). *Stretch growth.*\n\n*Core Axiom: "Consistency wires the brain. Intensity is optional."*',
+      children: [
+        {
+          id: 'ep-elastic-rule',
+          text: 'The Single Rule: Win by Participating',
+          notes: 'On low-energy or high-stress days, celebrate hitting the Mini. On peak flow days, push to Elite. You maintain 100% streak continuity either way.'
+        },
+        {
+          id: 'ep-elastic-examples',
+          text: 'Multi-Pillar Elastic Examples',
+          notes: '- **Fitness**: Mini (20 push-ups) → Plus (20m workout) → Elite (60m session)\n- **Reading**: Mini (2 pages) → Plus (1 chapter) → Elite (50 pages + notes)\n- **Coding**: Mini (1 commit/fix) → Plus (1 feature branch) → Elite (full sprint ship)'
+        }
+      ]
+    },
+    {
+      id: 'ep-5min-breakers',
+      text: '3. Beat Procrastination in <5 Minutes',
+      icon: 'zap',
+      pillar: 'mental',
+      color: '#0EA5E9',
+      arrowLabel: 'Limbic Override',
+      notes: '## 5 Rapid Anti-Procrastination Breakers (Elevated Path)\n\nWhen tasks feel overwhelming, willpower fails. These 5 rapid psychological tools bypass the amygdala starting barrier.',
+      children: [
+        {
+          id: 'ep-to-start-list',
+          text: '#1 The "To-Start" List',
+          notes: 'Replace daunting to-do outcomes with their simplest 60-second physical start:\n- *Write article* → **Write first sentence**\n- *Go for run* → **Put on running shoes**\n- *Record video* → **Set up camera**\n- *Clean apartment* → **Clean kitchen table**'
+        },
+        {
+          id: 'ep-temptation-bundling',
+          text: '#2 Temptation Bundling (Dr. Katy Milkman)',
+          notes: 'Pair what you HAVE to do with what you WANT to do:\n- Walk on treadmill while watching favorite Netflix show\n- Fold laundry while listening to gripping investigative podcast\n- Rule: The indulgence is strictly prohibited outside the task.'
+        },
+        {
+          id: 'ep-5min-rule',
+          text: '#3 The 5-Minute Rule',
+          notes: 'Starting is the hardest part. Set a timer for 5 minutes. Work on the avoided task. After 5 minutes, you can stop if you want. **95% of the time, you will want to keep going now that you have started.**'
+        },
+        {
+          id: 'ep-do-nothing-rule',
+          text: '#4 The "Do Nothing" Principle (Raymond Chandler)',
+          notes: 'Give yourself 2 options: 1. Do the task, or 2. Do NOTHING (literally sit in silence).\nWhen secondary stimulation (phone, snacks, browsing) is stripped away, healthy boredom makes the task look appealing.'
+        },
+        {
+          id: 'ep-add-accountability',
+          text: '#5 Add Accountability',
+          notes: 'Tell a friend: *"Hey! I am starting [Task] now. Can you text me in 60 minutes to make sure I made progress?"* Social commitment closes the intention-action gap.'
+        }
+      ]
+    },
+    {
+      id: 'ep-feynman-technique',
+      text: '4. Feynman Technique: Learn Anything Faster',
+      icon: 'book',
+      pillar: 'mental',
+      color: '#8B5CF6',
+      arrowLabel: '4-Step Mastery',
+      notes: '## Richard Feynman 4-Step Accelerated Learning Engine\n\nTrue understanding comes from breaking ideas down into their simplest form—no jargon, no fluff.\n\n"Keep it simple, make it stick."',
+      children: [
+        {
+          id: 'ep-feynman-step1',
+          text: 'Step 1: Choose Concept & Brain Dump',
+          notes: 'Write the chosen topic at the top of a blank page. Quickly brain dump everything you currently know without self-censorship.'
+        },
+        {
+          id: 'ep-feynman-step2',
+          text: 'Step 2: Teach It Simply (To a 10-Year-Old Child)',
+          notes: 'Write an explanation in plain, everyday language. Any time you stumble or resort to complex technical jargon, you have spotted a gap in your own understanding.'
+        },
+        {
+          id: 'ep-feynman-step3',
+          text: 'Step 3: Fill in Gaps & Review Source Material',
+          notes: 'Return directly to books, papers, or documentation. Study the unclear parts until mastered, then rewrite them in simple terms.'
+        },
+        {
+          id: 'ep-feynman-step4',
+          text: 'Step 4: Test & Archive Without Notes',
+          notes: 'Explain the concept smoothly out loud or on paper without looking at notes. Formulate vivid analogies. Archive the crystallized insight in your Second Brain.'
+        }
+      ]
+    },
+    {
+      id: 'ep-5x5-rule',
+      text: '5. The 5x5 Rule: Perspective & Emotional Control',
+      icon: 'compass',
+      pillar: 'spiritual',
+      color: '#14B8A6',
+      arrowLabel: 'Perspective Razor',
+      notes: "## #7 The 5x5 Rule (Elevated Path Master Series)\n\n\"Will this matter in 5 years? If no, don't spend more than 5 minutes being upset about it.\"\n\nConserves prefrontal energy from customer friction, minor bugs, and everyday setbacks.",
+      children: [
+        {
+          id: 'ep-5x5-matrix',
+          text: 'The 5x5 Situation Matrix',
+          notes: '- Stressed over a client email? → *Will it matter in 5 years? No → Move on.*\n- Frustrated by minor teammate friction? → *Will it matter in 5 years? No → Move on.*\n- Tough short-term business setback? → *Will it matter in 5 years? No → Adapt & move on.*'
+        },
+        {
+          id: 'ep-5x5-steps',
+          text: '5-Step Execution Protocol',
+          notes: "1. **Pause** before reacting\n2. **Ask** the 5x5 question\n3. **Act**, don't overthink\n4. **Reframe** instantly\n5. **Repeat** daily"
+        }
+      ]
+    },
+    {
+      id: 'ep-12-time-wasters',
+      text: '6. 12 Time Wasters Clock (Véronique Barrot)',
+      icon: 'workflow',
+      pillar: 'relational',
+      color: '#F43F5E',
+      arrowLabel: '12 Traps',
+      notes: '## 12 Time Wasters Clock (Véronique Barrot - Linked & Lift)\n\nDiagnose and eliminate recurring behavioral leaks that masquerade as lack of time.',
+      children: [
+        { id: 'ep-tw-1', text: '1. Being a Perfectionist', notes: 'Perfection is an illusion that hinders progress & creativity.' },
+        { id: 'ep-tw-2', text: '2. Lack of Priorities', notes: 'Without clear priorities, everything seems important.' },
+        { id: 'ep-tw-3', text: '3. Waiting for Inspiration', notes: 'Inspiration is cultivated through action.' },
+        { id: 'ep-tw-4', text: '4. Doing Everything Yourself', notes: 'Delegation is not a sign of weakness but of smart leadership.' },
+        { id: 'ep-tw-5', text: '5. Worrying About Opinions', notes: 'Instead focus on what is good for you.' },
+        { id: 'ep-tw-6', text: '6. Not Living Your Life', notes: 'Every moment in others\' shadow is time lost.' },
+        { id: 'ep-tw-7', text: '7. Fearing Failure', notes: 'Failure is a stepping stone towards success.' },
+        { id: 'ep-tw-8', text: '8. Complaining', notes: 'It drains energy and solves nothing. Action does.' },
+        { id: 'ep-tw-9', text: '9. Having Unfinished Tasks', notes: 'Each unfinished task clutters your focus.' },
+        { id: 'ep-tw-10', text: '10. Trying to Please Everybody', notes: 'It\'s an impossible task that diverts you from your true path.' },
+        { id: 'ep-tw-11', text: '11. Comparing Yourself to Others', notes: 'Your journey is unique. Honour it.' },
+        { id: 'ep-tw-12', text: '12. Repeating the Same Mistakes', notes: 'Repeating the same mistakes keeps you in place.' }
+      ]
+    }
+  ]
+};
+
 // Preset Templates
 const TEMPLATES: Record<string, { name: string; description: string; data: MindMapNodeData }> = {
+  'elevated-path-mastery': {
+    name: 'Elevated Path: Neuroscience, Habits & 5-Min Breakers',
+    description: 'Dr. Huberman Brain Energy, Elastic Habits (Mini/Plus/Elite), 5-Min Breakers, 4-Step Feynman & 12 Time Wasters',
+    data: ELEVATED_PATH_MINDMAP_DATA
+  },
   'famous-people-7-techniques': {
     name: 'Master Productivity: 7 Best Techniques (Famous Founders)',
     description: 'Steve Jobs, Warren Buffett, Benjamin Franklin, Bill Gates, Jeff Bezos, Bruce Lee & Richard Branson',

@@ -99,6 +99,9 @@ export const PomodoroUtil: React.FC = () => {
   const [timeLeft, setTimeLeft] = useState(() => settings.focusMin * 60);
   const [isRunning, setIsRunning] = useState(false);
   const [currentCycleIndex, setCurrentCycleIndex] = useState(0); // 0 to perCycle - 1
+  const [activeProtocol, setActiveProtocol] = useState<'standard' | 'branson' | 'detox'>('standard');
+  const [bransonTopic, setBransonTopic] = useState('');
+  const [bransonDecision, setBransonDecision] = useState('');
 
   // Top header button toggles
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -167,12 +170,27 @@ export const PomodoroUtil: React.FC = () => {
 
   // Switch timer mode
   const switchMode = (newMode: PomodoroMode, autoStart = false) => {
+    setActiveProtocol('standard');
     setMode(newMode);
     let dur = settings.focusMin;
     if (newMode === 'shortBreak') dur = settings.shortBreakMin;
     if (newMode === 'longBreak') dur = settings.longBreakMin;
     setTimeLeft(dur * 60);
     setIsRunning(autoStart);
+  };
+
+  const startBransonSprint = () => {
+    setActiveProtocol('branson');
+    setMode('focus');
+    setTimeLeft(10 * 60);
+    setIsRunning(false);
+  };
+
+  const startDigitalDetox = () => {
+    setActiveProtocol('detox');
+    setMode('shortBreak');
+    setTimeLeft(5 * 60);
+    setIsRunning(false);
   };
 
   // Countdown effect
@@ -188,7 +206,7 @@ export const PomodoroUtil: React.FC = () => {
       // Session finished
       const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
       if (mode === 'focus') {
-        const dur = settings.focusMin;
+        const dur = activeProtocol === 'branson' ? 10 : settings.focusMin;
         const newPomodoros = stats.pomodoros + 1;
         const newFocusMins = stats.focusMinutes + dur;
         const nextCycleIdx = currentCycleIndex + 1;
@@ -218,6 +236,10 @@ export const PomodoroUtil: React.FC = () => {
         };
         saveLogs([newLog, ...logs]);
 
+        if (activeProtocol === 'branson') {
+          setActiveProtocol('standard');
+        }
+
         // Transition to break
         if (nextCycleIdx >= settings.perCycle) {
           switchMode('longBreak', settings.autoStartBreaks);
@@ -226,7 +248,7 @@ export const PomodoroUtil: React.FC = () => {
         }
       } else {
         // Break finished
-        const dur = mode === 'shortBreak' ? settings.shortBreakMin : settings.longBreakMin;
+        const dur = activeProtocol === 'detox' ? 5 : (mode === 'shortBreak' ? settings.shortBreakMin : settings.longBreakMin);
         const updatedStats: TodayStats = {
           ...stats,
           breakMinutes: stats.breakMinutes + dur,
@@ -242,15 +264,22 @@ export const PomodoroUtil: React.FC = () => {
         };
         saveLogs([newLog, ...logs]);
 
+        if (activeProtocol === 'detox') {
+          setActiveProtocol('standard');
+        }
+
         switchMode('focus', settings.autoStartFocus);
       }
     }
     return () => clearInterval(timer);
-  }, [isRunning, timeLeft, mode, currentCycleIndex, settings, stats, logs, todayStr]);
+  }, [isRunning, timeLeft, mode, currentCycleIndex, settings, stats, logs, todayStr, activeProtocol]);
 
   // Handle Skip
   const handleSkip = () => {
     setIsRunning(false);
+    if (activeProtocol !== 'standard') {
+      setActiveProtocol('standard');
+    }
     if (mode === 'focus') {
       const nextCycleIdx = currentCycleIndex + 1;
       if (nextCycleIdx >= settings.perCycle) {
@@ -268,6 +297,14 @@ export const PomodoroUtil: React.FC = () => {
   // Handle Reset
   const handleReset = () => {
     setIsRunning(false);
+    if (activeProtocol === 'branson') {
+      setTimeLeft(10 * 60);
+      return;
+    }
+    if (activeProtocol === 'detox') {
+      setTimeLeft(5 * 60);
+      return;
+    }
     let dur = settings.focusMin;
     if (mode === 'shortBreak') dur = settings.shortBreakMin;
     if (mode === 'longBreak') dur = settings.longBreakMin;
@@ -285,10 +322,12 @@ export const PomodoroUtil: React.FC = () => {
 
   // Calculate Progress Percent for circular ring
   const totalDuration = useMemo(() => {
+    if (activeProtocol === 'branson') return 10 * 60;
+    if (activeProtocol === 'detox') return 5 * 60;
     if (mode === 'focus') return settings.focusMin * 60;
     if (mode === 'shortBreak') return settings.shortBreakMin * 60;
     return settings.longBreakMin * 60;
-  }, [mode, settings]);
+  }, [mode, settings, activeProtocol]);
 
   const progressPercent = Math.max(0, Math.min(100, ((totalDuration - timeLeft) / totalDuration) * 100));
 
@@ -357,7 +396,7 @@ export const PomodoroUtil: React.FC = () => {
             type="button"
             onClick={() => switchMode('focus', false)}
             className={`px-3.5 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
-              mode === 'focus'
+              mode === 'focus' && activeProtocol === 'standard'
                 ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
@@ -368,7 +407,7 @@ export const PomodoroUtil: React.FC = () => {
             type="button"
             onClick={() => switchMode('shortBreak', false)}
             className={`px-3.5 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
-              mode === 'shortBreak'
+              mode === 'shortBreak' && activeProtocol === 'standard'
                 ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
@@ -379,7 +418,7 @@ export const PomodoroUtil: React.FC = () => {
             type="button"
             onClick={() => switchMode('longBreak', false)}
             className={`px-3.5 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
-              mode === 'longBreak'
+              mode === 'longBreak' && activeProtocol === 'standard'
                 ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
@@ -388,6 +427,74 @@ export const PomodoroUtil: React.FC = () => {
           </button>
         </div>
       </div>
+
+      {/* PROTOCOL PRESETS */}
+      <div className="flex flex-wrap items-center justify-center gap-2">
+        <button
+          type="button"
+          onClick={startBransonSprint}
+          className={`px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1.5 border transition-all cursor-pointer ${
+            activeProtocol === 'branson'
+              ? 'bg-purple-500/20 text-purple-300 border-purple-500/50 shadow-sm'
+              : 'bg-[#20252b] text-slate-400 border-slate-700/60 hover:text-slate-200 hover:border-slate-600'
+          }`}
+          title="Richard Branson 10-Min Rule: 1 Topic • 1 Decision • 10 Minutes"
+        >
+          <span>🚀 Branson 10m Decision Sprint</span>
+        </button>
+        <button
+          type="button"
+          onClick={startDigitalDetox}
+          className={`px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1.5 border transition-all cursor-pointer ${
+            activeProtocol === 'detox'
+              ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50 shadow-sm'
+              : 'bg-[#20252b] text-slate-400 border-slate-700/60 hover:text-slate-200 hover:border-slate-600'
+          }`}
+          title="Digital Detox Protocol: 5m Screen-Free Mental Reset"
+        >
+          <span>🌿 5m Digital Detox</span>
+        </button>
+      </div>
+
+      {/* Protocol Contextual Banners */}
+      {activeProtocol === 'branson' && (
+        <div className="p-3 rounded-xl bg-purple-950/30 border border-purple-500/30 text-center space-y-2 max-w-md mx-auto">
+          <div className="text-xs font-bold text-purple-300 flex items-center justify-center gap-1.5">
+            <span>⚡ Richard Branson 10-Minute Rule</span>
+            <span className="text-[10px] font-mono opacity-80">(Parkinson's Law Defense)</span>
+          </div>
+          <p className="text-[11px] text-purple-200/80 leading-tight">
+            Work expands to fill scheduled time. <strong>1 topic • 1 decision • 10 minutes.</strong>
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-left">
+            <input
+              type="text"
+              placeholder="Single Topic..."
+              value={bransonTopic}
+              onChange={(e) => setBransonTopic(e.target.value)}
+              className="px-2.5 py-1 rounded bg-[#181a20] border border-purple-500/30 text-xs text-purple-100 placeholder-purple-400/50 outline-none"
+            />
+            <input
+              type="text"
+              placeholder="Mandatory Decision Target..."
+              value={bransonDecision}
+              onChange={(e) => setBransonDecision(e.target.value)}
+              className="px-2.5 py-1 rounded bg-[#181a20] border border-purple-500/30 text-xs text-purple-100 placeholder-purple-400/50 outline-none"
+            />
+          </div>
+        </div>
+      )}
+
+      {activeProtocol === 'detox' && (
+        <div className="p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/30 text-center space-y-1.5 max-w-md mx-auto">
+          <div className="text-xs font-bold text-emerald-300 flex items-center justify-center gap-1.5">
+            <span>🌿 Digital Detox Micro-Reset</span>
+          </div>
+          <p className="text-[11px] text-emerald-200/80 leading-relaxed">
+            Step away from all screens. Walk, hydrate, or stretch. Return with restored optical nerve focus and superior clarity.
+          </p>
+        </div>
+      )}
 
       {/* CIRCULAR DIAL & COUNTDOWN DISPLAY */}
       <div className="flex flex-col items-center justify-center py-2 space-y-4">
@@ -419,7 +526,15 @@ export const PomodoroUtil: React.FC = () => {
           {/* Central Label & Digital Time */}
           <div className="absolute flex flex-col items-center justify-center space-y-1">
             <span className="text-xs font-semibold tracking-widest uppercase text-slate-400 font-mono">
-              {mode === 'focus' ? 'FOCUS' : mode === 'shortBreak' ? 'SHORT BREAK' : 'LONG BREAK'}
+              {activeProtocol === 'branson' 
+                ? 'BRANSON 10M SPRINT' 
+                : activeProtocol === 'detox' 
+                  ? 'DIGITAL DETOX' 
+                  : mode === 'focus' 
+                    ? 'FOCUS' 
+                    : mode === 'shortBreak' 
+                      ? 'SHORT BREAK' 
+                      : 'LONG BREAK'}
             </span>
             <span className="text-4xl sm:text-5xl font-mono font-black text-slate-100 tracking-tight">
               {timeFormatted}

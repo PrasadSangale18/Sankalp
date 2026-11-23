@@ -100,15 +100,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
     {
       category: '',
       items: [
-        { id: 'tasks', name: 'Dashboard', icon: CheckSquare, desc: 'Eisenhower 4-Quadrant Execution' },
-        { id: 'organizer', name: 'Smart Organizer', icon: Cpu, desc: 'AI Bulk Intake & Categorization' },
-        { id: 'mindmap', name: 'Mind Map', icon: Compass, desc: 'HyperOS Knowledge Graph' },
-        { id: 'utils', name: 'Productivity Hub', icon: Wrench, desc: '18 Decision Frameworks' },
-        { id: 'notes', name: 'Notes & Knowledge', icon: BookOpen, desc: 'Notion-grade Markdown Wiki' },
-        { id: 'focus', name: 'Focus Timer', icon: Clock, desc: '40Hz Binaural Deep Work' },
-        { id: 'analytics', name: 'Productivity Analytics', icon: BarChart3, desc: '7D Velocity & Pillar Telemetry' },
-        { id: 'habits', name: 'Habits & Routines', icon: Flame, desc: 'Atomic Streaks & Rituals' },
-        { id: 'architecture', name: 'System Architecture', icon: Layers, desc: 'Mission-Grade OS Blueprint' }
+        { id: 'tasks', name: 'Dashboard', icon: CheckSquare },
+        { id: 'organizer', name: 'Smart Organizer', icon: Cpu },
+        { id: 'mindmap', name: 'Mind Map', icon: Compass },
+        { id: 'utils', name: 'Productivity Hub', icon: Wrench },
+        { id: 'notes', name: 'Notes & Knowledge', icon: BookOpen },
+        { id: 'focus', name: 'Focus Timer', icon: Clock },
+        { id: 'analytics', name: 'Productivity Analytics', icon: BarChart3 },
+        { id: 'habits', name: 'Habits & Routines', icon: Flame },
+        { id: 'architecture', name: 'System Architecture', icon: Layers }
       ]
     }
   ];
@@ -132,8 +132,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
         } ${isDesktopOpen ? 'lg:translate-x-0 shadow-2xl' : 'lg:-translate-x-full'}`}
       >
         <div className="flex flex-col flex-1 overflow-y-auto custom-scrollbar">
-          {/* Brand Header */}
-          <div className="h-14 flex items-center justify-between px-3.5 border-b border-[#E1E8DF] dark:border-[#303B30] bg-transparent shrink-0">
+          {/* Brand Header (h-16 matches TopBar height perfectly) */}
+          <div className="h-16 flex items-center justify-between px-3.5 border-b border-slate-200/80 dark:border-white/[0.08] bg-transparent shrink-0">
             <button 
               type="button"
               onClick={() => {
@@ -166,7 +166,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
 
           {/* Navigation Groups - Clean, spacious single-line SaaS standard */}
-          <nav className="px-2 py-2 space-y-2 flex-1">
+          <nav className="px-2 py-3 space-y-2 flex-1">
             {navGroups.map((group, idx) => (
               <div key={group.category || idx} className="space-y-0.5">
                 {group.category ? (
@@ -189,8 +189,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                           onTabChange(item.id);
                           if (isMobile && onClose) onClose();
                         }}
-                        title={`${item.name} — ${item.desc || ''}`}
-                        className={`w-full flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-[12px] transition-all group cursor-pointer ${
+                        title={item.name}
+                        className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[12.5px] transition-all group cursor-pointer ${
                           isActive
                             ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white font-bold shadow-xs shadow-[#2E7D5B]/25'
                             : 'text-slate-700 dark:text-slate-300 font-medium hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.05] border border-transparent'
@@ -199,16 +199,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         <Icon className={`w-4 h-4 transition-colors shrink-0 ${
                           isActive ? 'text-white' : 'text-[#2E7D5B] dark:text-[#72C68B] group-hover:scale-105'
                         }`} />
-                        <div className="flex-1 text-left min-w-0">
-                          <div className="truncate leading-tight font-semibold">{item.name}</div>
-                          {item.desc && (
-                            <div className={`text-[9px] truncate leading-none mt-0.5 font-medium ${
-                              isActive ? 'text-white/80' : 'text-slate-400 dark:text-slate-500'
-                            }`}>
-                              {item.desc}
-                            </div>
-                          )}
-                        </div>
+                        <span className="truncate leading-none flex-1 text-left">{item.name}</span>
                       </button>
                     );
                   })}

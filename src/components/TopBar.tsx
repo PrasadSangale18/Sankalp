@@ -94,18 +94,16 @@ export const TopBar: React.FC<TopBarProps> = ({
         </div>
       </div>
 
-      {/* Center: Brand Name SANKALP + Active Section Subtitle (Always Visible on Mobile & Desktop) */}
-      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center justify-center pointer-events-auto z-20">
+      {/* Center: Brand Name SANKALP (Large, Pops & Changes Color on Hover) */}
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center pointer-events-auto z-20">
         <button
           type="button"
           onClick={onLogoClick}
-          className="text-sm sm:text-base md:text-lg font-black tracking-[0.22em] text-slate-900 dark:text-white uppercase font-mono select-none hover:text-[#2E7D5B] dark:hover:text-[#72C68B] transition-colors drop-shadow-sm whitespace-nowrap cursor-pointer bg-transparent border-0 p-0 focus:outline-none"
+          className="text-lg sm:text-2xl md:text-3xl font-black tracking-[0.26em] sm:tracking-[0.32em] text-slate-900 dark:text-white uppercase font-mono select-none hover:text-[#2E7D5B] dark:hover:text-[#72C68B] hover:scale-110 active:scale-95 transition-all duration-300 ease-out drop-shadow-sm hover:drop-shadow-[0_0_18px_rgba(46,125,91,0.5)] dark:hover:drop-shadow-[0_0_22px_rgba(114,198,139,0.6)] whitespace-nowrap cursor-pointer bg-transparent border-0 p-0 focus:outline-none"
+          title="SANKALP — Return to Primary Matrix"
         >
           SANKALP
         </button>
-        <span className="text-[9px] sm:text-[10px] font-bold tracking-wider text-[#2E7D5B] dark:text-[#72C68B] font-mono uppercase mt-0.5 leading-none">
-          {pageTitle}
-        </span>
       </div>
 
       {/* Right Controls: Search, Quick Capture, Theme Toggle */}

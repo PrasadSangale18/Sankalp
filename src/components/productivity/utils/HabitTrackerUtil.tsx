@@ -89,6 +89,45 @@ export const HabitTrackerUtil: React.FC = () => {
 
   const todayStr = useMemo(() => formatDateStr(new Date()), []);
 
+  // Seinfeld Strategy (The 2-Day Rule)
+  const yesterdayStr = useMemo(() => {
+    const d = new Date();
+    d.setDate(d.getDate() - 1);
+    return formatDateStr(d);
+  }, []);
+
+  const seinfeldAtRiskHabits = useMemo(() => {
+    return habits.filter(h => {
+      const missedYesterday = !h.completedDates.includes(yesterdayStr);
+      const missedToday = !h.completedDates.includes(todayStr);
+      return missedYesterday && missedToday;
+    });
+  }, [habits, yesterdayStr, todayStr]);
+
+  // Bruce Lee 10,000 Attempts Rule (Deliberate Practice)
+  const [showBruceLeeMatrix, setShowBruceLeeMatrix] = useState(false);
+  const [bruceLeeReps, setBruceLeeReps] = useState<number>(() => {
+    try {
+      const saved = localStorage.getItem('sankalp_brucelee_reps');
+      return saved ? parseInt(saved, 10) || 0 : 340;
+    } catch {
+      return 340;
+    }
+  });
+  const [practiceSkill, setPracticeSkill] = useState('Deep Work & Flow State');
+  const [practiceKeep, setPracticeKeep] = useState('Immediate 90m deep work block without checking notifications');
+  const [practiceCorrect, setPracticeCorrect] = useState('Keep water bottle filled at desk to avoid mid-block distraction');
+
+  const handleAddDeliberateReps = (count: number) => {
+    const updated = Math.min(10000, bruceLeeReps + count);
+    setBruceLeeReps(updated);
+    try {
+      localStorage.setItem('sankalp_brucelee_reps', updated.toString());
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
   const saveHabits = (newHabits: HabitItem[]) => {
     setHabits(newHabits);
     try {
@@ -686,6 +725,156 @@ export const HabitTrackerUtil: React.FC = () => {
           </div>
         </div>
       )}
+
+      {/* SEINFELD STRATEGY 2-DAY RULE ALERT */}
+      {seinfeldAtRiskHabits.length > 0 && (
+        <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-3 animate-in fade-in">
+          <div className="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0 font-bold text-sm">
+            2D
+          </div>
+          <div className="flex-1 space-y-1">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold text-amber-300 font-mono uppercase tracking-wider">
+                The Seinfeld Strategy: 2-Day Rule Alert
+              </span>
+              <span className="text-[10px] text-amber-400/80 font-mono">
+                "One day is okay, two days are not"
+              </span>
+            </div>
+            <p className="text-xs text-amber-200/90 leading-relaxed">
+              You missed yesterday on: <strong>{seinfeldAtRiskHabits.map(h => h.name).join(', ')}</strong>.
+              Keep up the daily streak—never let 2 consecutive days slip to protect neurological habit automation.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* BRUCE LEE 10,000 ATTEMPTS DELIBERATE PRACTICE BAR */}
+      <div className="rounded-xl border border-purple-500/30 bg-[#1c1726]/60 p-3.5 space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => setShowBruceLeeMatrix(!showBruceLeeMatrix)}
+            className="flex items-center gap-2 text-left group cursor-pointer"
+          >
+            <div className="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 flex items-center justify-center font-bold text-xs shrink-0">
+              🥋
+            </div>
+            <div>
+              <div className="text-xs font-bold text-purple-200 group-hover:text-purple-100 flex items-center gap-1.5">
+                <span>Bruce Lee: The 10,000 Attempts Rule</span>
+                <span className="text-[10px] text-purple-400 font-mono">({bruceLeeReps.toLocaleString()} / 10,000 Reps)</span>
+              </div>
+              <p className="text-[10.5px] text-purple-300/70">
+                Deliberate practice: repeat skill, receive feedback, correct mistakes each attempt.
+              </p>
+            </div>
+          </button>
+
+          <div className="flex items-center gap-1.5 self-end sm:self-center">
+            <button
+              type="button"
+              onClick={() => handleAddDeliberateReps(10)}
+              className="px-2 py-1 rounded bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 text-[11px] font-mono font-semibold transition-colors cursor-pointer border border-purple-500/30"
+              title="Add 10 Deliberate Reps"
+            >
+              +10 Reps
+            </button>
+            <button
+              type="button"
+              onClick={() => handleAddDeliberateReps(50)}
+              className="px-2 py-1 rounded bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 text-[11px] font-mono font-semibold transition-colors cursor-pointer border border-purple-500/30"
+              title="Add 50 Deliberate Reps"
+            >
+              +50 Reps
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowBruceLeeMatrix(!showBruceLeeMatrix)}
+              className="p-1 rounded text-purple-400 hover:text-purple-200 hover:bg-purple-500/20 transition-colors"
+            >
+              {showBruceLeeMatrix ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+            </button>
+          </div>
+        </div>
+
+        {/* Reps Progress Bar */}
+        <div className="w-full bg-purple-950/60 rounded-full h-2 overflow-hidden border border-purple-500/20">
+          <div
+            className="bg-gradient-to-r from-purple-500 to-emerald-400 h-full rounded-full transition-all duration-500"
+            style={{ width: `${Math.min(100, (bruceLeeReps / 10000) * 100)}%` }}
+          />
+        </div>
+
+        {/* Collapsible Deliberate Practice Matrix */}
+        {showBruceLeeMatrix && (
+          <div className="pt-2 border-t border-purple-500/20 space-y-3 text-xs">
+            {/* Visual Deliberate Practice Progression Grid from Image */}
+            <div className="p-3 rounded-lg bg-[#140e1f] border border-purple-500/20 space-y-2">
+              <div className="flex items-center justify-between text-[11px] font-mono text-purple-300">
+                <span className="font-bold uppercase tracking-wider">4-Week Deliberate Feedback Progression</span>
+                <span className="text-[10px] text-purple-400">"Don't fear failure. Fear not practicing enough."</span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 text-center font-mono">
+                <div className="p-2 rounded bg-purple-900/20 border border-purple-500/20">
+                  <div className="text-[10px] text-purple-400 font-bold mb-1">WEEK 1 (14%)</div>
+                  <div className="text-xs text-rose-400 tracking-wider font-semibold">❌ ❌ ❌ ❌ ❌ <span className="text-emerald-400">✔️</span> ❌</div>
+                  <div className="text-[9px] text-slate-400 mt-1">High error rate</div>
+                </div>
+                <div className="p-2 rounded bg-purple-900/20 border border-purple-500/20">
+                  <div className="text-[10px] text-purple-400 font-bold mb-1">WEEK 2 (29%)</div>
+                  <div className="text-xs text-rose-400 tracking-wider font-semibold">❌ <span className="text-emerald-400">✔️</span> ❌ ❌ <span className="text-emerald-400">✔️</span> ❌ ❌</div>
+                  <div className="text-[9px] text-slate-400 mt-1">First feedback loop</div>
+                </div>
+                <div className="p-2 rounded bg-purple-900/20 border border-purple-500/20">
+                  <div className="text-[10px] text-purple-400 font-bold mb-1">WEEK 3 (71%)</div>
+                  <div className="text-xs text-emerald-400 tracking-wider font-semibold">✔️ <span className="text-rose-400">❌</span> ✔️ <span className="text-rose-400">❌</span> ✔️ ✔️ ✔️</div>
+                  <div className="text-[9px] text-slate-400 mt-1">Correction locking in</div>
+                </div>
+                <div className="p-2 rounded bg-purple-900/20 border border-purple-500/20">
+                  <div className="text-[10px] text-purple-400 font-bold mb-1">WEEK 4 (86%)</div>
+                  <div className="text-xs text-emerald-400 tracking-wider font-semibold">✔️ ✔️ <span className="text-rose-400">❌</span> ✔️ ✔️ ✔️ ✔️</div>
+                  <div className="text-[9px] text-slate-400 mt-1">Near-automated mastery</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Rep Feedback Input Loop */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div>
+                <label className="text-[10px] font-mono text-purple-300 block mb-1">Active Skill Focus</label>
+                <input
+                  type="text"
+                  value={practiceSkill}
+                  onChange={(e) => setPracticeSkill(e.target.value)}
+                  className="w-full px-2.5 py-1.5 rounded bg-[#130f1a] border border-purple-500/30 text-xs text-slate-200 outline-none focus:border-purple-400 font-mono"
+                  placeholder="e.g. System Design / Public Speaking"
+                />
+              </div>
+              <div>
+                <label className="text-[10px] font-mono text-emerald-400 block mb-1">What to KEEP (Working mechanism)</label>
+                <input
+                  type="text"
+                  value={practiceKeep}
+                  onChange={(e) => setPracticeKeep(e.target.value)}
+                  className="w-full px-2.5 py-1.5 rounded bg-[#130f1a] border border-emerald-500/30 text-xs text-slate-200 outline-none focus:border-emerald-400"
+                  placeholder="e.g. Crisp 2m executive summary first"
+                />
+              </div>
+              <div>
+                <label className="text-[10px] font-mono text-rose-400 block mb-1">What to CHANGE / Correct (Error fix)</label>
+                <input
+                  type="text"
+                  value={practiceCorrect}
+                  onChange={(e) => setPracticeCorrect(e.target.value)}
+                  className="w-full px-2.5 py-1.5 rounded bg-[#130f1a] border border-rose-500/30 text-xs text-slate-200 outline-none focus:border-rose-400"
+                  placeholder="e.g. Cut filler words; pause instead"
+                />
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
 
       {/* CONTENT AREA: EMPTY STATE OR INTERACTIVE GRID */}
       {habits.length === 0 ? (
