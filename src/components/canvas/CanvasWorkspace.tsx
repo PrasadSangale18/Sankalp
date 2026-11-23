@@ -14,10 +14,11 @@ import {
   ZoomOut, 
   Layers, 
   Edit3, 
-  FolderKanban, 
+  PanelLeft, 
   CheckSquare, 
   Trash2, 
-  Database, 
+  Palette,
+  LayoutTemplate,
   RefreshCw, 
   FolderPlus, 
   BookOpen, 
@@ -418,6 +419,8 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
   const [showDrawer, setShowDrawer] = useState<boolean>(true);
   const [showDocPanel, setShowDocPanel] = useState<boolean>(false);
   const [activeTool, setActiveTool] = useState<'pointer' | 'text' | 'link'>('pointer');
+  const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
+  const [showTemplatesModal, setShowTemplatesModal] = useState<boolean>(false);
 
   // Interactive Linking Mode
   const [linkSourceNodeId, setLinkSourceNodeId] = useState<string | null>(null);
@@ -590,6 +593,10 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
       docContent: { summary: '', quote: '', bullets: [], tableRows: [] }
     };
   }, [canvases, activeCanvasId]);
+
+  const selectedNode = useMemo(() => {
+    return activeCanvas.nodes.find(n => n.id === selectedNodeId) || null;
+  }, [activeCanvas.nodes, selectedNodeId]);
 
   const filteredCanvases = useMemo(() => {
     if (!searchDrawer.trim()) return canvases;
@@ -766,6 +773,128 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
     }));
   };
 
+  // Update node properties (colors, text, type, pillar)
+  const handleUpdateNode = (nodeId: string, updates: Partial<CanvasNode>) => {
+    setCanvases(prev => prev.map(c => {
+      if (c.id !== activeCanvasId) return c;
+      return {
+        ...c,
+        nodes: c.nodes.map(n => n.id === nodeId ? { ...n, ...updates } : n)
+      };
+    }));
+  };
+
+  // Add child node connected to selected node
+  const handleAddConnectedChild = (parentId: string) => {
+    const parent = activeCanvas.nodes.find(n => n.id === parentId);
+    if (!parent) return;
+    const newId = `node-${Date.now()}`;
+    const newNode: CanvasNode = {
+      id: newId,
+      title: 'New Sub-Topic',
+      subtitle: 'Double click to edit details...',
+      x: parent.x + (parent.width || 280) + 50,
+      y: parent.y + 30,
+      width: 260,
+      pillar: parent.pillar || 'mental',
+      type: 'note'
+    };
+    const newEdge: CanvasEdge = {
+      id: `edge-${Date.now()}`,
+      from: parent.id,
+      to: newId,
+      label: 'Connected'
+    };
+    setCanvases(prev => prev.map(c => {
+      if (c.id !== activeCanvasId) return c;
+      return {
+        ...c,
+        nodes: [...c.nodes, newNode],
+        edges: [...c.edges, newEdge]
+      };
+    }));
+    setSelectedNodeId(newId);
+  };
+
+  // Load a Pre-Built Template onto active canvas
+  const handleLoadTemplate = (templateType: 'goals' | 'pillars' | 'architecture' | 'learning' | 'decision') => {
+    let newNodes: CanvasNode[] = [];
+    let newEdges: CanvasEdge[] = [];
+    const baseTs = Date.now();
+
+    if (templateType === 'goals') {
+      newNodes = [
+        { id: `t-${baseTs}-1`, title: 'Primary Q4 Objective', subtitle: 'Ship MVP & Acquire First 100 Power Users', x: 100, y: 150, width: 280, pillar: 'financial', type: 'goal' },
+        { id: `t-${baseTs}-2`, title: 'Milestone 1: Core Engine', subtitle: 'Clean Dexie schema, offline sync & PWA', x: 440, y: 60, width: 260, pillar: 'mental', type: 'task' },
+        { id: `t-${baseTs}-3`, title: 'Milestone 2: Design & UI/UX', subtitle: 'Nature-green ergonomics, single-line sidebar', x: 440, y: 180, width: 260, pillar: 'mental', type: 'task' },
+        { id: `t-${baseTs}-4`, title: 'Milestone 3: Distribution', subtitle: 'ProductHunt launch, Twitter threads, demo video', x: 440, y: 300, width: 260, pillar: 'relational', type: 'task' },
+      ];
+      newEdges = [
+        { id: `e-${baseTs}-1`, from: `t-${baseTs}-1`, to: `t-${baseTs}-2`, label: 'Phase 1' },
+        { id: `e-${baseTs}-2`, from: `t-${baseTs}-1`, to: `t-${baseTs}-3`, label: 'Phase 2' },
+        { id: `e-${baseTs}-3`, from: `t-${baseTs}-1`, to: `t-${baseTs}-4`, label: 'Phase 3' },
+      ];
+    } else if (templateType === 'pillars') {
+      newNodes = [
+        { id: `t-${baseTs}-1`, title: 'Sankalp Life OS Balance', subtitle: 'Holistic 5 Pillars Equilibrium Protocol', x: 260, y: 200, width: 280, pillar: 'spiritual', type: 'goal' },
+        { id: `t-${baseTs}-2`, title: 'Physical Vitality', subtitle: '2.5L Water · Daily 20m Workout · 7h Sleep', x: 40, y: 40, width: 250, pillar: 'physical', type: 'task' },
+        { id: `t-${baseTs}-3`, title: 'Mental Mastery', subtitle: 'Deep Work sprints · DSA · IITM curriculum', x: 580, y: 40, width: 250, pillar: 'mental', type: 'task' },
+        { id: `t-${baseTs}-4`, title: 'Financial Autonomy', subtitle: 'Quant systems · Asset allocation · GSoC', x: 580, y: 340, width: 250, pillar: 'financial', type: 'task' },
+        { id: `t-${baseTs}-5`, title: 'Relational & Network', subtitle: 'Executive presence · LinkedIn weekly · Mentorship', x: 40, y: 340, width: 250, pillar: 'relational', type: 'task' },
+      ];
+      newEdges = [
+        { id: `e-${baseTs}-1`, from: `t-${baseTs}-1`, to: `t-${baseTs}-2`, label: 'Pillar 1' },
+        { id: `e-${baseTs}-2`, from: `t-${baseTs}-1`, to: `t-${baseTs}-3`, label: 'Pillar 2' },
+        { id: `e-${baseTs}-3`, from: `t-${baseTs}-1`, to: `t-${baseTs}-4`, label: 'Pillar 3' },
+        { id: `e-${baseTs}-4`, from: `t-${baseTs}-1`, to: `t-${baseTs}-5`, label: 'Pillar 4' },
+      ];
+    } else if (templateType === 'architecture') {
+      newNodes = [
+        { id: `t-${baseTs}-1`, title: 'Fullstack App Architecture', subtitle: 'High-reliability local-first architecture', x: 100, y: 160, width: 280, pillar: 'mental', type: 'goal' },
+        { id: `t-${baseTs}-2`, title: 'Client View Layer', subtitle: 'React 19 + Vite + Tailwind CSS + Lucide', x: 450, y: 40, width: 260, pillar: 'mental', type: 'note' },
+        { id: `t-${baseTs}-3`, title: 'State & Store Engine', subtitle: 'Zustand single source of truth + outbox queue', x: 450, y: 160, width: 260, pillar: 'mental', type: 'note' },
+        { id: `t-${baseTs}-4`, title: 'IndexedDB Persistence', subtitle: 'Dexie v4 zero-latency browser database', x: 450, y: 280, width: 260, pillar: 'mental', type: 'note' },
+      ];
+      newEdges = [
+        { id: `e-${baseTs}-1`, from: `t-${baseTs}-1`, to: `t-${baseTs}-2`, label: 'Renders' },
+        { id: `e-${baseTs}-2`, from: `t-${baseTs}-1`, to: `t-${baseTs}-3`, label: 'Manages' },
+        { id: `e-${baseTs}-3`, from: `t-${baseTs}-3`, to: `t-${baseTs}-4`, label: 'Persists' },
+      ];
+    } else if (templateType === 'learning') {
+      newNodes = [
+        { id: `t-${baseTs}-1`, title: 'Accelerated Learning Topic', subtitle: 'First-principles breakdown framework', x: 100, y: 160, width: 280, pillar: 'mental', type: 'goal' },
+        { id: `t-${baseTs}-2`, title: '1. Core Axioms & Laws', subtitle: 'Fundamental principles that cannot be deduced further', x: 450, y: 40, width: 260, pillar: 'mental', type: 'note' },
+        { id: `t-${baseTs}-3`, title: '2. Mental Models & Graphs', subtitle: 'Visual analogies and conceptual representations', x: 450, y: 160, width: 260, pillar: 'mental', type: 'note' },
+        { id: `t-${baseTs}-4`, title: '3. Feynman Explanation', subtitle: 'Explain in simple language to a 10-year old', x: 450, y: 280, width: 260, pillar: 'mental', type: 'note' },
+      ];
+      newEdges = [
+        { id: `e-${baseTs}-1`, from: `t-${baseTs}-1`, to: `t-${baseTs}-2`, label: 'Foundation' },
+        { id: `e-${baseTs}-2`, from: `t-${baseTs}-1`, to: `t-${baseTs}-3`, label: 'Abstraction' },
+        { id: `e-${baseTs}-3`, from: `t-${baseTs}-1`, to: `t-${baseTs}-4`, label: 'Synthesis' },
+      ];
+    } else {
+      newNodes = [
+        { id: `t-${baseTs}-1`, title: 'High-Stakes Decision', subtitle: 'Apply 8/8/8 & Tradeoff Matrix', x: 100, y: 140, width: 280, pillar: 'mental', type: 'goal' },
+        { id: `t-${baseTs}-2`, title: 'Option A: Speed-First', subtitle: 'Fast execution, lower initial scale, rapid feedback', x: 440, y: 60, width: 260, pillar: 'financial', type: 'note' },
+        { id: `t-${baseTs}-3`, title: 'Option B: Scale-First', subtitle: 'Thorough architecture, slower initial release', x: 440, y: 220, width: 260, pillar: 'financial', type: 'note' },
+      ];
+      newEdges = [
+        { id: `e-${baseTs}-1`, from: `t-${baseTs}-1`, to: `t-${baseTs}-2`, label: 'Fork A' },
+        { id: `e-${baseTs}-2`, from: `t-${baseTs}-1`, to: `t-${baseTs}-3`, label: 'Fork B' },
+      ];
+    }
+
+    setCanvases(prev => prev.map(c => {
+      if (c.id !== activeCanvasId) return c;
+      return {
+        ...c,
+        nodes: [...c.nodes, ...newNodes],
+        edges: [...c.edges, ...newEdges]
+      };
+    }));
+    setShowTemplatesModal(false);
+  };
+
   // Wheel Zoom (Directly zoom in/out on scroll)
   const handleWheel = (e: React.WheelEvent) => {
     e.preventDefault();
@@ -802,8 +931,9 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
     }));
   };
 
-  // Create new node with Text tool click
+  // Create new node with Text tool click or deselect node
   const handleCanvasClick = (e: React.MouseEvent) => {
+    setSelectedNodeId(null);
     if (activeTool === 'text') {
       const containerRect = canvasRef.current?.getBoundingClientRect();
       if (!containerRect) return;
@@ -1121,7 +1251,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
             }`}
             title={activeView === 'canvas' ? "Toggle Boards Drawer" : "Toggle Pillars Navigator"}
           >
-            <FolderKanban size={14} />
+            <PanelLeft size={14} />
           </button>
         </div>
 
@@ -1252,6 +1382,16 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
             <Sparkles size={13} className="text-yellow-300 animate-pulse" />
             <span className="hidden sm:inline">AI Mind Map Maker</span>
             <span className="sm:hidden">AI Maker</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowTemplatesModal(true)}
+            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] text-xs font-semibold cursor-pointer shadow-xs transition-colors"
+            title="Browse Professional Mind Map & Canvas Templates"
+          >
+            <LayoutTemplate size={13} className="text-emerald-500" />
+            <span className="hidden sm:inline">Templates</span>
           </button>
 
           {activeView === 'canvas' && (
@@ -1547,6 +1687,131 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
             </div>
           )}
 
+          {/* Card Function Tab / Color & Action Inspector */}
+          {selectedNode && activeTool !== 'link' && (
+            <div 
+              onClick={(e) => e.stopPropagation()} 
+              className="absolute top-4 inset-x-0 mx-auto w-fit max-w-[92vw] z-30 px-3.5 py-2 rounded-2xl bg-white/95 dark:bg-[#181F19]/95 border border-emerald-500/50 shadow-2xl backdrop-blur-xl flex flex-wrap items-center gap-2.5 text-xs animate-in fade-in slide-in-from-top-2 duration-150"
+            >
+              <div className="flex items-center gap-2 border-r border-slate-200 dark:border-white/10 pr-2.5">
+                <span className="font-bold text-slate-800 dark:text-white truncate max-w-[140px]">{selectedNode.title}</span>
+                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold uppercase">{selectedNode.pillar || 'mental'}</span>
+              </div>
+
+              {/* Color Palette Buttons */}
+              <div className="flex items-center gap-1.5" title="Change Card Pillar & Color">
+                <Palette size={13} className="text-slate-400" />
+                {[
+                  { id: 'physical', color: '#10B981', label: 'Physical (Emerald)' },
+                  { id: 'mental', color: '#38BDF8', label: 'Mental (Sky)' },
+                  { id: 'financial', color: '#8B5CF6', label: 'Financial (Purple)' },
+                  { id: 'relational', color: '#F59E0B', label: 'Relational (Amber)' },
+                  { id: 'spiritual', color: '#EC4899', label: 'Spiritual (Pink)' }
+                ].map(pal => (
+                  <button
+                    key={pal.id}
+                    type="button"
+                    onClick={() => handleUpdateNode(selectedNode.id, { pillar: pal.id as any })}
+                    className={`w-4 h-4 rounded-full transition-transform cursor-pointer ${selectedNode.pillar === pal.id ? 'scale-125 ring-2 ring-emerald-500 ring-offset-1 dark:ring-offset-[#181F19]' : 'hover:scale-110 opacity-70 hover:opacity-100'}`}
+                    style={{ backgroundColor: pal.color }}
+                    title={pal.label}
+                  />
+                ))}
+              </div>
+
+              <div className="w-px h-4 bg-slate-200 dark:bg-white/10" />
+
+              {/* Card Type Selector */}
+              <select
+                value={selectedNode.type || 'note'}
+                onChange={(e) => handleUpdateNode(selectedNode.id, { type: e.target.value as any })}
+                className="bg-slate-100 dark:bg-black/40 border border-slate-200 dark:border-white/10 rounded-lg px-2 py-1 text-[11px] font-semibold text-slate-800 dark:text-white outline-none cursor-pointer"
+                title="Change Card Type"
+              >
+                <option value="task">Task</option>
+                <option value="note">Note</option>
+                <option value="goal">Goal</option>
+                <option value="project">Project</option>
+              </select>
+
+              <div className="w-px h-4 bg-slate-200 dark:bg-white/10" />
+
+              {/* Add Connected Sub-Idea */}
+              <button
+                type="button"
+                onClick={() => handleAddConnectedChild(selectedNode.id)}
+                className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emerald-400 font-bold text-xs transition-colors cursor-pointer shadow-2xs"
+                title="Add connected child card"
+              >
+                <Plus size={12} strokeWidth={2.5} />
+                <span>+ Sub-Idea</span>
+              </button>
+
+              {/* Link Tool */}
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTool('link');
+                  handleLinkNodeClick(selectedNode.id);
+                }}
+                className="flex items-center gap-1 px-2 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/[0.06] text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
+                title="Connect to another card"
+              >
+                <Link2 size={12} />
+                <span>Link</span>
+              </button>
+
+              {/* Edit Full Details */}
+              {onEditTask && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const realItem = items.find(i => i.id === selectedNode.itemId || i.title === selectedNode.title);
+                    if (realItem) {
+                      onEditTask(realItem);
+                    } else {
+                      onEditTask({
+                        id: selectedNode.id,
+                        title: selectedNode.title,
+                        body: selectedNode.body || selectedNode.subtitle,
+                        type: selectedNode.type as any,
+                        createdAt: Date.now(),
+                        updatedAt: Date.now()
+                      });
+                    }
+                  }}
+                  className="p-1 text-slate-400 hover:text-slate-800 dark:hover:text-white rounded cursor-pointer"
+                  title="Edit details"
+                >
+                  <Edit3 size={13} />
+                </button>
+              )}
+
+              {/* Delete */}
+              <button
+                type="button"
+                onClick={() => {
+                  handleDeleteNode(selectedNode.id);
+                  setSelectedNodeId(null);
+                }}
+                className="p-1 text-slate-400 hover:text-rose-500 rounded transition-colors cursor-pointer"
+                title="Delete this node"
+              >
+                <Trash2 size={13} />
+              </button>
+
+              {/* Close */}
+              <button
+                type="button"
+                onClick={() => setSelectedNodeId(null)}
+                className="p-1 text-slate-400 hover:text-slate-800 dark:hover:text-white rounded cursor-pointer ml-1"
+                title="Deselect"
+              >
+                <X size={14} />
+              </button>
+            </div>
+          )}
+
           {/* Floating Left Tools Palette */}
           <div className="absolute left-4 top-4 z-20 flex flex-col gap-1.5 p-1.5 rounded-2xl bg-white/95 dark:bg-[#181F19]/90 border border-slate-200 dark:border-white/[0.1] backdrop-blur-md shadow-2xl">
             {[
@@ -1629,9 +1894,19 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                   >
                     {/* Glassmorphic Acrylic Card */}
                     <div 
-                      className="p-3.5 rounded-xl bg-white dark:bg-[#121826]/95 border border-slate-200 dark:border-white/[0.12] backdrop-blur-xl shadow-md dark:shadow-xl transition-all relative overflow-hidden"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedNodeId(node.id);
+                      }}
+                      className={`p-3.5 rounded-xl bg-white dark:bg-[#121826]/95 border backdrop-blur-xl transition-all relative overflow-hidden ${
+                        selectedNodeId === node.id
+                          ? 'border-emerald-500 ring-2 ring-emerald-500/40 shadow-xl'
+                          : isLinkSource
+                            ? 'border-[#38BDF8] ring-2 ring-[#38BDF8]/40'
+                            : 'border-slate-200 dark:border-white/[0.12] shadow-md dark:shadow-xl'
+                      }`}
                       style={{
-                        borderColor: isLinkSource ? '#38BDF8' : undefined
+                        borderColor: selectedNodeId === node.id ? '#10B981' : isLinkSource ? '#38BDF8' : undefined
                       }}
                     >
                       {/* Left Pillar Accent Bar */}
@@ -1928,8 +2203,8 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
           <div className="w-full max-w-lg rounded-2xl bg-[#181F19] border border-[#303B30] shadow-2xl overflow-hidden flex flex-col max-h-[80vh]">
             <div className="p-4 border-b border-white/[0.08] flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Database size={16} className="text-[#38BDF8]" />
-                <h3 className="text-sm font-bold text-white">Add Item from AISANKALP to Canvas</h3>
+                <Layers size={16} className="text-emerald-500" />
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white">Add Card from Sankalp Library</h3>
               </div>
               <button
                 type="button"
@@ -2056,6 +2331,55 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
               >
                 Create Board
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 4B. MODAL: MIND MAP & CANVAS TEMPLATES */}
+      {showTemplatesModal && (
+        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-xl rounded-2xl bg-[#181F19] border border-[#303B30] shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+            <div className="p-4 border-b border-white/[0.08] flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <LayoutTemplate size={16} className="text-emerald-500" />
+                <h3 className="text-sm font-bold text-white">Mind Map & Canvas Templates</h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowTemplatesModal(false)}
+                className="p-1 text-slate-400 hover:text-white rounded cursor-pointer"
+              >
+                <X size={15} />
+              </button>
+            </div>
+
+            <div className="p-4 overflow-y-auto space-y-2.5">
+              {[
+                { id: 'goals', title: '🎯 Goal Breakdown & Milestone Tree', desc: 'Deconstruct a high-stakes objective into three sequenced operational milestones.', tag: 'Execution' },
+                { id: 'pillars', title: '🌟 5 Pillars Life Equilibrium', desc: 'Holistic mind map balancing Physical, Mental, Financial, Relational, and Spiritual habits.', tag: 'Life OS' },
+                { id: 'architecture', title: '⚡ Product & System Architecture', desc: 'Deconstruct frontend client, state store, services, and local database persistence.', tag: 'Engineering' },
+                { id: 'learning', title: '🧠 Accelerated Learning & Feynman Study', desc: 'Break down complex topics into axioms, visual mental models, and simple synthesis.', tag: 'Study' },
+                { id: 'decision', title: '⚖️ Strategic Decision & Tradeoff Tree', desc: 'Map branching options, speed vs scale tradeoffs, and 8/8/8 projection.', tag: 'Strategy' }
+              ].map(tpl => (
+                <button
+                  key={tpl.id}
+                  type="button"
+                  onClick={() => handleLoadTemplate(tpl.id as any)}
+                  className="w-full text-left p-3.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.08] border border-white/[0.08] hover:border-emerald-500/50 transition-all flex items-center justify-between cursor-pointer group"
+                >
+                  <div className="min-w-0 pr-3">
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="text-[10px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/20">{tpl.tag}</span>
+                      <h4 className="text-xs font-bold text-white group-hover:text-emerald-400 transition-colors">{tpl.title}</h4>
+                    </div>
+                    <p className="text-[11px] text-slate-400 leading-snug">{tpl.desc}</p>
+                  </div>
+                  <span className="text-xs text-emerald-400 font-bold opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+                    + Load Template
+                  </span>
+                </button>
+              ))}
             </div>
           </div>
         </div>

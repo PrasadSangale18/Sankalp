@@ -132,6 +132,13 @@ export const useStore = create<LifeOSState>((set) => ({
 
           let modified = false;
           for (const item of items) {
+            // Ensure legacy notes have a valid pillar assigned so they never vanish under pillar filters
+            if (item.type === 'note' && !item.pillar) {
+              item.pillar = 'mental';
+              await db.items.put(item);
+              modified = true;
+            }
+
             for (const rule of sensitiveReplacements) {
               const matchTitle = item.title && rule.pattern.test(item.title);
               const matchBody = item.body && rule.pattern.test(item.body);

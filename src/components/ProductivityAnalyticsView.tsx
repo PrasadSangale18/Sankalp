@@ -351,6 +351,53 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
         </div>
       </div>
 
+      {/* Action Acceleration Engine — Rapid Decision & Immediate Execution */}
+      <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent border border-emerald-500/30 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+        <div className="space-y-1">
+          <div className="flex items-center gap-2">
+            <Zap size={14} className="text-emerald-500 fill-emerald-500" />
+            <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-mono">
+              Action Acceleration Engine
+            </span>
+          </div>
+          <h3 className="text-base font-bold text-slate-900 dark:text-white">
+            {pendingTasks.length > 0 ? (
+              <>Highest Leverage Move: <span className="text-emerald-600 dark:text-emerald-400">"{pendingTasks[0].title}"</span></>
+            ) : (
+              'All Active Priorities Cleared! Queue is 100% Executed.'
+            )}
+          </h3>
+          <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+            Analytics purpose: eliminate contemplation delay. Jump straight into focused execution or rebalance neglected life domains with 1 click.
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2 shrink-0">
+          {pendingTasks.length > 0 && (
+            <button
+              type="button"
+              onClick={() => onNavigate?.('focus')}
+              className="px-4 py-2 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] text-white font-bold text-xs flex items-center gap-1.5 shadow-md shadow-[#2E7D5B]/25 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+            >
+              <Zap size={13} className="fill-current" />
+              <span>Launch Focus Sprint</span>
+            </button>
+          )}
+
+          {neglectedPillar && (
+            <button
+              type="button"
+              onClick={() => onNavigate?.('tasks')}
+              className="px-3.5 py-2 rounded-xl border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer"
+              title={`Rebalance ${neglectedPillar.pillar.name} Pillar`}
+            >
+              <Target size={13} />
+              <span>Rebalance {neglectedPillar.pillar.name}</span>
+            </button>
+          )}
+        </div>
+      </div>
+
       {/* Top Metric Cards Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Velocity */}

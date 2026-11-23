@@ -483,6 +483,7 @@ export const INITIAL_SEED_ITEMS: Omit<Item, 'id' | 'createdAt' | 'updatedAt'>[] 
   {
     type: 'note',
     title: 'Instagram Album - 7 Pillars',
+    pillar: 'relational',
     pinned: true,
     color: 'purple',
     category: 'Personal',
@@ -502,6 +503,7 @@ How to: Instagram → Saved → Create collection for each Pillar. Review weekly
   {
     type: 'note',
     title: 'Career Paths After Engineering',
+    pillar: 'financial',
     pinned: true,
     color: 'blue',
     category: 'Career',
@@ -519,6 +521,7 @@ What to build NOW:
   {
     type: 'note',
     title: 'Books Roadmap',
+    pillar: 'mental',
     pinned: false,
     color: 'yellow',
     category: 'Study',
@@ -535,6 +538,7 @@ Rule: finish ONE before starting next.`,
   {
     type: 'note',
     title: 'Shopping List (Priority Order)',
+    pillar: 'physical',
     pinned: false,
     color: 'green',
     category: 'Personal',

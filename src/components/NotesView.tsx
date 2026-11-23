@@ -165,7 +165,7 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
               className={`segmented-nav-btn ${viewMode === 'board' ? 'active' : ''}`}
               title="Note Board View (Sticky Cards)"
             >
-              <LayoutGrid size={13} color={viewMode === 'board' ? 'var(--text-primary)' : 'inherit'} />
+              <LayoutGrid size={13} className="shrink-0 stroke-current" />
               <span>Board</span>
             </button>
             <button 
@@ -173,7 +173,7 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
               className={`segmented-nav-btn ${viewMode === 'quick' ? 'active' : ''}`}
               title="Compact List View"
             >
-              <Layers size={13} />
+              <Layers size={13} className="shrink-0 stroke-current" />
               <span>List</span>
             </button>
             <button 
@@ -181,7 +181,7 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
               className={`segmented-nav-btn ${viewMode === 'workspace' ? 'active' : ''}`}
               title="Notion-Grade Wiki & Slash Command Editor"
             >
-              <BookOpen size={13} color={viewMode === 'workspace' ? '#10B981' : 'inherit'} />
+              <BookOpen size={13} className="shrink-0 stroke-current" />
               <span>Notion Studio</span>
             </button>
           </div>

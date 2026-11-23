@@ -32,52 +32,50 @@ export const SankalpLogo: React.FC<SankalpLogoProps> = ({
             className="transition-transform duration-300 drop-shadow-sm"
           >
             <defs>
-              <linearGradient id="sankalpShieldGrad" x1="4" y1="3" x2="36" y2="38" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#2E7D5B" />
-                <stop offset="55%" stopColor="#205C43" />
-                <stop offset="100%" stopColor="#4CAF50" />
+              <linearGradient id="sankalpBrandGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#10B981" />
+                <stop offset="50%" stopColor="#059669" />
+                <stop offset="100%" stopColor="#047857" />
               </linearGradient>
-              <linearGradient id="sankalpCoreGrad" x1="13.5" y1="13.5" x2="26.5" y2="29.5" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#39845A" />
-                <stop offset="100%" stopColor="#2E7D5B" />
+              <linearGradient id="sankalpInnerGrad" x1="12" y1="12" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#34D399" />
+                <stop offset="100%" stopColor="#10B981" />
               </linearGradient>
-              <linearGradient id="sankalpSpecular" x1="20" y1="3" x2="36" y2="18" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.8" />
-                <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
-              </linearGradient>
-              <filter id="sankalpShieldGlow" x="-20%" y="-20%" width="140%" height="140%">
-                <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" floodColor="#2E7D5B" floodOpacity="0.4" />
+              <filter id="sankalpIconGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="2" stdDeviation="3" floodColor="#10B981" floodOpacity="0.35" />
               </filter>
             </defs>
 
-            {/* Precision Outer Shield Ring (EvenOdd rule guarantees 100% transparent negative space on ANY background) */}
-            <path 
-              fillRule="evenodd" 
-              clipRule="evenodd" 
-              d="M 20 3.5 L 35.5 10.2 V 22 C 35.5 29.8 28.8 35.2 20 37.2 C 11.2 35.2 4.5 29.8 4.5 22 V 10.2 L 20 3.5 Z M 20 8.2 L 31.5 13.2 V 21.6 C 31.5 27.2 26.2 31.6 20 33.2 C 13.8 31.6 8.5 27.2 8.5 21.6 V 13.2 L 20 8.2 Z" 
-              fill="url(#sankalpShieldGrad)" 
-              filter="url(#sankalpShieldGlow)"
-            />
-
-            {/* Specular Edge Highlight for titanium/glass executive sheen */}
-            <path 
-              d="M 20 3.5 L 35.5 10.2 V 16.5" 
-              stroke="url(#sankalpSpecular)" 
-              strokeWidth="1.2" 
-              strokeLinecap="round" 
-            />
-
-            {/* Inner Faceted Shield Core */}
-            <path 
-              d="M 20 13.5 L 26.5 17 V 22.5 C 26.5 26 23.5 28.5 20 29.5 C 16.5 28.5 13.5 26 13.5 22.5 V 17 L 20 13.5 Z" 
-              fill="url(#sankalpCoreGrad)" 
-            />
-
-            {/* Precision Focal Center Beacon (Laser-focus node) */}
-            <circle cx="20" cy="21" r="2.2" fill="#4CAF50" />
-
-            {/* Top Alignment Apex Marker */}
-            <path d="M 20 8.5 V 11.5" stroke="#4CAF50" strokeWidth="1.8" strokeLinecap="round" />
+            {/* Iconic Sankalp Glyph: Mathematical Tri-Vortex Knot of Resolve (Minimal, Recognizable at 16px to 512px) */}
+            <g filter="url(#sankalpIconGlow)">
+              {/* Outer Mobius Triad Arc 1 */}
+              <path
+                d="M 20 4 C 27 4 34 9 36 17 C 37 21 35 26 31 29 C 27 32 23 31 20 27 C 18 24 18 20 20 16 C 21 14 23 12 25 12"
+                stroke="url(#sankalpBrandGrad)"
+                strokeWidth="3.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              {/* Outer Mobius Triad Arc 2 */}
+              <path
+                d="M 36 24 C 33 31 26 36 18 36 C 13 36 8 33 6 28 C 4 23 6 18 10 16 C 14 14 18 15 21 18 C 23 20 24 23 23 26"
+                stroke="url(#sankalpBrandGrad)"
+                strokeWidth="3.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              {/* Outer Mobius Triad Arc 3 */}
+              <path
+                d="M 8 16 C 7 9 13 4 20 4 C 25 4 30 7 31 12 C 32 17 29 21 25 22 C 21 23 17 21 15 17 C 14 15 14 12 16 9"
+                stroke="url(#sankalpInnerGrad)"
+                strokeWidth="3.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              {/* Central Core Keystone (Laser Focus Jewel) */}
+              <circle cx="20" cy="20" r="3" fill="#10B981" />
+              <circle cx="20" cy="20" r="1.2" fill="#FFFFFF" />
+            </g>
           </svg>
         </div>
       )}
