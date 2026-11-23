@@ -41,6 +41,20 @@
             document.documentElement.classList.remove('light');
           }
         } catch (e) {}
+
+        // Unregister any stale legacy Service Workers & wipe outdated CacheStorage
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations().then(function(regs) {
+            for (var i = 0; i < regs.length; i++) {
+              regs[i].unregister();
+            }
+          });
+        }
+        if ('caches' in window) {
+          caches.keys().then(function(keys) {
+            keys.forEach(function(k) { caches.delete(k); });
+          });
+        }
       })();
     </script>
   </head>

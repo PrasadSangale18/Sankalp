@@ -99,6 +99,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
   const [playbookCategory, setPlaybookCategory] = useState<string>('all');
   const [playbookSearch, setPlaybookSearch] = useState<string>('');
   const [dashboardTab, setDashboardTab] = useState<'matrix' | 'life-overview'>('matrix');
+  const [showDoNothingModal, setShowDoNothingModal] = useState<boolean>(false);
   const [showSectionDirectory, setShowSectionDirectory] = useState(false);
 
   const renderMethodIcon = (iconName: string) => {
@@ -136,6 +137,14 @@ export const Dashboard: React.FC<DashboardProps> = ({
     return qTasks.filter(t => t.quadrant === 'do' && t.status !== 'done' && t.status !== 'dropped');
   }, [qTasks]);
   const morningFrog = q1Tasks[0] || null;
+
+  // First Principles: The Single Most Important Action RIGHT NOW
+  const theMainThing = useMemo(() => {
+    if (morningFrog) return morningFrog;
+    const q2Task = qTasks.find(t => t.quadrant === 'decide' && t.status !== 'done' && t.status !== 'dropped');
+    if (q2Task) return q2Task;
+    return qTasks.find(t => t.status !== 'done' && t.status !== 'dropped') || null;
+  }, [morningFrog, qTasks]);
 
   const [currentTimestamp] = useState(() => Date.now());
 
@@ -347,6 +356,118 @@ export const Dashboard: React.FC<DashboardProps> = ({
             </button>
           </div>
         </div>
+
+        {/* 🎯 THE MAIN THING (First Principles of Action: Single Focal Point Right Now) */}
+        <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-emerald-500/15 via-teal-500/10 to-[#181F19]/60 border border-emerald-500/30 dark:border-emerald-500/40 shadow-xl relative overflow-hidden">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="space-y-1.5 flex-1 min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-mono text-[10px] font-black uppercase tracking-wider flex items-center gap-1 shadow-xs">
+                  <Zap size={11} className="fill-current" />
+                  The Main Thing • Right Now
+                </span>
+                {theMainThing && (
+                  <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold border border-emerald-500/20 capitalize">
+                    {theMainThing.pillar} • {theMainThing.quadrant === 'do' ? 'Q1 Urgent' : 'Q2 Strategic'}
+                  </span>
+                )}
+              </div>
+
+              <h2 className="text-lg sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight truncate">
+                {theMainThing ? theMainThing.title : "All Critical Priorities Cleared! Zero Fires Pending."}
+              </h2>
+
+              <p className="text-xs text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
+                {theMainThing
+                  ? "Brain energy economics: Do not multitask. Execute this single objective to build unstoppable execution momentum."
+                  : "Queue is clear. Dedicate this block to high-leverage Q2 strategic projects or restorative recovery."}
+              </p>
+            </div>
+
+            {/* Instant Execution Triggers */}
+            {theMainThing && (
+              <div className="flex items-center gap-2 shrink-0 flex-wrap sm:flex-nowrap">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setResistanceTask(theMainThing);
+                    setShowResistanceBuster(true);
+                  }}
+                  className="px-3 py-2 rounded-xl bg-white dark:bg-[#202A21] hover:bg-slate-100 dark:hover:bg-[#283529] text-emerald-700 dark:text-emerald-300 font-bold text-xs border border-emerald-500/30 flex items-center gap-1.5 shadow-2xs hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                  title="Lower caloric resistance: Deconstruct into a 2-minute starter"
+                >
+                  <Zap size={13} className="text-emerald-500" />
+                  <span>Micro-Start (2m)</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFlowTask(theMainThing);
+                    setShowFlowCockpit(true);
+                  }}
+                  className="px-3.5 py-2 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] text-white font-bold text-xs flex items-center gap-1.5 shadow-md shadow-[#2E7D5B]/30 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                  title="Launch focused flow timer"
+                >
+                  <Play size={13} className="fill-current" />
+                  <span>Deep Flow</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setShowDoNothingModal(true)}
+                  className="px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 font-bold text-xs border border-amber-500/30 flex items-center gap-1.5 transition-all cursor-pointer"
+                  title="Raymond Chandler method: Work or sit in complete boredom"
+                >
+                  <Clock size={13} />
+                  <span>Do Nothing</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await toggleTaskStatus(theMainThing.id);
+                  }}
+                  className="p-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 hover:scale-105 transition-all cursor-pointer"
+                  title="Mark Complete (+100 XP)"
+                >
+                  <CheckCircle2 size={16} />
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* 🌟 LIFE OS TRIFECTA QUICK-SWITCH (Whiteboard: 2nd Brain • Fitness • Business) */}
+        {onSelectPillar && (
+          <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] overflow-x-auto">
+            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 px-2 shrink-0">
+              Life Focus:
+            </span>
+            {[
+              { id: 'all', label: '🌐 All Life Pillars', count: items.filter(i => !i.deletedAt && !i.isArchived).length },
+              { id: 'mental', label: '🧠 Second Brain & Mind', count: lifeProgression.notesCount },
+              { id: 'physical', label: '⚡ Fitness & Body', count: lifeProgression.habitsCount },
+              { id: 'financial', label: '💼 Business & Wealth', count: lifeProgression.financial.total }
+            ].map(p => (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => onSelectPillar(p.id as any)}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 ${
+                  activePillar === p.id
+                    ? 'bg-[#2E7D5B] text-white shadow-xs'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/[0.06]'
+                }`}
+              >
+                <span>{p.label}</span>
+                <span className="text-[10px] font-mono opacity-80 px-1 py-0.2 rounded-full bg-black/10 dark:bg-white/10">
+                  {p.count}
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* Game-like Life Progression Banner (100% Real Underlying Store Data) */}
         <div className="relative overflow-hidden p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent border border-emerald-500/20 dark:border-emerald-500/30 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
@@ -1061,6 +1182,59 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 className="px-4 py-1.5 rounded-xl bg-slate-200 dark:bg-[#2a2b2a] hover:bg-slate-300 dark:hover:bg-[#3a3b3a] text-slate-700 dark:text-slate-200 font-semibold cursor-pointer transition-colors"
               >
                 Close Playbook
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* RAYMOND CHANDLER 'DO NOTHING' CHAMBER MODAL */}
+      {showDoNothingModal && (
+        <div 
+          onClick={() => setShowDoNothingModal(false)}
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-150"
+        >
+          <div 
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md rounded-3xl bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-2xl p-6 text-center space-y-4 animate-in zoom-in-95 duration-150"
+          >
+            <div className="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 mx-auto flex items-center justify-center">
+              <Clock size={24} />
+            </div>
+            <div>
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">The "Do Nothing" Chamber</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                Raymond Chandler Principle: You do not have to work, but you cannot do anything else.
+              </p>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#131913] border border-[#E1E8DF] dark:border-[#303B30] space-y-2">
+              <div className="text-xs font-bold text-slate-800 dark:text-slate-200">Only 2 choices exist right now:</div>
+              <div className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">1. Work on "{theMainThing?.title || 'The Main Thing'}"</div>
+              <div className="text-xs text-slate-400 font-medium">2. Sit in complete silence and do NOTHING (literally)</div>
+            </div>
+
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowDoNothingModal(false);
+                  if (theMainThing) {
+                    setFlowTask(theMainThing);
+                    setShowFlowCockpit(true);
+                  }
+                }}
+                className="flex-1 py-2.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-md shadow-[#2E7D5B]/25 transition-all cursor-pointer"
+              >
+                <Play size={13} className="fill-current" />
+                <span>Option 1: Work on Task</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowDoNothingModal(false)}
+                className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/20 text-slate-700 dark:text-slate-300 font-bold text-xs transition-colors cursor-pointer"
+              >
+                Option 2: Boredom
               </button>
             </div>
           </div>

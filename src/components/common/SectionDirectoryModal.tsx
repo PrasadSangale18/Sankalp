@@ -54,7 +54,7 @@ export const SectionDirectoryModal: React.FC<SectionDirectoryModalProps> = ({
   const sections: SectionItem[] = [
     {
       id: 'tasks',
-      name: 'Dashboard & Eisenhower Cockpit',
+      name: 'Dashboard',
       category: 'Execution',
       tagline: 'High-leverage 4-quadrant triage, circadian morning frog, and daily execution.',
       icon: CheckSquare,
@@ -73,7 +73,7 @@ export const SectionDirectoryModal: React.FC<SectionDirectoryModalProps> = ({
     },
     {
       id: 'organizer',
-      name: 'Smart Organizer & AI Intake',
+      name: 'Smart Organizer',
       category: 'Ingestion',
       tagline: 'Transforms raw text dumps, transcripts, and notes into structured tasks.',
       icon: Cpu,
@@ -91,7 +91,7 @@ export const SectionDirectoryModal: React.FC<SectionDirectoryModalProps> = ({
     },
     {
       id: 'mindmap',
-      name: 'Hyper Mind Map & Knowledge Graph',
+      name: 'Mind Map',
       category: 'Visual Thinking',
       tagline: 'Interactive concept mapping, first-principles deconstruction, and systems loops.',
       icon: Compass,
@@ -109,7 +109,7 @@ export const SectionDirectoryModal: React.FC<SectionDirectoryModalProps> = ({
     },
     {
       id: 'utils',
-      name: 'Productivity Hub (18 Tools & 25 Methods)',
+      name: 'Productivity Hub',
       category: 'Decision Engines',
       tagline: 'Quantitative decision tools, anti-procrastination breakers, and behavioral models.',
       icon: Wrench,
@@ -128,7 +128,7 @@ export const SectionDirectoryModal: React.FC<SectionDirectoryModalProps> = ({
     },
     {
       id: 'notes',
-      name: 'Notes & Knowledge Wiki',
+      name: 'Notes & Knowledge',
       category: 'Second Brain',
       tagline: 'Bidirectional wiki-links, Cornell structure, and 4-step Feynman Test & Archive.',
       icon: BookOpen,
@@ -146,7 +146,7 @@ export const SectionDirectoryModal: React.FC<SectionDirectoryModalProps> = ({
     },
     {
       id: 'focus',
-      name: 'Circadian Focus Cockpit',
+      name: 'Focus Timer',
       category: 'Deep Work',
       tagline: '25/50m Pomodoro sprints, 40Hz gamma audio, and Raymond Chandler "Do Nothing" mode.',
       icon: Clock,
@@ -164,7 +164,7 @@ export const SectionDirectoryModal: React.FC<SectionDirectoryModalProps> = ({
     },
     {
       id: 'analytics',
-      name: 'Life Scoreboard: Game of Life & Momentum',
+      name: 'Productivity Analytics',
       category: 'Diagnostics',
       tagline: 'RPG level & XP progression, 2nd Brain, Fitness & Business scorecards, and action latency reduction.',
       icon: Trophy,
@@ -182,7 +182,7 @@ export const SectionDirectoryModal: React.FC<SectionDirectoryModalProps> = ({
     },
     {
       id: 'habits',
-      name: 'Habits & Adaptive Routines',
+      name: 'Habits & Routines',
       category: 'Behavioral Systems',
       tagline: 'Elastic Habit Tiers (Mini/Plus/Elite) and Huberman resting energy conservation.',
       icon: Flame,
@@ -200,7 +200,7 @@ export const SectionDirectoryModal: React.FC<SectionDirectoryModalProps> = ({
     },
     {
       id: 'architecture',
-      name: 'System Architecture & Research Archive',
+      name: 'System Architecture',
       category: 'Scientific Blueprint',
       tagline: '10-layer autonomous blueprint and A-Z archive of 29 foundational papers.',
       icon: Layers,

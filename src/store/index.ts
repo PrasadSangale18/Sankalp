@@ -118,7 +118,7 @@ export const useStore = create<LifeOSState>((set) => ({
       // Auto-sanitize and purge any sensitive, medical, or disrespectful phrases from Dexie database automatically
       if (!isTest && items.length > 0) {
         try {
-          const sensitivePurgeRegex = /varicocele|urologist|ketoconazole|dandruff|weak eyesight|red veins|shampoo|haircut after body|overthinking body issues|calling yourself dumb|wine shop|petrol pump|buying 10 courses|ask family/i;
+          const sensitivePurgeRegex = /varicocele|urologist|ketoconazole|dandruff|weak eyesight|red veins|pushup|shampoo|haircut after body|overthinking body issues|calling yourself dumb|wine shop|petrol pump|buying 10 courses|ask family/i;
 
           let modified = false;
           for (const item of items) {
@@ -187,6 +187,9 @@ export const useStore = create<LifeOSState>((set) => ({
   resetToCleanState: async () => {
     const { INITIAL_SEED_ITEMS } = await import('../db/seedData');
     await db.items.clear();
+    try {
+      localStorage.removeItem('lifeos_canvas_boards_v3');
+    } catch {}
     const nowTs = Date.now();
     const seedWithIds = INITIAL_SEED_ITEMS.map((item, idx) => ({
       ...item,

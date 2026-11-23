@@ -29,7 +29,8 @@ import {
   ArrowRight,
   Brain,
   Flame,
-  Workflow
+  Workflow,
+  CheckSquare
 } from 'lucide-react';
 import { useStore } from '../../store';
 import { PILLARS, type PillarId } from '../../theme/tokens';
@@ -3739,6 +3740,27 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                       >
                         <Brain size={12} />
                         <span>Sync to Second Brain</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          await addItem({
+                            title: selectedNode.text,
+                            body: selectedNode.notes || `Created from Mind Map node "${selectedNode.text}"`,
+                            pillar: (selectedNode.pillar as any) || 'mental',
+                            quadrant: 'do',
+                            status: 'todo',
+                            type: 'task',
+                            tags: ['mindmap-task']
+                          });
+                          showToast(`Created task "${selectedNode.text}" in Q1 Dashboard! ✅`);
+                        }}
+                        className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold transition-colors cursor-pointer border border-emerald-500/20"
+                        title="Create Actionable Task from this node directly in your Dashboard Q1"
+                      >
+                        <CheckSquare size={12} />
+                        <span>+ Task</span>
                       </button>
 
                       {selectedNode.depth > 0 && (
