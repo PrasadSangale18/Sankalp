@@ -1,5 +1,16 @@
-import React from 'react';
-import { Sun, Moon, Search, Plus } from 'lucide-react';
+import React, { useState, useRef, useEffect } from 'react';
+import { 
+  Sun, 
+  Moon, 
+  Search, 
+  Plus, 
+  ChevronDown, 
+  Settings as SettingsIcon, 
+  LogOut, 
+  Download, 
+  Sparkles, 
+  ShieldCheck 
+} from 'lucide-react';
 import { SidebarToggleButton } from './SidebarToggleButton';
 import { Button } from './ui/button';
 import { SankalpLogo } from './LifeOSLogo';
@@ -25,7 +36,11 @@ interface TopBarProps {
   isPinned?: boolean;
   isMobile?: boolean;
   onLogoClick?: () => void;
-  user?: { name: string; email: string } | null;
+  user?: { name: string; email: string; role?: string } | null;
+  onSignOut?: () => void;
+  onOpenSettings?: () => void;
+  onOpenExport?: () => void;
+  onOpenPrompt?: () => void;
   children?: React.ReactNode;
 }
 
@@ -50,9 +65,43 @@ export const TopBar: React.FC<TopBarProps> = ({
   isPinned,
   isMobile: _isMobile,
   onLogoClick,
-  user: _user,
+  user,
+  onSignOut,
+  onOpenSettings,
+  onOpenExport,
+  onOpenPrompt,
   children
 }) => {
+  const [showProfileMenu, setShowProfileMenu] = useState(false);
+  const profileDropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (profileDropdownRef.current && !profileDropdownRef.current.contains(e.target as Node)) {
+        setShowProfileMenu(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setShowProfileMenu(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
+
+  const getInitials = (name?: string) => {
+    if (!name) return 'PS';
+    const parts = name.trim().split(/\s+/);
+    if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+    return name.slice(0, 2).toUpperCase() || 'PS';
+  };
+
+  const initials = getInitials(user?.name);
   return (
     <header className="relative sticky top-0 z-30 h-16 bg-white/95 dark:bg-[#0D1117]/95 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/[0.08] px-3 sm:px-4 md:px-8 flex items-center justify-between transition-colors shadow-2xs select-none">
       {/* Specular top highlight line */}
@@ -95,24 +144,24 @@ export const TopBar: React.FC<TopBarProps> = ({
         </div>
       </div>
 
-      {/* Center: Brand Identity Sankalp (Iconic Logo + Name with Pop & Color Hover Transition) */}
+      {/* Center: Brand Identity Sankalp (Executive Minimalist Monogram) */}
       <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center pointer-events-auto z-20">
         <button
           type="button"
           onClick={onLogoClick}
-          className="group flex items-center gap-2.5 sm:gap-3.5 px-3 py-1 rounded-2xl select-none transition-all duration-300 ease-out whitespace-nowrap cursor-pointer bg-transparent border-none outline-none focus:outline-none hover:scale-105"
+          className="group flex items-center gap-2 px-2.5 py-1 rounded-xl select-none transition-all duration-200 whitespace-nowrap cursor-pointer bg-slate-100/70 dark:bg-white/[0.04] border border-slate-200/60 dark:border-white/[0.08] hover:border-emerald-500/40 dark:hover:border-emerald-500/40 hover:bg-slate-200/50 dark:hover:bg-white/[0.08]"
           title="Sankalp — Return to Life Dashboard"
         >
-          <div className="transition-all duration-300 ease-out group-hover:scale-125 group-hover:rotate-6 drop-shadow-sm group-hover:drop-shadow-[0_0_20px_rgba(16,185,129,0.9)] shrink-0">
-            <SankalpLogo variant="icon" size={36} />
+          <div className="shrink-0 transition-opacity duration-200 group-hover:opacity-90">
+            <SankalpLogo variant="icon" size={20} />
           </div>
-          <span className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-slate-900 dark:text-white transition-all duration-300 ease-out group-hover:text-emerald-500 dark:group-hover:text-emerald-400 group-hover:scale-115 group-hover:tracking-normal group-hover:drop-shadow-[0_2px_14px_rgba(16,185,129,0.5)] inline-block">
+          <span className="text-xs sm:text-sm font-bold tracking-tight text-slate-800 dark:text-slate-100 transition-colors duration-200 group-hover:text-emerald-600 dark:group-hover:text-emerald-400">
             Sankalp
           </span>
         </button>
       </div>
 
-      {/* Right Controls: Search, Quick Capture, Theme Toggle */}
+      {/* Right Controls: Search, Quick Capture, Theme Toggle, Executive Profile */}
       <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 justify-end z-20">
         {onSearchClick && (
           <button
@@ -155,9 +204,116 @@ export const TopBar: React.FC<TopBarProps> = ({
         </button>
 
         {/* Status Chip */}
-        <div className="hidden xl:flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-500/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20">
+        <div className="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-500/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
           <span>AUTONOMOUS OS</span>
+        </div>
+
+        {/* Executive User Profile Pill (Linear / Raycast Standard) */}
+        <div className="relative" ref={profileDropdownRef}>
+          <button
+            type="button"
+            onClick={() => setShowProfileMenu(prev => !prev)}
+            className="flex items-center gap-2 p-1 pl-1.5 sm:px-2 sm:py-1 rounded-xl bg-slate-100/70 dark:bg-white/[0.04] hover:bg-slate-200/60 dark:hover:bg-white/[0.08] border border-slate-200/70 dark:border-white/[0.08] transition-all cursor-pointer shadow-2xs"
+            title="User Account & Workspace Profile"
+          >
+            {/* Avatar with Status Pulse */}
+            <div className="relative shrink-0">
+              <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-emerald-600 via-[#2E7D5B] to-teal-800 text-white font-bold text-xs flex items-center justify-center shadow-xs">
+                {initials}
+              </div>
+              <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-[#0D1117]" />
+            </div>
+            <div className="hidden lg:flex flex-col text-left leading-none pr-0.5">
+              <span className="text-[11.5px] font-bold text-slate-900 dark:text-white truncate max-w-[110px]">
+                {user?.name || 'Prasad Sangale'}
+              </span>
+              <span className="text-[9px] text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5 flex items-center gap-1">
+                Founder • Pro
+              </span>
+            </div>
+            <ChevronDown size={12} className={`text-slate-400 transition-transform duration-200 ${showProfileMenu ? 'rotate-180' : ''}`} />
+          </button>
+
+          {/* Floating Executive Profile Card */}
+          {showProfileMenu && (
+            <div className="absolute right-0 top-full mt-2 w-72 rounded-2xl bg-white dark:bg-[#161B22] border border-slate-200/90 dark:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.15)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.6)] p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+              {/* Profile Header */}
+              <div className="p-3 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/60 dark:border-white/[0.06] flex items-center gap-3 mb-2">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 via-[#2E7D5B] to-teal-800 text-white font-bold text-sm flex items-center justify-center shadow-md shrink-0">
+                  {initials}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                    {user?.name || 'Prasad Sangale'}
+                  </div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                    {user?.email || 'prasad@sankalp.internal'}
+                  </div>
+                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 mt-1 rounded text-[9px] font-mono font-bold uppercase bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                    <span className="w-1 h-1 rounded-full bg-emerald-500 animate-pulse" />
+                    Sovereign Life OS
+                  </span>
+                </div>
+              </div>
+
+              {/* Local-First Telemetry Bar */}
+              <div className="px-2.5 py-1.5 mb-2 rounded-lg bg-emerald-500/5 border border-emerald-500/15 flex items-center justify-between text-[11px]">
+                <div className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
+                  <ShieldCheck size={12} className="text-emerald-500" />
+                  <span>Storage Engine</span>
+                </div>
+                <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">Encrypted Dexie DB</span>
+              </div>
+
+              {/* Action Menu */}
+              <div className="space-y-0.5 text-xs font-medium">
+                {onOpenSettings && (
+                  <button
+                    type="button"
+                    onClick={() => { setShowProfileMenu(false); onOpenSettings(); }}
+                    className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                  >
+                    <SettingsIcon size={14} className="text-slate-400" />
+                    <span>Account & Preferences</span>
+                  </button>
+                )}
+                {onOpenExport && (
+                  <button
+                    type="button"
+                    onClick={() => { setShowProfileMenu(false); onOpenExport(); }}
+                    className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                  >
+                    <Download size={14} className="text-emerald-500" />
+                    <span>Export Workspace Backup</span>
+                  </button>
+                )}
+                {onOpenPrompt && (
+                  <button
+                    type="button"
+                    onClick={() => { setShowProfileMenu(false); onOpenPrompt(); }}
+                    className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                  >
+                    <Sparkles size={14} className="text-amber-500" />
+                    <span>Prompt-Wise Decomposition</span>
+                  </button>
+                )}
+                
+                <div className="h-px bg-slate-200/80 dark:bg-white/[0.08] my-1" />
+
+                {onSignOut && (
+                  <button
+                    type="button"
+                    onClick={() => { setShowProfileMenu(false); onSignOut(); }}
+                    className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors cursor-pointer"
+                  >
+                    <LogOut size={14} />
+                    <span>Lock / Sign Out</span>
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Optional Right Action Slot */}

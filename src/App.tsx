@@ -454,12 +454,6 @@ export default function App() {
           className={`flex-1 flex flex-col min-h-0 relative ${
             activeSection === 'mindmap' ? 'overflow-hidden' : 'overflow-y-auto overflow-x-hidden'
           }`}
-          style={activeSection === 'mindmap' ? undefined : {
-            backgroundImage: theme === 'dark'
-              ? 'linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px)'
-              : 'linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px)',
-            backgroundSize: '32px 32px'
-          }}
         >
           {/* Prahari Top Command Bar with Liquid Glass Color Spread */}
           <TopBar
@@ -504,6 +498,10 @@ export default function App() {
             isMobile={isMobile}
             onLogoClick={() => setActiveSection('tasks')}
             user={user}
+            onSignOut={() => setUser(null)}
+            onOpenSettings={() => setActiveSection('settings')}
+            onOpenExport={() => setShowExportModal(true)}
+            onOpenPrompt={() => setShowPromptModal(true)}
           />
 
           {/* Content Body */}

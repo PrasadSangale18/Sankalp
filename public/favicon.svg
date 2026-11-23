@@ -1,46 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
   <defs>
-    <linearGradient id="favBgGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+    <linearGradient id="favBgGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#0F172A" />
       <stop offset="100%" stop-color="#020617" />
     </linearGradient>
-    <linearGradient id="sankalpBrandGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#10B981" />
-      <stop offset="50%" stop-color="#059669" />
-      <stop offset="100%" stop-color="#047857" />
-    </linearGradient>
-    <linearGradient id="sankalpInnerGrad" x1="12" y1="12" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+    <linearGradient id="sankalpApexGrad" x1="4" y1="3" x2="28" y2="15" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#34D399" />
       <stop offset="100%" stop-color="#10B981" />
     </linearGradient>
+    <linearGradient id="sankalpBaseGrad" x1="4" y1="16" x2="28" y2="29" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
   </defs>
 
-  <rect width="40" height="40" rx="9" fill="url(#favBgGrad)" />
-  <rect width="39" height="39" x="0.5" y="0.5" rx="8.5" stroke="rgba(16,185,129,0.35)" stroke-width="1" />
+  <rect width="32" height="32" rx="8" fill="url(#favBgGrad)" />
+  <rect width="31" height="31" x="0.5" y="0.5" rx="7.5" stroke="rgba(16,185,129,0.3)" stroke-width="1" />
 
-  <g transform="translate(0, 0)">
-    <path
-      d="M 20 5 C 27 5 33 9 35 17 C 36 21 34 26 30 28 C 26 31 22 30 20 26 C 18 23 18 20 20 16 C 21 14 23 12 25 12"
-      stroke="url(#sankalpBrandGrad)"
-      stroke-width="3"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    />
-    <path
-      d="M 35 24 C 32 30 26 35 18 35 C 13 35 8 32 6 27 C 5 22 7 18 11 16 C 15 14 18 15 21 18 C 23 20 24 23 23 26"
-      stroke="url(#sankalpBrandGrad)"
-      stroke-width="3"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    />
-    <path
-      d="M 9 16 C 8 10 13 5 20 5 C 24 5 29 8 30 13 C 31 17 28 21 24 22 C 21 23 17 21 15 17 C 14 15 14 12 16 9"
-      stroke="url(#sankalpInnerGrad)"
-      stroke-width="3"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    />
-    <circle cx="20" cy="20" r="2.8" fill="#10B981" />
-    <circle cx="20" cy="20" r="1.1" fill="#FFFFFF" />
-  </g>
+  {/* Sovereign Geometric Monogram 'S' */}
+  <path
+    d="M 16 4.5 L 25 11.5 L 20.5 14.8 L 16 11.2 L 11.5 14.8 L 7 11.5 Z"
+    fill="url(#sankalpApexGrad)"
+  />
+  <path
+    d="M 11.5 14.8 L 16 11.2 L 20.5 14.8 L 20.5 18.2 L 16 14.6 L 11.5 18.2 Z"
+    fill="#10B981"
+  />
+  <path
+    d="M 16 27.5 L 7 20.5 L 11.5 17.2 L 16 20.8 L 20.5 17.2 L 25 20.5 Z"
+    fill="url(#sankalpBaseGrad)"
+  />
 </svg>

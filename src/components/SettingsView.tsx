@@ -3,7 +3,7 @@ import { useStore } from '../store';
 import { db } from '../db';
 import { supabase, hasSupabase } from '../utils/supabaseClient';
 import { syncState, subscribeSync, triggerSync, type SyncStatus, resolveConflict } from '../utils/syncEngine';
-import { Settings, Cloud, Database, History, AlertTriangle, Download, Upload, RotateCw, Wifi, WifiOff, Sparkles, ShieldCheck, Lock, CheckCircle2, ExternalLink } from 'lucide-react';
+import { Settings, Cloud, Database, History, AlertTriangle, Download, Upload, RotateCw, Wifi, WifiOff, Sparkles, ShieldCheck, Lock, CheckCircle2, ExternalLink, User as UserIcon, Check } from 'lucide-react';
 import { SocialGridWidget } from './common/SocialGridWidget';
 
 export const SettingsView = () => {
@@ -11,6 +11,25 @@ export const SettingsView = () => {
   const importData = useStore(s => s.importData);
   const undoImport = useStore(s => s.undoImport);
   const seedDefaultData = useStore(s => s.seedDefaultData);
+  const resetToCleanState = useStore(s => s.resetToCleanState);
+  const user = useStore(s => s.user);
+  const setUser = useStore(s => s.setUser);
+  const items = useStore(s => s.items);
+
+  const [userName, setUserName] = useState(user?.name || 'Prasad Sangale');
+  const [userRole, setUserRole] = useState(user?.role || 'Engineering Founder • Sovereign Life OS');
+  const [isSaved, setIsSaved] = useState(false);
+
+  const handleSaveProfile = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await setUser({
+      name: userName.trim() || 'Prasad Sangale',
+      email: user?.email || 'prasad@sankalp.internal',
+      role: userRole.trim() || 'Engineering Founder • Sovereign Life OS'
+    });
+    setIsSaved(true);
+    setTimeout(() => setIsSaved(false), 2500);
+  };
 
   const [snapshots, setSnapshots] = useState<any[]>([]);
   const [backupDate, setBackupDate] = useState<string>(() => {
@@ -190,6 +209,115 @@ export const SettingsView = () => {
           <div className="card-title" style={{ fontSize: 16 }}>Settings & Storage</div>
           <div className="text-secondary" style={{ fontSize: 12 }}>Manage local IndexedDB database, cloud synchronization, and full backups.</div>
         </div>
+      </div>
+
+      {/* Executive User Profile & Identity (Linear / Raycast Standard) */}
+      <div className="glass-panel" style={{ padding: "20px 24px", display: "flex", flexDirection: "column", gap: 16 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <UserIcon size={16} color="#10b981" />
+            <span className="card-title" style={{ fontSize: 15 }}>Executive Profile & Identity</span>
+          </div>
+
+          <span 
+            className="ui-pill" 
+            style={{ 
+              color: '#10b981',
+              borderColor: 'rgba(16,185,129,0.3)',
+              background: 'rgba(16,185,129,0.08)',
+              fontWeight: 600,
+              fontSize: 11
+            }}
+          >
+            SOVEREIGN PRO
+          </span>
+        </div>
+
+        <form onSubmit={handleSaveProfile} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
+            <div 
+              style={{
+                width: 56,
+                height: 56,
+                borderRadius: 16,
+                background: "linear-gradient(135deg, #10B981 0%, #059669 50%, #047857 100%)",
+                color: "#ffffff",
+                fontSize: 20,
+                fontWeight: 800,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                boxShadow: "0 8px 20px rgba(16,185,129,0.25)",
+                flexShrink: 0
+              }}
+            >
+              {userName ? userName.slice(0, 2).toUpperCase() : 'PS'}
+            </div>
+
+            <div style={{ flex: 1, minWidth: 220, display: "flex", flexDirection: "column", gap: 8 }}>
+              <div>
+                <label style={{ fontSize: 11, fontWeight: 600, color: "var(--text-secondary)", textTransform: "uppercase", letterSpacing: "0.05em", display: "block", marginBottom: 4 }}>
+                  Full Legal / Display Name
+                </label>
+                <input 
+                  type="text" 
+                  value={userName} 
+                  onChange={e => setUserName(e.target.value)} 
+                  className="ui-input"
+                  style={{ width: "100%", fontWeight: 600 }}
+                  placeholder="e.g. Prasad Sangale"
+                />
+              </div>
+
+              <div>
+                <label style={{ fontSize: 11, fontWeight: 600, color: "var(--text-secondary)", textTransform: "uppercase", letterSpacing: "0.05em", display: "block", marginBottom: 4 }}>
+                  Professional Role / Headline
+                </label>
+                <input 
+                  type="text" 
+                  value={userRole} 
+                  onChange={e => setUserRole(e.target.value)} 
+                  className="ui-input"
+                  style={{ width: "100%" }}
+                  placeholder="e.g. Engineering Founder • Sovereign Life OS"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 10, borderTop: "1px solid var(--border-subtle)", paddingTop: 12 }}>
+            <div style={{ fontSize: 12, color: "var(--text-secondary)", display: "flex", alignItems: "center", gap: 6 }}>
+              <ShieldCheck size={14} color="#10b981" />
+              <span>{items.length} records in encrypted local Dexie vault. Zero cloud leakage.</span>
+            </div>
+
+            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+              <button 
+                type="button" 
+                onClick={async () => {
+                  if (window.confirm("Reset workspace to clean executive Sankalp dataset (Computer Science, HFT, Stoicism, LeetCode, Quant)? All legacy items will be wiped.")) {
+                    await resetToCleanState();
+                    alert("Reset workspace to clean executive dataset successfully!");
+                  }
+                }}
+                className="btn-secondary" 
+                style={{ padding: "8px 14px", fontSize: 12, color: "#10b981", borderColor: "rgba(16,185,129,0.3)" }}
+              >
+                <Sparkles size={13} color="#10b981" />
+                <span>Reset to Clean Sovereign Data</span>
+              </button>
+
+              {isSaved && (
+                <span style={{ fontSize: 12, color: "#10b981", fontWeight: 600, display: "flex", alignItems: "center", gap: 4 }}>
+                  <Check size={14} /> Profile Saved!
+                </span>
+              )}
+              <button type="submit" className="btn-primary" style={{ padding: "8px 16px", fontSize: 12, fontWeight: 600 }}>
+                Save Profile
+              </button>
+            </div>
+          </div>
+        </form>
       </div>
 
       {/* Cloud Sync Section */}
