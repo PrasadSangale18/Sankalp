@@ -416,6 +416,66 @@ export const FiveMinuteBreakersTab: React.FC<FiveMinuteBreakersTabProps> = ({
       {/* ========================================================================= */}
       {subSection === 'protocols' && (
         <div className="space-y-6">
+          {/* SMARTER NEURAL DESIGN (Elevated Path Master Neurobiology Principle) */}
+          <div className="p-5 rounded-3xl bg-gradient-to-br from-emerald-500/10 via-teal-500/5 to-transparent border border-emerald-500/30 shadow-md space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-2xl bg-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] flex items-center justify-center">
+                  <Zap size={20} className="fill-current" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-wider">
+                      Neural Architecture
+                    </span>
+                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                      Elevated Path • Behavior Science
+                    </span>
+                  </div>
+                  <h4 className="text-base font-black text-slate-900 dark:text-white tracking-tight">
+                    Better Habits Are Built Through Smarter Neural Design
+                  </h4>
+                </div>
+              </div>
+            </div>
+
+            <p className="text-xs text-slate-700 dark:text-slate-300 font-medium italic border-l-2 border-emerald-500 pl-3">
+              "When you work with the nervous system instead of against it, behavior change becomes sustainable, and performance improves naturally."
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="p-3.5 rounded-2xl bg-white dark:bg-[#181F19] border border-emerald-500/20 shadow-2xs space-y-1">
+                <div className="flex items-center gap-2 text-xs font-bold text-emerald-700 dark:text-emerald-300 font-mono">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+                  <span>1. Control the Cue</span>
+                </div>
+                <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Clear visual clutter. Eliminate secondary tabs, place phone out of sight, and prime your workspace with only the active asset.
+                </p>
+              </div>
+
+              <div className="p-3.5 rounded-2xl bg-white dark:bg-[#181F19] border border-emerald-500/20 shadow-2xs space-y-1">
+                <div className="flex items-center gap-2 text-xs font-bold text-teal-700 dark:text-teal-300 font-mono">
+                  <span className="w-2 h-2 rounded-full bg-teal-500 shrink-0" />
+                  <span>2. Reduce Friction</span>
+                </div>
+                <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Make the desired action zero-latency. Have files open, bookmarks ready, and eliminate every unnecessary pre-start decision.
+                </p>
+              </div>
+
+              <div className="p-3.5 rounded-2xl bg-white dark:bg-[#181F19] border border-emerald-500/20 shadow-2xs space-y-1">
+                <div className="flex items-center gap-2 text-xs font-bold text-amber-700 dark:text-amber-300 font-mono">
+                  <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
+                  <span>3. Lower Threat Level</span>
+                </div>
+                <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Shrink the boulder into a 60-second micro-start. Give your amygdala permission to stop after 5 minutes so threat dissolves.
+                </p>
+              </div>
+            </div>
+          </div>
+
           {/* PROTOCOL 1: THE TO-START LIST */}
           <div className="p-5 rounded-2xl bg-white dark:bg-[#12161E] border border-slate-200 dark:border-white/[0.08] shadow-xs space-y-4">
             <div className="flex items-center justify-between">

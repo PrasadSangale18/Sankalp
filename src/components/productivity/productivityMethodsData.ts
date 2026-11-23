@@ -23,7 +23,8 @@ export type UtilityId =
   | 'sticky-notes'
   | 'time-tracker'
   | 'todo-list'
-  | 'cogniguide-maker';
+  | 'cogniguide-maker'
+  | 'procrastination-breaker';
 
 export const CATEGORIES: (UtilityCategory | 'All')[] = [
   'All',
@@ -1438,8 +1439,8 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
       '4. Execute the start; momentum dissolves the remaining resistance'
     ],
     icon: 'check',
-    targetUtilId: 'daily-planner',
-    targetUtilName: 'Daily Planner & To-Start List',
+    targetUtilId: 'procrastination-breaker',
+    targetUtilName: 'Anti-Procrastination Engine (Elevated Path)',
     badgeColor: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
     category: 'Execution Flow',
     is15Mastery: true
@@ -1457,8 +1458,8 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
       '4. Experience the dopamine reward during or immediately after the routine'
     ],
     icon: 'workflow',
-    targetUtilId: 'habit-tracker',
-    targetUtilName: 'Habit Tracker & Bundling',
+    targetUtilId: 'procrastination-breaker',
+    targetUtilName: 'Anti-Procrastination Engine (Elevated Path)',
     badgeColor: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/30',
     category: 'Stress & Energy'
   },
@@ -1475,10 +1476,48 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
       '4. Watch natural creative motivation ignite out of deep quiet'
     ],
     icon: 'compass',
-    targetUtilId: 'pomodoro',
-    targetUtilName: 'Focus Timer & Zen Silence',
+    targetUtilId: 'procrastination-breaker',
+    targetUtilName: 'Anti-Procrastination Engine (Elevated Path)',
     badgeColor: 'bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/30',
     category: 'Time Mastery'
+  },
+  {
+    id: 'the-5-minute-rule',
+    name: 'The 5-Minute Rule',
+    tagline: 'Starting is the hardest part. Commit to 5 minutes of low-pressure effort; stop if you want.',
+    origin: 'Elevated Path Procrastination Framework #3',
+    rule: 'The amygdala inflates starting friction. By committing to only 300 seconds with full permission to quit, you overcome inertia. 95% of the time, once started, momentum carries you forward.',
+    steps: [
+      '1. Pick the task you have been putting off',
+      '2. Set a strict timer for exactly 5 minutes (300 seconds)',
+      '3. Work with focus, knowing you have explicit permission to stop at the buzzer',
+      '4. At 5 minutes, evaluate: 95% of the time, the dopamine engine has ignited and you continue'
+    ],
+    icon: 'timer',
+    targetUtilId: 'procrastination-breaker',
+    targetUtilName: 'Anti-Procrastination Engine (Elevated Path)',
+    badgeColor: 'bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/30',
+    category: 'Time Mastery',
+    is15Mastery: true
+  },
+  {
+    id: 'smarter-neural-design',
+    name: 'Smarter Neural Design',
+    tagline: 'Control the cue, reduce friction, lower the threat level. Make desired actions effortless to start.',
+    origin: 'Elevated Path Master Neurobiology',
+    rule: 'When you work with the nervous system instead of against it, behavior change becomes sustainable, and performance improves naturally.',
+    steps: [
+      '1. Control the Cue: Purge visual triggers of distraction; prime the active objective',
+      '2. Reduce Friction: Make the starting step zero-latency with pre-opened tools',
+      '3. Lower Threat Level: Deconstruct intimidating boulders into 60-second micro-starts',
+      '4. Sustainable Momentum: Build neural pathways through repeated small wins'
+    ],
+    icon: 'brain',
+    targetUtilId: 'procrastination-breaker',
+    targetUtilName: 'Anti-Procrastination Engine (Elevated Path)',
+    badgeColor: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
+    category: 'Execution Flow',
+    is15Mastery: true
   },
   {
     id: '12-time-wasters',

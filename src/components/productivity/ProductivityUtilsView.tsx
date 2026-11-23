@@ -60,6 +60,7 @@ import { StickyNotesUtil } from './utils/StickyNotesUtil';
 import { TimeTrackerUtil } from './utils/TimeTrackerUtil';
 import { TodoListUtil } from './utils/TodoListUtil';
 import { CogniGuideUtil } from './utils/CogniGuideUtil';
+import { ProcrastinationBreakerUtil } from './utils/ProcrastinationBreakerUtil';
 
 export type { UtilityCategory, UtilityId, ProductivityMethod } from './productivityMethodsData';
 import { CATEGORIES, PRODUCTIVITY_METHODS } from './productivityMethodsData';
@@ -182,7 +183,18 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     keywords: ['habits', 'streaks', 'grid', 'consistency', 'routines', 'momentum', 'stacking']
   },
 
-  // 3. FOCUS & TIME (3 tools)
+  // 3. FOCUS & TIME (4 tools)
+  {
+    id: 'procrastination-breaker',
+    name: 'Anti-Procrastination Engine',
+    category: 'Focus & Time',
+    description: 'Neural design protocols (Elevated Path): To-Start micro-actions, Temptation Bundling, 5-Minute Rule sprint, Raymond Chandler "Do Nothing" silence, and Social Accountability partner.',
+    useCase: "When stuck in limbic paralysis or procrastination loop; breaks cognitive resistance in under 5 minutes with smarter neural design.",
+    problemTag: 'procrastination',
+    icon: Zap,
+    component: ProcrastinationBreakerUtil,
+    keywords: ['procrastination', 'elevated path', 'to-start', 'temptation bundling', '5-minute rule', 'do nothing', 'chandler', 'accountability', 'neural design', 'limbic friction', 'sluggish']
+  },
   {
     id: 'pomodoro',
     name: 'Pomodoro Timer',
