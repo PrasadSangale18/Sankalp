@@ -12,7 +12,7 @@ interface Slide {
 const DEFAULT_SLIDES: Slide[] = [
   {
     id: 's1',
-    title: 'SANKALP: The Autonomous Personal Operating System',
+    title: 'Sankalp: The Autonomous Personal Operating System',
     bullets: ['Deterministic Local-First Architecture via Dexie & IndexedDB', 'Nature-Inspired Green Visual Language & Precision Hierarchy', '24 Integrated Browser-Native Productivity Utilities'],
     kpiNumber: '100%',
     kpiLabel: 'Offline-First Resilience'

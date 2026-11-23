@@ -485,7 +485,7 @@ export default function App() {
               activeSection === "settings" ? "Settings" :
               activeSection === "utils" ? "Productivity Hub" :
               activeSection === "architecture" ? "System Architecture" :
-              activeSection === "analytics" ? "Productivity Analytics" :
+              activeSection === "analytics" ? "Life Scoreboard" :
               "Dashboard"
             }
             onSearchClick={() => setShowCommandPalette(true)}
@@ -796,7 +796,7 @@ export default function App() {
             </Suspense>
           )}
           {activeSection === "analytics" && (
-            <Suspense fallback={<SankalpLoadingFallback message="Loading Productivity Analytics telemetry..." />}>
+            <Suspense fallback={<SankalpLoadingFallback message="Loading Life Scoreboard & Momentum HUD..." />}>
               <ProductivityAnalyticsView onNavigate={(sec) => setActiveSection(sec)} />
             </Suspense>
           )}

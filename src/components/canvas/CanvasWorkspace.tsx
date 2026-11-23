@@ -817,7 +817,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
   };
 
   // Load a Pre-Built Template onto active canvas
-  const handleLoadTemplate = (templateType: 'goals' | 'pillars' | 'architecture' | 'learning' | 'decision') => {
+  const handleLoadTemplate = (templateType: 'goals' | 'pillars' | 'architecture' | 'learning' | 'decision' | 'elevated-path') => {
     let newNodes: CanvasNode[] = [];
     let newEdges: CanvasEdge[] = [];
     const baseTs = Date.now();
@@ -2359,6 +2359,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                 { id: 'pillars', title: '🌟 5 Pillars Life Equilibrium', desc: 'Holistic mind map balancing Physical, Mental, Financial, Relational, and Spiritual habits.', tag: 'Life OS' },
                 { id: 'architecture', title: '⚡ Product & System Architecture', desc: 'Deconstruct frontend client, state store, services, and local database persistence.', tag: 'Engineering' },
                 { id: 'learning', title: '🧠 Accelerated Learning & Feynman Study', desc: 'Break down complex topics into axioms, visual mental models, and simple synthesis.', tag: 'Study' },
+                { id: 'elevated-path', title: '🔬 Elevated Path: Neural Habit & Action Breakers', desc: 'The To-Start micro-step, Raymond Chandler boredom chamber, and habit loop automation.', tag: 'Neuroscience' },
                 { id: 'decision', title: '⚖️ Strategic Decision & Tradeoff Tree', desc: 'Map branching options, speed vs scale tradeoffs, and 8/8/8 projection.', tag: 'Strategy' }
               ].map(tpl => (
                 <button

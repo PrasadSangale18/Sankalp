@@ -18,7 +18,8 @@ import {
   X,
   Sparkles,
   Flame,
-  BarChart3
+  Trophy,
+  BookOpen
 } from 'lucide-react';
 
 interface CommandPaletteProps {
@@ -72,11 +73,11 @@ export const CommandPalette = ({
     { id: 'nav-list', label: 'Task List View', category: 'Task Views', icon: CheckSquare, action: () => onNavigate('list') },
     { id: 'nav-habits', label: 'Habits & Routines (Atomic Streaks)', category: 'Core Workspaces', icon: Flame, action: () => onNavigate('habits') },
     { id: 'nav-inbox', label: 'Inbox Queue', category: 'Task Views', icon: Inbox, action: () => onNavigate('inbox') },
-    { id: 'nav-notes', label: 'My Notes (Rich Ideas & Notes)', category: 'Core Workspaces', icon: FileText, action: () => onNavigate('notes') },
+    { id: 'nav-notes', label: 'Notes & Knowledge (Second Brain Vault)', category: 'Core Workspaces', icon: BookOpen, action: () => onNavigate('notes') },
     { id: 'nav-mindmap', label: 'Mind Map (Visual Second Brain)', category: 'Core Workspaces', icon: GitBranch, action: () => onNavigate('mindmap') },
     { id: 'nav-cogniguide', label: 'AI Mind Map, Flashcards & Quiz Maker (CogniGuide)', category: 'Core Workspaces', icon: Sparkles, action: () => onNavigate('mindmap') },
     { id: 'nav-organizer', label: 'Smart Organizer (Bulk Intake)', category: 'Core Workspaces', icon: Wand2, action: () => onNavigate('organizer') },
-    { id: 'nav-analytics', label: 'Productivity Analytics (Velocity, Pillars & Telemetry)', category: 'Core Workspaces', icon: BarChart3, action: () => onNavigate('analytics') },
+    { id: 'nav-analytics', label: 'Life Scoreboard (Game of Life, Momentum & XP)', category: 'Core Workspaces', icon: Trophy, action: () => onNavigate('analytics') },
     { id: 'nav-utils', label: 'Productivity Hub (offline utilities & frameworks)', category: 'Core Workspaces', icon: Wand2, action: () => onNavigate('utils') },
     { id: 'nav-architecture', label: 'System Architecture & Problem Manifesto', category: 'Core Workspaces', icon: FileText, action: () => onNavigate('architecture') },
     { id: 'nav-review', label: 'Weekly Review', category: 'Utilities & Review', icon: CalendarCheck, action: () => onNavigate('review') },

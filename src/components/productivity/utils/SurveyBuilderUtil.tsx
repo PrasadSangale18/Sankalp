@@ -37,7 +37,7 @@ const DEFAULT_QUESTIONS: SurveyQuestion[] = [
 
 export const SurveyBuilderUtil: React.FC = () => {
   const [surveyTitle, setSurveyTitle] = useState('User Workflow & Cognitive Velocity Survey');
-  const [description, setDescription] = useState('Please share your feedback to help optimize SANKALP Life OS.');
+  const [description, setDescription] = useState('Please share your feedback to help optimize Sankalp Life OS.');
   const [questions, setQuestions] = useState<SurveyQuestion[]>(() => {
     try {
       const saved = localStorage.getItem('sankalp_util_survey_builder');
