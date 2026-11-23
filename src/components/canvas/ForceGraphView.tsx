@@ -13,7 +13,6 @@ interface ForceGraphViewProps {
   typeFilter: 'all' | 'task' | 'note' | 'project';
   selectedPillarFilter?: string | null;
   onEditTask?: (item: Item) => void;
-  showGrid?: boolean;
 }
 
 export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
@@ -21,8 +20,7 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
   searchQuery,
   typeFilter,
   selectedPillarFilter,
-  onEditTask,
-  showGrid = false
+  onEditTask
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -89,26 +87,11 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
     const svg = select(svgRef.current);
     svg.selectAll('*').remove();
 
-    const defs = svg.append('defs');
-
-    // Grid background pattern
-    const pattern = defs.append('pattern')
-      .attr('id', 'force-grid-dots')
-      .attr('width', 32)
-      .attr('height', 32)
-      .attr('patternUnits', 'userSpaceOnUse');
-
-    pattern.append('circle')
-      .attr('cx', 16)
-      .attr('cy', 16)
-      .attr('r', 1.5)
-      .attr('fill', isDark ? 'rgba(255, 255, 255, 0.28)' : 'rgba(46, 125, 91, 0.35)');
-
-    // Background rect
+    // Clean background rect with no dots
     svg.append('rect')
       .attr('width', '100%')
       .attr('height', '100%')
-      .attr('fill', showGrid ? 'url(#force-grid-dots)' : (isDark ? '#101510' : '#F7F9F6'))
+      .attr('fill', isDark ? '#101510' : '#F7F9F6')
       .style('pointer-events', 'all');
 
     const g = svg.append('g');
@@ -327,7 +310,7 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
     return () => {
       simulation.stop();
     };
-  }, [filteredItems, dimensions, showGrid, onEditTask]);
+  }, [filteredItems, dimensions, onEditTask]);
 
   // Zoom controls
   const handleZoomIn = () => {
@@ -378,11 +361,7 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
   return (
     <div 
       ref={containerRef} 
-      className="w-full h-full relative overflow-hidden select-none bg-[#F7F9F6] dark:bg-[#101510] text-[#2E7D5B]/30 dark:text-emerald-500/25 transition-colors"
-      style={{
-        backgroundImage: showGrid ? 'radial-gradient(currentColor 1.25px, transparent 1.25px)' : 'none',
-        backgroundSize: '32px 32px'
-      }}
+      className="w-full h-full relative overflow-hidden select-none bg-[#F7F9F6] dark:bg-[#101510] transition-colors"
     >
       {/* SVG Container */}
       <svg ref={svgRef} className="w-full h-full block cursor-grab active:cursor-grabbing" />

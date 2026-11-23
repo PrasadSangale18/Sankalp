@@ -40,9 +40,6 @@ import {
   Workflow,
   Hourglass,
   Brain,
-  Cpu,
-  Wrench,
-  BarChart3,
   Layers,
   Search,
   Award,
@@ -349,51 +346,6 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <span>Section Intelligence</span>
             </button>
           </div>
-        </div>
-
-        {/* Workspace Quick-Directory: Know Every Section Before Entering */}
-        <div className="flex items-center gap-2 overflow-x-auto py-1 [scrollbar-width:none]">
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap shrink-0">
-            SECTIONS:
-          </span>
-          <button
-            type="button"
-            onClick={() => setShowSectionDirectory(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#2E7D5B] text-white hover:bg-[#246348] shadow-2xs text-left cursor-pointer transition-all shrink-0 active:scale-95 text-[11px] font-bold"
-            title="Open Complete Directory: Know every section before entering"
-          >
-            <Compass className="w-3.5 h-3.5" />
-            <span>Guide & Directory</span>
-          </button>
-          {[
-            { id: 'organizer', label: 'Organizer', desc: 'AI Bulk Intake', icon: Cpu },
-            { id: 'mindmap', label: 'Mind Map', desc: 'Knowledge Graph', icon: Compass },
-            { id: 'utils', label: 'Productivity Hub', desc: '18 Decision Models', icon: Wrench },
-            { id: 'notes', label: 'Notes', desc: 'Markdown Wiki', icon: BookOpen },
-            { id: 'focus', label: 'Focus Timer', desc: '40Hz Flow State', icon: Clock },
-            { id: 'analytics', label: 'Analytics', desc: 'Velocity Telemetry', icon: BarChart3 },
-            { id: 'habits', label: 'Habits', desc: 'Atomic Streaks', icon: Flame },
-            { id: 'architecture', label: 'Architecture', desc: 'System Blueprint', icon: Layers }
-          ].map(ws => {
-            const WIcon = ws.icon;
-            return (
-              <button
-                key={ws.id}
-                type="button"
-                onClick={() => onNavigateSection?.(ws.id)}
-                title={`${ws.label}: ${ws.desc} — Click to enter`}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.08] hover:border-[#2E7D5B] dark:hover:border-[#72C68B] shadow-2xs hover:shadow-xs text-left cursor-pointer transition-all shrink-0 group active:scale-95"
-              >
-                <WIcon className="w-3.5 h-3.5 text-[#2E7D5B] dark:text-[#72C68B] group-hover:scale-110 transition-transform" />
-                <span className="text-[11px] font-bold text-slate-700 dark:text-slate-200 group-hover:text-slate-900 dark:group-hover:text-white whitespace-nowrap">
-                  {ws.label}
-                </span>
-                <span className="text-[9.5px] font-medium text-slate-400 dark:text-slate-500 whitespace-nowrap hidden sm:inline">
-                  · {ws.desc}
-                </span>
-              </button>
-            );
-          })}
         </div>
 
         {/* Game-like Life Progression Banner (100% Real Underlying Store Data) */}

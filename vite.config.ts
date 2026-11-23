@@ -22,8 +22,8 @@ export default defineConfig({
       },
       manifest: {
         id: base,
-        name: 'SANKALP — Autonomous AI Life OS',
-        short_name: 'SANKALP',
+        name: 'Sankalp — Autonomous Life OS',
+        short_name: 'Sankalp',
         description: 'Autonomous AI Life Operating System, Second Brain & Productivity Matrix',
         theme_color: '#101510',
         background_color: '#101510',

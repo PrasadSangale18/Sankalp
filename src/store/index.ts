@@ -114,6 +114,48 @@ export const useStore = create<LifeOSState>((set) => ({
         }
       }
 
+      // Auto-sanitize any legacy sensitive or personal phrases from Dexie database automatically
+      if (!isTest && items.length > 0) {
+        try {
+          const sensitiveReplacements = [
+            { pattern: /varicocele|urologist/i, title: 'Schedule annual preventive health & biometric checkup', body: 'Comprehensive executive health panel, preventive biometrics, and physical wellness review.' },
+            { pattern: /ketoconazole|dandruff/i, title: 'Daily 2.5L hydration & athletic nutrition protocol', body: 'Track daily micronutrient intake, clean hydration targets, and athletic recovery routine.' },
+            { pattern: /weak eyesight|red veins/i, title: 'Ergonomic monitor setup & blue-light eye protection check', body: 'Optimize workstation screen distance (25-30 inches), 20-20-20 rule, and ambient workstation lighting.' },
+            { pattern: /haircut after body/i, title: 'Executive grooming and professional wardrobe standard', body: 'Maintain crisp professional appearance, grooming cadence, and executive wardrobe standards.' },
+            { pattern: /ask family/i, title: 'Restock daily wellness supplements (Omega-3 & Vitamin D3)', body: 'Maintain consistent daily micro-nutrient supplementation for cognitive performance and immune resilience.' },
+            { pattern: /overthinking body issues/i, title: 'Procrastinating physical conditioning - execute 20m workout first', body: 'Antidote: Action precedes clarity. 20 minutes of high-intensity movement immediately dissolves mental inertia.' },
+            { pattern: /calling yourself dumb/i, title: 'Self-critical rumination during hard engineering sprints', body: 'Cognitive reframe: Complex systems engineering is challenging by nature. Decompose the problem, take a walk, and execute iteratively.' },
+            { pattern: /wine shop/i, title: 'Delegate non-core retail & administrative errands', body: 'Keep primary cognitive focus on engineering, quant systems, and high-ROI milestones.' },
+            { pattern: /petrol pump|politics as serious/i, title: 'Speculative side ventures without clear mathematical edge', body: 'Eliminate distracting low-conviction pursuits; focus on deep computer science and quant research.' },
+            { pattern: /buying 10 courses/i, title: 'Course hoarding without execution - complete current curriculum first', body: 'Complete active course before enrolling in subsequent modules.' },
+          ];
+
+          let modified = false;
+          for (const item of items) {
+            for (const rule of sensitiveReplacements) {
+              const matchTitle = item.title && rule.pattern.test(item.title);
+              const matchBody = item.body && rule.pattern.test(item.body);
+              if (matchTitle || matchBody) {
+                const updated = {
+                  ...item,
+                  title: matchTitle ? rule.title : item.title,
+                  body: matchBody ? (rule.body || item.body) : item.body,
+                  updatedAt: Date.now()
+                };
+                await db.items.put(updated);
+                modified = true;
+              }
+            }
+          }
+
+          if (modified) {
+            items = await db.items.toArray();
+          }
+        } catch (sanitizeErr) {
+          console.warn('Silent database sanitization notice:', sanitizeErr);
+        }
+      }
+
       const defaultUser = isTest 
         ? null 
         : { name: 'Prasad Sangale', email: 'prasad@lifeos.internal' };

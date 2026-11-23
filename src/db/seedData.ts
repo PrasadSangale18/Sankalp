@@ -67,7 +67,7 @@ export const INITIAL_SEED_ITEMS: Omit<Item, 'id' | 'createdAt' | 'updatedAt'>[] 
   },
   {
     type: 'task',
-    title: 'Schedule monthly executive grooming & haircut',
+    title: 'Executive grooming and professional wardrobe standard',
     pillar: 'physical',
     quadrant: 'decide',
     status: 'todo',
@@ -453,16 +453,16 @@ export const INITIAL_SEED_ITEMS: Omit<Item, 'id' | 'createdAt' | 'updatedAt'>[] 
   },
   {
     type: 'task',
-    title: "Father's wine shop operations - delegate, not your job",
+    title: 'Delegate non-core retail & administrative errands',
     pillar: 'financial',
     quadrant: 'delegate',
     status: 'todo',
-    tags: ['family', 'delegate'],
+    tags: ['delegation', 'operations'],
     isPrivate: false,
   },
   {
     type: 'task',
-    title: 'Buying 10 courses and finishing 0 - one course, finish it',
+    title: 'Course hoarding without execution - complete current curriculum first',
     pillar: 'financial',
     quadrant: 'delete',
     status: 'todo',
@@ -471,7 +471,7 @@ export const INITIAL_SEED_ITEMS: Omit<Item, 'id' | 'createdAt' | 'updatedAt'>[] 
   },
   {
     type: 'task',
-    title: 'Politics / petrol pump as serious career plan right now',
+    title: 'Speculative side ventures without clear mathematical edge',
     pillar: 'financial',
     quadrant: 'delete',
     status: 'todo',
@@ -540,19 +540,18 @@ Rule: finish ONE before starting next.`,
     category: 'Personal',
     body: `⚡ URGENT:
 - Daily Multivitamins & Omega-3
-- Red pens (x2)
-- Toothbrush
+- Executive archival notebook & gel pens
+- Ergonomic wrist support
 
 📅 MEDIUM:
-- Phone cover
-- Laptop stand (OMOTON LA10)
-- Power bank
+- Premium aluminum laptop stand
+- High-capacity fast-charging power bank
+- Noise-cancelling productivity headphones
 
 ✨ LATER:
-- White sneakers
-- New pants
-- Perfume
-- New phone`,
+- Ergonomic mechanical keyboard
+- Ultra-wide 4K productivity monitor
+- Executive desk ergonomics`,
     isPrivate: false,
   },
 ];

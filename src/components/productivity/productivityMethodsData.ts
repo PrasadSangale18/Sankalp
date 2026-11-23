@@ -68,12 +68,95 @@ export interface ProductivityMethod {
 
 export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
   {
+    id: 'seinfeld-strategy-mastery',
+    name: "#3 The Seinfeld Strategy",
+    tagline: "Manage your time by turning goals into daily measurable habits. Never take 2 days off.",
+    origin: "Jerry Seinfeld (Don't Break The Chain)",
+    rule: "Keep up the daily streak for as long as you can and never take 2 days off. One day is okay, two days are not.",
+    steps: [
+      "Manage your time by turning goals into daily measurable habits.",
+      "Keep up the daily streak for as long as you can and never take 2 days off.",
+      "One day is okay, two days are not.",
+      "Track daily consistency on your calendar or habit board without interruption."
+    ],
+    icon: 'flame',
+    targetUtilId: 'habit-tracker',
+    targetUtilName: 'Habit Tracker',
+    badgeColor: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
+    category: 'Time Mastery',
+    is15Mastery: true
+  },
+  {
+    id: 'pomodoro-technique-mastery',
+    name: "#4 The Pomodoro Technique",
+    tagline: "Work in 25-minute sprints, then take a 5-minute rest without screens.",
+    origin: "Francesco Cirillo",
+    rule: "Pair this with task batching to power through your to-do list and complete more than you thought possible.",
+    steps: [
+      "Choose a task",
+      "Set a timer for 25 minutes",
+      "Work without distractions until the timer rings",
+      "Take a short 5-minute break without screens",
+      "Repeat for 4 cycles, then take a longer restorative rest"
+    ],
+    icon: 'clock',
+    targetUtilId: 'pomodoro',
+    targetUtilName: 'Pomodoro Timer',
+    badgeColor: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/30',
+    category: 'Time Mastery',
+    is15Mastery: true
+  },
+  {
+    id: 'digital-detox-mastery',
+    name: "#8 Digital Detox",
+    tagline: "Schedule regular periods of time away from digital devices for superior mental clarity.",
+    origin: "Cognitive Neurobiology & Attention Recovery",
+    rule: "Return to your work with superior mental clarity and productivity by scheduling screen-free reset windows.",
+    steps: [
+      "Aim to do this a few times per day.",
+      "Go for a walk, get a coffee, chat to a colleague, all without any screens.",
+      "It gives you time to reset and attack your next work block.",
+      "Clear attentional residue and recharge prefrontal cognitive endurance."
+    ],
+    icon: 'sparkles',
+    targetUtilId: 'focus-timer',
+    targetUtilName: 'Focus Timer & Deep Rest',
+    badgeColor: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30',
+    category: 'Stress & Energy',
+    is15Mastery: true
+  },
+  {
+    id: 'time-blocking-mastery',
+    name: "#9 Time Blocking",
+    tagline: "Set aside certain chunks of time to focus on a given task or activity.",
+    origin: "Cal Newport (Deep Work) & Elon Musk",
+    rule: "Plan your day in blocks, allocate time to each task, and commit to it without context switching.",
+    steps: [
+      "Define dedicated blocks: e.g. 'I will work on a first draft of my blog post from 9 am to 11 am tomorrow.'",
+      "Plan your day in blocks, allocate time to each task and commit to it.",
+      "Protect Deep Work blocks (e.g. 9-11 AM, 3-5 PM) from unplanned meetings.",
+      "Cluster administrative tasks, meetings, and calls into separate operational blocks."
+    ],
+    icon: 'calendar',
+    targetUtilId: 'daily-planner',
+    targetUtilName: 'Daily Planner & Time Blocking',
+    badgeColor: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/30',
+    category: 'Time Mastery',
+    is15Mastery: true
+  },
+  {
     id: 'eight-eight-eight-rule',
-    name: "The 8/8/8 Rule (Perspective Filter)",
-    tagline: "When choosing tasks to spend time on, ask how you will feel in: 8 Mins, 8 Months, 8 Years.",
-    origin: "Perspective Architecture",
-    rule: "Eliminate short-term panic and impulse busywork by projecting long-term emotional payoff across 8 minutes, 8 months, and 8 years.",
-    steps: ["Review Incoming Urgent Demand","Ask: How will I feel about this in 8 minutes?","Ask: How will I feel about this in 8 months?","Ask: How will I feel about this in 8 years?"],
+    name: "#10 The 8/8/8 Rule",
+    tagline: "When choosing tasks to spend time on, ask how you will feel in 8 Mins, 8 Months, 8 Years.",
+    origin: "Perspective Architecture & Decision Theory",
+    rule: "When choosing tasks to spend time on, ask yourself how you will feel in 8 Mins, 8 Months, 8 Years. This will help you decide what is really worth your time.",
+    steps: [
+      "When choosing tasks to spend time on, ask yourself how you will feel in...",
+      "• 8 Mins",
+      "• 8 Months",
+      "• 8 Years",
+      "This will help you decide what is really worth your time and eliminate impulse busywork."
+    ],
     icon: 'eye',
     targetUtilId: 'daily-journal',
     targetUtilName: 'Daily Journal',

@@ -418,7 +418,6 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
   const [showDrawer, setShowDrawer] = useState<boolean>(true);
   const [showDocPanel, setShowDocPanel] = useState<boolean>(false);
   const [activeTool, setActiveTool] = useState<'pointer' | 'text' | 'link'>('pointer');
-  const [showGrid, setShowGrid] = useState<boolean>(false);
 
   // Interactive Linking Mode
   const [linkSourceNodeId, setLinkSourceNodeId] = useState<string | null>(null);
@@ -1531,18 +1530,6 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
             activeTool === 'link' ? 'cursor-crosshair' : 'cursor-crosshair'
           }`}
         >
-          {/* Subtle Grid Dots */}
-          {showGrid && (
-            <div 
-              className="absolute inset-0 pointer-events-none opacity-30 text-slate-400 dark:text-white"
-              style={{
-                backgroundImage: 'radial-gradient(currentColor 1.2px, transparent 1.2px)',
-                backgroundSize: `${32 * zoom}px ${32 * zoom}px`,
-                backgroundPosition: `${pan.x}px ${pan.y}px`
-              }}
-            />
-          )}
-
           {/* Linking Mode Banner */}
           {activeTool === 'link' && (
             <div className="absolute top-4 inset-x-0 mx-auto w-fit z-30 px-4 py-2 rounded-xl bg-white/95 dark:bg-[#181F19]/90 border border-[#2E7D5B]/50 text-slate-800 dark:text-white text-xs shadow-2xl flex items-center gap-2 backdrop-blur-md animate-fade-in">
@@ -1772,18 +1759,6 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
             <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/95 dark:bg-[#181F19]/90 border border-slate-200 dark:border-[#303B30] backdrop-blur-md text-xs pointer-events-auto shadow-xl">
               <button 
                 type="button" 
-                onClick={() => setShowGrid(prev => !prev)}
-                className={`px-2 py-0.5 rounded text-[11px] font-semibold cursor-pointer ${
-                  showGrid ? 'bg-slate-200 dark:bg-white/[0.1] text-slate-800 dark:text-white' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                }`}
-              >
-                # Grid
-              </button>
-
-              <div className="w-[1px] h-3 bg-slate-200 dark:bg-white/[0.1] mx-1" />
-
-              <button 
-                type="button" 
                 onClick={() => setZoom(prev => Math.max(prev - 0.1, 0.4))}
                 className="p-1 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded cursor-pointer"
                 title="Zoom Out"
@@ -1815,7 +1790,6 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
               typeFilter={graphTypeFilter}
               selectedPillarFilter={selectedPillarFilter}
               onEditTask={onEditTask}
-              showGrid={showGrid}
             />
           </div>
         )}
