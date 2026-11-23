@@ -331,7 +331,7 @@ export const SettingsView = () => {
         </div>
 
         <div className="text-secondary" style={{ fontSize: 13 }}>
-          Export your entire SANKALP workspace (tasks, notes, projects, metadata) to a standalone portable JSON file.
+          Export your entire Sankalp workspace (tasks, notes, projects, metadata) to a standalone portable JSON file.
         </div>
         <div className="text-meta" style={{ fontSize: 11 }}>
           Last backup: {backupDate}
@@ -351,16 +351,16 @@ export const SettingsView = () => {
 
           <button 
             onClick={async () => {
-              if (window.confirm("Seed default SANKALP dataset (Prasad's authentic tasks & notes)? This will merge with your current items.")) {
+              if (window.confirm("Seed default Sankalp dataset (Prasad's authentic tasks & notes)? This will merge with your current items.")) {
                 await seedDefaultData();
-                alert("Seeded default SANKALP dataset successfully!");
+                alert("Seeded default Sankalp dataset successfully!");
               }
             }} 
             className="btn-secondary" 
             style={{ gap: 6, borderColor: "rgba(0, 217, 126, 0.35)", color: "#00d97e" }}
           >
             <Sparkles size={14} color="#00d97e" />
-            <span>Load Prasad's SANKALP Data</span>
+            <span>Load Prasad's Sankalp Data</span>
           </button>
         </div>
 
@@ -445,7 +445,7 @@ export const SettingsView = () => {
                 </span>
               </div>
               <div className="text-secondary" style={{ fontSize: 12 }}>
-                SANKALP is engineered with a strict local-first, privacy-by-design architectural guarantee.
+                Sankalp is engineered with a strict local-first, privacy-by-design architectural guarantee.
               </div>
             </div>
           </div>
@@ -472,7 +472,7 @@ export const SettingsView = () => {
               <span>Zero Tracking & Ad Pixels</span>
             </div>
             <p style={{ margin: 0, fontSize: 12, color: "var(--text-secondary)", lineHeight: 1.5 }}>
-              SANKALP contains 0 Google Analytics, 0 Facebook pixels, and 0 third-party telemetry beacons. Your thoughts and daily routines remain strictly private.
+              Sankalp contains 0 Google Analytics, 0 Facebook pixels, and 0 third-party telemetry beacons. Your thoughts and daily routines remain strictly private.
             </p>
           </div>
 

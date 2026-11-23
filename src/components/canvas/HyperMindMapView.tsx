@@ -2176,7 +2176,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
 
     const newRoot: MindMapNodeData = {
       id: 'root-lifeos',
-      text: 'SANKALP Life OS',
+      text: 'Sankalp Life OS',
       children: pillarBranches
     };
 
@@ -2829,7 +2829,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
 
   const handleSaveToNotes = () => {
     const outline = generateMarkdownOutline(rootData);
-    const content = `# ${rootData.text}\n\n*Created via SANKALP Xiaomi HyperOS Mind Map*\n\n${outline}`;
+    const content = `# ${rootData.text}\n\n*Created via Sankalp Xiaomi HyperOS Mind Map*\n\n${outline}`;
     
     if (onSaveAsNote) {
       onSaveAsNote(rootData.text, content);

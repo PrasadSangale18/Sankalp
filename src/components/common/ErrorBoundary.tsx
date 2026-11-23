@@ -46,7 +46,7 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.error('SANKALP Uncaught Application Error:', error, errorInfo);
+    console.error('Sankalp Uncaught Application Error:', error, errorInfo);
     this.setState({ errorInfo });
 
     const msg = error?.message || '';

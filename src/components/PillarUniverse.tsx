@@ -89,7 +89,7 @@ export const PillarUniverse = ({ hoveredPillar, onHoverPillar, onSelectPillar }:
       <svg
         viewBox="0 0 480 400"
         className="universe-svg"
-        aria-label="The SANKALP Universe constellation"
+        aria-label="The Sankalp Universe constellation"
         role="img"
       >
         <defs>

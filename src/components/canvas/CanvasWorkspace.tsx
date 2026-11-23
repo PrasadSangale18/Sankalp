@@ -150,7 +150,7 @@ const generateLifeOSCanvases = (items: Item[]): CanvasBoard[] => {
     })) : [],
     docTitle: 'Daily Execution & Focus Matrix',
     docContent: {
-      summary: `Active execution stream connecting ${taskNodes.length} key tasks across your SANKALP quadrants.`,
+      summary: `Active execution stream connecting ${taskNodes.length} key tasks across your Sankalp quadrants.`,
       quote: 'Action produces clarity. Focus on the single highest-leverage deliverable.',
       bullets: taskNodes.map(t => `${t.title} (${t.priority || 'Normal'})`),
       tableRows: taskNodes.map((t, i) => ({
@@ -648,7 +648,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
 
   // Reset canvases to fresh store items
   const handleResetToDefaults = () => {
-    if (window.confirm('Reset canvases to match current SANKALP items? Custom nodes will be re-seeded.')) {
+    if (window.confirm('Reset canvases to match current Sankalp items? Custom nodes will be re-seeded.')) {
       const fresh = generateLifeOSCanvases(items);
       setCanvases(fresh);
       setActiveCanvasId(fresh[0].id);
@@ -1591,7 +1591,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
               type="button"
               onClick={() => setShowLibraryModal(true)}
               className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
-              title="Add SANKALP Item"
+              title="Add Sankalp Item"
             >
               <Plus size={15} />
             </button>

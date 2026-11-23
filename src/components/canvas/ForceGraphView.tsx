@@ -238,7 +238,7 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
     // Node Title Text
     node.append('text')
       .text((d: any) => {
-        if (d.isRoot) return 'SANKALP';
+        if (d.isRoot) return 'Sankalp';
         if (d.isPillar) return d.title;
         return d.title.length > 20 ? d.title.slice(0, 18) + '…' : d.title;
       })
@@ -423,7 +423,7 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
       <div className="absolute bottom-3 left-4 z-20 flex items-center gap-3 px-3 py-1.5 rounded-xl bg-white/95 dark:bg-[#181F19]/90 border border-slate-200 dark:border-[#303B30] backdrop-blur-md text-[11px] text-slate-600 dark:text-slate-400 shadow-xl pointer-events-auto">
         <div className="flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-full bg-[#2E7D5B]" />
-          <span className="text-slate-700 dark:text-slate-300 font-medium">SANKALP Core</span>
+          <span className="text-slate-700 dark:text-slate-300 font-medium">Sankalp Core</span>
         </div>
         <div className="flex items-center gap-1.5">
           <span className="w-2 h-2 rounded-full bg-[#A3B89B]" />

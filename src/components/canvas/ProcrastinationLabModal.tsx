@@ -1082,7 +1082,7 @@ export const ProcrastinationLabModal: React.FC<ProcrastinationLabModalProps> = (
                           if (onSaveToNotes) {
                             const markdown = `# Anti-Procrastination Routine: ${styleDetails.title}\n\n**Why this fits:** ${styleDetails.why}\n\n## Daily Execution Sequence\n` +
                               styleDetails.steps.map(s => `- [${s.num}] **${s.title}**: ${s.desc}`).join('\n') +
-                              `\n\n*Calibrated in SANKALP Procrastination Lab*`;
+                              `\n\n*Calibrated in Sankalp Procrastination Lab*`;
                             onSaveToNotes(`Daily Routine (${selectedStyle.toUpperCase()})`, markdown);
                             setRoutineSavedFeedback(`Saved ${selectedStyle} protocol to Notes!`);
                             setTimeout(() => setRoutineSavedFeedback(null), 3000);

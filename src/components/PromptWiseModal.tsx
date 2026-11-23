@@ -136,7 +136,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
       targetItems = items.filter(i => !i.deletedAt);
     }
 
-    if (targetItems.length === 0) return 'No active tasks found in SANKALP.';
+    if (targetItems.length === 0) return 'No active tasks found in Sankalp.';
 
     return targetItems.map((item, idx) => {
       const priority = item.priority || (item.isPriority ? 'high' : 'normal');
@@ -222,7 +222,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
       await navigator.clipboard.writeText(finalPrompt);
       setCopiedPromptId(promptItem.id);
       addToast(
-        injectItems ? 'SANKALP Tasks Injected & Copied' : 'Prompt Template Copied',
+        injectItems ? 'Sankalp Tasks Injected & Copied' : 'Prompt Template Copied',
         `Prompt #${promptItem.id} "${promptItem.title}" is ready to paste into ChatGPT.`,
         'success'
       );
@@ -265,7 +265,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                 </span>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
-                Battle-tested executive productivity prompts for ChatGPT, Claude, and Gemini with 1-click SANKALP item injection.
+                Battle-tested executive productivity prompts for ChatGPT, Claude, and Gemini with 1-click Sankalp item injection.
               </p>
             </div>
           </div>
@@ -333,7 +333,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
             </button>
           </div>
 
-          {/* SANKALP Scope Badge Selector */}
+          {/* Sankalp Scope Badge Selector */}
           <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
             <span className="text-[11px] font-medium hidden sm:inline">Context:</span>
             <div className="inline-flex items-center gap-1 p-0.5 rounded-full bg-slate-100 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.06]">
@@ -571,7 +571,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                             type="button"
                             onClick={() => handleRunInChatGPT(p, true)}
                             className="px-3 py-1.5 rounded-full bg-slate-900 hover:bg-black dark:bg-white/10 dark:hover:bg-white/20 text-white font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs hover:scale-[1.02] active:scale-[0.98]"
-                            title="Opens ChatGPT with this prompt and active SANKALP tasks pre-filled"
+                            title="Opens ChatGPT with this prompt and active Sankalp tasks pre-filled"
                           >
                             <ExternalLink size={11} className="text-emerald-400" />
                             <span>Run in ChatGPT</span>
@@ -595,10 +595,10 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                                 ? 'bg-[#39845A] text-white'
                                 : 'bg-[#2E7D5B] text-white hover:bg-[#205C43] hover:scale-[1.02] active:scale-[0.98]'
                             }`}
-                            title="Injects your current SANKALP tasks into the prompt placeholders and copies to clipboard"
+                            title="Injects your current Sankalp tasks into the prompt placeholders and copies to clipboard"
                           >
                             {isCopied ? <Check size={12} /> : <Sparkles size={12} />}
-                            <span>{isCopied ? 'Copied with Tasks!' : 'Inject SANKALP Tasks & Copy'}</span>
+                            <span>{isCopied ? 'Copied with Tasks!' : 'Inject Sankalp Tasks & Copy'}</span>
                           </button>
                         </div>
                       </div>

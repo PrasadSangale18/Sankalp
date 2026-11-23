@@ -85,16 +85,16 @@ export const SankalpLogo: React.FC<SankalpLogoProps> = ({
       {variant !== 'icon' && (
         <div className="flex flex-col min-w-0">
           <span 
-            className="font-mono font-black tracking-[0.18em] text-slate-900 dark:text-white leading-tight uppercase transition-colors"
-            style={{ fontSize: size ? Math.max(Math.round(size * 0.48), 13) : 15 }}
+            className="font-sans font-black tracking-tight text-slate-900 dark:text-white leading-tight transition-colors"
+            style={{ fontSize: size ? Math.max(Math.round(size * 0.52), 14) : 16 }}
           >
-            SANKALP
+            Sankalp
           </span>
           {variant === 'full' && showTagline && (
             <span 
-              className="font-mono text-[9px] tracking-[0.16em] text-[#2E7D5B] dark:text-[#72C68B] font-bold uppercase mt-0.5 leading-none"
+              className="font-mono text-[9px] tracking-[0.08em] text-[#2E7D5B] dark:text-[#72C68B] font-bold uppercase mt-0.5 leading-none"
             >
-              AUTONOMOUS LIFE OS
+              Life Operating System
             </span>
           )}
         </div>

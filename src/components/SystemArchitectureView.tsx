@@ -398,7 +398,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             <div className="flex flex-wrap items-center gap-2">
               <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20 flex items-center gap-1.5">
                 <ShieldCheck size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
-                SANKALP KERNEL SPECIFICATION • v2.4
+                Sankalp Kernel Specification • v2.4
               </span>
               <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center gap-1.5">
                 <Activity size={12} className="animate-pulse" />
@@ -939,8 +939,8 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   {/* Core Sphere: Logo */}
                   <div className="absolute inset-24 rounded-full bg-gradient-to-br from-[#2E7D5B] to-[#1E563E] text-white shadow-lg flex flex-col items-center justify-center text-center p-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-300 animate-ping mb-1" />
-                    <span className="text-xs font-black tracking-widest uppercase font-mono">
-                      SANKALP
+                    <span className="text-xs font-black tracking-wider uppercase font-sans">
+                      Sankalp
                     </span>
                     <span className="text-[8.5px] text-white/80 font-medium">Core Kernel</span>
                   </div>

@@ -61,7 +61,7 @@ export const SectionDirectoryModal: React.FC<SectionDirectoryModalProps> = ({
       accentColor: 'text-emerald-500',
       accentBg: 'bg-emerald-500/10',
       accentBorder: 'border-emerald-500/30',
-      description: 'The operational command center of SANKALP. Categorizes workload into Q1 (Do First), Q2 (Decide/Schedule), Q3 (Delegate), and Q4 (Delete) to eliminate urgency bias.',
+      description: 'The operational command center of Sankalp. Categorizes workload into Q1 (Do First), Q2 (Decide/Schedule), Q3 (Delegate), and Q4 (Delete) to eliminate urgency bias.',
       keyFeatures: [
         'Eisenhower Action Matrix with drag-and-drop quadrant reordering',
         'Daily Morning Frog auto-selection based on highest cognitive impact',
@@ -207,14 +207,14 @@ export const SectionDirectoryModal: React.FC<SectionDirectoryModalProps> = ({
       accentColor: 'text-teal-500',
       accentBg: 'bg-teal-500/10',
       accentBorder: 'border-teal-500/30',
-      description: 'The academic foundation of SANKALP. Contains complete architectural layer blueprints, mathematical formulas, and peer-reviewed literature across 29 research publications.',
+      description: 'The academic foundation of Sankalp. Contains complete architectural layer blueprints, mathematical formulas, and peer-reviewed literature across 29 research publications.',
       keyFeatures: [
         '10-Layer Autonomous OS Blueprint mapping hardware, persistence, and intelligence',
         'A-Z Empirical Literature Archive covering 29 foundational productivity studies',
         'Formulas for RICE, WSJF, $10K Leverage, and Backward Buffers',
         'Cross-reference index to verify scientific rigor of every tool'
       ],
-      bestUsedFor: 'Auditing why SANKALP is designed this way and mastering peer-reviewed productivity science.'
+      bestUsedFor: 'Auditing why Sankalp is designed this way and mastering peer-reviewed productivity science.'
     }
   ];
 
@@ -243,7 +243,7 @@ export const SectionDirectoryModal: React.FC<SectionDirectoryModalProps> = ({
             <div className="flex items-center gap-2 mb-1.5">
               <span className="w-2.5 h-2.5 rounded-full bg-[#2E7D5B] animate-pulse" />
               <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#2E7D5B] dark:text-[#72C68B]">
-                SANKALP Autonomous OS Directory
+                Sankalp Life OS Directory
               </span>
               <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/[0.06] text-slate-500 dark:text-slate-400">
                 Know Every Section Before Entering
@@ -253,7 +253,7 @@ export const SectionDirectoryModal: React.FC<SectionDirectoryModalProps> = ({
               System Section Intelligence & Capabilities
             </h2>
             <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-              Comprehensive preview of every workspace, decision engine, and cognitive tool in SANKALP.
+              Comprehensive preview of every workspace, decision engine, and cognitive tool in Sankalp.
             </p>
           </div>
 

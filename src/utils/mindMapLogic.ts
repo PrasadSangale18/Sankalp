@@ -37,7 +37,7 @@ export function generateMindMapData(items: Item[], showPrivate: boolean) {
   // Central Root Node
   nodes.push({ 
     id: 'ROOT', 
-    title: 'SANKALP', 
+    title: 'Sankalp', 
     isRoot: true, 
     group: 'root',
     type: 'root',

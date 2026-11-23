@@ -455,7 +455,7 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
             <div className="auth-mode-links">
               {mode === 'signin' ? (
                 <>
-                  <span>New to SANKALP?</span>
+                  <span>New to Sankalp?</span>
                   <button
                     type="button"
                     onClick={() => { setMode('signup'); setErrorMessage(''); setSuccessMessage(''); }}
