@@ -10,11 +10,13 @@ import {
   Search, 
   Plus, 
   LayoutGrid, 
-  Layers
+  Layers,
+  BookOpen
 } from 'lucide-react';
 import { findItemByTitle } from '../utils/wikiLinks';
 import { selectNotes } from '../utils/selectors';
 import { PILLARS, NOTE_COLORS } from '../theme/tokens';
+import { NotesWorkspace } from './notes/NotesWorkspace';
 
 interface NotesViewProps {
   onEditTask: (item: Item) => void;
@@ -24,16 +26,29 @@ interface NotesViewProps {
 
 const validTypes = ['note', 'idea', 'knowledge', 'reference', 'principle', 'journal'];
 
-type NoteViewMode = 'board' | 'quick';
+type NoteViewMode = 'board' | 'quick' | 'workspace';
 
 export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavigateToMindMap }: NotesViewProps) => {
   const items = useStore(state => state.items);
   const trashItem = useStore(state => state.trashItem);
   const updateItem = useStore(state => state.updateItem);
+  const addItem = useStore(state => state.addItem);
 
   const [viewMode, setViewMode] = useState<NoteViewMode>('board');
   const [searchQuery, setSearchQuery] = useState('');
   const [activePillar, setActivePillar] = useState<string>('all');
+
+  const handleAddNote = async (title?: string, body?: string) => {
+    const newId = await addItem({
+      type: 'note',
+      title: title || 'Untitled Note',
+      body: body || '',
+      pillar: activePillar === 'all' ? 'mental' : (activePillar as any),
+      color: 'default'
+    });
+    const created = useStore.getState().items.find(i => i.id === newId);
+    if (created) onEditTask(created);
+  };
 
   const notes = useMemo(() => {
     return selectNotes(items, validTypes, true);
@@ -148,7 +163,7 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
             <button 
               onClick={() => setViewMode('board')}
               className={`segmented-nav-btn ${viewMode === 'board' ? 'active' : ''}`}
-              title="Note Board View"
+              title="Note Board View (Sticky Cards)"
             >
               <LayoutGrid size={13} color={viewMode === 'board' ? 'var(--text-primary)' : 'inherit'} />
               <span>Board</span>
@@ -161,6 +176,14 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
               <Layers size={13} />
               <span>List</span>
             </button>
+            <button 
+              onClick={() => setViewMode('workspace')}
+              className={`segmented-nav-btn ${viewMode === 'workspace' ? 'active' : ''}`}
+              title="Notion-Grade Wiki & Slash Command Editor"
+            >
+              <BookOpen size={13} color={viewMode === 'workspace' ? '#10B981' : 'inherit'} />
+              <span>Notion Studio</span>
+            </button>
           </div>
         </div>
 
@@ -171,22 +194,25 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
             <input 
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              placeholder="Search notes..."
+              placeholder="Search notes, tags, wiki links..."
               className="ui-input"
               style={{ width: "100%", paddingLeft: 32, paddingRight: 10, height: 32, fontSize: 12.5 }}
             />
           </div>
 
-          {onNewNote && (
-            <button 
-              onClick={onNewNote}
-              className="btn-primary"
-              style={{ gap: 6, padding: "6px 12px", fontSize: 12.5, whiteSpace: "nowrap" }}
-            >
-              <Plus size={13} strokeWidth={2.5} />
-              <span>New Note</span>
-            </button>
-          )}
+          <button 
+            type="button"
+            onClick={() => {
+              if (onNewNote) onNewNote();
+              else handleAddNote();
+            }}
+            className="btn-primary"
+            style={{ gap: 6, padding: "6px 14px", fontSize: 12.5, whiteSpace: "nowrap" }}
+            title="Create a new note"
+          >
+            <Plus size={13} strokeWidth={2.5} />
+            <span>New Note</span>
+          </button>
         </div>
       </div>
 
@@ -326,109 +352,153 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
 
       {/* MODE 3: Visual Note Board (Google Keep style pinned multi-column cards & color accents) */}
       {viewMode === 'board' && (
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(290px, 1fr))", gap: 14 }}>
-          {filteredNotes.map(note => {
-            const isPinned = !!note.pinned;
-            const colorStyles = getColorStyles(note.color);
-
-            return (
-              <div 
-                key={note.id}
-                onClick={() => onEditTask(note)}
-                className="glass-panel"
-                style={{ 
-                  ...colorStyles,
-                  cursor: "pointer",
-                  borderRadius: 12, 
-                  padding: 16, 
-                  display: "flex", 
-                  flexDirection: "column", 
-                  gap: 10,
-                  boxShadow: isPinned ? "0 4px 16px rgba(245,158,11,0.12)" : "var(--shadow-sm)"
-                }}
-              >
-                {/* Header */}
-                <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 8 }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 6, flex: 1 }}>
-                    <span style={{ fontSize: 14, fontWeight: 600, color: "var(--text-primary)" }}>{note.title}</span>
-                  </div>
-                  <button 
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleTogglePin(note);
-                    }} 
-                    className="btn-ghost" 
-                    style={{ padding: 4, color: isPinned ? "#6366f1" : "var(--text-tertiary)" }}
-                    title={isPinned ? "Unpin" : "Pin note"}
-                  >
-                    <Pin size={13} fill={isPinned ? "#6366f1" : "none"} />
-                  </button>
-                </div>
-
-                {/* Content snippet */}
-                {note.body && (
-                  <div style={{ fontSize: 12.5, lineHeight: 1.5, color: "var(--text-secondary)", maxHeight: 120, overflowY: "auto" }}>
-                    {renderWikiLinksMarkdown(note.body)}
-                  </div>
-                )}
-
-                {/* Footer Controls: Colors & Actions */}
-                <div 
-                  onClick={(e) => e.stopPropagation()}
-                  style={{ marginTop: "auto", paddingTop: 8, display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: "1px solid var(--border-subtle)" }}
+        <>
+          {filteredNotes.length === 0 ? (
+            <div className="glass-panel p-10 text-center space-y-4 rounded-2xl border border-slate-200/80 dark:border-white/[0.08]">
+              <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto">
+                <BookOpen size={26} />
+              </div>
+              <div>
+                <h3 className="text-base font-bold text-slate-900 dark:text-white">Second Brain &amp; Knowledge Board</h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto mt-1">
+                  Capture thoughts, articles, principles, and connected ideas with bidirectional wiki-links.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => handleAddNote('New Project Plan', '## Executive Summary\n\nOutline the primary milestones and deliverables...')}
+                  className="px-3 py-1.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] text-white text-xs font-bold transition-all cursor-pointer shadow-sm"
                 >
-                  {/* Note color picker dots */}
-                  <div style={{ display: "flex", gap: 4 }}>
-                    {NOTE_COLORS.map(c => (
-                      <button
-                        key={c.id}
+                  + Create First Note
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleAddNote('Brainstorm: Core Convictions', '### Convictions\n- Keep systems simple\n- Focus on compounding habits')}
+                  className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.08] hover:bg-slate-200 dark:hover:bg-white/[0.12] text-slate-700 dark:text-slate-200 text-xs font-semibold transition-all cursor-pointer"
+                >
+                  💡 Brainstorm Template
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode('workspace')}
+                  className="px-3 py-1.5 rounded-xl border border-purple-500/30 bg-purple-500/10 hover:bg-purple-500/20 text-purple-400 text-xs font-semibold transition-all cursor-pointer"
+                >
+                  📖 Open Notion Studio (Wiki)
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(290px, 1fr))", gap: 14 }}>
+              {filteredNotes.map(note => {
+                const isPinned = !!note.pinned;
+                const colorStyles = getColorStyles(note.color);
+
+                return (
+                  <div 
+                    key={note.id}
+                    onClick={() => onEditTask(note)}
+                    className="glass-panel"
+                    style={{ 
+                      ...colorStyles,
+                      cursor: "pointer",
+                      borderRadius: 12, 
+                      padding: 16, 
+                      display: "flex", 
+                      flexDirection: "column", 
+                      gap: 10,
+                      boxShadow: isPinned ? "0 4px 16px rgba(245,158,11,0.12)" : "var(--shadow-sm)"
+                    }}
+                  >
+                    {/* Header */}
+                    <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 8 }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: 6, flex: 1 }}>
+                        <span style={{ fontSize: 14, fontWeight: 600, color: "var(--text-primary)" }}>{note.title}</span>
+                      </div>
+                      <button 
                         onClick={(e) => {
                           e.stopPropagation();
-                          handleSetColor(note, c.id as NoteColorId);
-                        }}
-                        style={{
-                          width: 12,
-                          height: 12,
-                          borderRadius: "50%",
-                          background: c.id === 'default' ? 'rgba(255,255,255,0.2)' : c.bg,
-                          border: `1px solid ${note.color === c.id ? '#fff' : c.border}`,
-                          cursor: "pointer",
-                          padding: 0
-                        }}
-                        title={c.label}
-                      />
-                    ))}
-                  </div>
+                          handleTogglePin(note);
+                        }} 
+                        className="btn-ghost" 
+                        style={{ padding: 4, color: isPinned ? "#6366f1" : "var(--text-tertiary)" }}
+                        title={isPinned ? "Unpin" : "Pin note"}
+                      >
+                        <Pin size={13} fill={isPinned ? "#6366f1" : "none"} />
+                      </button>
+                    </div>
 
-                  <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
-                    <button 
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onEditTask(note);
-                      }} 
-                      className="btn-ghost" 
-                      style={{ padding: 4 }} 
-                      title="Edit"
+                    {/* Content snippet */}
+                    {note.body && (
+                      <div style={{ fontSize: 12.5, lineHeight: 1.5, color: "var(--text-secondary)", maxHeight: 120, overflowY: "auto" }}>
+                        {renderWikiLinksMarkdown(note.body)}
+                      </div>
+                    )}
+
+                    {/* Footer Controls: Colors & Actions */}
+                    <div 
+                      onClick={(e) => e.stopPropagation()}
+                      style={{ marginTop: "auto", paddingTop: 8, display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: "1px solid var(--border-subtle)" }}
                     >
-                      <Edit3 size={13} />
-                    </button>
-                    <button 
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        trashItem(note.id);
-                      }} 
-                      className="btn-ghost" 
-                      style={{ padding: 4 }} 
-                      title="Move to Trash"
-                    >
-                      <Trash2 size={13} />
-                    </button>
+                      {/* Note color picker dots */}
+                      <div style={{ display: "flex", gap: 4 }}>
+                        {NOTE_COLORS.map(c => (
+                          <button
+                            key={c.id}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleSetColor(note, c.id as NoteColorId);
+                            }}
+                            style={{
+                              width: 12,
+                              height: 12,
+                              borderRadius: "50%",
+                              background: c.id === 'default' ? 'rgba(255,255,255,0.2)' : c.bg,
+                              border: `1px solid ${note.color === c.id ? '#fff' : c.border}`,
+                              cursor: "pointer",
+                              padding: 0
+                            }}
+                            title={c.label}
+                          />
+                        ))}
+                      </div>
+
+                      <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
+                        <button 
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onEditTask(note);
+                          }} 
+                          className="btn-ghost" 
+                          style={{ padding: 4 }} 
+                          title="Edit"
+                        >
+                          <Edit3 size={13} />
+                        </button>
+                        <button 
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            trashItem(note.id);
+                          }} 
+                          className="btn-ghost" 
+                          style={{ padding: 4 }} 
+                          title="Move to Trash"
+                        >
+                          <Trash2 size={13} />
+                        </button>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+                );
+              })}
+            </div>
+          )}
+        </>
+      )}
+
+      {/* MODE 4: Notion-Grade Wiki Workspace (Folder Hierarchy, Slash Commands & Backlinks) */}
+      {viewMode === 'workspace' && (
+        <NotesWorkspace onOpenMindMap={_onNavigateToMindMap} />
       )}
     </div>
   );

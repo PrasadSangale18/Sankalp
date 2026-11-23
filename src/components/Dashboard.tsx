@@ -52,6 +52,7 @@ import { Button } from './ui';
 
 const FlowCockpitModal = React.lazy(() => import('./focus/FlowCockpitModal').then(m => ({ default: m.FlowCockpitModal })));
 const ResistanceBusterModal = React.lazy(() => import('./productivity/ResistanceBusterModal').then(m => ({ default: m.ResistanceBusterModal })));
+const SectionDirectoryModal = React.lazy(() => import('./common/SectionDirectoryModal').then(m => ({ default: m.SectionDirectoryModal })));
 
 interface DashboardProps {
   activePillar: PillarId | 'all';
@@ -96,6 +97,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
   const [showPlaybook, setShowPlaybook] = useState(false);
   const [playbookCategory, setPlaybookCategory] = useState<string>('all');
   const [playbookSearch, setPlaybookSearch] = useState<string>('');
+  const [showSectionDirectory, setShowSectionDirectory] = useState(false);
 
   const renderMethodIcon = (iconName: string) => {
     switch (iconName) {
@@ -272,6 +274,16 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <Plus size={15} strokeWidth={2.5} className="text-[#2E7D5B] dark:text-[#72C68B]" />
               <span>Add Task</span>
             </button>
+
+            <button
+              type="button"
+              onClick={() => setShowSectionDirectory(true)}
+              className="w-full sm:w-auto px-4 py-3 rounded-2xl bg-[#2E7D5B]/10 hover:bg-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] font-bold text-xs sm:text-sm flex items-center justify-center gap-2 border border-[#2E7D5B]/30 shadow-xs hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer"
+              title="Section Intelligence: Know every section, capability, and purpose before entering"
+            >
+              <Compass size={15} strokeWidth={2.5} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+              <span>Section Intelligence</span>
+            </button>
           </div>
         </div>
 
@@ -280,6 +292,15 @@ export const Dashboard: React.FC<DashboardProps> = ({
           <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 whitespace-nowrap shrink-0">
             SECTIONS:
           </span>
+          <button
+            type="button"
+            onClick={() => setShowSectionDirectory(true)}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#2E7D5B] text-white hover:bg-[#246348] shadow-2xs text-left cursor-pointer transition-all shrink-0 active:scale-95 text-[11px] font-bold"
+            title="Open Complete Directory: Know every section before entering"
+          >
+            <Compass className="w-3.5 h-3.5" />
+            <span>Guide & Directory</span>
+          </button>
           {[
             { id: 'organizer', label: 'Organizer', desc: 'AI Bulk Intake', icon: Cpu },
             { id: 'mindmap', label: 'Mind Map', desc: 'Knowledge Graph', icon: Compass },
@@ -717,6 +738,20 @@ export const Dashboard: React.FC<DashboardProps> = ({
             </div>
           </div>
         </div>
+      )}
+
+      {/* Section Intelligence Directory Modal: Know Every Section Before Entering */}
+      {showSectionDirectory && (
+        <React.Suspense fallback={null}>
+          <SectionDirectoryModal
+            isOpen={showSectionDirectory}
+            onClose={() => setShowSectionDirectory(false)}
+            onNavigateSection={(sec) => {
+              onNavigateSection?.(sec);
+              setShowSectionDirectory(false);
+            }}
+          />
+        </React.Suspense>
       )}
 
       </DndContext>

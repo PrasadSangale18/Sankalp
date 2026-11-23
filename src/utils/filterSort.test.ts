@@ -9,7 +9,7 @@ describe('filterAndSortTasks', () => {
     { ...baseTask, id: '1', title: 'Buy milk', pillar: 'physical', difficulty: 'Easy', estMinutes: 10, deadline: Date.now() - 10000, createdAt: 100 } as Item, // Overdue
     { ...baseTask, id: '2', title: 'Read book', pillar: 'mental', difficulty: 'Medium', estMinutes: 30, status: 'done', createdAt: 200 } as Item, // Done, no deadline
     { ...baseTask, id: '3', title: 'Code project', pillar: 'financial', difficulty: 'Hard', estMinutes: 120, deadline: Date.now() + 86400000 * 2, createdAt: 300 } as Item, // This week
-    { ...baseTask, id: '4', title: 'Call mom', pillar: 'relational', difficulty: 'Easy', estMinutes: 5, deadline: Date.now() + 1000, createdAt: 400 } as Item, // Today
+    { ...baseTask, id: '4', title: 'Call mom', pillar: 'relational', difficulty: 'Easy', estMinutes: 5, deadline: Date.now() + 60000, createdAt: 400 } as Item, // Today
   ];
 
   it('filters by search', () => {

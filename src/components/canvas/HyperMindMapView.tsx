@@ -17,7 +17,8 @@ import {
   Wand2,
   PanelRightOpen,
   PanelRightClose,
-  Database,
+  FileDown,
+  HelpCircle,
   ChevronRight,
   ChevronDown,
   MoreHorizontal,
@@ -1054,6 +1055,117 @@ export const ELEVATED_PATH_MINDMAP_DATA: MindMapNodeData = {
 
 // Preset Templates
 const TEMPLATES: Record<string, { name: string; description: string; data: MindMapNodeData }> = {
+  'sankalp-life-os': {
+    name: 'Sankalp: 5 Life Pillars Architecture',
+    description: 'Comprehensive Life Operating System mapping Physical, Mental, Financial, Relational & Spiritual dimensions',
+    data: {
+      id: 'root-sankalp-life-os',
+      text: 'Sankalp Life OS',
+      icon: 'target',
+      pillar: 'mental',
+      status: 'in-progress',
+      notes: '# Sankalp Life Operating System\n\nUnified blueprint aligning personal vitality, second brain knowledge, business trajectory, and deep inner peace.',
+      children: [
+        {
+          id: 'pillar-phys',
+          text: '1. Physical (Vitality & Energy)',
+          pillar: 'physical',
+          children: [
+            { id: 'phys-1', text: 'Circadian Sleep Hygiene (7.5-8h consistent wake time)' },
+            { id: 'phys-2', text: 'Daily Movement & Resistance Training' },
+            { id: 'phys-3', text: 'Whole Food Fueling & Hydration' }
+          ]
+        },
+        {
+          id: 'pillar-ment',
+          text: '2. Mental (Second Brain & Mastery)',
+          pillar: 'mental',
+          children: [
+            { id: 'ment-1', text: 'Second Brain (PARA Organization)' },
+            { id: 'ment-2', text: '40Hz Deep Work Flow Sprints' },
+            { id: 'ment-3', text: 'Accelerated Learning & Feynman Synthesis' }
+          ]
+        },
+        {
+          id: 'pillar-fin',
+          text: '3. Financial (Business & Capital)',
+          pillar: 'financial',
+          children: [
+            { id: 'fin-1', text: 'Core Product Architecture & Execution' },
+            { id: 'fin-2', text: 'Revenue Engine & Customer Value' },
+            { id: 'fin-3', text: 'Long-Term Compounding Investments' }
+          ]
+        },
+        {
+          id: 'pillar-rel',
+          text: '4. Relational (People & Impact)',
+          pillar: 'relational',
+          children: [
+            { id: 'rel-1', text: 'Family & Intimate Circle' },
+            { id: 'rel-2', text: 'Peer Collaborators & Mentors' },
+            { id: 'rel-3', text: 'Community Value Contribution' }
+          ]
+        },
+        {
+          id: 'pillar-spi',
+          text: '5. Spiritual (Philosophy & Peace)',
+          pillar: 'spiritual',
+          children: [
+            { id: 'spi-1', text: 'Daily Evening Chronicle & Win Logging' },
+            { id: 'spi-2', text: 'Digital Detox & Prefrontal Micro-Resets' },
+            { id: 'spi-3', text: 'The 5x5 Perspective Filter' }
+          ]
+        }
+      ]
+    }
+  },
+  'second-brain-para': {
+    name: 'Second Brain: PARA Knowledge Architecture',
+    description: 'Tiago Forte PARA method: Projects, Areas, Resources, and Archives with actionable links',
+    data: {
+      id: 'root-para',
+      text: 'Second Brain (PARA)',
+      icon: 'book',
+      pillar: 'mental',
+      notes: '# Second Brain (PARA Framework)\n\nOrganize digital information based on actionability rather than rigid classification.',
+      children: [
+        {
+          id: 'para-p',
+          text: 'Projects (Active Deadlines)',
+          children: [
+            { id: 'p-1', text: 'Sankalp Life OS Production Release' },
+            { id: 'p-2', text: 'Portfolio Website Modernization' }
+          ]
+        },
+        {
+          id: 'para-a',
+          text: 'Areas (Ongoing Standards)',
+          children: [
+            { id: 'a-1', text: 'Health & Physical Fitness' },
+            { id: 'a-2', text: 'Software Engineering Mastery' },
+            { id: 'a-3', text: 'Personal Finances & Runway' }
+          ]
+        },
+        {
+          id: 'para-r',
+          text: 'Resources (Topics of Interest)',
+          children: [
+            { id: 'r-1', text: 'Cognitive Science & Habit Loops' },
+            { id: 'r-2', text: 'Distributed Systems Architecture' },
+            { id: 'r-3', text: 'UI/UX Design Systems' }
+          ]
+        },
+        {
+          id: 'para-arc',
+          text: 'Archives (Completed & Inactive)',
+          children: [
+            { id: 'arc-1', text: 'Past University Semesters' },
+            { id: 'arc-2', text: 'Completed Client Deliverables' }
+          ]
+        }
+      ]
+    }
+  },
   'elevated-path-mastery': {
     name: 'Elevated Path: Neuroscience, Habits & 5-Min Breakers',
     description: 'Dr. Huberman Brain Energy, Elastic Habits (Mini/Plus/Elite), 5-Min Breakers, 4-Step Feynman & 12 Time Wasters',
@@ -1892,6 +2004,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
   // ThoughtFlow Notion Database Table Split View (Image 1)
   const [showSplitTable, setShowSplitTable] = useState<boolean>(false);
   const [showTemplateMenu, setShowTemplateMenu] = useState<boolean>(false);
+  const [showShortcutsHelp, setShowShortcutsHelp] = useState<boolean>(false);
 
   // ThoughtFlow Node Context Dropdown Popover (Image 4)
   const [nodeContextMenuId, setNodeContextMenuId] = useState<string | null>(null);
@@ -2749,10 +2862,10 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                   ? 'bg-white dark:bg-[#101510] text-[#2E7D5B] dark:text-[#72C68B] shadow-xs'
                   : 'text-[#667166] dark:text-slate-400 hover:text-[#202820] dark:hover:text-white'
               }`}
-              title="Visual Mind Map Canvas"
+              title="Interactive Visual Mind Map Canvas"
             >
               <Share2 size={13} className="rotate-90" />
-              <span className="hidden sm:inline">Map</span>
+              <span className="hidden sm:inline">Visual Map</span>
             </button>
             <button
               type="button"
@@ -2762,10 +2875,10 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                   ? 'bg-white dark:bg-[#101510] text-[#2E7D5B] dark:text-[#72C68B] shadow-xs'
                   : 'text-[#667166] dark:text-slate-400 hover:text-[#202820] dark:hover:text-white'
               }`}
-              title="Switch to Hierarchical Outline View"
+              title="Hierarchical Document & Bullet Editor"
             >
               <List size={13} />
-              <span className="hidden sm:inline">Outline</span>
+              <span className="hidden sm:inline">Outline Editor</span>
             </button>
           </div>
 
@@ -2804,13 +2917,44 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
             <span className="hidden md:inline">Table</span>
           </button>
 
-          {/* Keyboard Shortcuts Hint */}
-          <div className="hidden 2xl:flex items-center gap-2 px-2.5 py-1 rounded-xl bg-[#F7F9F6] dark:bg-[#202A21] border border-[#E1E8DF] dark:border-[#303B30] text-[10px] text-[#667166] dark:text-slate-400 font-mono select-none shrink-0 ml-1">
-            <span><strong className="text-[#202820] dark:text-white">Tab</strong> Child</span>
-            <span>•</span>
-            <span><strong className="text-[#202820] dark:text-white">Enter</strong> Sibling</span>
-            <span>•</span>
-            <span><strong className="text-[#202820] dark:text-white">Dbl-Click</strong> Edit</span>
+          {/* Keyboard Shortcuts & Help Popover */}
+          <div className="relative shrink-0">
+            <button
+              type="button"
+              onClick={() => setShowShortcutsHelp(!showShortcutsHelp)}
+              className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#F7F9F6] dark:bg-[#202A21] border border-[#E1E8DF] dark:border-[#303B30] text-[11px] text-[#667166] dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer select-none"
+              title="Keyboard Shortcuts & Editing Guide"
+            >
+              <HelpCircle size={12} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+              <span className="hidden xl:inline font-mono font-medium">Shortcuts</span>
+            </button>
+
+            {showShortcutsHelp && (
+              <div 
+                onClick={(e) => e.stopPropagation()}
+                className="absolute top-full mt-2 left-0 w-72 rounded-2xl bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-2xl p-3 z-50 animate-in fade-in zoom-in-95 duration-150 text-xs space-y-2"
+              >
+                <div className="flex items-center justify-between pb-1.5 border-b border-[#E1E8DF] dark:border-[#2A352A]">
+                  <span className="font-bold text-slate-800 dark:text-white font-mono text-[11px] uppercase tracking-wider">
+                    Mind Map Controls
+                  </span>
+                  <button 
+                    type="button" 
+                    onClick={() => setShowShortcutsHelp(false)}
+                    className="p-1 rounded text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer"
+                  >
+                    <X size={12} />
+                  </button>
+                </div>
+                <div className="space-y-1.5 text-[11.5px] font-mono text-slate-600 dark:text-slate-300">
+                  <div className="flex items-center justify-between"><kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/10 font-bold text-slate-900 dark:text-white">Tab</kbd><span>Add child node</span></div>
+                  <div className="flex items-center justify-between"><kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/10 font-bold text-slate-900 dark:text-white">Enter</kbd><span>Add sibling node</span></div>
+                  <div className="flex items-center justify-between"><kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/10 font-bold text-slate-900 dark:text-white">Dbl-Click</kbd><span>Edit node text</span></div>
+                  <div className="flex items-center justify-between"><kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/10 font-bold text-slate-900 dark:text-white">Del / Backspace</kbd><span>Delete node</span></div>
+                  <div className="flex items-center justify-between"><kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/10 font-bold text-slate-900 dark:text-white">Drag &amp; Drop</kbd><span>Reorder / reparent</span></div>
+                </div>
+              </div>
+            )}
           </div>
         </div>
 
@@ -2929,14 +3073,15 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
 
 
 
-          {/* Import Button */}
+          {/* Import Markdown / Document */}
           <button
             type="button"
             onClick={() => setShowImportModal(true)}
-            className="p-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-colors cursor-pointer shrink-0"
-            title="Import Notes / Markdown"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-colors cursor-pointer shrink-0"
+            title="Import Markdown Outline or Notes"
           >
-            <Database size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+            <FileDown size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+            <span className="hidden lg:inline">Import</span>
           </button>
 
           {/* Side-Peek Toggle */}
@@ -3106,15 +3251,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
             onMouseMove={handleCanvasMouseMove}
             onMouseUp={handleCanvasMouseUp}
           >
-            {/* Subtle Grid Dots Pattern (Synchronized with Pan & Zoom) */}
-            <div 
-              className="absolute inset-0 pointer-events-none opacity-30 text-slate-400 dark:text-white"
-              style={{
-                backgroundImage: 'radial-gradient(currentColor 1.2px, transparent 1.2px)',
-                backgroundSize: `${32 * zoom}px ${32 * zoom}px`,
-                backgroundPosition: `${pan.x}px ${pan.y}px`
-              }}
-            />
+            {/* Clean Distraction-Free Mind Map Canvas Surface */}
 
             {/* Transform Canvas Layer */}
             <div
@@ -3353,7 +3490,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                       >
                         <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-[#E1E8DF] dark:border-[#2A352A] px-1">
                           <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                            Send to Life OS Database
+                            Node Actions
                           </span>
                           <button
                             type="button"
@@ -3362,6 +3499,52 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                           >
                             <X size={11} />
                           </button>
+                        </div>
+
+                        {/* Quick Editor Actions */}
+                        <div className="space-y-1 mb-2 pb-2 border-b border-[#E1E8DF] dark:border-[#2A352A]">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setEditingNodeId(node.id);
+                              setEditingText(node.text);
+                              setNodeContextMenuId(null);
+                            }}
+                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-white/[0.08] text-xs font-semibold text-slate-800 dark:text-slate-200 transition-colors cursor-pointer"
+                          >
+                            <Edit3 size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+                            <span>Edit Node Text</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              addChildNode(node.id);
+                              setNodeContextMenuId(null);
+                            }}
+                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-white/[0.08] text-xs font-semibold text-slate-800 dark:text-slate-200 transition-colors cursor-pointer"
+                          >
+                            <Plus size={13} className="text-emerald-500" />
+                            <span>Add Child Subtopic</span>
+                          </button>
+                          {!isRoot && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                deleteNode(node.id);
+                                setNodeContextMenuId(null);
+                              }}
+                              className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-rose-500/10 text-xs font-semibold text-rose-500 transition-colors cursor-pointer"
+                            >
+                              <Trash2 size={13} />
+                              <span>Delete Node</span>
+                            </button>
+                          )}
+                        </div>
+
+                        <div className="px-1 pb-1">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                            Send to Life OS Database
+                          </span>
                         </div>
 
                         <div className="space-y-1">

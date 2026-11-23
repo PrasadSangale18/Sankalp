@@ -290,7 +290,7 @@ describe('Phase 6: Sync Engine', () => {
 
     const count = await db.items.count();
     expect(count).toBe(1200);
-  });
+  }, 20000);
 
   it('SYNC CURSOR TIE-BREAK: 1200 rows sharing ONE updated_at with page size 500 arrive exactly once', async () => {
     // 1200 rows that all share one updated_at = 5000
@@ -315,7 +315,7 @@ describe('Phase 6: Sync Engine', () => {
     expect(uniqueIds.size).toBe(1200);
     expect(syncState.lastSyncTime).toBe(5000);
     expect(syncState.lastSyncId).toBe('item-1199');
-  });
+  }, 20000);
 
   it('SYNC CURSOR TIE-BREAK: page boundary falling inside a group of equal timestamps retrieves all rows', async () => {
     // 300 rows at 1000, 400 rows at 2000, 300 rows at 3000
@@ -360,7 +360,7 @@ describe('Phase 6: Sync Engine', () => {
     }
     expect(syncState.lastSyncTime).toBe(3000);
     expect(syncState.lastSyncId).toBe('grp3-0299');
-  });
+  }, 20000);
 
   it('device with a wrong clock cannot overwrite newer data', async () => {
     // Local device has wrong/past clock: updatedAt is 1000

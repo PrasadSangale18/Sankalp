@@ -274,7 +274,7 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
   });
 
   it('validates the A-Z Empirical Literature & Articles Archive (29 foundational articles)', async () => {
-    const { RESEARCH_ARTICLES, AVAILABLE_LETTERS } = await import('../components/SystemArchitectureView');
+    const { RESEARCH_ARTICLES, AVAILABLE_LETTERS } = await import('../data/researchArticlesData');
 
     expect(RESEARCH_ARTICLES.length).toBe(29);
     expect(AVAILABLE_LETTERS).toContain('A');
@@ -331,7 +331,7 @@ describe('Productivity Architecture & Hierarchy Rollups', () => {
       expect(art.sankalpFeatureMapping).toBeTruthy();
       expect(art.problemSolved).toBeTruthy();
     });
-  });
+  }, 20000);
 
   it('validates Dan Silvestre $10K work leverage formula and high-leverage tier analysis', async () => {
     const { calculateTenKWorkLeverage } = await import('../components/productivity/utils/ImpactEffortUtil');

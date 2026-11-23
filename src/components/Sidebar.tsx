@@ -100,15 +100,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
     {
       category: '',
       items: [
-        { id: 'tasks', name: 'Dashboard', icon: CheckSquare },
-        { id: 'organizer', name: 'Smart Organizer', icon: Cpu },
-        { id: 'mindmap', name: 'Mind Map', icon: Compass },
-        { id: 'utils', name: 'Productivity Hub', icon: Wrench },
-        { id: 'notes', name: 'Notes & Knowledge', icon: BookOpen },
-        { id: 'focus', name: 'Focus Timer', icon: Clock },
-        { id: 'analytics', name: 'Productivity Analytics', icon: BarChart3 },
-        { id: 'habits', name: 'Habits & Routines', icon: Flame },
-        { id: 'architecture', name: 'System Architecture', icon: Layers }
+        { id: 'tasks', name: 'Dashboard', desc: 'Eisenhower Cockpit', icon: CheckSquare },
+        { id: 'organizer', name: 'Smart Organizer', desc: 'AI Bulk Intake', icon: Cpu },
+        { id: 'mindmap', name: 'Mind Map', desc: 'Knowledge Graph', icon: Compass },
+        { id: 'utils', name: 'Productivity Hub', desc: '18 Decision Tools', icon: Wrench },
+        { id: 'notes', name: 'Notes & Knowledge', desc: 'Feynman & Wiki', icon: BookOpen },
+        { id: 'focus', name: 'Focus Timer', desc: '40Hz Flow Cockpit', icon: Clock },
+        { id: 'analytics', name: 'Productivity Analytics', desc: 'Velocity Telemetry', icon: BarChart3 },
+        { id: 'habits', name: 'Habits & Routines', desc: 'Elastic Tiers', icon: Flame },
+        { id: 'architecture', name: 'System Architecture', desc: '10-Layer Blueprint', icon: Layers }
       ]
     }
   ];
@@ -141,7 +141,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 if (onClose) onClose();
               }}
               className="flex items-center group text-left cursor-pointer transition-transform"
-              title="SANKALP — Return to Primary Matrix"
+              title="Sankalp — Return to Life Dashboard"
             >
               <SankalpLogo 
                 variant="full" 
@@ -189,7 +189,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                           onTabChange(item.id);
                           if (isMobile && onClose) onClose();
                         }}
-                        title={item.name}
+                        title={`${item.name} (${item.desc}) — Click to enter`}
                         className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[12.5px] transition-all group cursor-pointer ${
                           isActive
                             ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white font-bold shadow-xs shadow-[#2E7D5B]/25'
@@ -199,7 +199,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         <Icon className={`w-4 h-4 transition-colors shrink-0 ${
                           isActive ? 'text-white' : 'text-[#2E7D5B] dark:text-[#72C68B] group-hover:scale-105'
                         }`} />
-                        <span className="truncate leading-none flex-1 text-left">{item.name}</span>
+                        <div className="flex flex-col text-left truncate flex-1 min-w-0">
+                          <span className="truncate leading-tight font-bold">{item.name}</span>
+                          <span className={`text-[10px] truncate leading-tight font-normal ${
+                            isActive ? 'text-emerald-100 dark:text-emerald-200' : 'text-slate-400 dark:text-slate-500'
+                          }`}>
+                            {item.desc}
+                          </span>
+                        </div>
                       </button>
                     );
                   })}

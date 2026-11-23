@@ -28,6 +28,7 @@ import {
   injectSankalpItemsIntoPrompt,
   type ProductivityPromptItem 
 } from '../data/productivityPromptsData';
+import { LearnAnythingFasterTab } from './common/LearnAnythingFasterTab';
 
 interface PromptWiseModalProps {
   isOpen: boolean;
@@ -39,8 +40,8 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
   const { addToast } = useToast();
   const items = useStore(s => s.items);
 
-  // Tab: 'generator' | 'library'
-  const [activeTab, setActiveTab] = useState<'generator' | 'library'>('library');
+  // Tab: 'generator' | 'library' | 'learn_faster'
+  const [activeTab, setActiveTab] = useState<'generator' | 'library' | 'learn_faster'>('library');
 
   // Generator States
   const [scope, setScope] = useState<'today' | 'open' | 'all' | 'single'>(initialTask ? 'single' : 'today');
@@ -311,6 +312,24 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
             >
               <Zap size={13} />
               <span>Executive Workload Generator</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('learn_faster')}
+              className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all ${
+                activeTab === 'learn_faster'
+                  ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              <Sparkles size={13} />
+              <span>Learn Anything Faster</span>
+              <span className={`ml-1 px-1.5 py-0.2 rounded-full text-[9px] font-mono ${
+                activeTab === 'learn_faster' ? 'bg-white/20 text-white' : 'bg-slate-200 dark:bg-white/[0.08] text-slate-600 dark:text-slate-300'
+              }`}>
+                10 AI
+              </span>
             </button>
           </div>
 
@@ -665,6 +684,11 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                 </div>
               </div>
             </div>
+          )}
+
+          {/* TAB 3: USE AI TO LEARN ANYTHING FASTER (MORITZ KREMB) */}
+          {activeTab === 'learn_faster' && (
+            <LearnAnythingFasterTab />
           )}
 
         </div>
