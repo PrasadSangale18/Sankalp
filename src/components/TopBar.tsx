@@ -2,6 +2,7 @@ import React from 'react';
 import { Sun, Moon, Search, Plus } from 'lucide-react';
 import { SidebarToggleButton } from './SidebarToggleButton';
 import { Button } from './ui/button';
+import { SankalpLogo } from './LifeOSLogo';
 
 interface TopBarProps {
   currentView: 'matrix' | 'list' | 'projects' | 'inbox';
@@ -94,15 +95,20 @@ export const TopBar: React.FC<TopBarProps> = ({
         </div>
       </div>
 
-      {/* Center: Brand Name SANKALP (Large, Pops & Changes Color on Hover) */}
+      {/* Center: Brand Identity Sankalp (Iconic Logo + Name with Pop & Color Hover Transition) */}
       <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center pointer-events-auto z-20">
         <button
           type="button"
           onClick={onLogoClick}
-          className="text-lg sm:text-2xl md:text-3xl font-black tracking-[0.26em] sm:tracking-[0.32em] text-slate-900 dark:text-white uppercase font-mono select-none hover:text-[#2E7D5B] dark:hover:text-[#72C68B] hover:scale-110 active:scale-95 transition-all duration-300 ease-out drop-shadow-sm hover:drop-shadow-[0_0_18px_rgba(46,125,91,0.5)] dark:hover:drop-shadow-[0_0_22px_rgba(114,198,139,0.6)] whitespace-nowrap cursor-pointer bg-transparent border-0 p-0 focus:outline-none"
-          title="SANKALP — Return to Primary Matrix"
+          className="group flex items-center gap-2.5 sm:gap-3 px-3 py-1.5 rounded-2xl select-none transition-all duration-300 ease-out whitespace-nowrap cursor-pointer bg-transparent border-0 focus:outline-none"
+          title="Sankalp — Return to Life Dashboard"
         >
-          SANKALP
+          <div className="transition-all duration-300 ease-out group-hover:scale-125 group-hover:rotate-6 drop-shadow-sm group-hover:drop-shadow-[0_0_16px_rgba(16,185,129,0.7)] shrink-0">
+            <SankalpLogo variant="icon" size={32} />
+          </div>
+          <span className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-slate-900 dark:text-white transition-all duration-300 ease-out group-hover:text-emerald-500 dark:group-hover:text-emerald-400 group-hover:scale-110 group-hover:tracking-normal inline-block">
+            Sankalp
+          </span>
         </button>
       </div>
 

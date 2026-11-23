@@ -22,7 +22,7 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
   typeFilter,
   selectedPillarFilter,
   onEditTask,
-  showGrid = true
+  showGrid = false
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);

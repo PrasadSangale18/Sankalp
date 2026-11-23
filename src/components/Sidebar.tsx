@@ -189,24 +189,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
                           onTabChange(item.id);
                           if (isMobile && onClose) onClose();
                         }}
-                        title={`${item.name} (${item.desc}) — Click to enter`}
-                        className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[12.5px] transition-all group cursor-pointer ${
+                        title={item.desc ? `${item.name} (${item.desc})` : item.name}
+                        className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-medium transition-all group cursor-pointer ${
                           isActive
                             ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white font-bold shadow-xs shadow-[#2E7D5B]/25'
-                            : 'text-slate-700 dark:text-slate-300 font-medium hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.05] border border-transparent'
+                            : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/[0.06] border border-transparent'
                         }`}
                       >
-                        <Icon className={`w-4 h-4 transition-colors shrink-0 ${
-                          isActive ? 'text-white' : 'text-[#2E7D5B] dark:text-[#72C68B] group-hover:scale-105'
+                        <Icon className={`w-4.5 h-4.5 transition-transform duration-200 shrink-0 ${
+                          isActive ? 'text-white' : 'text-[#2E7D5B] dark:text-[#72C68B] group-hover:scale-110'
                         }`} />
-                        <div className="flex flex-col text-left truncate flex-1 min-w-0">
-                          <span className="truncate leading-tight font-bold">{item.name}</span>
-                          <span className={`text-[10px] truncate leading-tight font-normal ${
-                            isActive ? 'text-emerald-100 dark:text-emerald-200' : 'text-slate-400 dark:text-slate-500'
-                          }`}>
-                            {item.desc}
-                          </span>
-                        </div>
+                        <span className="truncate leading-tight">{item.name}</span>
                       </button>
                     );
                   })}

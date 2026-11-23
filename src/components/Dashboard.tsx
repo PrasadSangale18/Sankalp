@@ -44,7 +44,11 @@ import {
   Wrench,
   BarChart3,
   Layers,
-  Search
+  Search,
+  Award,
+  Activity,
+  DollarSign,
+  HeartHandshake
 } from 'lucide-react';
 import { HUB_TOOL_COUNT, PRODUCTIVITY_METHODS, type UtilityId } from './productivity/productivityMethodsData';
 import { DimensionFilter } from './DimensionFilter';
@@ -97,6 +101,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
   const [showPlaybook, setShowPlaybook] = useState(false);
   const [playbookCategory, setPlaybookCategory] = useState<string>('all');
   const [playbookSearch, setPlaybookSearch] = useState<string>('');
+  const [dashboardTab, setDashboardTab] = useState<'matrix' | 'life-overview'>('matrix');
   const [showSectionDirectory, setShowSectionDirectory] = useState(false);
 
   const renderMethodIcon = (iconName: string) => {
@@ -183,6 +188,65 @@ export const Dashboard: React.FC<DashboardProps> = ({
     };
   }, [items, activePillar, currentTimestamp]);
 
+  // Life Progression Metrics (100% Real Underlying Data from Store)
+  const lifeProgression = useMemo(() => {
+    const nonDeleted = items.filter(i => !i.deletedAt && !i.isArchived);
+    const completedTasks = nonDeleted.filter(i => (i.type === 'task' || !i.type) && i.status === 'done');
+    const totalCompleted = completedTasks.length;
+
+    // Notes & Second Brain
+    const notes = nonDeleted.filter(i => i.type === 'note' || i.type === 'knowledge' || i.type === 'idea');
+    const recentNotes = [...notes].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)).slice(0, 3);
+
+    // Habits & Streaks
+    const habits = nonDeleted.filter(i => i.type === 'habit' || i.habitStreak !== undefined);
+    const maxHabitStreak = habits.reduce((max, h) => Math.max(max, h.habitStreak || 0), 0);
+
+    // 5 Life Pillars Real Workload
+    const calcPillar = (pillarId: PillarId) => {
+      const pTasks = nonDeleted.filter(i => i.pillar === pillarId);
+      const active = pTasks.filter(t => t.status !== 'done' && t.status !== 'dropped').length;
+      const done = pTasks.filter(t => t.status === 'done').length;
+      const total = active + done;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      return { active, done, total, pct };
+    };
+
+    const physical = calcPillar('physical');
+    const mental = calcPillar('mental');
+    const relational = calcPillar('relational');
+    const spiritual = calcPillar('spiritual');
+    const financial = calcPillar('financial');
+
+    // Gamified Level & Character Progress
+    const lifeLevel = Math.max(1, Math.floor(totalCompleted / 4) + 1);
+    const levelTitle = lifeLevel >= 15 ? 'Grandmaster Sovereign' : lifeLevel >= 10 ? 'Sovereign Architect' : lifeLevel >= 5 ? 'Disciplined Strategist' : 'Initiate of Will';
+    const totalXP = (totalCompleted * 60) + (notes.length * 35) + (maxHabitStreak * 25);
+    const xpBaseForCurrent = (lifeLevel - 1) * 240;
+    const xpInLevel = Math.max(0, totalXP - xpBaseForCurrent);
+    const xpNeededInLevel = 240;
+    const xpProgress = Math.min(100, Math.round((xpInLevel / xpNeededInLevel) * 100));
+
+    return {
+      totalCompleted,
+      lifeLevel,
+      levelTitle,
+      totalXP,
+      xpProgress,
+      xpInLevel,
+      xpNeededInLevel,
+      notesCount: notes.length,
+      recentNotes,
+      habitsCount: habits.length,
+      maxHabitStreak,
+      physical,
+      mental,
+      relational,
+      spiritual,
+      financial
+    };
+  }, [items]);
+
   const handleDragStart = (event: any) => {
     setActiveId(event.active.id);
   };
@@ -223,14 +287,14 @@ export const Dashboard: React.FC<DashboardProps> = ({
       onDragEnd={handleDragEnd}
     >
       <div className="w-full py-1 flex flex-col gap-5">
-        {/* Executive Hero Greeting — Prahari Open Canvas Architecture */}
+        {/* Executive Hero Greeting — Sankalp Life OS */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-1 pb-1">
           <div className="max-w-3xl">
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-slate-900 dark:text-white font-sans">
               Hello, {user?.name || 'Prasad Sangale'}.
             </h1>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed font-medium">
-              SANKALP Autonomous OS is online. Continuously calibrating 5 Life Pillars (Physical, Mental, Relational, Spiritual, Financial) with automated cognitive load balancing, Eisenhower matrix execution, and circadian flow telemetry.
+              Sankalp Life OS is online. Continuously calibrating 5 Life Pillars (Physical, Mental, Relational, Spiritual, Financial) with automated cognitive load balancing, Eisenhower matrix execution, and circadian flow telemetry.
             </p>
           </div>
 
@@ -330,6 +394,51 @@ export const Dashboard: React.FC<DashboardProps> = ({
               </button>
             );
           })}
+        </div>
+
+        {/* Game-like Life Progression Banner (100% Real Underlying Store Data) */}
+        <div className="relative overflow-hidden p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent border border-emerald-500/20 dark:border-emerald-500/30 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+          <div className="flex items-center gap-3.5">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#2E7D5B] to-[#1E563E] text-white flex items-center justify-center shrink-0 shadow-md shadow-[#2E7D5B]/30 border border-emerald-400/30">
+              <Award size={24} />
+            </div>
+            <div>
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                  Level {lifeProgression.lifeLevel} · {lifeProgression.levelTitle}
+                </span>
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+                  {lifeProgression.totalXP.toLocaleString()} Life XP
+                </span>
+              </div>
+              <div className="flex items-center gap-3 mt-1.5">
+                <div className="w-36 sm:w-48 h-2 rounded-full bg-slate-200 dark:bg-white/[0.1] overflow-hidden">
+                  <div 
+                    className="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-500" 
+                    style={{ width: `${lifeProgression.xpProgress}%` }}
+                  />
+                </div>
+                <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                  {lifeProgression.xpProgress}% to Lv {lifeProgression.lifeLevel + 1}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 flex-wrap text-xs font-medium text-slate-600 dark:text-slate-300">
+            <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 dark:bg-[#181F19]/80 border border-slate-200/80 dark:border-white/[0.08] shadow-2xs">
+              <Flame size={14} className="text-amber-500" />
+              <span>{lifeProgression.maxHabitStreak}d Streak</span>
+            </span>
+            <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 dark:bg-[#181F19]/80 border border-slate-200/80 dark:border-white/[0.08] shadow-2xs">
+              <CheckCircle2 size={14} className="text-emerald-500" />
+              <span>{lifeProgression.totalCompleted} Done</span>
+            </span>
+            <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 dark:bg-[#181F19]/80 border border-slate-200/80 dark:border-white/[0.08] shadow-2xs">
+              <Brain size={14} className="text-sky-500" />
+              <span>{lifeProgression.notesCount} Notes</span>
+            </span>
+          </div>
         </div>
 
         {/* 5 Life Dimensions Filter Pills (Clean row below Greeting Banner) */}
@@ -453,15 +562,33 @@ export const Dashboard: React.FC<DashboardProps> = ({
           </div>
         )}
 
-        {/* Action bar with Prioritization Methods, Decision Duel & Hub Shortcut */}
-        <div className="flex flex-wrap items-center justify-between gap-2.5 px-1 pt-1">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-[#202820] dark:text-slate-400 font-mono uppercase tracking-wider">
-              Eisenhower Action Matrix
-            </span>
-            <span className="text-[11px] text-[#667166] dark:text-slate-500 font-mono hidden sm:inline">
-              • 4-quadrant decision model
-            </span>
+        {/* View Switcher: Action Matrix vs Life Dimensions Cockpit */}
+        <div className="flex flex-wrap items-center justify-between gap-3 px-1 pt-2 border-t border-slate-200/80 dark:border-white/[0.08]">
+          <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-white dark:bg-[#181F19] border border-slate-200/80 dark:border-white/[0.08] shadow-2xs">
+            <button
+              type="button"
+              onClick={() => setDashboardTab('matrix')}
+              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                dashboardTab === 'matrix'
+                  ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              <CheckSquare size={13} />
+              <span>Eisenhower Action Matrix</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setDashboardTab('life-overview')}
+              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                dashboardTab === 'life-overview'
+                  ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              <Sparkles size={13} />
+              <span>Life Dimensions Cockpit</span>
+            </button>
           </div>
 
           <div className="flex items-center gap-2">
@@ -493,35 +620,283 @@ export const Dashboard: React.FC<DashboardProps> = ({
           </div>
         </div>
 
-        {/* Symmetrical Eisenhower Matrix Quadrants */}
-        <div 
-          className={`grid gap-4 w-full ${
-            isMobile 
-              ? 'grid-cols-1 auto-rows-auto' 
-              : 'grid-cols-1 md:grid-cols-2 h-[calc(100vh-270px)] min-h-[520px]'
-          }`}
-        >
-          {QUADRANTS.map(q => (
-            <SortableContext key={q.id} items={qTasks.filter(t => t.quadrant === q.id).map(t => t.id)}>
-              <QuadrantCard 
-                quadrantId={q.id} 
-                activePillar={activePillar} 
-                isMobile={isMobile} 
-                onAddTaskClick={() => onAddTaskClick(q.id)} 
-                onEditTask={onEditTask} 
-                onSelectPillar={onSelectPillar} 
-                onStartFocus={(t) => {
-                  setFlowTask(t);
-                  setShowFlowCockpit(true);
-                }}
-                onBustResistance={(t) => {
-                  setResistanceTask(t);
-                  setShowResistanceBuster(true);
-                }}
-              />
-            </SortableContext>
-          ))}
-        </div>
+        {/* Dynamic Display: Matrix or Life Dimensions Cockpit */}
+        {dashboardTab === 'matrix' ? (
+          /* Symmetrical Eisenhower Matrix Quadrants */
+          <div 
+            className={`grid gap-4 w-full ${
+              isMobile 
+                ? 'grid-cols-1 auto-rows-auto' 
+                : 'grid-cols-1 md:grid-cols-2 h-[calc(100vh-270px)] min-h-[520px]'
+            }`}
+          >
+            {QUADRANTS.map(q => (
+              <SortableContext key={q.id} items={qTasks.filter(t => t.quadrant === q.id).map(t => t.id)}>
+                <QuadrantCard 
+                  quadrantId={q.id} 
+                  activePillar={activePillar} 
+                  isMobile={isMobile} 
+                  onAddTaskClick={() => onAddTaskClick(q.id)} 
+                  onEditTask={onEditTask} 
+                  onSelectPillar={onSelectPillar} 
+                  onStartFocus={(t) => {
+                    setFlowTask(t);
+                    setShowFlowCockpit(true);
+                  }}
+                  onBustResistance={(t) => {
+                    setResistanceTask(t);
+                    setShowResistanceBuster(true);
+                  }}
+                />
+              </SortableContext>
+            ))}
+          </div>
+        ) : (
+          /* =========================================================================
+             TRUE DASHBOARD OF LIFE COCKPIT (Second Brain, Health, Wealth & Pillars)
+             ========================================================================= */
+          <div className="space-y-5 animate-in fade-in duration-200">
+            {/* 3 Core Life Dimensions Row */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {/* 1. Second Brain (Mental Vault) */}
+              <div className="p-5 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200/80 dark:border-white/[0.08] shadow-xs flex flex-col justify-between space-y-4">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <div className="w-9 h-9 rounded-xl bg-sky-500/10 text-sky-500 flex items-center justify-center">
+                        <Brain size={18} />
+                      </div>
+                      <div>
+                        <h4 className="text-sm font-bold text-slate-900 dark:text-white">Second Brain</h4>
+                        <span className="text-[10px] font-mono text-slate-400">Mental Knowledge Vault</span>
+                      </div>
+                    </div>
+                    <span className="text-xl font-black font-mono text-sky-500">
+                      {lifeProgression.notesCount}
+                    </span>
+                  </div>
+
+                  <div className="mt-4 space-y-2">
+                    <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">Recent Knowledge Items:</span>
+                    {lifeProgression.recentNotes.length > 0 ? (
+                      <div className="space-y-1.5">
+                        {lifeProgression.recentNotes.map(n => (
+                          <div 
+                            key={n.id}
+                            onClick={() => onNavigateSection?.('notes')}
+                            className="p-2 rounded-xl bg-slate-50 dark:bg-white/[0.03] hover:bg-sky-50 dark:hover:bg-sky-500/10 border border-slate-200/50 dark:border-white/[0.05] text-xs font-medium text-slate-700 dark:text-slate-300 truncate cursor-pointer transition-colors"
+                          >
+                            📝 {n.title}
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="text-xs text-slate-400 italic">No notes yet. Capture your first thought.</p>
+                    )}
+                  </div>
+                </div>
+
+                <div className="pt-3 border-t border-slate-100 dark:border-white/[0.05] flex items-center justify-between">
+                  <button
+                    type="button"
+                    onClick={() => onNavigateSection?.('notes')}
+                    className="text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline flex items-center gap-1 cursor-pointer"
+                  >
+                    <span>Open Second Brain</span>
+                    <ChevronRight size={13} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onNavigateSection?.('mindmap')}
+                    className="text-xs font-medium text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer"
+                  >
+                    Mind Map Graph →
+                  </button>
+                </div>
+              </div>
+
+              {/* 2. Fitness & Physical Health */}
+              <div className="p-5 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200/80 dark:border-white/[0.08] shadow-xs flex flex-col justify-between space-y-4">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
+                        <Activity size={18} />
+                      </div>
+                      <div>
+                        <h4 className="text-sm font-bold text-slate-900 dark:text-white">Fitness & Health</h4>
+                        <span className="text-[10px] font-mono text-slate-400">Physical Vitality</span>
+                      </div>
+                    </div>
+                    <span className="text-xl font-black font-mono text-emerald-500">
+                      {lifeProgression.physical.done}/{lifeProgression.physical.total}
+                    </span>
+                  </div>
+
+                  <div className="mt-4 space-y-3">
+                    <div>
+                      <div className="flex items-center justify-between text-xs mb-1">
+                        <span className="text-slate-500 dark:text-slate-400 font-medium">Physical Workload Progress</span>
+                        <span className="font-mono font-bold text-slate-900 dark:text-white">{lifeProgression.physical.pct}%</span>
+                      </div>
+                      <div className="w-full h-2 rounded-full bg-slate-100 dark:bg-white/[0.08] overflow-hidden">
+                        <div 
+                          className="h-full bg-gradient-to-r from-emerald-500 to-[#2E7D5B] rounded-full transition-all"
+                          style={{ width: `${lifeProgression.physical.pct}%` }}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="p-3 rounded-2xl bg-emerald-500/5 border border-emerald-500/15 flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <Flame size={16} className="text-amber-500" />
+                        <span className="text-xs font-bold text-slate-800 dark:text-slate-200">Daily Habit Streak</span>
+                      </div>
+                      <span className="font-mono text-xs font-black text-amber-500">
+                        {lifeProgression.maxHabitStreak} Days Active
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-3 border-t border-slate-100 dark:border-white/[0.05] flex items-center justify-between">
+                  <button
+                    type="button"
+                    onClick={() => onNavigateSection?.('habits')}
+                    className="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1 cursor-pointer"
+                  >
+                    <span>View Habits & Streaks</span>
+                    <ChevronRight size={13} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onAddTaskClick('do')}
+                    className="text-xs font-medium text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer"
+                  >
+                    + Log Health Task
+                  </button>
+                </div>
+              </div>
+
+              {/* 3. Business & Financial Horizons */}
+              <div className="p-5 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200/80 dark:border-white/[0.08] shadow-xs flex flex-col justify-between space-y-4">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <div className="w-9 h-9 rounded-xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center">
+                        <DollarSign size={18} />
+                      </div>
+                      <div>
+                        <h4 className="text-sm font-bold text-slate-900 dark:text-white">Business & Wealth</h4>
+                        <span className="text-[10px] font-mono text-slate-400">Financial Execution</span>
+                      </div>
+                    </div>
+                    <span className="text-xl font-black font-mono text-cyan-500">
+                      {lifeProgression.financial.done}/{lifeProgression.financial.total}
+                    </span>
+                  </div>
+
+                  <div className="mt-4 space-y-3">
+                    <div>
+                      <div className="flex items-center justify-between text-xs mb-1">
+                        <span className="text-slate-500 dark:text-slate-400 font-medium">Deliverables Completion</span>
+                        <span className="font-mono font-bold text-slate-900 dark:text-white">{lifeProgression.financial.pct}%</span>
+                      </div>
+                      <div className="w-full h-2 rounded-full bg-slate-100 dark:bg-white/[0.08] overflow-hidden">
+                        <div 
+                          className="h-full bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full transition-all"
+                          style={{ width: `${lifeProgression.financial.pct}%` }}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="p-3 rounded-2xl bg-cyan-500/5 border border-cyan-500/15 flex items-center justify-between">
+                      <span className="text-xs font-medium text-slate-600 dark:text-slate-300">Active High-Leverage Tasks</span>
+                      <span className="font-mono text-xs font-black text-cyan-600 dark:text-cyan-400">
+                        {lifeProgression.financial.active} Pending
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-3 border-t border-slate-100 dark:border-white/[0.05] flex items-center justify-between">
+                  <button
+                    type="button"
+                    onClick={() => onSelectPillar?.('financial')}
+                    className="text-xs font-bold text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-1 cursor-pointer"
+                  >
+                    <span>Filter Financial Matrix</span>
+                    <ChevronRight size={13} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onViewChange?.('projects')}
+                    className="text-xs font-medium text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer"
+                  >
+                    Projects Horizon →
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* 5 Life Pillars Balance Radar & Comprehensive Health */}
+            <div className="p-5 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200/80 dark:border-white/[0.08] shadow-xs space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <Layers size={16} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+                    <span>5 Life Pillars Systemic Balance</span>
+                  </h4>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Continuous cognitive calibration across all five vital dimensions</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onNavigateSection?.('architecture')}
+                  className="text-xs font-bold text-[#2E7D5B] dark:text-[#72C68B] hover:underline cursor-pointer self-start sm:self-auto"
+                >
+                  System Architecture Blueprint →
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-2">
+                {[
+                  { name: 'Physical', data: lifeProgression.physical, color: 'from-emerald-500 to-green-600', icon: Activity, id: 'physical' as PillarId },
+                  { name: 'Mental', data: lifeProgression.mental, color: 'from-sky-500 to-blue-600', icon: Brain, id: 'mental' as PillarId },
+                  { name: 'Relational', data: lifeProgression.relational, color: 'from-rose-500 to-pink-600', icon: HeartHandshake, id: 'relational' as PillarId },
+                  { name: 'Spiritual', data: lifeProgression.spiritual, color: 'from-purple-500 to-indigo-600', icon: Sparkles, id: 'spiritual' as PillarId },
+                  { name: 'Financial', data: lifeProgression.financial, color: 'from-cyan-500 to-teal-600', icon: DollarSign, id: 'financial' as PillarId },
+                ].map(p => {
+                  const PIcon = p.icon;
+                  return (
+                    <div 
+                      key={p.name}
+                      onClick={() => onSelectPillar?.(p.id)}
+                      className="p-3.5 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/60 dark:border-white/[0.05] hover:border-[#2E7D5B]/50 transition-all cursor-pointer group space-y-2"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-[#2E7D5B] dark:group-hover:text-[#72C68B]">
+                          <PIcon size={13} />
+                          {p.name}
+                        </span>
+                        <span className="text-[11px] font-mono text-slate-400">{p.data.done}/{p.data.total}</span>
+                      </div>
+                      <div className="w-full h-1.5 rounded-full bg-slate-200 dark:bg-white/[0.08] overflow-hidden">
+                        <div 
+                          className={`h-full bg-gradient-to-r ${p.color} rounded-full transition-all`} 
+                          style={{ width: `${p.data.pct}%` }} 
+                        />
+                      </div>
+                      <div className="flex items-center justify-between text-[10px] text-slate-400 font-mono">
+                        <span>{p.data.active} active</span>
+                        <span>{p.data.pct}%</span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
       <DragOverlay>

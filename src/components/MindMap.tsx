@@ -75,7 +75,7 @@ export const MindMap: React.FC<MindMapProps> = ({
         </div>
 
         <div className="hidden sm:flex items-center gap-2 text-xs text-[#667166] dark:text-slate-400 font-mono">
-          <span>SANKALP Visual Brain</span>
+          <span>Sankalp Visual Brain</span>
         </div>
       </div>
 
