@@ -4,16 +4,16 @@ export const INITIAL_SEED_ITEMS: Omit<Item, 'id' | 'createdAt' | 'updatedAt'>[] 
   // --- PHYSICAL PILLAR ---
   {
     type: 'task',
-    title: 'Buy Ketoconazole 2% shampoo (dandruff fix - start TODAY)',
+    title: 'Daily 2.5L hydration & athletic nutrition protocol',
     pillar: 'physical',
     quadrant: 'do',
     status: 'todo',
-    tags: ['health', 'urgent'],
+    tags: ['health', 'routine'],
     isPrivate: false,
   },
   {
     type: 'task',
-    title: 'Book urologist appointment for varicocele',
+    title: 'Schedule annual preventive health & biometric checkup',
     pillar: 'physical',
     quadrant: 'do',
     status: 'todo',
@@ -22,11 +22,11 @@ export const INITIAL_SEED_ITEMS: Omit<Item, 'id' | 'createdAt' | 'updatedAt'>[] 
   },
   {
     type: 'task',
-    title: 'Book eye exam (weak eyesight + red veins during pushups)',
+    title: 'Ergonomic monitor setup & blue-light eye protection check',
     pillar: 'physical',
     quadrant: 'do',
     status: 'todo',
-    tags: ['health'],
+    tags: ['health', 'ergonomics'],
     isPrivate: false,
   },
   {
@@ -67,7 +67,7 @@ export const INITIAL_SEED_ITEMS: Omit<Item, 'id' | 'createdAt' | 'updatedAt'>[] 
   },
   {
     type: 'task',
-    title: 'Get haircut after body starts improving',
+    title: 'Schedule monthly executive grooming & haircut',
     pillar: 'physical',
     quadrant: 'decide',
     status: 'todo',
@@ -76,16 +76,16 @@ export const INITIAL_SEED_ITEMS: Omit<Item, 'id' | 'createdAt' | 'updatedAt'>[] 
   },
   {
     type: 'task',
-    title: 'Order Ketoconazole + supplements online (ask family)',
+    title: 'Restock daily wellness supplements (Omega-3 & Vitamin D3)',
     pillar: 'physical',
     quadrant: 'delegate',
     status: 'todo',
-    tags: ['errand'],
+    tags: ['errand', 'health'],
     isPrivate: false,
   },
   {
     type: 'task',
-    title: 'Overthinking body issues without taking action first',
+    title: 'Procrastinating physical conditioning - execute 20m workout first',
     pillar: 'physical',
     quadrant: 'delete',
     status: 'todo',
@@ -204,7 +204,7 @@ export const INITIAL_SEED_ITEMS: Omit<Item, 'id' | 'createdAt' | 'updatedAt'>[] 
   },
   {
     type: 'task',
-    title: 'Calling yourself dumb - you are overwhelmed, not dumb',
+    title: 'Self-critical rumination during hard engineering sprints',
     pillar: 'mental',
     quadrant: 'delete',
     status: 'todo',
@@ -539,7 +539,7 @@ Rule: finish ONE before starting next.`,
     color: 'green',
     category: 'Personal',
     body: `⚡ URGENT:
-- Ketoconazole 2% shampoo
+- Daily Multivitamins & Omega-3
 - Red pens (x2)
 - Toothbrush
 

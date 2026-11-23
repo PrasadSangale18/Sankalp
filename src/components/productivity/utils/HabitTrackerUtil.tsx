@@ -678,27 +678,107 @@ export const HabitTrackerUtil: React.FC = () => {
         </div>
 
         {showNeuroscience && (
-          <div className="space-y-3 pt-2 border-t border-emerald-500/20 animate-in fade-in duration-150">
+          <div className="space-y-4 pt-3 border-t border-emerald-500/20 animate-in fade-in duration-150">
+            {/* Row 1: The 3 Core Foundations */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-              <div className="p-3 rounded-lg bg-[#202120] border border-[#3e423e] space-y-1">
-                <span className="text-[10px] font-mono font-bold text-sky-400 uppercase">1. Brain Calorie Economics</span>
+              <div className="p-3.5 rounded-xl bg-[#202120] border border-[#3e423e] space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-mono font-bold text-sky-400 uppercase">1. Brain Calorie Economics</span>
+                  <span className="text-[9px] font-mono text-sky-300 bg-sky-500/10 px-1.5 py-0.5 rounded">Neurobiology</span>
+                </div>
                 <p className="text-slate-300 text-[11px] leading-relaxed">
-                  The brain is only <strong>1.9% of body mass</strong>, yet consumes <strong>21% of resting metabolic energy</strong> (Liver: 17.6%, Skeletal Muscle: 21.2%, Heart: 8.9%, Kidney: 8%, Adipose: 5.4%). The nervous system creates habits to make behavior <em>cheaper and faster to run</em>.
+                  The brain is only <strong>1.9% of body mass</strong>, yet consumes <strong>21% of total resting metabolic energy</strong> (Liver: 17.6%, Skeletal Muscle: 21.2%, Heart: 8.9%, Kidney: 8%, Adipose: 5.4%). Learning new behaviors costs precious calories. When repeated in consistent contexts, the nervous system automates routines to make them <em>cheaper and faster to run</em>.
                 </p>
               </div>
 
-              <div className="p-3 rounded-lg bg-[#202120] border border-[#3e423e] space-y-1">
-                <span className="text-[10px] font-mono font-bold text-amber-400 uppercase">2. The Forest Trail Metaphor</span>
+              <div className="p-3.5 rounded-xl bg-[#202120] border border-[#3e423e] space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-mono font-bold text-amber-400 uppercase">2. The Forest Trail Metaphor</span>
+                  <span className="text-[9px] font-mono text-amber-300 bg-amber-500/10 px-1.5 py-0.5 rounded">Myelination</span>
+                </div>
                 <p className="text-slate-300 text-[11px] leading-relaxed">
-                  Repetition carves a clear path through a dense forest. Over time, the <strong>cue activates the circuit before you consciously decide</strong>—which is why automated habits feel like they "just happen."
+                  Think of habit formation like creating a trail in a dense forest. The more you walk it, the clearer and wider it becomes. Eventually, the <strong>cue activates the circuit before you consciously decide</strong>, which is why matured habits feel effortless and automatic.
                 </p>
               </div>
 
-              <div className="p-3 rounded-lg bg-[#202120] border border-[#3e423e] space-y-1">
-                <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase">3. Smart Neural Design</span>
+              <div className="p-3.5 rounded-xl bg-[#202120] border border-[#3e423e] space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase">3. Smart Neural Design</span>
+                  <span className="text-[9px] font-mono text-emerald-300 bg-emerald-500/10 px-1.5 py-0.5 rounded">4 Neural Levers</span>
+                </div>
                 <p className="text-slate-300 text-[11px] leading-relaxed">
-                  <strong>Control the cue</strong>, <strong>reduce friction</strong>, and <strong>lower the threat level</strong>. Big rigid goals spike perceived effort. Make the desired action impossible to fail on low-energy days.
+                  <strong>Control the cue</strong>, <strong>reduce friction</strong>, <strong>lower the threat level</strong>, and <strong>make the desired action easy to start</strong>. When you work <em>with</em> the nervous system instead of against it, behavior change becomes sustainable and performance improves naturally.
                 </p>
+              </div>
+            </div>
+
+            {/* Row 2: Neurological Loop & Why Plans Fail */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              {/* The Neurological Habit Loop */}
+              <div className="p-3.5 rounded-xl bg-[#1c1d1c] border border-[#3e423e] space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-wider">
+                    The Neurological Habit Loop
+                  </span>
+                  <span className="text-[9.5px] font-mono text-slate-400">Charles Duhigg &amp; Huberman Lab</span>
+                </div>
+                <div className="grid grid-cols-4 gap-1.5 text-center py-1">
+                  <div className="p-2 rounded-lg bg-[#252625] border border-[#444] space-y-0.5">
+                    <span className="text-[9px] font-mono text-slate-400 uppercase block">1. Trigger</span>
+                    <span className="text-xs font-bold text-sky-400">CUE</span>
+                  </div>
+                  <div className="p-2 rounded-lg bg-[#252625] border border-[#444] space-y-0.5">
+                    <span className="text-[9px] font-mono text-slate-400 uppercase block">2. Dopamine</span>
+                    <span className="text-xs font-bold text-purple-400">CRAVING</span>
+                  </div>
+                  <div className="p-2 rounded-lg bg-[#252625] border border-[#444] space-y-0.5">
+                    <span className="text-[9px] font-mono text-slate-400 uppercase block">3. Action</span>
+                    <span className="text-xs font-bold text-amber-400">ROUTINE</span>
+                  </div>
+                  <div className="p-2 rounded-lg bg-[#252625] border border-[#444] space-y-0.5">
+                    <span className="text-[9px] font-mono text-slate-400 uppercase block">4. Feedback</span>
+                    <span className="text-xs font-bold text-emerald-400">REWARD</span>
+                  </div>
+                </div>
+                <p className="text-[11px] text-slate-300 leading-relaxed">
+                  When a behavior is repeated in a consistent context, the brain wires together the trigger, the movement, and the outcome. Over time, this loop strengthens neural pathways.
+                </p>
+              </div>
+
+              {/* Why Most Habit Plans Fail & Elastic Solution */}
+              <div className="p-3.5 rounded-xl bg-[#1c1d1c] border border-[#3e423e] space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-mono font-bold text-rose-400 uppercase tracking-wider">
+                    Why Most Habit Plans Fail
+                  </span>
+                  <span className="text-[9.5px] font-mono text-slate-400">All-or-Nothing Trap</span>
+                </div>
+                <p className="text-[11px] text-slate-300 leading-relaxed">
+                  If the goal overwhelms the brain, it resists. Big, rigid habit goals spike perceived effort and amygdala threat. When energy is low, the nervous system defaults to familiar comfort patterns.
+                </p>
+                <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-between gap-2">
+                  <div className="space-y-0.5">
+                    <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase">The Antidote: Elastic Habits</span>
+                    <p className="text-[11px] text-slate-200">
+                      <strong>Consistency wires the brain. Intensity is optional.</strong> Win the day by participating at any level (Mini, Plus, Elite).
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setInputHabitName('Daily Physical Fitness');
+                      setHabitCue('Workout gear laid out next to desk');
+                      setHabitMini('20 pushups or 2-min plank (impossible to fail)');
+                      setHabitPlus('20-minute bodyweight circuit or run');
+                      setHabitElite('60-minute intense training session');
+                      setHabitReward('Cool shower + mental clarity');
+                      setShowArchitectureBuilder(true);
+                    }}
+                    className="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[10px] shrink-0 cursor-pointer shadow-xs"
+                  >
+                    Load Elastic Template
+                  </button>
+                </div>
               </div>
             </div>
           </div>

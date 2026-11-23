@@ -19,7 +19,8 @@ import {
   Activity,
   AlertTriangle,
   Workflow,
-  Maximize2
+  Maximize2,
+  Zap
 } from 'lucide-react';
 import type { MindMapNodeData } from './HyperMindMapView';
 import { useStore } from '../../store';
@@ -199,6 +200,30 @@ Plan how to use time, money, people, and energy wisely. Right resource, right pl
   ]
 };
 
+export const FIRST_PRINCIPLES_PRESETS = [
+  {
+    title: 'Elon Musk: Battery Cost Breakthrough',
+    problem: 'EV battery packs cost $600/kWh, rendering mass-market electric vehicles economically infeasible.',
+    pieces: 'Cobalt, Nickel, Aluminum, Carbon, Liquid Electrolyte, Steel Casing, Separator Film, Assembly Energy.',
+    assumptions: 'Assumption: Battery packs must cost $600/kWh because tier-1 suppliers charge that. Physics says: Spot market cost of raw chemical elements on the London Metal Exchange is ~$80/kWh.',
+    solution: 'Procure raw chemical elements directly. Engineer dry-electrode coating and automated Gigafactory pack assembly in-house to reduce pack costs below $100/kWh.'
+  },
+  {
+    title: 'Startup: Zero-Budget Customer Acquisition',
+    problem: 'Paid Meta/Google ads cost $350 per customer, destroying company unit economics.',
+    pieces: 'Attention capture, Value demonstration, Conversion funnel, Product utility, Sharing mechanic.',
+    assumptions: 'Assumption: B2B products require paid advertising. Physics says: People share artifacts they are proud of creating with coworkers.',
+    solution: 'Turn user exports into interactive shareable public links with subtle attribution ("Built with Sankalp"). Virality coefficient k > 1.2 at $0 CAC.'
+  },
+  {
+    title: 'Personal: Deep Work Under Distraction',
+    problem: 'Feeling chronically behind on major creative projects despite working 10 hours a day.',
+    pieces: 'Total waking hours (16h), Meeting blocks (4h), Context switches (40x), Limbic notifications (120x).',
+    assumptions: 'Assumption: Professionalism requires replying to messages within 10 minutes. Physics says: Context switching incurs a 23-minute attention residue cost.',
+    solution: 'Block 8:00 AM - 10:30 AM as Inviolable Deep Work. Phone placed in another room. Process messages only in two scheduled batches (11:00 AM & 4:30 PM).'
+  }
+];
+
 export const SystemsThinkingLabModal: React.FC<SystemsThinkingLabModalProps> = ({
   isOpen,
   onClose,
@@ -206,11 +231,21 @@ export const SystemsThinkingLabModal: React.FC<SystemsThinkingLabModalProps> = (
   onSaveToNotes
 }) => {
   const items = useStore(state => state.items);
+  const addItem = useStore(state => state.addItem);
   const [selectedConceptIndex, setSelectedConceptIndex] = useState<number>(0);
   const [activeTab, setActiveTab] = useState<'principles' | 'diagnosis' | 'mental-models' | 'mindmap-preview'>('principles');
   const [selectedHat, setSelectedHat] = useState<'white' | 'red' | 'black' | 'yellow' | 'green' | 'blue'>('white');
   const [modelSavedToast, setModelSavedToast] = useState<string | null>(null);
   const [hasCopied, setHasCopied] = useState(false);
+
+  // Interactive First Principles Lab State
+  const [showFpLab, setShowFpLab] = useState(false);
+  const [fpProblem, setFpProblem] = useState('');
+  const [fpPieces, setFpPieces] = useState('');
+  const [fpAssumptions, setFpAssumptions] = useState('');
+  const [fpSolution, setFpSolution] = useState('');
+  const [fpCopied, setFpCopied] = useState(false);
+  const [fpAddedTask, setFpAddedTask] = useState(false);
 
   // Live System Diagnostic Telemetry derived from real user items in store
   const liveSystemDiagnosis = useMemo(() => {
@@ -782,27 +817,244 @@ ${concepts.map(c => `## ${c.id}. ${c.name}
 
             {/* First Principles & Occam's Razor Comparison */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {/* First Principles */}
-              <div className="p-5 rounded-2xl bg-[#141A22] border border-cyan-500/20 space-y-3">
-                <span className="text-[10px] font-mono font-bold text-cyan-400 uppercase">Model #2</span>
-                <h4 className="text-sm font-bold text-white">First Principles Deconstruction</h4>
-                <blockquote className="p-2.5 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-xs text-cyan-200 italic">
-                  "Question everything until only truth remains. Molecule → Atom → Nucleus → Proton → Quark."
+              {/* First Principles Card / Interactive Workbench */}
+              <div className="p-5 rounded-2xl bg-[#141A22] border border-cyan-500/20 space-y-3 md:col-span-2">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-mono font-bold text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded border border-cyan-500/30 uppercase">
+                      Model #2 • Elevated Path Series
+                    </span>
+                    <h4 className="text-sm font-bold text-white">First Principles Thinking</h4>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowFpLab(!showFpLab)}
+                    className="text-xs font-bold text-cyan-400 hover:text-cyan-300 flex items-center gap-1.5 transition-colors cursor-pointer"
+                  >
+                    <span>{showFpLab ? 'Collapse Deconstructor' : '⚡ Open Interactive Deconstructor'}</span>
+                  </button>
+                </div>
+
+                <blockquote className="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-xs text-cyan-200">
+                  <span className="font-bold text-cyan-300 block mb-0.5 font-mono text-[10px] uppercase">
+                    "Question Everything Until Only Truth Remains."
+                  </span>
+                  "Boil problems down to their most fundamental physical/mathematical truths, and reason up from there."
                 </blockquote>
-                <p className="text-[11px] text-slate-400 leading-relaxed">
-                  Break down your project into physical/mathematical invariants. Strip away analogical reasoning ("we do this because competitors do it"). Build from ground truth.
-                </p>
+
+                {/* Topology chain: Molecule -> Atom -> Nucleus -> Proton -> Quark */}
+                <div className="flex items-center justify-between p-3 rounded-xl bg-white/[0.02] border border-white/[0.06] text-[11px] font-mono text-slate-300 overflow-x-auto gap-2">
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <span className="w-2 h-2 rounded-full bg-cyan-400" />
+                    <span className="font-bold text-cyan-300">Molecule</span>
+                    <span className="text-slate-500 text-[10px]">(Symptom)</span>
+                  </div>
+                  <ArrowRight size={12} className="text-slate-600 shrink-0" />
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <span className="w-2 h-2 rounded-full bg-sky-400" />
+                    <span className="font-bold text-sky-300">Atom</span>
+                    <span className="text-slate-500 text-[10px]">(Subsystem)</span>
+                  </div>
+                  <ArrowRight size={12} className="text-slate-600 shrink-0" />
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <span className="w-2 h-2 rounded-full bg-indigo-400" />
+                    <span className="font-bold text-indigo-300">Nucleus</span>
+                    <span className="text-slate-500 text-[10px]">(Core Structure)</span>
+                  </div>
+                  <ArrowRight size={12} className="text-slate-600 shrink-0" />
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <span className="w-2 h-2 rounded-full bg-purple-400" />
+                    <span className="font-bold text-purple-300">Proton</span>
+                    <span className="text-slate-500 text-[10px]">(Component)</span>
+                  </div>
+                  <ArrowRight size={12} className="text-slate-600 shrink-0" />
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                    <span className="font-bold text-emerald-400">Quark</span>
+                    <span className="text-slate-500 text-[10px]">(Ground Truth)</span>
+                  </div>
+                </div>
+
+                {/* 4-Step Methodology Guide */}
+                <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
+                  <div className="p-2.5 rounded-lg bg-white/[0.02] border border-white/[0.06] space-y-1">
+                    <span className="text-[10px] font-mono text-cyan-400 font-bold">1. Identify Problem</span>
+                    <p className="text-[11px] text-slate-300">State the exact constraint or bottleneck you want to solve.</p>
+                  </div>
+                  <div className="p-2.5 rounded-lg bg-white/[0.02] border border-white/[0.06] space-y-1">
+                    <span className="text-[10px] font-mono text-cyan-400 font-bold">2. Break Down Pieces</span>
+                    <p className="text-[11px] text-slate-300">Deconstruct into fundamental material or logical building blocks.</p>
+                  </div>
+                  <div className="p-2.5 rounded-lg bg-white/[0.02] border border-white/[0.06] space-y-1">
+                    <span className="text-[10px] font-mono text-cyan-400 font-bold">3. Challenge Assumptions</span>
+                    <p className="text-[11px] text-slate-300">Strip away convention and analogical mimicry ("everyone does this").</p>
+                  </div>
+                  <div className="p-2.5 rounded-lg bg-white/[0.02] border border-white/[0.06] space-y-1">
+                    <span className="text-[10px] font-mono text-cyan-400 font-bold">4. Ground-Up Solution</span>
+                    <p className="text-[11px] text-slate-300">Synthesize an original solution purely from first physical principles.</p>
+                  </div>
+                </div>
+
+                {/* Interactive First Principles Workbench */}
+                {showFpLab && (
+                  <div className="p-4 rounded-xl bg-cyan-950/20 border border-cyan-500/30 space-y-4 pt-4 animate-in fade-in duration-200">
+                    {/* Presets */}
+                    <div className="space-y-1.5">
+                      <span className="text-[10px] font-mono text-cyan-400 uppercase font-bold block">
+                        Load Landmark First-Principles Case Studies:
+                      </span>
+                      <div className="flex flex-wrap gap-2">
+                        {FIRST_PRINCIPLES_PRESETS.map((fp, fpIdx) => (
+                          <button
+                            key={fpIdx}
+                            type="button"
+                            onClick={() => {
+                              setFpProblem(fp.problem);
+                              setFpPieces(fp.pieces);
+                              setFpAssumptions(fp.assumptions);
+                              setFpSolution(fp.solution);
+                            }}
+                            className="px-2.5 py-1 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/25 text-xs transition-colors cursor-pointer"
+                          >
+                            {fp.title}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* 4 Interactive Input Blocks */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      <div className="space-y-1">
+                        <label className="text-[11px] font-bold text-slate-200 flex items-center gap-1.5">
+                          <span className="w-4 h-4 rounded-full bg-cyan-500/20 text-cyan-300 text-[10px] font-mono flex items-center justify-center font-bold">1</span>
+                          <span>Identify the Problem</span>
+                        </label>
+                        <textarea
+                          rows={2}
+                          value={fpProblem}
+                          onChange={(e) => setFpProblem(e.target.value)}
+                          placeholder="What specific problem are you trying to solve?"
+                          className="w-full p-2.5 rounded-lg bg-black/40 border border-white/[0.1] text-xs text-slate-100 focus:outline-none focus:border-cyan-400 leading-relaxed font-sans"
+                        />
+                      </div>
+
+                      <div className="space-y-1">
+                        <label className="text-[11px] font-bold text-slate-200 flex items-center gap-1.5">
+                          <span className="w-4 h-4 rounded-full bg-cyan-500/20 text-cyan-300 text-[10px] font-mono flex items-center justify-center font-bold">2</span>
+                          <span>Break into Fundamental Pieces</span>
+                        </label>
+                        <textarea
+                          rows={2}
+                          value={fpPieces}
+                          onChange={(e) => setFpPieces(e.target.value)}
+                          placeholder="What are the absolute baseline physical, raw, or operational components?"
+                          className="w-full p-2.5 rounded-lg bg-black/40 border border-white/[0.1] text-xs text-slate-100 focus:outline-none focus:border-cyan-400 leading-relaxed font-sans"
+                        />
+                      </div>
+
+                      <div className="space-y-1">
+                        <label className="text-[11px] font-bold text-slate-200 flex items-center gap-1.5">
+                          <span className="w-4 h-4 rounded-full bg-cyan-500/20 text-cyan-300 text-[10px] font-mono flex items-center justify-center font-bold">3</span>
+                          <span>Question & Challenge Assumptions</span>
+                        </label>
+                        <textarea
+                          rows={2}
+                          value={fpAssumptions}
+                          onChange={(e) => setFpAssumptions(e.target.value)}
+                          placeholder="Which beliefs are inherited from convention vs what is physically true?"
+                          className="w-full p-2.5 rounded-lg bg-black/40 border border-white/[0.1] text-xs text-slate-100 focus:outline-none focus:border-cyan-400 leading-relaxed font-sans"
+                        />
+                      </div>
+
+                      <div className="space-y-1">
+                        <label className="text-[11px] font-bold text-slate-200 flex items-center gap-1.5">
+                          <span className="w-4 h-4 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-mono flex items-center justify-center font-bold">4</span>
+                          <span>Create Ground-Up Solution</span>
+                        </label>
+                        <textarea
+                          rows={2}
+                          value={fpSolution}
+                          onChange={(e) => setFpSolution(e.target.value)}
+                          placeholder="Reconstruct a completely new answer using only verified foundational truths."
+                          className="w-full p-2.5 rounded-lg bg-black/40 border border-white/[0.1] text-xs text-slate-100 focus:outline-none focus:border-emerald-400 leading-relaxed font-sans"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Actions */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-cyan-500/20">
+                      <span className="text-[10px] text-slate-400 font-mono">
+                        Useful for: Innovation, product design, creative problem solving.
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const md = `# First Principles Deconstruction: ${fpProblem || 'Untitled'}\n\n## 1. Problem Statement\n${fpProblem}\n\n## 2. Fundamental Pieces (Molecule → Quark)\n${fpPieces}\n\n## 3. Challenged Assumptions\n${fpAssumptions}\n\n## 4. Ground-Up Solution\n${fpSolution}`;
+                            navigator.clipboard.writeText(md);
+                            setFpCopied(true);
+                            setTimeout(() => setFpCopied(false), 2000);
+                          }}
+                          className="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-xs"
+                        >
+                          {fpCopied ? <Check size={13} /> : <Copy size={13} />}
+                          <span>{fpCopied ? 'Copied Protocol!' : 'Copy Deconstruction'}</span>
+                        </button>
+
+                        {onSaveToNotes && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const md = `## 1. Problem Statement\n${fpProblem}\n\n## 2. Fundamental Pieces (Molecule → Quark)\n${fpPieces}\n\n## 3. Challenged Assumptions\n${fpAssumptions}\n\n## 4. Ground-Up Solution\n${fpSolution}`;
+                              onSaveToNotes(`First Principles: ${fpProblem.slice(0, 30) || 'Deconstruction'}`, md);
+                              setModelSavedToast('Saved First Principles to Notes!');
+                              setTimeout(() => setModelSavedToast(null), 3000);
+                            }}
+                            className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs flex items-center gap-1.5 cursor-pointer"
+                          >
+                            <BookOpen size={13} />
+                            <span>Save to Notes</span>
+                          </button>
+                        )}
+
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            if (!fpSolution.trim()) return;
+                            await addItem({
+                              title: `[FIRST-PRINCIPLES] ${fpSolution.slice(0, 80)}`,
+                              type: 'task',
+                              quadrant: 'do',
+                              pillar: 'mental',
+                              body: `Problem: ${fpProblem}\n\nChallenged Assumptions: ${fpAssumptions}\n\nSolution: ${fpSolution}`
+                            });
+                            setFpAddedTask(true);
+                            setTimeout(() => setFpAddedTask(false), 2000);
+                          }}
+                          className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-xs"
+                        >
+                          {fpAddedTask ? <Check size={13} /> : <Zap size={13} />}
+                          <span>{fpAddedTask ? 'Added to Q1 Task!' : 'Add Solution as Task'}</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Occam's Razor */}
-              <div className="p-5 rounded-2xl bg-[#141A22] border border-emerald-500/20 space-y-3">
-                <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase">Model #6</span>
-                <h4 className="text-sm font-bold text-white">Occam's Razor (Parsimony)</h4>
-                <blockquote className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-200 italic">
-                  "When faced with two equally good hypotheses, always choose the simpler."
+              <div className="p-5 rounded-2xl bg-[#141A22] border border-emerald-500/20 space-y-3 md:col-span-2">
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] font-mono font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/30 uppercase">
+                    Model #6 • Parsimony Principle
+                  </span>
+                  <h4 className="text-sm font-bold text-white">Occam's Razor</h4>
+                </div>
+                <blockquote className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-200 italic">
+                  "When faced with two competing hypotheses, always choose the one with fewer assumptions."
                 </blockquote>
-                <p className="text-[11px] text-slate-400 leading-relaxed">
-                  Avoid convoluted explanations with 5 hidden assumptions. The direct path with the fewest hypothetical leaps is overwhelmingly the true reality.
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  Avoid convoluted explanations with 5 hidden assumptions. The direct path with the fewest hypothetical leaps is overwhelmingly the true reality. Simplicity is an indicator of truth.
                 </p>
               </div>
             </div>

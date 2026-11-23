@@ -172,6 +172,29 @@ export const TEMPTATION_BUNDLES = [
   }
 ];
 
+export const FIVE_BY_FIVE_PRESETS = [
+  {
+    situation: "You're stressed over a client email",
+    willMatterIn5Years: false,
+    reframe: "It's one email in a multi-year journey. Respond calmly with facts and move on."
+  },
+  {
+    situation: "You're facing a tough business setback",
+    willMatterIn5Years: false,
+    reframe: "Setbacks are cheap data points. The lessons persist; the immediate frustration fades."
+  },
+  {
+    situation: "You received critical feedback on code or a project",
+    willMatterIn5Years: false,
+    reframe: "Ego bruised, but skill refined. Implement the improvement and archive the emotion."
+  },
+  {
+    situation: "You missed an internal target or personal milestone",
+    willMatterIn5Years: false,
+    reframe: "Trajectory matters more than a single day's deviation. Reset today's next action."
+  }
+];
+
 export const FiveMinuteBreakersTab: React.FC<FiveMinuteBreakersTabProps> = ({
   onStartFocus,
   onAddTask
@@ -242,6 +265,26 @@ export const FiveMinuteBreakersTab: React.FC<FiveMinuteBreakersTabProps> = ({
   const [accountabilityTask, setAccountabilityTask] = useState('');
   const [accountabilityFriend, setAccountabilityFriend] = useState('');
   const [copiedAccountability, setCopiedAccountability] = useState(false);
+
+  // Protocol 6: The 5x5 Rule State (Perspective & Emotional Control)
+  const [fiveSituation, setFiveSituation] = useState('');
+  const [fiveAnswer, setFiveAnswer] = useState<'yes' | 'no' | null>(null);
+  const [fiveCooldownSecs, setFiveCooldownSecs] = useState(300); // 5 min cooldown
+  const [isFiveCooldownRunning, setIsFiveCooldownRunning] = useState(false);
+  const [fiveReframeText, setFiveReframeText] = useState('');
+  const [fiveMovedOn, setFiveMovedOn] = useState(false);
+
+  useEffect(() => {
+    let interval: any = null;
+    if (isFiveCooldownRunning && fiveCooldownSecs > 0) {
+      interval = setInterval(() => {
+        setFiveCooldownSecs(prev => prev - 1);
+      }, 1000);
+    } else if (fiveCooldownSecs === 0 && isFiveCooldownRunning) {
+      setIsFiveCooldownRunning(false);
+    }
+    return () => clearInterval(interval);
+  }, [isFiveCooldownRunning, fiveCooldownSecs]);
 
   // Time Wasters Audit State
   const [activeTraps, setActiveTraps] = useState<number[]>([]);
@@ -347,7 +390,7 @@ export const FiveMinuteBreakersTab: React.FC<FiveMinuteBreakersTabProps> = ({
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
-            5 Rapid Breakers
+            6 Rapid Breakers (Elevated Path)
           </button>
           <button
             type="button"
@@ -787,6 +830,225 @@ export const FiveMinuteBreakersTab: React.FC<FiveMinuteBreakersTabProps> = ({
                   <span>{copiedAccountability ? 'Copied Message!' : 'Copy to Text/WhatsApp'}</span>
                 </button>
               </div>
+            </div>
+          </div>
+
+          {/* PROTOCOL 6: THE 5x5 RULE (ELEVATED PATH MASTER SERIES #7) */}
+          <div className="p-5 rounded-2xl bg-white dark:bg-[#12161E] border border-slate-200 dark:border-white/[0.08] shadow-xs space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <div className="w-7 h-7 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center font-bold text-xs font-mono">
+                  #6
+                </div>
+                <div>
+                  <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <span>The 5x5 Rule</span>
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-500 font-bold">
+                      Elevated Path #7
+                    </span>
+                  </h4>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    A simple framework for <strong>perspective and emotional control</strong>. Helps you focus energy on what actually matters.
+                  </p>
+                </div>
+              </div>
+              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/10 text-rose-400 font-bold">
+                Emotional Stoicism
+              </span>
+            </div>
+
+            {/* Core Golden Rule Callout */}
+            <blockquote className="p-3.5 rounded-xl bg-gradient-to-r from-rose-500/10 via-amber-500/5 to-transparent border border-rose-500/20 text-xs text-slate-800 dark:text-slate-200">
+              <span className="font-bold text-rose-500 dark:text-rose-400 block mb-0.5 font-mono uppercase text-[10px]">
+                The Core Postulate:
+              </span>
+              "If it won't matter in <strong>5 years</strong>, don't spend more than <strong>5 minutes</strong> being upset about it."
+            </blockquote>
+
+            {/* 5-Step Protocol Sequence */}
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center">
+              <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.06] space-y-1">
+                <span className="w-5 h-5 rounded-full bg-slate-200 dark:bg-white/[0.1] text-slate-700 dark:text-slate-300 mx-auto flex items-center justify-center font-mono text-[10px] font-bold">1</span>
+                <span className="text-[11px] font-bold text-slate-800 dark:text-slate-200 block">Pause</span>
+                <span className="text-[9.5px] text-slate-400">Before reacting</span>
+              </div>
+              <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.06] space-y-1">
+                <span className="w-5 h-5 rounded-full bg-slate-200 dark:bg-white/[0.1] text-slate-700 dark:text-slate-300 mx-auto flex items-center justify-center font-mono text-[10px] font-bold">2</span>
+                <span className="text-[11px] font-bold text-slate-800 dark:text-slate-200 block">Ask 5x5</span>
+                <span className="text-[9.5px] text-slate-400">Matter in 5 yrs?</span>
+              </div>
+              <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.06] space-y-1">
+                <span className="w-5 h-5 rounded-full bg-slate-200 dark:bg-white/[0.1] text-slate-700 dark:text-slate-300 mx-auto flex items-center justify-center font-mono text-[10px] font-bold">3</span>
+                <span className="text-[11px] font-bold text-slate-800 dark:text-slate-200 block">Act</span>
+                <span className="text-[9.5px] text-slate-400">Don't overthink</span>
+              </div>
+              <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.06] space-y-1">
+                <span className="w-5 h-5 rounded-full bg-slate-200 dark:bg-white/[0.1] text-slate-700 dark:text-slate-300 mx-auto flex items-center justify-center font-mono text-[10px] font-bold">4</span>
+                <span className="text-[11px] font-bold text-slate-800 dark:text-slate-200 block">Reframe</span>
+                <span className="text-[9.5px] text-slate-400">Instantly</span>
+              </div>
+              <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.06] space-y-1 col-span-2 sm:col-span-1">
+                <span className="w-5 h-5 rounded-full bg-slate-200 dark:bg-white/[0.1] text-slate-700 dark:text-slate-300 mx-auto flex items-center justify-center font-mono text-[10px] font-bold">5</span>
+                <span className="text-[11px] font-bold text-slate-800 dark:text-slate-200 block">Repeat Daily</span>
+                <span className="text-[9.5px] text-slate-400">Rewire amygdala</span>
+              </div>
+            </div>
+
+            {/* Quick-Preset Trigger Pills */}
+            <div className="space-y-1.5">
+              <label className="text-[10px] font-mono text-slate-400 uppercase font-bold block">
+                Quick-Load Common Daily Triggers:
+              </label>
+              <div className="flex flex-wrap gap-1.5">
+                {FIVE_BY_FIVE_PRESETS.map((p, pIdx) => (
+                  <button
+                    key={pIdx}
+                    type="button"
+                    onClick={() => {
+                      setFiveSituation(p.situation);
+                      setFiveAnswer('no');
+                      setFiveReframeText(p.reframe);
+                      setFiveMovedOn(false);
+                    }}
+                    className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/[0.04] hover:bg-rose-500/10 hover:text-rose-500 text-[11px] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/[0.06] transition-all cursor-pointer"
+                  >
+                    {p.situation}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Interactive Situation De-escalator */}
+            <div className="p-4 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/[0.06] space-y-3">
+              <div>
+                <label className="text-xs font-bold text-slate-800 dark:text-slate-200 block mb-1">
+                  What situation, email, or setback is causing stress right now?
+                </label>
+                <input
+                  type="text"
+                  value={fiveSituation}
+                  onChange={(e) => {
+                    setFiveSituation(e.target.value);
+                    setFiveMovedOn(false);
+                  }}
+                  placeholder="e.g. Critical client email, rejected pull request, server outage glitch..."
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-black/30 border border-slate-200 dark:border-white/[0.1] text-xs text-slate-900 dark:text-white outline-none focus:border-rose-500"
+                />
+              </div>
+
+              {fiveSituation.trim() && (
+                <div className="space-y-3 pt-1 animate-in fade-in">
+                  <div className="p-3 rounded-xl bg-white dark:bg-[#181d26] border border-slate-200 dark:border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="space-y-0.5">
+                      <span className="text-[10px] font-mono text-rose-500 font-bold uppercase">Step 2: The 5-Year Question</span>
+                      <p className="text-xs font-bold text-slate-900 dark:text-white">
+                        "Will this matter in 5 years?"
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setFiveAnswer('no');
+                          if (!fiveReframeText) {
+                            setFiveReframeText("This is a temporary friction point. In 5 years it won't exist. I acknowledge the emotion, let it go, and act on my highest priority.");
+                          }
+                        }}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                          fiveAnswer === 'no' 
+                            ? 'bg-emerald-600 text-white shadow-xs' 
+                            : 'bg-slate-200 dark:bg-white/[0.08] text-slate-700 dark:text-slate-300'
+                        }`}
+                      >
+                        No → Move on! (99%)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setFiveAnswer('yes')}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                          fiveAnswer === 'yes' 
+                            ? 'bg-amber-600 text-white shadow-xs' 
+                            : 'bg-slate-200 dark:bg-white/[0.08] text-slate-700 dark:text-slate-300'
+                        }`}
+                      >
+                        Yes (Strategic)
+                      </button>
+                    </div>
+                  </div>
+
+                  {fiveAnswer === 'no' && (
+                    <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                          <Check size={14} />
+                          <span>Result: No → Move on. Max 5 minutes upset allowed.</span>
+                        </span>
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setIsFiveCooldownRunning(!isFiveCooldownRunning)}
+                            className="px-2.5 py-1 rounded bg-emerald-600 text-white text-[10px] font-bold font-mono cursor-pointer"
+                          >
+                            {isFiveCooldownRunning ? 'Pause Cooldown' : `5-Min Cooldown: ${formatTimer(fiveCooldownSecs)}`}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setIsFiveCooldownRunning(false);
+                              setFiveCooldownSecs(300);
+                            }}
+                            className="p-1 text-slate-400 hover:text-slate-200"
+                            title="Reset 5-min timer"
+                          >
+                            <RotateCcw size={12} />
+                          </button>
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="text-[10px] font-mono text-slate-400 uppercase font-bold block mb-1">
+                          Instant Reframe (Write to wire neural path):
+                        </label>
+                        <input
+                          type="text"
+                          value={fiveReframeText}
+                          onChange={(e) => setFiveReframeText(e.target.value)}
+                          placeholder="What is the calm, constructive perspective?"
+                          className="w-full px-3 py-2 rounded-lg bg-white dark:bg-black/30 border border-slate-200 dark:border-white/[0.1] text-xs text-slate-900 dark:text-white outline-none focus:border-emerald-500"
+                        />
+                      </div>
+
+                      <div className="flex items-center justify-between pt-1">
+                        <span className="text-[10px] text-slate-500 font-mono">
+                          Useful for: Business stress, difficult conversations, overcoming overthinking.
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setFiveMovedOn(true);
+                            if (onStartFocus) onStartFocus('Primary Priority (Post-5x5 Reframe)');
+                          }}
+                          className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-xs"
+                        >
+                          {fiveMovedOn ? <Check size={13} /> : <Zap size={13} />}
+                          <span>{fiveMovedOn ? 'Emotion Released & Ready!' : 'Reframe & Move On to Focus'}</span>
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  {fiveAnswer === 'yes' && (
+                    <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/25 space-y-2">
+                      <span className="text-xs font-bold text-amber-600 dark:text-amber-400">
+                        Strategic Pivot Required:
+                      </span>
+                      <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                        If this truly impacts your 5-year trajectory, convert anxiety into a <strong>First Principles Root Cause Analysis</strong> in Systems Thinking Lab, or schedule an executive decision block.
+                      </p>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           </div>
         </div>

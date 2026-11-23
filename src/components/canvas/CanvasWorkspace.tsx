@@ -418,7 +418,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
   const [showDrawer, setShowDrawer] = useState<boolean>(true);
   const [showDocPanel, setShowDocPanel] = useState<boolean>(false);
   const [activeTool, setActiveTool] = useState<'pointer' | 'text' | 'link'>('pointer');
-  const [showGrid, setShowGrid] = useState<boolean>(true);
+  const [showGrid, setShowGrid] = useState<boolean>(false);
 
   // Interactive Linking Mode
   const [linkSourceNodeId, setLinkSourceNodeId] = useState<string | null>(null);
