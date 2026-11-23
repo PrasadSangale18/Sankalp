@@ -26,6 +26,7 @@ import {
   Columns,
   Search,
   ArrowLeft,
+  ArrowRight,
   Brain,
   Flame,
   Workflow
@@ -1358,120 +1359,140 @@ const TEMPLATES: Record<string, { name: string; description: string; data: MindM
       ]
     }
   },
-  'xiaomi-ecosystem': {
-    name: 'Xiaomi Ecosystem (Mi & Redmi)',
-    description: 'Clean tree branch hierarchy matching Xiaomi Notes demo',
+    'business-growth-flywheel': {
+    name: 'Business & Financial Flywheel',
+    description: 'High-leverage business scaling model: Offer, Acquisition, Unit Economics, Cashflow',
     data: {
-      id: 'root-xiaomi',
-      text: 'XIAOMI',
+      id: 'root-biz',
+      text: 'Business & Wealth Engine',
+      notes: '# Business & Financial Flywheel\n\nSystematic architecture for generating enterprise value, healthy cashflow, and scalable distribution.',
+      pillar: 'financial',
       children: [
         {
-          id: 'b-mi',
-          text: 'Mi',
+          id: 'biz-offer',
+          text: 'Core Value Offer',
+          arrowLabel: 'Product',
+          notes: '## Irresistible Product / Service\n- Grand Slam Offer: High value, low perceived effort, rapid time-to-value\n- High retention rate (>85%)\n- Pricing power & margin defensibility',
           children: [
-            { id: 'b-mi-1', text: 'Mi Note 10' },
-            { id: 'b-mi-2', text: 'Mi 10' },
-            { id: 'b-mi-3', text: 'Mi 10T' }
+            { id: 'bo-1', text: 'Problem-Solution Fit: Urgent acute pain point', status: 'done' },
+            { id: 'bo-2', text: 'Unit Economics: LTV/CAC ratio > 3.5x', status: 'in-progress' },
+            { id: 'bo-3', text: 'Time-to-Value: First dopamine hit in < 5 mins', status: 'todo' }
           ]
         },
         {
-          id: 'b-redmi',
-          text: 'Redmi',
+          id: 'biz-dist',
+          text: 'Distribution & Inbound',
+          arrowLabel: 'Growth',
+          notes: '## Repeatable Client Acquisition\n- Organic content flywheel & SEO\n- Direct outbound & strategic partnerships\n- Paid acquisition with positive day-30 payback',
           children: [
-            { id: 'b-redmi-1', text: 'Redmi 9' },
-            { id: 'b-redmi-2', text: 'Redmi Note 9' },
-            { id: 'b-redmi-3', text: 'Redmi Note 9 Pro' }
+            { id: 'bd-1', text: 'Content Engine: 3 educational deep-dives/week', status: 'in-progress' },
+            { id: 'bd-2', text: 'Referral Flywheel: Delight existing users into advocates', status: 'todo' },
+            { id: 'bd-3', text: 'Conversion Landing Pages: A/B tested headline hooks', status: 'todo' }
+          ]
+        },
+        {
+          id: 'biz-cash',
+          text: 'Cashflow & Reinvestment',
+          arrowLabel: 'Capital',
+          notes: '## Profit & Capital Allocation\n- 6-month runway buffer reserve\n- Automatic tax and profit split (Profit First method)\n- Reinvestment into leverage & talent',
+          children: [
+            { id: 'bc-1', text: 'Automated 20% Profit & Tax Vault allocation', status: 'done' },
+            { id: 'bc-2', text: 'Monthly OpEx audit: Kill unutilized SaaS subscriptions', status: 'in-progress' }
           ]
         }
       ]
     }
   },
-  'xiaomi-ecosystem-detailed': {
-    name: 'Xiaomi Ecosystem Overview',
-    description: 'Comprehensive Product Lines, HyperOS Technologies, and Market Strategy',
+  'fitness-vitality-blueprint': {
+    name: 'Fitness & Physical Vitality Blueprint',
+    description: 'Biological foundation: Progressive overload, nutrient timing, sleep hygiene & habits',
     data: {
-      id: 'root-xiaomi-eco',
-      text: 'Xiaomi Ecosystem Overview',
+      id: 'root-fitness',
+      text: 'Fitness & Physical Vitality',
+      notes: '# Physical Vitality Blueprint\n\nThe human brain consumes 21% of resting metabolic energy. Peak cognitive execution requires optimized biology.',
+      pillar: 'physical',
       children: [
         {
-          id: 'b-products',
-          text: 'Product Lines',
+          id: 'fit-strength',
+          text: 'Progressive Overload',
+          arrowLabel: 'Musculoskeletal',
+          notes: '## Strength Progression\n- Compound movements: Squat, Deadlift, Bench/Press, Pull-ups\n- Tracking volume and mechanical tension weekly',
           children: [
-            {
-              id: 'b-smartphones',
-              text: 'Smartphones',
-              children: [
-                { id: 'p-flagship', text: 'Flagship (Xiaomi 14 / 15 Ultra)' },
-                { id: 'p-midrange', text: 'Mid-Range (Redmi Note 13/14 Series)' },
-                { id: 'p-budget', text: 'Budget (Redmi 13C / A3)' },
-                { id: 'p-gaming', text: 'Performance (POCO F6 / X6 Pro)' }
-              ]
-            },
-            {
-              id: 'b-iot',
-              text: 'IoT & Wearables',
-              children: [
-                { id: 'p-wearables', text: 'Smartwatches & Smart Bands (Band 9)' },
-                { id: 'p-smarthome', text: 'Smart Home Hubs & Gateways' },
-                { id: 'p-lighting', text: 'Smart Lighting & Security Cameras' },
-                { id: 'p-vacuums', text: 'Robot Vacuums & Air Purifiers' }
-              ]
-            },
-            {
-              id: 'b-laptops',
-              text: 'Laptops & Tablets',
-              children: [
-                { id: 'p-pads', text: 'Xiaomi Pad 6 / 7 Pro' },
-                { id: 'p-redmibook', text: 'RedmiBook 14/16' }
-              ]
-            }
+            { id: 'fs-1', text: '4x Weekly Hypertrophy / Strength Split', status: 'done' },
+            { id: 'fs-2', text: 'Post-Workout Mobility & Joint Decompression', status: 'in-progress' }
           ]
         },
         {
-          id: 'b-tech',
-          text: 'Core Technologies',
+          id: 'fit-fuel',
+          text: 'Nutrient Timing & Hydration',
+          arrowLabel: 'Fuel',
+          notes: '## Cellular Energy Supply\n- 1g protein per lb target bodyweight\n- Morning hydration with sea salt & electrolytes\n- Elimination of ultra-processed inflammatory oils',
           children: [
-            {
-              id: 'b-hyperos',
-              text: 'HyperOS Operating System',
-              children: [
-                { id: 't-kernel', text: 'Linux + Xiaomi Vela IoT Kernel' },
-                { id: 't-interconnect', text: 'HyperConnect Cross-Device Mesh' },
-                { id: 't-ai', text: 'HyperMind Proactive Intelligence' }
-              ]
-            },
-            {
-              id: 'b-hardware',
-              text: 'Hardware Standards',
-              children: [
-                { id: 't-charging', text: 'Surge 120W-210W HyperCharge' },
-                { id: 't-leica', text: 'Leica Summilux Optical Systems' },
-                { id: 't-silicon', text: 'Surge P2 / G1 Power Management Chips' }
-              ]
-            }
+            { id: 'ff-1', text: 'Morning 500ml hydration with lemon & mineral salts', status: 'done' },
+            { id: 'ff-2', text: 'Target protein intake distributed across 3 meals', status: 'in-progress' }
           ]
         },
         {
-          id: 'b-strategy',
-          text: 'Market Strategy',
+          id: 'fit-recovery',
+          text: 'Sleep Hygiene & Nervous System',
+          arrowLabel: 'Recovery',
+          notes: '## Parasympathetic Rebound\n- 7.5 to 8.5 hours in complete darkness (<19°C)\n- Zero screen time / blue light 60 mins before bed\n- Morning sunlight viewing within 30 mins of waking',
           children: [
-            {
-              id: 'b-retail',
-              text: 'Distribution & Retail',
-              children: [
-                { id: 'm-d2c', text: 'Direct-to-Consumer (Mi.com & Mi Stores)' },
-                { id: 'm-fans', text: 'Mi Fan Club Community Feedback Loops' }
-              ]
-            },
-            {
-              id: 'b-margins',
-              text: 'Tri-Pillar Model',
-              children: [
-                { id: 'm-hw', text: 'Hardware <= 5% Net Profit Margin' },
-                { id: 'm-services', text: 'Internet Services & App Ecosystem' },
-                { id: 'm-global', text: 'Global Regional Adaptation' }
-              ]
-            }
+            { id: 'fr-1', text: 'Circadian Sunlight Viewing (10 mins outside)', status: 'done' },
+            { id: 'fr-2', text: 'Digital Sunset at 10:00 PM (No phone in bedroom)', status: 'todo' }
+          ]
+        }
+      ]
+    }
+  },
+  'feynman-learning-hub': {
+    name: 'Feynman Technique: 4-Step Accelerated Learning',
+    description: 'Elevated Path: Choose Topic -> Teach a 12yo -> Fill in Gaps -> Test & Archive',
+    data: {
+      id: 'root-feynman',
+      text: 'Feynman Learning Studio',
+      notes: '# The Feynman Technique for Accelerated Learning\n\nTrue understanding is the ability to simplify complexity into kindergarten language.',
+      pillar: 'mental',
+      children: [
+        {
+          id: 'fey-1',
+          text: '1. Select & Deconstruct Topic',
+          arrowLabel: 'Step 1',
+          notes: '## Step 1: Write Down Everything You Know\nState the core concept at the top of a blank page. Write what you know without looking at any references.',
+          children: [
+            { id: 'f1-1', text: 'Define the boundary of what you want to learn', status: 'done' },
+            { id: 'f1-2', text: 'State the single core problem this concept solves', status: 'done' }
+          ]
+        },
+        {
+          id: 'fey-2',
+          text: '2. Teach It to a 12-Year-Old',
+          arrowLabel: 'Step 2',
+          notes: '## Step 2: Use Plain Language & Analogies\nIf you use jargon or complex academic terms, you are hiding your ignorance. Explain it using physical metaphors.',
+          children: [
+            { id: 'f2-1', text: 'Remove all technical buzzwords and acronyms', status: 'in-progress' },
+            { id: 'f2-2', text: 'Create 2 physical analogies (e.g. water pipes for electrical circuits)', status: 'todo' }
+          ]
+        },
+        {
+          id: 'fey-3',
+          text: '3. Fill In The Gaps (Elevated Path)',
+          arrowLabel: 'Step 3',
+          notes: '## Step 3: Fill In The Gaps\nGo back through your explanation. Which parts were unclear?\nReturn to the source material, study those specific areas, and rewrite them in simpler terms.',
+          children: [
+            { id: 'f3-1', text: 'Identify where your explanation hesitated or stalled', status: 'in-progress' },
+            { id: 'f3-2', text: 'Return to original source material only for the foggy parts', status: 'todo' },
+            { id: 'f3-3', text: 'Rewrite the fuzzy explanation until it is crystalline', status: 'todo' }
+          ]
+        },
+        {
+          id: 'fey-4',
+          text: '4. Test & Archive (Elevated Path)',
+          arrowLabel: 'Step 4',
+          notes: '## Step 4: Test & Archive\nTest yourself by explaining the concept to someone else without looking at your notes.\nIf you cannot do it smoothly, go back and refine.\nOnce satisfied, archive your explanation into Second Brain notes for permanent recall.',
+          children: [
+            { id: 'f4-1', text: 'Explain aloud to a peer or rubber duck with zero notes', status: 'todo' },
+            { id: 'f4-2', text: '1-click export crystal explanation into Second Brain Knowledge Base', status: 'todo' }
           ]
         }
       ]
@@ -1565,78 +1586,6 @@ const TEMPLATES: Record<string, { name: string; description: string; data: MindM
           arrowLabel: 'Ops',
           children: [
             { id: 'b-faq-1', text: 'Standard Operating Procedures', icon: 'notion', notes: 'Step-by-step deployment and verification checklists.' }
-          ]
-        }
-      ]
-    }
-  },
-  'notion-email-flow': {
-    name: 'Email Onboarding Flow (Mindmap.so)',
-    description: 'Visual flowchart of Notion onboarding drip emails with branch conditions',
-    data: {
-      id: 'root-email-flow',
-      text: 'Welcome to Bullet email',
-      icon: 'notion',
-      notes: '# Welcome to Bullet Email\n\nSent immediately upon account creation.\nGoal: Guide user to publish their first site within 10 minutes.',
-      children: [
-        {
-          id: 'flow-created',
-          text: 'CreatedSiteFlow',
-          arrowLabel: 'Created Site',
-          icon: 'notion',
-          notes: '## Flow for users who successfully created a site\nFollow up with congratulations and next customization milestones.',
-          children: [
-            { id: 'ef-1', text: 'Email: Congratulations on Creating Your Site', icon: 'notion', notes: 'Celebrate quick win, show public preview link.' },
-            { id: 'ef-2', text: 'Email: Next Steps', icon: 'notion', notes: 'Connect custom domain and setup Google Analytics.' },
-            { id: 'ef-3', text: 'Email: Customization Tips', icon: 'notion', notes: 'Showcase typography, dark mode, and SEO settings.' },
-            { id: 'ef-4', text: 'Email: Promote Your Site', icon: 'notion', notes: 'Social sharing tactics and directory submission.' },
-            { id: 'ef-5', text: 'Email: Analytics and Insights', icon: 'notion', notes: 'Weekly digest of traffic and visitor insights.' }
-          ]
-        },
-        {
-          id: 'flow-no-site',
-          text: 'No SiteFlow',
-          arrowLabel: 'Did Not Create Site',
-          icon: 'notion',
-          notes: '## Rescue Flow for inactive users\nIdentify activation blockers and provide 1-click templates.',
-          children: [
-            { id: 'ef-ns-1', text: 'Email: Need Help Creating a Site?', icon: 'notion', notes: 'Offer concierge onboarding and video walkthrough.' },
-            { id: 'ef-ns-2', text: 'Email: Step-by-Step Guide', icon: 'notion', notes: '3-minute setup checklist with screenshots.' },
-            { id: 'ef-ns-3', text: 'Email: Inspiration from Others', icon: 'notion', notes: 'Gallery of high-converting showcase sites.' },
-            { id: 'ef-ns-4', text: 'Email: Reach Out for Support', icon: 'notion', notes: 'Direct reply-to CEO or live chat link.' }
-          ]
-        },
-        {
-          id: 'flow-signup',
-          text: 'Signup flow emails',
-          arrowLabel: 'Signup Flow',
-          icon: 'notion',
-          notes: '## Core user activation sequence',
-          children: [
-            { id: 'ef-su-1', text: 'Email: How to Customize', icon: 'notion', notes: 'Deep dive into color palettes and navbar layout.' },
-            { id: 'ef-su-2', text: 'Email: Explore Templates', icon: 'notion', notes: 'Browse 50+ community-built Notion portfolio templates.' },
-            {
-              id: 'flow-premium',
-              text: 'Premium Flow',
-              arrowLabel: 'Premium Trial Started',
-              icon: 'notion',
-              notes: '## Premium trial features onboarding',
-              children: [
-                { id: 'ef-pr-1', text: 'Email: Premium Features', icon: 'notion', notes: 'Custom code injection, password protection, and forms.' }
-              ]
-            }
-          ]
-        },
-        {
-          id: 'flow-cancel',
-          text: 'CancellationFlow',
-          arrowLabel: 'Exit Loop',
-          icon: 'notion',
-          notes: '## Churn mitigation and feedback collection',
-          children: [
-            { id: 'ef-c-1', text: "Email: We're Sorry to See You Go", icon: 'notion', notes: 'Acknowledge cancellation gracefully without guilt-tripping.' },
-            { id: 'ef-c-2', text: 'Email: Farewell & Data Export', icon: 'notion', notes: 'Provide 30-day grace period and backup export.' },
-            { id: 'ef-c-3', text: 'Email: Feedback Request', icon: 'notion', notes: '1-question survey: What could we have done better?' }
           ]
         }
       ]
@@ -1783,7 +1732,7 @@ function synthesizeTopicMindMap(topic: string, _depth: 'standard' | 'deep'): Min
 
   // 1. Xiaomi Ecosystem Match
   if (t.includes('xiaomi') || t.includes('hyperos') || t.includes('redmi') || t.includes('miui')) {
-    return TEMPLATES['xiaomi-ecosystem-detailed'].data;
+    return TEMPLATES['sankalp-life-os'].data;
   }
 
   // 2. Systems Thinking Match
@@ -3542,9 +3491,10 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                         </div>
 
                         <div className="px-1 pb-1">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                            Send to Life OS Database
-                          </span>
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 font-mono">
+    <Brain size={12} className="text-emerald-500" />
+    Sync to Second Brain
+  </span>
                         </div>
 
                         <div className="space-y-1">
@@ -3688,46 +3638,132 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                 );
               })}
 
-              {/* SIMULATED MULTIPLAYER PRESENCE CURSORS (Mindmap.so Image 3) */}
-              {showCollabCursors && (
-                <>
-                  <div 
-                    className="absolute pointer-events-none z-30 transition-all duration-700 animate-pulse"
-                    style={{ 
-                      left: `${(layout.allNodes[1]?.x || 200) + 40}px`, 
-                      top: `${(layout.allNodes[1]?.y || 120) - 24}px` 
-                    }}
-                  >
-                    <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-pink-500 text-white text-[10px] font-bold shadow-md">
-                      <span>🖱️ Glittering Albatross</span>
-                    </div>
-                  </div>
+              {/* FLOATING ACTIVE NODE FUNCTION EDITOR BAR */}
+              {selectedNodeId && (() => {
+                const selectedNode = layout.allNodes.find(n => n.id === selectedNodeId);
+                if (!selectedNode) return null;
 
-                  <div 
-                    className="absolute pointer-events-none z-30 transition-all duration-700 animate-pulse"
-                    style={{ 
-                      left: `${(layout.allNodes[2]?.x || 350) + 30}px`, 
-                      top: `${(layout.allNodes[2]?.y || 260) - 24}px` 
-                    }}
-                  >
-                    <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-bold shadow-md">
-                      <span>🖱️ Superb Grasshopper</span>
-                    </div>
-                  </div>
+                const COLOR_SWATCHES = [
+                  { name: 'Emerald', hex: '#10B981' },
+                  { name: 'Sky', hex: '#0284C7' },
+                  { name: 'Purple', hex: '#8B5CF6' },
+                  { name: 'Amber', hex: '#F59E0B' },
+                  { name: 'Rose', hex: '#F43F5E' },
+                  { name: 'Indigo', hex: '#6366F1' },
+                  { name: 'Slate', hex: '#64748B' }
+                ];
 
+                return (
                   <div 
-                    className="absolute pointer-events-none z-30 transition-all duration-700 animate-pulse"
-                    style={{ 
-                      left: `${(layout.allNodes[3]?.x || 500) + 20}px`, 
-                      top: `${(layout.allNodes[3]?.y || 380) - 24}px` 
-                    }}
+                    onClick={(e) => e.stopPropagation()}
+                    className="absolute bottom-6 left-1/2 -translate-x-1/2 z-40 bg-white/95 dark:bg-[#181F19]/95 backdrop-blur-md border border-[#E1E8DF] dark:border-[#303B30] rounded-2xl shadow-2xl px-4 py-2 flex items-center gap-2.5 animate-in fade-in slide-in-from-bottom-2 duration-150 max-w-[94vw] overflow-x-auto"
                   >
-                    <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-500 text-white text-[10px] font-bold shadow-md">
-                      <span>🖱️ Adolescent Sheep</span>
+                    <div className="flex items-center gap-2 pr-2.5 border-r border-slate-200 dark:border-white/10 shrink-0">
+                      <span className="text-xs font-bold text-slate-800 dark:text-slate-100 max-w-[120px] truncate">
+                        {selectedNode.text}
+                      </span>
+                      <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono font-bold">
+                        L{selectedNode.depth}
+                      </span>
+                    </div>
+
+                    {/* Color Swatches */}
+                    <div className="flex items-center gap-1.5 pr-2.5 border-r border-slate-200 dark:border-white/10 shrink-0">
+                      <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider font-mono mr-0.5">Color:</span>
+                      {COLOR_SWATCHES.map(color => (
+                        <button
+                          key={color.hex}
+                          type="button"
+                          onClick={() => {
+                            setRootData(prev => updateNodeRecursively(prev, selectedNode.id, n => ({ ...n, branchColor: color.hex, color: color.hex })));
+                            showToast(`Color updated to ${color.name}`);
+                          }}
+                          className="w-4 h-4 rounded-full border border-black/10 dark:border-white/20 hover:scale-125 transition-transform cursor-pointer"
+                          style={{ backgroundColor: color.hex }}
+                          title={`Set node color: ${color.name}`}
+                        />
+                      ))}
+                    </div>
+
+                    {/* Actions */}
+                    <div className="flex items-center gap-1 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => addChildNode(selectedNode.id)}
+                        className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] text-white text-xs font-bold transition-colors cursor-pointer shadow-xs"
+                        title="Add Child Node (Tab)"
+                      >
+                        <Plus size={12} />
+                        <span>Child</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => addSiblingNode(selectedNode.id)}
+                        className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/20 text-slate-800 dark:text-slate-100 text-xs font-bold transition-colors cursor-pointer"
+                        title="Add Sibling Node (Enter)"
+                      >
+                        <ArrowRight size={12} />
+                        <span>Sibling</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingNodeId(selectedNode.id);
+                          setEditingText(selectedNode.text);
+                        }}
+                        className="p-1.5 rounded-xl text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer"
+                        title="Edit Node Label"
+                      >
+                        <Edit3 size={13} />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSidePeekNodeId(selectedNode.id);
+                          setShowSidePeek(true);
+                        }}
+                        className="p-1.5 rounded-xl text-slate-500 hover:text-emerald-500 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer"
+                        title="Open Full Markdown Notes"
+                      >
+                        <FileText size={13} />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => handlePushNodeToTargetDatabase(selectedNode, NOTION_DATABASE_TARGETS[0])}
+                        className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 dark:text-sky-400 text-xs font-bold transition-colors cursor-pointer border border-sky-500/20"
+                        title="Sync node and sub-tree directly into Second Brain Notes"
+                      >
+                        <Brain size={12} />
+                        <span>Sync to Second Brain</span>
+                      </button>
+
+                      {selectedNode.depth > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => deleteNode(selectedNode.id)}
+                          className="p-1.5 rounded-xl text-rose-500 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                          title="Delete Node (Delete)"
+                        >
+                          <Trash2 size={13} />
+                        </button>
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={() => setSelectedNodeId(null)}
+                        className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white transition-colors cursor-pointer ml-0.5"
+                        title="Close Inspector"
+                      >
+                        <X size={13} />
+                      </button>
                     </div>
                   </div>
-                </>
-              )}
+                );
+              })()}
             </div>
 
             </div>
@@ -4120,7 +4156,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
               pillar: 'mental',
               tags: ['ai-reasoning', 'hierarchical-learning', 'chaining', 'unit-2']
             });
-            showToast(`Saved "${title}" into your AISANKALP Notes! 📝`);
+            showToast(`Saved "${title}" into your Sankalp Notes! 📝`);
           }}
         />
       )}
@@ -4171,7 +4207,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
               pillar: 'mental',
               tags: ['systems-thinking', 'mental-models', 'iceberg-model', 'flow-management']
             });
-            showToast(`Saved "${title}" into your AISANKALP Notes! 📝`);
+            showToast(`Saved "${title}" into your Sankalp Notes! 📝`);
           }}
         />
       )}

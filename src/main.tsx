@@ -12,6 +12,11 @@ updateSW = registerSW({
   immediate: true,
   onNeedRefresh() {
     updateSW?.(true)
+  },
+  onRegisteredSW(_swUrl, r) {
+    if (r) {
+      r.update()
+    }
   }
 })
 

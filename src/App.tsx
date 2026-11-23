@@ -142,7 +142,7 @@ const SECTION_TITLES: Record<string, string> = {
   trash: 'Trash & Archive',
   utils: 'Productivity Hub',
   architecture: 'System Architecture & Problem Manifesto',
-  analytics: 'Productivity Analytics'
+  analytics: 'Life Scoreboard & Game of Life'
 };
 
 const getInitialSection = (): string => {
@@ -227,10 +227,10 @@ export default function App() {
 
   useEffect(() => {
     if (activeSection === 'tasks' || activeSection === 'dashboard') {
-      document.title = 'SANKALP | Autonomous Life OS';
+      document.title = 'Sankalp | Autonomous Life OS';
     } else {
       const pageTitle = SECTION_TITLES[activeSection] || 'Autonomous Life OS';
-      document.title = `${pageTitle} | SANKALP`;
+      document.title = `${pageTitle} | Sankalp`;
     }
   }, [activeSection]);
   const [taskViewMode, setTaskViewMode] = useState<'matrix' | 'list' | 'projects' | 'inbox'>('matrix');
@@ -418,7 +418,7 @@ export default function App() {
         />
       )}
 
-      {/* SANKALP Sliding Sidebar */}
+      {/* Sankalp Sliding Sidebar */}
       <Sidebar 
         currentTab={activeSection}
         onTabChange={(tab) => {

@@ -1085,7 +1085,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
   // Export Canvas Synthesis as a Real Life OS Note
   const handleExportAsNote = async () => {
     const markdownContent = `# ${activeCanvas.title}\n\n` +
-      `*Exported from AISANKALP Mind Map on ${new Date().toLocaleDateString()}*\n\n` +
+      `*Exported from Sankalp Mind Map on ${new Date().toLocaleDateString()}*\n\n` +
       `## Overview\n${activeCanvas.docContent.summary || 'Spatial mind map breakdown'}\n\n` +
       `> "${activeCanvas.docContent.quote}"\n\n` +
       `## Cards on this Board (${activeCanvas.nodes.length})\n` +
@@ -1105,7 +1105,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
       tags: ['mindmap-export', 'outline', 'review']
     });
 
-    alert(`Saved "${activeCanvas.title}" outline into your AISANKALP Notes!`);
+    alert(`Saved "${activeCanvas.title}" outline into your Sankalp Notes!`);
   };
 
   // Create New Canvas Board
@@ -1183,8 +1183,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
           strokeDasharray="5 5"
           className="group-hover/edge:stroke-[#38BDF8] group-hover/edge:stroke-[3.5] transition-all"
         />
-        <circle cx={x1} cy={y1} r="4" fill="#38BDF8" className="shadow-[0_0_8px_rgba(56,189,248,0.8)]" />
-        <circle cx={x2} cy={y2} r="4" fill="#38BDF8" className="shadow-[0_0_8px_rgba(56,189,248,0.8)]" />
+        {/* Clean edge without cluttering circle dots */}
       </g>
     );
   };

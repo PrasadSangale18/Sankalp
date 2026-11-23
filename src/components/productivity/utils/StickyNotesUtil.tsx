@@ -509,10 +509,6 @@ export const StickyNotesUtil: React.FC = () => {
       <div
         ref={canvasRef}
         className="w-full h-[580px] sm:h-[620px] rounded-2xl bg-[#141A22] border border-[#414441] relative overflow-hidden shadow-inner select-none"
-        style={{
-          backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px)',
-          backgroundSize: '24px 24px'
-        }}
       >
         {notes.length === 0 ? (
           <div className="absolute inset-0 flex flex-col items-center justify-center text-slate-500 pointer-events-none p-4 text-center">

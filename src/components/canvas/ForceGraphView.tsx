@@ -5,7 +5,8 @@ import { forceSimulation, forceLink, forceManyBody, forceCenter, forceCollide } 
 import { drag } from 'd3-drag';
 import { generateMindMapData } from '../../utils/mindMapLogic';
 import type { Item } from '../../types';
-import { ZoomIn, ZoomOut, RotateCcw, ExternalLink, Maximize2 } from 'lucide-react';
+import { ZoomIn, ZoomOut, RotateCcw, ExternalLink, Maximize2, Sparkles, X, Check, Wand2, Plus } from 'lucide-react';
+import { useStore } from '../../store';
 
 interface ForceGraphViewProps {
   items: Item[];
@@ -30,6 +31,82 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
   const [tooltipPos, setTooltipPos] = useState<{ x: number; y: number } | null>(null);
   const [dimensions, setDimensions] = useState({ width: 1000, height: 700 });
   const [zoomLevel, setZoomLevel] = useState(1);
+  const addItem = useStore(state => state.addItem);
+
+  // AI Graph Maker State
+  const [showAiMaker, setShowAiMaker] = useState(false);
+  const [aiTopic, setAiTopic] = useState('');
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [generatedNodes, setGeneratedNodes] = useState<Array<{ title: string; pillar: string; type: 'note' | 'task'; notes: string; links: string[] }> | null>(null);
+  const [successToast, setSuccessToast] = useState<string | null>(null);
+
+  const AI_PRESETS = [
+    { label: 'First Principles Productivity', prompt: 'First principles productivity: habit loops, dopamine baseline, and 5-minute micro-start barriers.' },
+    { label: 'SaaS Business Flywheel', prompt: 'SaaS enterprise flywheel: CAC/LTV payback, high-retention onboarding, and organic distribution.' },
+    { label: 'Strength & Physical Vitality', prompt: 'Physical vitality protocol: Progressive overload, nutrient timing, sleep hygiene, and recovery.' },
+    { label: 'Second Brain PARA Architecture', prompt: 'Second Brain PARA setup: Projects, Areas, Resources, and permanent archive workflows.' }
+  ];
+
+  const handleGenerateGraph = () => {
+    if (!aiTopic.trim()) return;
+    setIsGenerating(true);
+
+    setTimeout(() => {
+      const topicLower = aiTopic.toLowerCase();
+      let generated: Array<{ title: string; pillar: string; type: 'note' | 'task'; notes: string; links: string[] }> = [];
+
+      if (topicLower.includes('habit') || topicLower.includes('productiv') || topicLower.includes('first principle')) {
+        generated = [
+          { title: 'Neural Habit Architecture', pillar: 'mental', type: 'note', notes: 'Habits wire together trigger, action, and reward to save metabolic calories. [[Dopamine Regulation]] [[Micro-Start Protocol]]', links: ['Dopamine Regulation', 'Micro-Start Protocol'] },
+          { title: 'Dopamine Regulation', pillar: 'mental', type: 'note', notes: 'Protect baseline dopamine by eliminating cheap friction-free digital dopamine loops. [[Neural Habit Architecture]]', links: ['Neural Habit Architecture'] },
+          { title: 'Micro-Start Protocol', pillar: 'mental', type: 'task', notes: 'Deconstruct overwhelming tasks into <120s starter actions to lower perceived threat. [[Neural Habit Architecture]]', links: ['Neural Habit Architecture'] },
+          { title: 'Raymond Chandler Chamber', pillar: 'mental', type: 'task', notes: 'Two choices only: execute the MIT or sit in complete stillness/boredom. [[Micro-Start Protocol]]', links: ['Micro-Start Protocol'] }
+        ];
+      } else if (topicLower.includes('saas') || topicLower.includes('business') || topicLower.includes('wealth')) {
+        generated = [
+          { title: 'Enterprise Core Offer', pillar: 'financial', type: 'note', notes: 'High perceived value, rapid time-to-first-dopamine, and defensive pricing. [[Distribution Engine]] [[Unit Economics Audit]]', links: ['Distribution Engine', 'Unit Economics Audit'] },
+          { title: 'Distribution Engine', pillar: 'financial', type: 'task', notes: 'Consistent content flywheel, customer advocacy referrals, and inbound SEO. [[Enterprise Core Offer]]', links: ['Enterprise Core Offer'] },
+          { title: 'Unit Economics Audit', pillar: 'financial', type: 'task', notes: 'Ensure LTV/CAC ratio exceeds 3.5x with 30-day capital payback. [[Enterprise Core Offer]]', links: ['Enterprise Core Offer'] }
+        ];
+      } else if (topicLower.includes('fitness') || topicLower.includes('strength') || topicLower.includes('body')) {
+        generated = [
+          { title: 'Progressive Overload Split', pillar: 'physical', type: 'task', notes: '4x weekly compound movements focusing on mechanical tension and logbook progression. [[Nutrient & Hydration Fuel]] [[Circadian Sleep Rhythm]]', links: ['Nutrient & Hydration Fuel'] },
+          { title: 'Nutrient & Hydration Fuel', pillar: 'physical', type: 'note', notes: 'Morning mineral electrolytes, 1g protein/lb, and elimination of seed oils. [[Progressive Overload Split]]', links: ['Progressive Overload Split'] },
+          { title: 'Circadian Sleep Rhythm', pillar: 'physical', type: 'note', notes: 'Morning sunlight within 30m of waking and 10pm digital sunset. [[Progressive Overload Split]]', links: ['Progressive Overload Split'] }
+        ];
+      } else {
+        const rootTitle = aiTopic.slice(0, 30);
+        generated = [
+          { title: `${rootTitle}: Foundations`, pillar: 'mental', type: 'note', notes: `Core foundational principles for ${aiTopic}. [[Core Execution Sprint]] [[Knowledge Synthesis]]`, links: [`${rootTitle}: Core Execution`, `${rootTitle}: Knowledge Synthesis`] },
+          { title: `${rootTitle}: Core Execution`, pillar: 'mental', type: 'task', notes: `Actionable next step for ${aiTopic}. [[Foundations]]`, links: [`${rootTitle}: Foundations`] },
+          { title: `${rootTitle}: Knowledge Synthesis`, pillar: 'mental', type: 'note', notes: `Permanent mental model and notes for ${aiTopic}. [[Foundations]]`, links: [`${rootTitle}: Foundations`] }
+        ];
+      }
+
+      setGeneratedNodes(generated);
+      setIsGenerating(false);
+    }, 600);
+  };
+
+  const handleAddNodesToStore = async () => {
+    if (!generatedNodes) return;
+    for (const node of generatedNodes) {
+      await addItem({
+        title: node.title,
+        type: node.type,
+        pillar: node.pillar as any,
+        body: node.notes,
+        quadrant: 'decide',
+        status: node.type === 'task' ? 'todo' : undefined,
+        tags: ['ai-generated', 'force-graph']
+      });
+    }
+    setSuccessToast(`Added ${generatedNodes.length} nodes to Second Brain & Force Graph!`);
+    setTimeout(() => setSuccessToast(null), 3500);
+    setGeneratedNodes(null);
+    setShowAiMaker(false);
+    setAiTopic('');
+  };
 
   // Filter items based on props
   const filteredItems = useMemo(() => {
@@ -417,6 +494,145 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
           <span className="text-slate-700 dark:text-slate-300 font-medium">Wiki-Links</span>
         </div>
       </div>
+
+      {/* AI Maker Trigger Button (Top Right) */}
+      <button
+        type="button"
+        onClick={() => setShowAiMaker(true)}
+        className="absolute top-4 right-4 z-20 flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] text-white text-xs font-bold shadow-lg shadow-[#2E7D5B]/25 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+        title="Generate Mind Map & Knowledge Graph from any topic"
+      >
+        <Sparkles size={14} className="text-emerald-200" />
+        <span>AI Graph Maker</span>
+      </button>
+
+      {/* Success Notification Toast */}
+      {successToast && (
+        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-40 flex items-center gap-2 px-4 py-2 rounded-xl bg-[#181F19] text-[#72C68B] border border-[#303B30] shadow-2xl text-xs font-bold animate-in fade-in slide-in-from-top-2">
+          <Check size={14} />
+          <span>{successToast}</span>
+        </div>
+      )}
+
+      {/* AI Graph Maker Modal */}
+      {showAiMaker && (
+        <div 
+          onClick={() => setShowAiMaker(false)}
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150"
+        >
+          <div 
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-lg rounded-2xl bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-2xl overflow-hidden flex flex-col max-h-[85vh] animate-in zoom-in-95 duration-150"
+          >
+            <div className="p-4 border-b border-[#E1E8DF] dark:border-white/[0.08] flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-lg bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] flex items-center justify-center">
+                  <Wand2 size={16} />
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">AI Mind Map &amp; Graph Maker</h3>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">Synthesize topics into connected knowledge nodes</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowAiMaker(false)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer"
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <div className="p-5 space-y-4 overflow-y-auto">
+              <div>
+                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1.5">
+                  What topic or domain would you like to map?
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    value={aiTopic}
+                    onChange={(e) => setAiTopic(e.target.value)}
+                    onKeyDown={(e) => e.key === 'Enter' && handleGenerateGraph()}
+                    placeholder="e.g. First Principles Thinking, SaaS Go-To-Market, Sleep Hygiene..."
+                    className="flex-1 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#202A21] border border-[#E1E8DF] dark:border-[#303B30] text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2E7D5B]"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleGenerateGraph}
+                    disabled={isGenerating || !aiTopic.trim()}
+                    className="px-4 py-2 rounded-xl bg-[#2E7D5B] disabled:opacity-50 text-white font-bold text-xs flex items-center gap-1.5 hover:bg-[#205C43] transition-colors cursor-pointer shrink-0"
+                  >
+                    {isGenerating ? <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" /> : <Sparkles size={13} />}
+                    <span>{isGenerating ? 'Mapping...' : 'Generate'}</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Quick Prompt Presets */}
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1.5 font-mono">
+                  Quick Presets
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {AI_PRESETS.map((p, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setAiTopic(p.prompt)}
+                      className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-white/[0.06] hover:bg-slate-200 dark:hover:bg-white/[0.12] text-[11px] font-medium text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
+                    >
+                      {p.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Generated Nodes Preview */}
+              {generatedNodes && (
+                <div className="pt-3 border-t border-[#E1E8DF] dark:border-[#303B30] space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
+                      Generated Graph Topology ({generatedNodes.length} nodes)
+                    </span>
+                    <span className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 font-bold">
+                      Ready to Link
+                    </span>
+                  </div>
+
+                  <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
+                    {generatedNodes.map((gn, idx) => (
+                      <div key={idx} className="p-2.5 rounded-xl bg-slate-50 dark:bg-[#131913] border border-[#E1E8DF] dark:border-[#303B30] text-xs">
+                        <div className="flex items-center justify-between">
+                          <span className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
+                            <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                            {gn.title}
+                          </span>
+                          <span className="text-[10px] uppercase font-mono px-1.5 py-0.2 rounded bg-slate-200 dark:bg-white/10 text-slate-600 dark:text-slate-400">
+                            {gn.pillar} • {gn.type}
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+                          {gn.notes}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleAddNodesToStore}
+                    className="w-full py-2.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-md shadow-[#2E7D5B]/20 transition-all cursor-pointer mt-2"
+                  >
+                    <Plus size={14} />
+                    <span>Insert All Nodes into Graph &amp; Second Brain</span>
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Floating Bottom-Right Zoom Dock */}
       <div className="absolute bottom-3 right-4 z-20 flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/95 dark:bg-[#181F19]/90 border border-slate-200 dark:border-[#303B30] backdrop-blur-md text-xs shadow-xl pointer-events-auto">

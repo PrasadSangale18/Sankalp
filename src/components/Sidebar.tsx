@@ -1,12 +1,12 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { 
+  Trophy,
   CheckSquare, 
   BookOpen, 
   Sparkles, 
   Compass,
   Flame,
   Clock,
-  BarChart3,
   Cpu,
   ChevronDown,
   Settings as SettingsIcon,
@@ -106,7 +106,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         { id: 'utils', name: 'Productivity Hub', icon: Wrench },
         { id: 'notes', name: 'Notes & Knowledge', icon: BookOpen },
         { id: 'focus', name: 'Focus Timer', icon: Clock },
-        { id: 'analytics', name: 'Productivity Analytics', icon: BarChart3 },
+        { id: 'analytics', name: 'Life Scoreboard', icon: Trophy },
         { id: 'habits', name: 'Habits & Routines', icon: Flame },
         { id: 'architecture', name: 'System Architecture', icon: Layers }
       ]
@@ -145,8 +145,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
             >
               <SankalpLogo 
                 variant="full" 
-                size={28} 
-                className="group-hover:scale-[1.02] transition-transform" 
+                showTagline={false}
+                size={30} 
+                className="group-hover:scale-105 transition-transform" 
               />
             </button>
 

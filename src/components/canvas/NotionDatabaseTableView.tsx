@@ -1,14 +1,11 @@
 import React, { useState } from 'react';
-import { 
-  ChevronRight, 
+import { Brain, ChevronRight, 
   ChevronDown, 
   Plus, 
   Trash2, 
   PanelRightOpen, 
   Search, 
-  Database,
-  ExternalLink
-} from 'lucide-react';
+  ExternalLink } from 'lucide-react';
 import type { MindMapNodeData } from './HyperMindMapView';
 
 export interface NotionDatabaseTableViewProps {
@@ -281,11 +278,11 @@ export const NotionDatabaseTableView: React.FC<NotionDatabaseTableViewProps> = (
       <div className="p-3 sm:p-4 border-b border-[#E1E8DF] dark:border-[#303B30] flex items-center justify-between gap-3 bg-[#F7F9F6] dark:bg-[#131913] shrink-0">
         <div className="flex items-center gap-2">
           <div className="w-6 h-6 rounded-lg bg-[#2E7D5B]/10 dark:bg-[#72C68B]/10 border border-[#2E7D5B]/20 flex items-center justify-center text-[#2E7D5B] dark:text-[#72C68B]">
-            <Database size={13} />
+            <Brain size={13} className="text-emerald-500" />
           </div>
           <div>
             <h4 className="text-xs font-bold text-[#202820] dark:text-white flex items-center gap-1.5">
-              <span>{rootNode.text} Database</span>
+              <span>{rootNode.text} Second Brain</span>
               <span className="text-[10px] px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono">
                 Sub-items View
               </span>
@@ -299,7 +296,7 @@ export const NotionDatabaseTableView: React.FC<NotionDatabaseTableViewProps> = (
               type="button"
               onClick={onPushAllToDatabase}
               className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#2E7D5B] text-white text-[11px] font-bold hover:bg-[#205C43] transition-colors cursor-pointer shadow-xs"
-              title="Push all items and sub-items to Second Brain / Notion Database"
+              title="Push all items and sub-items to Second Brain"
             >
               <ExternalLink size={11} />
               <span>Sync All</span>

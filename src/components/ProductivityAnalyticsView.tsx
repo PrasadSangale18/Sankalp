@@ -3,7 +3,10 @@ import { useStore } from '../store';
 import { PILLARS, QUADRANTS } from '../theme/tokens';
 import type { QuadrantId } from '../theme/tokens';
 import { 
-  BarChart3, 
+  Trophy,
+  Brain,
+  Dumbbell,
+  Briefcase,
   TrendingUp, 
   Clock, 
   Flame, 
@@ -67,6 +70,37 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
   const pendingTasks = useMemo(() => {
     return allTasks.filter(t => t.status !== 'done' && t.status !== 'dropped');
   }, [allTasks]);
+
+  // 3 Life Domains Telemetry (Whiteboard: 2nd Brain, Fitness, Business)
+  const secondBrainNotes = useMemo(() => {
+    return activeItems.filter(i => i.type === 'note' || i.type === 'knowledge' || i.type === 'idea');
+  }, [activeItems]);
+
+  const fitnessHabits = useMemo(() => {
+    return activeItems.filter(i => i.pillar === 'physical');
+  }, [activeItems]);
+
+  const businessItems = useMemo(() => {
+    return activeItems.filter(i => i.pillar === 'financial');
+  }, [activeItems]);
+
+  // Player RPG Level & XP Engine
+  const totalCompleted = completedTasks.length;
+  const playerLevel = Math.max(1, Math.floor(totalCompleted / 4) + 1);
+  const playerXP = totalCompleted * 100 + secondBrainNotes.length * 50;
+  const xpCurrentLevel = (totalCompleted % 4) * 100;
+  const xpRequiredForNext = 400;
+  const xpProgressPercent = Math.min(100, Math.round((xpCurrentLevel / xpRequiredForNext) * 100));
+
+  const LEVEL_TITLES = [
+    'Initiate of Intention',
+    'Momentum Apprentice',
+    'Focus Practitioner',
+    'Execution Specialist',
+    'Deep Work Sovereign',
+    'Autonomous Life Master'
+  ];
+  const playerTitle = LEVEL_TITLES[Math.min(playerLevel - 1, LEVEL_TITLES.length - 1)];
 
   // Velocity in selected window
   const windowDays = timeWindow === '7d' ? 7 : timeWindow === '30d' ? 30 : 90;
@@ -316,16 +350,20 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#2E7D5B] dark:text-[#72C68B] bg-[#EAF2E8] dark:bg-[#202A21] px-2.5 py-0.5 rounded-full border border-[#DCE5D8] dark:border-[#303B30]">
-              Productivity Intelligence
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#2E7D5B] dark:text-[#72C68B] bg-[#EAF2E8] dark:bg-[#202A21] px-2.5 py-0.5 rounded-full border border-[#DCE5D8] dark:border-[#303B30] flex items-center gap-1.5">
+              <Trophy size={11} className="text-emerald-500" />
+              Dashboard of Life • Execution Game
+            </span>
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold border border-emerald-500/20">
+              Lv. {playerLevel} {playerTitle}
             </span>
           </div>
           <h1 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight mt-1.5 flex items-center gap-2">
-            <BarChart3 className="w-6 h-6 text-[#2E7D5B] dark:text-[#72C68B]" />
-            Productivity Analytics & Telemetry
+            <Trophy className="w-6 h-6 text-[#2E7D5B] dark:text-[#72C68B]" />
+            Dashboard of Life: Action Scoreboard
           </h1>
           <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
-            Real-time execution velocity, 5-Pillar life balance radar, and Eisenhower attention telemetry.
+            First Principles of Action: Minimizing latency from intention to execution across 2nd Brain, Fitness &amp; Business.
           </p>
         </div>
 
@@ -348,6 +386,77 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
               {w === '7d' ? 'Last 7 Days' : w === '30d' ? 'Last 30 Days' : 'All Time'}
             </button>
           ))}
+        </div>
+      </div>
+
+      {/* GAMIFIED LIFE OS LEVEL & XP PROGRESSION HUD */}
+      <div className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div className="flex items-center gap-4">
+          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#2E7D5B] to-[#10B981] text-white flex flex-col items-center justify-center font-mono font-black shadow-lg shadow-[#2E7D5B]/20 shrink-0">
+            <span className="text-[10px] uppercase tracking-wider opacity-80 leading-none">LEVEL</span>
+            <span className="text-xl leading-none mt-1">{playerLevel}</span>
+          </div>
+          <div>
+            <div className="flex items-center gap-2">
+              <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                {playerTitle}
+              </h2>
+              <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 font-mono font-bold border border-amber-500/20">
+                {playerXP} Total XP
+              </span>
+            </div>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              Every micro-step, focus sprint, and completed high-leverage task levels up your real-world capability.
+            </p>
+            {/* XP Progress Bar */}
+            <div className="mt-2.5 flex items-center gap-3">
+              <div className="w-48 sm:w-64 h-2.5 rounded-full bg-slate-100 dark:bg-white/10 overflow-hidden">
+                <div 
+                  className="h-full rounded-full bg-gradient-to-r from-[#2E7D5B] to-[#10B981] transition-all duration-500"
+                  style={{ width: `${xpProgressPercent}%` }}
+                />
+              </div>
+              <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 font-semibold">
+                {xpCurrentLevel} / {xpRequiredForNext} XP to Level {playerLevel + 1}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* 3 Life Domains Mini-Scorecard (2nd Brain, Fitness, Business) */}
+        <div className="flex items-center gap-3 shrink-0 flex-wrap sm:flex-nowrap">
+          {/* Domain 1: 2nd Brain */}
+          <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#131913] border border-[#E1E8DF] dark:border-[#303B30] flex items-center gap-2.5 min-w-[125px]">
+            <div className="w-8 h-8 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+              <Brain size={16} />
+            </div>
+            <div>
+              <div className="text-[10px] uppercase font-bold text-slate-400 font-mono">2nd Brain</div>
+              <div className="text-sm font-black text-slate-900 dark:text-white font-mono">{secondBrainNotes.length} Notes</div>
+            </div>
+          </div>
+
+          {/* Domain 2: Fitness */}
+          <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#131913] border border-[#E1E8DF] dark:border-[#303B30] flex items-center gap-2.5 min-w-[125px]">
+            <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+              <Dumbbell size={16} />
+            </div>
+            <div>
+              <div className="text-[10px] uppercase font-bold text-slate-400 font-mono">Fitness</div>
+              <div className="text-sm font-black text-slate-900 dark:text-white font-mono">{fitnessHabits.length} Habits</div>
+            </div>
+          </div>
+
+          {/* Domain 3: Business */}
+          <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#131913] border border-[#E1E8DF] dark:border-[#303B30] flex items-center gap-2.5 min-w-[125px]">
+            <div className="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+              <Briefcase size={16} />
+            </div>
+            <div>
+              <div className="text-[10px] uppercase font-bold text-slate-400 font-mono">Business</div>
+              <div className="text-sm font-black text-slate-900 dark:text-white font-mono">{businessItems.length} Moves</div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -374,14 +483,26 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
 
         <div className="flex items-center gap-2 shrink-0">
           {pendingTasks.length > 0 && (
-            <button
-              type="button"
-              onClick={() => onNavigate?.('focus')}
-              className="px-4 py-2 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] text-white font-bold text-xs flex items-center gap-1.5 shadow-md shadow-[#2E7D5B]/25 hover:scale-105 active:scale-95 transition-all cursor-pointer"
-            >
-              <Zap size={13} className="fill-current" />
-              <span>Launch Focus Sprint</span>
-            </button>
+            <>
+              <button
+                type="button"
+                onClick={() => onNavigate?.('focus')}
+                className="px-3.5 py-2 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] text-white font-bold text-xs flex items-center gap-1.5 shadow-md shadow-[#2E7D5B]/25 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                title="Launch a 25-minute Pomodoro focus sprint"
+              >
+                <Zap size={13} className="fill-current" />
+                <span>Launch Sprint (25 min)</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate?.('tasks')}
+                className="px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer"
+                title="Open Eisenhower Matrix Cockpit"
+              >
+                <Clock size={13} />
+                <span>Execute Matrix</span>
+              </button>
+            </>
           )}
 
           {neglectedPillar && (

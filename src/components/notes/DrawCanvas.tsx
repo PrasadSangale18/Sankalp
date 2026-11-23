@@ -258,13 +258,12 @@ export const DrawCanvas: React.FC<DrawCanvasProps> = ({
         boxShadow: 'var(--shadow-lg)'
       }}
     >
-      {/* Engineering Dot-Grid Canvas Background (media_1791719356647.png) */}
+      {/* Clean Solid Canvas Background */}
       <div 
         style={{
           position: 'absolute',
           inset: 0,
-          backgroundImage: 'radial-gradient(#cbd5e1 1.2px, transparent 1.2px)',
-          backgroundSize: '22px 22px',
+          backgroundColor: '#f8fafc',
           pointerEvents: 'none'
         }}
       />

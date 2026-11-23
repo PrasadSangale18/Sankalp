@@ -71,6 +71,8 @@ export interface UtilityMeta {
   name: string;
   category: UtilityCategory;
   description: string;
+  useCase?: string;
+  problemTag?: 'procrastination' | 'prioritize' | 'time' | 'brainfog' | 'habits' | 'general';
   icon: React.ComponentType<{ size?: number; className?: string }>;
   component: React.ComponentType;
   keywords: string[];
@@ -83,6 +85,8 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     name: 'TODO List',
     category: 'Tasks & Planning',
     description: 'A persistent browser task manager with ABCDE consequence ranking, Ivy Lee Top 6 sequencing, and dependency-driven blocker unblocking.',
+    useCase: "When overwhelmed by a chaotic day and you need strict 1-3-5 sequencing, ABCDE consequences, and blocker clarity.",
+    problemTag: 'prioritize',
     icon: ListTodo,
     component: TodoListUtil,
     keywords: ['todo', 'checklist', 'tasks', 'priorities', 'reorder', 'complete', '1-3-5', 'ivy lee', 'abcde', 'blockers', 'dependencies']
@@ -92,6 +96,8 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     name: 'Action Priority Matrix',
     category: 'Tasks & Planning',
     description: 'Plot tasks on Impact vs. Effort to instantly reveal Quick Wins, schedule Major Projects, batch Fill-Ins, and eliminate Time Wasters.',
+    useCase: "When you have 10+ competing initiatives and need to immediately isolate low-hanging Quick Wins from time sinks.",
+    problemTag: 'prioritize',
     icon: Grid,
     component: ImpactEffortUtil,
     keywords: ['impact', 'effort', 'action priority', 'matrix', 'quick wins', 'major projects', 'fill ins', 'time wasters', 'proofhub', 'roi', 'leverage']
@@ -101,6 +107,8 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     name: 'RICE Prioritizer',
     category: 'Tasks & Planning',
     description: 'Mathematically score and rank competing tasks by Reach, Impact, Confidence, and Effort to eliminate urgency bias.',
+    useCase: "When deciding objectively which major project or product feature to build next without emotional or recency bias.",
+    problemTag: 'prioritize',
     icon: Calculator,
     component: RiceScorerUtil,
     keywords: ['rice', 'score', 'prioritize', 'reach', 'impact', 'confidence', 'effort', 'roi', 'leaderboard', 'franchesca tan']
@@ -110,6 +118,8 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     name: 'Daily Planner',
     category: 'Tasks & Planning',
     description: 'Hourly time-block agenda (6:00 AM – 10:00 PM) with current-hour highlighting, date navigation, and offline saving.',
+    useCase: "When your day keeps slipping away to distractions and you need hourly time-block boundaries (6 AM – 10 PM).",
+    problemTag: 'time',
     icon: Calendar,
     component: DailyPlannerUtil,
     keywords: ['hourly', 'time blocking', 'agenda', 'slots', 'schedule', 'routine', 'timeboxing']
@@ -119,6 +129,8 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     name: 'Kanban Board',
     category: 'Tasks & Planning',
     description: 'Visual workflow management with MoSCoW priority labels, drag-and-drop cards across To Do, In Progress, and Done columns.',
+    useCase: "When managing a multi-stage project workflow with WIP limits across Backlog, In Progress, and Done.",
+    problemTag: 'time',
     icon: FolderKanban,
     component: KanbanBoardUtil,
     keywords: ['kanban', 'columns', 'cards', 'workflow', 'pipeline', 'scrum', 'wip', 'moscow']
@@ -128,6 +140,8 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     name: 'Eisenhower Matrix',
     category: 'Tasks & Planning',
     description: 'Prioritize tasks across urgency vs. importance with Q1 capacity caps (5–7), raw brain-dump triage, Pareto 80/20 flags, and separate Work vs. Personal matrices.',
+    useCase: "When everything feels urgent and you need to separate real importance from noise with strict Q1 caps.",
+    problemTag: 'prioritize',
     icon: Grid,
     component: EisenhowerUtil,
     keywords: ['eisenhower', 'urgent', 'important', 'quadrants', 'priority', 'decision', 'covey', 'brain dump', 'pareto', 'proofhub']
@@ -137,6 +151,8 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     name: 'Deadline & Buffer Planner',
     category: 'Tasks & Planning',
     description: 'Work backward from deadlines with mandatory 20–30% safety buffers to defeat Parkinson’s Law and lock in your Daily Top 3 Priorities.',
+    useCase: "When Parkinson's Law is inflating your timelines and you need mandatory 20–30% safety buffers.",
+    problemTag: 'time',
     icon: Calendar,
     component: DeadlineBufferPlannerUtil,
     keywords: ['deadline', 'buffer', 'backward planning', 'top 3', 'parkinson', 'abdul majid', 'critical path', 'contingency']
@@ -148,6 +164,8 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     name: 'Goal Tracker',
     category: 'Goals & Habits',
     description: 'Track long-term goals with target dates, concrete milestones, automatic progress bars, and drag reordering.',
+    useCase: "When converting high-level life aspirations into measurable quarterly OKR milestones.",
+    problemTag: 'habits',
     icon: Target,
     component: GoalTrackerUtil,
     keywords: ['goals', 'milestones', 'progress', 'okrs', 'horizons', 'objectives', 'rpm', 'pickle jar']
@@ -157,6 +175,8 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     name: 'Habit Tracker',
     category: 'Goals & Habits',
     description: 'Track daily habits with weekly and monthly visual grids, streak calculation, and consistency metrics.',
+    useCase: "When wiring sustainable automatic habits using Elastic Tiers (Mini/Plus/Elite) and never taking 2 days off.",
+    problemTag: 'habits',
     icon: Flame,
     component: HabitTrackerUtil,
     keywords: ['habits', 'streaks', 'grid', 'consistency', 'routines', 'momentum', 'stacking']
@@ -168,6 +188,8 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     name: 'Pomodoro Timer',
     category: 'Focus & Time',
     description: 'Timed focus and break intervals with cycle tracking, session logs, and daily productivity statistics.',
+    useCase: "When procrastinating on starting tough work; breaks resistance into a 25-minute sprint with 5-minute screen-free rests.",
+    problemTag: 'procrastination',
     icon: Timer,
     component: PomodoroUtil,
     keywords: ['pomodoro', '25/5', 'intervals', 'cycles', 'deep work', 'chime']
@@ -177,6 +199,8 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     name: 'Focus Mode Timer',
     category: 'Focus & Time',
     description: 'Distraction-free custom focus sessions (15–120 min), task labeling, audio chimes, and streak tracking.',
+    useCase: "When doing 90-minute ultradian deep work blocks or scheduling screen-free digital detox resets.",
+    problemTag: 'procrastination',
     icon: Clock,
     component: FocusTimerUtil,
     keywords: ['timer', 'focus', 'break', 'ambient', 'sessions', 'deep work', '52/17', 'eat the frog']
@@ -186,6 +210,8 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     name: 'Time Tracker',
     category: 'Focus & Time',
     description: 'Start/stop project stopwatch with live elapsed time, daily logs, project share breakdown bars, and CSV export.',
+    useCase: "When doing a reality audit to discover where your daily 8 hours are actually leaking away.",
+    problemTag: 'time',
     icon: Clock,
     component: TimeTrackerUtil,
     keywords: ['stopwatch', 'projects', 'logs', 'csv export', 'billable', 'timesheet', 'flowtime', 'pareto']
@@ -197,6 +223,8 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     name: 'Daily Journal',
     category: 'Notes & Journal',
     description: 'Dated journal entries with live Markdown preview, quick date picker, full-text search, and JSON export/import.',
+    useCase: "When suffering from mental fatigue, evening brain fog, or conducting morning gratitude alignment.",
+    problemTag: 'brainfog',
     icon: FileText,
     component: DailyJournalUtil,
     keywords: ['journal', 'markdown', 'search', 'backup', 'reflections', 'diary', 'double-loop']
@@ -206,6 +234,8 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     name: 'Sticky Notes',
     category: 'Notes & Journal',
     description: 'Freeform canvas with draggable, resizable colored sticky notes, 6 color themes, and browser persistence.',
+    useCase: "When brainstorming or capturing fleeting thoughts during calls without rigid database friction.",
+    problemTag: 'brainfog',
     icon: StickyNote,
     component: StickyNotesUtil,
     keywords: ['postit', 'board', 'cards', 'colored', 'freeform', 'canvas', 'ohio', '2-minute']
@@ -215,6 +245,8 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     name: 'Note-Taking Template',
     category: 'Notes & Journal',
     description: 'Take structured notes using the Cornell, Outline, Mind Map, or Charting methods with Markdown preview.',
+    useCase: "When structuring meeting briefs, book summaries, or technical specs with clean standardized templates.",
+    problemTag: 'brainfog',
     icon: BookOpen,
     component: NoteTakingTemplateUtil,
     keywords: ['notes', 'cornell', 'outline', 'mind map', 'charting', 'class', 'markdown']
@@ -226,6 +258,8 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     name: 'Infinite Whiteboard',
     category: 'More Tools',
     description: 'Endless hand-drawn sketch canvas with rectangles, ellipses, arrows, text, zoom/pan, and PNG/SVG export.',
+    useCase: "When mapping complex visual architectures, user flows, and spatial ideas freehand.",
+    problemTag: 'brainfog',
     icon: Sparkles,
     component: InfiniteWhiteboardUtil,
     keywords: ['whiteboard', 'sketch', 'diagrams', 'shapes', 'arrows', 'excalidraw', 'mindmap']
@@ -235,6 +269,8 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     name: 'Signature Pad',
     category: 'More Tools',
     description: 'Draw handwritten signatures with natural-feeling ink smoothing, transparent checkerboard, edge trimming, and PNG export.',
+    useCase: "When signing agreements or drawing quick vector signatures directly in the browser with zero external apps.",
+    problemTag: 'general',
     icon: PenTool,
     component: SignaturePadUtil,
     keywords: ['signature', 'drawing', 'canvas', 'png', 'contracts', 'transparent']
@@ -244,6 +280,8 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     name: 'CogniGuide AI Studio',
     category: 'More Tools',
     description: 'Turn notes, documents, and syllabus into interactive mind maps, active recall flashcards, and practice quizzes with spaced repetition.',
+    useCase: "When turning raw thoughts or domain concepts into step-by-step interactive learning guides.",
+    problemTag: 'brainfog',
     icon: Sparkles,
     component: CogniGuideUtil,
     keywords: ['cogniguide', 'mindmap', 'flashcards', 'quiz', 'active recall', 'spaced repetition', 'anki', 'study', 'concept map', 'ai']
@@ -636,7 +674,7 @@ export const ProductivityUtilsView: React.FC<{
             PRODUCTIVITY HUB (CATALOG & DISCOVERY VIEW)
            ========================================================================= */
         <div className="space-y-6">
-          {/* SANKALP PRODUCTIVITY HUB HERO BANNER */}
+          {/* Sankalp Productivity Hub HERO BANNER */}
           <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#FFFFFF] via-[#F8FAF7] to-[#EAF2E8] dark:from-[#181F19] dark:via-[#151D16] dark:to-[#121813] border border-[#E1E8DF] dark:border-[#303B30] shadow-[0_4px_24px_rgba(46,125,91,0.06)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.35)] flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
             {/* Subtle Ambient Recessed Light Aura */}
             <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-[#2E7D5B]/15 via-[#4CAF50]/5 to-transparent rounded-full blur-3xl pointer-events-none -mr-16 -mt-16" />
@@ -1066,9 +1104,19 @@ export const ProductivityUtilsView: React.FC<{
                         <h3 className="text-sm font-bold text-[#202820] dark:text-white group-hover:text-[#2E7D5B] dark:group-hover:text-[#72C68B] transition-colors">
                           {util.name}
                         </h3>
-                        <p className="text-xs text-[#667166] dark:text-slate-400 line-clamp-3 mt-1.5 leading-relaxed font-medium">
+                        <p className="text-xs text-[#667166] dark:text-slate-400 line-clamp-2 mt-1.5 leading-relaxed font-medium">
                           {util.description}
                         </p>
+
+                        {/* Explicit When to Use Badge */}
+                        {util.useCase && (
+                          <div className="mt-3 p-2 rounded-xl bg-emerald-500/5 dark:bg-emerald-500/10 border border-emerald-500/20 text-[11px] text-emerald-800 dark:text-emerald-300 flex items-start gap-1.5">
+                            <Target size={12} className="text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                            <span className="leading-snug">
+                              <strong className="font-bold text-emerald-700 dark:text-emerald-400">When to use:</strong> {util.useCase}
+                            </span>
+                          </div>
+                        )}
                       </div>
 
                       {/* Card Bottom: Status & Launch Action */}

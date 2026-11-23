@@ -100,13 +100,13 @@ export const TopBar: React.FC<TopBarProps> = ({
         <button
           type="button"
           onClick={onLogoClick}
-          className="group flex items-center gap-2.5 sm:gap-3 px-3 py-1.5 rounded-2xl select-none transition-all duration-300 ease-out whitespace-nowrap cursor-pointer bg-transparent border-0 focus:outline-none"
+          className="group flex items-center gap-2.5 sm:gap-3.5 px-3 py-1 rounded-2xl select-none transition-all duration-300 ease-out whitespace-nowrap cursor-pointer bg-transparent border-none outline-none focus:outline-none hover:scale-105"
           title="Sankalp — Return to Life Dashboard"
         >
-          <div className="transition-all duration-300 ease-out group-hover:scale-125 group-hover:rotate-6 drop-shadow-sm group-hover:drop-shadow-[0_0_16px_rgba(16,185,129,0.7)] shrink-0">
-            <SankalpLogo variant="icon" size={32} />
+          <div className="transition-all duration-300 ease-out group-hover:scale-125 group-hover:rotate-6 drop-shadow-sm group-hover:drop-shadow-[0_0_20px_rgba(16,185,129,0.9)] shrink-0">
+            <SankalpLogo variant="icon" size={36} />
           </div>
-          <span className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-slate-900 dark:text-white transition-all duration-300 ease-out group-hover:text-emerald-500 dark:group-hover:text-emerald-400 group-hover:scale-110 group-hover:tracking-normal inline-block">
+          <span className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-slate-900 dark:text-white transition-all duration-300 ease-out group-hover:text-emerald-500 dark:group-hover:text-emerald-400 group-hover:scale-115 group-hover:tracking-normal group-hover:drop-shadow-[0_2px_14px_rgba(16,185,129,0.5)] inline-block">
             Sankalp
           </span>
         </button>
