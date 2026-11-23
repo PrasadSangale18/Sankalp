@@ -1,10 +1,11 @@
 import React from 'react';
 import { FiveMinuteBreakersTab } from '../../canvas/FiveMinuteBreakersTab';
 import { useStore } from '../../../store';
-import { showToast } from '../../common/Toast';
+import { useToast } from '../../common/toastContext';
 
 export const ProcrastinationBreakerUtil: React.FC = () => {
   const { addItem } = useStore();
+  const { addToast } = useToast();
 
   const handleAddTask = async (title: string) => {
     try {
@@ -16,7 +17,7 @@ export const ProcrastinationBreakerUtil: React.FC = () => {
         status: 'todo',
         microStarter: title
       });
-      showToast(`Added to Q1 Urgent Do: "${title}" ✅`);
+      addToast('Task Created', `Added to Q1 Urgent Do: "${title}"`, 'success');
     } catch (e) {
       console.error(e);
     }
