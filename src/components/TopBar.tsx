@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { SidebarToggleButton } from './SidebarToggleButton';
 import { Button } from './ui/button';
+import { SankalpLogo } from './LifeOSLogo';
 
 interface TopBarProps {
   currentView: 'matrix' | 'list' | 'projects' | 'inbox';
@@ -67,7 +68,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   isDesktopOpen,
   isPinned,
   isMobile: _isMobile,
-  onLogoClick: _onLogoClick,
+  onLogoClick,
   user,
   onSignOut,
   onOpenSettings,
@@ -182,26 +183,19 @@ export const TopBar: React.FC<TopBarProps> = ({
         )}
       </div>
 
-      {/* Center: Command Search Bar (Linear / Raycast Standard - Eliminates centered kid logo) */}
-      <div className="hidden md:flex items-center justify-center flex-1 max-w-sm mx-4 pointer-events-auto z-20">
-        {onSearchClick && (
-          <button
-            type="button"
-            onClick={onSearchClick}
-            className="w-full flex items-center justify-between px-3.5 py-1.5 rounded-xl bg-slate-100/80 dark:bg-white/[0.04] hover:bg-slate-200/70 dark:hover:bg-white/[0.08] border border-slate-200/70 dark:border-white/[0.08] hover:border-slate-300 dark:hover:border-white/[0.15] text-xs text-slate-500 dark:text-slate-400 transition-all cursor-pointer shadow-2xs group"
-            title="Search tasks, notes, habits, or commands (⌘K)"
-          >
-            <div className="flex items-center gap-2 min-w-0">
-              <Search className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300 transition-colors shrink-0" />
-              <span className="font-normal text-slate-500 dark:text-slate-400 group-hover:text-slate-800 dark:group-hover:text-slate-200 transition-colors truncate">
-                Search or jump to...
-              </span>
-            </div>
-            <kbd className="hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-mono font-medium text-slate-400 dark:text-slate-500 bg-white dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.08] rounded shadow-2xs shrink-0">
-              <span className="text-[11px]">⌘</span>K
-            </kbd>
-          </button>
-        )}
+      {/* Center: Brand Name "Sankalp" */}
+      <div className="flex items-center justify-center flex-1 pointer-events-auto z-20">
+        <button
+          type="button"
+          onClick={onLogoClick}
+          className="group flex items-center gap-2 px-3 py-1 rounded-xl select-none transition-all duration-200 cursor-pointer hover:bg-slate-100 dark:hover:bg-white/[0.06]"
+          title="Sankalp — Return to Dashboard"
+        >
+          <SankalpLogo variant="icon" size={22} className="group-hover:scale-105 transition-transform" />
+          <span className="text-base sm:text-lg font-black tracking-tight text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors font-sans">
+            Sankalp
+          </span>
+        </button>
       </div>
 
       {/* Right Controls: Search (Mobile), Quick Capture, Theme Toggle, Executive Profile */}
@@ -210,10 +204,10 @@ export const TopBar: React.FC<TopBarProps> = ({
           <button
             type="button"
             onClick={onSearchClick}
-            className="md:hidden p-2 rounded-xl text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] border border-transparent hover:border-slate-200 dark:hover:border-white/[0.1] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0"
-            title="Search (⌘ K)"
+            className="p-2 rounded-xl text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] border border-transparent hover:border-slate-200 dark:hover:border-white/[0.1] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0"
+            title="Search tasks, notes, commands (⌘K)"
           >
-            <Search className="w-5 h-5" strokeWidth={2} />
+            <Search className="w-5 h-5 text-slate-600 dark:text-slate-300" strokeWidth={2} />
           </button>
         )}
 
