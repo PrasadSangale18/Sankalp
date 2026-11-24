@@ -3,10 +3,16 @@ import { useStore } from '../store';
 import { db } from '../db';
 import { supabase, hasSupabase } from '../utils/supabaseClient';
 import { syncState, subscribeSync, triggerSync, type SyncStatus, resolveConflict } from '../utils/syncEngine';
-import { Settings, Cloud, Database, History, AlertTriangle, Download, Upload, RotateCw, Wifi, WifiOff, Sparkles, ShieldCheck, Lock, CheckCircle2, ExternalLink, User as UserIcon, Check } from 'lucide-react';
+import { Settings, Cloud, Database, History, AlertTriangle, Download, Upload, RotateCw, Wifi, WifiOff, Sparkles, ShieldCheck, Lock, CheckCircle2, ExternalLink, User as UserIcon, Check, Palette } from 'lucide-react';
 import { SocialGridWidget } from './common/SocialGridWidget';
+import { THEME_MODES, type ThemeMode } from '../types/theme';
 
-export const SettingsView = () => {
+interface SettingsViewProps {
+  themeMode?: ThemeMode;
+  onSetThemeMode?: (mode: ThemeMode) => void;
+}
+
+export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = {}) => {
   const exportData = useStore(s => s.exportData);
   const importData = useStore(s => s.importData);
   const undoImport = useStore(s => s.undoImport);
@@ -15,6 +21,42 @@ export const SettingsView = () => {
   const user = useStore(s => s.user);
   const setUser = useStore(s => s.setUser);
   const items = useStore(s => s.items);
+
+  const [activeTheme, setActiveTheme] = useState<ThemeMode>(() => {
+    if (themeMode) return themeMode;
+    if (typeof window !== 'undefined') {
+      const stored = sessionStorage.getItem('lifeos_user_theme') || localStorage.getItem('lifeos_theme_mode');
+      if (stored === 'light' || stored === 'full-dark' || stored === 'green-dark') return stored as ThemeMode;
+    }
+    return 'green-dark';
+  });
+
+  useEffect(() => {
+    if (themeMode) setActiveTheme(themeMode);
+  }, [themeMode]);
+
+  const handleSelectTheme = (mode: ThemeMode) => {
+    setActiveTheme(mode);
+    if (onSetThemeMode) {
+      onSetThemeMode(mode);
+    } else {
+      document.documentElement.setAttribute('data-theme', mode);
+      if (mode === 'green-dark') {
+        document.documentElement.classList.add('dark', 'theme-green-dark');
+        document.documentElement.classList.remove('light', 'theme-full-dark');
+      } else if (mode === 'full-dark') {
+        document.documentElement.classList.add('dark', 'theme-full-dark');
+        document.documentElement.classList.remove('light', 'theme-green-dark');
+      } else {
+        document.documentElement.classList.remove('dark', 'theme-green-dark', 'theme-full-dark');
+        document.documentElement.classList.add('light');
+      }
+      try {
+        localStorage.setItem('lifeos_theme_mode', mode);
+        sessionStorage.setItem('lifeos_user_theme', mode);
+      } catch {}
+    }
+  };
 
   const [userName, setUserName] = useState(user?.name || 'Prasad Sangale');
   const [userRole, setUserRole] = useState(user?.role || 'Engineering Founder • Sovereign Life OS');
@@ -319,6 +361,97 @@ export const SettingsView = () => {
             </div>
           </div>
         </form>
+      </div>
+
+      {/* Visual Theme & Appearance Section */}
+      <div className="glass-panel" style={{ padding: "20px 24px", display: "flex", flexDirection: "column", gap: 16 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <Palette size={16} color="var(--accent-primary)" />
+            <span className="card-title" style={{ fontSize: 15 }}>Appearance & Visual Theme</span>
+          </div>
+
+          <span 
+            className="ui-pill" 
+            style={{ 
+              color: 'var(--accent-primary)',
+              borderColor: 'var(--border-default)',
+              fontSize: 11,
+              fontWeight: 600,
+              textTransform: 'uppercase',
+              letterSpacing: '0.04em'
+            }}
+          >
+            {activeTheme === 'green-dark' ? '🌲 Green Dark Active' : activeTheme === 'full-dark' ? '🖤 Full Dark OLED Active' : '☀️ Full Light Active'}
+          </span>
+        </div>
+
+        <p style={{ fontSize: 12.5, color: "var(--text-secondary)", margin: 0, lineHeight: 1.45 }}>
+          Personalize your Life OS command center. Choose between authentic Sankalp Zen forest slate, pitch-black 0-IRE OLED dark mode, or crisp porcelain daylight.
+        </p>
+
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 12 }}>
+          {THEME_MODES.map((t) => {
+            const isSelected = activeTheme === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => handleSelectTheme(t.id)}
+                className="cursor-pointer"
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "flex-start",
+                  padding: "14px 16px",
+                  borderRadius: 14,
+                  background: isSelected 
+                    ? (t.id === 'green-dark' ? 'rgba(46, 125, 91, 0.12)' : t.id === 'full-dark' ? 'rgba(255, 255, 255, 0.08)' : 'rgba(79, 70, 229, 0.08)')
+                    : 'var(--bg-surface-elevated)',
+                  border: isSelected ? `2px solid ${t.accentColor}` : '1px solid var(--border-subtle)',
+                  textAlign: "left",
+                  transition: "all 0.18s ease",
+                  position: "relative",
+                  boxShadow: isSelected ? `0 4px 16px ${t.accentColor}25` : 'none'
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", marginBottom: 10 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    <span style={{ fontSize: 18 }}>{t.icon}</span>
+                    <span style={{ fontSize: 13.5, fontWeight: 700, color: "var(--text-primary)" }}>{t.shortName}</span>
+                  </div>
+                  {isSelected && (
+                    <span 
+                      style={{ 
+                        width: 18, 
+                        height: 18, 
+                        borderRadius: "50%", 
+                        background: t.accentColor, 
+                        color: "#fff", 
+                        display: "flex", 
+                        alignItems: "center", 
+                        justifyContent: "center" 
+                      }}
+                    >
+                      <Check size={11} strokeWidth={3} />
+                    </span>
+                  )}
+                </div>
+
+                {/* Mini Swatch Bar */}
+                <div style={{ display: "flex", alignItems: "center", gap: 4, width: "100%", marginBottom: 10 }}>
+                  <div style={{ flex: 2, height: 14, borderRadius: 4, background: t.canvasBg, border: "1px solid rgba(255,255,255,0.1)" }} title="Canvas background" />
+                  <div style={{ flex: 2, height: 14, borderRadius: 4, background: t.cardBg, border: "1px solid rgba(255,255,255,0.1)" }} title="Card surface" />
+                  <div style={{ flex: 1, height: 14, borderRadius: 4, background: t.accentColor }} title="Accent color" />
+                </div>
+
+                <span style={{ fontSize: 11.5, color: "var(--text-secondary)", lineHeight: 1.4 }}>
+                  {t.description}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Cloud Sync Section */}

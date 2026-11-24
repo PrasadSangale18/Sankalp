@@ -812,7 +812,7 @@ export default function App() {
           )}
           {activeSection === "settings" && (
             <Suspense fallback={<SankalpLoadingFallback message="Loading Settings & Sync..." />}>
-              <SettingsView />
+              <SettingsView themeMode={theme} onSetThemeMode={setTheme} />
             </Suspense>
           )}
           {activeSection === "review" && (

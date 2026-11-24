@@ -78,7 +78,7 @@ describe('Productivity Prompts Data Catalog (236 Prompts)', () => {
     expect(masterTemplate?.category).toBe('prioritization');
 
     const advPrioritization = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 156);
-    expect(advPrioritization?.title).toBe('Advanced Task Prioritization Techniques (2026)');
+    expect(advPrioritization?.title).toBe('Advanced Task Prioritization Techniques');
   });
 
   it('contains the 10 GreatPrompts Time Management prompts (IDs 157-166)', () => {
@@ -104,9 +104,9 @@ describe('Productivity Prompts Data Catalog (236 Prompts)', () => {
     expect(abTesting?.category).toBe('time_management');
     expect(abTesting?.level).toBe('Advanced');
 
-    // 166: Advanced 2026 Techniques
+    // 166: Advanced Techniques
     const advTechniques = PRODUCTIVITY_PROMPTS_DATA.find(p => p.id === 166);
-    expect(advTechniques?.title).toBe('Advanced Time Management Techniques (2026)');
+    expect(advTechniques?.title).toBe('Advanced Time Management Techniques');
     expect(advTechniques?.category).toBe('time_management');
     expect(advTechniques?.level).toBe('Advanced');
     expect(advTechniques?.compatibleModels).toContain('GPT-4');
