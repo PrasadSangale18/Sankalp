@@ -2,7 +2,7 @@ import { useState, useMemo } from 'react';
 import { useStore } from '../store';
 import { PILLARS, QUADRANTS } from '../theme/tokens';
 import type { PillarId } from '../theme/tokens';
-import { Check, Edit3, Trash2, ArrowUpCircle, Search, Clock, Calendar, Hash, Inbox, AlertCircle, X } from 'lucide-react';
+import { Check, Edit3, Trash2, ArrowUpCircle, Search, Clock, Calendar, Hash, Inbox, AlertCircle, X, CheckSquare } from 'lucide-react';
 import type { Item, QuadrantId, ItemType } from '../types';
 
 import { filterAndSortTasks } from '../utils/filterSort';
@@ -221,8 +221,14 @@ export const ListView = ({ onEditTask }: { onEditTask: (item: Item) => void }) =
         })}
 
         {displayTasks.length === 0 && (
-          <div className="glass-panel" style={{ color: "var(--text-tertiary)", textAlign: "center", padding: "48px 24px", fontSize: 13 }}>
-            No tasks match the active filters or search query.
+          <div className="p-12 text-center rounded-2xl bg-white/50 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.06] flex flex-col items-center justify-center gap-2">
+            <div className="w-10 h-10 rounded-2xl bg-slate-100 dark:bg-white/[0.04] text-slate-400 dark:text-slate-500 flex items-center justify-center mb-1">
+              <CheckSquare size={20} />
+            </div>
+            <h4 className="text-sm font-bold text-slate-900 dark:text-white">No tasks match criteria</h4>
+            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm">
+              Adjust your search keywords, pillar filters, or status toggles to surface your tasks.
+            </p>
           </div>
         )}
       </div>
@@ -339,12 +345,14 @@ export const InboxView = ({ onEditTask }: { onEditTask: (item: Item) => void }) 
         ))}
 
         {inboxItems.length === 0 && (
-          <div className="glass-panel" style={{ color: "var(--text-tertiary)", textAlign: "center", padding: "48px 24px", fontSize: 13 }}>
-            <div style={{ width: 36, height: 36, borderRadius: "50%", background: "rgba(16,185,129,0.1)", color: "#10b981", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 12px" }}>
-              <Check size={18} strokeWidth={2.5} />
+          <div className="p-12 text-center rounded-2xl bg-white/50 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.06] flex flex-col items-center justify-center gap-2">
+            <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center mb-1">
+              <Check size={20} strokeWidth={2.5} />
             </div>
-            <div style={{ color: "var(--text-primary)", fontWeight: 550, marginBottom: 4 }}>Inbox Zero</div>
-            <div>All captured thoughts are organized into pillars. Press <kbd>C</kbd> to quick-capture anytime.</div>
+            <h4 className="text-sm font-bold text-slate-900 dark:text-white">Inbox Zero Achieved</h4>
+            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm">
+              All captured thoughts have been routed to specific life pillars and execution quadrants. Press <kbd className="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-white/10 text-[10px] font-mono">Q</kbd> to quick-capture anytime.
+            </p>
           </div>
         )}
       </div>
@@ -442,8 +450,14 @@ export const TrashView = () => {
           </div>
         ))}
         {tab === 'trash' && trashed.length === 0 && (
-          <div className="glass-panel" style={{ color: "var(--text-tertiary)", textAlign: "center", padding: "48px 24px", fontSize: 13 }}>
-            Trash is empty.
+          <div className="p-12 text-center rounded-2xl bg-white/50 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.06] flex flex-col items-center justify-center gap-2">
+            <div className="w-10 h-10 rounded-2xl bg-slate-100 dark:bg-white/[0.04] text-slate-400 dark:text-slate-500 flex items-center justify-center mb-1">
+              <Trash2 size={20} />
+            </div>
+            <h4 className="text-sm font-bold text-slate-900 dark:text-white">Trash is pristine</h4>
+            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm">
+              Zero discarded tasks or drafts. Discarded items stay here safely until permanently purged.
+            </p>
           </div>
         )}
 
@@ -474,8 +488,14 @@ export const TrashView = () => {
           </div>
         ))}
         {tab === 'archive' && archived.length === 0 && (
-          <div className="glass-panel" style={{ color: "var(--text-tertiary)", textAlign: "center", padding: "48px 24px", fontSize: 13 }}>
-            Archive is empty.
+          <div className="p-12 text-center rounded-2xl bg-white/50 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.06] flex flex-col items-center justify-center gap-2">
+            <div className="w-10 h-10 rounded-2xl bg-slate-100 dark:bg-white/[0.04] text-slate-400 dark:text-slate-500 flex items-center justify-center mb-1">
+              <ArrowUpCircle size={20} />
+            </div>
+            <h4 className="text-sm font-bold text-slate-900 dark:text-white">Archive is empty</h4>
+            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm">
+              Tasks preserved for historical record without active priority will appear here.
+            </p>
           </div>
         )}
       </div>

@@ -2299,14 +2299,14 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
   // 2. TREE LAYOUT ALGORITHM
   const layout = useMemo<{ root: LayoutNode; allNodes: LayoutNode[] }>(() => {
     const palette = COLOR_PALETTES[colorTheme];
-    const LEVEL_GAP = 155;
+    const LEVEL_GAP = 100;
     const NODE_GAP_Y = 34;
 
     // Helper to estimate text width generously so node labels never truncate prematurely
     const estimateWidth = (text: string, depth: number) => {
-      if (depth === 0) return Math.max(180, text.length * 11 + 54);
-      if (depth === 1) return Math.max(140, text.length * 9.5 + 48);
-      return Math.max(110, text.length * 8.5 + 40);
+      if (depth === 0) return Math.max(220, text.length * 13 + 84);
+      if (depth === 1) return Math.max(170, text.length * 11 + 72);
+      return Math.max(140, text.length * 9.5 + 64);
     };
 
     const estimateHeight = (depth: number) => {
@@ -3480,12 +3480,12 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                           autoFocus
                         />
                       ) : (
-                        <div className="flex items-center gap-2 truncate flex-1 tracking-tight">
+                        <div className="flex items-center gap-2 min-w-0 flex-1 tracking-tight">
                           <span 
                             className="w-2 h-2 rounded-full shrink-0 transition-transform group-hover/node:scale-125" 
                             style={{ backgroundColor: isRoot ? '#FFFFFF' : node.branchColor }} 
                           />
-                          <span className="truncate">{node.text}</span>
+                          <span className="whitespace-nowrap font-bold text-xs select-none">{node.text}</span>
                           {node.notes && (
                             <button
                               type="button"

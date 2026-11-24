@@ -238,10 +238,10 @@ const SortableTaskItem = ({
         )}
       </div>
 
-      {/* Action Buttons on Hover */}
+      {/* Action Buttons on Hover & Mobile */}
       <div 
         className={`flex items-center gap-1 transition-opacity ${
-          hovered ? 'opacity-100' : 'opacity-0'
+          hovered ? 'opacity-100' : 'opacity-80 sm:opacity-0 group-hover/task:opacity-100'
         }`}
         onClick={(e) => e.stopPropagation()}
       >

@@ -46,7 +46,7 @@ export const TaskModal = ({
   defaultToInbox: _defaultToInbox = false, 
   onSave, 
   onClose, 
-  isMobile 
+  isMobile: _isMobile 
 }: TaskModalProps) => {
   const isEdit = !!initialTask;
   const [title, setTitle] = useState(initialTask?.title || '');
@@ -136,434 +136,322 @@ export const TaskModal = ({
   return (
     <div 
       onClick={onClose} 
-      style={{ 
-        position: "fixed", 
-        inset: 0, 
-        background: "var(--bg-overlay)", 
-        backdropFilter: "blur(12px)", 
-        display: "flex", 
-        alignItems: isMobile ? "flex-end" : "center", 
-        justifyContent: "center", 
-        zIndex: 100, 
-        padding: isMobile ? 0 : 20 
-      }}
+      className="fixed inset-0 z-50 bg-black/60 dark:bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity"
     >
       <div 
         onClick={e => e.stopPropagation()} 
-        className="glass-panel-elevated no-scrollbar [&::-webkit-scrollbar]:hidden"
-        style={{ 
-          background: "var(--bg-surface)",
-          border: "1px solid var(--border-strong)",
-          borderRadius: isMobile ? "20px 20px 0 0" : 18, 
-          width: "100%", 
-          maxWidth: isMobile ? "100%" : 640, 
-          padding: isMobile ? "20px 16px" : "24px 28px", 
-          boxShadow: "var(--shadow-modal)",
-          maxHeight: isMobile ? "92vh" : "90vh",
-          overflowY: isMobile ? "auto" : "visible",
-          scrollbarWidth: "none",
-          msOverflowStyle: "none"
-        }}
+        className="w-full max-w-xl bg-white dark:bg-[#151A15] border border-slate-200/80 dark:border-white/[0.1] rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh] sm:max-h-[88vh] animate-in fade-in zoom-in-95 duration-150"
       >
         {/* Modal Header */}
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <span className="card-title" style={{ fontSize: 18, fontWeight: 700 }}>
+        <div className="px-5 sm:px-6 py-4 border-b border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between shrink-0 bg-slate-50/50 dark:bg-white/[0.02]">
+          <div className="flex items-center gap-2.5">
+            <h3 className="text-base font-bold text-slate-900 dark:text-white">
               {isEdit ? 'Edit Task' : 'Quick Capture'}
-            </span>
+            </h3>
             <span 
-              className="ui-pill" 
+              className="px-2.5 py-0.5 rounded-full text-xs font-semibold"
               style={{ 
                 color: activePillarObj.color, 
-                borderColor: activePillarObj.border, 
-                background: activePillarObj.bg,
-                fontSize: 11,
-                fontWeight: 600,
-                padding: "3px 9px",
-                borderRadius: 6
+                border: `1px solid ${activePillarObj.border}`, 
+                backgroundColor: activePillarObj.bg 
               }}
             >
               {activePillarObj.name}
             </span>
           </div>
           <button 
+            type="button"
             aria-label="Close modal" 
             onClick={onClose} 
-            className="btn-ghost" 
-            style={{ padding: 6, borderRadius: 8, cursor: "pointer" }}
+            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-colors cursor-pointer"
           >
-            <X size={18} />
+            <X size={16} />
           </button>
         </div>
         
-        {/* Title Input */}
-        <input 
-          value={title} 
-          onChange={e => setTitle(e.target.value)} 
-          onKeyDown={e => e.key === "Enter" && !e.shiftKey && handleSave()} 
-          placeholder="What's on your mind? (Task, idea, goal...)" 
-          autoFocus 
-          className="ui-input"
-          style={{ 
-            width: "100%", 
-            fontSize: 16, 
-            fontWeight: 500,
-            padding: "13px 16px", 
-            marginBottom: 16,
-            borderRadius: 10,
-            border: "1px solid var(--border-strong)"
-          }} 
-        />
+        {/* Modal Body */}
+        <div className="p-5 sm:p-6 overflow-y-auto space-y-4 flex-1">
+          {/* Title Input */}
+          <input 
+            value={title} 
+            onChange={e => setTitle(e.target.value)} 
+            onKeyDown={e => e.key === "Enter" && !e.shiftKey && handleSave()} 
+            placeholder="What's on your mind? (Task, idea, milestone...)" 
+            autoFocus 
+            className="w-full px-4 py-3 bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.1] rounded-xl text-base font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2E7D5B]/30 focus:border-[#2E7D5B] transition-all"
+          />
 
-        {/* Task Status & Priority Level */}
-        <div style={{ marginBottom: 14 }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
-            <span className="text-label" style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em" }}>
-              Task Status
-            </span>
-            <button
-              type="button"
-              onClick={() => setIsPriority(!isPriority)}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 5,
-                padding: "3px 9px",
-                borderRadius: 6,
-                border: `1px solid ${isPriority ? "#6366f1" : "var(--border-subtle)"}`,
-                background: isPriority ? "rgba(99,102,241,0.12)" : "transparent",
-                color: isPriority ? "#6366f1" : "var(--text-secondary)",
-                cursor: "pointer",
-                fontSize: 11.5,
-                fontWeight: isPriority ? 600 : 500
-              }}
-            >
-              <Star size={12} fill={isPriority ? "#6366f1" : "none"} />
-              <span>{isPriority ? 'Top Priority' : 'Mark as Priority'}</span>
-            </button>
-          </div>
-          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-            {STATUS_OPTIONS.map(st => {
-              const isSel = status === st.id;
-              return (
-                <button
-                  key={st.id}
-                  type="button"
-                  onClick={() => setStatus(st.id)}
-                  style={{
-                    padding: "6px 14px",
-                    borderRadius: 7,
-                    border: `1px solid ${isSel ? st.color : "var(--border-subtle)"}`,
-                    background: isSel ? `${st.color}22` : "var(--bg-surface-elevated)",
-                    color: isSel ? st.color : "var(--text-secondary)",
-                    fontSize: 12,
-                    fontWeight: isSel ? 600 : 450,
-                    cursor: "pointer",
-                    transition: "all 0.12s ease"
-                  }}
-                >
-                  {st.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Priority Level Selector */}
-        <div style={{ marginBottom: 14 }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
-            <span className="text-label" style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em" }}>
-              Priority Level
-            </span>
-            <span className="text-meta" style={{ fontSize: 11 }}>
-              {priority === 'critical' ? 'Urgent blocker' : priority === 'high' ? 'High focus' : priority === 'low' ? 'Low / Backlog' : 'Normal execution'}
-            </span>
-          </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8 }}>
-            {PRIORITY_OPTIONS.map(po => {
-              const isSel = priority === po.id;
-              return (
-                <button
-                  key={po.id}
-                  type="button"
-                  onClick={() => {
-                    setPriority(po.id);
-                    if (po.id === 'critical' || po.id === 'high') {
-                      setIsPriority(true);
-                    }
-                  }}
-                  style={{
-                    padding: "6px 8px",
-                    borderRadius: 7,
-                    border: `1px solid ${isSel ? po.color : "var(--border-subtle)"}`,
-                    background: isSel ? `${po.color}22` : "var(--bg-surface-elevated)",
-                    color: isSel ? po.color : "var(--text-secondary)",
-                    fontSize: 11.5,
-                    fontWeight: isSel ? 650 : 450,
-                    cursor: "pointer",
-                    transition: "all 0.12s ease",
-                    textAlign: "center"
-                  }}
-                >
-                  {po.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* 1st-Principles Breakdown & Export Trigger Buttons */}
-        {title.trim().length > 0 && (
-          <div style={{ display: "flex", flexDirection: "column", gap: 6, marginBottom: 14 }}>
-            <button
-              type="button"
-              onClick={() => setShowBreakdownModal(true)}
-              className="btn-secondary"
-              style={{
-                width: "100%",
-                justifyContent: "center",
-                gap: 7,
-                padding: "8px 12px",
-                background: "rgba(168,85,247,0.08)",
-                borderColor: "rgba(168,85,247,0.3)",
-                color: "#c084fc",
-                fontSize: 12.5,
-                fontWeight: 550,
-                borderRadius: 8
-              }}
-            >
-              <Brain size={14} />
-              <span>Break Down Task with 1st-Principles</span>
-              <Sparkles size={12} />
-            </button>
-
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+          {/* Task Status & Priority Toggle */}
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400">
+                Task Status
+              </span>
               <button
                 type="button"
-                onClick={handleExportCurrentTask}
-                className="btn-secondary"
-                style={{
-                  justifyContent: "center",
-                  gap: 6,
-                  padding: "6px 10px",
-                  fontSize: 12,
-                  fontWeight: 500,
-                  color: "var(--text-secondary)",
-                  borderRadius: 7
-                }}
-                title="Export task to Markdown / Backup"
+                onClick={() => setIsPriority(!isPriority)}
+                className={`flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                  isPriority 
+                    ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 font-bold'
+                    : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'
+                }`}
               >
-                <Download size={13} color="var(--accent-primary)" />
-                <span>Export Task</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setShowTaskPromptModal(true)}
-                className="btn-secondary"
-                style={{
-                  justifyContent: "center",
-                  gap: 6,
-                  padding: "6px 10px",
-                  fontSize: 12,
-                  fontWeight: 500,
-                  color: "#6366f1",
-                  borderColor: "rgba(99, 102, 241, 0.25)",
-                  background: "rgba(99, 102, 241, 0.08)",
-                  borderRadius: 7
-                }}
-                title="Export structured prompt for ChatGPT / Claude / Gemini"
-              >
-                <Sparkles size={13} color="#6366f1" />
-                <span>Prompt-Wise</span>
+                <Star size={11} className={isPriority ? 'fill-amber-500 text-amber-500' : ''} />
+                <span>{isPriority ? 'Top Priority' : 'Mark as Priority'}</span>
               </button>
             </div>
-          </div>
-        )}
-
-        {/* Pillar & Eisenhower Quadrant in 2 Spacious Columns */}
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1.2fr", gap: 12, marginBottom: 14 }}>
-          <div>
-            <div className="text-label" style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 6 }}>
-              Pillar
-            </div>
-            <select 
-              value={pillar} 
-              onChange={e => setPillar(e.target.value as PillarId)} 
-              className="ui-select"
-              style={{ width: "100%", padding: "9px 12px", fontSize: 13, borderRadius: 8 }}
-            >
-              {PILLARS.map(p => (
-                <option key={p.id} value={p.id}>{p.name}</option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <div className="text-label" style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 6 }}>
-              Eisenhower Quadrant
-            </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 4 }}>
-              {QUADRANTS.map(q => {
-                const isSelected = quadrant === q.id;
+            <div className="grid grid-cols-5 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200/60 dark:border-white/[0.06]">
+              {STATUS_OPTIONS.map(st => {
+                const isSel = status === st.id;
                 return (
-                  <button 
-                    key={q.id} 
+                  <button
+                    key={st.id}
                     type="button"
-                    onClick={() => setQuadrant(q.id)} 
-                    style={{ 
-                      padding: "8px 4px", 
-                      borderRadius: 6, 
-                      background: isSelected ? q.bg : "rgba(255,255,255,0.03)", 
-                      border: `1px solid ${isSelected ? q.color : "var(--border-subtle)"}`, 
-                      color: isSelected ? q.color : "var(--text-secondary)", 
-                      fontSize: 11, 
-                      fontWeight: 650, 
-                      cursor: "pointer", 
-                      transition: "all 0.12s ease",
-                      textAlign: "center"
-                    }}
+                    onClick={() => setStatus(st.id)}
+                    className={`py-1.5 px-2 rounded-lg text-xs font-bold transition-all text-center cursor-pointer ${
+                      isSel 
+                        ? 'bg-white dark:bg-white/[0.12] text-slate-900 dark:text-white shadow-2xs' 
+                        : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white'
+                    }`}
                   >
-                    {q.name}
+                    {st.label}
                   </button>
                 );
               })}
             </div>
           </div>
-        </div>
 
-        {/* Difficulty, Minutes, Deadline */}
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 90px 1.2fr", gap: 10, marginBottom: 8 }}>
-          <div>
-            <div className="text-label" style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 5 }}>
-              Difficulty
+          {/* Priority Level Selector */}
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400">
+                Priority Level
+              </span>
+              <span className="text-[11px] font-mono text-slate-400">
+                {priority === 'critical' ? 'Urgent blocker' : priority === 'high' ? 'High focus' : priority === 'low' ? 'Low / Backlog' : 'Normal execution'}
+              </span>
             </div>
-            <select 
-              value={difficulty} 
-              onChange={e => setDifficulty(e.target.value as Difficulty)} 
-              className="ui-select"
-              style={{ width: "100%", padding: "8px 10px", fontSize: 13, borderRadius: 8 }}
-            >
-              <option value="Easy">Easy</option>
-              <option value="Medium">Medium</option>
-              <option value="Hard">Hard</option>
-            </select>
+            <div className="grid grid-cols-4 gap-1.5">
+              {PRIORITY_OPTIONS.map(po => {
+                const isSel = priority === po.id;
+                return (
+                  <button
+                    key={po.id}
+                    type="button"
+                    onClick={() => {
+                      setPriority(po.id);
+                      if (po.id === 'critical' || po.id === 'high') {
+                        setIsPriority(true);
+                      }
+                    }}
+                    className={`py-1.5 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer text-center ${
+                      isSel
+                        ? 'border-transparent text-white shadow-xs'
+                        : 'border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.02] text-slate-600 dark:text-slate-400 hover:border-slate-300'
+                    }`}
+                    style={{
+                      backgroundColor: isSel ? po.color : undefined
+                    }}
+                  >
+                    {po.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          <div>
-            <div className="text-label" style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 5 }}>
-              Est. Mins
+          {/* 1st-Principles Breakdown & Export Trigger Buttons */}
+          {title.trim().length > 0 && (
+            <div className="space-y-2 pt-1">
+              <button
+                type="button"
+                onClick={() => setShowBreakdownModal(true)}
+                className="w-full py-2 px-3 rounded-xl bg-purple-500/10 hover:bg-purple-500/15 border border-purple-500/25 text-purple-700 dark:text-purple-300 text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer"
+              >
+                <Brain size={14} className="text-purple-500" />
+                <span>Break Down Task with 1st-Principles</span>
+                <Sparkles size={12} className="text-purple-400" />
+              </button>
+
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={handleExportCurrentTask}
+                  className="py-1.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] border border-slate-200 dark:border-white/[0.08] text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                  title="Export task to Markdown"
+                >
+                  <Download size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+                  <span>Export Task</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowTaskPromptModal(true)}
+                  className="py-1.5 px-3 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/15 border border-indigo-500/25 text-xs font-semibold text-indigo-700 dark:text-indigo-300 flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                  title="Export structured prompt for AI"
+                >
+                  <Sparkles size={13} className="text-indigo-500" />
+                  <span>Prompt-Wise</span>
+                </button>
+              </div>
             </div>
-            <input 
-              type="number" 
-              placeholder="30" 
-              value={estMinutes} 
-              onChange={e => setEstMinutes(e.target.value)} 
-              className="ui-input"
-              style={{ width: "100%", padding: "8px 10px", textAlign: "center", fontSize: 13, borderRadius: 8 }}
-            />
+          )}
+
+          {/* Pillar & Eisenhower Quadrant in 2 Columns */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <div>
+              <label className="text-[11px] font-mono uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400 block mb-1.5">
+                Pillar
+              </label>
+              <select 
+                value={pillar} 
+                onChange={e => setPillar(e.target.value as PillarId)} 
+                className="w-full px-3 py-2 bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.1] rounded-xl text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-[#2E7D5B]"
+              >
+                {PILLARS.map(p => (
+                  <option key={p.id} value={p.id}>{p.name}</option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="text-[11px] font-mono uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400 block mb-1.5">
+                Eisenhower Quadrant
+              </label>
+              <div className="grid grid-cols-4 gap-1">
+                {QUADRANTS.map(q => {
+                  const isSelected = quadrant === q.id;
+                  return (
+                    <button 
+                      key={q.id} 
+                      type="button"
+                      onClick={() => setQuadrant(q.id)} 
+                      className={`py-1.5 px-1 rounded-lg text-[11px] font-bold border transition-all cursor-pointer text-center ${
+                        isSelected
+                          ? 'shadow-2xs text-white'
+                          : 'border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.02] text-slate-600 dark:text-slate-400 hover:border-slate-300'
+                      }`}
+                      style={{
+                        backgroundColor: isSelected ? q.color : undefined,
+                        borderColor: isSelected ? q.color : undefined
+                      }}
+                    >
+                      {q.name}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
 
-          <div>
-            <div className="text-label" style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 5 }}>
-              Deadline
+          {/* Difficulty, Minutes, Deadline */}
+          <div className="grid grid-cols-3 gap-2.5 pt-1">
+            <div>
+              <label className="text-[11px] font-mono uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400 block mb-1.5">
+                Difficulty
+              </label>
+              <select 
+                value={difficulty} 
+                onChange={e => setDifficulty(e.target.value as Difficulty)} 
+                className="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.1] rounded-xl text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-[#2E7D5B]"
+              >
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
             </div>
-            <input 
-              type="date" 
-              value={deadline} 
-              onChange={e => setDeadline(e.target.value)} 
-              className="ui-input"
-              style={{ width: "100%", padding: "8px 10px", fontSize: 13, borderRadius: 8 }}
-            />
-          </div>
-        </div>
 
-        {/* Quick Scheduling Presets */}
-        <div style={{ display: "flex", gap: 6, marginBottom: 14, alignItems: "center" }}>
-          <span className="text-meta" style={{ fontSize: 11, color: "var(--text-tertiary)" }}>Quick set:</span>
-          <button 
-            type="button" 
-            onClick={() => setQuickDeadline(0)} 
-            className="btn-ghost" 
-            style={{ fontSize: 11.5, padding: "3px 9px", borderRadius: 5, background: "rgba(255,255,255,0.03)", cursor: "pointer" }}
-          >
-            Today
-          </button>
-          <button 
-            type="button" 
-            onClick={() => setQuickDeadline(1)} 
-            className="btn-ghost" 
-            style={{ fontSize: 11.5, padding: "3px 9px", borderRadius: 5, background: "rgba(255,255,255,0.03)", cursor: "pointer" }}
-          >
-            Tomorrow
-          </button>
-          <button 
-            type="button" 
-            onClick={() => setQuickDeadline(7)} 
-            className="btn-ghost" 
-            style={{ fontSize: 11.5, padding: "3px 9px", borderRadius: 5, background: "rgba(255,255,255,0.03)", cursor: "pointer" }}
-          >
-            +7d Next Week
-          </button>
-          {deadline && (
+            <div>
+              <label className="text-[11px] font-mono uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400 block mb-1.5">
+                Est. Mins
+              </label>
+              <input 
+                type="number" 
+                placeholder="30" 
+                value={estMinutes} 
+                onChange={e => setEstMinutes(e.target.value)} 
+                className="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.1] rounded-xl text-xs font-semibold text-slate-900 dark:text-white text-center focus:outline-none focus:border-[#2E7D5B]"
+              />
+            </div>
+
+            <div>
+              <label className="text-[11px] font-mono uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400 block mb-1.5">
+                Deadline
+              </label>
+              <input 
+                type="date" 
+                value={deadline} 
+                onChange={e => setDeadline(e.target.value)} 
+                className="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.1] rounded-xl text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-[#2E7D5B]"
+              />
+            </div>
+          </div>
+
+          {/* Quick Scheduling Presets */}
+          <div className="flex items-center gap-1.5 pt-0.5">
+            <span className="text-[11px] font-mono text-slate-400">Quick set:</span>
             <button 
               type="button" 
-              onClick={() => setQuickDeadline(null)} 
-              className="btn-ghost" 
-              style={{ fontSize: 11.5, padding: "3px 9px", borderRadius: 5, color: "#f43f5e", cursor: "pointer" }}
+              onClick={() => setQuickDeadline(0)} 
+              className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] text-slate-600 dark:text-slate-400 cursor-pointer transition-colors"
             >
-              Clear
+              Today
             </button>
-          )}
-        </div>
-        
-        {/* Markdown Details / Body */}
-        <div style={{ marginBottom: 14 }}>
-          <div className="text-label" style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: 5 }}>
-            Notes & Details (Markdown / [[Wiki Link]])
+            <button 
+              type="button" 
+              onClick={() => setQuickDeadline(1)} 
+              className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] text-slate-600 dark:text-slate-400 cursor-pointer transition-colors"
+            >
+              Tomorrow
+            </button>
+            <button 
+              type="button" 
+              onClick={() => setQuickDeadline(7)} 
+              className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] text-slate-600 dark:text-slate-400 cursor-pointer transition-colors"
+            >
+              +7d 1 Wk
+            </button>
+            {deadline && (
+              <button 
+                type="button" 
+                onClick={() => setQuickDeadline(null)} 
+                className="px-2 py-0.5 rounded-md text-[11px] font-semibold text-rose-500 hover:bg-rose-500/10 cursor-pointer transition-colors"
+              >
+                Clear
+              </button>
+            )}
           </div>
-          <textarea 
-            value={body}
-            onChange={e => setBody(e.target.value)}
-            placeholder="Add context, checklists, or link other notes with [[Note Title]]..."
-            className="ui-input"
-            style={{ 
-              width: "100%", 
-              height: 68, 
-              padding: "10px 14px", 
-              resize: "vertical", 
-              lineHeight: 1.5,
-              fontSize: 13,
-              borderRadius: 8
-            }}
-          />
+          
+          {/* Markdown Details / Body */}
+          <div>
+            <label className="text-[11px] font-mono uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400 block mb-1.5">
+              Notes & Details (Markdown / [[Wiki Link]])
+            </label>
+            <textarea 
+              value={body}
+              onChange={e => setBody(e.target.value)}
+              placeholder="Add context, checklists, or link other notes with [[Note Title]]..."
+              rows={3}
+              className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.1] rounded-xl text-xs font-normal text-slate-900 dark:text-white placeholder:text-slate-400 resize-y focus:outline-none focus:border-[#2E7D5B] transition-all leading-relaxed"
+            />
+          </div>
         </div>
-
         
-        {/* Action Buttons */}
-        <div style={{ display: "flex", gap: 12 }}>
+        {/* Modal Footer */}
+        <div className="px-5 sm:px-6 py-3.5 border-t border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between gap-3 bg-slate-50/50 dark:bg-white/[0.02] shrink-0">
           <button 
+            type="button"
             onClick={onClose}
-            className="btn-secondary"
-            style={{ flex: 1, padding: "12px", fontSize: 14, fontWeight: 600, cursor: "pointer", borderRadius: 10 }}
+            className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/[0.08] transition-all cursor-pointer"
           >
             Cancel
           </button>
           <button 
+            type="button"
             onClick={handleSave} 
-            className="btn-primary"
-            style={{ 
-              flex: 2, 
-              padding: "12px", 
-              fontSize: 14,
-              fontWeight: 650,
-              gap: 8,
-              cursor: "pointer",
-              borderRadius: 10
-            }}
+            className="px-5 py-2 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white text-xs font-bold flex items-center gap-2 shadow-xs hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
           >
             <span>{isEdit ? 'Save Changes' : 'Create Item'}</span>
-            <kbd style={{ background: "rgba(0,0,0,0.15)", color: "#000", border: "none", fontSize: 11, padding: "2px 6px", borderRadius: 4 }}>⌘↵</kbd>
+            <kbd className="px-1.5 py-0.5 rounded bg-black/20 text-white font-mono text-[10px]">⌘↵</kbd>
           </button>
         </div>
       </div>

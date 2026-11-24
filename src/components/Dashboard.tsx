@@ -47,7 +47,10 @@ import {
   Award,
   Activity,
   DollarSign,
-  HeartHandshake
+  HeartHandshake,
+  FileText,
+  Star,
+  ShieldAlert
 } from 'lucide-react';
 import { HUB_TOOL_COUNT, PRODUCTIVITY_METHODS, type UtilityId } from './productivity/productivityMethodsData';
 import { Button } from './ui';
@@ -650,9 +653,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
                           <div 
                             key={n.id}
                             onClick={() => onNavigateSection?.('notes')}
-                            className="p-2 rounded-xl bg-slate-50 dark:bg-white/[0.03] hover:bg-sky-50 dark:hover:bg-sky-500/10 border border-slate-200/50 dark:border-white/[0.05] text-xs font-medium text-slate-700 dark:text-slate-300 truncate cursor-pointer transition-colors"
+                            className="p-2 rounded-xl bg-slate-50 dark:bg-white/[0.03] hover:bg-sky-50 dark:hover:bg-sky-500/10 border border-slate-200/50 dark:border-white/[0.05] text-xs font-medium text-slate-700 dark:text-slate-300 flex items-center gap-1.5 cursor-pointer transition-colors"
                           >
-                            📝 {n.title}
+                            <FileText size={12} className="text-sky-500 shrink-0" />
+                            <span className="truncate">{n.title}</span>
                           </div>
                         ))}
                       </div>
@@ -936,27 +940,32 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
                   {[
-                    { id: 'all', label: `All (${PRODUCTIVITY_METHODS.length})` },
-                    { id: 'Time Mastery', label: '⏱️ Time Mastery' },
-                    { id: 'Accelerated Learning', label: '🧠 10x Learning' },
-                    { id: 'Stress & Energy', label: '🛡️ Stress & Energy' },
-                    { id: 'Anti-Patterns (Wasters)', label: '⚠️ 12 Time Wasters' },
-                    { id: 'Execution Flow', label: '🚀 Execution Flow' },
-                    { id: '15-mastery', label: '⭐ 15 Core' }
-                  ].map(tab => (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      onClick={() => setPlaybookCategory(tab.id)}
-                      className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
-                        playbookCategory === tab.id
-                          ? "bg-[#2E7D5B] text-white shadow-xs"
-                          : "bg-white dark:bg-[#202A21] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-[#303B30] hover:border-[#2E7D5B]"
-                      }`}
-                    >
-                      {tab.label}
-                    </button>
-                  ))}
+                    { id: 'all', label: `All (${PRODUCTIVITY_METHODS.length})`, icon: Sparkles },
+                    { id: 'Time Mastery', label: 'Time Mastery', icon: Timer },
+                    { id: 'Accelerated Learning', label: '10x Learning', icon: Brain },
+                    { id: 'Stress & Energy', label: 'Stress & Energy', icon: Activity },
+                    { id: 'Anti-Patterns (Wasters)', label: '12 Time Wasters', icon: ShieldAlert },
+                    { id: 'Execution Flow', label: 'Execution Flow', icon: Workflow },
+                    { id: '15-mastery', label: '15 Core', icon: Star }
+                  ].map(tab => {
+                    const TIcon = tab.icon;
+                    const isSel = playbookCategory === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => setPlaybookCategory(tab.id)}
+                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                          isSel
+                            ? "bg-[#2E7D5B] text-white shadow-xs"
+                            : "bg-white dark:bg-[#202A21] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-[#303B30] hover:border-[#2E7D5B]"
+                        }`}
+                      >
+                        <TIcon size={12} className={isSel ? 'text-white' : 'text-slate-400'} />
+                        <span>{tab.label}</span>
+                      </button>
+                    );
+                  })}
                 </div>
                 <div className="relative w-full sm:w-64">
                   <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
