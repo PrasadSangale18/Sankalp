@@ -6,8 +6,11 @@ import {
   Download, 
   RotateCcw, 
   Check, 
-  Sparkles
+  Sparkles,
+  ArrowUpRight
 } from 'lucide-react';
+import { useStore } from '../../../store';
+import { useToast } from '../../common/toastContext';
 
 export interface RiceItem {
   id: string;
@@ -122,6 +125,44 @@ export const RiceScorerUtil: React.FC = () => {
   const [effort, setEffort] = useState<number>(1.0);
   const [filterCategory, setFilterCategory] = useState<string>('All');
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [bridgedIds, setBridgedIds] = useState<Record<string, boolean>>({});
+
+  const { addItem } = useStore();
+  const { addToast } = useToast();
+
+  const handleBridgeToMatrix = async (item: RiceItem & { score: number }, quadrant: 'do' | 'decide' = 'decide') => {
+    try {
+      const pillarMap: Record<string, 'financial' | 'mental' | 'physical' | 'relational' | 'spiritual'> = {
+        'Productivity': 'mental',
+        'Executive': 'mental',
+        'Engineering': 'mental',
+        'Product': 'financial',
+        'Marketing': 'financial',
+        'Sales': 'financial',
+        'Finance': 'financial',
+        'Health': 'physical'
+      };
+      const assignedPillar = pillarMap[item.category] || 'financial';
+      await addItem({
+        title: item.title,
+        type: 'task',
+        quadrant,
+        pillar: assignedPillar,
+        status: 'todo',
+        estMinutes: Math.round(Math.max(15, item.effort * 120)),
+        tags: ['rice-priority', `score-${item.score}`, item.category.toLowerCase()],
+        body: `RICE Score: ${item.score} (Reach: ${item.reach}, Impact: ${item.impact}x, Confidence: ${Math.round(item.confidence * 100)}%, Effort: ${item.effort}w)`
+      });
+      setBridgedIds(prev => ({ ...prev, [item.id]: true }));
+      addToast(
+        'Bridged to Matrix',
+        `Added "${item.title}" to ${quadrant === 'do' ? 'Q1 Do First' : 'Q2 Strategic Schedule'} (+100 XP)`,
+        'success'
+      );
+    } catch (err) {
+      console.error('Failed to bridge RICE item to matrix:', err);
+    }
+  };
 
   const saveItems = (updated: RiceItem[]) => {
     setItems(updated);
@@ -522,6 +563,31 @@ export const RiceScorerUtil: React.FC = () => {
                         {item.score}
                       </span>
                     </div>
+
+                    <button
+                      type="button"
+                      onClick={() => handleBridgeToMatrix(item, isTopRank ? 'do' : 'decide')}
+                      className={`px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer border ${
+                        bridgedIds[item.id]
+                          ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400 font-bold'
+                          : isTopRank
+                          ? 'bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white border-transparent shadow-2xs hover:scale-105 active:scale-95'
+                          : 'bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border-emerald-500/20 hover:scale-105 active:scale-95'
+                      }`}
+                      title={isTopRank ? "Add top ROI item to Q1 Urgent Do" : "Add to Q2 Strategic Schedule"}
+                    >
+                      {bridgedIds[item.id] ? (
+                        <>
+                          <Check size={13} className="stroke-[3]" />
+                          <span>In Matrix</span>
+                        </>
+                      ) : (
+                        <>
+                          <ArrowUpRight size={13} strokeWidth={2.5} />
+                          <span>{isTopRank ? '+ Q1 Do' : '+ Q2 Plan'}</span>
+                        </>
+                      )}
+                    </button>
 
                     <button
                       type="button"

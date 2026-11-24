@@ -14,6 +14,8 @@ import {
   Copy,
   BarChart2
 } from 'lucide-react';
+import { useStore } from '../../../store';
+import { useToast } from '../../common/toastContext';
 
 export type QuadrantType = 'quick-wins' | 'major-projects' | 'fill-ins' | 'time-wasters';
 
@@ -287,6 +289,51 @@ export const ImpactEffortUtil: React.FC = () => {
   const [filterCategory, setFilterCategory] = useState<string>('All');
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [bridgedIds, setBridgedIds] = useState<Record<string, boolean>>({});
+
+  const { addItem } = useStore();
+  const { addToast } = useToast();
+
+  const handleBridgeToMatrix = async (item: ImpactEffortItem) => {
+    try {
+      const q = classifyQuadrant(item.impact, item.effort);
+      const quadrantMap: Record<QuadrantType, 'do' | 'decide' | 'delegate' | 'delete'> = {
+        'quick-wins': 'do',
+        'major-projects': 'decide',
+        'fill-ins': 'delegate',
+        'time-wasters': 'delete'
+      };
+      const assignedQuadrant = quadrantMap[q];
+      const categoryPillars: Record<string, 'financial' | 'mental' | 'physical' | 'relational' | 'spiritual'> = {
+        'Productivity': 'mental',
+        'Engineering': 'mental',
+        'Executive': 'mental',
+        'Operations': 'financial',
+        'Product': 'financial',
+        'Personal': 'physical'
+      };
+      const pillar = categoryPillars[item.category] || 'financial';
+      await addItem({
+        title: item.title,
+        type: 'task',
+        quadrant: assignedQuadrant,
+        pillar,
+        status: 'todo',
+        difficulty: item.effort > 6 ? 'Hard' : item.effort > 3 ? 'Medium' : 'Easy',
+        estMinutes: Math.round(item.effort * 30),
+        tags: ['impact-effort', q, `leverage-${calculateLeverageRatio(item.impact, item.effort)}x`],
+        body: `Impact: ${item.impact}/10 | Effort: ${item.effort}/10 | Leverage: ${calculateLeverageRatio(item.impact, item.effort)}x | Category: ${item.category}`
+      });
+      setBridgedIds(prev => ({ ...prev, [item.id]: true }));
+      addToast(
+        'Bridged to Matrix',
+        `Added "${item.title}" to ${assignedQuadrant.toUpperCase()} (${QUADRANT_CONFIG[q].label})`,
+        'success'
+      );
+    } catch (err) {
+      console.error('Failed to bridge Impact/Effort item:', err);
+    }
+  };
 
   // Form input state
   const [title, setTitle] = useState('');
@@ -756,6 +803,19 @@ export const ImpactEffortUtil: React.FC = () => {
                                 <span className="px-1.5 py-0.5 rounded bg-white/[0.04] text-slate-300 font-bold">
                                   {leverage}x ROI
                                 </span>
+                                <button
+                                  type="button"
+                                  onClick={() => handleBridgeToMatrix(item)}
+                                  className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold transition-all cursor-pointer border flex items-center gap-1 ${
+                                    bridgedIds[item.id]
+                                      ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400'
+                                      : 'bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border-emerald-500/20 hover:scale-105'
+                                  }`}
+                                  title="Bridge to Life OS task matrix"
+                                >
+                                  {bridgedIds[item.id] ? <Check size={10} className="stroke-[3]" /> : <ArrowUpRight size={10} strokeWidth={2.5} />}
+                                  <span>{bridgedIds[item.id] ? 'Synced' : '+ Matrix'}</span>
+                                </button>
                               </div>
                             </div>
                           </div>
@@ -858,6 +918,31 @@ export const ImpactEffortUtil: React.FC = () => {
                     <div className="px-2.5 py-1 rounded-lg bg-[#2E7D5B]/10 border border-[#2E7D5B]/20 dark:border-[#39845A]/20 text-[#2E7D5B] dark:text-[#72C68B] font-mono font-bold text-xs">
                       {leverage}x
                     </div>
+
+                    <button
+                      type="button"
+                      onClick={() => handleBridgeToMatrix(item)}
+                      className={`px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer border ${
+                        bridgedIds[item.id]
+                          ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400 font-bold'
+                          : q === 'quick-wins'
+                          ? 'bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white border-transparent shadow-2xs hover:scale-105 active:scale-95'
+                          : 'bg-white/[0.06] hover:bg-white/[0.12] text-slate-200 border-white/[0.1] hover:scale-105 active:scale-95'
+                      }`}
+                      title={`Add to ${conf.label} Matrix quadrant`}
+                    >
+                      {bridgedIds[item.id] ? (
+                        <>
+                          <Check size={12} className="stroke-[3]" />
+                          <span>In Matrix</span>
+                        </>
+                      ) : (
+                        <>
+                          <ArrowUpRight size={12} strokeWidth={2.5} />
+                          <span>{q === 'quick-wins' ? '+ Q1 Quick Win' : q === 'major-projects' ? '+ Q2 Project' : '+ Q3 Delegate'}</span>
+                        </>
+                      )}
+                    </button>
 
                     <button
                       type="button"

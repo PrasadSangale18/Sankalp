@@ -10,8 +10,11 @@ import {
   Copy, 
   Maximize2, 
   Minimize2, 
-  Target
+  Target,
+  ArrowUpRight
 } from 'lucide-react';
+import { useStore } from '../../../store';
+import { useToast } from '../../common/toastContext';
 
 export interface DeadlineTask {
   id: string;
@@ -113,6 +116,47 @@ export const DeadlineBufferPlannerUtil: React.FC = () => {
   const [filterMode, setFilterMode] = useState<'all' | 'top3' | 'active' | 'urgent'>('all');
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [copiedNotification, setCopiedNotification] = useState(false);
+  const [bridgedIds, setBridgedIds] = useState<Record<string, boolean>>({});
+
+  const { addItem } = useStore();
+  const { addToast } = useToast();
+
+  const handleBridgeToMatrix = async (task: DeadlineTask) => {
+    try {
+      const s = calculateBackwardSchedule(task.deadline, task.durationHours, task.bufferPercent);
+      const isUrgent = task.isTopThree || s.status === 'start_now' || s.status === 'buffer_eroding' || s.status === 'overdue';
+      const quadrant = isUrgent ? 'do' : 'decide';
+      const categoryMap: Record<string, 'financial' | 'mental' | 'physical' | 'relational' | 'spiritual'> = {
+        'Work': 'financial',
+        'Client': 'financial',
+        'Engineering': 'mental',
+        'Sales': 'financial',
+        'Personal': 'physical'
+      };
+      const pillar = categoryMap[task.category] || 'mental';
+      const deadlineTimestamp = new Date(task.deadline).getTime();
+
+      await addItem({
+        title: task.title,
+        type: 'task',
+        quadrant,
+        pillar,
+        status: 'todo',
+        deadline: isNaN(deadlineTimestamp) ? undefined : deadlineTimestamp,
+        estMinutes: Math.round(s.bufferedHours * 60),
+        tags: ['deadline-buffer', `buffer-${task.bufferPercent}%`, s.status],
+        body: `Target Deadline: ${task.deadline} | Recommended Start: ${s.recommendedStartDate} | Estimated: ${task.durationHours}h (+${task.bufferPercent}% buffer = ${s.bufferedHours}h)${task.blockedBy ? ` | Blocked by: ${task.blockedBy}` : ''}`
+      });
+      setBridgedIds(prev => ({ ...prev, [task.id]: true }));
+      addToast(
+        'Bridged to Matrix',
+        `Scheduled "${task.title}" to ${quadrant === 'do' ? 'Q1 Urgent' : 'Q2 Strategic'} (Due: ${task.deadline})`,
+        'success'
+      );
+    } catch (err) {
+      console.error('Failed to bridge deadline task:', err);
+    }
+  };
 
   // Form input state
   const [title, setTitle] = useState('');

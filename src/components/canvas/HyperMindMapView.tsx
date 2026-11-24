@@ -30,7 +30,8 @@ import {
   Brain,
   Flame,
   Workflow,
-  CheckSquare
+  CheckSquare,
+  Briefcase
 } from 'lucide-react';
 import { useStore } from '../../store';
 import { PILLARS, type PillarId } from '../../theme/tokens';
@@ -3351,23 +3352,25 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                           autoFocus
                         />
                       ) : (
-                        <div className="flex items-center gap-1.5 truncate flex-1 tracking-tight">
-                          <span className="w-3.5 h-3.5 rounded bg-black/10 dark:bg-white/10 flex items-center justify-center font-mono text-[8px] font-black shrink-0">
-                            📄
-                          </span>
+                        <div className="flex items-center gap-2 truncate flex-1 tracking-tight">
+                          <span 
+                            className="w-2 h-2 rounded-full shrink-0 transition-transform group-hover/node:scale-125" 
+                            style={{ backgroundColor: isRoot ? '#FFFFFF' : node.branchColor }} 
+                          />
                           <span className="truncate">{node.text}</span>
                           {node.notes && (
-                            <span 
+                            <button
+                              type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 setSidePeekNodeId(node.id);
                                 setShowSidePeek(true);
                               }}
-                              className="text-[10px] opacity-75 hover:opacity-100 cursor-pointer shrink-0" 
+                              className="text-emerald-500 opacity-75 hover:opacity-100 hover:scale-110 cursor-pointer shrink-0 transition-all p-0.5" 
                               title="Has notes — Open in Side-Peek"
                             >
-                              📝
-                            </span>
+                              <FileText size={11} />
+                            </button>
                           )}
                         </div>
                       )}
@@ -3499,25 +3502,30 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                         </div>
 
                         <div className="space-y-1">
-                          {NOTION_DATABASE_TARGETS.map(target => (
-                            <button
-                              key={target.id}
-                              type="button"
-                              onClick={() => handlePushNodeToTargetDatabase(node, target)}
-                              className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-[#EAF2E8] dark:hover:bg-[#202A21] text-left transition-colors cursor-pointer group"
-                            >
-                              <span className="text-sm shrink-0">{target.icon}</span>
-                              <div className="flex-1 truncate">
-                                <div className="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-[#2E7D5B] dark:group-hover:text-[#72C68B] truncate">
-                                  {target.name}
+                          {NOTION_DATABASE_TARGETS.map(target => {
+                            const IconComponent = target.id === 'db-articles' ? Brain : target.id === 'db-tasks' ? Briefcase : target.id === 'db-videos' ? Workflow : FileText;
+                            return (
+                              <button
+                                key={target.id}
+                                type="button"
+                                onClick={() => handlePushNodeToTargetDatabase(node, target)}
+                                className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-[#EAF2E8] dark:hover:bg-[#202A21] text-left transition-colors cursor-pointer group"
+                              >
+                                <div className="w-5 h-5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-500/20">
+                                  <IconComponent size={11} />
                                 </div>
-                                <div className="text-[10px] text-slate-400 capitalize">
-                                  {target.pillar} • {target.type}
+                                <div className="flex-1 truncate">
+                                  <div className="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-[#2E7D5B] dark:group-hover:text-[#72C68B] truncate">
+                                    {target.name}
+                                  </div>
+                                  <div className="text-[10px] text-slate-400 capitalize">
+                                    {target.pillar} • {target.type}
+                                  </div>
                                 </div>
-                              </div>
-                              <ChevronRight size={12} className="text-slate-400 group-hover:translate-x-0.5 transition-transform" />
-                            </button>
-                          ))}
+                                <ChevronRight size={12} className="text-slate-400 group-hover:translate-x-0.5 transition-transform" />
+                              </button>
+                            );
+                          })}
                         </div>
 
                         <div className="pt-1.5 mt-1.5 border-t border-[#E1E8DF] dark:border-[#2A352A] flex items-center justify-between px-1">

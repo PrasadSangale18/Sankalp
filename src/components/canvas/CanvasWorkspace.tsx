@@ -1693,7 +1693,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
               className="absolute top-4 inset-x-0 mx-auto w-fit max-w-[92vw] z-30 px-3.5 py-2 rounded-2xl bg-white/95 dark:bg-[#181F19]/95 border border-emerald-500/50 shadow-2xl backdrop-blur-xl flex flex-wrap items-center gap-2.5 text-xs animate-in fade-in slide-in-from-top-2 duration-150"
             >
               <div className="flex items-center gap-2 border-r border-slate-200 dark:border-white/10 pr-2.5">
-                <span className="font-bold text-slate-800 dark:text-white truncate max-w-[140px]">{selectedNode.title}</span>
+                <div className="flex items-center gap-1.5"><Sliders size={12} className="text-emerald-500 shrink-0" /><span className="font-mono text-[10px] font-bold text-slate-400 uppercase">Card:</span><span className="font-bold text-slate-800 dark:text-white truncate max-w-[140px]">{selectedNode.title}</span></div>
                 <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold uppercase">{selectedNode.pillar || 'mental'}</span>
               </div>
 
@@ -1779,10 +1779,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                       });
                     }
                   }}
-                  className="p-1 text-slate-400 hover:text-slate-800 dark:hover:text-white rounded cursor-pointer"
-                  title="Edit details"
-                >
-                  <Edit3 size={13} />
+                  className="flex items-center gap-1 px-2.5 py-1 bg-slate-100 dark:bg-white/[0.08] hover:bg-slate-200 dark:hover:bg-white/[0.14] text-slate-700 dark:text-slate-200 rounded-lg text-xs font-semibold transition-colors cursor-pointer" title="Open full editor modal"><Edit3 size={12} /><span>Edit Note</span>
                 </button>
               )}
 
