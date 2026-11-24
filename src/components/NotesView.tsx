@@ -83,6 +83,9 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
     });
   }, [notes, activePillar, searchQuery]);
 
+  const pinnedNotes = useMemo(() => filteredNotes.filter(n => n.pinned), [filteredNotes]);
+  const otherNotes = useMemo(() => filteredNotes.filter(n => !n.pinned), [filteredNotes]);
+
   const handleTogglePin = (note: Item) => {
     updateItem(note.id, { pinned: !note.pinned });
   };
@@ -94,6 +97,203 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
   const getColorStyles = (colorId?: string) => {
     const c = NOTE_COLORS.find(col => col.id === colorId);
     return c ? { background: c.bg, border: `1px solid ${c.border}` } : { background: "var(--bg-surface)", border: "1px solid var(--border-default)" };
+  };
+
+  const renderKeepCard = (note: Item) => {
+    const isPinned = !!note.pinned;
+    const colorStyles = getColorStyles(note.color);
+
+    return (
+      <div 
+        key={note.id}
+        onClick={() => onEditTask(note)}
+        className="glass-panel"
+        style={{ 
+          ...colorStyles,
+          cursor: "pointer",
+          borderRadius: 14, 
+          padding: 16, 
+          display: "flex", 
+          flexDirection: "column", 
+          gap: 10,
+          boxShadow: isPinned ? "0 4px 16px rgba(0,0,0,0.18)" : "var(--shadow-sm)",
+          transition: "transform 0.12s ease, box-shadow 0.12s ease"
+        }}
+        onMouseEnter={e => e.currentTarget.style.transform = "translateY(-2px)"}
+        onMouseLeave={e => e.currentTarget.style.transform = "translateY(0)"}
+      >
+        {/* Header */}
+        <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 8 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 6, flex: 1 }}>
+            <span style={{ fontSize: 14.5, fontWeight: 650, color: "var(--text-primary)", lineHeight: 1.35 }}>
+              {note.title}
+            </span>
+          </div>
+          <button 
+            onClick={(e) => {
+              e.stopPropagation();
+              handleTogglePin(note);
+            }} 
+            className="btn-ghost" 
+            style={{ padding: 4, color: isPinned ? "#6366f1" : "var(--text-tertiary)" }}
+            title={isPinned ? "Unpin" : "Pin note"}
+          >
+            <Pin size={13} fill={isPinned ? "#6366f1" : "none"} />
+          </button>
+        </div>
+
+        {/* Content snippet */}
+        {note.body && (
+          <div style={{ fontSize: 12.5, lineHeight: 1.55, color: "var(--text-secondary)", maxHeight: 130, overflowY: "auto" }}>
+            {renderWikiLinksMarkdown(note.body)}
+          </div>
+        )}
+
+        {/* Link Previews (Image 2 Google Keep Dark Cards) */}
+        {note.body && note.body.includes('http') && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6, paddingTop: 4 }}>
+            {Array.from(note.body.matchAll(/https?:\/\/[^\s\)]+/g)).slice(0, 3).map((match, idx) => {
+              const url = match[0];
+              let domain = '';
+              let previewTitle = '';
+              let badgeBg = 'rgba(0,0,0,0.12)';
+              let badgeColor = '#94a3b8';
+              let badgeIcon = '🌐';
+
+              try {
+                domain = new URL(url).hostname.replace('www.', '');
+              } catch {
+                domain = url;
+              }
+
+              if (domain.includes('amazon') || url.includes('oreilly')) {
+                previewTitle = "O'Reilly Media";
+                badgeBg = '#ea580c';
+                badgeColor = '#ffffff';
+                badgeIcon = '📚';
+              } else if (domain.includes('thesouledstore')) {
+                previewTitle = 'Online Shopping...';
+                badgeBg = '#334155';
+                badgeColor = '#ffffff';
+                badgeIcon = '🛍️';
+              } else if (domain.includes('sites.google')) {
+                previewTitle = 'Data Science...';
+                badgeBg = '#0284c7';
+                badgeColor = '#ffffff';
+                badgeIcon = '📊';
+              } else if (domain.includes('drive.google')) {
+                previewTitle = 'Google Drive Folder';
+                badgeBg = '#10b981';
+                badgeColor = '#ffffff';
+                badgeIcon = '📁';
+              } else {
+                previewTitle = domain;
+              }
+
+              return (
+                <a
+                  key={idx}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="rounded-xl text-xs flex items-center justify-between gap-2.5 transition-all border overflow-hidden"
+                  style={{ 
+                    background: 'var(--bg-surface-elevated)', 
+                    borderColor: 'var(--border-subtle)',
+                    color: 'var(--text-secondary)',
+                    textDecoration: 'none',
+                    padding: '6px 10px'
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+                    <div 
+                      style={{ 
+                        width: 24, 
+                        height: 24, 
+                        borderRadius: 6, 
+                        background: badgeBg, 
+                        color: badgeColor, 
+                        display: 'flex', 
+                        alignItems: 'center', 
+                        justifyContent: 'center', 
+                        fontSize: 12, 
+                        flexShrink: 0
+                      }}
+                    >
+                      {badgeIcon}
+                    </div>
+                    <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+                      <span style={{ fontSize: 11.5, fontWeight: 600, color: 'var(--text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        {previewTitle}
+                      </span>
+                      <span style={{ fontSize: 10, color: 'var(--text-tertiary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        {domain}
+                      </span>
+                    </div>
+                  </div>
+                  <ExternalLink size={11} style={{ opacity: 0.6, flexShrink: 0 }} />
+                </a>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Footer Controls: Colors & Actions */}
+        <div 
+          onClick={(e) => e.stopPropagation()}
+          style={{ marginTop: "auto", paddingTop: 10, display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: "1px solid var(--border-subtle)" }}
+        >
+          {/* Note color picker dots */}
+          <div style={{ display: "flex", gap: 5 }}>
+            {NOTE_COLORS.map(c => (
+              <button
+                key={c.id}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleSetColor(note, c.id as NoteColorId);
+                }}
+                style={{
+                  width: 14,
+                  height: 14,
+                  borderRadius: "50%",
+                  background: c.id === 'default' ? 'rgba(255,255,255,0.2)' : c.bg,
+                  border: `1.5px solid ${note.color === c.id ? 'var(--text-primary)' : c.border}`,
+                  cursor: "pointer",
+                  padding: 0
+                }}
+                title={c.label}
+              />
+            ))}
+          </div>
+
+          <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
+            <button 
+              onClick={(e) => {
+                e.stopPropagation();
+                onEditTask(note);
+              }} 
+              className="btn-ghost" 
+              style={{ padding: 4 }} 
+              title="Edit Note"
+            >
+              <Edit3 size={13} />
+            </button>
+            <button 
+              onClick={(e) => {
+                e.stopPropagation();
+                trashItem(note.id);
+              }} 
+              className="btn-ghost" 
+              style={{ padding: 4 }} 
+              title="Move to Trash"
+            >
+              <Trash2 size={13} />
+            </button>
+          </div>
+        </div>
+      </div>
+    );
   };
 
   const renderWikiLinksMarkdown = (content: string) => {
@@ -329,9 +529,9 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
         </div>
       )}
 
-      {/* MODE 3: Visual Note Board (Google Keep style pinned multi-column cards & color accents) */}
+      {/* MODE 3: Visual Note Board (Google Keep style pinned multi-column cards & color accents - Image 2) */}
       {viewMode === 'board' && (
-        <>
+        <div style={{ position: "relative", minHeight: "65vh" }}>
           {filteredNotes.length === 0 ? (
             <div className="glass-panel p-10 text-center space-y-4 rounded-2xl border border-slate-200/80 dark:border-white/[0.08]">
               <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto">
@@ -368,143 +568,70 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
               </div>
             </div>
           ) : (
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(290px, 1fr))", gap: 14 }}>
-              {filteredNotes.map(note => {
-                const isPinned = !!note.pinned;
-                const colorStyles = getColorStyles(note.color);
-
-                return (
-                  <div 
-                    key={note.id}
-                    onClick={() => onEditTask(note)}
-                    className="glass-panel"
-                    style={{ 
-                      ...colorStyles,
-                      cursor: "pointer",
-                      borderRadius: 12, 
-                      padding: 16, 
-                      display: "flex", 
-                      flexDirection: "column", 
-                      gap: 10,
-                      boxShadow: isPinned ? "0 4px 16px rgba(245,158,11,0.12)" : "var(--shadow-sm)"
-                    }}
-                  >
-                    {/* Header */}
-                    <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 8 }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: 6, flex: 1 }}>
-                        <span style={{ fontSize: 14, fontWeight: 600, color: "var(--text-primary)" }}>{note.title}</span>
-                      </div>
-                      <button 
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleTogglePin(note);
-                        }} 
-                        className="btn-ghost" 
-                        style={{ padding: 4, color: isPinned ? "#6366f1" : "var(--text-tertiary)" }}
-                        title={isPinned ? "Unpin" : "Pin note"}
-                      >
-                        <Pin size={13} fill={isPinned ? "#6366f1" : "none"} />
-                      </button>
-                    </div>
-
-                    {/* Content snippet */}
-                    {note.body && (
-                      <div style={{ fontSize: 12.5, lineHeight: 1.5, color: "var(--text-secondary)", maxHeight: 120, overflowY: "auto" }}>
-                        {renderWikiLinksMarkdown(note.body)}
-                      </div>
-                    )}
-
-                    {/* Link Previews (Image 2 Google Keep Dark Cards) */}
-                    {note.body && note.body.includes('http') && (
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: 6, paddingTop: 4 }}>
-                        {Array.from(note.body.matchAll(/https?:\/\/[^\s\)]+/g)).slice(0, 2).map((match, idx) => {
-                          const url = match[0];
-                          let domain = '';
-                          try { domain = new URL(url).hostname.replace('www.', ''); } catch { domain = url; }
-                          return (
-                            <a
-                              key={idx}
-                              href={url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={(e) => e.stopPropagation()}
-                              className="px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between gap-2 transition-colors border"
-                              style={{ 
-                                background: 'rgba(0,0,0,0.08)', 
-                                borderColor: 'var(--border-subtle)',
-                                color: 'var(--text-secondary)',
-                                textDecoration: 'none'
-                              }}
-                            >
-                              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: 550 }}>
-                                🌐 {domain}
-                              </span>
-                              <ExternalLink size={10} style={{ opacity: 0.6, flexShrink: 0 }} />
-                            </a>
-                          );
-                        })}
-                      </div>
-                    )}
-
-                    {/* Footer Controls: Colors & Actions */}
-                    <div 
-                      onClick={(e) => e.stopPropagation()}
-                      style={{ marginTop: "auto", paddingTop: 8, display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: "1px solid var(--border-subtle)" }}
-                    >
-                      {/* Note color picker dots */}
-                      <div style={{ display: "flex", gap: 4 }}>
-                        {NOTE_COLORS.map(c => (
-                          <button
-                            key={c.id}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              handleSetColor(note, c.id as NoteColorId);
-                            }}
-                            style={{
-                              width: 12,
-                              height: 12,
-                              borderRadius: "50%",
-                              background: c.id === 'default' ? 'rgba(255,255,255,0.2)' : c.bg,
-                              border: `1px solid ${note.color === c.id ? '#fff' : c.border}`,
-                              cursor: "pointer",
-                              padding: 0
-                            }}
-                            title={c.label}
-                          />
-                        ))}
-                      </div>
-
-                      <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
-                        <button 
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onEditTask(note);
-                          }} 
-                          className="btn-ghost" 
-                          style={{ padding: 4 }} 
-                          title="Edit"
-                        >
-                          <Edit3 size={13} />
-                        </button>
-                        <button 
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            trashItem(note.id);
-                          }} 
-                          className="btn-ghost" 
-                          style={{ padding: 4 }} 
-                          title="Move to Trash"
-                        >
-                          <Trash2 size={13} />
-                        </button>
-                      </div>
-                    </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+              {/* PINNED SECTION (Google Keep Architecture - Image 2) */}
+              {pinnedNotes.length > 0 && (
+                <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, fontWeight: 700, letterSpacing: "0.06em", color: "var(--text-tertiary)", textTransform: "uppercase", paddingLeft: 4 }}>
+                    <Pin size={12} fill="#6366f1" color="#6366f1" />
+                    <span>Pinned ({pinnedNotes.length})</span>
                   </div>
-                );
-              })}
+
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(290px, 1fr))", gap: 14 }}>
+                    {pinnedNotes.map(note => renderKeepCard(note))}
+                  </div>
+                </div>
+              )}
+
+              {/* OTHERS SECTION */}
+              {otherNotes.length > 0 && (
+                <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                  {pinnedNotes.length > 0 && (
+                    <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, fontWeight: 700, letterSpacing: "0.06em", color: "var(--text-tertiary)", textTransform: "uppercase", paddingLeft: 4 }}>
+                      <span>Others ({otherNotes.length})</span>
+                    </div>
+                  )}
+
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(290px, 1fr))", gap: 14 }}>
+                    {otherNotes.map(note => renderKeepCard(note))}
+                  </div>
+                </div>
+              )}
+
+              {/* Keep Floating Action Button (+) */}
+              <button
+                type="button"
+                onClick={() => {
+                  if (onNewNote) onNewNote();
+                  else handleAddNote();
+                }}
+                style={{
+                  position: 'fixed',
+                  bottom: 24,
+                  right: 28,
+                  width: 52,
+                  height: 52,
+                  borderRadius: '50%',
+                  background: 'var(--accent-primary, #2E7D5B)',
+                  color: '#FFFFFF',
+                  border: 'none',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                  boxShadow: '0 8px 24px rgba(0, 0, 0, 0.35)',
+                  zIndex: 40,
+                  transition: 'transform 0.14s ease'
+                }}
+                onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.08)'}
+                onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
+                title="Create New Note (Keep style)"
+              >
+                <Plus size={24} strokeWidth={2.5} />
+              </button>
             </div>
           )}
-        </>
+        </div>
       )}
 
       {/* MODE 2: Xiaomi HyperOS Notes App (Image 5 OLED Pure Black Cards & Categories) */}

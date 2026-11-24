@@ -1118,14 +1118,14 @@ export const NotesAppView: React.FC<NotesAppViewProps> = ({
                 width: 52,
                 height: 52,
                 borderRadius: '50%',
-                background: 'var(--accent-primary, #2E7D5B)',
+                background: '#F59E0B',
                 color: '#FFFFFF',
                 border: 'none',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 cursor: 'pointer',
-                boxShadow: '0 8px 24px rgba(46, 125, 91, 0.35)',
+                boxShadow: '0 8px 24px rgba(245, 158, 11, 0.45), 0 2px 6px rgba(0,0,0,0.3)',
                 transition: 'transform 0.14s ease',
                 zIndex: 40
               }}

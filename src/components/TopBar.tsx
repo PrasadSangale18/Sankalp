@@ -62,7 +62,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   onSetThemeMode,
   activePillar: _activePillar,
   onQuickCapture,
-  onOpenPromptWise: _onOpenPromptWise,
+  onOpenPromptWise,
   onSearchClick,
   pageTitle = "Dashboard",
   onToggleSidebar,
@@ -218,6 +218,19 @@ export const TopBar: React.FC<TopBarProps> = ({
             aria-label="Search or jump to (⌘K)"
           >
             <Search className="w-5 h-5 text-slate-600 dark:text-slate-300" strokeWidth={2} />
+          </button>
+        )}
+
+        {/* PromptWise AI Studio Quick Access Button */}
+        {onOpenPromptWise && (
+          <button
+            type="button"
+            onClick={onOpenPromptWise}
+            className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/10 hover:bg-emerald-500/20 text-[#2E7D5B] dark:text-[#72C68B] border border-emerald-500/20 hover:border-emerald-500/35 transition-all shadow-2xs cursor-pointer active:scale-95"
+            title="PromptWise AI Studio (236+ prompts, playground & optimizer)"
+          >
+            <Sparkles size={12} className="text-amber-500" />
+            <span>AI Studio</span>
           </button>
         )}
 

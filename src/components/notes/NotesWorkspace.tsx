@@ -32,7 +32,8 @@ import {
   LayoutGrid, 
   Layers, 
   ArrowUpRight,
-  GitBranch
+  GitBranch,
+  Share2
 } from 'lucide-react';
 import { NOTE_COLOR_PALETTES } from './noteTheme';
 import { 
@@ -882,6 +883,56 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
         >
           {activeNote ? (
             <>
+              {/* Notion Multi-Document Tabs Bar (Image 4 Parity) */}
+              <div 
+                style={{ 
+                  display: 'flex', 
+                  alignItems: 'center', 
+                  background: 'var(--bg-surface-elevated)', 
+                  borderBottom: '1px solid var(--border-subtle)', 
+                  overflowX: 'auto', 
+                  padding: '0 8px',
+                  scrollbarWidth: 'none'
+                }}
+              >
+                {allNotes.slice(0, 7).map(n => {
+                  const isTabActive = activeNote.id === n.id;
+                  return (
+                    <button
+                      key={n.id}
+                      onClick={() => setSelectedNoteId(n.id)}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 6,
+                        padding: '8px 14px',
+                        borderBottom: isTabActive ? '2px solid var(--accent-primary)' : '2px solid transparent',
+                        background: isTabActive ? 'var(--bg-surface)' : 'transparent',
+                        color: isTabActive ? 'var(--text-primary)' : 'var(--text-tertiary)',
+                        fontSize: 12,
+                        fontWeight: isTabActive ? 650 : 500,
+                        cursor: 'pointer',
+                        borderTop: 'none',
+                        borderLeft: 'none',
+                        borderRight: 'none',
+                        whiteSpace: 'nowrap',
+                        transition: 'all 0.12s ease'
+                      }}
+                    >
+                      <span style={{ width: 6, height: 6, borderRadius: '50%', background: n.pinned ? '#F59E0B' : 'var(--accent-primary)' }} />
+                      <span>{n.title.length > 22 ? n.title.slice(0, 20) + '…' : n.title}</span>
+                    </button>
+                  );
+                })}
+                <button
+                  onClick={handleCreateNewNote}
+                  style={{ background: 'none', border: 'none', padding: '8px 10px', color: 'var(--text-tertiary)', cursor: 'pointer', display: 'flex', alignItems: 'center' }}
+                  title="New Tab / Page (+)"
+                >
+                  <Plus size={14} />
+                </button>
+              </div>
+
               {/* Editor Top Control Bar */}
               <div 
                 style={{
@@ -890,7 +941,7 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
-                  background: "var(--bg-surface-elevated)",
+                  background: "var(--bg-surface)",
                   gap: 12,
                   flexWrap: "wrap"
                 }}
@@ -1332,6 +1383,31 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
                   width: "100%"
                 }}
               >
+                {/* Notion Breadcrumbs & Page Metadata (Image 4 Parity) */}
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 11.5, color: 'var(--text-tertiary)', paddingBottom: 6, borderBottom: '1px solid var(--border-subtle)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <span style={{ fontWeight: 600, color: 'var(--text-secondary)' }}>{activeNote.category || 'Second Brain'}</span>
+                    <span>/</span>
+                    <span style={{ fontWeight: 500 }}>{activeNote.title.length > 30 ? activeNote.title.slice(0, 28) + '…' : activeNote.title}</span>
+                    <span>•</span>
+                    <span style={{ fontSize: 10, padding: '1px 6px', borderRadius: 4, background: 'var(--bg-surface-elevated)' }}>Private</span>
+                    <span>•</span>
+                    <span>Edited {formatRelativeTime(activeNote.updatedAt || Date.now())}</span>
+                  </div>
+                  <button
+                    onClick={async () => {
+                      await copyNoteToClipboard(activeNote);
+                      setCopiedFeedback(true);
+                      setTimeout(() => setCopiedFeedback(false), 2000);
+                    }}
+                    style={{ background: 'none', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer', fontSize: 11, display: 'flex', alignItems: 'center', gap: 4 }}
+                    title="Share / Copy Link"
+                  >
+                    <Share2 size={12} />
+                    <span>{copiedFeedback ? 'Copied!' : 'Share'}</span>
+                  </button>
+                </div>
+
                 {/* Clean Title Input */}
                 <input
                   ref={titleInputRef}

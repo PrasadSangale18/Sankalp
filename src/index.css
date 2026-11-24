@@ -121,6 +121,7 @@
 
   /* Surfaces - Porcelain Light Canvas */
   --bg-base: #F8FAFC;
+  --bg-canvas: #F8FAFC;
   --bg-sidebar: #FFFFFF;
   --bg-surface: #FFFFFF;
   --bg-surface-elevated: #F1F5F9;
@@ -214,6 +215,7 @@
 
   /* Surfaces - Nature Green Forest Theme */
   --bg-base: #101510;
+  --bg-canvas: #101510;
   --bg-sidebar: #0C100C;
   --bg-surface: #181F19;
   --bg-surface-elevated: #202A21;
@@ -305,6 +307,7 @@
 
   /* Surfaces - True OLED Pure Black */
   --bg-base: #000000;
+  --bg-canvas: #000000;
   --bg-sidebar: #050505;
   --bg-surface: #0E0E0E;
   --bg-surface-elevated: #161616;

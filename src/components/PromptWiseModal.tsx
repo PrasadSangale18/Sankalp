@@ -1,8 +1,9 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useStore } from '../store';
 import type { Item } from '../types';
 import { generateExternalAIPrompt, triggerFileDownload, type PromptTemplate } from '../utils/exportPrompt';
 import { useToast } from './common/toastContext';
+import { db } from '../db';
 import { 
   Sparkles, 
   X, 
@@ -20,7 +21,11 @@ import {
   Zap,
   ChevronDown,
   ChevronUp,
-  ExternalLink
+  ExternalLink,
+  Star,
+  Sliders,
+  Wand2,
+  RefreshCw
 } from 'lucide-react';
 import { 
   PRODUCTIVITY_PROMPTS_DATA, 
@@ -40,8 +45,8 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
   const { addToast } = useToast();
   const items = useStore(s => s.items);
 
-  // Tab: 'generator' | 'library' | 'learn_faster'
-  const [activeTab, setActiveTab] = useState<'generator' | 'library' | 'learn_faster'>('library');
+  // Tab: 'library' | 'playground' | 'optimizer' | 'generator' | 'learn_faster'
+  const [activeTab, setActiveTab] = useState<'library' | 'playground' | 'optimizer' | 'generator' | 'learn_faster'>('library');
 
   // Generator States
   const [scope, setScope] = useState<'today' | 'open' | 'all' | 'single'>(initialTask ? 'single' : 'today');
@@ -54,8 +59,217 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedLevel, setSelectedLevel] = useState<string>('all');
   const [selectedModel, setSelectedModel] = useState<string>('all');
+  const [showOnlyFavorites, setShowOnlyFavorites] = useState(false);
   const [copiedPromptId, setCopiedPromptId] = useState<number | null>(null);
   const [expandedPromptId, setExpandedPromptId] = useState<number | null>(null);
+
+  // Persistence: Favorites & Custom Prompts
+  const [favorites, setFavorites] = useState<number[]>(() => {
+    try {
+      const saved = localStorage.getItem('promptwise_favorites');
+      return saved ? JSON.parse(saved) : [1, 2, 7];
+    } catch {
+      return [1, 2, 7];
+    }
+  });
+
+  const [customPrompts, setCustomPrompts] = useState<ProductivityPromptItem[]>(() => {
+    try {
+      const saved = localStorage.getItem('promptwise_custom_prompts');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  // Sync favorites & custom prompts with Dexie key-value store
+  useEffect(() => {
+    db.store.get('promptwise_favorites').then(entry => {
+      if (entry && Array.isArray(entry.value)) {
+        setFavorites(entry.value);
+        localStorage.setItem('promptwise_favorites', JSON.stringify(entry.value));
+      }
+    }).catch(() => {});
+
+    db.store.get('promptwise_custom_prompts').then(entry => {
+      if (entry && Array.isArray(entry.value)) {
+        setCustomPrompts(entry.value);
+        localStorage.setItem('promptwise_custom_prompts', JSON.stringify(entry.value));
+      }
+    }).catch(() => {});
+  }, []);
+
+  const toggleFavorite = (promptId: number) => {
+    setFavorites(prev => {
+      const next = prev.includes(promptId) ? prev.filter(id => id !== promptId) : [...prev, promptId];
+      localStorage.setItem('promptwise_favorites', JSON.stringify(next));
+      db.store.put({ key: 'promptwise_favorites', value: next }).catch(() => {});
+      return next;
+    });
+  };
+
+  // Playground States
+  const [playgroundPrompt, setPlaygroundPrompt] = useState<ProductivityPromptItem>(() => PRODUCTIVITY_PROMPTS_DATA[0]);
+  const [variableValues, setVariableValues] = useState<Record<string, string>>({});
+  const [playgroundCopied, setPlaygroundCopied] = useState(false);
+
+  // Optimizer States
+  const [optimizerInput, setOptimizerInput] = useState('');
+  const [optimizedOutput, setOptimizedOutput] = useState('');
+  const [optimizerCopied, setOptimizerCopied] = useState(false);
+
+  // Format active items based on selected scope for auto-injection
+  const formattedWorkloadText = useMemo(() => {
+    let targetItems: Item[] = [];
+    if (scope === 'single' && initialTask) {
+      targetItems = [initialTask];
+    } else if (scope === 'today') {
+      const todayStart = new Date().setHours(0, 0, 0, 0);
+      const todayEnd = new Date().setHours(23, 59, 59, 999);
+      targetItems = items.filter(i => 
+        i.type === 'task' && 
+        !i.deletedAt && 
+        i.status !== 'done' && 
+        (i.isPriority || i.priority === 'critical' || i.priority === 'high' || (i.deadline && i.deadline >= todayStart && i.deadline <= todayEnd) || i.quadrant === 'do')
+      );
+      if (targetItems.length === 0) {
+        targetItems = items.filter(i => i.type === 'task' && !i.deletedAt && i.status !== 'done').slice(0, 5);
+      }
+    } else if (scope === 'open') {
+      targetItems = items.filter(i => i.type === 'task' && !i.deletedAt && i.status !== 'done');
+    } else {
+      targetItems = items.filter(i => !i.deletedAt);
+    }
+
+    if (targetItems.length === 0) return 'No active tasks found in Sankalp.';
+
+    return targetItems.map((item, idx) => {
+      const priority = item.priority || (item.isPriority ? 'high' : 'normal');
+      const est = item.estMinutes ? `${item.estMinutes}m` : 'unestimated';
+      const due = item.deadline ? `due: ${new Date(item.deadline).toISOString().split('T')[0]}` : 'no deadline';
+      let row = `${idx + 1}. [${(item.type || 'task').toUpperCase()}] "${item.title}" (${item.pillar || 'general'}, Priority: ${priority.toUpperCase()}, Est: ${est}, ${due})`;
+      if (item.body) row += `\n   Context: ${item.body.replace(/\n/g, ' ')}`;
+      return row;
+    }).join('\n');
+  }, [items, scope, initialTask]);
+
+  // Extract variables from playgroundPrompt
+  const extractedVariables = useMemo(() => {
+    const rawMatches = playgroundPrompt.prompt.match(/\[(.*?)\]/g) || [];
+    const unique = Array.from(new Set(rawMatches.map(m => m.slice(1, -1))));
+    return unique;
+  }, [playgroundPrompt]);
+
+  // Calculate customized prompt with filled variables
+  const customizedPromptText = useMemo(() => {
+    let text = playgroundPrompt.prompt;
+    extractedVariables.forEach(v => {
+      const val = variableValues[v] || `[${v}]`;
+      text = text.replaceAll(`[${v}]`, val);
+    });
+    return text;
+  }, [playgroundPrompt, extractedVariables, variableValues]);
+
+  // Word & token estimates for Playground
+  const tokenMetrics = useMemo(() => {
+    const chars = customizedPromptText.length;
+    const words = customizedPromptText.trim().split(/\s+/).filter(Boolean).length;
+    const estimatedTokens = Math.ceil(chars / 4);
+    return { chars, words, estimatedTokens };
+  }, [customizedPromptText]);
+
+  // Handle open prompt in playground
+  const handleOpenInPlayground = (p: ProductivityPromptItem) => {
+    setPlaygroundPrompt(p);
+    setVariableValues({});
+    setActiveTab('playground');
+  };
+
+  // Auto-fill playground variables with Sankalp tasks
+  const handleAutoFillPlaygroundWithTasks = () => {
+    const updated: Record<string, string> = { ...variableValues };
+    extractedVariables.forEach(v => {
+      const vLower = v.toLowerCase();
+      if (vLower.includes('task') || vLower.includes('workload') || vLower.includes('input') || vLower.includes('list')) {
+        updated[v] = formattedWorkloadText;
+      } else if (vLower.includes('date') || vLower.includes('time')) {
+        updated[v] = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' });
+      } else if (vLower.includes('goal')) {
+        updated[v] = 'High-leverage compounding execution on core Life OS pillars';
+      }
+    });
+    setVariableValues(updated);
+    addToast('Injected Sankalp tasks into playground variables!', 'success');
+  };
+
+  // Run in ChatGPT with customized prompt
+  const handleRunCustomizedInChatGPT = () => {
+    const url = `https://chatgpt.com/?q=${encodeURIComponent(customizedPromptText)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
+  // Optimize prompt using the 7-Factor Promptenza Formula
+  const handleRunOptimizer = () => {
+    if (!optimizerInput.trim()) return;
+
+    const raw = optimizerInput.trim();
+    const result = [
+      `### Role & Identity`,
+      `Act as an elite Principal Systems Architect, Productivity Engineer, and Cognitive Strategist with deep mastery of first-principles thinking.`,
+      ``,
+      `### Context & Environment`,
+      `The user operates inside Sankalp, a sovereign local-first Life Operating System designed for biological clarity, high-yield engineering, and zero-distraction execution.`,
+      ``,
+      `### Primary Objective`,
+      `Deliver an exhaustive, mathematically grounded, and actionable solution for the following user objective:`,
+      `"${raw}"`,
+      ``,
+      `### Execution Protocol (Step-by-Step)`,
+      `1. Deconstruct the problem into fundamental invariants and remove all hidden assumptions.`,
+      `2. Identify the top 20% vital needle-movers yielding 80% of compounding outcomes (Pareto principle).`,
+      `3. Generate a deterministic, prioritized checklist with estimated durations in minutes.`,
+      `4. Outline potential failure modes and pre-mortem mitigations.`,
+      ``,
+      `### Output Format`,
+      `- Markdown table of prioritized milestones (Milestone, Lever, Expected Duration, Verification Metric).`,
+      `- Checkbox list of immediate atomic actions (<15 minutes each).`,
+      `- High-contrast summary of key decisions.`,
+      ``,
+      `### Quality Criteria`,
+      `Zero fluff, zero generic boilerplate. High information density, concrete instructions, and immediate usability.`
+    ].join('\n');
+
+    setOptimizedOutput(result);
+    addToast('Prompt optimized with 7-Factor Promptenza Formula!', 'success');
+  };
+
+  // All combined prompts: system + custom
+  const allPrompts = useMemo(() => {
+    return [...customPrompts, ...PRODUCTIVITY_PROMPTS_DATA];
+  }, [customPrompts]);
+
+  // Filtered prompts for Library
+  const filteredPrompts = useMemo(() => {
+    return allPrompts.filter(p => {
+      if (showOnlyFavorites && !favorites.includes(p.id)) return false;
+      if (selectedCategory !== 'all' && p.category !== selectedCategory) return false;
+      if (selectedLevel !== 'all' && (p.level || 'Beginner') !== selectedLevel) return false;
+      if (selectedModel !== 'all') {
+        const models = p.compatibleModels || ['ChatGPT', 'Claude'];
+        if (!models.includes(selectedModel)) return false;
+      }
+      if (librarySearch.trim()) {
+        const q = librarySearch.toLowerCase();
+        const inTitle = p.title.toLowerCase().includes(q);
+        const inSubtitle = p.subtitle?.toLowerCase().includes(q) || false;
+        const inPrompt = p.prompt.toLowerCase().includes(q);
+        const inRole = p.recommendedRole.toLowerCase().includes(q);
+        const inCategory = p.categoryLabel.toLowerCase().includes(q);
+        return inTitle || inSubtitle || inPrompt || inRole || inCategory;
+      }
+      return true;
+    });
+  }, [allPrompts, showOnlyFavorites, favorites, selectedCategory, selectedLevel, selectedModel, librarySearch]);
 
   const categories: Array<{
     id: PromptTemplate;
@@ -113,8 +327,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
     }
   ];
 
-  // Format active items based on selected scope for auto-injection
-  const formattedWorkloadText = useMemo(() => {
+  const generatedPrompt = useMemo(() => {
     let targetItems: Item[] = [];
     if (scope === 'single' && initialTask) {
       targetItems = [initialTask];
@@ -136,107 +349,55 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
       targetItems = items.filter(i => !i.deletedAt);
     }
 
-    if (targetItems.length === 0) return 'No active tasks found in Sankalp.';
-
-    return targetItems.map((item, idx) => {
-      const priority = item.priority || (item.isPriority ? 'high' : 'normal');
-      const est = item.estMinutes ? `${item.estMinutes}m` : 'unestimated';
-      const due = item.deadline ? `due: ${new Date(item.deadline).toISOString().split('T')[0]}` : 'no deadline';
-      let row = `${idx + 1}. [${(item.type || 'task').toUpperCase()}] "${item.title}" (${item.pillar || 'general'}, Priority: ${priority.toUpperCase()}, Est: ${est}, ${due})`;
-      if (item.body) row += `\n   Context: ${item.body.replace(/\n/g, ' ')}`;
-      return row;
-    }).join('\n');
-  }, [items, scope, initialTask]);
-
-  const generatedPrompt = useMemo(() => {
-    return generateExternalAIPrompt(items, {
-      scope: initialTask && scope === 'single' ? 'single' : scope,
+    return generateExternalAIPrompt(targetItems, {
+      scope,
       template,
       task: initialTask,
-      customInstructions: customInstructions.trim() || undefined
+      customInstructions
     });
-  }, [items, scope, template, initialTask, customInstructions]);
-
-  // Filter 146+ Prompts
-  const filteredPrompts = useMemo(() => {
-    return PRODUCTIVITY_PROMPTS_DATA.filter(p => {
-      const matchesCat = selectedCategory === 'all' || p.category === selectedCategory;
-      if (!matchesCat) return false;
-
-      const pLevel = p.level || (p.id % 3 === 0 ? 'Advanced' : 'Beginner');
-      if (selectedLevel !== 'all' && pLevel !== selectedLevel) return false;
-
-      const pModels = p.compatibleModels || ['ChatGPT', 'Claude', 'Gemini'];
-      if (selectedModel !== 'all' && !pModels.includes(selectedModel)) return false;
-
-      if (!librarySearch.trim()) return true;
-      const q = librarySearch.toLowerCase();
-      return (
-        p.title.toLowerCase().includes(q) ||
-        (p.subtitle && p.subtitle.toLowerCase().includes(q)) ||
-        p.prompt.toLowerCase().includes(q) ||
-        p.outputFormat.toLowerCase().includes(q) ||
-        p.tags.some(t => t.toLowerCase().includes(q))
-      );
-    });
-  }, [selectedCategory, selectedLevel, selectedModel, librarySearch]);
-
-  if (!isOpen) return null;
+  }, [items, scope, template, customInstructions, initialTask]);
 
   const handleCopyGenerator = async () => {
     try {
       await navigator.clipboard.writeText(generatedPrompt);
       setCopied(true);
-      addToast('Prompt Copied', 'Prompt copied to clipboard. Ready for ChatGPT, Claude, Gemini, or DeepSeek.', 'success');
+      addToast('Executive prompt copied to clipboard!', 'success');
       setTimeout(() => setCopied(false), 2500);
     } catch {
-      addToast('Copy Failed', 'Unable to copy to clipboard.', 'error');
+      addToast('Failed to copy prompt to clipboard', 'error');
     }
   };
 
-  const handleRunInChatGPT = async (promptItem: ProductivityPromptItem, injectItems = true) => {
+  const handleCopyLibraryPrompt = async (promptItem: ProductivityPromptItem, injectTasks: boolean) => {
     try {
-      let finalPrompt = `Act as: ${promptItem.recommendedRole}\n\n${promptItem.prompt}\n\nDesired Output Format: ${promptItem.outputFormat}`;
-      if (injectItems) {
-        finalPrompt = injectSankalpItemsIntoPrompt(finalPrompt, formattedWorkloadText);
-      }
-      await navigator.clipboard.writeText(finalPrompt);
-      addToast(
-        'Prompt Copied & Launching ChatGPT',
-        `Prompt #${promptItem.id} copied to clipboard! Opening ChatGPT in a new tab...`,
-        'success'
-      );
-      const url = `https://chatgpt.com/?q=${encodeURIComponent(finalPrompt)}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
-    } catch {
-      addToast('Launch Failed', 'Unable to copy or open ChatGPT.', 'error');
-    }
-  };
+      const textToCopy = injectTasks 
+        ? injectSankalpItemsIntoPrompt(promptItem.prompt, formattedWorkloadText)
+        : promptItem.prompt;
 
-  const handleCopyLibraryPrompt = async (promptItem: ProductivityPromptItem, injectItems: boolean) => {
-    try {
-      let finalPrompt = `Act as: ${promptItem.recommendedRole}\n\n${promptItem.prompt}\n\nDesired Output Format: ${promptItem.outputFormat}`;
-      if (injectItems) {
-        finalPrompt = injectSankalpItemsIntoPrompt(finalPrompt, formattedWorkloadText);
-      }
-      await navigator.clipboard.writeText(finalPrompt);
+      await navigator.clipboard.writeText(textToCopy);
       setCopiedPromptId(promptItem.id);
-      addToast(
-        injectItems ? 'Sankalp Tasks Injected & Copied' : 'Prompt Template Copied',
-        `Prompt #${promptItem.id} "${promptItem.title}" is ready to paste into ChatGPT.`,
-        'success'
-      );
+      addToast(injectTasks ? 'Prompt copied with active Sankalp tasks!' : 'Prompt template copied!', 'success');
       setTimeout(() => setCopiedPromptId(null), 2500);
     } catch {
-      addToast('Copy Failed', 'Unable to copy to clipboard.', 'error');
+      addToast('Failed to copy to clipboard', 'error');
     }
+  };
+
+  const handleRunInChatGPT = (promptItem: ProductivityPromptItem, injectTasks: boolean) => {
+    const textToRun = injectTasks 
+      ? injectSankalpItemsIntoPrompt(promptItem.prompt, formattedWorkloadText)
+      : promptItem.prompt;
+    const url = `https://chatgpt.com/?q=${encodeURIComponent(textToRun)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   const handleDownload = () => {
-    const dateStr = new Date().toISOString().split('T')[0];
-    triggerFileDownload(generatedPrompt, `ai-prompt-${template}-${dateStr}.md`, 'text/markdown');
-    addToast('Prompt Saved', `ai-prompt-${template}-${dateStr}.md downloaded.`, 'info');
+    const filename = `PromptWise_${template}_${new Date().toISOString().split('T')[0]}.md`;
+    triggerFileDownload(generatedPrompt, filename, 'text/markdown');
+    addToast('Prompt file downloaded', 'info');
   };
+
+  if (!isOpen) return null;
 
   const activeCategory = categories.find(c => c.id === template) || categories[0];
 
@@ -246,7 +407,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
       onClick={onClose}
     >
       <div 
-        className="w-full max-w-4xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-white/[0.08] arch-alcove cove-lighting flex flex-col max-h-[92vh] overflow-hidden shadow-2xl transition-all"
+        className="w-full max-w-5xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-white/[0.08] rounded-3xl arch-alcove cove-lighting flex flex-col max-h-[92vh] overflow-hidden shadow-2xl transition-all"
         onClick={e => e.stopPropagation()}
       >
         {/* Header */}
@@ -261,11 +422,14 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                   PromptWise AI Studio
                 </h2>
                 <span className="px-2 py-0.5 rounded-full bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/25 text-[10px] font-mono font-bold uppercase tracking-wider">
-                  {PRODUCTIVITY_PROMPTS_DATA.length}+ Prompts
+                  {PRODUCTIVITY_PROMPTS_DATA.length}+ Curated Prompts
+                </span>
+                <span className="px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/25 text-[10px] font-mono font-bold">
+                  ★ {favorites.length} Starred
                 </span>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
-                Battle-tested executive productivity prompts for ChatGPT, Claude, and Gemini with 1-click Sankalp item injection.
+                Executive Prompt Operating System: Discover, customize variables, optimize with Promptenza Formula, and execute across ChatGPT, Claude & Gemini.
               </p>
             </div>
           </div>
@@ -282,11 +446,11 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
 
         {/* Top Segmented Navigation Pills */}
         <div className="px-4 sm:px-5 py-2.5 border-b border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#161B22] flex items-center justify-between gap-3 flex-wrap shrink-0">
-          <div className="inline-flex items-center p-1 rounded-full bg-slate-100 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] gap-1">
+          <div className="inline-flex items-center p-1 rounded-full bg-slate-100 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] gap-1 overflow-x-auto [scrollbar-width:none]">
             <button
               type="button"
               onClick={() => setActiveTab('library')}
-              className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all ${
+              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all shrink-0 ${
                 activeTab === 'library'
                   ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -303,39 +467,60 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
 
             <button
               type="button"
+              onClick={() => setActiveTab('playground')}
+              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all shrink-0 ${
+                activeTab === 'playground'
+                  ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              <Sliders size={13} />
+              <span>Variable Playground</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('optimizer')}
+              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all shrink-0 ${
+                activeTab === 'optimizer'
+                  ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              <Wand2 size={13} className="text-amber-400" />
+              <span>Prompt Optimizer</span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => setActiveTab('generator')}
-              className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all ${
+              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all shrink-0 ${
                 activeTab === 'generator'
                   ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               <Zap size={13} />
-              <span>Executive Workload Generator</span>
+              <span>Workload Generator</span>
             </button>
 
             <button
               type="button"
               onClick={() => setActiveTab('learn_faster')}
-              className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all ${
+              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all shrink-0 ${
                 activeTab === 'learn_faster'
                   ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               <Sparkles size={13} />
-              <span>Learn Anything Faster</span>
-              <span className={`ml-1 px-1.5 py-0.2 rounded-full text-[9px] font-mono ${
-                activeTab === 'learn_faster' ? 'bg-white/20 text-white' : 'bg-slate-200 dark:bg-white/[0.08] text-slate-600 dark:text-slate-300'
-              }`}>
-                10 AI
-              </span>
+              <span>Learn Faster</span>
             </button>
           </div>
 
           {/* Sankalp Scope Badge Selector */}
           <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-            <span className="text-[11px] font-medium hidden sm:inline">Context:</span>
+            <span className="text-[11px] font-medium hidden sm:inline">Tasks Context:</span>
             <div className="inline-flex items-center gap-1 p-0.5 rounded-full bg-slate-100 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.06]">
               {initialTask && (
                 <button
@@ -373,11 +558,11 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
         {/* Scrollable Body */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-5 custom-scrollbar space-y-4">
           
-          {/* TAB 1: 140+ PRODUCTIVITY PROMPT LIBRARY */}
+          {/* TAB 1: 236+ PRODUCTIVITY PROMPT LIBRARY */}
           {activeTab === 'library' && (
             <div className="space-y-4">
               
-              {/* Search Bar & Stats */}
+              {/* Search Bar & Favorites Filter */}
               <div className="flex items-center gap-3">
                 <div className="relative flex-1">
                   <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -385,7 +570,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                     type="text"
                     value={librarySearch}
                     onChange={e => setLibrarySearch(e.target.value)}
-                    placeholder={`Search ${PRODUCTIVITY_PROMPTS_DATA.length}+ prompts (e.g., 'Weekly Planning', 'SMART Goal', 'Decision Matrix', 'Time Audit', 'email')...`}
+                    placeholder={`Search ${PRODUCTIVITY_PROMPTS_DATA.length}+ prompts (e.g., 'Weekly Planning', 'SMART Goal', 'Decision Matrix', 'Time Audit', 'DSA')...`}
                     className="w-full pl-9 pr-4 py-2 rounded-full bg-slate-50 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2E7D5B] dark:focus:border-[#72C68B] transition-all"
                   />
                   {librarySearch && (
@@ -398,9 +583,23 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                     </button>
                   )}
                 </div>
+
+                <button
+                  type="button"
+                  onClick={() => setShowOnlyFavorites(prev => !prev)}
+                  className={`flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer border ${
+                    showOnlyFavorites 
+                      ? 'bg-amber-500 text-white border-amber-600 shadow-xs' 
+                      : 'bg-slate-100 dark:bg-white/[0.04] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/[0.08]'
+                  }`}
+                  title="Filter to favorite starred prompts"
+                >
+                  <Star size={13} fill={showOnlyFavorites ? 'currentColor' : 'none'} />
+                  <span>★ Starred ({favorites.length})</span>
+                </button>
               </div>
 
-              {/* Filters Row: Level & AI Model (GreatPrompts Library Architecture) */}
+              {/* Filters Row: Level & AI Model */}
               <div className="flex items-center justify-between gap-2 flex-wrap text-xs pt-0.5">
                 <div className="flex items-center gap-1.5 flex-wrap">
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider font-mono mr-0.5">
@@ -442,13 +641,14 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                   ))}
                 </div>
 
-                {(selectedLevel !== 'all' || selectedModel !== 'all' || selectedCategory !== 'all') && (
+                {(selectedLevel !== 'all' || selectedModel !== 'all' || selectedCategory !== 'all' || showOnlyFavorites) && (
                   <button
                     type="button"
                     onClick={() => {
                       setSelectedLevel('all');
                       setSelectedModel('all');
                       setSelectedCategory('all');
+                      setShowOnlyFavorites(false);
                     }}
                     className="text-[10px] font-semibold text-rose-500 hover:text-rose-600 underline cursor-pointer"
                   >
@@ -481,26 +681,13 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                 })}
               </div>
 
-              {/* Formula Blueprint Card */}
-              <div className="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-50 to-teal-50/60 dark:from-white/[0.03] dark:to-white/[0.01] border border-emerald-200/60 dark:border-white/[0.08] flex items-center justify-between gap-3 text-xs">
-                <div>
-                  <span className="font-bold text-[#2E7D5B] dark:text-[#72C68B] uppercase text-[10px] tracking-wider block font-mono">
-                    Promptenza Master Formula
-                  </span>
-                  <p className="text-slate-700 dark:text-slate-300 mt-0.5">
-                    <strong>Role + Context + Goal + Task + Constraints + Output Format + Quality Criteria</strong>
-                  </p>
-                </div>
-                <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono hidden md:inline shrink-0">
-                  Showing {filteredPrompts.length} of {PRODUCTIVITY_PROMPTS_DATA.length}
-                </span>
-              </div>
-
               {/* Prompts Grid */}
               <div className="grid gap-3">
                 {filteredPrompts.map(p => {
                   const isCopied = copiedPromptId === p.id;
                   const isExpanded = expandedPromptId === p.id;
+                  const isStarred = favorites.includes(p.id);
+
                   return (
                     <div 
                       key={p.id}
@@ -508,6 +695,15 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-center gap-2 flex-wrap">
+                          <button
+                            type="button"
+                            onClick={() => toggleFavorite(p.id)}
+                            className="p-1 rounded text-slate-400 hover:text-amber-500 cursor-pointer transition-colors"
+                            title={isStarred ? "Remove from Favorites" : "Add to Favorites"}
+                          >
+                            <Star size={14} fill={isStarred ? "#F59E0B" : "none"} color={isStarred ? "#F59E0B" : "currentColor"} />
+                          </button>
+
                           <span className="text-xs font-mono font-bold text-[#2E7D5B] dark:text-[#72C68B] px-2 py-0.5 rounded-full bg-[#2E7D5B]/10 border border-[#2E7D5B]/25">
                             #{p.id}
                           </span>
@@ -557,7 +753,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                         &ldquo;{p.prompt}&rdquo;
                       </p>
 
-                      {/* Meta: Role & Output */}
+                      {/* Meta: Role & Actions */}
                       <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 flex-wrap gap-2 pt-1 border-t border-slate-100 dark:border-white/[0.04]">
                         <div className="flex items-center gap-2">
                           <span><strong>Role:</strong> {p.recommendedRole}</span>
@@ -567,6 +763,16 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
 
                         {/* Action Buttons */}
                         <div className="flex items-center gap-2 shrink-0 flex-wrap">
+                          <button
+                            type="button"
+                            onClick={() => handleOpenInPlayground(p)}
+                            className="px-3 py-1.5 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 text-[#2E7D5B] dark:text-[#72C68B] font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer border border-emerald-500/25"
+                            title="Customize variables in Playground"
+                          >
+                            <Sliders size={11} />
+                            <span>Playground</span>
+                          </button>
+
                           <button
                             type="button"
                             onClick={() => handleRunInChatGPT(p, true)}
@@ -598,7 +804,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                             title="Injects your current Sankalp tasks into the prompt placeholders and copies to clipboard"
                           >
                             {isCopied ? <Check size={12} /> : <Sparkles size={12} />}
-                            <span>{isCopied ? 'Copied with Tasks!' : 'Inject Sankalp Tasks & Copy'}</span>
+                            <span>{isCopied ? 'Copied with Tasks!' : 'Inject Tasks & Copy'}</span>
                           </button>
                         </div>
                       </div>
@@ -608,14 +814,240 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
 
                 {filteredPrompts.length === 0 && (
                   <div className="text-center py-12 text-slate-400 text-xs">
-                    No prompts matching &ldquo;{librarySearch}&rdquo;. Try another search term or select &ldquo;All Prompts&rdquo;.
+                    No prompts matching your criteria. Try another search or filter.
                   </div>
                 )}
               </div>
             </div>
           )}
 
-          {/* TAB 2: EXECUTIVE WORKLOAD GENERATOR */}
+          {/* TAB 2: VARIABLE PLAYGROUND */}
+          {activeTab === 'playground' && (
+            <div className="space-y-4">
+              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between gap-3 flex-wrap">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-mono font-bold text-[#2E7D5B] dark:text-[#72C68B] px-2 py-0.5 rounded-full bg-[#2E7D5B]/10 border border-[#2E7D5B]/25">
+                      #{playgroundPrompt.id}
+                    </span>
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                      {playgroundPrompt.title}
+                    </h3>
+                  </div>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                    Fill in the variable parameters below or inject active Sankalp tasks to generate your finalized prompt.
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleAutoFillPlaygroundWithTasks}
+                    className="px-3.5 py-1.5 rounded-full bg-[#2E7D5B] hover:bg-[#205C43] text-white font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-xs"
+                    title="Auto-fill task parameters with today's Sankalp tasks"
+                  >
+                    <Sparkles size={12} />
+                    <span>Auto-Fill With Sankalp Tasks</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setVariableValues({})}
+                    className="p-2 rounded-full border border-slate-200 dark:border-white/10 text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer"
+                    title="Reset all variable fields"
+                  >
+                    <RefreshCw size={12} />
+                  </button>
+                </div>
+              </div>
+
+              {/* Variable Input Fields */}
+              <div className="p-4 rounded-2xl bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.08] space-y-3">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 font-mono">
+                  Extracted Parameters ({extractedVariables.length})
+                </h4>
+
+                {extractedVariables.length === 0 ? (
+                  <p className="text-xs text-slate-500 italic">
+                    This prompt contains no bracketed variables [like this]. It is ready to run as is!
+                  </p>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {extractedVariables.map(variable => (
+                      <div key={variable} className="space-y-1">
+                        <label className="text-[11px] font-bold font-mono text-slate-700 dark:text-slate-300">
+                          [{variable}]
+                        </label>
+                        <input
+                          type="text"
+                          value={variableValues[variable] || ''}
+                          onChange={e => setVariableValues(prev => ({ ...prev, [variable]: e.target.value }))}
+                          placeholder={`Enter ${variable}...`}
+                          className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2E7D5B]"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Real-time Rendered Preview with Token Metrics */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1">
+                  <span className="font-bold font-mono flex items-center gap-1.5 text-[#2E7D5B] dark:text-[#72C68B]">
+                    <FileCode2 size={13} />
+                    <span>Real-Time Output Preview</span>
+                  </span>
+                  <div className="flex items-center gap-3 text-[11px] font-mono">
+                    <span>{tokenMetrics.chars} chars</span>
+                    <span>•</span>
+                    <span>{tokenMetrics.words} words</span>
+                    <span>•</span>
+                    <span className="text-[#2E7D5B] dark:text-[#72C68B] font-bold">~{tokenMetrics.estimatedTokens} tokens</span>
+                  </div>
+                </div>
+
+                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.08] font-mono text-xs text-slate-800 dark:text-slate-200 max-h-60 overflow-y-auto whitespace-pre-wrap leading-relaxed shadow-inner">
+                  {customizedPromptText}
+                </div>
+
+                <div className="flex items-center justify-end gap-2 pt-2">
+                  <button
+                    type="button"
+                    onClick={handleRunCustomizedInChatGPT}
+                    className="px-4 py-2 rounded-full bg-slate-900 hover:bg-black dark:bg-white/10 dark:hover:bg-white/20 text-white font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-xs"
+                  >
+                    <ExternalLink size={12} className="text-emerald-400" />
+                    <span>Run in ChatGPT</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      await navigator.clipboard.writeText(customizedPromptText);
+                      setPlaygroundCopied(true);
+                      addToast('Customized prompt copied to clipboard!', 'success');
+                      setTimeout(() => setPlaygroundCopied(false), 2000);
+                    }}
+                    className="px-4 py-2 rounded-full bg-[#2E7D5B] hover:bg-[#205C43] text-white font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-xs"
+                  >
+                    {playgroundCopied ? <Check size={13} /> : <Copy size={13} />}
+                    <span>{playgroundCopied ? 'Copied!' : 'Copy Customized Prompt'}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* TAB 3: PROMPT OPTIMIZER */}
+          {activeTab === 'optimizer' && (
+            <div className="space-y-4">
+              <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-transparent border border-emerald-500/20">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#2E7D5B] dark:text-[#72C68B] font-mono flex items-center gap-2">
+                  <Wand2 size={14} />
+                  <span>7-Factor Promptenza Formula Optimizer</span>
+                </h3>
+                <p className="text-xs text-slate-600 dark:text-slate-300 mt-1">
+                  Transform vague, low-yield thoughts into high-leverage production prompts containing: Role + Context + Goal + Task + Constraints + Output Format + Quality Criteria.
+                </p>
+              </div>
+
+              {/* Raw Input Area */}
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold font-mono text-slate-700 dark:text-slate-300">
+                  Input Your Raw Thought or Task:
+                </label>
+                <textarea
+                  value={optimizerInput}
+                  onChange={e => setOptimizerInput(e.target.value)}
+                  placeholder="e.g. 'Help me plan my day and prioritize my tasks', 'Design a quantitative trading algorithm backtesting architecture', 'Explain how to stay focused during 40-minute deep work blocks'..."
+                  rows={4}
+                  className="w-full p-3.5 rounded-2xl bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2E7D5B]"
+                />
+
+                {/* Quick Preset Buttons */}
+                <div className="flex items-center gap-1.5 flex-wrap pt-1">
+                  <span className="text-[10px] text-slate-400 font-mono">Presets:</span>
+                  {[
+                    { label: 'Deep Work Day Protocol', text: 'Plan a high-yield deep work day with circadian energy peaks and 40-minute focus sprints.' },
+                    { label: 'Quantitative Strategy Design', text: 'Architect a Python backtesting engine for high-frequency mean reversion on cryptocurrency pairs.' },
+                    { label: 'Second Brain PARA Structure', text: 'Set up an infallible PARA system in Markdown for Projects, Areas, Resources, and Archives.' }
+                  ].map(p => (
+                    <button
+                      key={p.label}
+                      type="button"
+                      onClick={() => setOptimizerInput(p.text)}
+                      className="px-2.5 py-1 rounded-full text-[10.5px] bg-slate-100 dark:bg-white/[0.04] hover:bg-slate-200 dark:hover:bg-white/[0.08] text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-white/[0.06] cursor-pointer"
+                    >
+                      {p.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Action Button */}
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  onClick={handleRunOptimizer}
+                  disabled={!optimizerInput.trim()}
+                  className="px-5 py-2 rounded-full bg-[#2E7D5B] hover:bg-[#205C43] disabled:opacity-40 disabled:pointer-events-none text-white font-bold text-xs flex items-center gap-2 shadow-xs cursor-pointer transition-all hover:scale-[1.02]"
+                >
+                  <Wand2 size={13} />
+                  <span>Optimize Prompt</span>
+                </button>
+              </div>
+
+              {/* Optimized Output */}
+              {optimizedOutput && (
+                <div className="space-y-2 pt-2 animate-in fade-in duration-200">
+                  <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1">
+                    <span className="font-bold font-mono text-[#2E7D5B] dark:text-[#72C68B] flex items-center gap-1.5">
+                      <Check size={13} />
+                      <span>Optimized Production-Grade Prompt</span>
+                    </span>
+                    <span className="text-[10.5px] font-mono text-slate-400">
+                      {optimizedOutput.length} chars
+                    </span>
+                  </div>
+
+                  <div className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-emerald-500/30 font-mono text-xs text-slate-800 dark:text-slate-200 max-h-72 overflow-y-auto whitespace-pre-wrap leading-relaxed shadow-inner">
+                    {optimizedOutput}
+                  </div>
+
+                  <div className="flex items-center justify-end gap-2 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const url = `https://chatgpt.com/?q=${encodeURIComponent(optimizedOutput)}`;
+                        window.open(url, '_blank', 'noopener,noreferrer');
+                      }}
+                      className="px-4 py-2 rounded-full bg-slate-900 hover:bg-black dark:bg-white/10 dark:hover:bg-white/20 text-white font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-xs"
+                    >
+                      <ExternalLink size={12} className="text-emerald-400" />
+                      <span>Run in ChatGPT</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        await navigator.clipboard.writeText(optimizedOutput);
+                        setOptimizerCopied(true);
+                        addToast('Optimized prompt copied to clipboard!', 'success');
+                        setTimeout(() => setOptimizerCopied(false), 2000);
+                      }}
+                      className="px-4 py-2 rounded-full bg-[#2E7D5B] hover:bg-[#205C43] text-white font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-xs"
+                    >
+                      {optimizerCopied ? <Check size={13} /> : <Copy size={13} />}
+                      <span>{optimizerCopied ? 'Copied!' : 'Copy Optimized Prompt'}</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* TAB 4: EXECUTIVE WORKLOAD GENERATOR */}
           {activeTab === 'generator' && (
             <div className="space-y-4">
               {/* 5 Core Productivity Category Cards */}
@@ -686,7 +1118,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
             </div>
           )}
 
-          {/* TAB 3: USE AI TO LEARN ANYTHING FASTER (MORITZ KREMB) */}
+          {/* TAB 5: USE AI TO LEARN ANYTHING FASTER (MORITZ KREMB) */}
           {activeTab === 'learn_faster' && (
             <LearnAnythingFasterTab />
           )}

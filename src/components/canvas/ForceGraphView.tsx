@@ -222,6 +222,8 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
     const width = dimensions.width;
     const height = dimensions.height;
     const isDark = typeof document !== 'undefined' && document.documentElement.classList.contains('dark');
+    const theme = typeof document !== 'undefined' ? (document.documentElement.getAttribute('data-theme') || (isDark ? 'green-dark' : 'light')) : 'light';
+    const bgFill = theme === 'full-dark' ? '#000000' : (theme === 'green-dark' || theme === 'dark') ? '#101510' : '#F7F9F6';
 
     const svg = select(svgRef.current);
     svg.selectAll('*').remove();
@@ -230,7 +232,7 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
     svg.append('rect')
       .attr('width', '100%')
       .attr('height', '100%')
-      .attr('fill', isDark ? '#101510' : '#F7F9F6')
+      .attr('fill', bgFill)
       .style('pointer-events', 'all');
 
     const g = svg.append('g');
@@ -351,8 +353,21 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
       .append('circle')
       .attr('r', (d: any) => d.isRoot ? 32 : d.isPillar ? 22 : 13)
       .attr('fill', (d: any) => d.isRoot ? '#2E7D5B' : (d.color || '#4CAF50'))
-      .attr('opacity', (d: any) => (d.isRoot || d.isPillar) ? 0.32 : 0.2)
-      .attr('filter', 'drop-shadow(0px 0px 5px rgba(114, 198, 139, 0.45))');
+      .attr('opacity', (d: any) => (d.isRoot || d.isPillar) ? 0.32 : 0.22)
+      .attr('stroke', (d: any) => (d.isRoot || d.isPillar) ? 'rgba(255,255,255,0.2)' : 'rgba(255,255,255,0.08)')
+      .attr('stroke-width', 1)
+      .attr('filter', 'drop-shadow(0px 0px 6px rgba(114, 198, 139, 0.45))');
+
+    // Highlight ring for currently inspected note
+    node
+      .filter((d: any) => selectedInspectorNode && d.id === selectedInspectorNode.id)
+      .append('circle')
+      .attr('r', (d: any) => d.isRoot ? 38 : d.isPillar ? 28 : 18)
+      .attr('fill', 'none')
+      .attr('stroke', '#F59E0B')
+      .attr('stroke-width', 2)
+      .attr('stroke-dasharray', '4 2')
+      .attr('opacity', 0.95);
 
     // Node main circle
     node.append('circle')
@@ -507,7 +522,7 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
   return (
     <div 
       ref={containerRef} 
-      className="w-full h-full relative overflow-hidden select-none bg-[#F7F9F6] dark:bg-[#101510] transition-colors"
+      className="w-full h-full relative overflow-hidden select-none bg-[var(--bg-canvas)] transition-colors"
     >
       {/* SVG Container */}
       <svg ref={svgRef} className="w-full h-full block cursor-grab active:cursor-grabbing" />

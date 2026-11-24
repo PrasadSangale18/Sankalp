@@ -3031,10 +3031,10 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
   };
 
   return (
-    <div className={`flex flex-col h-full w-full bg-[#F7F9F6] dark:bg-[#101510] text-[#202820] dark:text-[#F1F5EF] select-none overflow-hidden relative ${className}`}>
+    <div className={`flex flex-col h-full w-full bg-[var(--bg-canvas)] text-[var(--text-primary)] select-none overflow-hidden relative ${className}`}>
       
       {/* DOCKED TOP MIND MAP COMMAND BAR (Clean integrated header, never floats over or slices canvas nodes) */}
-      <div className="h-11 border-b border-[#E1E8DF] dark:border-[#303B30] bg-white/95 dark:bg-[#181F19]/95 backdrop-blur-md px-3 sm:px-4 flex items-center justify-between shrink-0 z-30 gap-2 overflow-x-auto shadow-2xs">
+      <div className="h-11 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 backdrop-blur-md px-3 sm:px-4 flex items-center justify-between shrink-0 z-30 gap-2 overflow-x-auto shadow-2xs">
         {/* LEFT: View Mode & Drawer Controls & Shortcut Hint */}
         <div className="flex items-center gap-2 shrink-0">
           {/* Visual / Outline Switcher */}
@@ -3598,7 +3598,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                           ? 'px-5 py-2.5 rounded-full shadow-xl border-2 font-black text-sm sm:text-base tracking-wide flex items-center gap-2'
                           : `px-3 py-1.5 rounded-xl border font-bold text-xs shadow-2xs backdrop-blur-md ${
                               isSelected
-                                ? 'ring-2 ring-offset-2 ring-offset-[#F7F9F6] dark:ring-offset-[#101510] shadow-md scale-[1.02]'
+                                ? 'ring-2 ring-offset-2 ring-offset-[var(--bg-canvas)] shadow-md scale-[1.02]'
                                 : 'hover:scale-[1.02]'
                             }`
                       } ${isDragOver ? 'ring-4 ring-[#2E7D5B] ring-offset-2 border-dashed border-[#2E7D5B] scale-105 shadow-xl bg-emerald-50/80 dark:bg-emerald-950/50' : ''}`}
@@ -4076,7 +4076,51 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
               })()}
             </div>
 
+            {/* XIAOMI HYPEROS FLOATING CANVAS DOCK (Image 1 Parity) */}
+            <div className="absolute bottom-5 left-5 z-30 flex items-center gap-2 pointer-events-auto">
+              <button
+                type="button"
+                onClick={() => {
+                  if (selectedNodeId && selectedNodeId !== rootData.id) {
+                    deleteNode(selectedNodeId);
+                  }
+                }}
+                disabled={!selectedNodeId || selectedNodeId === rootData.id}
+                className="p-3 rounded-full bg-black/50 hover:bg-black/75 dark:bg-white/10 dark:hover:bg-white/20 text-slate-300 hover:text-rose-400 disabled:opacity-25 disabled:pointer-events-none transition-all backdrop-blur-md border border-white/10 shadow-lg cursor-pointer"
+                title={selectedNodeId && selectedNodeId !== rootData.id ? "Delete selected topic" : "Select a topic to delete"}
+              >
+                <Trash2 size={16} />
+              </button>
             </div>
+
+            <div className="absolute bottom-5 right-5 z-30 flex items-center gap-1 p-1 rounded-full bg-black/50 hover:bg-black/70 dark:bg-white/10 dark:hover:bg-white/15 backdrop-blur-md border border-white/10 shadow-lg pointer-events-auto">
+              <button
+                type="button"
+                onClick={handleZoomIn}
+                className="p-2.5 rounded-full text-slate-200 hover:text-white hover:bg-white/15 transition-all cursor-pointer"
+                title="Zoom In"
+              >
+                <ZoomIn size={15} />
+              </button>
+              <button
+                type="button"
+                onClick={handleZoomOut}
+                className="p-2.5 rounded-full text-slate-200 hover:text-white hover:bg-white/15 transition-all cursor-pointer"
+                title="Zoom Out"
+              >
+                <ZoomOut size={15} />
+              </button>
+              <button
+                type="button"
+                onClick={handleFitView}
+                className="p-2.5 rounded-full text-slate-200 hover:text-white hover:bg-white/15 transition-all cursor-pointer"
+                title="Fit to Screen"
+              >
+                <Maximize2 size={15} />
+              </button>
+            </div>
+
+          </div>
         )}
 
         {/* VIEW B: HIERARCHICAL OUTLINE VIEW (NOTION TOGGLES OR SIMPLE LIST - METHOD 1) */}
