@@ -61,9 +61,13 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
     unassigned: true,
   });
 
+  const prevExpandRef = React.useRef(expandAllSignal);
+  const prevCollapseRef = React.useRef(collapseAllSignal);
+
   // Handle external expand/collapse signals
   React.useEffect(() => {
-    if (expandAllSignal && expandAllSignal > 0) {
+    if (expandAllSignal && expandAllSignal !== prevExpandRef.current) {
+      prevExpandRef.current = expandAllSignal;
       setExpandedPillars({
         physical: true,
         mental: true,
@@ -76,7 +80,8 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
   }, [expandAllSignal]);
 
   React.useEffect(() => {
-    if (collapseAllSignal && collapseAllSignal > 0) {
+    if (collapseAllSignal && collapseAllSignal !== prevCollapseRef.current) {
+      prevCollapseRef.current = collapseAllSignal;
       setExpandedPillars({
         physical: false,
         mental: false,
@@ -123,14 +128,15 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
     return filteredItems.filter(i => !i.pillar || !pillarSet.has(i.pillar));
   }, [filteredItems]);
 
-  const handleToggleTaskStatus = (e: React.MouseEvent, item: Item) => {
+  const handleToggleTaskStatus = React.useCallback((e: React.MouseEvent, item: Item) => {
     e.stopPropagation();
     const newStatus = item.status === 'done' ? 'todo' : 'done';
+    const timestamp = Date.now();
     updateItem(item.id, { 
       status: newStatus,
-      completedAt: newStatus === 'done' ? Date.now() : undefined 
+      completedAt: newStatus === 'done' ? timestamp : undefined 
     });
-  };
+  }, [updateItem]);
 
   return (
     <div className="w-full h-full overflow-y-auto p-4 md:p-6 bg-slate-50 dark:bg-[#0a0a0a] select-none font-sans transition-colors">

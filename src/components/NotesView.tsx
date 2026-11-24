@@ -204,17 +204,11 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
             {/* Pillar selector chips */}
             <button 
               onClick={() => setActivePillar('all')}
-              style={{ 
-                padding: "4px 10px", 
-                borderRadius: 9999, 
-                background: activePillar === 'all' ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.03)", 
-                color: activePillar === 'all' ? "#fff" : "var(--text-secondary)", 
-                border: `1px solid ${activePillar === 'all' ? "rgba(255,255,255,0.25)" : "var(--border-subtle)"}`, 
-                fontSize: 11.5,
-                fontWeight: activePillar === 'all' ? 600 : 450,
-                cursor: "pointer",
-                whiteSpace: "nowrap"
-              }}
+              className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors border ${
+                activePillar === 'all'
+                  ? 'bg-[#2E7D5B] text-white border-[#2E7D5B]'
+                  : 'bg-slate-100 dark:bg-white/[0.04] text-slate-600 dark:text-slate-400 border-slate-200 dark:border-white/[0.08] hover:text-slate-900 dark:hover:text-white'
+              }`}
             >
               All Pillars
             </button>
@@ -224,20 +218,11 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
                 <button
                   key={p.id}
                   onClick={() => setActivePillar(isSel ? 'all' : p.id)}
-                  style={{
-                    padding: "4px 10px",
-                    borderRadius: 9999,
-                    background: isSel ? p.bg : "rgba(255,255,255,0.03)",
-                    color: isSel ? p.color : "var(--text-secondary)",
-                    border: `1px solid ${isSel ? p.border : "var(--border-subtle)"}`,
-                    fontSize: 11.5,
-                    fontWeight: isSel ? 600 : 450,
-                    cursor: "pointer",
-                    whiteSpace: "nowrap",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 5
-                  }}
+                  className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors border inline-flex items-center gap-1.5 ${
+                    isSel
+                      ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 border-slate-900 dark:border-white shadow-2xs font-bold'
+                      : 'bg-slate-100 dark:bg-white/[0.04] text-slate-600 dark:text-slate-400 border-slate-200 dark:border-white/[0.08] hover:text-slate-900 dark:hover:text-white'
+                  }`}
                 >
                   <span style={{ width: 6, height: 6, borderRadius: "50%", background: p.color }} />
                   <span>{p.name}</span>

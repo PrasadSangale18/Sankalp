@@ -152,7 +152,7 @@ export const useStore = create<LifeOSState>((set) => ({
 
       const defaultUser = isTest 
         ? null 
-        : { name: 'Prasad Sangale', email: 'prasad@lifeos.internal' };
+        : { name: 'Prasad Sangale', email: 'prasad@sankalp.internal' };
 
       set({
         items,
@@ -164,7 +164,7 @@ export const useStore = create<LifeOSState>((set) => ({
       const isTest = typeof import.meta !== 'undefined' && import.meta.env?.MODE === 'test';
       set({
         isLoaded: true,
-        user: isTest ? null : { name: 'Prasad Sangale', email: 'prasad@lifeos.internal' }
+        user: isTest ? null : { name: 'Prasad Sangale', email: 'prasad@sankalp.internal' }
       });
     }
   },

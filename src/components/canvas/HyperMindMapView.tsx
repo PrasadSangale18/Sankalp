@@ -314,7 +314,7 @@ export const CHRIS_BAILEY_12_HACKS_MINDMAP_DATA: MindMapNodeData = {
           id: 'cb-fewer-meetings',
           text: '#1 Have Fewer Meetings',
           status: 'done',
-          notes: 'Meetings quietly consume the time you need to actually work. Ask: \"Does this really need a meeting?\" Cancel the unnecessary ones. Keep the essential ones short and focused.'
+          notes: 'Meetings quietly consume the time you need to actually work. Ask: "Does this really need a meeting?" Cancel the unnecessary ones. Keep the essential ones short and focused.'
         },
         {
           id: 'cb-be-selfish',
@@ -324,7 +324,7 @@ export const CHRIS_BAILEY_12_HACKS_MINDMAP_DATA: MindMapNodeData = {
         },
         {
           id: 'cb-say-no',
-          text: '#7 Say \"No Because...\"',
+          text: '#7 Say "No Because..."',
           status: 'done',
           notes: 'Every yes takes your time, attention, and energy. If something doesn\'t align with your priorities, it\'s okay to decline. Protect your time before others spend it for you.'
         },
@@ -1680,7 +1680,7 @@ function parseRawTextToMindMap(title: string, rawText: string): MindMapNodeData 
 
   const root: MindMapNodeData = {
     id: `root-${Date.now()}`,
-    text: title || (lines[0].replace(/^[#\-\*\+\d\.\s]+/, '').trim() || 'Concept Map'),
+    text: title || (lines[0].replace(/^[#\-*+\d.\s]+/, '').trim() || 'Concept Map'),
     children: []
   };
 
@@ -1697,7 +1697,7 @@ function parseRawTextToMindMap(title: string, rawText: string): MindMapNodeData 
       depth = headingMatch[1].length - 1;
     }
 
-    const cleanText = rawLine.replace(/^[#\-\*\+\d\.\s]+/, '').trim();
+    const cleanText = rawLine.replace(/^[#\-*+\d.\s]+/, '').trim();
     if (!cleanText) continue;
 
     if (i === 0 && cleanText.toLowerCase() === root.text.toLowerCase()) continue;
@@ -1721,7 +1721,7 @@ function parseRawTextToMindMap(title: string, rawText: string): MindMapNodeData 
   if (!root.children || root.children.length === 0) {
     root.children = lines.slice(0, 6).map((l, idx) => ({
       id: `c-${idx}`,
-      text: l.replace(/^[#\-\*\+\d\.\s]+/, '').trim()
+      text: l.replace(/^[#\-*+\d.\s]+/, '').trim()
     }));
   }
 

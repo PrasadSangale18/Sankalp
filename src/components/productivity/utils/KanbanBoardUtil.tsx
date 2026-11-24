@@ -1,4 +1,4 @@
-import React, { useState, useRef, useMemo } from 'react';
+import React, { useState, useRef, useMemo, useCallback } from 'react';
 import { 
   Kanban, 
   Columns2, 
@@ -121,23 +121,24 @@ export const KanbanBoardUtil: React.FC = () => {
   };
 
   // Add Card
-  const handleAddCard = (colId: KanbanColumnId) => {
+  const handleAddCard = useCallback((colId: KanbanColumnId) => {
     if (!newCardText.trim()) {
       setAddingColumn(null);
       return;
     }
+    const timestamp = Date.now();
     const newCard: KanbanCardItem = {
-      id: Date.now().toString(),
+      id: timestamp.toString(),
       column: colId,
       text: newCardText.trim(),
       label: newCardLabel.trim() || undefined,
-      createdAt: Date.now()
+      createdAt: timestamp
     };
     saveCards([...cards, newCard]);
     setNewCardText('');
     setNewCardLabel('');
     setAddingColumn(null);
-  };
+  }, [cards, newCardLabel, newCardText, saveCards]);
 
   // Start Edit Card
   const handleStartEdit = (card: KanbanCardItem) => {

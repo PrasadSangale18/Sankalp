@@ -65,7 +65,7 @@ const ROUTINE_CONFIG: Record<RoutinePhase, { label: string; icon: React.Componen
 };
 
 const PILLAR_DEFAULTS: Record<string, string> = {
-  physical: 'Drink 1 glass of water or 5 pushups',
+  physical: 'Drink 1 glass of water or 2-min mobility stretch',
   mental: 'Read 1 paragraph or jot 1 thought',
   relational: 'Send a 10s check-in text',
   spiritual: 'Take 3 deep conscious breaths',
