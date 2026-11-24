@@ -198,7 +198,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         type="button"
                         onClick={() => {
                           onTabChange(item.id);
-                          if (isMobile && onClose) onClose();
+                          if (typeof window !== 'undefined' && window.innerWidth < 1024 && onClose) {
+                            onClose();
+                          }
                         }}
                         title={item.name}
                         className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-medium transition-all group cursor-pointer ${

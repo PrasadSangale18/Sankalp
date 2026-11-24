@@ -1,4 +1,4 @@
-import React, { useState, useRef, useMemo, useEffect, useCallback } from 'react';
+import React, { useState, useRef, useMemo, useEffect, useCallback, lazy, Suspense } from 'react';
 import { 
   Plus, 
   Trash2, 
@@ -42,7 +42,7 @@ import { NotionImporterModal } from './NotionImporterModal';
 import { NotionShareModal } from './NotionShareModal';
 import { NotionDatabaseTableView } from './NotionDatabaseTableView';
 import { AIReasoningLabModal, AI_REASONING_MINDMAP_DATA } from './AIReasoningLabModal';
-import { ProcrastinationLabModal } from './ProcrastinationLabModal';
+const ProcrastinationLabModal = lazy(() => import('./ProcrastinationLabModal').then(m => ({ default: m.ProcrastinationLabModal })));
 import { SystemsThinkingLabModal, SYSTEMS_THINKING_MINDMAP_DATA } from './SystemsThinkingLabModal';
 
 export interface MindMapNodeData {
@@ -4321,29 +4321,31 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
 
       {/* Procrastination to Productivity Science Lab Modal */}
       {showProcrastinationLab && (
-        <ProcrastinationLabModal
-          isOpen={showProcrastinationLab}
-          onClose={() => setShowProcrastinationLab(false)}
-          onLoadAsMindMap={(data) => {
-            setRootData(data);
-            setShowProcrastinationLab(false);
-            showToast('Loaded Psychology of Procrastination into Mind Map! ⚡');
-          }}
-          onSaveToNotes={async (title, content) => {
-            await addItem({
-              title,
-              body: content,
-              type: 'note',
-              pillar: 'mental',
-              tags: ['procrastination', 'psychology', 'productivity', 'emotion-regulation', 'neuroscience']
-            });
-            showToast(`Saved "${title}" to your Notes & Knowledge! 📝`);
-          }}
-          onStartFocus={(taskTitle) => {
-            setShowProcrastinationLab(false);
-            showToast(`Focus initiated on "${taskTitle}"! 🚀`);
-          }}
-        />
+        <Suspense fallback={null}>
+          <ProcrastinationLabModal
+            isOpen={showProcrastinationLab}
+            onClose={() => setShowProcrastinationLab(false)}
+            onLoadAsMindMap={(data) => {
+              setRootData(data);
+              setShowProcrastinationLab(false);
+              showToast('Loaded Psychology of Procrastination into Mind Map! ⚡');
+            }}
+            onSaveToNotes={async (title, content) => {
+              await addItem({
+                title,
+                body: content,
+                type: 'note',
+                pillar: 'mental',
+                tags: ['procrastination', 'psychology', 'productivity', 'emotion-regulation', 'neuroscience']
+              });
+              showToast(`Saved "${title}" to your Notes & Knowledge! 📝`);
+            }}
+            onStartFocus={(taskTitle) => {
+              setShowProcrastinationLab(false);
+              showToast(`Focus initiated on "${taskTitle}"! 🚀`);
+            }}
+          />
+        </Suspense>
       )}
 
       {/* Systems Thinking Lab Modal (See the Whole. Solve the Real.) */}

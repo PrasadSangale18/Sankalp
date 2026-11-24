@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Gauge, RefreshCw } from 'lucide-react';
 
 const CATEGORY_PASSAGES: Record<string, string> = {
@@ -13,6 +13,13 @@ export const WpmEstimatorUtil: React.FC = () => {
   const [typedText, setTypedText] = useState('');
   const [startTime, setStartTime] = useState<number | null>(null);
   const [endTime, setEndTime] = useState<number | null>(null);
+  const [now, setNow] = useState(() => Date.now());
+
+  useEffect(() => {
+    if (!startTime || endTime) return;
+    const timer = setInterval(() => setNow(Date.now()), 250);
+    return () => clearInterval(timer);
+  }, [startTime, endTime]);
 
   const activePassage = category === 'Custom' 
     ? (customText.trim() || 'Type your custom passage in the configuration box below to benchmark your performance on real work documents.') 
@@ -40,7 +47,7 @@ export const WpmEstimatorUtil: React.FC = () => {
   };
 
   // Calculations
-  const elapsedMinutes = startTime ? ((endTime || Date.now()) - startTime) / 60000 : 0;
+  const elapsedMinutes = startTime ? ((endTime || now) - startTime) / 60000 : 0;
   let correctChars = 0;
   for (let i = 0; i < typedText.length; i++) {
     if (typedText[i] === activePassage[i]) correctChars++;

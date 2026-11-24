@@ -346,7 +346,7 @@ export const QuadrantCard = ({
       }`}
       style={{ 
         height: isMobile ? 'auto' : '100%',
-        minHeight: isMobile ? 320 : 280,
+        minHeight: isMobile ? 320 : 360,
       }}
     >
       {/* Top Specular Micro-Highlight Line */}

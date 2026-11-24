@@ -393,7 +393,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                     {theMainThing.pillar || 'General'} · {theMainThing.quadrant === 'do' ? 'Q1 Urgent' : 'Q2 Strategic'}
                   </span>
                 </div>
-                <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
+                <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white line-clamp-1 sm:line-clamp-2 break-words">
                   {theMainThing.title}
                 </h2>
               </div>
@@ -593,7 +593,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             className={`grid gap-4 w-full ${
               isMobile 
                 ? 'grid-cols-1 auto-rows-auto' 
-                : 'grid-cols-1 md:grid-cols-2 h-[calc(100vh-270px)] min-h-[520px]'
+                : 'grid-cols-1 md:grid-cols-2 min-h-[560px] pb-6'
             }`}
           >
             {QUADRANTS.map(q => (

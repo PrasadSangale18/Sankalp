@@ -141,14 +141,14 @@ export const TopBar: React.FC<TopBarProps> = ({
           </div>
         )}
 
-        <div className="flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
+        <div className={`flex items-center gap-1.5 sm:gap-2 whitespace-nowrap ${showViewSwitcher ? 'sm:hidden xl:inline-flex' : ''}`}>
           <h1 className="text-xs sm:text-base font-bold text-slate-900 dark:text-white tracking-tight">
             {pageTitle}
           </h1>
         </div>
 
         {showViewSwitcher && onViewChange && (
-          <div className="hidden sm:flex items-center gap-1 p-0.5 rounded-xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] ml-2">
+          <div className="hidden sm:flex items-center gap-1 p-0.5 rounded-xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] ml-1 sm:ml-2">
             {[
               { id: 'matrix', label: 'Matrix', icon: Grid3X3 },
               { id: 'list', label: 'List', icon: ListTodo },
@@ -162,7 +162,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                   key={v.id}
                   type="button"
                   onClick={() => onViewChange(v.id as any)}
-                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                  className={`flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                     isActive
                       ? 'bg-white dark:bg-white/[0.1] text-emerald-600 dark:text-emerald-400 shadow-2xs font-bold'
                       : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
@@ -184,15 +184,15 @@ export const TopBar: React.FC<TopBarProps> = ({
       </div>
 
       {/* Center: Brand Name "Sankalp" */}
-      <div className="flex items-center justify-center flex-1 pointer-events-auto z-20">
+      <div className="flex items-center justify-center flex-1 min-w-0 pointer-events-auto z-20">
         <button
           type="button"
           onClick={onLogoClick}
-          className="group flex items-center gap-2 px-3 py-1 rounded-xl select-none transition-all duration-200 cursor-pointer hover:bg-slate-100 dark:hover:bg-white/[0.06]"
+          className="group flex items-center gap-2 px-2.5 sm:px-3 py-1 rounded-xl select-none transition-all duration-200 cursor-pointer hover:bg-slate-100 dark:hover:bg-white/[0.06] shrink-0"
           title="Sankalp — Return to Dashboard"
         >
-          <SankalpLogo variant="icon" size={22} className="group-hover:scale-105 transition-transform" />
-          <span className="text-base sm:text-lg font-black tracking-tight text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors font-sans">
+          <SankalpLogo variant="icon" size={22} className="group-hover:scale-105 transition-transform shrink-0" />
+          <span className="hidden xs:inline text-base sm:text-lg font-black tracking-tight text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors font-sans">
             Sankalp
           </span>
         </button>
@@ -203,9 +203,14 @@ export const TopBar: React.FC<TopBarProps> = ({
         {onSearchClick && (
           <button
             type="button"
-            onClick={onSearchClick}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              onSearchClick();
+            }}
             className="p-2 rounded-xl text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] border border-transparent hover:border-slate-200 dark:hover:border-white/[0.1] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0"
             title="Search tasks, notes, commands (⌘K)"
+            aria-label="Search or jump to (⌘K)"
           >
             <Search className="w-5 h-5 text-slate-600 dark:text-slate-300" strokeWidth={2} />
           </button>

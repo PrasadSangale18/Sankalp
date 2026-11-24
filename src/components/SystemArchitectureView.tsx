@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, lazy, Suspense } from 'react';
 import { 
   Layers, 
   ShieldCheck,
@@ -30,9 +30,11 @@ import {
   Star
 } from 'lucide-react';
 import { useStore } from '../store';
-import { ProcrastinationLabModal } from './canvas/ProcrastinationLabModal';
-import { AIReasoningLabModal } from './canvas/AIReasoningLabModal';
-import { SystemsThinkingLabModal } from './canvas/SystemsThinkingLabModal';
+
+const ProcrastinationLabModal = lazy(() => import('./canvas/ProcrastinationLabModal').then(m => ({ default: m.ProcrastinationLabModal })));
+const AIReasoningLabModal = lazy(() => import('./canvas/AIReasoningLabModal').then(m => ({ default: m.AIReasoningLabModal })));
+const SystemsThinkingLabModal = lazy(() => import('./canvas/SystemsThinkingLabModal').then(m => ({ default: m.SystemsThinkingLabModal })));
+
 import { ProductivityUtilsView, UTILITIES_REGISTRY } from './productivity/ProductivityUtilsView';
 import type { UtilityId } from './productivity/productivityMethodsData';
 
@@ -3747,73 +3749,79 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
 
       {/* Procrastination Lab Modal */}
       {showProcrastinationLab && (
-        <ProcrastinationLabModal
-          isOpen={showProcrastinationLab}
-          onClose={() => setShowProcrastinationLab(false)}
-          onLoadAsMindMap={() => {
-            setShowProcrastinationLab(false);
-            onNavigateSection?.('mindmap');
-          }}
-          onSaveToNotes={async (title: string, noteContent: string) => {
-            await addItem({
-              title,
-              body: noteContent,
-              type: 'note',
-              pillar: 'mental',
-              tags: ['procrastination', 'psychology', 'system-architecture']
-            });
-            showToast("Saved " + title + " to your Notes! 📝");
-          }}
-          onStartFocus={(taskTitle) => {
-            setShowProcrastinationLab(false);
-            onNavigateSection?.('focus');
-            showToast("Focus initiated on " + taskTitle + "! 🚀");
-          }}
-        />
+        <Suspense fallback={null}>
+          <ProcrastinationLabModal
+            isOpen={showProcrastinationLab}
+            onClose={() => setShowProcrastinationLab(false)}
+            onLoadAsMindMap={() => {
+              setShowProcrastinationLab(false);
+              onNavigateSection?.('mindmap');
+            }}
+            onSaveToNotes={async (title: string, noteContent: string) => {
+              await addItem({
+                title,
+                body: noteContent,
+                type: 'note',
+                pillar: 'mental',
+                tags: ['procrastination', 'psychology', 'system-architecture']
+              });
+              showToast("Saved " + title + " to your Notes! 📝");
+            }}
+            onStartFocus={(taskTitle) => {
+              setShowProcrastinationLab(false);
+              onNavigateSection?.('focus');
+              showToast("Focus initiated on " + taskTitle + "! 🚀");
+            }}
+          />
+        </Suspense>
       )}
 
       {/* AI Reasoning Lab Modal */}
       {showReasoningLab && (
-        <AIReasoningLabModal
-          isOpen={showReasoningLab}
-          onClose={() => setShowReasoningLab(false)}
-          onLoadAsMindMap={() => {
-            setShowReasoningLab(false);
-            onNavigateSection?.('mindmap');
-          }}
-          onSaveToNotes={async (title: string, noteContent: string) => {
-            await addItem({
-              title,
-              body: noteContent,
-              type: 'note',
-              pillar: 'mental',
-              tags: ['ai-reasoning', 'inference-engine', 'system-architecture']
-            });
-            showToast("Saved " + title + " to your Notes! 📝");
-          }}
-        />
+        <Suspense fallback={null}>
+          <AIReasoningLabModal
+            isOpen={showReasoningLab}
+            onClose={() => setShowReasoningLab(false)}
+            onLoadAsMindMap={() => {
+              setShowReasoningLab(false);
+              onNavigateSection?.('mindmap');
+            }}
+            onSaveToNotes={async (title: string, noteContent: string) => {
+              await addItem({
+                title,
+                body: noteContent,
+                type: 'note',
+                pillar: 'mental',
+                tags: ['ai-reasoning', 'inference-engine', 'system-architecture']
+              });
+              showToast("Saved " + title + " to your Notes! 📝");
+            }}
+          />
+        </Suspense>
       )}
 
       {/* Systems Thinking Lab Modal */}
       {showSystemsThinkingLab && (
-        <SystemsThinkingLabModal
-          isOpen={showSystemsThinkingLab}
-          onClose={() => setShowSystemsThinkingLab(false)}
-          onLoadAsMindMap={() => {
-            setShowSystemsThinkingLab(false);
-            onNavigateSection?.('mindmap');
-          }}
-          onSaveToNotes={async (title: string, noteContent: string) => {
-            await addItem({
-              title,
-              body: noteContent,
-              type: 'note',
-              pillar: 'mental',
-              tags: ['systems-thinking', 'iceberg-model', 'system-architecture', 'feedback-loops']
-            });
-            showToast("Saved " + title + " to your Notes! 📝");
-          }}
-        />
+        <Suspense fallback={null}>
+          <SystemsThinkingLabModal
+            isOpen={showSystemsThinkingLab}
+            onClose={() => setShowSystemsThinkingLab(false)}
+            onLoadAsMindMap={() => {
+              setShowSystemsThinkingLab(false);
+              onNavigateSection?.('mindmap');
+            }}
+            onSaveToNotes={async (title: string, noteContent: string) => {
+              await addItem({
+                title,
+                body: noteContent,
+                type: 'note',
+                pillar: 'mental',
+                tags: ['systems-thinking', 'iceberg-model', 'system-architecture', 'feedback-loops']
+              });
+              showToast("Saved " + title + " to your Notes! 📝");
+            }}
+          />
+        </Suspense>
       )}
 
     </div>

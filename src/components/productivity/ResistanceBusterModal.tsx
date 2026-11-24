@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Flame, 
@@ -9,7 +9,8 @@ import {
 } from 'lucide-react';
 import type { Item } from '../../types';
 import { useStore } from '../../store';
-import { ProcrastinationLabModal } from '../canvas/ProcrastinationLabModal';
+
+const ProcrastinationLabModal = lazy(() => import('../canvas/ProcrastinationLabModal').then(m => ({ default: m.ProcrastinationLabModal })));
 
 interface ResistanceBusterModalProps {
   task: Item | null;
@@ -255,14 +256,16 @@ export const ResistanceBusterModal: React.FC<ResistanceBusterModalProps> = ({
 
       {/* Internal Full Procrastination Science Lab Modal */}
       {showInternalLab && (
-        <ProcrastinationLabModal
-          isOpen={showInternalLab}
-          onClose={() => setShowInternalLab(false)}
-          onStartFocus={(txt) => {
-            handleApplyMicroStarter(txt);
-            if (onStartFocus) onStartFocus(task);
-          }}
-        />
+        <Suspense fallback={null}>
+          <ProcrastinationLabModal
+            isOpen={showInternalLab}
+            onClose={() => setShowInternalLab(false)}
+            onStartFocus={(txt) => {
+              handleApplyMicroStarter(txt);
+              if (onStartFocus) onStartFocus(task);
+            }}
+          />
+        </Suspense>
       )}
     </>
   );

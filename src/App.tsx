@@ -10,9 +10,6 @@ import { TaskModal } from './components/TaskModal';
 import { ListView, TrashView, InboxView } from './components/Views';
 import { TopBar } from './components/TopBar';
 import { Sidebar } from './components/Sidebar';
-import { NotesView } from './components/NotesView';
-import { MindMap } from './components/MindMap';
-import { HabitsView } from './components/habits/HabitsView';
 
 // Safe lazy loading wrapper that auto-reloads once if a production deployment updated chunk hashes
 function safeLazy<T extends React.ComponentType<any>>(
@@ -32,6 +29,9 @@ function safeLazy<T extends React.ComponentType<any>>(
 }
 
 // Secondary workspaces & tools loaded on demand via code-splitting
+const NotesView = safeLazy(() => import('./components/NotesView').then(m => ({ default: m.NotesView })));
+const MindMap = safeLazy(() => import('./components/MindMap').then(m => ({ default: m.MindMap })));
+const HabitsView = safeLazy(() => import('./components/habits/HabitsView').then(m => ({ default: m.HabitsView })));
 const ImportView = safeLazy(() => import('./components/ImportView').then(m => ({ default: m.ImportView })));
 const SettingsView = safeLazy(() => import('./components/SettingsView').then(m => ({ default: m.SettingsView })));
 const ProjectsView = safeLazy(() => import('./components/ProjectsView').then(m => ({ default: m.ProjectsView })));
@@ -339,7 +339,7 @@ export default function App() {
         return;
       }
 
-      if (e.key.toLowerCase() === 'c' && !e.ctrlKey && !e.metaKey) {
+      if ((e.key.toLowerCase() === 'c' || e.key.toLowerCase() === 'q') && !e.ctrlKey && !e.metaKey) {
         const activeTag = document.activeElement?.tagName.toLowerCase();
         const isInput = activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select' || (document.activeElement as HTMLElement)?.isContentEditable;
         if (isInput) return;
@@ -423,7 +423,9 @@ export default function App() {
         currentTab={activeSection}
         onTabChange={(tab) => {
           setActiveSection(tab);
-          if (isMobile) setSidebarOpen(false);
+          if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+            setSidebarOpen(false);
+          }
         }}
         isMobile={isMobile}
         isOpen={sidebarOpen}
@@ -622,23 +624,27 @@ export default function App() {
 
           {/* 2. NOTES FOR THOUGHT WORKSPACE */}
           {activeSection === "notes" && (
-            <NotesView 
-              onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }} 
-              onNavigateToMindMap={() => setActiveSection("mindmap")}
-            />
+            <Suspense fallback={<SankalpLoadingFallback message="Loading Second Brain..." />}>
+              <NotesView 
+                onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }} 
+                onNavigateToMindMap={() => setActiveSection("mindmap")}
+              />
+            </Suspense>
           )}
 
           {/* 3. MIND MAP & GRAPH WORKSPACE */}
           {activeSection === "mindmap" && (
-            <MindMap 
-              onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }} 
-              onNewItem={(pillar) => {
-                setEditingTask(undefined);
-                if (pillar) setActivePillar(pillar);
-                setCaptureTarget('quadrant');
-                setShowTaskModal(true);
-              }}
-            />
+            <Suspense fallback={<SankalpLoadingFallback message="Loading Mind Map & Visual Matrix..." />}>
+              <MindMap 
+                onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }} 
+                onNewItem={(pillar) => {
+                  setEditingTask(undefined);
+                  if (pillar) setActivePillar(pillar);
+                  setCaptureTarget('quadrant');
+                  setShowTaskModal(true);
+                }}
+              />
+            </Suspense>
           )}
 
           {/* 4. SMART ORGANIZER WORKSPACE */}
@@ -650,7 +656,9 @@ export default function App() {
 
           {/* 5. ATOMIC HABITS & ROUTINES WORKSPACE */}
           {activeSection === "habits" && (
-            <HabitsView />
+            <Suspense fallback={<SankalpLoadingFallback message="Loading Habits & Routines..." />}>
+              <HabitsView />
+            </Suspense>
           )}
 
           {/* 6. FOCUS TIMER & CIRCADIAN CALENDAR SCHEDULE (Unified Deep Work Workspace) */}
@@ -806,7 +814,7 @@ export default function App() {
         {/* Mobile Fixed Bottom Navigation Bar - Exactly 4 Core Workspaces + Central Capture */}
         {isMobile && (
           <nav 
-            className="fixed bottom-0 left-0 right-0 h-16 bg-white/95 dark:bg-[#0D1117]/95 backdrop-blur-xl border-t border-slate-200/80 dark:border-white/[0.08] flex items-center justify-around z-35 px-2 pb-[env(safe-area-inset-bottom,0px)] shadow-[0_-4px_20px_rgba(0,0,0,0.05)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.3)]"
+            className="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-white/95 dark:bg-[#0D1117]/95 backdrop-blur-xl border-t border-slate-200/80 dark:border-white/[0.08] flex items-center justify-around z-35 px-2 pb-[env(safe-area-inset-bottom,0px)] shadow-[0_-4px_20px_rgba(0,0,0,0.05)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.3)]"
           >
             {/* 1. To-do list */}
             <button

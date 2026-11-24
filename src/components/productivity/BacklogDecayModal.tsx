@@ -24,8 +24,9 @@ export const BacklogDecayModal: React.FC<BacklogDecayModalProps> = ({
 }) => {
   const { items, updateItem, archiveItem } = useStore();
   const [triagedFeedback, setTriagedFeedback] = useState<string | null>(null);
+  const [now] = useState(() => Date.now());
 
-  const fourteenDaysAgo = useMemo(() => Date.now() - 14 * 24 * 60 * 60 * 1000, []);
+  const fourteenDaysAgo = useMemo(() => now - 14 * 24 * 60 * 60 * 1000, [now]);
 
   // Filter for stale or repeatedly postponed tasks
   const staleTasks = useMemo(() => {
@@ -140,7 +141,7 @@ export const BacklogDecayModal: React.FC<BacklogDecayModalProps> = ({
             </div>
           ) : (
             staleTasks.map(t => {
-              const daysOld = Math.floor((Date.now() - (t.createdAt || Date.now())) / (1000 * 60 * 60 * 24));
+              const daysOld = Math.floor((now - (t.createdAt || now)) / (1000 * 60 * 60 * 24));
               return (
                 <div 
                   key={t.id}
