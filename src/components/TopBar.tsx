@@ -18,6 +18,7 @@ import {
 import { SidebarToggleButton } from './SidebarToggleButton';
 import { Button } from './ui/button';
 import { SankalpLogo } from './LifeOSLogo';
+import type { ThemeMode } from '../types';
 
 interface TopBarProps {
   currentView: 'matrix' | 'list' | 'projects' | 'inbox';
@@ -25,7 +26,9 @@ interface TopBarProps {
   showViewSwitcher?: boolean;
   inboxCount?: number;
   isDarkMode: boolean;
+  themeMode?: ThemeMode;
   onToggleDarkMode: () => void;
+  onSetThemeMode?: (mode: ThemeMode) => void;
   activePillar?: string;
   onQuickCapture?: () => void;
   onOpenPromptWise?: () => void;
@@ -54,7 +57,9 @@ export const TopBar: React.FC<TopBarProps> = ({
   showViewSwitcher = true,
   inboxCount = 0,
   isDarkMode,
+  themeMode,
   onToggleDarkMode,
+  onSetThemeMode,
   activePillar: _activePillar,
   onQuickCapture,
   onOpenPromptWise: _onOpenPromptWise,
@@ -164,15 +169,15 @@ export const TopBar: React.FC<TopBarProps> = ({
                   onClick={() => onViewChange(v.id as any)}
                   className={`flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                     isActive
-                      ? 'bg-white dark:bg-white/[0.1] text-indigo-600 dark:text-indigo-400 shadow-2xs font-bold'
+                      ? 'bg-white dark:bg-white/[0.1] text-emerald-600 dark:text-emerald-400 shadow-2xs font-bold'
                       : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                   }`}
                   title={`Switch to ${v.label} view`}
                 >
-                  <VIcon size={12} className={isActive ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-400'} />
+                  <VIcon size={12} className={isActive ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'} />
                   <span>{v.label}</span>
                   {v.count !== undefined && v.count > 0 && (
-                    <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 font-bold">
+                    <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold">
                       {v.count}
                     </span>
                   )}
@@ -192,7 +197,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           title="Sankalp — Return to Dashboard"
         >
           <SankalpLogo variant="icon" size={22} className="group-hover:scale-105 transition-transform shrink-0" />
-          <span className="hidden xs:inline text-base sm:text-lg font-black tracking-tight text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors font-sans">
+          <span className="hidden xs:inline text-base sm:text-lg font-black tracking-tight text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors font-sans">
             Sankalp
           </span>
         </button>
@@ -231,17 +236,31 @@ export const TopBar: React.FC<TopBarProps> = ({
           </Button>
         )}
 
-        {/* Theme Toggle Button - Borderless Rounded Pill */}
+        {/* Theme Toggle Button - 3-State Cycle (Green Dark ➔ Full Dark ➔ Full Light) */}
         <button
           type="button"
           onClick={onToggleDarkMode}
           className="p-2 rounded-xl text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] border border-transparent hover:border-slate-200 dark:hover:border-white/[0.1] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0"
-          title={isDarkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
+          title={
+            (themeMode || (isDarkMode ? 'green-dark' : 'light')) === 'green-dark'
+              ? "Theme: Green Dark (Click for Full Dark OLED)"
+              : (themeMode || (isDarkMode ? 'green-dark' : 'light')) === 'full-dark'
+              ? "Theme: Full Dark OLED (Click for Full Light)"
+              : "Theme: Full Light (Click for Green Dark)"
+          }
         >
-          {isDarkMode ? (
-            <Sun className="w-5 h-5 text-slate-400 hover:text-amber-400 transition-colors" strokeWidth={2} />
+          {(themeMode || (isDarkMode ? 'green-dark' : 'light')) === 'green-dark' ? (
+            <span className="relative flex items-center justify-center" title="Green Dark: Forest Nature Mode">
+              <Moon className="w-5 h-5 text-emerald-600 dark:text-emerald-400 transition-colors" strokeWidth={2.2} />
+              <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            </span>
+          ) : (themeMode || (isDarkMode ? 'green-dark' : 'light')) === 'full-dark' ? (
+            <span className="relative flex items-center justify-center" title="Full Dark: 0-IRE OLED Mode">
+              <Moon className="w-5 h-5 text-white transition-colors" strokeWidth={2.4} />
+              <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-emerald-400 ring-1 ring-black" />
+            </span>
           ) : (
-            <Moon className="w-5 h-5 text-slate-600 hover:text-indigo-600 transition-colors" strokeWidth={2} />
+            <Sun className="w-5 h-5 text-amber-500 hover:text-amber-600 transition-colors" strokeWidth={2.2} />
           )}
         </button>
 
@@ -255,16 +274,16 @@ export const TopBar: React.FC<TopBarProps> = ({
           >
             {/* Avatar with Status Pulse */}
             <div className="relative shrink-0">
-              <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 text-white font-bold text-xs flex items-center justify-center shadow-xs">
+              <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-emerald-600 via-[#2E7D5B] to-teal-800 text-white font-bold text-xs flex items-center justify-center shadow-xs">
                 {initials}
               </div>
-              <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-indigo-500 ring-2 ring-white dark:ring-[#090B0E]" />
+              <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-[#101510]" />
             </div>
             <div className="hidden lg:flex flex-col text-left leading-none pr-0.5">
               <span className="text-[11.5px] font-bold text-slate-900 dark:text-white truncate max-w-[110px]">
                 {user?.name || 'Prasad Sangale'}
               </span>
-              <span className="text-[9px] text-indigo-600 dark:text-indigo-400 font-semibold mt-0.5 flex items-center gap-1">
+              <span className="text-[9px] text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5 flex items-center gap-1">
                 Founder • Pro
               </span>
             </div>
@@ -273,10 +292,10 @@ export const TopBar: React.FC<TopBarProps> = ({
 
           {/* Floating Executive Profile Card */}
           {showProfileMenu && (
-            <div className="absolute right-0 top-full mt-2 w-72 rounded-2xl bg-white dark:bg-[#131822] border border-slate-200/90 dark:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.15)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.6)] p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+            <div className="absolute right-0 top-full mt-2 w-72 rounded-2xl bg-white dark:bg-[#181F19] border border-slate-200/90 dark:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.15)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.6)] p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
               {/* Profile Header */}
               <div className="p-3 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/60 dark:border-white/[0.06] flex items-center gap-3 mb-2">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 text-white font-bold text-sm flex items-center justify-center shadow-md shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 via-[#2E7D5B] to-teal-800 text-white font-bold text-sm flex items-center justify-center shadow-md shrink-0">
                   {initials}
                 </div>
                 <div className="min-w-0 flex-1">
@@ -286,20 +305,75 @@ export const TopBar: React.FC<TopBarProps> = ({
                   <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                     {user?.email || 'prasad@sankalp.internal'}
                   </div>
-                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 mt-1 rounded text-[9px] font-mono font-bold uppercase bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
-                    <span className="w-1 h-1 rounded-full bg-indigo-500 animate-pulse" />
+                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 mt-1 rounded text-[9px] font-mono font-bold uppercase bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                    <span className="w-1 h-1 rounded-full bg-emerald-500 animate-pulse" />
                     Sovereign Life OS
                   </span>
                 </div>
               </div>
 
+              {/* 3-Mode Theme Selector Segment (Green Dark | Full Dark | Full Light) */}
+              <div className="mb-2 p-1.5 rounded-xl bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/60 dark:border-white/[0.08]">
+                <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400 px-1 py-0.5 mb-1 flex items-center justify-between">
+                  <span>Visual Theme</span>
+                  <span className="font-mono text-[9px] uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-bold">
+                    {(themeMode || (isDarkMode ? 'green-dark' : 'light')) === 'green-dark' 
+                      ? '🌲 Green Dark' 
+                      : (themeMode || (isDarkMode ? 'green-dark' : 'light')) === 'full-dark' 
+                      ? '🖤 Full Dark' 
+                      : '☀️ Full Light'}
+                  </span>
+                </div>
+                <div className="grid grid-cols-3 gap-1">
+                  <button
+                    type="button"
+                    onClick={() => onSetThemeMode ? onSetThemeMode('green-dark') : onToggleDarkMode()}
+                    className={`px-1 py-1.5 rounded-lg text-[10px] font-semibold flex flex-col items-center gap-0.5 transition-all cursor-pointer ${
+                      (themeMode || (isDarkMode ? 'green-dark' : 'light')) === 'green-dark'
+                        ? 'bg-emerald-600 text-white shadow-xs font-bold'
+                        : 'text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-white/[0.08]'
+                    }`}
+                    title="Green Dark: Signature nature forest slate with calming emerald radiance"
+                  >
+                    <span className="text-xs">🌲</span>
+                    <span className="leading-tight">Green Dark</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onSetThemeMode ? onSetThemeMode('full-dark') : onToggleDarkMode()}
+                    className={`px-1 py-1.5 rounded-lg text-[10px] font-semibold flex flex-col items-center gap-0.5 transition-all cursor-pointer ${
+                      (themeMode || (isDarkMode ? 'green-dark' : 'light')) === 'full-dark'
+                        ? 'bg-black text-white ring-1 ring-white/20 shadow-xs font-bold'
+                        : 'text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-white/[0.08]'
+                    }`}
+                    title="Full Dark: True 0-IRE OLED pure pitch black with specular contrast"
+                  >
+                    <span className="text-xs">🖤</span>
+                    <span className="leading-tight">Full Dark</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onSetThemeMode ? onSetThemeMode('light') : onToggleDarkMode()}
+                    className={`px-1 py-1.5 rounded-lg text-[10px] font-semibold flex flex-col items-center gap-0.5 transition-all cursor-pointer ${
+                      (themeMode || (isDarkMode ? 'green-dark' : 'light')) === 'light'
+                        ? 'bg-white text-slate-900 shadow-xs ring-1 ring-slate-300 font-bold'
+                        : 'text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-white/[0.08]'
+                    }`}
+                    title="Full Light: Crisp daylight canvas with high-contrast executive typography"
+                  >
+                    <span className="text-xs">☀️</span>
+                    <span className="leading-tight">Full Light</span>
+                  </button>
+                </div>
+              </div>
+
               {/* Local-First Telemetry Bar */}
-              <div className="px-2.5 py-1.5 mb-2 rounded-lg bg-indigo-500/5 border border-indigo-500/15 flex items-center justify-between text-[11px]">
+              <div className="px-2.5 py-1.5 mb-2 rounded-lg bg-emerald-500/5 border border-emerald-500/15 flex items-center justify-between text-[11px]">
                 <div className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
-                  <ShieldCheck size={12} className="text-indigo-500" />
+                  <ShieldCheck size={12} className="text-emerald-500" />
                   <span>Storage Engine</span>
                 </div>
-                <span className="font-mono font-bold text-indigo-600 dark:text-indigo-400">Encrypted Dexie DB</span>
+                <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">Encrypted Dexie DB</span>
               </div>
 
               {/* Action Menu */}

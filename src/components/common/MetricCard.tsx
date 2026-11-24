@@ -64,7 +64,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
   const isUp = trend?.startsWith('+');
   const isDown = trend?.startsWith('-');
 
-  const colors = COLOR_CLASSES[colorScheme] || COLOR_CLASSES.blue;
+  const colors = COLOR_CLASSES[colorScheme] || COLOR_CLASSES.green;
   const Component = onClick ? 'button' : 'div';
 
   const badgeStyle = isUp 
@@ -87,7 +87,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
       <div className={`absolute -top-10 -right-10 w-32 h-32 rounded-full pointer-events-none blur-2xl opacity-75 dark:opacity-30 transition-opacity ${colors.glow}`} />
 
       {/* Top Specular Micro-Highlight Line */}
-      <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-indigo-500/20 dark:via-indigo-400/20 to-transparent pointer-events-none" />
+      <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#2E7D5B]/20 dark:via-[#72C68B]/20 to-transparent pointer-events-none" />
 
       {/* Top Row: Icon + Title on Left, Trend/Status Badge on Right */}
       <div className="relative z-10 flex items-center justify-between gap-2 mb-1">

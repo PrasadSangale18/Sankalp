@@ -23,7 +23,7 @@ export const SankalpLoadingFallback: React.FC<SankalpLoadingFallbackProps> = ({
     >
       {/* Top Hairline High-Velocity Streaming Indicator */}
       <div className="fixed top-0 inset-x-0 h-[2px] z-50 overflow-hidden pointer-events-none">
-        <div className="w-full h-full bg-gradient-to-r from-transparent via-indigo-500 to-transparent animate-[shimmer_1.4s_infinite]" />
+        <div className="w-full h-full bg-gradient-to-r from-transparent via-emerald-500 to-transparent animate-[shimmer_1.4s_infinite]" />
       </div>
 
       {/* Structural Workspace Skeleton Grid */}
@@ -67,7 +67,7 @@ export const SankalpLoadingFallback: React.FC<SankalpLoadingFallbackProps> = ({
       {/* Subtle Micro-Status Pill */}
       <div className="pt-4 flex items-center justify-center">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/[0.08] text-[10.5px] font-mono text-slate-500 dark:text-slate-400">
-          <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-ping" />
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
           <span>{message}</span>
         </div>
       </div>

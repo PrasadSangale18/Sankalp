@@ -54,7 +54,7 @@ const ProcrastinationLabModal = safeLazy(() => import('./components/canvas/Procr
 import { FONT_URL } from './theme/tokens';
 import { HUB_TOOL_COUNT } from './components/productivity/productivityMethodsData';
 import type { PillarId } from './theme/tokens';
-import type { Item, ItemType } from './types';
+import type { Item, ItemType, ThemeMode } from './types';
 import { 
   Plus, 
   Sparkles,
@@ -241,15 +241,16 @@ export default function App() {
   const [flowFocusTask, setFlowFocusTask] = useState<Item | null>(null);
   const [showJournalModal, setShowJournalModal] = useState(false);
   
-  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+  const [theme, setTheme] = useState<ThemeMode>(() => {
     if (typeof window !== 'undefined') {
       try {
         const stored = sessionStorage.getItem('lifeos_user_theme') || localStorage.getItem('lifeos_theme_mode');
         if (stored === 'light') return 'light';
-        return 'dark';
+        if (stored === 'full-dark' || stored === 'oled-dark') return 'full-dark';
+        if (stored === 'green-dark' || stored === 'dark') return 'green-dark';
       } catch {}
     }
-    return 'dark'; // Default initial page load strictly defaults to dark mode
+    return 'green-dark'; // Default initial page load strictly defaults to green-dark
   });
 
   const [showExportModal, setShowExportModal] = useState(false);
@@ -257,11 +258,14 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    if (theme === 'dark') {
-      document.documentElement.classList.add('dark');
-      document.documentElement.classList.remove('light');
+    if (theme === 'green-dark') {
+      document.documentElement.classList.add('dark', 'theme-green-dark');
+      document.documentElement.classList.remove('light', 'theme-full-dark');
+    } else if (theme === 'full-dark') {
+      document.documentElement.classList.add('dark', 'theme-full-dark');
+      document.documentElement.classList.remove('light', 'theme-green-dark');
     } else {
-      document.documentElement.classList.remove('dark');
+      document.documentElement.classList.remove('dark', 'theme-green-dark', 'theme-full-dark');
       document.documentElement.classList.add('light');
     }
     try {
@@ -272,7 +276,7 @@ export default function App() {
   }, [theme]);
 
   const toggleTheme = () => {
-    const next = theme === 'dark' ? 'light' : 'dark';
+    const next: ThemeMode = theme === 'green-dark' ? 'full-dark' : theme === 'full-dark' ? 'light' : 'green-dark';
     setTheme(next);
     try {
       sessionStorage.setItem('lifeos_user_theme', next);
@@ -399,13 +403,37 @@ export default function App() {
   };
 
   return (
-    <div className="flex h-screen bg-[#F8FAFC] dark:bg-[#090B0E] text-slate-900 dark:text-[#F8FAFC] font-sans overflow-hidden relative">
-      {/* Precision Atmosphere Backdrop */}
+    <div 
+      className={`flex h-screen ${
+        theme === 'green-dark' 
+          ? 'bg-[#101510] text-[#F1F5EF]' 
+          : theme === 'full-dark'
+          ? 'bg-[#000000] text-white'
+          : 'bg-[#F8FAFC] text-slate-900'
+      } font-sans overflow-hidden relative`}
+    >
+      {/* Dynamic Visual Theme Atmosphere Backdrop */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        {/* Serene Ambient Radiance */}
-        <div className="absolute -top-[15%] left-[10%] w-[55rem] h-[35rem] bg-indigo-100/30 dark:bg-indigo-600/10 rounded-full blur-[140px] pointer-events-none" />
-        <div className="absolute top-[20%] right-[-5%] w-[45rem] h-[45rem] bg-slate-100/40 dark:bg-indigo-900/10 rounded-full blur-[150px] pointer-events-none" />
-        <div className="absolute -bottom-[10%] left-[25%] w-[50rem] h-[30rem] bg-sky-50/40 dark:bg-sky-900/10 rounded-full blur-[140px] pointer-events-none" />
+        {theme === 'green-dark' && (
+          <>
+            <div className="absolute -top-[15%] left-[10%] w-[55rem] h-[35rem] bg-emerald-900/15 rounded-full blur-[140px] pointer-events-none" />
+            <div className="absolute top-[20%] right-[-5%] w-[45rem] h-[45rem] bg-[#2E7D5B]/10 rounded-full blur-[150px] pointer-events-none" />
+            <div className="absolute -bottom-[10%] left-[25%] w-[50rem] h-[30rem] bg-teal-950/20 rounded-full blur-[140px] pointer-events-none" />
+          </>
+        )}
+        {theme === 'full-dark' && (
+          <>
+            <div className="absolute -top-[15%] left-[10%] w-[40rem] h-[30rem] bg-white/[0.02] rounded-full blur-[140px] pointer-events-none" />
+            <div className="absolute top-[20%] right-[-5%] w-[35rem] h-[35rem] bg-emerald-500/[0.03] rounded-full blur-[150px] pointer-events-none" />
+          </>
+        )}
+        {theme === 'light' && (
+          <>
+            <div className="absolute -top-[15%] left-[10%] w-[55rem] h-[35rem] bg-emerald-100/30 rounded-full blur-[140px] pointer-events-none" />
+            <div className="absolute top-[20%] right-[-5%] w-[45rem] h-[45rem] bg-slate-100/60 rounded-full blur-[150px] pointer-events-none" />
+            <div className="absolute -bottom-[10%] left-[25%] w-[50rem] h-[30rem] bg-emerald-50/40 rounded-full blur-[140px] pointer-events-none" />
+          </>
+        )}
       </div>
 
       {/* Left Edge & Slide Trigger Proximity Strip (Smooth slide peek when unpinned) */}
@@ -457,14 +485,16 @@ export default function App() {
             activeSection === 'mindmap' ? 'overflow-hidden' : 'overflow-y-auto overflow-x-hidden'
           }`}
         >
-          {/* Prahari Top Command Bar with Liquid Glass Color Spread */}
+          {/* Top Command Bar with 3-Mode Theme Integration */}
           <TopBar
             currentView={taskViewMode}
             onViewChange={(view) => setTaskViewMode(view)}
             showViewSwitcher={activeSection === 'tasks'}
             inboxCount={inboxCount}
-            isDarkMode={theme === 'dark'}
+            isDarkMode={theme !== 'light'}
+            themeMode={theme}
             onToggleDarkMode={toggleTheme}
+            onSetThemeMode={setTheme}
             activePillar={activeSection === 'tasks' ? activePillar : undefined}
             onOpenPromptWise={() => setShowPromptModal(true)}
             onQuickCapture={() => {

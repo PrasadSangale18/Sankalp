@@ -229,7 +229,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <div className="absolute bottom-full left-2 right-2 mb-2 rounded-2xl bg-white dark:bg-[#131822] border border-slate-200/90 dark:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.18)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.6)] p-2 z-50 animate-in fade-in slide-in-from-bottom-2 duration-150">
               {/* Profile Card Header */}
               <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/60 dark:border-white/[0.06] flex items-center gap-2.5 mb-2">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 text-white font-bold text-xs flex items-center justify-center shadow-xs shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-600 via-[#2E7D5B] to-teal-800 text-white font-bold text-xs flex items-center justify-center shadow-xs shrink-0">
                   {user?.name ? user.name.slice(0, 2).toUpperCase() : 'PS'}
                 </div>
                 <div className="min-w-0 flex-1">
@@ -239,8 +239,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
                     {user?.email || 'prasad@sankalp.internal'}
                   </div>
-                  <span className="inline-flex items-center gap-1 px-1.5 py-0.2 mt-0.5 rounded text-[8.5px] font-mono font-bold uppercase bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
-                    <span className="w-1 h-1 rounded-full bg-indigo-500" />
+                  <span className="inline-flex items-center gap-1 px-1.5 py-0.2 mt-0.5 rounded text-[8.5px] font-mono font-bold uppercase bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                    <span className="w-1 h-1 rounded-full bg-emerald-500" />
                     Life OS Founder
                   </span>
                 </div>

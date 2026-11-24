@@ -132,3 +132,50 @@ export interface User {
   email: string;
   role?: string;
 }
+
+export type ThemeMode = 'green-dark' | 'full-dark' | 'light';
+
+export interface ThemeConfig {
+  id: ThemeMode;
+  name: string;
+  shortName: string;
+  icon: string;
+  description: string;
+  accentColor: string;
+  canvasBg: string;
+  cardBg: string;
+}
+
+export const THEME_MODES: ThemeConfig[] = [
+  {
+    id: 'green-dark',
+    name: 'Green Dark (Forest)',
+    shortName: 'Green Dark',
+    icon: '🌲',
+    description: 'Sankalp signature executive nature forest slate with calming emerald radiance',
+    accentColor: '#2E7D5B',
+    canvasBg: '#101510',
+    cardBg: '#181F19',
+  },
+  {
+    id: 'full-dark',
+    name: 'Full Dark (OLED)',
+    shortName: 'Full Dark',
+    icon: '🖤',
+    description: 'True 0-IRE OLED pitch-black dark mode with pure contrast & specular clarity',
+    accentColor: '#10B981',
+    canvasBg: '#000000',
+    cardBg: '#0E0E0E',
+  },
+  {
+    id: 'light',
+    name: 'Full Light (Daylight)',
+    shortName: 'Full Light',
+    icon: '☀️',
+    description: 'Crisp porcelain daylight canvas with high-contrast executive typography',
+    accentColor: '#2E7D5B',
+    canvasBg: '#F8FAFC',
+    cardBg: '#FFFFFF',
+  },
+];
+

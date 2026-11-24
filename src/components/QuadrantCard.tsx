@@ -53,40 +53,40 @@ const QUADRANT_STYLES: Record<QuadrantId, {
   glow: string;
 }> = {
   do: {
-    accent: '#F43F5E', // Urgent Crimson / Rose
-    topBorder: 'border-t-4 border-t-rose-500',
-    headerBgLight: 'bg-rose-50/80 border-b border-rose-100',
-    badgeBg: '#FFE4E6',
-    badgeText: '#BE123C',
-    badgeBorder: '#FECDD3',
-    glow: 'rgba(244, 63, 94, 0.15)'
+    accent: '#39845A', // Success Green
+    topBorder: 'border-t-4 border-t-[#39845A]',
+    headerBgLight: 'bg-[#EAF2E8]/90 border-b border-[#DCE5D8]',
+    badgeBg: '#DCE5D8',
+    badgeText: '#205C43',
+    badgeBorder: '#A3B89B',
+    glow: 'rgba(57, 132, 90, 0.2)'
   },
   decide: {
-    accent: '#4F46E5', // Strategic Precision Indigo
-    topBorder: 'border-t-4 border-t-indigo-600 dark:border-t-indigo-500',
-    headerBgLight: 'bg-indigo-50/80 border-b border-indigo-100',
-    badgeBg: '#EEF2FF',
-    badgeText: '#3730A3',
-    badgeBorder: '#C7D2FE',
-    glow: 'rgba(79, 70, 229, 0.15)'
+    accent: '#2E7D5B', // Forest Green
+    topBorder: 'border-t-4 border-t-[#2E7D5B]',
+    headerBgLight: 'bg-[#EBF3ED]/75 border-b border-[#DCE5D8]',
+    badgeBg: '#EAF2E8',
+    badgeText: '#2E7D5B',
+    badgeBorder: '#A3B89B',
+    glow: 'rgba(46, 125, 91, 0.2)'
   },
   delegate: {
-    accent: '#0284C7', // Sky Blue / Cyan
-    topBorder: 'border-t-4 border-t-sky-500',
-    headerBgLight: 'bg-sky-50/80 border-b border-sky-100',
-    badgeBg: '#E0F2FE',
-    badgeText: '#0369A1',
-    badgeBorder: '#BAE6FD',
-    glow: 'rgba(2, 132, 199, 0.15)'
+    accent: '#A3B89B', // Sage Green
+    topBorder: 'border-t-4 border-t-[#A3B89B]',
+    headerBgLight: 'bg-[#F1F6F0]/85 border-b border-[#E1E8DF]',
+    badgeBg: '#F1F6F0',
+    badgeText: '#205C43',
+    badgeBorder: '#DCE5D8',
+    glow: 'rgba(163, 184, 155, 0.2)'
   },
   delete: {
-    accent: '#64748B', // Muted Slate
-    topBorder: 'border-t-4 border-t-slate-400 dark:border-t-slate-600',
-    headerBgLight: 'bg-slate-50/80 border-b border-slate-100',
-    badgeBg: '#F1F5F9',
-    badgeText: '#475569',
-    badgeBorder: '#E2E8F0',
-    glow: 'rgba(100, 116, 139, 0.12)'
+    accent: '#E07A5F', // Terra Cotta / Soft Rose
+    topBorder: 'border-t-4 border-t-[#E07A5F]',
+    headerBgLight: 'bg-rose-50/80 border-b border-rose-100',
+    badgeBg: '#FFF0EC',
+    badgeText: '#C04B32',
+    badgeBorder: '#F5B8AA',
+    glow: 'rgba(224, 122, 95, 0.2)'
   }
 };
 
@@ -157,7 +157,7 @@ const SortableTaskItem = ({
         className={`w-4.5 h-4.5 rounded-full flex items-center justify-center mt-0.5 flex-shrink-0 transition-all duration-200 ${
           isDone 
             ? 'border-transparent shadow-2xs' 
-            : 'border-2 border-slate-300 dark:border-white/30 hover:border-indigo-500 dark:hover:border-white bg-white dark:bg-white/[0.03]'
+            : 'border-2 border-[#A3B89B] dark:border-white/30 hover:border-[#2E7D5B] dark:hover:border-white bg-white dark:bg-white/[0.03]'
         }`}
         style={{
           backgroundColor: isDone ? qColor : undefined
@@ -171,7 +171,7 @@ const SortableTaskItem = ({
         <span 
           className={`text-[13px] leading-snug tracking-tight transition-all ${
             isDone 
-              ? 'text-slate-400 dark:text-slate-500 line-through font-normal' 
+              ? 'text-[#667166] dark:text-slate-500 line-through font-normal' 
               : 'text-slate-900 dark:text-[#F8FAFC] font-semibold'
           }`}
           style={{ wordBreak: 'break-word' }}
@@ -188,9 +188,9 @@ const SortableTaskItem = ({
                 onClick={(e) => { e.stopPropagation(); onSelectPillar?.(task.pillar as PillarId); }}
                 className="text-[9.5px] font-bold px-1.5 py-0.2 rounded capitalize cursor-pointer hover:scale-105 active:scale-95 transition-all"
                 style={{
-                  backgroundColor: `${PILLARS.find(p => p.id === task.pillar)?.color || '#4F46E5'}15`,
-                  color: PILLARS.find(p => p.id === task.pillar)?.color || '#4F46E5',
-                  border: `1px solid ${PILLARS.find(p => p.id === task.pillar)?.color || '#4F46E5'}35`
+                  backgroundColor: `${PILLARS.find(p => p.id === task.pillar)?.color || '#2E7D5B'}15`,
+                  color: PILLARS.find(p => p.id === task.pillar)?.color || '#2E7D5B',
+                  border: `1px solid ${PILLARS.find(p => p.id === task.pillar)?.color || '#2E7D5B'}35`
                 }}
               >
                 {task.pillar}
@@ -212,7 +212,7 @@ const SortableTaskItem = ({
 
             {task.estMinutes && (
               <span onClick={(e) => { e.stopPropagation(); onStartFocus?.(task); }}
-                className="inline-flex items-center gap-1 text-[10.5px] font-mono text-slate-600 dark:text-slate-400 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.06] tabular-nums cursor-pointer hover:bg-indigo-50 dark:hover:bg-indigo-950/40 hover:text-indigo-600 dark:hover:text-indigo-400 hover:scale-105 active:scale-95 transition-all"
+                className="inline-flex items-center gap-1 text-[10.5px] font-mono text-slate-600 dark:text-slate-400 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.06] tabular-nums cursor-pointer hover:bg-[#EAF2E8] dark:hover:bg-[#243528] hover:text-[#2E7D5B] dark:hover:text-[#72C68B] hover:scale-105 active:scale-95 transition-all"
                 title={`Launch ${task.estMinutes}m Flow Session for this task`}>
                 <Clock size={10} strokeWidth={1.75} className="text-slate-400" />
                 <span>{task.estMinutes}m</span>
@@ -249,7 +249,7 @@ const SortableTaskItem = ({
           <button
             type="button"
             onClick={() => onStartFocus(task)}
-            className="w-6 h-6 rounded-md flex items-center justify-center text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 transition-colors"
+            className="w-6 h-6 rounded-md flex items-center justify-center text-[#2E7D5B] dark:text-[#72C68B] hover:bg-[#EAF2E8] dark:hover:bg-[#243528] transition-colors"
             title="Launch Flow Focus Cockpit"
           >
             <Radio size={12} strokeWidth={2} />
@@ -339,10 +339,10 @@ export const QuadrantCard = ({
   return (
     <div 
       ref={setNodeRef} 
-      className={`group/quadrant relative flex flex-col arch-alcove cove-lighting rounded-[28px] sm:rounded-[34px] bg-white dark:bg-[#131822] border transition-all duration-300 overflow-hidden ${
+      className={`group/quadrant relative flex flex-col arch-alcove cove-lighting rounded-[28px] sm:rounded-[34px] bg-white dark:bg-[#161B22] border transition-all duration-300 overflow-hidden ${
         isOver 
-          ? 'border-indigo-500 ring-2 ring-indigo-500/30 shadow-lg' 
-          : 'border-slate-200/80 dark:border-white/[0.08] shadow-[0_4px_20px_rgba(0,0,0,0.03)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.25)] hover:border-slate-300 dark:hover:border-white/[0.18]'
+          ? 'border-[#2E7D5B] ring-2 ring-[#2E7D5B]/30 shadow-lg' 
+          : 'border-slate-200/80 dark:border-white/[0.08] shadow-[0_4px_20px_rgba(0,0,0,0.03)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.25)] hover:border-[#A3B89B] dark:hover:border-white/[0.18]'
       }`}
       style={{ 
         height: isMobile ? 'auto' : '100%',
@@ -350,7 +350,7 @@ export const QuadrantCard = ({
       }}
     >
       {/* Top Specular Micro-Highlight Line */}
-      <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-indigo-500/20 dark:via-white/10 to-transparent pointer-events-none" />
+      <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#2E7D5B]/20 dark:via-white/10 to-transparent pointer-events-none" />
 
       {/* Header */}
       <div className={`relative z-10 flex items-center justify-between px-5 py-4 dark:border-b dark:border-white/[0.06] dark:bg-white/[0.01] ${themeStyle.headerBgLight}`}>
@@ -395,7 +395,7 @@ export const QuadrantCard = ({
           <button 
             type="button"
             onClick={onAddTaskClick}
-            className="w-7 h-7 rounded-full bg-white dark:bg-white/[0.06] hover:bg-slate-100 dark:hover:bg-white/[0.12] border border-slate-200 dark:border-white/[0.08] flex items-center justify-center text-slate-700 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-white transition-all hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
+            className="w-7 h-7 rounded-full bg-white dark:bg-white/[0.06] hover:bg-[#EAF2E8] dark:hover:bg-white/[0.12] border border-[#DCE5D8] dark:border-white/[0.08] flex items-center justify-center text-[#2E7D5B] dark:text-slate-400 hover:text-[#205C43] dark:hover:text-white transition-all hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
             title="Add task to this quadrant"
           >
             <Plus size={14} strokeWidth={2} />
@@ -403,7 +403,7 @@ export const QuadrantCard = ({
         </div>
 
         {/* Quadrant Progress Micro-Bar */}
-        <div className="absolute inset-x-0 bottom-0 h-[2px] bg-slate-200 dark:bg-white/[0.04] overflow-hidden">
+        <div className="absolute inset-x-0 bottom-0 h-[2px] bg-[#E1E8DF] dark:bg-white/[0.04] overflow-hidden">
           <div 
             className="h-full transition-all duration-500 ease-out" 
             style={{ 
@@ -423,21 +423,21 @@ export const QuadrantCard = ({
             onClick={onAddTaskClick}
             className={`flex-1 flex flex-col items-center justify-center border-2 border-dashed rounded-xl m-2 transition-all group cursor-pointer ${
               isOver 
-                ? 'border-indigo-500 bg-indigo-50/60 dark:bg-indigo-950/20 scale-[1.01]' 
-                : 'border-slate-200 dark:border-white/[0.06] hover:border-indigo-500/50 dark:hover:border-white/[0.15] bg-slate-50/50 dark:bg-white/[0.01] hover:bg-indigo-50/30 dark:hover:bg-white/[0.02]'
+                ? 'border-[#2E7D5B] bg-[#EAF2E8]/60 dark:bg-[#243528]/40 scale-[1.01]' 
+                : 'border-[#DCE5D8] dark:border-white/[0.06] hover:border-[#2E7D5B] dark:hover:border-white/[0.15] bg-[#F8FAF7]/80 dark:bg-white/[0.01] hover:bg-[#EAF2E8]/60 dark:hover:bg-white/[0.02]'
             }`}
           >
             <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-all mb-2 ${
               isOver
-                ? 'bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 scale-110'
-                : 'bg-slate-100 dark:bg-white/[0.04] text-slate-500 dark:text-slate-500 group-hover:scale-110'
+                ? 'bg-[#EAF2E8] dark:bg-[#243528] text-[#2E7D5B] dark:text-[#72C68B] scale-110'
+                : 'bg-[#EAF2E8] dark:bg-white/[0.04] text-[#2E7D5B] dark:text-slate-500 group-hover:scale-110'
             }`}>
               <Plus className="w-4 h-4" strokeWidth={1.75} />
             </div>
-            <p className={`text-xs font-medium ${isOver ? 'text-indigo-600 dark:text-indigo-400 font-semibold' : 'text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-200'}`}>
+            <p className={`text-xs font-medium ${isOver ? 'text-[#2E7D5B] dark:text-[#72C68B] font-semibold' : 'text-[#667166] dark:text-slate-400 group-hover:text-[#202820] dark:group-hover:text-slate-200'}`}>
               {isOver ? 'Drop task here' : 'No active tasks'}
             </p>
-            <p className="text-[10px] text-slate-400 dark:text-slate-600 group-hover:text-slate-500 mt-0.5">
+            <p className="text-[10px] text-[#A3B89B] dark:text-slate-600 group-hover:text-[#667166] mt-0.5">
               {isOver ? `Move item to ${q.name}` : 'Click or drag items here'}
             </p>
           </div>

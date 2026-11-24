@@ -30,15 +30,18 @@
       (function() {
         try {
           // Default initial load must start in dark mode unless user explicitly selected light
-          var sessionTheme = sessionStorage.getItem('lifeos_user_theme') || localStorage.getItem('lifeos_theme_mode');
-          var t = (sessionTheme === 'light') ? 'light' : 'dark';
+          var stored = sessionStorage.getItem('lifeos_user_theme') || localStorage.getItem('lifeos_theme_mode');
+          var t = stored === 'light' ? 'light' : (stored === 'full-dark' || stored === 'oled-dark') ? 'full-dark' : 'green-dark';
           document.documentElement.setAttribute('data-theme', t);
           if (t === 'light') {
             document.documentElement.classList.add('light');
-            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.remove('dark', 'theme-green-dark', 'theme-full-dark');
+          } else if (t === 'full-dark') {
+            document.documentElement.classList.add('dark', 'theme-full-dark');
+            document.documentElement.classList.remove('light', 'theme-green-dark');
           } else {
-            document.documentElement.classList.add('dark');
-            document.documentElement.classList.remove('light');
+            document.documentElement.classList.add('dark', 'theme-green-dark');
+            document.documentElement.classList.remove('light', 'theme-full-dark');
           }
         } catch (e) {}
 
@@ -58,11 +61,11 @@
       })();
     </script>
   </head>
-  <body style="margin: 0; padding: 0; background-color: #090B0E;">
+  <body style="margin: 0; padding: 0; background-color: #101510;">
     <div id="root">
-      <div id="app-pre-paint" style="position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: #090B0E; color: #F8FAFC; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; z-index: 99999; user-select: none;">
+      <div id="app-pre-paint" style="position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: #101510; color: #F8FAFC; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; z-index: 99999; user-select: none;">
         <!-- Top Hairline Progress Stream -->
-        <div style="position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, #6366F1, #818CF8, transparent); animation: prePaintStream 1.8s ease-in-out infinite;"></div>
+        <div style="position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, #10B981, #34D399, transparent); animation: prePaintStream 1.8s ease-in-out infinite;"></div>
         
         <!-- Glowing Apex Monogram -->
         <div style="position: relative; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
@@ -70,23 +73,23 @@
           <svg width="48" height="48" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="position: relative; z-index: 2;">
             <defs>
               <linearGradient id="pApex" x1="4" y1="3" x2="28" y2="15" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#818CF8" />
-                <stop offset="100%" stopColor="#4F46E5" />
+                <stop offset="0%" stopColor="#34D399" />
+                <stop offset="100%" stopColor="#059669" />
               </linearGradient>
               <linearGradient id="pBase" x1="4" y1="16" x2="28" y2="29" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#4338CA" />
-                <stop offset="100%" stopColor="#312E81" />
+                <stop offset="0%" stopColor="#047857" />
+                <stop offset="100%" stopColor="#064E3B" />
               </linearGradient>
             </defs>
             <path d="M 16 3 L 27 11.5 L 21.5 15.5 L 16 11.2 L 10.5 15.5 L 5 11.5 Z" fill="url(#pApex)" />
-            <path d="M 10.5 15.5 L 16 11.2 L 21.5 15.5 L 21.5 19.5 L 16 15.2 L 10.5 19.5 Z" fill="#6366F1" opacity="0.95" />
+            <path d="M 10.5 15.5 L 16 11.2 L 21.5 15.5 L 21.5 19.5 L 16 15.2 L 10.5 19.5 Z" fill="#10B981" opacity="0.95" />
             <path d="M 16 29 L 5 20.5 L 10.5 16.5 L 16 20.8 L 21.5 16.5 L 27 20.5 Z" fill="url(#pBase)" />
           </svg>
         </div>
 
         <div style="font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: #FFFFFF; margin-bottom: 6px;">Sankalp</div>
         <div style="display: flex; align-items: center; gap: 6px; font-size: 11px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #94A3B8; letter-spacing: 0.08em; text-transform: uppercase;">
-          <span style="width: 5px; height: 5px; border-radius: 50%; background: #6366F1; display: inline-block;"></span>
+          <span style="width: 5px; height: 5px; border-radius: 50%; background: #10B981; display: inline-block;"></span>
           <span>Initializing Workspace</span>
         </div>
       </div>
