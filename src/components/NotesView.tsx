@@ -10,12 +10,15 @@ import {
   Plus, 
   LayoutGrid, 
   Layers,
-  BookOpen
+  BookOpen,
+  Smartphone,
+  ExternalLink
 } from 'lucide-react';
 import { findItemByTitle } from '../utils/wikiLinks';
 import { selectNotes } from '../utils/selectors';
 import { PILLARS, NOTE_COLORS } from '../theme/tokens';
 import { NotesWorkspace } from './notes/NotesWorkspace';
+import { NotesAppView } from './notes/NotesAppView';
 import { WikiLinkPeekPopover } from './notes/WikiLinkPeekPopover';
 
 interface NotesViewProps {
@@ -26,7 +29,7 @@ interface NotesViewProps {
 
 const validTypes = ['note', 'idea', 'knowledge', 'reference', 'principle', 'journal'];
 
-type NoteViewMode = 'board' | 'quick' | 'workspace';
+type NoteViewMode = 'board' | 'xiaomi' | 'quick' | 'workspace';
 
 export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavigateToMindMap }: NotesViewProps) => {
   const items = useStore(state => state.items);
@@ -146,10 +149,26 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
             <button 
               onClick={() => setViewMode('board')}
               className={`segmented-nav-btn ${viewMode === 'board' ? 'active' : ''}`}
-              title="Note Board View (Sticky Cards)"
+              title="Google Keep Style Note Board (Image 2)"
             >
               <LayoutGrid size={13} className="shrink-0 stroke-current" />
-              <span>Board</span>
+              <span>Keep Board</span>
+            </button>
+            <button 
+              onClick={() => setViewMode('xiaomi')}
+              className={`segmented-nav-btn ${viewMode === 'xiaomi' ? 'active' : ''}`}
+              title="Xiaomi HyperOS OLED Notes (Image 5)"
+            >
+              <Smartphone size={13} className="shrink-0 stroke-current" />
+              <span>Xiaomi Notes</span>
+            </button>
+            <button 
+              onClick={() => setViewMode('workspace')}
+              className={`segmented-nav-btn ${viewMode === 'workspace' ? 'active' : ''}`}
+              title="Notion 7 Pillars Wiki & Studio (Image 4)"
+            >
+              <BookOpen size={13} className="shrink-0 stroke-current" />
+              <span>Notion Studio</span>
             </button>
             <button 
               onClick={() => setViewMode('quick')}
@@ -158,14 +177,6 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
             >
               <Layers size={13} className="shrink-0 stroke-current" />
               <span>List</span>
-            </button>
-            <button 
-              onClick={() => setViewMode('workspace')}
-              className={`segmented-nav-btn ${viewMode === 'workspace' ? 'active' : ''}`}
-              title="Notion-Grade Wiki & Slash Command Editor"
-            >
-              <BookOpen size={13} className="shrink-0 stroke-current" />
-              <span>Notion Studio</span>
             </button>
           </div>
         </div>
@@ -403,6 +414,38 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
                       </div>
                     )}
 
+                    {/* Link Previews (Image 2 Google Keep Dark Cards) */}
+                    {note.body && note.body.includes('http') && (
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 6, paddingTop: 4 }}>
+                        {Array.from(note.body.matchAll(/https?:\/\/[^\s\)]+/g)).slice(0, 2).map((match, idx) => {
+                          const url = match[0];
+                          let domain = '';
+                          try { domain = new URL(url).hostname.replace('www.', ''); } catch { domain = url; }
+                          return (
+                            <a
+                              key={idx}
+                              href={url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              className="px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between gap-2 transition-colors border"
+                              style={{ 
+                                background: 'rgba(0,0,0,0.08)', 
+                                borderColor: 'var(--border-subtle)',
+                                color: 'var(--text-secondary)',
+                                textDecoration: 'none'
+                              }}
+                            >
+                              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontWeight: 550 }}>
+                                🌐 {domain}
+                              </span>
+                              <ExternalLink size={10} style={{ opacity: 0.6, flexShrink: 0 }} />
+                            </a>
+                          );
+                        })}
+                      </div>
+                    )}
+
                     {/* Footer Controls: Colors & Actions */}
                     <div 
                       onClick={(e) => e.stopPropagation()}
@@ -462,6 +505,11 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
             </div>
           )}
         </>
+      )}
+
+      {/* MODE 2: Xiaomi HyperOS Notes App (Image 5 OLED Pure Black Cards & Categories) */}
+      {viewMode === 'xiaomi' && (
+        <NotesAppView searchQuery={searchQuery} onNewNote={onNewNote} />
       )}
 
       {/* MODE 4: Notion-Grade Wiki Workspace (Folder Hierarchy, Slash Commands & Backlinks) */}

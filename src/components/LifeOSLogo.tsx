@@ -33,12 +33,12 @@ export const SankalpLogo: React.FC<SankalpLogoProps> = ({
           >
             <defs>
               <linearGradient id="sankalpApexGrad" x1="4" y1="3" x2="28" y2="15" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#34D399" />
-                <stop offset="100%" stopColor="#10B981" />
+                <stop offset="0%" stopColor="#818CF8" />
+                <stop offset="100%" stopColor="#4F46E5" />
               </linearGradient>
               <linearGradient id="sankalpBaseGrad" x1="4" y1="16" x2="28" y2="29" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#059669" />
-                <stop offset="100%" stopColor="#047857" />
+                <stop offset="0%" stopColor="#4338CA" />
+                <stop offset="100%" stopColor="#312E81" />
               </linearGradient>
             </defs>
 
@@ -51,8 +51,8 @@ export const SankalpLogo: React.FC<SankalpLogoProps> = ({
             {/* Interlocking Central Traversal Blade */}
             <path
               d="M 10.5 15.5 L 16 11.2 L 21.5 15.5 L 21.5 19.5 L 16 15.2 L 10.5 19.5 Z"
-              fill="#10B981"
-              opacity="0.92"
+              fill="#6366F1"
+              opacity="0.95"
             />
             {/* Lower Foundation Blade */}
             <path
@@ -73,7 +73,7 @@ export const SankalpLogo: React.FC<SankalpLogoProps> = ({
           </span>
           {variant === 'full' && showTagline && (
             <span 
-              className="font-mono text-[8.5px] tracking-[0.1em] text-[#2E7D5B] dark:text-[#72C68B] font-semibold uppercase mt-0.5 leading-none"
+              className="font-mono text-[8.5px] tracking-[0.1em] text-indigo-600 dark:text-indigo-400 font-semibold uppercase mt-0.5 leading-none"
             >
               Life OS
             </span>

@@ -1058,8 +1058,155 @@ export const ELEVATED_PATH_MINDMAP_DATA: MindMapNodeData = {
   ]
 };
 
+// ==========================================
+// INSTAGRAM ALBUM — 7 PILLARS LIFE MINDMAP (Image 1 Xiaomi HyperOS Reference)
+// ==========================================
+export const INSTAGRAM_ALBUM_7_PILLARS_MINDMAP_DATA: MindMapNodeData = {
+  id: 'root-instagram-album-life',
+  text: 'Instagram Album',
+  color: '#F59E0B',
+  icon: 'target',
+  pillar: 'physical',
+  status: 'in-progress',
+  notes: '# Instagram Album — 7 Pillars Life Mindmap\n\nAuthentic Xiaomi HyperOS mindmap mapping the Physical, Mental, Financial, and Social life operating system with curved spline connectors.',
+  children: [
+    {
+      id: 'ia-physical',
+      text: 'Physical',
+      color: '#F59E0B',
+      pillar: 'physical',
+      children: [
+        {
+          id: 'ia-athletic',
+          text: 'Athletic',
+          children: [
+            { id: 'ia-ath-adv', text: 'Advice', notes: 'Progressive overload, workout splits, active recovery.' },
+            { id: 'ia-ath-skills', text: 'Skills & advice', notes: 'Movement mechanics, speed pacing, cardiovascular stamina.' },
+            { id: 'ia-ath-ted', text: 'ted advice', notes: 'Biometric optimization, cold therapy, sleep hygiene.' }
+          ]
+        },
+        {
+          id: 'ia-lookmaxxing',
+          text: 'Lookmaxxing · celebrate · handsome (Face · Skin · Hair)',
+          notes: 'Facial symmetry exercises, skin cleansing & hydration, precision hair styling, executive posture.'
+        },
+        {
+          id: 'ia-food',
+          text: 'Food',
+          notes: 'Clean whole-food protein (eggs, dal, paneer), zero seed oils, 2.5L+ hydration, essential electrolytes.'
+        },
+        {
+          id: 'ia-sport',
+          text: 'Sport',
+          children: [
+            { id: 'ia-sport-goal', text: 'Sport Goal & General', notes: 'Athletic agility, high-pressure decision making, tactical IQ.' },
+            { id: 'ia-chess', text: 'Chess', notes: 'Positional evaluation, tactical calculation, rapid blitz sharpness.' },
+            { id: 'ia-cricket', text: 'Cricket', notes: 'Hand-eye coordination, batting technique, endurance.' },
+            { id: 'ia-football', text: 'Football', notes: 'Explosive sprints, pitch awareness, team coordination.' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'ia-mental',
+      text: 'Mental',
+      color: '#F59E0B',
+      pillar: 'mental',
+      isCollapsed: true,
+      children: [
+        { id: 'ia-ment-1', text: 'Focus & Deep Work Protocol (40Hz binaural sprints)' },
+        { id: 'ia-ment-2', text: 'Dopamine Regulation & Digital Fasting' },
+        { id: 'ia-ment-3', text: 'DSA Problem Solving (LeetCode & C++ Algorithmic Thinking)' },
+        { id: 'ia-ment-4', text: 'Academics & Core Engineering Curriculum' },
+        { id: 'ia-ment-5', text: 'Second Brain Markdown Wiki & Mind Mapping' },
+        { id: 'ia-ment-6', text: 'First Principles & Systems Thinking' },
+        { id: 'ia-ment-7', text: 'Stoicism & Emotional Equanimity' },
+        { id: 'ia-ment-8', text: 'Memory Retention & Active Recall' },
+        { id: 'ia-ment-9', text: 'Critical Decision Logic (Eisenhower & RICE)' },
+        { id: 'ia-ment-10', text: 'Daily Reading & Book Roadmap' },
+        { id: 'ia-ment-11', text: 'Nightly Reflection & Evening Chronicle' },
+        { id: 'ia-ment-12', text: 'Cognitive Energy & Circadian Alignment' }
+      ]
+    },
+    {
+      id: 'ia-financial',
+      text: 'Financial',
+      color: '#F59E0B',
+      pillar: 'financial',
+      isCollapsed: true,
+      children: [
+        { id: 'ia-fin-1', text: 'HFT & Quantitative Finance Preparation' },
+        { id: 'ia-fin-2', text: 'Algo Trading Python (Backtrader & Zipline)' },
+        { id: 'ia-fin-3', text: 'TradingView Pine Script Custom Indicators' },
+        { id: 'ia-fin-4', text: 'IITM Degree (Statistics → Python → ML)' },
+        { id: 'ia-fin-5', text: 'High-Leverage Production Software Development' },
+        { id: 'ia-fin-6', text: 'Long-Term Compounding Asset Allocation' },
+        { id: 'ia-fin-7', text: 'GSoC Open-Source Contribution' },
+        { id: 'ia-fin-8', text: 'Passive Income & Financial Runway ($ make money while sleeping)' }
+      ]
+    },
+    {
+      id: 'ia-social',
+      text: 'Social',
+      color: '#F59E0B',
+      pillar: 'relational',
+      children: [
+        {
+          id: 'ia-soc-goal',
+          text: 'Goal',
+          children: [
+            { id: 'ia-soc-comm', text: 'Communication', notes: 'Clear diction, attentive active listening, charisma.' },
+            { id: 'ia-soc-adv', text: 'Advice', notes: 'High-value counsel from experienced mentors.' },
+            { id: 'ia-soc-g', text: 'Goal', notes: 'Long-term compounding alliances and genuine respect.' }
+          ]
+        },
+        {
+          id: 'ia-soc-family',
+          text: 'Family',
+          children: [
+            { id: 'ia-fam-marriage', text: '- Marriage · Wedding · Partner Goal', notes: 'Shared core values, unwavering integrity, long-term life partnership.' }
+          ]
+        },
+        {
+          id: 'ia-soc-girl',
+          text: 'Girl',
+          children: [
+            { id: 'ia-girl-goal', text: 'Goal', notes: 'Emotional maturity, high standards, genuine connection.' },
+            { id: 'ia-girl-impress', text: 'How to impress', notes: 'Authentic confidence, spotless grooming, intellectual depth, unwavering character.' }
+          ]
+        },
+        {
+          id: 'ia-soc-clothes',
+          text: 'Clothes & color p',
+          notes: 'Color theory, tailored silhouettes, minimalist capsule wardrobe.'
+        },
+        {
+          id: 'ia-soc-geo',
+          text: 'Geo · History · Politics',
+          notes: 'Global macro history, geopolitical shifts, political economics.'
+        },
+        {
+          id: 'ia-soc-content',
+          text: 'Content Creation',
+          notes: 'Sharing deep engineering principles and verifiable life frameworks.'
+        },
+        {
+          id: 'ia-soc-brand',
+          text: 'Personal Brand',
+          notes: 'Sovereign public reputation, GitHub authority, verified life systems.'
+        }
+      ]
+    }
+  ]
+};
+
 // Preset Templates
 const TEMPLATES: Record<string, { name: string; description: string; data: MindMapNodeData }> = {
+  'instagram-album-life': {
+    name: 'Instagram Album: 7 Pillars of Life (Xiaomi HyperOS)',
+    description: 'Authentic Xiaomi Mindmap with Physical, Mental (12), Financial (8), and Social curved spline branches',
+    data: INSTAGRAM_ALBUM_7_PILLARS_MINDMAP_DATA
+  },
   'sankalp-life-os': {
     name: 'Sankalp: 5 Life Pillars Architecture',
     description: 'Comprehensive Life Operating System mapping Physical, Mental, Financial, Relational & Spiritual dimensions',
@@ -1734,9 +1881,9 @@ function parseRawTextToMindMap(title: string, rawText: string): MindMapNodeData 
 function synthesizeTopicMindMap(topic: string, _depth: 'standard' | 'deep'): MindMapNodeData {
   const t = topic.toLowerCase().trim();
 
-  // 1. Xiaomi Ecosystem Match
-  if (t.includes('xiaomi') || t.includes('hyperos') || t.includes('redmi') || t.includes('miui')) {
-    return TEMPLATES['sankalp-life-os'].data;
+  // 1. Xiaomi Ecosystem & Instagram Album 7 Pillars Match (Image 1)
+  if (t.includes('instagram') || t.includes('album') || t.includes('7 pillar') || t.includes('pillar') || t.includes('xiaomi') || t.includes('hyperos') || t.includes('redmi') || t.includes('miui')) {
+    return INSTAGRAM_ALBUM_7_PILLARS_MINDMAP_DATA;
   }
 
   // 2. Systems Thinking Match
@@ -1923,7 +2070,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
     } catch {
       // fallback
     }
-    return TEMPLATES[initialTemplate]?.data || TEMPLATES['project-planning'].data;
+    return TEMPLATES[initialTemplate]?.data || TEMPLATES['instagram-album-life']?.data || TEMPLATES['project-planning']?.data || INSTAGRAM_ALBUM_7_PILLARS_MINDMAP_DATA;
   });
 
   // Active view mode: 'mindmap' (visual diagram) | 'outline' (bulleted hierarchical editor)
@@ -3448,7 +3595,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                     <div
                       className={`w-full h-full flex items-center justify-between transition-all cursor-pointer ${
                         isRoot
-                          ? 'px-4 py-2 rounded-2xl shadow-lg border-2 font-black text-sm sm:text-base tracking-wide flex items-center gap-2'
+                          ? 'px-5 py-2.5 rounded-full shadow-xl border-2 font-black text-sm sm:text-base tracking-wide flex items-center gap-2'
                           : `px-3 py-1.5 rounded-xl border font-bold text-xs shadow-2xs backdrop-blur-md ${
                               isSelected
                                 ? 'ring-2 ring-offset-2 ring-offset-[#F7F9F6] dark:ring-offset-[#101510] shadow-md scale-[1.02]'
@@ -3457,14 +3604,15 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                       } ${isDragOver ? 'ring-4 ring-[#2E7D5B] ring-offset-2 border-dashed border-[#2E7D5B] scale-105 shadow-xl bg-emerald-50/80 dark:bg-emerald-950/50' : ''}`}
                       style={{
                         backgroundColor: isRoot 
-                          ? node.branchColor 
+                          ? (node.branchColor || '#F59E0B')
                           : 'var(--bg-surface)',
                         color: isRoot 
                           ? '#FFFFFF' 
                           : 'var(--text-primary)',
                         borderColor: isRoot 
-                          ? '#FFFFFF' 
+                          ? (node.branchColor || '#F59E0B')
                           : isSelected ? node.branchColor : 'var(--border-default)',
+                        boxShadow: isRoot ? '0 0 24px rgba(245, 158, 11, 0.45), 0 4px 12px rgba(0,0,0,0.3)' : undefined,
                         outline: isSelected ? `2px solid ${node.branchColor}` : undefined
                       }}
                     >
@@ -3536,7 +3684,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                         </div>
                       )}
 
-                      {/* Collapse / Expand Toggle Button on branch forks */}
+                      {/* Collapse / Expand Toggle Button on branch forks (Image 1 Xiaomi count badge) */}
                       {hasChildren && (
                         <button
                           type="button"
@@ -3544,11 +3692,15 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                             e.stopPropagation();
                             toggleCollapse(node.id);
                           }}
-                          className="ml-1.5 w-4 h-4 rounded-full flex items-center justify-center bg-black/10 dark:bg-white/15 hover:scale-110 transition-transform cursor-pointer shrink-0"
+                          className={`ml-1.5 rounded-full flex items-center justify-center transition-all cursor-pointer shrink-0 ${
+                            node.isCollapsed
+                              ? 'px-2 py-0.5 min-w-[20px] h-5 bg-[#F59E0B]/20 text-[#F59E0B] border border-[#F59E0B]/50 hover:bg-[#F59E0B]/30 font-bold text-[10px]'
+                              : 'w-4 h-4 bg-black/10 dark:bg-white/15 hover:scale-110'
+                          }`}
                           title={node.isCollapsed ? `Expand (${node.children.length} subtopics)` : 'Collapse subtopics'}
                         >
                           {node.isCollapsed ? (
-                            <Plus size={10} strokeWidth={2.5} />
+                            <span>{node.children.length}</span>
                           ) : (
                             <span className="w-1.5 h-0.5 bg-current rounded-full" />
                           )}

@@ -132,12 +132,12 @@ export const Dashboard: React.FC<DashboardProps> = ({
       case 'compass': return <Compass size={15} className="text-teal-500" />;
       case 'sliders': return <Sliders size={15} className="text-purple-500" />;
       case 'boxes': return <Boxes size={15} className="text-blue-500" />;
-      case 'flame': return <Flame size={15} className="text-emerald-500" />;
+      case 'flame': return <Flame size={15} className="text-amber-500" />;
       case 'workflow': return <Workflow size={15} className="text-indigo-500" />;
-      case 'trending': return <TrendingUp size={15} className="text-amber-500" />;
+      case 'trending': return <TrendingUp size={15} className="text-emerald-500" />;
       case 'hourglass': return <Hourglass size={15} className="text-purple-500" />;
       case 'brain': return <Brain size={15} className="text-cyan-500" />;
-      default: return <Sparkles size={15} className="text-[#2E7D5B]" />;
+      default: return <Sparkles size={15} className="text-indigo-600 dark:text-indigo-400" />;
     }
   };
 
@@ -360,7 +360,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             <button
               type="button"
               onClick={() => onAddTaskClick('do')}
-              className="px-3.5 py-1.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-xs flex items-center gap-1.5 shadow-sm shadow-[#2E7D5B]/25 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+              className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm shadow-indigo-600/25 hover:scale-105 active:scale-95 transition-all cursor-pointer"
               title="Add task directly to Q1 Do First"
             >
               <Plus size={14} strokeWidth={2.5} />
@@ -373,7 +373,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] text-slate-700 dark:text-slate-300 font-bold text-xs flex items-center gap-1.5 border border-slate-200/80 dark:border-white/[0.08] hover:scale-105 active:scale-95 transition-all cursor-pointer"
               title="Section Directory: Master map of all tools & capabilities"
             >
-              <Compass size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+              <Compass size={13} className="text-indigo-600 dark:text-indigo-400" />
               <span className="hidden sm:inline">Directory</span>
             </button>
           </div>
@@ -381,15 +381,15 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
         {/* 🎯 Single High-Leverage MIT Priority Card (Only shown if priority task exists, sleek & uncluttered) */}
         {theMainThing && (
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-emerald-500/5 to-transparent border border-emerald-500/25 dark:border-emerald-500/30 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-xs">
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-indigo-500/10 via-indigo-500/5 to-transparent border border-indigo-500/25 dark:border-indigo-500/30 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-xs">
             <div className="flex items-center gap-3 min-w-0 flex-1">
-              <div className="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-500/20">
+              <div className="w-8 h-8 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0 border border-indigo-500/20">
                 <Zap size={16} className="fill-current" />
               </div>
               <div className="min-w-0 space-y-0.5">
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse" />
                     Priority Focus
                   </span>
                   <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-full bg-slate-200/80 dark:bg-white/10 text-slate-600 dark:text-slate-300 capitalize">
@@ -409,7 +409,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   setFlowTask(theMainThing);
                   setShowFlowCockpit(true);
                 }}
-                className="px-3 py-1.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-xs flex items-center gap-1.5 shadow-2xs hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-2xs hover:scale-105 active:scale-95 transition-all cursor-pointer"
                 title="Launch focused flow timer"
               >
                 <Play size={11} className="fill-current" />
@@ -422,7 +422,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   setResistanceTask(theMainThing);
                   setShowResistanceBuster(true);
                 }}
-                className="px-3 py-1.5 rounded-xl bg-white dark:bg-[#202A21] hover:bg-slate-100 dark:hover:bg-[#283529] text-emerald-700 dark:text-emerald-300 font-bold text-xs border border-emerald-500/30 flex items-center gap-1.5 shadow-2xs hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                className="px-3 py-1.5 rounded-xl bg-white dark:bg-[#1A202C] hover:bg-slate-100 dark:hover:bg-[#222B3B] text-indigo-700 dark:text-indigo-300 font-bold text-xs border border-indigo-500/30 flex items-center gap-1.5 shadow-2xs hover:scale-105 active:scale-95 transition-all cursor-pointer"
                 title="Lower caloric resistance: Deconstruct into a 2-minute starter"
               >
                 <Zap size={11} className="text-emerald-500" />
@@ -475,7 +475,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             trend={stats.completionRateStr} 
             trendLabel="done"
             icon={CheckSquare} 
-            colorScheme="green" 
+            colorScheme="blue" 
             subtitle="Click to switch to active list view"
             progressPercent={stats.completionRate}
             onClick={() => onViewChange ? onViewChange('list') : onAddTaskClick('do')}
@@ -543,7 +543,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                     onClick={() => onSelectPillar(p.id as any)}
                     className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 ${
                       isActive
-                        ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs font-bold'
+                        ? 'bg-indigo-600 dark:bg-indigo-600 text-white shadow-xs font-bold'
                         : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/[0.06]'
                     }`}
                   >
@@ -569,7 +569,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               className="text-xs font-bold flex items-center gap-1.5 shadow-2xs"
               title={`${PRODUCTIVITY_METHODS.length} Science-Backed Prioritization Frameworks`}
             >
-              <BookOpen size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+              <BookOpen size={13} className="text-indigo-600 dark:text-indigo-400" />
               <span>Methods ({PRODUCTIVITY_METHODS.length})</span>
             </Button>
 
@@ -582,7 +582,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 className="text-xs font-bold flex items-center gap-1.5 shadow-2xs"
                 title={`Open full ${HUB_TOOL_COUNT}-tool offline Productivity Hub`}
               >
-                <Sparkles size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+                <Sparkles size={13} className="text-indigo-600 dark:text-indigo-400" />
                 <span>Hub ({HUB_TOOL_COUNT} tools)</span>
               </Button>
             )}
@@ -810,11 +810,11 @@ export const Dashboard: React.FC<DashboardProps> = ({
             </div>
 
             {/* 5 Life Pillars Balance Radar & Comprehensive Health */}
-            <div className="p-5 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200/80 dark:border-white/[0.08] shadow-xs space-y-4">
+            <div className="p-5 rounded-3xl bg-white dark:bg-[#131822] border border-slate-200/80 dark:border-white/[0.08] shadow-xs space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <Layers size={16} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+                    <Layers size={16} className="text-indigo-600 dark:text-indigo-400" />
                     <span>5 Life Pillars Systemic Balance</span>
                   </h4>
                   <p className="text-xs text-slate-500 dark:text-slate-400">Continuous cognitive calibration across all five vital dimensions</p>
@@ -822,7 +822,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigateSection?.('architecture')}
-                  className="text-xs font-bold text-[#2E7D5B] dark:text-[#72C68B] hover:underline cursor-pointer self-start sm:self-auto"
+                  className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer self-start sm:self-auto"
                 >
                   System Architecture Blueprint →
                 </button>
@@ -841,10 +841,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
                     <div 
                       key={p.name}
                       onClick={() => onSelectPillar?.(p.id)}
-                      className="p-3.5 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/60 dark:border-white/[0.05] hover:border-[#2E7D5B]/50 transition-all cursor-pointer group space-y-2"
+                      className="p-3.5 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/60 dark:border-white/[0.05] hover:border-indigo-500/50 transition-all cursor-pointer group space-y-2"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-[#2E7D5B] dark:group-hover:text-[#72C68B]">
+                        <span className="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400">
                           <PIcon size={13} />
                           {p.name}
                         </span>
@@ -909,16 +909,16 @@ export const Dashboard: React.FC<DashboardProps> = ({
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
           <div className="w-full max-w-4xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] rounded-3xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150 max-h-[90vh] flex flex-col my-auto">
             {/* Header */}
-            <div className="p-5 sm:p-6 border-b border-slate-200 dark:border-[#303B30] flex flex-col gap-4 shrink-0 bg-slate-50/50 dark:bg-[#101510]/50">
+            <div className="p-5 sm:p-6 border-b border-slate-200 dark:border-white/[0.08] flex flex-col gap-4 shrink-0 bg-slate-50/50 dark:bg-white/[0.02]">
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-[#2E7D5B]/10 border border-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
                     <BookOpen size={20} />
                   </div>
                   <div>
                     <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
                       <span>15 Methods to Master Your Time</span>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
                         {playbookCategory === "all" ? `${PRODUCTIVITY_METHODS.length} Frameworks` : playbookCategory === "15-mastery" ? "15 Core Methods" : playbookCategory}
                       </span>
                     </h3>
@@ -930,7 +930,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowPlaybook(false)}
-                  className="text-slate-400 hover:text-slate-600 dark:hover:text-white p-2 rounded-xl bg-slate-100 dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] cursor-pointer transition-colors shrink-0"
+                  className="text-slate-400 hover:text-slate-600 dark:hover:text-white p-2 rounded-xl bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.08] cursor-pointer transition-colors shrink-0"
                 >
                   <X size={16} />
                 </button>
@@ -957,8 +957,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
                         onClick={() => setPlaybookCategory(tab.id)}
                         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                           isSel
-                            ? "bg-[#2E7D5B] text-white shadow-xs"
-                            : "bg-white dark:bg-[#202A21] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-[#303B30] hover:border-[#2E7D5B]"
+                            ? "bg-indigo-600 text-white shadow-xs"
+                            : "bg-white dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/[0.08] hover:border-indigo-500"
                         }`}
                       >
                         <TIcon size={12} className={isSel ? 'text-white' : 'text-slate-400'} />
@@ -974,7 +974,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                     value={playbookSearch}
                     onChange={(e) => setPlaybookSearch(e.target.value)}
                     placeholder="Search 38+ methods, authors, rules..."
-                    className="w-full pl-8 pr-3 py-1.5 rounded-full text-xs bg-slate-100 dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] text-slate-900 dark:text-white outline-none focus:border-[#2E7D5B]"
+                    className="w-full pl-8 pr-3 py-1.5 rounded-full text-xs bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.08] text-slate-900 dark:text-white outline-none focus:border-indigo-500"
                   />
                 </div>
               </div>
@@ -998,17 +998,17 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 }).map((method, index) => (
                   <div
                     key={method.id}
-                    className="p-4 rounded-2xl bg-slate-50 dark:bg-[#202A21] border border-slate-200/80 dark:border-[#303B30] hover:border-[#2E7D5B]/60 transition-all flex flex-col justify-between group"
+                    className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08] hover:border-indigo-500/60 transition-all flex flex-col justify-between group"
                   >
                     <div className="space-y-2.5">
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <div className="w-7 h-7 rounded-lg bg-white dark:bg-[#181F19] border border-slate-200/70 dark:border-[#303B30] flex items-center justify-center shrink-0 shadow-2xs">
+                          <div className="w-7 h-7 rounded-lg bg-white dark:bg-white/[0.06] border border-slate-200/70 dark:border-white/[0.08] flex items-center justify-center shrink-0 shadow-2xs">
                             {renderMethodIcon(method.icon)}
                           </div>
                           <div>
                             <span className="text-[10px] font-mono text-slate-400 block -mb-0.5">#{index + 1}</span>
-                            <h4 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-[#2E7D5B] dark:group-hover:text-[#72C68B] transition-colors leading-tight">
+                            <h4 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-tight">
                               {method.name}
                             </h4>
                           </div>
@@ -1028,18 +1028,18 @@ export const Dashboard: React.FC<DashboardProps> = ({
                           {method.steps.map((step, sIdx) => (
                             <div 
                               key={sIdx}
-                              className="px-2 py-1 rounded-lg bg-white/80 dark:bg-[#181F19]/80 border border-slate-200/60 dark:border-[#303B30] text-[10.5px] font-medium text-slate-700 dark:text-slate-300 flex items-center gap-1.5"
+                              className="px-2 py-1 rounded-lg bg-white/80 dark:bg-white/[0.06] border border-slate-200/60 dark:border-white/[0.08] text-[10.5px] font-medium text-slate-700 dark:text-slate-300 flex items-center gap-1.5"
                             >
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#2E7D5B] dark:bg-[#72C68B] shrink-0" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0" />
                               <span className="truncate">{step}</span>
                             </div>
                           ))}
                         </div>
                       )}
 
-                      <div className="p-2.5 rounded-xl bg-white dark:bg-[#181F19] border border-slate-200/60 dark:border-[#303B30] space-y-1">
+                      <div className="p-2.5 rounded-xl bg-white dark:bg-white/[0.04] border border-slate-200/60 dark:border-white/[0.08] space-y-1">
                         <div className="flex items-center gap-1.5 text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
-                          <Sparkles size={11} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+                          <Sparkles size={11} className="text-indigo-600 dark:text-indigo-400" />
                           <span>Origin: {method.origin}</span>
                         </div>
                         <p className="text-[11px] text-slate-700 dark:text-slate-300 font-mono italic leading-snug">
@@ -1048,7 +1048,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                       </div>
                     </div>
 
-                    <div className="pt-3 mt-3 border-t border-slate-200/60 dark:border-[#303B30] flex items-center justify-between">
+                    <div className="pt-3 mt-3 border-t border-slate-200/60 dark:border-white/[0.08] flex items-center justify-between">
                       <span className="text-[10px] text-slate-400 font-mono">
                         Rule #{index + 1}
                       </span>
@@ -1062,7 +1062,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                             window.location.href = `/productivity?util=${method.targetUtilId}`;
                           }
                         }}
-                        className="px-3 py-1.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                        className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
                       >
                         <span>Apply & Open {method.targetUtilName}</span>
                         <ChevronRight size={13} />
@@ -1153,7 +1153,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                     setShowFlowCockpit(true);
                   }
                 }}
-                className="px-4 py-2 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] text-white font-bold text-xs transition-all cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition-all cursor-pointer shadow-sm shadow-indigo-600/25"
               >
                 Full Flow
               </button>
@@ -1198,7 +1198,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                     setShowFlowCockpit(true);
                   }
                 }}
-                className="flex-1 py-2.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-md shadow-[#2E7D5B]/25 transition-all cursor-pointer"
+                className="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-md shadow-indigo-600/25 transition-all cursor-pointer"
               >
                 <Play size={13} className="fill-current" />
                 <span>Option 1: Work on Task</span>

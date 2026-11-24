@@ -164,15 +164,15 @@ export const TopBar: React.FC<TopBarProps> = ({
                   onClick={() => onViewChange(v.id as any)}
                   className={`flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                     isActive
-                      ? 'bg-white dark:bg-white/[0.1] text-emerald-600 dark:text-emerald-400 shadow-2xs font-bold'
+                      ? 'bg-white dark:bg-white/[0.1] text-indigo-600 dark:text-indigo-400 shadow-2xs font-bold'
                       : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
                   }`}
                   title={`Switch to ${v.label} view`}
                 >
-                  <VIcon size={12} className={isActive ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'} />
+                  <VIcon size={12} className={isActive ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-400'} />
                   <span>{v.label}</span>
                   {v.count !== undefined && v.count > 0 && (
-                    <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold">
+                    <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 font-bold">
                       {v.count}
                     </span>
                   )}
@@ -192,7 +192,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           title="Sankalp — Return to Dashboard"
         >
           <SankalpLogo variant="icon" size={22} className="group-hover:scale-105 transition-transform shrink-0" />
-          <span className="hidden xs:inline text-base sm:text-lg font-black tracking-tight text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors font-sans">
+          <span className="hidden xs:inline text-base sm:text-lg font-black tracking-tight text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors font-sans">
             Sankalp
           </span>
         </button>
@@ -241,7 +241,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           {isDarkMode ? (
             <Sun className="w-5 h-5 text-slate-400 hover:text-amber-400 transition-colors" strokeWidth={2} />
           ) : (
-            <Moon className="w-5 h-5 text-slate-600 hover:text-[#2E7D5B] transition-colors" strokeWidth={2} />
+            <Moon className="w-5 h-5 text-slate-600 hover:text-indigo-600 transition-colors" strokeWidth={2} />
           )}
         </button>
 
@@ -255,16 +255,16 @@ export const TopBar: React.FC<TopBarProps> = ({
           >
             {/* Avatar with Status Pulse */}
             <div className="relative shrink-0">
-              <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-emerald-600 via-[#2E7D5B] to-teal-800 text-white font-bold text-xs flex items-center justify-center shadow-xs">
+              <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 text-white font-bold text-xs flex items-center justify-center shadow-xs">
                 {initials}
               </div>
-              <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-[#0D1117]" />
+              <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-indigo-500 ring-2 ring-white dark:ring-[#090B0E]" />
             </div>
             <div className="hidden lg:flex flex-col text-left leading-none pr-0.5">
               <span className="text-[11.5px] font-bold text-slate-900 dark:text-white truncate max-w-[110px]">
                 {user?.name || 'Prasad Sangale'}
               </span>
-              <span className="text-[9px] text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5 flex items-center gap-1">
+              <span className="text-[9px] text-indigo-600 dark:text-indigo-400 font-semibold mt-0.5 flex items-center gap-1">
                 Founder • Pro
               </span>
             </div>
@@ -273,10 +273,10 @@ export const TopBar: React.FC<TopBarProps> = ({
 
           {/* Floating Executive Profile Card */}
           {showProfileMenu && (
-            <div className="absolute right-0 top-full mt-2 w-72 rounded-2xl bg-white dark:bg-[#161B22] border border-slate-200/90 dark:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.15)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.6)] p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+            <div className="absolute right-0 top-full mt-2 w-72 rounded-2xl bg-white dark:bg-[#131822] border border-slate-200/90 dark:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.15)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.6)] p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
               {/* Profile Header */}
               <div className="p-3 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/60 dark:border-white/[0.06] flex items-center gap-3 mb-2">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 via-[#2E7D5B] to-teal-800 text-white font-bold text-sm flex items-center justify-center shadow-md shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 text-white font-bold text-sm flex items-center justify-center shadow-md shrink-0">
                   {initials}
                 </div>
                 <div className="min-w-0 flex-1">
@@ -286,20 +286,20 @@ export const TopBar: React.FC<TopBarProps> = ({
                   <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                     {user?.email || 'prasad@sankalp.internal'}
                   </div>
-                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 mt-1 rounded text-[9px] font-mono font-bold uppercase bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-                    <span className="w-1 h-1 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 mt-1 rounded text-[9px] font-mono font-bold uppercase bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                    <span className="w-1 h-1 rounded-full bg-indigo-500 animate-pulse" />
                     Sovereign Life OS
                   </span>
                 </div>
               </div>
 
               {/* Local-First Telemetry Bar */}
-              <div className="px-2.5 py-1.5 mb-2 rounded-lg bg-emerald-500/5 border border-emerald-500/15 flex items-center justify-between text-[11px]">
+              <div className="px-2.5 py-1.5 mb-2 rounded-lg bg-indigo-500/5 border border-indigo-500/15 flex items-center justify-between text-[11px]">
                 <div className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
-                  <ShieldCheck size={12} className="text-emerald-500" />
+                  <ShieldCheck size={12} className="text-indigo-500" />
                   <span>Storage Engine</span>
                 </div>
-                <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">Encrypted Dexie DB</span>
+                <span className="font-mono font-bold text-indigo-600 dark:text-indigo-400">Encrypted Dexie DB</span>
               </div>
 
               {/* Action Menu */}

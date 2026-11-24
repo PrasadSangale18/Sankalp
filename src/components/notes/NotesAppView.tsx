@@ -66,74 +66,94 @@ export const NotesAppView: React.FC<NotesAppViewProps> = ({
   // Seed showcase notes if user has fewer than 2 notes
   useEffect(() => {
     if (notes.length === 0) {
-      // 1. Wishlist Buku (Keep Amber card + Xiaomi cover)
+      // 1. Instagram Album 7 Pillars (Image 4 & Image 5)
       addItem({
         type: 'note',
-        title: 'Wishlist Buku Yang Harus Dibaca Untuk Self-Improvement',
-        body: 'Mencapai perkembangan diri adalah perjalanan seumur hidup. Kumpulan buku ini membahas strategi produktivitas, ketenangan batin, dan kebiasaan positif.',
+        title: '📲 Instagram Albums — 7 Pillars of Life',
+        body: 'Every saved post belongs to one of these 7 pillars. Name your Instagram collections exactly as shown below:\n\n▶ 💪 BODY\n▶ 🧠 MIND\n▶ 💰 MONEY\n▶ 🌍 WORLD\n▶ 🎯 SKILLS\n▶ 👥 SOCIAL\n▶ 💫 LIFESTYLE\n\n💡 How to use: Open Instagram → Saved → Create a collection for each Pillar. Inside each, save posts accordingly. Review weekly.',
+        category: '7 Pillars',
+        color: 'purple',
+        pinned: true,
+        tags: ['7-pillars', 'instagram-album', 'life-os']
+      });
+
+      // 2. ALL RTT PDF (Image 2)
+      addItem({
+        type: 'note',
+        title: 'ALL RTT PDF',
+        body: '{Now make a best website so I can visit daily basis\nNow look first divide those tasks into 5 parts:\n1. Physical Energy Engine\n2. Cognitive Deep Work\n3. Financial Roadmap\n4. Second Brain Knowledge\n5. Sovereign Daily Execution}',
+        category: 'Personal',
+        color: 'blue',
+        pinned: true,
+        tags: ['brain-dump', 'rtt', 'website-plan']
+      });
+
+      // 3. All random thoughts & tasks (Image 2)
+      addItem({
+        type: 'note',
+        title: 'All random thoughts & tasks 📝 (brain dump 🧠)',
+        body: 'All random thoughts & tasks 📝 (brain dump 🧠)\n1) {1} write assignments & unit test notes\n2) {2} LeetCode daily problem in C++\n3) {3} IITM Python & Statistics modules\n\nLinks:\n- Online Shopping: https://thesouledstore.com\n- O\'Reilly Media: https://amazon.com',
         category: 'Personal',
         color: 'yellow',
         pinned: true,
-        thumbnailUrl: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600&auto=format&fit=crop&q=80',
-        tags: ['personal', 'reading', 'books']
+        tags: ['brain-dump', 'tasks']
       });
 
-      // 2. Secret Ideas & Financial Strategy (Keep Lavender card + Lock)
+      // 4. Which Path To Choice (Image 2)
       addItem({
         type: 'note',
-        title: 'Secret Ideas & Financial Strategy',
-        body: 'Rencana alokasi investasi dan ide proyek rahasia untuk kuartal depan. Diversifikasi portofolio dan cadangan kas darurat.',
-        category: 'Personal',
-        color: 'purple',
-        isLocked: true,
-        isPrivate: true,
-        tags: ['private', 'finance']
-      });
-
-      // 3. To-Do List And Event Preparations (Keep Emerald card + Xiaomi audio & checklist)
-      addItem({
-        type: 'note',
-        title: 'To-Do List And Event Preparations For Mobile App Launch',
-        body: 'Preparing for our mobile app launch requires thorough setup and attention to detail to ensure a successful event. Here is a checklist to help make a strong impact on launch day.',
-        category: 'Work',
-        color: 'green',
-        pinned: true,
-        hasAudio: true,
-        audioDuration: '05:47',
-        checklists: [
-          { id: '1', text: 'Book and confirm the event location', done: true, section: '1. Venue and Decor' },
-          { id: '2', text: "Arrange decorations in line with the app's theme", done: false, section: '1. Venue and Decor' },
-          { id: '3', text: 'Ensure the stage area, backdrop, and presentation screens are set up', done: false, section: '1. Venue and Decor' },
-          { id: '4', text: 'Place directional signage throughout the venue', done: false, section: '1. Venue and Decor' },
-          { id: '5', text: 'Provide a projector or LED screen for the app presentation', done: false, section: '2. Technology and AV Equipment' },
-          { id: '6', text: 'Check microphones, sound system, and lighting', done: false, section: '2. Technology and AV Equipment' }
-        ],
-        tags: ['work', 'launch', 'checklist']
-      });
-
-      // 4. Steve Jobs Visionary Thoughts (Keep Coral card + Notion Quote)
-      addItem({
-        type: 'note',
-        title: 'Find Inspiration From The Visionary Thoughts Of Steve Jobs',
-        body: "Kutipan-kutipannya mengingatkan kita untuk terus berinovasi, percaya pada intuisi, dan memiliki keberanian untuk mengikuti apa yang benar-benar kita inginkan dalam hidup. [[Wishlist Buku Yang Harus Dibaca Untuk Self-Improvement]]",
-        category: 'Quotes',
-        color: 'red',
-        quoteAuthor: 'Steve Jobs',
-        quoteDoodle: true,
-        tags: ['quotes', 'stevejobs', 'inspiration']
-      });
-
-      // 5. Visual Doodles & Architecture (Keep Sky Cyan card + Xiaomi Drawing)
-      addItem({
-        type: 'note',
-        title: 'Draw Your Note & Visual Architecture Doodles',
-        body: 'Sketching ideas and flowcharts visually helps accelerate creativity and clear thinking across all domains.',
-        category: 'Ideas',
+        title: '📚 Which Path To Choice 🎓',
+        body: 'Topic what to do after engineering but starting from 2nd year:\nPRIMARY: HFT Quantitative Developer (Graviton, iRage, Quadeye, Tower)\nBACKUP: MS Abroad (CMU, Columbia, NYU)\nSKILLS: DSA, Python Q-Fin, C++ Systems, IITM Degree',
+        category: 'DSA',
         color: 'blue',
-        tags: ['drawing', 'doodle', 'ideas']
+        pinned: false,
+        tags: ['career', 'hft', 'engineering']
       });
-    }
-  }, [notes.length, addItem]);
+
+      // 5. DSA Projects - leetcode (Image 2)
+      addItem({
+        type: 'note',
+        title: '1) DSA Projects - leetcode',
+        body: 'LeetCode, HackerRank, GitHub - Python (Q-Fin, Pandas, PyTorch), C++, HTML...\n\nCore targets:\n- Dynamic programming & graphs in C++\n- Backtesting engine in Python\n- Low-latency order book simulator',
+        category: 'DSA',
+        color: 'green',
+        pinned: false,
+        tags: ['dsa', 'leetcode', 'c++']
+      });
+
+      // 6. Instyout (Image 2)
+      addItem({
+        type: 'note',
+        title: 'Instyout',
+        body: 'Instagram\nFood\nPhysical - 1] bodybuilding - 1) gym routines, 2) progressive overload, 3) recovery.\n\nReference: Data Science Curriculum https://sites.google.com',
+        category: 'Personal',
+        color: 'red',
+        pinned: false,
+        tags: ['instagram', 'bodybuilding']
+      });
+
+      // 7. What is life / lifemaxxing (Image 5)
+      addItem({
+        type: 'note',
+        title: 'What is life / lifemaxxing / the game that we play',
+        body: 'Money / wealth / career / work / skill / building sovereign assets.\nIterated compounding game: biological fuel + asymmetric technical leverage + stoic equanimity.',
+        category: 'Bing',
+        color: 'yellow',
+        pinned: false,
+        tags: ['lifemaxxing', 'bing']
+      });
+
+      // 8. I will achieve all goals (Image 5)
+      addItem({
+        type: 'note',
+        title: 'I will achieve all goals that man or human can achieve',
+        body: '💵 (make money while sleeping)\nBuild scalable software products, publish open-source repos, automate repetitive workflows via AI agents.',
+        category: 'Chat gpt 1',
+        color: 'green',
+        pinned: false,
+        tags: ['wealth', 'chatgpt']
+      });
+    }  }, [notes.length, addItem]);
 
   // Active note object
   const currentNote = useMemo(() => {
@@ -169,7 +189,7 @@ export const NotesAppView: React.FC<NotesAppViewProps> = ({
   const pinnedNotes = useMemo(() => filteredNotes.filter(n => n.pinned), [filteredNotes]);
   const otherNotes = useMemo(() => filteredNotes.filter(n => !n.pinned), [filteredNotes]);
 
-  const CATEGORIES = ['All', 'Personal', 'Work', 'Kajian Rutin', 'Quotes', 'Ideas'];
+  const CATEGORIES = ['All', 'Bing', 'Chat gpt 1', 'Chat GPT 2', 'Chat Gpt', '7 Pillars', 'DSA', 'Personal', 'Work'];
 
   // Handle Quick Note Creation (Xiaomi Notes style)
   const handleQuickSubmit = (e?: React.FormEvent) => {
@@ -1098,14 +1118,14 @@ export const NotesAppView: React.FC<NotesAppViewProps> = ({
                 width: 52,
                 height: 52,
                 borderRadius: '50%',
-                background: 'var(--accent-primary)',
-                color: 'var(--bg-base)',
+                background: '#F59E0B',
+                color: '#FFFFFF',
                 border: 'none',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 cursor: 'pointer',
-                boxShadow: '0 8px 24px rgba(0, 0, 0, 0.28)',
+                boxShadow: '0 8px 24px rgba(245, 158, 11, 0.45)',
                 transition: 'transform 0.14s ease',
                 zIndex: 40
               }}

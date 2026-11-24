@@ -5,7 +5,25 @@ import { forceSimulation, forceLink, forceManyBody, forceCenter, forceCollide } 
 import { drag } from 'd3-drag';
 import { generateMindMapData } from '../../utils/mindMapLogic';
 import type { Item } from '../../types';
-import { ZoomIn, ZoomOut, RotateCcw, ExternalLink, Maximize2, Sparkles, X, Check, Wand2, Plus } from 'lucide-react';
+import { 
+  ZoomIn, 
+  ZoomOut, 
+  RotateCcw, 
+  ExternalLink, 
+  Maximize2, 
+  Sparkles, 
+  X, 
+  Check, 
+  Wand2, 
+  Plus,
+  ChevronRight,
+  ArrowLeft,
+  MoreHorizontal,
+  CheckSquare,
+  FileText,
+  Link as LinkIcon,
+  Search
+} from 'lucide-react';
 import { useStore } from '../../store';
 
 interface ForceGraphViewProps {
@@ -14,23 +32,27 @@ interface ForceGraphViewProps {
   typeFilter: 'all' | 'task' | 'note' | 'project';
   selectedPillarFilter?: string | null;
   onEditTask?: (item: Item) => void;
+  onNavigateToNotes?: () => void;
 }
 
 export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
   items,
-  searchQuery,
+  searchQuery: externalSearchQuery,
   typeFilter,
   selectedPillarFilter,
-  onEditTask
+  onEditTask,
+  onNavigateToNotes
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const zoomBehaviorRef = useRef<any>(null);
   const currentNodesRef = useRef<any[]>([]);
   const [hoveredNode, setHoveredNode] = useState<any>(null);
+  const [selectedInspectorNode, setSelectedInspectorNode] = useState<any>(null);
   const [tooltipPos, setTooltipPos] = useState<{ x: number; y: number } | null>(null);
   const [dimensions, setDimensions] = useState({ width: 1000, height: 700 });
   const [zoomLevel, setZoomLevel] = useState(1);
+  const [localSearch, setLocalSearch] = useState('');
   const addItem = useStore(state => state.addItem);
 
   // AI Graph Maker State
@@ -108,7 +130,9 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
     setAiTopic('');
   };
 
-  // Filter items based on props
+  // Filter items based on props and search
+  const effectiveSearch = (localSearch || externalSearchQuery || '').trim().toLowerCase();
+
   const filteredItems = useMemo(() => {
     let result = items.filter(i => !i.deletedAt && !i.isArchived);
     if (selectedPillarFilter) {
@@ -123,16 +147,54 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
         result = result.filter(i => i.type === 'project' || i.type === 'goal');
       }
     }
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase();
+    if (effectiveSearch) {
       result = result.filter(i => 
-        i.title?.toLowerCase().includes(q) || 
-        i.body?.toLowerCase().includes(q) ||
-        i.tags?.some(t => t.toLowerCase().includes(q))
+        i.title?.toLowerCase().includes(effectiveSearch) || 
+        i.body?.toLowerCase().includes(effectiveSearch) ||
+        i.tags?.some(t => t.toLowerCase().includes(effectiveSearch))
       );
     }
     return result;
-  }, [items, selectedPillarFilter, typeFilter, searchQuery]);
+  }, [items, selectedPillarFilter, typeFilter, effectiveSearch]);
+
+  // Selected note details for Amplenote Inspector (Image 3)
+  const selectedNodeDetails = useMemo(() => {
+    if (!selectedInspectorNode) return null;
+    const title = selectedInspectorNode.title || '';
+    const original = selectedInspectorNode.original as Item | undefined;
+    
+    // Open tasks related to this node or pillar
+    const openTasks = items.filter(i => 
+      i.type === 'task' && 
+      !i.deletedAt && 
+      !i.isArchived && 
+      i.status !== 'done' && 
+      (i.pillar === selectedInspectorNode.pillarId || i.tags?.includes(selectedInspectorNode.pillarId) || (title && i.body?.includes(title)))
+    );
+
+    // Referenced in (backlinks): items whose body contains [[title]]
+    const backlinks = items.filter(i => 
+      !i.deletedAt && 
+      !i.isArchived && 
+      title && 
+      i.body?.includes(`[[${title}]]`)
+    );
+
+    // Links to other notes: extraction of [[...]] from body
+    const outboundMatch = original?.body ? original.body.match(/\[\[(.*?)\]\]/g) : null;
+    const outboundLinks = outboundMatch ? outboundMatch.map(m => m.replace(/\[\[|\]\]/g, '')) : [];
+
+    return {
+      title,
+      original,
+      pillar: selectedInspectorNode.pillarName || selectedInspectorNode.pillarId || 'mental',
+      tags: original?.tags && original.tags.length > 0 ? original.tags : [selectedInspectorNode.pillarId || 'notes'].filter(Boolean),
+      openTasksCount: openTasks.length,
+      backlinksCount: backlinks.length,
+      outboundCount: outboundLinks.length,
+      updatedAt: original?.updatedAt ? new Date(original.updatedAt).toLocaleDateString() : 'Recently'
+    };
+  }, [selectedInspectorNode, items]);
 
   // Keep dimensions synced with parent container
   useEffect(() => {
@@ -246,6 +308,9 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
         .on('drag', dragged)
         .on('end', dragended))
       .on('click', (_event, d: any) => {
+        setSelectedInspectorNode(d);
+      })
+      .on('dblclick', (_event, d: any) => {
         if (d.original && onEditTask) {
           onEditTask(d.original);
         }
@@ -281,12 +346,13 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
             .attr('stroke-width', (d: any) => d.type === 'reference' ? 1.8 : 1.3);
       });
 
-    // Outer glow ring
-    node.filter((d: any) => d.isRoot || d.isPillar)
+    // Outer luminous glow halo (Amplenote Image 3 celestial spheres)
+    node
       .append('circle')
-      .attr('r', (d: any) => d.isRoot ? 28 : 20)
+      .attr('r', (d: any) => d.isRoot ? 32 : d.isPillar ? 22 : 13)
       .attr('fill', (d: any) => d.isRoot ? '#2E7D5B' : (d.color || '#4CAF50'))
-      .attr('opacity', 0.2);
+      .attr('opacity', (d: any) => (d.isRoot || d.isPillar) ? 0.32 : 0.2)
+      .attr('filter', 'drop-shadow(0px 0px 5px rgba(114, 198, 139, 0.45))');
 
     // Node main circle
     node.append('circle')
@@ -478,6 +544,160 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
         </div>
       )}
 
+      {/* Amplenote Top Navigation Bar (Image 3) */}
+      <div className="absolute top-3 left-4 right-4 z-20 flex items-center justify-between gap-3 pointer-events-auto">
+        <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/95 dark:bg-[#181F19]/95 border border-slate-200 dark:border-[#303B30] shadow-sm backdrop-blur-md">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#2E7D5B] dark:bg-[#72C68B] animate-pulse" />
+            <span className="text-xs font-bold text-slate-900 dark:text-white">Notes graph</span>
+          </div>
+
+          {/* Search box (Amplenote in:notes style) */}
+          <div className="relative">
+            <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
+            <input
+              type="text"
+              value={localSearch}
+              onChange={(e) => setLocalSearch(e.target.value)}
+              placeholder="Search graph notes..."
+              className="pl-8 pr-7 py-1.5 rounded-xl bg-white/95 dark:bg-[#181F19]/95 border border-slate-200 dark:border-[#303B30] text-xs text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:border-[#2E7D5B] shadow-sm backdrop-blur-md w-40 sm:w-56 transition-all"
+            />
+            {localSearch && (
+              <button 
+                type="button" 
+                onClick={() => setLocalSearch('')}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-white p-0.5 cursor-pointer"
+              >
+                <X size={11} />
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Right Actions: AI Graph Maker & Return to notes button */}
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => setShowAiMaker(true)}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/95 dark:bg-[#181F19]/95 border border-slate-200 dark:border-[#303B30] hover:bg-slate-100 dark:hover:bg-white/[0.08] text-xs font-semibold text-slate-800 dark:text-slate-200 shadow-sm backdrop-blur-md transition-all cursor-pointer"
+            title="Generate Mind Map & Knowledge Graph from any topic"
+          >
+            <Sparkles size={13} className="text-amber-500" />
+            <span className="hidden sm:inline">AI Maker</span>
+          </button>
+
+          {onNavigateToNotes && (
+            <button
+              type="button"
+              onClick={onNavigateToNotes}
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] text-white text-xs font-bold shadow-md shadow-[#2E7D5B]/20 transition-all cursor-pointer"
+              title="Return to your notes and Second Brain"
+            >
+              <ArrowLeft size={13} />
+              <span>Return to your notes</span>
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* AMPLNOTE LEFT INSPECTOR PANEL (Image 3 Reference) */}
+      {selectedNodeDetails && (
+        <div className="absolute top-16 left-4 z-20 w-72 rounded-2xl bg-white/95 dark:bg-[#141814]/95 border border-slate-200 dark:border-[#2E3B2E] shadow-2xl backdrop-blur-md p-4 text-slate-800 dark:text-slate-100 animate-in fade-in slide-in-from-left-4 duration-200 pointer-events-auto">
+          {/* Back to all notes */}
+          <button
+            type="button"
+            onClick={() => setSelectedInspectorNode(null)}
+            className="flex items-center gap-1.5 text-xs text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white transition-colors cursor-pointer mb-3"
+          >
+            <ArrowLeft size={12} />
+            <span>All notes</span>
+          </button>
+
+          {/* Note Title & Action Menu */}
+          <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-slate-200/80 dark:border-white/[0.08]">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="text-sm">🪵</span>
+              <h3 className="text-xs font-bold truncate text-slate-900 dark:text-white" title={selectedNodeDetails.title}>
+                {selectedNodeDetails.title}
+              </h3>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                if (selectedNodeDetails.original && onEditTask) {
+                  onEditTask(selectedNodeDetails.original);
+                }
+              }}
+              className="p-1 rounded text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer"
+              title="Edit Note Details"
+            >
+              <MoreHorizontal size={14} />
+            </button>
+          </div>
+
+          {/* Tags row */}
+          <div className="flex flex-wrap gap-1.5 my-3">
+            {selectedNodeDetails.tags.map((tag, idx) => (
+              <span 
+                key={idx}
+                className="px-2 py-0.5 rounded-md text-[10.5px] font-mono bg-slate-100 dark:bg-white/[0.08] text-slate-600 dark:text-slate-300 font-medium"
+              >
+                #{tag}
+              </span>
+            ))}
+          </div>
+
+          {/* Interactive Metric Rows with chevrons (Image 3) */}
+          <div className="space-y-1.5 text-xs font-medium">
+            <div 
+              onClick={() => {
+                if (selectedNodeDetails.original && onEditTask) onEditTask(selectedNodeDetails.original);
+              }}
+              className="flex items-center justify-between p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer group"
+            >
+              <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+                <CheckSquare size={13} className="text-emerald-500" />
+                <span>{selectedNodeDetails.openTasksCount} open tasks</span>
+              </div>
+              <ChevronRight size={13} className="text-slate-400 group-hover:translate-x-0.5 transition-transform" />
+            </div>
+
+            <div className="flex items-center justify-between p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer group">
+              <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+                <FileText size={13} className="text-blue-500" />
+                <span>Referenced in {selectedNodeDetails.backlinksCount} notes</span>
+              </div>
+              <ChevronRight size={13} className="text-slate-400 group-hover:translate-x-0.5 transition-transform" />
+            </div>
+
+            <div className="flex items-center justify-between p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer group">
+              <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
+                <LinkIcon size={13} className="text-purple-500" />
+                <span>Links to {selectedNodeDetails.outboundCount} other notes</span>
+              </div>
+              <ChevronRight size={13} className="text-slate-400 group-hover:translate-x-0.5 transition-transform" />
+            </div>
+          </div>
+
+          {/* Footer Timestamp & Open Action */}
+          <div className="mt-3 pt-2.5 border-t border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between text-[11px] text-slate-400">
+            <span>Updated {selectedNodeDetails.updatedAt}</span>
+            <button
+              type="button"
+              onClick={() => {
+                if (selectedNodeDetails.original && onEditTask) {
+                  onEditTask(selectedNodeDetails.original);
+                }
+              }}
+              className="text-[#2E7D5B] dark:text-[#72C68B] font-bold hover:underline cursor-pointer flex items-center gap-1"
+            >
+              <span>Open Note</span>
+              <ExternalLink size={10} />
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Floating Mini-Legend Bar (Bottom Left) */}
       <div className="absolute bottom-3 left-4 z-20 flex items-center gap-3 px-3 py-1.5 rounded-xl bg-white/95 dark:bg-[#181F19]/90 border border-slate-200 dark:border-[#303B30] backdrop-blur-md text-[11px] text-slate-600 dark:text-slate-400 shadow-xl pointer-events-auto">
         <div className="flex items-center gap-1.5">
@@ -497,17 +717,6 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
           <span className="text-slate-700 dark:text-slate-300 font-medium">Wiki-Links</span>
         </div>
       </div>
-
-      {/* AI Maker Trigger Button (Top Right) */}
-      <button
-        type="button"
-        onClick={() => setShowAiMaker(true)}
-        className="absolute top-4 right-4 z-20 flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] text-white text-xs font-bold shadow-lg shadow-[#2E7D5B]/25 hover:scale-105 active:scale-95 transition-all cursor-pointer"
-        title="Generate Mind Map & Knowledge Graph from any topic"
-      >
-        <Sparkles size={14} className="text-emerald-200" />
-        <span>AI Graph Maker</span>
-      </button>
 
       {/* Success Notification Toast */}
       {successToast && (

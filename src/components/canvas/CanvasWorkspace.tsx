@@ -85,6 +85,7 @@ export interface CanvasWorkspaceProps {
   onViewChange?: (view: 'canvas' | 'tree' | 'graph') => void;
   initialBoardId?: string;
   hideViewSwitcher?: boolean;
+  onNavigateToNotes?: () => void;
 }
 
 const PILLAR_COLORS: Record<string, { bg: string; text: string; border: string; accent: string }> = {
@@ -358,7 +359,8 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
   currentView: _currentView = 'graph',
   onViewChange,
   initialBoardId,
-  hideViewSwitcher = false
+  hideViewSwitcher = false,
+  onNavigateToNotes
 }) => {
   const items = useStore(state => state.items);
   const addItemToStore = useStore(state => state.addItem);
@@ -2061,6 +2063,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
               typeFilter={graphTypeFilter}
               selectedPillarFilter={selectedPillarFilter}
               onEditTask={onEditTask}
+              onNavigateToNotes={onNavigateToNotes}
             />
           </div>
         )}

@@ -9,6 +9,7 @@ export interface MindMapProps {
   onNewItem?: (pillarId?: PillarId) => void;
   initialBoardId?: string;
   initialView?: 'mindmap' | 'canvas' | 'tree' | 'graph';
+  onNavigateToNotes?: () => void;
 }
 
 /**
@@ -20,7 +21,8 @@ export const MindMap: React.FC<MindMapProps> = ({
   onEditTask, 
   onNewItem,
   initialBoardId,
-  initialView = 'mindmap'
+  initialView = 'mindmap',
+  onNavigateToNotes
 }) => {
   const [activeEngine, setActiveEngine] = useState<'mindmap' | 'graph' | 'tree'>(
     initialView === 'canvas' ? 'mindmap' : initialView
@@ -94,6 +96,7 @@ export const MindMap: React.FC<MindMapProps> = ({
             initialBoardId={initialBoardId}
             currentView="graph"
             hideViewSwitcher={true}
+            onNavigateToNotes={onNavigateToNotes}
           />
         )}
 

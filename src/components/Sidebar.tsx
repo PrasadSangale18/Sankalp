@@ -137,7 +137,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <aside
         onMouseEnter={onMouseEnter}
         onMouseLeave={onMouseLeave}
-        className={`fixed top-0 bottom-0 left-0 z-50 w-[214px] lg:w-[214px] bg-[#F2F6F0]/98 lg:bg-[#F2F6F0]/95 dark:bg-[#181F19]/95 lg:dark:bg-[#181F19]/90 backdrop-blur-xl border-r border-[#E1E8DF] dark:border-[#303B30] flex flex-col justify-between transition-all duration-300 ease-in-out ${
+        className={`fixed top-0 bottom-0 left-0 z-50 w-[214px] lg:w-[214px] bg-white/98 lg:bg-white/95 dark:bg-[#0D1017]/95 lg:dark:bg-[#0D1017]/90 backdrop-blur-xl border-r border-slate-200/80 dark:border-white/[0.08] flex flex-col justify-between transition-all duration-300 ease-in-out ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         } ${isDesktopOpen ? 'lg:translate-x-0 shadow-2xl' : 'lg:-translate-x-full'}`}
       >
@@ -182,7 +182,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <div key={group.category || idx} className="space-y-0.5">
                 {group.category ? (
                   <div className="px-2.5 py-1">
-                    <span className="text-[9.5px] font-bold uppercase tracking-wider text-[#667166] dark:text-slate-500 font-mono">
+                    <span className="text-[9.5px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 font-mono">
                       {group.category}
                     </span>
                   </div>
@@ -205,12 +205,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         title={item.name}
                         className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-medium transition-all group cursor-pointer ${
                           isActive
-                            ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white font-bold shadow-xs shadow-[#2E7D5B]/25'
-                            : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/[0.06] border border-transparent'
+                            ? 'bg-indigo-600 dark:bg-indigo-600 text-white font-bold shadow-xs shadow-indigo-600/25'
+                            : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] border border-transparent'
                         }`}
                       >
                         <Icon className={`w-4.5 h-4.5 transition-transform duration-200 shrink-0 ${
-                          isActive ? 'text-white' : 'text-[#2E7D5B] dark:text-[#72C68B] group-hover:scale-110'
+                          isActive ? 'text-white' : 'text-indigo-600 dark:text-indigo-400 group-hover:scale-110'
                         }`} />
                         <span className="truncate leading-tight">{item.name}</span>
                       </button>
@@ -226,10 +226,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div className="p-2 border-t border-slate-200/80 dark:border-white/[0.08] bg-slate-50/60 dark:bg-white/[0.02] relative shrink-0" ref={userMenuRef}>
           {/* Popover Menu (Upward) */}
           {showUserMenu && (
-            <div className="absolute bottom-full left-2 right-2 mb-2 rounded-2xl bg-white dark:bg-[#161B22] border border-slate-200/90 dark:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.18)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.6)] p-2 z-50 animate-in fade-in slide-in-from-bottom-2 duration-150">
+            <div className="absolute bottom-full left-2 right-2 mb-2 rounded-2xl bg-white dark:bg-[#131822] border border-slate-200/90 dark:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.18)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.6)] p-2 z-50 animate-in fade-in slide-in-from-bottom-2 duration-150">
               {/* Profile Card Header */}
               <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/60 dark:border-white/[0.06] flex items-center gap-2.5 mb-2">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-600 via-[#2E7D5B] to-teal-800 text-white font-bold text-xs flex items-center justify-center shadow-xs shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 text-white font-bold text-xs flex items-center justify-center shadow-xs shrink-0">
                   {user?.name ? user.name.slice(0, 2).toUpperCase() : 'PS'}
                 </div>
                 <div className="min-w-0 flex-1">
@@ -239,8 +239,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
                     {user?.email || 'prasad@sankalp.internal'}
                   </div>
-                  <span className="inline-flex items-center gap-1 px-1.5 py-0.2 mt-0.5 rounded text-[8.5px] font-mono font-bold uppercase bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                    <span className="w-1 h-1 rounded-full bg-emerald-500" />
+                  <span className="inline-flex items-center gap-1 px-1.5 py-0.2 mt-0.5 rounded text-[8.5px] font-mono font-bold uppercase bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
+                    <span className="w-1 h-1 rounded-full bg-indigo-500" />
                     Life OS Founder
                   </span>
                 </div>

@@ -31,13 +31,13 @@ const COLOR_CLASSES: Record<MetricCardProps['colorScheme'], { iconBadge: string;
   },
   green: {
     iconBadge: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border-emerald-200/80 dark:border-emerald-800/60 shadow-xs',
-    glow: 'bg-[radial-gradient(ellipse_at_top_right,rgba(46,125,91,0.12),transparent_70%)]',
+    glow: 'bg-[radial-gradient(ellipse_at_top_right,rgba(16,185,129,0.12),transparent_70%)]',
     progressBar: 'bg-emerald-500 dark:bg-emerald-400'
   },
   blue: {
-    iconBadge: 'bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/25 shadow-xs',
-    glow: 'bg-[radial-gradient(ellipse_at_top_right,rgba(56,189,248,0.12),transparent_70%)]',
-    progressBar: 'bg-sky-500'
+    iconBadge: 'bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 border-indigo-200/80 dark:border-indigo-800/60 shadow-xs',
+    glow: 'bg-[radial-gradient(ellipse_at_top_right,rgba(99,102,241,0.12),transparent_70%)]',
+    progressBar: 'bg-indigo-600 dark:bg-indigo-500'
   },
   purple: {
     iconBadge: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/25 shadow-xs',
@@ -64,30 +64,30 @@ export const MetricCard: React.FC<MetricCardProps> = ({
   const isUp = trend?.startsWith('+');
   const isDown = trend?.startsWith('-');
 
-  const colors = COLOR_CLASSES[colorScheme] || COLOR_CLASSES.green;
+  const colors = COLOR_CLASSES[colorScheme] || COLOR_CLASSES.blue;
   const Component = onClick ? 'button' : 'div';
 
   const badgeStyle = isUp 
-    ? 'bg-[#EAF2E8] text-[#2E7D5B] dark:bg-[#202A21] dark:text-[#72C68B] border-[#A3B89B]/40 dark:border-[#39845A]/40'
+    ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border-emerald-200/60 dark:border-emerald-800/40'
     : isDown || trendLabel === 'alert' || trend === 'Cap Alert'
     ? 'bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-400 border-rose-200/80 dark:border-rose-800/60'
     : colorScheme === 'amber'
     ? 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-400 border-amber-200/80 dark:border-amber-800/60'
     : colorScheme === 'purple'
     ? 'bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-400 border-purple-200/80 dark:border-purple-800/60'
-    : 'bg-[#F7F9F6] dark:bg-white/[0.06] text-[#667166] dark:text-slate-300 border-[#E1E8DF] dark:border-white/[0.08]';
+    : 'bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 border-slate-200 dark:border-white/[0.08]';
 
   return (
     <Component
       onClick={onClick}
-      className={`group relative flex flex-col justify-between p-5 rounded-[22px] sm:rounded-[26px] text-left transition-all duration-300 outline-none overflow-hidden bg-white dark:bg-[#161B22] backdrop-blur-md border border-slate-200/80 dark:border-white/[0.08] shadow-[0_2px_14px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.3)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_12px_36px_rgba(0,0,0,0.45)] hover:border-slate-300 dark:hover:border-white/[0.18] hover:-translate-y-0.5 cursor-pointer ${className}`}
+      className={`group relative flex flex-col justify-between p-5 rounded-[22px] sm:rounded-[26px] text-left transition-all duration-300 outline-none overflow-hidden bg-white dark:bg-[#131822] backdrop-blur-md border border-slate-200/80 dark:border-white/[0.08] shadow-[0_2px_14px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.3)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_12px_36px_rgba(0,0,0,0.45)] hover:border-slate-300 dark:hover:border-white/[0.18] hover:-translate-y-0.5 cursor-pointer ${className}`}
       style={style}
     >
       {/* Ambient Radial Color Glow */}
       <div className={`absolute -top-10 -right-10 w-32 h-32 rounded-full pointer-events-none blur-2xl opacity-75 dark:opacity-30 transition-opacity ${colors.glow}`} />
 
       {/* Top Specular Micro-Highlight Line */}
-      <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#2E7D5B]/20 dark:via-[#72C68B]/20 to-transparent pointer-events-none" />
+      <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-indigo-500/20 dark:via-indigo-400/20 to-transparent pointer-events-none" />
 
       {/* Top Row: Icon + Title on Left, Trend/Status Badge on Right */}
       <div className="relative z-10 flex items-center justify-between gap-2 mb-1">
@@ -134,7 +134,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
           </p>
         )}
         {typeof progressPercent === 'number' && (
-          <div className="w-full h-1 bg-[#EAF2E8] dark:bg-white/[0.08] rounded-full overflow-hidden">
+          <div className="w-full h-1 bg-slate-100 dark:bg-white/[0.08] rounded-full overflow-hidden">
             <div 
               className={`h-full rounded-full transition-all duration-500 ${colors.progressBar}`}
               style={{ width: `${Math.max(4, Math.min(100, progressPercent))}%` }}

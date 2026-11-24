@@ -399,13 +399,13 @@ export default function App() {
   };
 
   return (
-    <div className="flex h-screen bg-[#F7F9F6] dark:bg-[#101510] text-[#202820] dark:text-[#F1F5EF] font-sans overflow-hidden relative">
-      {/* Cirrus Calm Atmosphere Backdrop */}
+    <div className="flex h-screen bg-[#F8FAFC] dark:bg-[#090B0E] text-slate-900 dark:text-[#F8FAFC] font-sans overflow-hidden relative">
+      {/* Precision Atmosphere Backdrop */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        {/* Serene Ethereal Ambient Radiance */}
-        <div className="absolute -top-[15%] left-[10%] w-[55rem] h-[35rem] bg-emerald-100/30 dark:bg-[#2E7D5B]/10 rounded-full blur-[120px] pointer-events-none" />
-        <div className="absolute top-[20%] right-[-5%] w-[45rem] h-[45rem] bg-white/80 dark:bg-[#39845A]/10 rounded-full blur-[130px] pointer-events-none" />
-        <div className="absolute -bottom-[10%] left-[25%] w-[50rem] h-[30rem] bg-emerald-50/40 dark:bg-[#2E7D5B]/10 rounded-full blur-[140px] pointer-events-none" />
+        {/* Serene Ambient Radiance */}
+        <div className="absolute -top-[15%] left-[10%] w-[55rem] h-[35rem] bg-indigo-100/30 dark:bg-indigo-600/10 rounded-full blur-[140px] pointer-events-none" />
+        <div className="absolute top-[20%] right-[-5%] w-[45rem] h-[45rem] bg-slate-100/40 dark:bg-indigo-900/10 rounded-full blur-[150px] pointer-events-none" />
+        <div className="absolute -bottom-[10%] left-[25%] w-[50rem] h-[30rem] bg-sky-50/40 dark:bg-sky-900/10 rounded-full blur-[140px] pointer-events-none" />
       </div>
 
       {/* Left Edge & Slide Trigger Proximity Strip (Smooth slide peek when unpinned) */}
@@ -641,8 +641,8 @@ export default function App() {
                   setEditingTask(undefined);
                   if (pillar) setActivePillar(pillar);
                   setCaptureTarget('quadrant');
-                  setShowTaskModal(true);
-                }}
+                  setShowTaskModal(true); }}
+                onNavigateToNotes={() => setActiveSection('notes')}
               />
             </Suspense>
           )}
@@ -665,23 +665,23 @@ export default function App() {
           {(activeSection === "focus" || activeSection === "calendar") && (
             <div className="max-w-5xl mx-auto w-full py-6 space-y-6">
               {/* Top: Deep Work Flow Cockpit Card */}
-              <div className="rounded-3xl p-8 bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-[0_4px_24px_rgba(46,125,91,0.06)] text-center space-y-5">
-                <div className="w-14 h-14 rounded-2xl bg-[#EAF2E8] dark:bg-[#243528] text-[#2E7D5B] dark:text-[#72C68B] border border-[#A3B89B]/40 flex items-center justify-center mx-auto shadow-inner">
+              <div className="rounded-3xl p-8 bg-white dark:bg-[#131822] border border-slate-200/80 dark:border-white/[0.08] shadow-[0_4px_24px_rgba(15,23,42,0.06)] text-center space-y-5">
+                <div className="w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 border border-indigo-200/80 dark:border-indigo-800/60 flex items-center justify-center mx-auto shadow-inner">
                   <Clock size={28} />
                 </div>
                 <div>
-                  <h2 className="text-2xl font-black text-[#202820] dark:text-white">Deep Work Flow Cockpit</h2>
-                  <p className="text-xs md:text-sm text-[#667166] dark:text-slate-400 max-w-md mx-auto mt-1 font-medium">
+                  <h2 className="text-2xl font-black text-slate-900 dark:text-white">Deep Work Flow Cockpit</h2>
+                  <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto mt-1 font-medium">
                     Binaural audio synthesis (40Hz gamma / 10Hz alpha), 25-minute Pomodoro focus blocks, and distraction parking.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#EAF2E8]/60 dark:bg-[#202A21] border border-[#DCE5D8] dark:border-[#303B30] max-w-md mx-auto text-left space-y-2 text-xs">
-                  <div className="flex items-center justify-between text-[#202820] dark:text-slate-300 font-bold">
+                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#1A202C] border border-slate-200/80 dark:border-white/[0.08] max-w-md mx-auto text-left space-y-2 text-xs">
+                  <div className="flex items-center justify-between text-slate-900 dark:text-slate-300 font-bold">
                     <span>Active Focus Candidate:</span>
-                    <span className="font-mono text-[#2E7D5B] dark:text-[#72C68B]">{pt.find(t => t.quadrant === 'do' && t.status !== 'done')?.title || pt.find(t => t.status !== 'done')?.title || 'Pick a task from the matrix'}</span>
+                    <span className="font-mono text-indigo-600 dark:text-indigo-400">{pt.find(t => t.quadrant === 'do' && t.status !== 'done')?.title || pt.find(t => t.status !== 'done')?.title || 'Pick a task from the matrix'}</span>
                   </div>
-                  <div className="flex items-center justify-between text-[#667166] dark:text-slate-400 font-medium">
+                  <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 font-medium">
                     <span>Estimated Duration:</span>
                     <span className="font-mono">{pt.find(t => t.quadrant === 'do' && t.status !== 'done')?.estMinutes || pt.find(t => t.status !== 'done')?.estMinutes || 25} minutes</span>
                   </div>
@@ -693,7 +693,7 @@ export default function App() {
                     setFlowFocusTask(pt.find(t => t.quadrant === 'do' && t.status !== 'done') || pt.find(t => t.status !== 'done') || null);
                     setShowFlowModal(true);
                   }}
-                  className="px-8 py-3.5 rounded-2xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-black text-sm shadow-[0_4px_20px_rgba(46,125,91,0.35)] cursor-pointer active:scale-95 transition-all"
+                  className="px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm shadow-[0_4px_20px_rgba(79,70,229,0.35)] cursor-pointer active:scale-95 transition-all"
                 >
                   Launch Flow Session Now
                 </button>
@@ -713,7 +713,7 @@ export default function App() {
                       setCaptureTarget('quadrant');
                       setShowTaskModal(true);
                     }}
-                    className="px-3.5 py-1.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white text-xs font-bold shadow-xs cursor-pointer transition-all active:scale-95"
+                    className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs cursor-pointer transition-all active:scale-95"
                   >
                     + Schedule Task
                   </button>
@@ -738,36 +738,36 @@ export default function App() {
           {/* 8. DAILY JOURNAL & EVENING CHRONICLE */}
           {activeSection === "journal" && (
             <div className="max-w-4xl mx-auto w-full py-4 space-y-4">
-              <div className="rounded-2xl p-6 bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-[0_4px_20px_rgba(46,125,91,0.06)] space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-[#E1E8DF] dark:border-[#303B30]">
+              <div className="rounded-2xl p-6 bg-white dark:bg-[#131822] border border-slate-200/80 dark:border-white/[0.08] shadow-[0_4px_20px_rgba(15,23,42,0.06)] space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/[0.08]">
                   <div>
-                    <h2 className="text-xl font-black text-[#202820] dark:text-white">Daily Journal & Evening Chronicle</h2>
-                    <p className="text-xs text-[#667166] dark:text-slate-400 font-medium">Daily win reflection, energy pulse calibration, and closing ritual</p>
+                    <h2 className="text-xl font-black text-slate-900 dark:text-white">Daily Journal & Evening Chronicle</h2>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Daily win reflection, energy pulse calibration, and closing ritual</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setShowJournalModal(true)}
-                    className="px-4 py-2 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white text-xs font-bold cursor-pointer shadow-xs active:scale-95 transition-all"
+                    className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer shadow-xs active:scale-95 transition-all"
                   >
                     Open Evening Chronicle
                   </button>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="p-4 rounded-xl bg-[#F8FAF7] dark:bg-[#202A21] border border-[#E1E8DF] dark:border-[#303B30] shadow-2xs">
-                    <span className="text-[10px] font-mono font-bold uppercase text-[#667166] dark:text-slate-400 block">Completed Today</span>
-                    <span className="text-2xl font-black text-[#39845A] dark:text-[#72C68B] font-mono mt-1 block">{doneTasks}</span>
-                    <span className="text-[11px] text-[#667166] dark:text-slate-500 font-medium">Tasks closed</span>
+                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#1A202C] border border-slate-200 dark:border-white/[0.08] shadow-2xs">
+                    <span className="text-[10px] font-mono font-bold uppercase text-slate-500 dark:text-slate-400 block">Completed Today</span>
+                    <span className="text-2xl font-black text-emerald-600 dark:text-emerald-400 font-mono mt-1 block">{doneTasks}</span>
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Tasks closed</span>
                   </div>
-                  <div className="p-4 rounded-xl bg-[#F8FAF7] dark:bg-[#202A21] border border-[#E1E8DF] dark:border-[#303B30] shadow-2xs">
-                    <span className="text-[10px] font-mono font-bold uppercase text-[#667166] dark:text-slate-400 block">Active Notes</span>
-                    <span className="text-2xl font-black text-[#2E7D5B] dark:text-[#A3B89B] font-mono mt-1 block">{totalNotesCount}</span>
-                    <span className="text-[11px] text-[#667166] dark:text-slate-500 font-medium">Captured insights</span>
+                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#1A202C] border border-slate-200 dark:border-white/[0.08] shadow-2xs">
+                    <span className="text-[10px] font-mono font-bold uppercase text-slate-500 dark:text-slate-400 block">Active Notes</span>
+                    <span className="text-2xl font-black text-indigo-600 dark:text-indigo-400 font-mono mt-1 block">{totalNotesCount}</span>
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Captured insights</span>
                   </div>
-                  <div className="p-4 rounded-xl bg-[#F8FAF7] dark:bg-[#202A21] border border-[#E1E8DF] dark:border-[#303B30] shadow-2xs">
-                    <span className="text-[10px] font-mono font-bold uppercase text-[#667166] dark:text-slate-400 block">Focus Momentum</span>
-                    <span className="text-2xl font-black text-[#2E7D5B] dark:text-[#72C68B] font-mono mt-1 block">{pt.length ? Math.round((doneTasks / pt.length) * 100) : 0}%</span>
-                    <span className="text-[11px] text-[#667166] dark:text-slate-500 font-medium">Tasks closed vs active queue</span>
+                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#1A202C] border border-slate-200 dark:border-white/[0.08] shadow-2xs">
+                    <span className="text-[10px] font-mono font-bold uppercase text-slate-500 dark:text-slate-400 block">Focus Momentum</span>
+                    <span className="text-2xl font-black text-indigo-600 dark:text-indigo-400 font-mono mt-1 block">{pt.length ? Math.round((doneTasks / pt.length) * 100) : 0}%</span>
+                    <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Tasks closed vs active queue</span>
                   </div>
                 </div>
               </div>
@@ -822,7 +822,7 @@ export default function App() {
               onClick={() => setActiveSection("tasks")}
               className={`flex flex-col items-center gap-1 bg-transparent border-0 cursor-pointer p-1.5 min-w-[52px] transition-colors ${
                 activeSection === "tasks" 
-                  ? "text-[#2E7D5B] dark:text-[#72C68B] font-bold" 
+                  ? "text-indigo-600 dark:text-indigo-400 font-bold" 
                   : "text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-medium"
               }`}
             >
@@ -836,7 +836,7 @@ export default function App() {
               onClick={() => setActiveSection("notes")}
               className={`flex flex-col items-center gap-1 bg-transparent border-0 cursor-pointer p-1.5 min-w-[52px] transition-colors ${
                 activeSection === "notes" 
-                  ? "text-[#2E7D5B] dark:text-[#72C68B] font-bold" 
+                  ? "text-indigo-600 dark:text-indigo-400 font-bold" 
                   : "text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-medium"
               }`}
             >
@@ -854,7 +854,7 @@ export default function App() {
                 setShowTaskModal(true); 
               }}
               aria-label="Quick Capture"
-              className="w-12 h-12 rounded-full -translate-y-3 bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white flex items-center justify-center shadow-lg shadow-[#2E7D5B]/35 hover:scale-105 active:scale-95 transition-all cursor-pointer border-2 border-white dark:border-[#0D1117] shrink-0"
+              className="w-12 h-12 rounded-full -translate-y-3 bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shadow-lg shadow-indigo-600/35 hover:scale-105 active:scale-95 transition-all cursor-pointer border-2 border-white dark:border-[#0D1117] shrink-0"
             >
               <Plus size={22} strokeWidth={2.8} />
             </button>
@@ -865,7 +865,7 @@ export default function App() {
               onClick={() => setActiveSection("mindmap")}
               className={`flex flex-col items-center gap-1 bg-transparent border-0 cursor-pointer p-1.5 min-w-[52px] transition-colors ${
                 activeSection === "mindmap" 
-                  ? "text-[#2E7D5B] dark:text-[#72C68B] font-bold" 
+                  ? "text-indigo-600 dark:text-indigo-400 font-bold" 
                   : "text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-medium"
               }`}
             >
@@ -879,7 +879,7 @@ export default function App() {
               onClick={() => setActiveSection("organizer")}
               className={`flex flex-col items-center gap-1 bg-transparent border-0 cursor-pointer p-1.5 min-w-[52px] transition-colors ${
                 activeSection === "organizer" 
-                  ? "text-[#2E7D5B] dark:text-[#72C68B] font-bold" 
+                  ? "text-indigo-600 dark:text-indigo-400 font-bold" 
                   : "text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-medium"
               }`}
             >
@@ -1008,7 +1008,7 @@ export default function App() {
           >
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <div style={{ width: 32, height: 32, borderRadius: 8, background: "rgba(46,125,91,0.12)", display: "flex", alignItems: "center", justifyContent: "center", color: "#2E7D5B" }}>
+                <div style={{ width: 32, height: 32, borderRadius: 8, background: "rgba(79,70,229,0.12)", display: "flex", alignItems: "center", justifyContent: "center", color: "#4F46E5" }}>
                   <Settings size={18} />
                 </div>
                 <div>
@@ -1037,7 +1037,7 @@ export default function App() {
                   cursor: "pointer"
                 }}
               >
-                <CalendarCheck size={18} color="#2E7D5B" />
+                <CalendarCheck size={18} color="#4F46E5" />
                 <div>
                   <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-primary)" }}>Weekly Review</div>
                   <div style={{ fontSize: 11, color: "var(--text-tertiary)" }}>Reflect on habits & tasks</div>
@@ -1059,7 +1059,7 @@ export default function App() {
                   cursor: "pointer"
                 }}
               >
-                <Settings size={18} color="#2E7D5B" />
+                <Settings size={18} color="#4F46E5" />
                 <div>
                   <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-primary)" }}>Settings & Sync</div>
                   <div style={{ fontSize: 11, color: "var(--text-tertiary)" }}>Supabase, keys & themes</div>
@@ -1081,7 +1081,7 @@ export default function App() {
                   cursor: "pointer"
                 }}
               >
-                <Download size={18} color="#39845A" />
+                <Download size={18} color="#4F46E5" />
                 <div>
                   <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-primary)" }}>Backup & Export</div>
                   <div style={{ fontSize: 11, color: "var(--text-tertiary)" }}>JSON, Markdown, CSV</div>
@@ -1103,7 +1103,7 @@ export default function App() {
                   cursor: "pointer"
                 }}
               >
-                <Sparkles size={18} color="#2E7D5B" />
+                <Sparkles size={18} color="#4F46E5" />
                 <div>
                   <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-primary)" }}>AI Prompt Engine</div>
                   <div style={{ fontSize: 11, color: "var(--text-tertiary)" }}>Format tasks for external AI</div>
@@ -1141,13 +1141,13 @@ export default function App() {
                   gap: 10,
                   padding: "12px 14px",
                   borderRadius: 10,
-                  border: "1px solid rgba(46,125,91,0.3)",
-                  background: "rgba(46,125,91,0.06)",
+                  border: "1px solid rgba(79,70,229,0.3)",
+                  background: "rgba(79,70,229,0.06)",
                   textAlign: "left",
                   cursor: "pointer"
                 }}
               >
-                <Wrench size={18} color="#2E7D5B" />
+                <Wrench size={18} color="#4F46E5" />
                 <div>
                   <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text-primary)" }}>Productivity Suite ({HUB_TOOL_COUNT})</div>
                   <div style={{ fontSize: 11, color: "var(--text-tertiary)" }}>Timers, planners, canvas, decisions</div>

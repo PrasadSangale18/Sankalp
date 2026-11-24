@@ -479,44 +479,205 @@ export const INITIAL_SEED_ITEMS: Omit<Item, 'id' | 'createdAt' | 'updatedAt'>[] 
     isPrivate: false,
   },
 
-  // --- MY NOTES ---
+  // --- MY NOTES (AUTHENTIC USER KNOWLEDGE BASE FROM IMAGES 2, 4, 5) ---
   {
     type: 'note',
-    title: 'Instagram Album - 7 Pillars',
+    title: '📲 Instagram Albums — 7 Pillars of Life',
     pillar: 'relational',
     pinned: true,
     color: 'purple',
-    category: 'Personal',
-    body: `Organise Instagram saved posts into these 7 collections:
+    category: '7 Pillars',
+    body: `Every saved post belongs to one of these 7 pillars. Name your Instagram collections exactly as shown below:
 
-🧘 BODY
-🧠 MIND
-💰 MONEY
-🌍 WORLD
-⚡ SKILLS
-🤝 SOCIAL
-✨ LIFESTYLE
+▶ 💪 BODY
+- Athletic workouts, progressive overload & physical stamina
+- Food & athletic nutrition (high protein, hydration 2.5L+)
+- Lookmaxxing · handsome face · skincare · hair grooming
+- Restorative sleep hygiene & posture mechanics
 
-How to: Instagram → Saved → Create collection for each Pillar. Review weekly.`,
+▶ 🧠 MIND
+- Mental models & first-principles cognitive engineering
+- Deep focus sprints & dopamine regulation
+- DSA problem solving (LeetCode & C++ algorithmic thinking)
+- Academics, active recall & lifelong reading
+
+▶ 💰 MONEY
+- Wealth creation principles & financial runway
+- Quantitative finance & algorithmic trading Python
+- Passive income engines (make money while sleeping)
+- Asymmetric compounding equity & asset allocation
+
+▶ 🌍 WORLD
+- Geopolitical shifts, macro history & global trade
+- Technological revolutions & AI agent automation
+- Market structure dynamics & global incentives
+
+▶ 🎯 SKILLS
+- DSA Projects (LeetCode, HackerRank, GitHub repos)
+- Quantitative Python (Pandas, PyTorch, Q-Fin, Backtrader)
+- C++ Systems programming & latency engineering
+- High-performance web architectures
+
+▶ 👥 SOCIAL
+- Communication & articulate charisma
+- Family & wedding / partner goals
+- Long-term high-integrity friendships & peer mastermind
+- Personal brand, GitHub authority & sovereign reputation
+
+▶ 💫 LIFESTYLE
+- Minimalist executive aesthetics & clean living spaces
+- Wardrobe color theory & tailored presentation
+- Intentional time freedom & daily serenity
+
+💡 **How to use:** Open Instagram → Saved → Create a collection for each Pillar. Inside each, save posts accordingly. Review weekly.`,
     isPrivate: false,
+    tags: ['7-pillars', 'instagram-album', 'life-os', 'notion']
   },
   {
     type: 'note',
-    title: 'Career Paths After Engineering',
+    title: 'ALL RTT PDF',
+    pillar: 'mental',
+    pinned: true,
+    color: 'blue',
+    category: 'Personal',
+    body: `{Now make a best website so I can visit daily basis
+Now look first divide those tasks into 5 parts:
+1. Physical Energy Engine (20m workout + nutrition)
+2. Cognitive Deep Work (LeetCode DSA + Academics)
+3. Financial Roadmap (Algo Trading + Quant Prep)
+4. Second Brain Knowledge (PARA + Mind Maps)
+5. Sovereign Daily Execution (Eisenhower Q1/Q2 priority)}`,
+    isPrivate: false,
+    tags: ['brain-dump', 'rtt', 'website-plan']
+  },
+  {
+    type: 'note',
+    title: 'All random thoughts & tasks 📝 (brain dump 🧠)',
+    pillar: 'mental',
+    pinned: true,
+    color: 'yellow',
+    category: 'Personal',
+    body: `All random thoughts & tasks 📝 (brain dump 🧠)
+1) {1} write assignments & unit test notes
+2) {2} LeetCode daily problem in C++
+3) {3} IITM Python & Statistics modules
+4) {4} Research paper outline on quant trading signals
+
+Relevant References & Previews:
+- Online Shopping: https://thesouledstore.com (Executive Wardrobe)
+- O'Reilly Media: https://amazon.com (Algorithmic Trading & High Frequency Finance)`,
+    isPrivate: false,
+    tags: ['brain-dump', 'tasks', 'shopping']
+  },
+  {
+    type: 'note',
+    title: '📚 Which Path To Choice 🎓',
     pillar: 'financial',
     pinned: true,
     color: 'blue',
     category: 'Career',
-    body: `PRIMARY: HFT Job (Graviton, iRage, Quadeye, Tower)
-BACKUP: MS Abroad → GRE + TOEFL
+    body: `Topic what to do after engineering but starting from 2nd year:
 
-What to build NOW:
-- DSA on LeetCode + HackerRank
-- GitHub projects (Python ML, C++ DSA)
-- IITM stats + ML courses
-- Research paper (chess+quant signal)
-- GSoC Year 3`,
+PRIMARY TARGET: HFT Quantitative Developer / Researcher
+- Graviton, iRage, Quadeye, Tower Research
+- Core stack: Modern C++, Advanced DSA, Python (PyTorch, Pandas, NumPy)
+
+ACADEMIC EXCELLENCE:
+- IITM BS Degree: Statistics → Python → Machine Learning
+- CGPA target: > 8.5 consistent
+
+BACKUP TARGET: MS Abroad (Quantitative Finance / Computational Science)
+- Target programs: CMU MSCF, Columbia MFE, NYU Tandon
+- Standardized: GRE + TOEFL preparation starting Year 3
+
+OPEN SOURCE & RESEARCH:
+- GSoC Year 3 application (build repository portfolio now)
+- Independent research paper: Chess positional evaluation translated to market microstructure signals`,
     isPrivate: false,
+    tags: ['career', 'hft', 'engineering', 'iitm']
+  },
+  {
+    type: 'note',
+    title: '1) DSA Projects - leetcode',
+    pillar: 'mental',
+    pinned: false,
+    color: 'green',
+    category: 'DSA',
+    body: `1) DSA Projects - leetcode hackerrank github - python (q-fin, pandas, pytorch, etc) c++ - html php...
+
+Core Modules to Complete:
+- Dynamic Programming & Bit Manipulation (C++)
+- Graph Algorithms: BFS, DFS, Dijkstra, Topo Sort
+- High-Performance Backtesting Engine in Python
+- PyTorch Custom Neural Network for Time Series Forecasting
+- Memory-Safe Low Latency Order Book Simulator in C++`,
+    isPrivate: false,
+    tags: ['dsa', 'leetcode', 'c++', 'python', 'pytorch']
+  },
+  {
+    type: 'note',
+    title: 'Instyout',
+    pillar: 'physical',
+    pinned: false,
+    color: 'red',
+    category: 'Personal',
+    body: `Instagram
+Food
+Physical - 1] bodybuilding - 1) gym routines, 2) progressive overload, 3) recovery.
+
+Reference: Data Science & AI Curriculum: https://sites.google.com`,
+    isPrivate: false,
+    tags: ['instagram', 'bodybuilding', 'fitness']
+  },
+  {
+    type: 'note',
+    title: 'ONLY CORRECT ANSWER ARE ALLOWED',
+    pillar: 'mental',
+    pinned: false,
+    color: 'purple',
+    category: 'Personal',
+    body: `(Give me a NO-BULLSHIT, step-by-step, ultra-detailed, and actionable breakdown)
+
+First-Principles Operating Philosophy:
+1. Ruthless elimination of low-leverage distractions.
+2. Prioritize Q2 Strategic Compounding over passive entertainment.
+3. Every hour invested must leave behind a reusable asset, code repo, or physical improvement.
+4. Measure 7-day velocity with verifiable telemetry, zero fake dopamine.`,
+    isPrivate: false,
+    tags: ['philosophy', 'first-principles', 'mindset']
+  },
+  {
+    type: 'note',
+    title: 'What is life / lifemaxxing / the game that we play',
+    pillar: 'spiritual',
+    pinned: false,
+    color: 'yellow',
+    category: 'Bing',
+    body: `Money / wealth / career / work / skill / building sovereign assets.
+
+Life is an iterated game of leverage, energy, and compounding.
+- Biological fuel gives the baseline stamina to work without burning out.
+- High-income technical skills provide uncapped asymmetric financial leverage.
+- Stoic equanimity guarantees that external volatility cannot break internal peace.`,
+    isPrivate: false,
+    tags: ['lifemaxxing', 'bing', 'philosophy']
+  },
+  {
+    type: 'note',
+    title: 'I will achieve all goals that man or human can achieve',
+    pillar: 'financial',
+    pinned: false,
+    color: 'green',
+    category: 'Chat gpt 1',
+    body: `💵 (make money while sleeping)
+
+Compounding flywheel:
+1. Build scalable software products that solve real pain.
+2. Publish verifiable open-source code and engineering write-ups.
+3. Automate repetitive business workflows via AI agent pipelines.
+4. Reinvest surplus capital into high-yield compounding assets.`,
+    isPrivate: false,
+    tags: ['goals', 'wealth', 'chatgpt']
   },
   {
     type: 'note',
@@ -524,7 +685,7 @@ What to build NOW:
     pillar: 'mental',
     pinned: false,
     color: 'yellow',
-    category: 'Study',
+    category: 'Chat GPT 2',
     body: `1. Atomic Habits - James Clear
 2. The Intelligent Investor - Graham
 3. Algorithmic Trading - Ernest Chan
@@ -534,6 +695,7 @@ What to build NOW:
 
 Rule: finish ONE before starting next.`,
     isPrivate: false,
+    tags: ['books', 'study']
   },
   {
     type: 'note',
@@ -557,5 +719,6 @@ Rule: finish ONE before starting next.`,
 - Ultra-wide 4K productivity monitor
 - Executive desk ergonomics`,
     isPrivate: false,
-  },
+    tags: ['shopping', 'errands']
+  }
 ];
