@@ -8,7 +8,7 @@ import { useStore } from '../../store';
 export const EnergyPulseWidget: React.FC = () => {
   const { items, addItem, updateItem } = useStore();
 
-  const todayStr = useMemo(() => new Date().toISOString().split('T')[0], []);
+  const [todayStr] = useState(() => new Date().toISOString().split('T')[0]);
 
   // Find today's pulse item if logged
   const todayPulse = useMemo(() => {

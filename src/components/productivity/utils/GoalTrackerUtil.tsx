@@ -62,6 +62,7 @@ export const GoalTrackerUtil: React.FC = () => {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [isStarred, setIsStarred] = useState(false);
+  const [todayStr] = useState(() => new Date().toISOString().slice(0, 10));
 
   const saveGoals = (newGoals: GoalItem[]) => {
     setGoals(newGoals);
@@ -154,7 +155,6 @@ export const GoalTrackerUtil: React.FC = () => {
   // "Not Started when no milestones are checked, In Progress when some are checked,
   // Completed when all milestones are done, and Overdue when target date has passed and goal isn't complete."
   const getGoalStatus = (goal: GoalItem): 'Not Started' | 'In Progress' | 'Completed' | 'Overdue' => {
-    const todayStr = new Date().toISOString().slice(0, 10);
     const isDatePast = goal.targetDate ? goal.targetDate < todayStr : false;
     const total = goal.milestones.length;
     const done = goal.milestones.filter(m => m.isDone).length;

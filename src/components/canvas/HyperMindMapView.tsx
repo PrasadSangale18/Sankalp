@@ -2302,17 +2302,17 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
     const LEVEL_GAP = 155;
     const NODE_GAP_Y = 34;
 
-    // Helper to estimate text width
+    // Helper to estimate text width generously so node labels never truncate prematurely
     const estimateWidth = (text: string, depth: number) => {
-      if (depth === 0) return Math.max(160, text.length * 10 + 40);
-      if (depth === 1) return Math.max(120, text.length * 8.5 + 32);
-      return Math.max(90, text.length * 7.5 + 24);
+      if (depth === 0) return Math.max(180, text.length * 11 + 54);
+      if (depth === 1) return Math.max(140, text.length * 9.5 + 48);
+      return Math.max(110, text.length * 8.5 + 40);
     };
 
     const estimateHeight = (depth: number) => {
-      if (depth === 0) return 46;
-      if (depth === 1) return 36;
-      return 30;
+      if (depth === 0) return 48;
+      if (depth === 1) return 38;
+      return 34;
     };
 
     // Step A: Convert to layout tree & compute dimensions

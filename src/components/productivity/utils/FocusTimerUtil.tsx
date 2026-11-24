@@ -97,9 +97,12 @@ export const FocusTimerUtil: React.FC = () => {
   const [isStarred, setIsStarred] = useState(false);
 
   const soundRef = useRef<boolean>(soundEnabled);
-  soundRef.current = soundEnabled;
   const autoBreakRef = useRef<boolean>(autoBreak);
-  autoBreakRef.current = autoBreak;
+
+  useEffect(() => {
+    soundRef.current = soundEnabled;
+    autoBreakRef.current = autoBreak;
+  }, [soundEnabled, autoBreak]);
 
   const playChime = () => {
     if (!soundRef.current) return;

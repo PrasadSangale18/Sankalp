@@ -300,13 +300,16 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
       .text((d: any) => {
         if (d.isRoot) return 'Sankalp';
         if (d.isPillar) return d.title;
-        return d.title.length > 20 ? d.title.slice(0, 18) + '…' : d.title;
+        return d.title.length > 34 ? d.title.slice(0, 32) + '…' : d.title;
       })
       .attr('x', (d: any) => d.isRoot ? 24 : d.isPillar ? 18 : 11)
       .attr('y', 4)
       .attr('font-size', (d: any) => d.isRoot ? 13 : d.isPillar ? 11.5 : 10.5)
       .attr('font-weight', (d: any) => (d.isRoot || d.isPillar) ? 700 : 500)
-      .attr('fill', (d: any) => (d.isRoot || d.isPillar) ? (isDark ? '#F1F5EF' : '#202820') : (isDark ? '#A5B0A3' : '#667166'))
+      .attr('fill', (d: any) => (d.isRoot || d.isPillar) ? (isDark ? '#F1F5EF' : '#202820') : (isDark ? '#E2E8F0' : '#334155'))
+      .attr('stroke', isDark ? '#101510' : '#FFFFFF')
+      .attr('stroke-width', 2.5)
+      .attr('paint-order', 'stroke fill')
       .attr('pointer-events', 'none');
 
     // Subtext for Pillar count
