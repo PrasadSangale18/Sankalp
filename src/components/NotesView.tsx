@@ -6,7 +6,6 @@ import {
   Edit3, 
   Trash2, 
   Pin,  
-  ArrowUpRight, 
   Search, 
   Plus, 
   LayoutGrid, 
@@ -17,6 +16,7 @@ import { findItemByTitle } from '../utils/wikiLinks';
 import { selectNotes } from '../utils/selectors';
 import { PILLARS, NOTE_COLORS } from '../theme/tokens';
 import { NotesWorkspace } from './notes/NotesWorkspace';
+import { WikiLinkPeekPopover } from './notes/WikiLinkPeekPopover';
 
 interface NotesViewProps {
   onEditTask: (item: Item) => void;
@@ -101,33 +101,16 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
             if (href && href.startsWith('#wiki:')) {
               const targetTitle = decodeURIComponent(href.replace('#wiki:', ''));
               const targetItem = findItemByTitle(activeVisibleItems, targetTitle);
-              const isResolved = !!targetItem;
               return (
-                <button
-                  type="button"
-                  onClick={() => {
+                <WikiLinkPeekPopover
+                  linkTitle={targetTitle}
+                  resolvedItem={targetItem}
+                  onOpen={() => {
                     if (targetItem) onEditTask(targetItem);
                   }}
-                  className={`ui-pill ${!isResolved ? 'unresolved' : ''}`}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 3,
-                    verticalAlign: 'baseline',
-                    margin: '0 2px',
-                    padding: '2px 7px',
-                    fontSize: '11px',
-                    fontWeight: 550,
-                    cursor: isResolved ? 'pointer' : 'default',
-                    background: isResolved ? 'rgba(59,130,246,0.12)' : 'rgba(255,255,255,0.04)',
-                    borderColor: isResolved ? 'rgba(59,130,246,0.3)' : 'var(--border-subtle)',
-                    color: isResolved ? 'var(--accent-hover)' : 'var(--text-tertiary)'
-                  }}
-                  title={isResolved ? `Open note: ${targetTitle}` : `Unresolved reference to [[${targetTitle}]]`}
                 >
-                  <span>[[{children}]]</span>
-                  {isResolved && <ArrowUpRight size={10} />}
-                </button>
+                  {children}
+                </WikiLinkPeekPopover>
               );
             }
             return (

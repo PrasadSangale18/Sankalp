@@ -18,6 +18,7 @@ import {
   PanelRightOpen,
   PanelRightClose,
   FileDown,
+  Download,
   HelpCircle,
   ChevronRight,
   ChevronDown,
@@ -57,6 +58,7 @@ export interface MindMapNodeData {
   arrowLabel?: string;
   pillar?: string;
   status?: 'todo' | 'in-progress' | 'done';
+  parentId?: string;
 }
 
 // Preset color themes for branch styling
@@ -1876,6 +1878,7 @@ interface LayoutNode {
   arrowLabel?: string;
   pillar?: string;
   status?: 'todo' | 'in-progress' | 'done';
+  parentId?: string;
 }
 
 export interface HyperMindMapViewProps {
@@ -2316,7 +2319,8 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
     const buildLayoutTree = (
       node: MindMapNodeData,
       depth: number,
-      branchIndex: number
+      branchIndex: number,
+      parentId?: string
     ): LayoutNode => {
       const width = estimateWidth(node.text, depth);
       const height = estimateHeight(depth);
@@ -2328,7 +2332,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
 
       const rawChildren = (!node.isCollapsed && node.children) ? node.children : [];
       const children = rawChildren.map((child, idx) => 
-        buildLayoutTree(child, depth + 1, depth === 0 ? idx : branchIndex)
+        buildLayoutTree(child, depth + 1, depth === 0 ? idx : branchIndex, node.id)
       );
 
       return {
@@ -2350,7 +2354,8 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
         tags: node.tags,
         arrowLabel: node.arrowLabel,
         pillar: node.pillar,
-        status: node.status
+        status: node.status,
+        parentId
       };
     };
 
@@ -2549,15 +2554,57 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
         e.preventDefault();
         const target = layout.allNodes.find(n => n.id === selectedNodeId);
         if (target) {
-          setEditingNodeId(target.id);
-          setEditingText(target.text);
+          if (e.key === ' ' && target.children && target.children.length > 0) {
+            toggleCollapse(target.id);
+          } else {
+            setEditingNodeId(target.id);
+            setEditingText(target.text);
+          }
         }
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        const target = layout.allNodes.find(n => n.id === selectedNodeId);
+        if (target && target.children && target.children.length > 0 && !target.isCollapsed) {
+          setSelectedNodeId(target.children[0].id);
+        }
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const target = layout.allNodes.find(n => n.id === selectedNodeId);
+        if (target && target.parentId) {
+          setSelectedNodeId(target.parentId);
+        }
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const target = layout.allNodes.find(n => n.id === selectedNodeId);
+        if (target && target.parentId) {
+          const parent = layout.allNodes.find(n => n.id === target.parentId);
+          if (parent && parent.children) {
+            const idx = parent.children.findIndex(c => c.id === target.id);
+            if (idx >= 0 && idx < parent.children.length - 1) {
+              setSelectedNodeId(parent.children[idx + 1].id);
+            }
+          }
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        const target = layout.allNodes.find(n => n.id === selectedNodeId);
+        if (target && target.parentId) {
+          const parent = layout.allNodes.find(n => n.id === target.parentId);
+          if (parent && parent.children) {
+            const idx = parent.children.findIndex(c => c.id === target.id);
+            if (idx > 0) {
+              setSelectedNodeId(parent.children[idx - 1].id);
+            }
+          }
+        }
+      } else if (e.key === 'Escape') {
+        setSelectedNodeId(null);
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedNodeId, editingNodeId, addChildNode, addSiblingNode, deleteNode, handleFinishEditing, layout.allNodes]);
+  }, [selectedNodeId, editingNodeId, addChildNode, addSiblingNode, deleteNode, handleFinishEditing, toggleCollapse, layout.allNodes]);
 
   // Pan Canvas Handlers
   const handleCanvasMouseDown = (e: React.MouseEvent) => {
@@ -2772,10 +2819,50 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
     return str;
   };
 
+  const [showExportDropdown, setShowExportDropdown] = useState(false);
+  const exportDropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (exportDropdownRef.current && !exportDropdownRef.current.contains(e.target as Node)) {
+        setShowExportDropdown(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
   const handleCopyMarkdown = () => {
     const md = generateMarkdownOutline(rootData);
     navigator.clipboard.writeText(md);
     showToast('Markdown Outline copied to clipboard!');
+  };
+
+  const handleExportMarkdown = () => {
+    const outline = generateMarkdownOutline(rootData);
+    const fullDoc = `# ${rootData.text}\n\n*Exported from Sankalp Mind Map*\n\n${outline}`;
+    const blob = new Blob([fullDoc], { type: 'text/markdown;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    const safeTitle = rootData.text.replace(/[^a-zA-Z0-9_-]/g, '_').toLowerCase();
+    link.download = `sankalp-mindmap-${safeTitle || 'export'}.md`;
+    link.click();
+    URL.revokeObjectURL(url);
+    showToast('Mind Map exported to Markdown (.md) 📄');
+  };
+
+  const handleExportJSON = () => {
+    const dataStr = JSON.stringify(rootData, null, 2);
+    const blob = new Blob([dataStr], { type: 'application/json;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    const safeTitle = rootData.text.replace(/[^a-zA-Z0-9_-]/g, '_').toLowerCase();
+    link.download = `sankalp-mindmap-${safeTitle || 'backup'}.json`;
+    link.click();
+    URL.revokeObjectURL(url);
+    showToast('Mind Map JSON backup downloaded 💾');
   };
 
   const handleSaveToNotes = () => {
@@ -3034,6 +3121,47 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
             <FileDown size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
             <span className="hidden lg:inline">Import</span>
           </button>
+
+          {/* 1-Click Export Dropdown */}
+          <div className="relative" ref={exportDropdownRef}>
+            <button
+              type="button"
+              onClick={() => setShowExportDropdown(prev => !prev)}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-colors cursor-pointer shrink-0"
+              title="Export Mind Map to Markdown Outline or JSON"
+            >
+              <Download size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+              <span className="hidden lg:inline">Export</span>
+            </button>
+            {showExportDropdown && (
+              <div className="absolute right-0 top-full mt-1.5 w-48 rounded-2xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-xl p-1.5 z-50 animate-in fade-in duration-150">
+                <button
+                  type="button"
+                  onClick={() => { setShowExportDropdown(false); handleExportMarkdown(); }}
+                  className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs text-left font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                >
+                  <FileText size={13} className="text-emerald-500" />
+                  <span>Markdown Outline (.md)</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { setShowExportDropdown(false); handleCopyMarkdown(); }}
+                  className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs text-left font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                >
+                  <Copy size={13} className="text-sky-500" />
+                  <span>Copy Outline to Clipboard</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { setShowExportDropdown(false); handleExportJSON(); }}
+                  className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs text-left font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                >
+                  <Download size={13} className="text-amber-500" />
+                  <span>Full Backup (.json)</span>
+                </button>
+              </div>
+            )}
+          </div>
 
           {/* Side-Peek Toggle */}
           <button

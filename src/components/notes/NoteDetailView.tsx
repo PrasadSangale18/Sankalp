@@ -28,6 +28,7 @@ import { FormattingTraySheet } from './FormattingTraySheet';
 import { NoteOptionsSheet } from './NoteOptionsSheet';
 import { NOTE_COLOR_PALETTES } from './noteTheme';
 import { calculateBacklinks, findItemByTitle } from '../../utils/wikiLinks';
+import { WikiLinkPeekPopover } from './WikiLinkPeekPopover';
 
 interface NoteDetailViewProps {
   note: Item;
@@ -261,35 +262,16 @@ export const NoteDetailView: React.FC<NoteDetailViewProps> = ({
         const resolvedItem = findItemByTitle(items, linkTitle);
 
         return (
-          <button
+          <WikiLinkPeekPopover
             key={idx}
-            type="button"
-            onClick={() => {
-              if (resolvedItem && onOpenNoteById) {
-                onOpenNoteById(resolvedItem.id);
-              }
+            linkTitle={linkTitle}
+            resolvedItem={resolvedItem}
+            onOpen={(id) => {
+              if (onOpenNoteById) onOpenNoteById(id);
             }}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 4,
-              padding: '1px 8px',
-              borderRadius: 6,
-              background: 'var(--bg-surface-elevated)',
-              border: '1px solid var(--border-default)',
-              color: 'var(--accent-primary)',
-              fontSize: '0.92em',
-              fontWeight: 600,
-              cursor: resolvedItem ? 'pointer' : 'default',
-              margin: '0 2px',
-              verticalAlign: 'baseline',
-              transition: 'background 0.1s ease'
-            }}
-            title={resolvedItem ? `Jump to note: ${linkTitle}` : `Page: ${linkTitle}`}
           >
-            <FileText size={12} color="var(--accent-primary)" />
-            <span>{linkTitle}</span>
-          </button>
+            {linkTitle}
+          </WikiLinkPeekPopover>
         );
       }
       return <span key={idx}>{part}</span>;
