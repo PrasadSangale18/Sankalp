@@ -16,7 +16,8 @@ import {
   CheckCircle2, 
   ShieldCheck,
   Compass,
-  ArrowLeft
+  ArrowLeft,
+  Zap
 } from 'lucide-react';
 
 interface LoginScreenProps {
@@ -251,13 +252,13 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
               {activePillarDetail ? (
                 <>
                   <div style={{ width: 8, height: 8, borderRadius: '50%', background: activePillarDetail.color, boxShadow: `0 0 8px ${activePillarDetail.color}` }} />
-                  <span style={{ fontWeight: 600, color: '#F4F5F8' }}>{activePillarDetail.title}:</span>
-                  <span style={{ color: '#A3ACBA' }}>{activePillarDetail.subtitle}</span>
+                  <span style={{ fontWeight: 600, color: 'var(--login-text-primary)' }}>{activePillarDetail.title}:</span>
+                  <span style={{ color: 'var(--login-text-secondary)' }}>{activePillarDetail.subtitle}</span>
                 </>
               ) : (
                 <>
                   <Compass size={13} color="var(--login-accent)" />
-                  <span style={{ color: '#A3ACBA' }}>Everything connected. Nothing overlooked.</span>
+                  <span style={{ color: 'var(--login-text-secondary)' }}>Everything connected. Nothing overlooked.</span>
                 </>
               )}
             </div>
@@ -282,7 +283,7 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
                     Cloud Sync Active
                   </span>
                 ) : (
-                  <span className="ui-pill" style={{ color: 'var(--login-accent)', borderColor: 'rgba(139,156,255,0.25)', fontSize: 10 }}>
+                  <span className="ui-pill" style={{ color: 'var(--login-accent)', borderColor: 'rgba(99,102,241,0.25)', fontSize: 10 }}>
                     Local-First Engine
                   </span>
                 )}
@@ -294,6 +295,94 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
                 {mode === 'magic' && 'Receive a one-click authentication link in your email.'}
                 {mode === 'forgot' && 'Enter your email to receive recovery instructions.'}
               </p>
+            </div>
+
+            {/* Segmented Auth Mode Switcher */}
+            {mode !== 'forgot' ? (
+              <div className="auth-segmented-tabs" role="tablist" aria-label="Authentication Options">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={mode === 'signin'}
+                  className={`auth-tab-btn ${mode === 'signin' ? 'active' : ''}`}
+                  onClick={() => { setMode('signin'); setErrorMessage(''); setSuccessMessage(''); }}
+                >
+                  Sign In
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={mode === 'signup'}
+                  className={`auth-tab-btn ${mode === 'signup' ? 'active' : ''}`}
+                  onClick={() => { setMode('signup'); setErrorMessage(''); setSuccessMessage(''); }}
+                >
+                  Create Account
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={mode === 'magic'}
+                  className={`auth-tab-btn ${mode === 'magic' ? 'active' : ''}`}
+                  onClick={() => { setMode('magic'); setErrorMessage(''); setSuccessMessage(''); }}
+                >
+                  Magic Link
+                </button>
+              </div>
+            ) : (
+              <div style={{ marginBottom: 16 }}>
+                <button
+                  type="button"
+                  onClick={() => { setMode('signin'); setErrorMessage(''); setSuccessMessage(''); }}
+                  className="auth-link-btn"
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5 }}
+                >
+                  <ArrowLeft size={13} />
+                  <span>Back to Sign In</span>
+                </button>
+              </div>
+            )}
+
+            {/* 1-Click Instant Local-First Access Hero Button */}
+            <button
+              type="button"
+              onClick={handleGuestEntry}
+              disabled={isLoading}
+              className="btn-instant-guest"
+              title="Enter directly into sovereign local IndexedDB workspace"
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <div style={{
+                  width: 28,
+                  height: 28,
+                  borderRadius: 8,
+                  background: 'rgba(99, 102, 241, 0.16)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: 'var(--login-accent)',
+                  flexShrink: 0
+                }}>
+                  <Zap size={14} />
+                </div>
+                <div style={{ textAlign: 'left' }}>
+                  <div style={{ fontSize: 13, fontWeight: 650, color: 'var(--login-text-primary)' }}>
+                    Instant Local-First Access
+                  </div>
+                  <div style={{ fontSize: 11, color: 'var(--login-text-secondary)' }}>
+                    Prasad Sangale • Sovereign Founder Profile
+                  </div>
+                </div>
+              </div>
+              <ArrowRight size={14} style={{ color: 'var(--login-accent)', opacity: 0.85, flexShrink: 0 }} />
+            </button>
+
+            {/* Divider */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, margin: '12px 0 16px 0', opacity: 0.7 }}>
+              <div style={{ flex: 1, height: 1, background: 'var(--login-border)' }} />
+              <span style={{ fontSize: 11, color: 'var(--login-text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                or authenticate via credentials
+              </span>
+              <div style={{ flex: 1, height: 1, background: 'var(--login-border)' }} />
             </div>
 
             {/* Notification Banners */}
@@ -365,7 +454,7 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
                         type="button"
                         onClick={() => {
                           if (!hasSupabase) {
-                            setSuccessMessage('Local-First Mode: No password required. Click Sign in to enter instantly!');
+                            setSuccessMessage('Local-First Mode: No password required. Click Sign In to enter instantly!');
                             setErrorMessage('');
                           } else {
                             setMode('forgot');
@@ -404,6 +493,13 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
                 </div>
               )}
 
+              {/* Magic Link helper text */}
+              {mode === 'magic' && (
+                <p style={{ fontSize: 12, color: 'var(--login-text-secondary)', margin: '2px 0 6px 0', lineHeight: 1.4 }}>
+                  We will send a one-time verification link directly to your inbox for passwordless entry.
+                </p>
+              )}
+
               {/* Primary Submit Button */}
               <div className="reveal-init reveal-5" style={{ marginTop: 4 }}>
                 <button
@@ -414,7 +510,7 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
                   {isLoading ? (
                     <>
                       <Loader2 size={16} style={{ animation: 'ring-spin 1s linear infinite' }} />
-                      <span>{mode === 'signin' ? 'Signing in…' : mode === 'signup' ? 'Creating…' : 'Sending…'}</span>
+                      <span>{mode === 'signin' ? 'Signing in…' : mode === 'signup' ? 'Creating workspace…' : mode === 'magic' ? 'Sending link…' : 'Sending reset email…'}</span>
                     </>
                   ) : (
                     <>
@@ -429,25 +525,6 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
                   )}
                 </button>
               </div>
-
-              {/* Local-First Guest Entry Divider */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, margin: '8px 0', opacity: 0.7 }}>
-                <div style={{ flex: 1, height: 1, background: 'var(--login-border)' }} />
-                <span style={{ fontSize: 11, color: 'var(--login-text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>or</span>
-                <div style={{ flex: 1, height: 1, background: 'var(--login-border)' }} />
-              </div>
-
-              {/* One-Click Offline Local-First Entry */}
-              <button
-                type="button"
-                onClick={handleGuestEntry}
-                disabled={isLoading}
-                className="btn-guest"
-                title="Enter directly into local IndexedDB without cloud dependencies"
-              >
-                <ShieldCheck size={14} color="#10B981" />
-                <span>Continue Offline (Local-First Mode)</span>
-              </button>
 
             </form>
 
@@ -464,32 +541,37 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
                     Create workspace
                   </button>
                 </>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => { setMode('signin'); setErrorMessage(''); setSuccessMessage(''); }}
-                  className="auth-link-btn"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}
-                >
-                  <ArrowLeft size={12} />
-                  <span>Back to Sign In</span>
-                </button>
-              )}
+              ) : mode !== 'forgot' ? (
+                <>
+                  <span>Already have a workspace?</span>
+                  <button
+                    type="button"
+                    onClick={() => { setMode('signin'); setErrorMessage(''); setSuccessMessage(''); }}
+                    className="auth-link-btn"
+                  >
+                    Sign In
+                  </button>
+                </>
+              ) : null}
             </div>
 
-            {/* Magic Link toggle for Supabase when in signin mode */}
-            {mode === 'signin' && hasSupabase && (
-              <div style={{ textAlign: 'center', marginTop: 10 }}>
-                <button
-                  type="button"
-                  onClick={() => { setMode('magic'); setErrorMessage(''); setSuccessMessage(''); }}
-                  className="auth-link-btn"
-                  style={{ fontSize: 11.5, color: 'var(--login-text-tertiary)' }}
-                >
-                  Sign in with Magic Link instead
-                </button>
+            {/* Micro Telemetry Footer */}
+            <div className="auth-telemetry-strip">
+              <div className="auth-telemetry-item">
+                <Zap size={11} color="var(--login-accent)" />
+                <span>Zero Cloud Lock-in</span>
               </div>
-            )}
+              <span>•</span>
+              <div className="auth-telemetry-item">
+                <ShieldCheck size={11} color="#10B981" />
+                <span>Encrypted IndexedDB</span>
+              </div>
+              <span>•</span>
+              <div className="auth-telemetry-item">
+                <Compass size={11} color="#3B82F6" />
+                <span>31 Decision Tools</span>
+              </div>
+            </div>
 
           </div>
         </div>
