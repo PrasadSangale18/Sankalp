@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { 
   DndContext, 
   DragOverlay, 
@@ -17,6 +17,8 @@ import { MetricCard } from './common/MetricCard';
 import { selectDashboardTasks } from '../utils/selectors';
 import type { Item } from '../types';
 import { 
+  Globe, 
+  Briefcase, 
   CheckSquare, 
   Flame, 
   TrendingUp, 
@@ -48,7 +50,6 @@ import {
   HeartHandshake
 } from 'lucide-react';
 import { HUB_TOOL_COUNT, PRODUCTIVITY_METHODS, type UtilityId } from './productivity/productivityMethodsData';
-import { DimensionFilter } from './DimensionFilter';
 import { Button } from './ui';
 
 const FlowCockpitModal = React.lazy(() => import('./focus/FlowCockpitModal').then(m => ({ default: m.FlowCockpitModal })));
@@ -100,6 +101,19 @@ export const Dashboard: React.FC<DashboardProps> = ({
   const [playbookSearch, setPlaybookSearch] = useState<string>('');
   const [dashboardTab, setDashboardTab] = useState<'matrix' | 'life-overview'>('matrix');
   const [showDoNothingModal, setShowDoNothingModal] = useState<boolean>(false);
+  const [showFiveMinModal, setShowFiveMinModal] = useState<boolean>(false);
+  const [fiveMinSecs, setFiveMinSecs] = useState<number>(300);
+  const [isFiveMinRunning, setIsFiveMinRunning] = useState<boolean>(false);
+  useEffect(() => {
+    let interval: any = null;
+    if (showFiveMinModal && isFiveMinRunning && fiveMinSecs > 0) {
+      interval = setInterval(() => {
+        setFiveMinSecs(prev => Math.max(0, prev - 1));
+      }, 1000);
+    }
+    return () => clearInterval(interval);
+  }, [showFiveMinModal, isFiveMinRunning, fiveMinSecs]);
+
   const [showSectionDirectory, setShowSectionDirectory] = useState(false);
 
   const renderMethodIcon = (iconName: string) => {
@@ -292,240 +306,142 @@ export const Dashboard: React.FC<DashboardProps> = ({
       onDragOver={handleDragOver}
       onDragEnd={handleDragEnd}
     >
-      <div className="w-full py-1 flex flex-col gap-5">
-        {/* Executive Hero Greeting — Sankalp Life OS */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-1 pb-1">
-          <div className="max-w-3xl">
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-slate-900 dark:text-white font-sans">
-              Hello, {user?.name || 'Prasad Sangale'}.
+      <div className="w-full py-1 flex flex-col gap-4">
+        {/* Executive Header & Quick Controls */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 pb-0.5">
+          <div className="flex items-center gap-3 flex-wrap">
+            <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white">
+              {(() => {
+                const hour = new Date().getHours();
+                const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+                return `${greeting}, ${user?.name ? user.name.split(' ')[0] : 'Prasad'}`;
+              })()}
             </h1>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed font-medium">
-              Sankalp Life OS is online. Continuously calibrating 5 Life Pillars (Physical, Mental, Relational, Spiritual, Financial) with automated cognitive load balancing, Eisenhower matrix execution, and circadian flow telemetry.
-            </p>
+            <div className="flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 text-[11px] font-mono font-bold">
+              <Award size={12} className="text-emerald-500 shrink-0" />
+              <span>Level {lifeProgression.lifeLevel} · {lifeProgression.levelTitle}</span>
+              <span className="opacity-40">|</span>
+              <span>{lifeProgression.totalXP.toLocaleString()} XP</span>
+            </div>
           </div>
 
-          {/* Primary Action Button (Matching Prahari's "Generate AI Toolbox Talk") */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0 w-full md:w-auto">
-            {morningFrog ? (
+          {/* Quick Header Actions: View Switcher (Matrix vs Life Cockpit) + Add Task */}
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center p-0.5 rounded-xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08]">
               <button
                 type="button"
-                onClick={() => {
-                  setFlowTask(morningFrog);
-                  setShowFlowCockpit(true);
-                }}
-                className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-[#2E7D5B] to-[#1E563E] hover:from-[#246348] hover:to-[#174431] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2.5 shadow-[0_4px_20px_rgba(46,125,91,0.25)] hover:shadow-[0_6px_24px_rgba(46,125,91,0.35)] hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer border border-[#4CAF50]/30"
-                title="Launch Flow Cockpit Deep Work Session"
+                onClick={() => setDashboardTab('matrix')}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  dashboardTab === 'matrix'
+                    ? 'bg-white dark:bg-white/[0.1] text-emerald-600 dark:text-emerald-400 shadow-2xs'
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }`}
               >
-                <Zap size={15} className="fill-current text-emerald-200" />
-                <span>Launch Flow Session</span>
+                <CheckSquare size={13} />
+                <span>Matrix</span>
               </button>
-            ) : (
               <button
                 type="button"
-                onClick={() => {
-                  const urgentTask = qTasks.find(t => t.quadrant === 'do' && t.status !== 'done' && !t.completedAt);
-                  if (urgentTask) setFlowTask(urgentTask);
-                  setShowFlowCockpit(true);
-                }}
-                className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-[#2E7D5B] to-[#1E563E] hover:from-[#246348] hover:to-[#174431] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2.5 shadow-[0_4px_20px_rgba(46,125,91,0.25)] hover:shadow-[0_6px_24px_rgba(46,125,91,0.35)] hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer border border-[#4CAF50]/30"
-                title="Start Focused Work Sprint"
+                onClick={() => setDashboardTab('life-overview')}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  dashboardTab === 'life-overview'
+                    ? 'bg-white dark:bg-white/[0.1] text-emerald-600 dark:text-emerald-400 shadow-2xs'
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }`}
               >
-                <Zap size={15} className="fill-current text-emerald-200" />
-                <span>Start Focus Session</span>
+                <Sparkles size={13} />
+                <span>Life Cockpit</span>
               </button>
-            )}
+            </div>
 
             <button
               type="button"
               onClick={() => onAddTaskClick('do')}
-              className="w-full sm:w-auto px-4 py-3 rounded-2xl bg-white dark:bg-[#161B22] hover:bg-slate-50 dark:hover:bg-[#20262e] text-slate-800 dark:text-slate-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 border border-slate-200/80 dark:border-white/[0.08] shadow-xs hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer"
+              className="px-3.5 py-1.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-xs flex items-center gap-1.5 shadow-sm shadow-[#2E7D5B]/25 hover:scale-105 active:scale-95 transition-all cursor-pointer"
               title="Add task directly to Q1 Do First"
             >
-              <Plus size={15} strokeWidth={2.5} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+              <Plus size={14} strokeWidth={2.5} />
               <span>Add Task</span>
             </button>
 
             <button
               type="button"
               onClick={() => setShowSectionDirectory(true)}
-              className="w-full sm:w-auto px-4 py-3 rounded-2xl bg-[#2E7D5B]/10 hover:bg-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] font-bold text-xs sm:text-sm flex items-center justify-center gap-2 border border-[#2E7D5B]/30 shadow-xs hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer"
-              title="Section Intelligence: Know every section, capability, and purpose before entering"
+              className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] text-slate-700 dark:text-slate-300 font-bold text-xs flex items-center gap-1.5 border border-slate-200/80 dark:border-white/[0.08] hover:scale-105 active:scale-95 transition-all cursor-pointer"
+              title="Section Directory: Master map of all tools & capabilities"
             >
-              <Compass size={15} strokeWidth={2.5} className="text-[#2E7D5B] dark:text-[#72C68B]" />
-              <span>Section Intelligence</span>
+              <Compass size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+              <span className="hidden sm:inline">Directory</span>
             </button>
           </div>
         </div>
 
-        {/* 🎯 THE MAIN THING (First Principles of Action: Single Focal Point Right Now) */}
-        <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-emerald-500/15 via-teal-500/10 to-[#181F19]/60 border border-emerald-500/30 dark:border-emerald-500/40 shadow-xl relative overflow-hidden">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="space-y-1.5 flex-1 min-w-0">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-mono text-[10px] font-black uppercase tracking-wider flex items-center gap-1 shadow-xs">
-                  <Zap size={11} className="fill-current" />
-                  The Main Thing • Right Now
-                </span>
-                {theMainThing && (
-                  <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold border border-emerald-500/20 capitalize">
-                    {theMainThing.pillar} • {theMainThing.quadrant === 'do' ? 'Q1 Urgent' : 'Q2 Strategic'}
+        {/* 🎯 Single High-Leverage MIT Priority Card (Only shown if priority task exists, sleek & uncluttered) */}
+        {theMainThing && (
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-emerald-500/5 to-transparent border border-emerald-500/25 dark:border-emerald-500/30 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-xs">
+            <div className="flex items-center gap-3 min-w-0 flex-1">
+              <div className="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-500/20">
+                <Zap size={16} className="fill-current" />
+              </div>
+              <div className="min-w-0 space-y-0.5">
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    Priority Focus
                   </span>
-                )}
-              </div>
-
-              <h2 className="text-lg sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight truncate">
-                {theMainThing ? theMainThing.title : "All Critical Priorities Cleared! Zero Fires Pending."}
-              </h2>
-
-              <p className="text-xs text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
-                {theMainThing
-                  ? "Brain energy economics: Do not multitask. Execute this single objective to build unstoppable execution momentum."
-                  : "Queue is clear. Dedicate this block to high-leverage Q2 strategic projects or restorative recovery."}
-              </p>
-            </div>
-
-            {/* Instant Execution Triggers */}
-            {theMainThing && (
-              <div className="flex items-center gap-2 shrink-0 flex-wrap sm:flex-nowrap">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setResistanceTask(theMainThing);
-                    setShowResistanceBuster(true);
-                  }}
-                  className="px-3 py-2 rounded-xl bg-white dark:bg-[#202A21] hover:bg-slate-100 dark:hover:bg-[#283529] text-emerald-700 dark:text-emerald-300 font-bold text-xs border border-emerald-500/30 flex items-center gap-1.5 shadow-2xs hover:scale-105 active:scale-95 transition-all cursor-pointer"
-                  title="Lower caloric resistance: Deconstruct into a 2-minute starter"
-                >
-                  <Zap size={13} className="text-emerald-500" />
-                  <span>Micro-Start (2m)</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setFlowTask(theMainThing);
-                    setShowFlowCockpit(true);
-                  }}
-                  className="px-3.5 py-2 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] text-white font-bold text-xs flex items-center gap-1.5 shadow-md shadow-[#2E7D5B]/30 hover:scale-105 active:scale-95 transition-all cursor-pointer"
-                  title="Launch focused flow timer"
-                >
-                  <Play size={13} className="fill-current" />
-                  <span>Deep Flow</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setShowDoNothingModal(true)}
-                  className="px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 font-bold text-xs border border-amber-500/30 flex items-center gap-1.5 transition-all cursor-pointer"
-                  title="Raymond Chandler method: Work or sit in complete boredom"
-                >
-                  <Clock size={13} />
-                  <span>Do Nothing</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={async () => {
-                    await toggleTaskStatus(theMainThing.id);
-                  }}
-                  className="p-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 hover:scale-105 transition-all cursor-pointer"
-                  title="Mark Complete (+100 XP)"
-                >
-                  <CheckCircle2 size={16} />
-                </button>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* 🌟 LIFE OS TRIFECTA QUICK-SWITCH (Whiteboard: 2nd Brain • Fitness • Business) */}
-        {onSelectPillar && (
-          <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] overflow-x-auto">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 px-2 shrink-0">
-              Life Focus:
-            </span>
-            {[
-              { id: 'all', label: '🌐 All Life Pillars', count: items.filter(i => !i.deletedAt && !i.isArchived).length },
-              { id: 'mental', label: '🧠 Second Brain & Mind', count: lifeProgression.notesCount },
-              { id: 'physical', label: '⚡ Fitness & Body', count: lifeProgression.habitsCount },
-              { id: 'financial', label: '💼 Business & Wealth', count: lifeProgression.financial.total }
-            ].map(p => (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => onSelectPillar(p.id as any)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 ${
-                  activePillar === p.id
-                    ? 'bg-[#2E7D5B] text-white shadow-xs'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/[0.06]'
-                }`}
-              >
-                <span>{p.label}</span>
-                <span className="text-[10px] font-mono opacity-80 px-1 py-0.2 rounded-full bg-black/10 dark:bg-white/10">
-                  {p.count}
-                </span>
-              </button>
-            ))}
-          </div>
-        )}
-
-        {/* Game-like Life Progression Banner (100% Real Underlying Store Data) */}
-        <div className="relative overflow-hidden p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent border border-emerald-500/20 dark:border-emerald-500/30 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
-          <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#2E7D5B] to-[#1E563E] text-white flex items-center justify-center shrink-0 shadow-md shadow-[#2E7D5B]/30 border border-emerald-400/30">
-              <Award size={24} />
-            </div>
-            <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                  Level {lifeProgression.lifeLevel} · {lifeProgression.levelTitle}
-                </span>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
-                  {lifeProgression.totalXP.toLocaleString()} Life XP
-                </span>
-              </div>
-              <div className="flex items-center gap-3 mt-1.5">
-                <div className="w-36 sm:w-48 h-2 rounded-full bg-slate-200 dark:bg-white/[0.1] overflow-hidden">
-                  <div 
-                    className="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-500" 
-                    style={{ width: `${lifeProgression.xpProgress}%` }}
-                  />
+                  <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-full bg-slate-200/80 dark:bg-white/10 text-slate-600 dark:text-slate-300 capitalize">
+                    {theMainThing.pillar || 'General'} · {theMainThing.quadrant === 'do' ? 'Q1 Urgent' : 'Q2 Strategic'}
+                  </span>
                 </div>
-                <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
-                  {lifeProgression.xpProgress}% to Lv {lifeProgression.lifeLevel + 1}
-                </span>
+                <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
+                  {theMainThing.title}
+                </h2>
               </div>
             </div>
-          </div>
 
-          <div className="flex items-center gap-2 flex-wrap text-xs font-medium text-slate-600 dark:text-slate-300">
-            <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 dark:bg-[#181F19]/80 border border-slate-200/80 dark:border-white/[0.08] shadow-2xs">
-              <Flame size={14} className="text-amber-500" />
-              <span>{lifeProgression.maxHabitStreak}d Streak</span>
-            </span>
-            <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 dark:bg-[#181F19]/80 border border-slate-200/80 dark:border-white/[0.08] shadow-2xs">
-              <CheckCircle2 size={14} className="text-emerald-500" />
-              <span>{lifeProgression.totalCompleted} Done</span>
-            </span>
-            <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 dark:bg-[#181F19]/80 border border-slate-200/80 dark:border-white/[0.08] shadow-2xs">
-              <Brain size={14} className="text-sky-500" />
-              <span>{lifeProgression.notesCount} Notes</span>
-            </span>
-          </div>
-        </div>
+            <div className="flex items-center gap-2 shrink-0 flex-wrap sm:flex-nowrap">
+              <button
+                type="button"
+                onClick={() => {
+                  setFlowTask(theMainThing);
+                  setShowFlowCockpit(true);
+                }}
+                className="px-3 py-1.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-xs flex items-center gap-1.5 shadow-2xs hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                title="Launch focused flow timer"
+              >
+                <Play size={11} className="fill-current" />
+                <span>Deep Flow</span>
+              </button>
 
-        {/* 5 Life Dimensions Filter Pills (Clean row below Greeting Banner) */}
-        {onSelectPillar && (
-          <div className="py-0.5">
-            <DimensionFilter 
-              activeDimension={activePillar} 
-              onSelectDimension={onSelectPillar} 
-            />
+              <button
+                type="button"
+                onClick={() => {
+                  setResistanceTask(theMainThing);
+                  setShowResistanceBuster(true);
+                }}
+                className="px-3 py-1.5 rounded-xl bg-white dark:bg-[#202A21] hover:bg-slate-100 dark:hover:bg-[#283529] text-emerald-700 dark:text-emerald-300 font-bold text-xs border border-emerald-500/30 flex items-center gap-1.5 shadow-2xs hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                title="Lower caloric resistance: Deconstruct into a 2-minute starter"
+              >
+                <Zap size={11} className="text-emerald-500" />
+                <span>Micro-Start (2m)</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={async () => {
+                  await toggleTaskStatus(theMainThing.id);
+                }}
+                className="p-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 hover:scale-105 transition-all cursor-pointer"
+                title="Mark Complete (+100 XP)"
+              >
+                <CheckCircle2 size={16} />
+              </button>
+            </div>
           </div>
         )}
 
         {/* Productivity Telemetry Strip (Wide Executive Glass Cards) */}
-        <div className="grid gap-3.5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           <MetricCard 
             title="Active Queue" 
             value={stats.totalActive} 
@@ -578,91 +494,44 @@ export const Dashboard: React.FC<DashboardProps> = ({
             onClick={handleCyclePillar}
           />
         </div>
- 
-        {/* Highest-Leverage Priority Task (Brian Tracy's MIT) - Architectural Spotlight Alcove */}
-        {morningFrog && (
-          <div className="relative overflow-hidden arch-alcove p-5 sm:p-6 rounded-[28px] sm:rounded-[34px] bg-white dark:bg-[#181F19] border border-[#2E7D5B]/30 dark:border-[#303B30] shadow-[0_4px_20px_rgba(46,125,91,0.06)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.35)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
-            {/* Top Specular Micro-Highlight Line */}
-            <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#2E7D5B]/30 dark:via-[#72C68B]/20 to-transparent pointer-events-none" />
 
-            <div className="relative z-10 flex items-center gap-3.5 min-w-0">
-              <div className="relative w-11 h-11 rounded-full bg-[#EAF2E8] dark:bg-[#243528] text-[#2E7D5B] dark:text-[#4CAF50] border border-[#A3B89B]/50 dark:border-[#39845A]/40 flex items-center justify-center shrink-0 shadow-xs">
-                <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4CAF50] opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#2E7D5B]"></span>
-                </span>
-                <Target size={18} strokeWidth={2.2} />
-              </div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#2E7D5B] dark:text-[#4CAF50] font-mono">
-                    Priority Spotlight (MIT)
-                  </span>
-                  <span className="text-[11px] text-[#667166] dark:text-slate-500 hidden md:inline font-mono">
-                    • Complete hardest task first
-                  </span>
-                </div>
-                <h3 className="text-base sm:text-lg font-bold text-[#202820] dark:text-white truncate mt-0.5 tracking-tight font-sans">
-                  {morningFrog.title}
-                </h3>
-              </div>
+        {/* Life Pillars Filter & Framework Tools Row */}
+        <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1 pb-1">
+          {onSelectPillar && (
+            <div className="flex items-center gap-1 p-0.5 rounded-xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] overflow-x-auto scrollbar-none">
+              {[
+                { id: 'all', label: 'All', icon: Globe, count: items.filter(i => !i.deletedAt && !i.isArchived).length },
+                { id: 'mental', label: 'Mind', icon: Brain, count: lifeProgression.notesCount },
+                { id: 'physical', label: 'Body', icon: Flame, count: lifeProgression.habitsCount },
+                { id: 'financial', label: 'Wealth', icon: Briefcase, count: lifeProgression.financial.total },
+                { id: 'relational', label: 'People', icon: HeartHandshake, count: lifeProgression.relational.total },
+                { id: 'spiritual', label: 'Spirit', icon: Sparkles, count: lifeProgression.spiritual.total }
+              ].map(p => {
+                const PIcon = p.icon;
+                const isActive = activePillar === p.id;
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => onSelectPillar(p.id as any)}
+                    className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 ${
+                      isActive
+                        ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs font-bold'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/[0.06]'
+                    }`}
+                  >
+                    <PIcon size={12} className={isActive ? 'text-white' : 'text-slate-400'} />
+                    <span>{p.label}</span>
+                    <span className={`text-[9.5px] font-mono px-1 rounded-full ${
+                      isActive ? 'bg-white/20 text-white' : 'bg-slate-200 dark:bg-white/10 text-slate-500'
+                    }`}>
+                      {p.count}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
-            <div className="relative z-10 flex items-center gap-2.5 shrink-0 self-end sm:self-center">
-              <Button
-                type="button"
-                variant="nature"
-                size="pill"
-                onClick={() => {
-                  setFlowTask(morningFrog);
-                  setShowFlowCockpit(true);
-                }}
-                className="font-bold flex items-center gap-2 cursor-pointer shadow-sm shadow-[#2E7D5B]/25"
-              >
-                <Play size={11} className="fill-current" />
-                <span>Launch Flow Session</span>
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
-                size="icon-sm"
-                onClick={() => toggleTaskStatus(morningFrog.id)}
-                className="rounded-full hover:bg-[#EAF2E8] hover:text-[#2E7D5B] text-[#667166] border-[#E1E8DF] dark:border-white/[0.1] hover:border-[#2E7D5B]/50 transition-all flex items-center justify-center cursor-pointer shadow-2xs"
-                title="Mark Done"
-              >
-                <CheckCircle2 size={16} />
-              </Button>
-            </div>
-          </div>
-        )}
-
-        {/* View Switcher: Action Matrix vs Life Dimensions Cockpit */}
-        <div className="flex flex-wrap items-center justify-between gap-3 px-1 pt-2 border-t border-slate-200/80 dark:border-white/[0.08]">
-          <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-white dark:bg-[#181F19] border border-slate-200/80 dark:border-white/[0.08] shadow-2xs">
-            <button
-              type="button"
-              onClick={() => setDashboardTab('matrix')}
-              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                dashboardTab === 'matrix'
-                  ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-              }`}
-            >
-              <CheckSquare size={13} />
-              <span>Eisenhower Action Matrix</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setDashboardTab('life-overview')}
-              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                dashboardTab === 'life-overview'
-                  ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-              }`}
-            >
-              <Sparkles size={13} />
-              <span>Life Dimensions Cockpit</span>
-            </button>
-          </div>
+          )}
 
           <div className="flex items-center gap-2">
             <Button
@@ -685,6 +554,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 onClick={() => onNavigateToUtils()}
                 className="text-xs font-bold flex items-center gap-1.5 shadow-2xs"
                 title={`Open full ${HUB_TOOL_COUNT}-tool offline Productivity Hub`}
+              >
+                <Sparkles size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+                <span>Hub ({HUB_TOOL_COUNT} tools)</span>
               >
                 <Sparkles size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
                 <span>Hub ({HUB_TOOL_COUNT} tools)</span>
@@ -1182,6 +1054,78 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 className="px-4 py-1.5 rounded-xl bg-slate-200 dark:bg-[#2a2b2a] hover:bg-slate-300 dark:hover:bg-[#3a3b3a] text-slate-700 dark:text-slate-200 font-semibold cursor-pointer transition-colors"
               >
                 Close Playbook
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 5-MINUTE RULE SPRINT MODAL (Elevated Path #3) */}
+      {showFiveMinModal && (
+        <div 
+          onClick={() => setShowFiveMinModal(false)}
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-150"
+        >
+          <div 
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md rounded-3xl bg-white dark:bg-[#181F19] border border-sky-500/30 shadow-2xl p-6 text-center space-y-4 animate-in zoom-in-95 duration-150"
+          >
+            <div className="w-12 h-12 rounded-2xl bg-sky-500/10 text-sky-600 dark:text-sky-400 mx-auto flex items-center justify-center">
+              <Timer size={24} />
+            </div>
+            <div>
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">The 5-Minute Rule Sprint</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                Elevated Path Principle: Starting is the hardest part. Commit to 300 seconds; you can stop if you want.
+              </p>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-sky-500/[0.05] border border-sky-500/20 space-y-2">
+              <div className="text-3xl font-mono font-black text-sky-600 dark:text-sky-400 tabular-nums">
+                {Math.floor(fiveMinSecs / 60).toString().padStart(2, '0')}:{(fiveMinSecs % 60).toString().padStart(2, '0')}
+              </div>
+              <div className="text-xs text-slate-700 dark:text-slate-300 font-semibold truncate">
+                Active: "{theMainThing?.title || 'The Main Thing'}"
+              </div>
+              <p className="text-[11px] text-slate-500 italic">
+                95% of the time, once you start, momentum carries you forward.
+              </p>
+            </div>
+
+            <div className="flex items-center justify-center gap-2">
+              <button
+                type="button"
+                onClick={() => setIsFiveMinRunning(!isFiveMinRunning)}
+                className="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs transition-all cursor-pointer"
+              >
+                {isFiveMinRunning ? 'Pause' : 'Resume'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setFiveMinSecs(300)}
+                className="px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300 font-bold text-xs cursor-pointer"
+              >
+                Reset
+              </button>
+              <button
+                type="button"
+                onClick={() => setFiveMinSecs(prev => prev + 300)}
+                className="px-3 py-2 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 font-bold text-xs cursor-pointer"
+              >
+                +5m
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setShowFiveMinModal(false);
+                  if (theMainThing) {
+                    setFlowTask(theMainThing);
+                    setShowFlowCockpit(true);
+                  }
+                }}
+                className="px-4 py-2 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] text-white font-bold text-xs transition-all cursor-pointer"
+              >
+                Full Flow
               </button>
             </div>
           </div>

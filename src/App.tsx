@@ -124,25 +124,25 @@ const SECTION_TO_PATH: Record<string, string> = {
 };
 
 const SECTION_TITLES: Record<string, string> = {
-  tasks: 'Autonomous Life OS',
-  dashboard: 'Autonomous Life OS',
-  today: 'Autonomous Life OS',
+  tasks: 'Dashboard',
+  dashboard: 'Dashboard',
+  today: 'Dashboard',
   calendar: 'Calendar & Schedule',
-  focus: 'Flow Cockpit',
+  focus: 'Focus Timer',
   habits: 'Habits & Routines',
   notes: 'Notes & Knowledge',
-  projects: 'Autonomous Life OS',
-  goals: 'Autonomous Life OS',
+  projects: 'Projects',
+  goals: 'Goals',
   organizer: 'Smart Organizer',
   mindmap: 'Mind Map',
   journal: 'Daily Journal',
   import: 'CSV Bulk Import',
   review: 'Weekly Operating Review',
-  settings: 'Settings & Storage',
+  settings: 'Settings',
   trash: 'Trash & Archive',
   utils: 'Productivity Hub',
-  architecture: 'System Architecture & Problem Manifesto',
-  analytics: 'Life Scoreboard & Game of Life'
+  architecture: 'System Architecture',
+  analytics: 'Productivity Analytics'
 };
 
 const getInitialSection = (): string => {
@@ -227,9 +227,9 @@ export default function App() {
 
   useEffect(() => {
     if (activeSection === 'tasks' || activeSection === 'dashboard') {
-      document.title = 'Sankalp | Autonomous Life OS';
+      document.title = 'Dashboard | Sankalp';
     } else {
-      const pageTitle = SECTION_TITLES[activeSection] || 'Autonomous Life OS';
+      const pageTitle = SECTION_TITLES[activeSection] || 'Dashboard';
       document.title = `${pageTitle} | Sankalp`;
     }
   }, [activeSection]);

@@ -1,5 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { 
+  Grid3X3, 
+  ListTodo, 
+  FolderKanban, 
+  Inbox, 
   Sun, 
   Moon, 
   Search, 
@@ -44,10 +48,10 @@ interface TopBarProps {
 }
 
 export const TopBar: React.FC<TopBarProps> = ({
-  currentView: _currentView,
-  onViewChange: _onViewChange,
-  showViewSwitcher: _showViewSwitcher = true,
-  inboxCount: _inboxCount = 0,
+  currentView,
+  onViewChange,
+  showViewSwitcher = true,
+  inboxCount = 0,
   isDarkMode,
   onToggleDarkMode,
   activePillar: _activePillar,
@@ -141,6 +145,41 @@ export const TopBar: React.FC<TopBarProps> = ({
             {pageTitle}
           </h1>
         </div>
+
+        {showViewSwitcher && onViewChange && (
+          <div className="hidden sm:flex items-center gap-1 p-0.5 rounded-xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] ml-2">
+            {[
+              { id: 'matrix', label: 'Matrix', icon: Grid3X3 },
+              { id: 'list', label: 'List', icon: ListTodo },
+              { id: 'projects', label: 'Projects', icon: FolderKanban },
+              { id: 'inbox', label: 'Inbox', icon: Inbox, count: inboxCount }
+            ].map(v => {
+              const VIcon = v.icon;
+              const isActive = currentView === v.id;
+              return (
+                <button
+                  key={v.id}
+                  type="button"
+                  onClick={() => onViewChange(v.id as any)}
+                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                    isActive
+                      ? 'bg-white dark:bg-white/[0.1] text-emerald-600 dark:text-emerald-400 shadow-2xs font-bold'
+                      : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                  }`}
+                  title={`Switch to ${v.label} view`}
+                >
+                  <VIcon size={12} className={isActive ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'} />
+                  <span>{v.label}</span>
+                  {v.count !== undefined && v.count > 0 && (
+                    <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold">
+                      {v.count}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* Center: Command Search Bar (Linear / Raycast Standard - Eliminates centered kid logo) */}

@@ -98,16 +98,26 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   const navGroups: NavGroup[] = [
     {
-      category: '',
+      category: 'EXECUTION & FOCUS',
       items: [
         { id: 'tasks', name: 'Dashboard', icon: CheckSquare },
-        { id: 'organizer', name: 'Smart Organizer', icon: Cpu },
-        { id: 'mindmap', name: 'Mind Map', icon: Compass },
-        { id: 'utils', name: 'Productivity Hub', icon: Wrench },
-        { id: 'notes', name: 'Notes & Knowledge', icon: BookOpen },
         { id: 'focus', name: 'Focus Timer', icon: Clock },
-        { id: 'analytics', name: 'Productivity Analytics', icon: Trophy },
-        { id: 'habits', name: 'Habits & Routines', icon: Flame },
+        { id: 'habits', name: 'Habits & Routines', icon: Flame }
+      ]
+    },
+    {
+      category: 'SECOND BRAIN & KNOWLEDGE',
+      items: [
+        { id: 'notes', name: 'Notes & Knowledge', icon: BookOpen },
+        { id: 'mindmap', name: 'Mind Map', icon: Compass },
+        { id: 'organizer', name: 'Smart Organizer', icon: Cpu }
+      ]
+    },
+    {
+      category: 'SYSTEM & TOOLBOX',
+      items: [
+        { id: 'utils', name: 'Productivity Hub', icon: Wrench },
+        { id: 'analytics', name: 'Life Scoreboard', icon: Trophy },
         { id: 'architecture', name: 'System Architecture', icon: Layers }
       ]
     }
