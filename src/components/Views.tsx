@@ -112,7 +112,7 @@ export const ListView = ({ onEditTask }: { onEditTask: (item: Item) => void }) =
                 gap: 12, 
                 padding: "10px 14px", 
                 borderRadius: 9, 
-                background: isDone ? "rgba(12, 14, 22, 0.45)" : "rgba(16, 19, 28, 0.75)" 
+                background: isDone ? "var(--bg-surface-elevated)" : "var(--bg-surface)" 
               }}
             >
               {/* Checkbox */}
@@ -123,7 +123,7 @@ export const ListView = ({ onEditTask }: { onEditTask: (item: Item) => void }) =
                   width: 18, 
                   height: 18, 
                   borderRadius: 5, 
-                  border: `1.5px solid ${isDone ? pillarColor : "rgba(255,255,255,0.2)"}`, 
+                  border: `1.5px solid ${isDone ? pillarColor : "var(--border-strong)"}`, 
                   background: isDone ? pillarColor : "transparent", 
                   flexShrink: 0, 
                   cursor: "pointer", 
@@ -272,7 +272,7 @@ export const InboxView = ({ onEditTask }: { onEditTask: (item: Item) => void }) 
               flexDirection: "column", 
               gap: 10, 
               padding: "14px 16px", 
-              background: "rgba(16, 19, 28, 0.75)" 
+              background: "var(--bg-surface)" 
             }}
           >
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}>
@@ -412,7 +412,7 @@ export const TrashView = () => {
               alignItems: "center", 
               gap: 12, 
               padding: "12px 16px", 
-              background: "rgba(16, 19, 28, 0.75)" 
+              background: "var(--bg-surface)" 
             }}
           >
             <div style={{ flex: 1, minWidth: 0 }}>
@@ -456,7 +456,7 @@ export const TrashView = () => {
               alignItems: "center", 
               gap: 12, 
               padding: "12px 16px", 
-              background: "rgba(16, 19, 28, 0.75)" 
+              background: "var(--bg-surface)" 
             }}
           >
             <div style={{ flex: 1, minWidth: 0 }}>

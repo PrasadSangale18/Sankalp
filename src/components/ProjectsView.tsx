@@ -306,14 +306,11 @@ export const ProjectsView = ({
         <div style={{ display: "flex", gap: 6, overflowX: "auto", paddingBottom: 2 }}>
           <button 
             onClick={() => setFilterPillar('all')}
-            className={`btn-ghost ${filterPillar === 'all' ? 'active' : ''}`}
-            style={{ 
-              fontSize: 12, 
-              padding: "4px 10px", 
-              borderRadius: 6, 
-              background: filterPillar === 'all' ? "rgba(255,255,255,0.1)" : "transparent",
-              color: filterPillar === 'all' ? "#fff" : "var(--text-secondary)"
-            }}
+            className={`px-2.5 py-1 rounded-md text-xs font-semibold cursor-pointer transition-colors ${
+              filterPillar === 'all'
+                ? 'bg-[#2E7D5B] text-white'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+            }`}
           >
             All Pillars
           </button>
@@ -349,15 +346,11 @@ export const ProjectsView = ({
             <button
               key={st}
               onClick={() => setFilterStatus(st)}
-              className="btn-ghost"
-              style={{
-                fontSize: 11.5,
-                textTransform: 'capitalize',
-                padding: "3px 8px",
-                borderRadius: 5,
-                background: filterStatus === st ? "rgba(255,255,255,0.08)" : "transparent",
-                color: filterStatus === st ? "var(--text-primary)" : "var(--text-tertiary)"
-              }}
+              className={`px-2.5 py-1 rounded-md text-xs font-semibold capitalize cursor-pointer transition-colors ${
+                filterStatus === st
+                  ? 'bg-slate-200 dark:bg-white/10 text-slate-900 dark:text-white font-bold'
+                  : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+              }`}
             >
               {st}
             </button>
@@ -397,7 +390,7 @@ export const ProjectsView = ({
                 gap: 12,
                 borderRadius: 10,
                 border: `1px solid ${pillarObj ? pillarObj.border : "var(--border-default)"}`,
-                background: "rgba(16, 19, 28, 0.75)"
+                background: "var(--bg-surface)"
               }}
             >
               {/* Project Card Header */}
