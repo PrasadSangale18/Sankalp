@@ -108,6 +108,7 @@ export const SettingsView = () => {
     a.href = url;
     a.download = `sankalp-backup-${new Date().toISOString().split('T')[0]}.json`;
     a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
     
     const now = Date.now();
     localStorage.setItem('sankalp_last_backup', now.toString());

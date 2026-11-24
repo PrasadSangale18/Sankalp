@@ -618,7 +618,7 @@ export const ProjectsView = ({
                           justifyContent: "space-between",
                           padding: "6px 10px",
                           borderRadius: 6,
-                          background: isDone ? "rgba(255,255,255,0.015)" : "rgba(255,255,255,0.03)",
+                          background: isDone ? "var(--bg-surface-elevated)" : "var(--bg-surface)",
                           border: "1px solid var(--border-subtle)",
                           gap: 10
                         }}
