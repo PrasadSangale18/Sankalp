@@ -557,9 +557,6 @@ export const Dashboard: React.FC<DashboardProps> = ({
               >
                 <Sparkles size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
                 <span>Hub ({HUB_TOOL_COUNT} tools)</span>
-              >
-                <Sparkles size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
-                <span>Hub ({HUB_TOOL_COUNT} tools)</span>
               </Button>
             )}
           </div>
