@@ -428,6 +428,30 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
               <button
                 type="button"
+                onClick={() => {
+                  setFiveMinSecs(300);
+                  setIsFiveMinRunning(true);
+                  setShowFiveMinModal(true);
+                }}
+                className="px-2.5 py-1.5 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 dark:text-sky-400 font-bold text-xs flex items-center gap-1.5 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                title="5-Minute Rule: Commit to 300 seconds; stop if you want"
+              >
+                <Timer size={11} />
+                <span>5m Sprint</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShowDoNothingModal(true)}
+                className="px-2.5 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 font-bold text-xs flex items-center gap-1.5 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                title="Raymond Chandler method: Work or sit in complete boredom"
+              >
+                <Clock size={11} />
+                <span>Do Nothing</span>
+              </button>
+
+              <button
+                type="button"
                 onClick={async () => {
                   await toggleTaskStatus(theMainThing.id);
                 }}
