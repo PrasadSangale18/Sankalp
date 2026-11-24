@@ -688,6 +688,29 @@ export const DeadlineBufferPlannerUtil: React.FC = () => {
                 <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
                   <button
                     type="button"
+                    onClick={() => handleBridgeToMatrix(item)}
+                    className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold transition-all cursor-pointer border flex items-center gap-1 ${
+                      bridgedIds[item.id]
+                        ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400'
+                        : 'bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border-emerald-500/20 hover:scale-105 active:scale-95'
+                    }`}
+                    title="Bridge scheduled task directly to Life OS Matrix"
+                  >
+                    {bridgedIds[item.id] ? (
+                      <>
+                        <Check size={11} className="stroke-[3]" />
+                        <span>In Matrix</span>
+                      </>
+                    ) : (
+                      <>
+                        <ArrowUpRight size={11} strokeWidth={2.5} />
+                        <span>+ Matrix</span>
+                      </>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
                     onClick={() => toggleTopThree(item.id)}
                     className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold transition-colors cursor-pointer border ${
                       item.isTopThree

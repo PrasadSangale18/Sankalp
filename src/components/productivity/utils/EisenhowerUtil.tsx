@@ -16,10 +16,13 @@ import {
   Sparkles,
   Inbox,
   ArrowRight,
+  ArrowUpRight,
   ShieldAlert,
   HelpCircle,
   X
 } from 'lucide-react';
+import { useStore } from '../../../store';
+import { useToast } from '../../common/toastContext';
 
 export type MatrixQuadrantId = 'q1' | 'q2' | 'q3' | 'q4';
 export type TaskDomain = 'work' | 'personal';
@@ -325,6 +328,41 @@ export const EisenhowerUtil: React.FC = () => {
   const [showBrainDump, setShowBrainDump] = useState(false);
   const [showEliminationGuide, setShowEliminationGuide] = useState(false);
   const [copiedNotification, setCopiedNotification] = useState(false);
+  const [bridgedIds, setBridgedIds] = useState<Record<string, boolean>>({});
+
+  const { addItem } = useStore();
+  const { addToast } = useToast();
+
+  const handleBridgeToMatrix = async (task: MatrixTask) => {
+    try {
+      const quadrantMap: Record<MatrixQuadrantId, 'do' | 'decide' | 'delegate' | 'delete'> = {
+        q1: 'do',
+        q2: 'decide',
+        q3: 'delegate',
+        q4: 'delete'
+      };
+      const assignedQuadrant = quadrantMap[task.quadrant];
+      const pillar = task.domain === 'personal' ? 'physical' : 'financial';
+      await addItem({
+        title: task.title,
+        type: 'task',
+        quadrant: assignedQuadrant,
+        pillar,
+        status: 'todo',
+        estMinutes: task.estMinutes || 30,
+        tags: ['eisenhower-util', task.quadrant, task.domain || 'work', ...(task.isParetoLever ? ['80-20-lever'] : [])],
+        body: `Eisenhower Utility Triage: ${QUADRANT_CONFIGS[task.quadrant].label} | Domain: ${task.domain || 'work'} | Estimated: ${task.estMinutes || 30}m`
+      });
+      setBridgedIds(prev => ({ ...prev, [task.id]: true }));
+      addToast(
+        'Bridged to Matrix',
+        `Added "${task.title}" to ${assignedQuadrant.toUpperCase()} (${QUADRANT_CONFIGS[task.quadrant].label})`,
+        'success'
+      );
+    } catch (err) {
+      console.error('Failed to bridge Eisenhower task:', err);
+    }
+  };
 
   // Form states
   const [inputTitle, setInputTitle] = useState('');
@@ -1049,18 +1087,34 @@ export const EisenhowerUtil: React.FC = () => {
                                 </span>
                               </div>
 
-                              <button
-                                type="button"
-                                onClick={() => togglePareto(t.id)}
-                                className={`px-1.5 py-0.5 rounded cursor-pointer transition-colors ${
-                                  t.isParetoLever
-                                    ? 'bg-cyan-500/20 text-cyan-300 font-bold'
-                                    : 'text-slate-600 hover:text-slate-400'
-                                }`}
-                                title="Pareto 80/20 lever toggle"
-                              >
-                                {t.isParetoLever ? '⭐ 80/20 Lever' : '+ 80/20'}
-                              </button>
+                              <div className="flex items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() => handleBridgeToMatrix(t)}
+                                  className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold transition-all cursor-pointer border flex items-center gap-1 ${
+                                    bridgedIds[t.id]
+                                      ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400'
+                                      : 'bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border-emerald-500/20 hover:scale-105 active:scale-95'
+                                  }`}
+                                  title="Bridge task to Life OS task matrix"
+                                >
+                                  {bridgedIds[t.id] ? <Check size={10} className="stroke-[3]" /> : <ArrowUpRight size={10} strokeWidth={2.5} />}
+                                  <span>{bridgedIds[t.id] ? 'Synced' : '+ Matrix'}</span>
+                                </button>
+
+                                <button
+                                  type="button"
+                                  onClick={() => togglePareto(t.id)}
+                                  className={`px-1.5 py-0.5 rounded cursor-pointer transition-colors ${
+                                    t.isParetoLever
+                                      ? 'bg-cyan-500/20 text-cyan-300 font-bold'
+                                      : 'text-slate-600 hover:text-slate-400'
+                                  }`}
+                                  title="Pareto 80/20 lever toggle"
+                                >
+                                  {t.isParetoLever ? '⭐ 80/20 Lever' : '+ 80/20'}
+                                </button>
+                              </div>
                             </div>
                           </div>
                         ))}
