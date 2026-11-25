@@ -308,8 +308,8 @@ export const ProjectsView = ({
             onClick={() => setFilterPillar('all')}
             className={`px-2.5 py-1 rounded-md text-xs font-semibold cursor-pointer transition-colors ${
               filterPillar === 'all'
-                ? 'bg-[#2E7D5B] text-white'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                ? 'bg-[var(--accent-primary)] text-[var(--accent-text)]'
+                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
             All Pillars

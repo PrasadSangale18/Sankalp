@@ -215,7 +215,7 @@ export const TodayView = ({
     }
   };
 
-  const renderTaskCard = (task: Item, badge?: { label: string; color: string }) => {
+  const renderTaskCard = (task: Item, badge?: { label: string; className: string }) => {
     const isDone = task.status === 'done';
     const isHovered = hoveredTaskId === task.id;
     const pObj = PILLARS.find(p => p.id === task.pillar);
@@ -242,13 +242,14 @@ export const TodayView = ({
           <button 
             type="button"
             onClick={() => toggleTaskStatus(task.id)}
-            aria-label="Toggle completed"
+            aria-label={`Toggle ${task.title} completed`}
             style={{ 
               width: 20, 
               height: 20, 
               borderRadius: 6, 
               border: `1.5px solid ${isDone ? "var(--accent-primary)" : "var(--border-strong)"}`, 
               background: isDone ? "var(--accent-primary)" : "transparent", 
+              color: "var(--accent-text)",
               cursor: "pointer", 
               display: "flex", 
               alignItems: "center", 
@@ -257,7 +258,7 @@ export const TodayView = ({
               padding: 0
             }}
           >
-            {isDone && <Check size={12} color="#fff" strokeWidth={3} />}
+            {isDone && <Check size={12} strokeWidth={3} />}
           </button>
 
           <div style={{ minWidth: 0, flex: 1 }}>
@@ -266,7 +267,7 @@ export const TodayView = ({
                 style={{ 
                   fontSize: 13.5, 
                   fontWeight: 600, 
-                  color: isDone ? "var(--text-tertiary)" : "var(--text-primary)", 
+                  color: isDone ? "var(--text-muted)" : "var(--text-primary)", 
                   textDecoration: isDone ? "line-through" : "none",
                   lineHeight: 1.3
                 }}
@@ -275,7 +276,7 @@ export const TodayView = ({
                 {task.title}
               </span>
               {badge && (
-                <span className="ui-pill" style={{ color: badge.color, borderColor: `${badge.color}44`, background: `${badge.color}14`, fontSize: 10 }}>
+                <span className={`ui-pill ${badge.className}`} style={{ fontSize: 10 }}>
                   {badge.label}
                 </span>
               )}
@@ -288,12 +289,12 @@ export const TodayView = ({
                 </span>
               )}
               {task.estMinutes && (
-                <span className="text-[10.5px] text-slate-400 font-mono">
+                <span className="text-[10.5px] text-[var(--text-muted)] font-mono">
                   • {task.estMinutes}m
                 </span>
               )}
               {task.priority && (
-                <span className="text-[10px] font-mono uppercase px-1.5 py-0.2 rounded bg-white/[0.04] text-slate-400">
+                <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] text-[var(--text-secondary)]">
                   {task.priority}
                 </span>
               )}
@@ -310,10 +311,10 @@ export const TodayView = ({
                 setFlowTask(task);
                 setShowFlowCockpit(true);
               }}
-              className="px-2.5 py-1 rounded-lg text-xs font-semibold text-[#2E7D5B] dark:text-[#72C68B] bg-[#2E7D5B]/10 hover:bg-[#2E7D5B]/20 border border-[#2E7D5B]/30 flex items-center gap-1.5 cursor-pointer"
+              className="px-2.5 py-1 min-h-[30px] rounded-lg text-xs font-semibold sankalp-btn-soft flex items-center gap-1.5 cursor-pointer"
               title="Launch Flow Cockpit"
             >
-              <Radio size={11} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+              <Radio size={11} />
               <span>Flow</span>
             </button>
           )}
@@ -321,11 +322,12 @@ export const TodayView = ({
           {!isDone && (
             <button 
               type="button"
+              aria-label={`Open Resistance Buster for ${task.title}`}
               onClick={() => {
                 setResistanceTask(task);
                 setShowResistanceBuster(true);
               }}
-              className="p-1.5 rounded-lg text-cyan-400 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 cursor-pointer"
+              className="p-1.5 min-w-[30px] min-h-[30px] flex items-center justify-center rounded-lg text-cyan-600 dark:text-cyan-400 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 cursor-pointer"
               title="Resistance Buster"
             >
               <Flame size={12} />
@@ -335,8 +337,9 @@ export const TodayView = ({
           {!isDone && task.status !== 'doing' && (
             <button 
               type="button"
+              aria-label={`Start ${task.title}`}
               onClick={() => handleStartTask(task)}
-              className="p-1.5 rounded-lg text-emerald-400 bg-emerald-400/10 hover:bg-emerald-400/20 border border-emerald-400/30 cursor-pointer"
+              className="p-1.5 min-w-[30px] min-h-[30px] flex items-center justify-center rounded-lg status-badge-success hover:opacity-85 cursor-pointer"
               title="Start task (Set to Doing)"
             >
               <Activity size={12} />
@@ -346,8 +349,9 @@ export const TodayView = ({
           {!isDone && (
             <button 
               type="button"
+              aria-label={`Defer ${task.title} by 1 day`}
               onClick={() => handleDeferTask(task)}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] cursor-pointer"
+              className="p-1.5 min-w-[30px] min-h-[30px] flex items-center justify-center rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-surface-elevated)] hover:border-[var(--border-strong)] border border-[var(--border-default)] cursor-pointer"
               title="Defer +1 day"
             >
               <FastForward size={12} />
@@ -356,8 +360,9 @@ export const TodayView = ({
 
           <button 
             type="button"
+            aria-label={`Edit ${task.title}`}
             onClick={() => onEditTask(task)}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] cursor-pointer"
+            className="p-1.5 min-w-[30px] min-h-[30px] flex items-center justify-center rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-surface-elevated)] hover:border-[var(--border-strong)] border border-[var(--border-default)] cursor-pointer"
             title="Edit Task"
           >
             <Edit3 size={12} />
@@ -370,13 +375,13 @@ export const TodayView = ({
   return (
     <div className="flex flex-col gap-6 w-full pb-12 font-sans select-none">
       
-      {/* 1. HERO GREETING (Exact Prahari Reference Layout) */}
+      {/* 1. HERO GREETING */}
       <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 pt-1">
         <div>
-          <h1 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-black text-[var(--text-primary)] tracking-tight">
             Hello, {user?.name || "Prasad Sangale"}.
           </h1>
-          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400 leading-relaxed max-w-4xl">
+          <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed max-w-4xl">
             Sankalp Autonomous Engine is online. Continuously calibrating your 5 Life Pillars, Eisenhower priority execution, and personal knowledge workspace to maximize cognitive momentum.
           </p>
         </div>
@@ -387,7 +392,7 @@ export const TodayView = ({
             onClick={() => {
               setShowTodayPromptModal(true);
             }}
-            className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-sm shadow-lg shadow-[#2E7D5B]/25 hover:shadow-[#2E7D5B]/40 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer tracking-wide"
+            className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-xl sankalp-btn-primary font-bold text-sm transition-all cursor-pointer tracking-wide"
           >
             <Sparkles className="w-5 h-5" />
             <span>Generate Daily Briefing</span>
@@ -395,102 +400,102 @@ export const TodayView = ({
         </div>
       </div>
 
-      {/* 2. ROW OF 3 EXECUTIVE STAT CARDS (Prahari Executive Aesthetic) */}
+      {/* 2. ROW OF 3 EXECUTIVE STAT CARDS */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
         
         {/* Card 1: CRITICAL / P0 FOCUS */}
-        <div className="rounded-2xl p-5 bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.08] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] dark:shadow-none hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] hover:border-slate-300 dark:hover:border-white/[0.18] hover:-translate-y-0.5 transition-all flex flex-col justify-between">
+        <div className="rounded-2xl p-5 bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-xs hover:shadow-md hover:border-[var(--border-strong)] hover:-translate-y-0.5 transition-all flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 font-mono">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] font-mono">
               CRITICAL / P0 FOCUS
             </span>
-            <div className="w-9 h-9 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-500 dark:text-red-400">
+            <div className="w-9 h-9 rounded-xl status-badge-danger flex items-center justify-center">
               <AlertTriangle className="w-5 h-5" strokeWidth={2} />
             </div>
           </div>
 
           <div className="flex items-baseline justify-between mt-3 mb-1">
-            <span className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white font-mono tracking-tight leading-none">
+            <span className="text-3xl sm:text-4xl font-extrabold text-[var(--text-primary)] font-mono tracking-tight leading-none tabular-nums">
               {criticalTasksCount}
             </span>
-            <div className="flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-lg border bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20 font-mono shrink-0">
+            <div className="flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-lg status-badge-danger font-mono shrink-0">
               <TrendingUp className="w-3.5 h-3.5" />
               <span>+12.5%</span>
             </div>
           </div>
 
-          <p className="text-xs text-slate-400 dark:text-slate-400 mt-2">
+          <p className="text-xs text-[var(--text-secondary)] mt-2">
             High-leverage tasks requiring immediate focus
           </p>
         </div>
 
         {/* Card 2: HABIT MOMENTUM */}
-        <div className="rounded-2xl p-5 bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.08] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] dark:shadow-none hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] hover:border-slate-300 dark:hover:border-white/[0.18] hover:-translate-y-0.5 transition-all flex flex-col justify-between">
+        <div className="rounded-2xl p-5 bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-xs hover:shadow-md hover:border-[var(--border-strong)] hover:-translate-y-0.5 transition-all flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 font-mono">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] font-mono">
               HABIT MOMENTUM
             </span>
-            <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+            <div className="w-9 h-9 rounded-xl status-badge-success flex items-center justify-center">
               <ShieldCheck className="w-5 h-5" strokeWidth={2} />
             </div>
           </div>
 
           <div className="flex items-baseline justify-between mt-3 mb-1">
-            <span className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white font-mono tracking-tight leading-none">
+            <span className="text-3xl sm:text-4xl font-extrabold text-[var(--text-primary)] font-mono tracking-tight leading-none tabular-nums">
               {completedItemsCount}
             </span>
-            <div className="flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-lg border bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20 font-mono shrink-0">
+            <div className="flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-lg status-badge-success font-mono shrink-0">
               <TrendingDown className="w-3.5 h-3.5" />
               <span>-4.3%</span>
             </div>
           </div>
 
-          <p className="text-xs text-slate-400 dark:text-slate-400 mt-2">
+          <p className="text-xs text-[var(--text-secondary)] mt-2">
             Atomic daily routines completed this cycle
           </p>
         </div>
 
         {/* Card 3: TOTAL KNOWLEDGE ASSETS */}
-        <div className="rounded-2xl p-5 bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.08] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] dark:shadow-none hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] hover:border-slate-300 dark:hover:border-white/[0.18] hover:-translate-y-0.5 transition-all flex flex-col justify-between">
+        <div className="rounded-2xl p-5 bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-xs hover:shadow-md hover:border-[var(--border-strong)] hover:-translate-y-0.5 transition-all flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 font-mono">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] font-mono">
               TOTAL KNOWLEDGE ASSETS
             </span>
-            <div className="w-9 h-9 rounded-xl bg-[#2E7D5B]/10 border border-[#2E7D5B]/20 flex items-center justify-center text-[#2E7D5B] dark:text-[#72C68B]">
+            <div className="w-9 h-9 rounded-xl ui-icon-accent flex items-center justify-center">
               <FileText className="w-5 h-5" strokeWidth={2} />
             </div>
           </div>
 
           <div className="flex items-baseline justify-between mt-3 mb-1">
-            <span className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white font-mono tracking-tight leading-none">
+            <span className="text-3xl sm:text-4xl font-extrabold text-[var(--text-primary)] font-mono tracking-tight leading-none tabular-nums">
               {totalAssetsCount}
             </span>
-            <div className="flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-lg border bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border-[#2E7D5B]/20 font-mono shrink-0">
+            <div className="flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-lg ui-badge-accent font-mono shrink-0">
               <TrendingUp className="w-3.5 h-3.5" />
               <span>+15.7%</span>
             </div>
           </div>
 
-          <p className="text-xs text-slate-400 dark:text-slate-400 mt-2">
+          <p className="text-xs text-[var(--text-secondary)] mt-2">
             Synchronized across 5 Life Pillars
           </p>
         </div>
       </div>
 
-      {/* 3. MIDDLE 2-COLUMN ANALYTICS GRID (Prahari Dual Bar Chart & Donut Chart Style) */}
+      {/* 3. MIDDLE 2-COLUMN ANALYTICS GRID */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         
         {/* Column 1: PILLAR EXECUTION DENSITY (Span 2) */}
-        <div className="lg:col-span-2 rounded-2xl p-5 bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.08] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] dark:shadow-none hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-all flex flex-col">
+        <div className="lg:col-span-2 rounded-2xl p-5 bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-xs hover:shadow-md transition-all flex flex-col">
           <div className="flex items-start justify-between flex-wrap gap-2 mb-4">
             <div>
               <div className="flex items-center gap-2">
-                <BarChart2 size={16} className="text-[#2E7D5B] dark:text-[#72C68B]" />
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white font-mono">
+                <BarChart2 size={16} className="text-[var(--accent-ink)]" />
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)] font-mono">
                   PILLAR EXECUTION DENSITY
                 </h3>
               </div>
-              <p className="text-[11px] text-slate-400 mt-0.5">
+              <p className="text-[11px] text-[var(--text-secondary)] mt-0.5">
                 Pending vs Completed execution per Life Pillar
               </p>
             </div>
@@ -498,12 +503,12 @@ export const TodayView = ({
             {/* Legend */}
             <div className="flex items-center gap-3 text-xs font-semibold">
               <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-xs bg-[#EF4444]" />
-                <span className="text-slate-600 dark:text-slate-400">Pending</span>
+                <span className="w-2.5 h-2.5 rounded-xs bg-[var(--status-danger)]" />
+                <span className="text-[var(--text-secondary)]">Pending</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-xs bg-[#10B981]" />
-                <span className="text-slate-600 dark:text-slate-400">Completed</span>
+                <span className="w-2.5 h-2.5 rounded-xs bg-[var(--status-success)]" />
+                <span className="text-[var(--text-secondary)]">Completed</span>
               </div>
             </div>
           </div>
@@ -512,23 +517,23 @@ export const TodayView = ({
           <div className="space-y-4 pt-1 flex-1">
             {pillarStats.map(row => (
               <div key={row.id} className="flex items-center text-xs">
-                <span className="w-24 text-right pr-4 font-semibold text-slate-700 dark:text-slate-300 text-xs shrink-0 truncate">
+                <span className="w-20 sm:w-24 text-right pr-3 sm:pr-4 font-semibold text-[var(--text-secondary)] text-xs shrink-0 truncate">
                   {row.label}
                 </span>
 
                 <div className="flex-1 flex flex-col gap-1.5 relative">
-                  {/* Pending Bar (Red) */}
-                  <div className="h-2 bg-slate-100 dark:bg-slate-800/60 rounded-full overflow-hidden w-full">
+                  {/* Pending Bar */}
+                  <div className="h-2 bg-[var(--bg-surface-elevated)] rounded-full overflow-hidden w-full">
                     <div 
-                      className="h-full bg-[#EF4444] rounded-full transition-all duration-500"
+                      className="h-full bg-[var(--status-danger)] rounded-full transition-all duration-500"
                       style={{ width: `${Math.max(row.pending, row.pending > 0 ? 4 : 0)}%` }}
                     />
                   </div>
 
-                  {/* Completed Bar (Green) */}
-                  <div className="h-2 bg-slate-100 dark:bg-slate-800/60 rounded-full overflow-hidden w-full">
+                  {/* Completed Bar */}
+                  <div className="h-2 bg-[var(--bg-surface-elevated)] rounded-full overflow-hidden w-full">
                     <div 
-                      className="h-full bg-[#10B981] rounded-full transition-all duration-500"
+                      className="h-full bg-[var(--status-success)] rounded-full transition-all duration-500"
                       style={{ width: `${Math.max(row.done, row.done > 0 ? 4 : 0)}%` }}
                     />
                   </div>
@@ -536,8 +541,8 @@ export const TodayView = ({
               </div>
             ))}
 
-            {/* X-Axis Scale Grid (0, 25, 50, 75, 100) */}
-            <div className="flex items-center text-[10px] text-slate-400 font-mono pt-3 pl-28 border-t border-slate-200/80 dark:border-slate-800 justify-between">
+            {/* X-Axis Scale Grid */}
+            <div className="flex items-center text-[10px] text-[var(--text-muted)] font-mono pt-3 pl-24 sm:pl-28 border-t border-[var(--border-default)] justify-between">
               <span>0%</span>
               <span>25%</span>
               <span>50%</span>
@@ -548,15 +553,15 @@ export const TodayView = ({
         </div>
 
         {/* Column 2: COGNITIVE LOAD DISTRIBUTION (Circular Donut Chart) */}
-        <div className="rounded-2xl p-5 bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.08] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] dark:shadow-none hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-all flex flex-col justify-between">
+        <div className="rounded-2xl p-5 bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2">
               <PieChart size={16} className="text-purple-500" />
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white font-mono">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)] font-mono">
                 COGNITIVE LOAD DISTRIBUTION
               </h3>
             </div>
-            <p className="text-[11px] text-slate-400 mt-0.5">
+            <p className="text-[11px] text-[var(--text-secondary)] mt-0.5">
               Multi-tier Eisenhower allocation across active items
             </p>
           </div>
@@ -568,17 +573,16 @@ export const TodayView = ({
                 cx="85"
                 cy="85"
                 r="62"
-                stroke="currentColor"
+                stroke="var(--bg-surface-elevated)"
                 strokeWidth="18"
                 fill="transparent"
-                className="text-slate-100 dark:text-slate-800/60"
               />
-              {/* Green Arc (Completed) */}
+              {/* Completed Arc */}
               <circle
                 cx="85"
                 cy="85"
                 r="62"
-                stroke="#10B981"
+                stroke="var(--status-success)"
                 strokeWidth="18"
                 fill="transparent"
                 strokeDasharray="389"
@@ -586,12 +590,12 @@ export const TodayView = ({
                 strokeLinecap="round"
                 className="transition-all duration-700"
               />
-              {/* Red Arc (Critical / Pending) */}
+              {/* Critical / Pending Arc */}
               <circle
                 cx="85"
                 cy="85"
                 r="62"
-                stroke="#EF4444"
+                stroke="var(--status-danger)"
                 strokeWidth="18"
                 fill="transparent"
                 strokeDasharray="389"
@@ -603,96 +607,98 @@ export const TodayView = ({
 
             {/* Centered Donut Label */}
             <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-              <span className="text-3xl font-black text-slate-900 dark:text-white font-mono">
+              <span className="text-3xl font-black text-[var(--text-primary)] font-mono tabular-nums">
                 {totalAssetsCount}
               </span>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 font-mono">
+              <span className="text-[10px] font-bold uppercase tracking-widest text-[var(--text-muted)] font-mono">
                 ASSETS
               </span>
             </div>
           </div>
 
           {/* Donut Legend */}
-          <div className="flex items-center justify-around pt-3 border-t border-slate-100 dark:border-slate-800/60 text-xs font-semibold">
+          <div className="flex items-center justify-around pt-3 border-t border-[var(--border-default)] text-xs font-semibold">
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#EF4444]" />
-              <span className="text-slate-500 dark:text-slate-400">Critical / Focus</span>
-              <span className="font-mono font-bold text-slate-900 dark:text-white ml-1">{criticalTasksCount}</span>
+              <span className="w-2.5 h-2.5 rounded-full bg-[var(--status-danger)]" />
+              <span className="text-[var(--text-secondary)]">Critical / Focus</span>
+              <span className="font-mono font-bold text-[var(--text-primary)] ml-1 tabular-nums">{criticalTasksCount}</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#10B981]" />
-              <span className="text-slate-500 dark:text-slate-400">Done</span>
-              <span className="font-mono font-bold text-slate-900 dark:text-white ml-1">{completedItemsCount}</span>
+              <span className="w-2.5 h-2.5 rounded-full bg-[var(--status-success)]" />
+              <span className="text-[var(--text-secondary)]">Done</span>
+              <span className="font-mono font-bold text-[var(--text-primary)] ml-1 tabular-nums">{completedItemsCount}</span>
             </div>
           </div>
         </div>
       </div>
 
       {/* 4. FULL-WIDTH CARD: TOP PRODUCTIVITY BOTTLENECKS */}
-      <div className="rounded-2xl p-5 bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.08] shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] dark:shadow-none hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-all">
+      <div className="rounded-2xl p-5 bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-xs hover:shadow-md transition-all">
         <div className="flex items-center justify-between flex-wrap gap-2 mb-3">
-          <div className="flex items-center gap-2">
-            <ShieldCheck size={16} className="text-[#2E7D5B] dark:text-[#72C68B]" />
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white font-mono">
+          <div className="flex items-center flex-wrap gap-2">
+            <ShieldCheck size={16} className="text-[var(--accent-ink)]" />
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)] font-mono">
               TOP PRODUCTIVITY BOTTLENECKS
             </h3>
-            <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20 font-mono">
+            <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ui-badge-accent font-mono">
               COGNITIVE FRICTION DEFECTS
             </span>
           </div>
         </div>
 
-        <p className="text-[11px] text-slate-400 mb-4">
+        <p className="text-[11px] text-[var(--text-secondary)] mb-4">
           Cognitive friction vectors with the highest delay and procrastination correlation across active projects
         </p>
 
         {/* 3 Horizontal Color Bars */}
         <div className="space-y-3">
           {[
-            { label: 'Task Ambiguity (Missing Next Step)', color: '#EF4444', pct: 82 },
-            { label: 'Context Switching & App Toggling', color: '#F59E0B', pct: 64 },
-            { label: 'Unscheduled Large Backlog Items', color: '#8B5CF6', pct: 47 }
+            { label: 'Task Ambiguity (Missing Next Step)', color: 'var(--status-danger)', pct: 82 },
+            { label: 'Context Switching & App Toggling', color: 'var(--status-warning)', pct: 64 },
+            { label: 'Unscheduled Large Backlog Items', color: 'var(--status-info)', pct: 47 }
           ].map(b => (
-            <div key={b.label} className="flex items-center text-xs">
-              <span className="w-52 text-right pr-3 font-semibold text-slate-700 dark:text-slate-300 text-xs shrink-0 truncate">
+            <div key={b.label} className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-0 text-xs">
+              <span className="w-full sm:w-52 sm:text-right sm:pr-3 font-semibold text-[var(--text-secondary)] text-xs shrink-0 truncate">
                 {b.label}
               </span>
-              <div className="flex-1 h-2.5 bg-slate-100 dark:bg-slate-800/60 rounded-full overflow-hidden">
-                <div 
-                  className="h-full rounded-full transition-all duration-500"
-                  style={{ width: `${b.pct}%`, backgroundColor: b.color }}
-                />
+              <div className="flex items-center gap-2 flex-1">
+                <div className="flex-1 h-2.5 bg-[var(--bg-surface-elevated)] rounded-full overflow-hidden">
+                  <div 
+                    className="h-full rounded-full transition-all duration-500"
+                    style={{ width: `${b.pct}%`, backgroundColor: b.color }}
+                  />
+                </div>
+                <span className="w-10 text-right font-mono text-[10.5px] text-[var(--text-muted)] tabular-nums">
+                  {b.pct}%
+                </span>
               </div>
-              <span className="w-12 text-right pl-2 font-mono text-[10.5px] text-slate-400">
-                {b.pct}%
-              </span>
             </div>
           ))}
         </div>
       </div>
 
-      {/* OVERDUE TRIAGE BANNER (Sunsama / Things 3 Standard) */}
+      {/* OVERDUE TRIAGE BANNER */}
       {overdueTasks.length > 0 && (
-        <div className="rounded-2xl p-4 bg-rose-500/10 dark:bg-rose-950/20 border border-rose-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-[0_4px_20px_-4px_rgba(244,63,94,0.12)]">
+        <div className="rounded-2xl p-4 bg-rose-500/10 border border-rose-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-rose-500/20 border border-rose-500/30 flex items-center justify-center text-rose-600 dark:text-rose-400 shrink-0">
+            <div className="w-9 h-9 rounded-xl status-badge-danger flex items-center justify-center shrink-0">
               <AlertTriangle className="w-5 h-5" />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+              <div className="flex items-center flex-wrap gap-2">
+                <h4 className="text-sm font-bold text-[var(--text-primary)]">
                   {overdueTasks.length} {overdueTasks.length === 1 ? 'Task Overdue' : 'Tasks Overdue'}
                 </h4>
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-rose-500/20 text-rose-600 dark:text-rose-400 font-mono">
+                <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider status-badge-danger font-mono">
                   Attention Required
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                 Past due tasks add cognitive friction. Reschedule them to regain a clean daily focus.
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2 flex-wrap shrink-0">
             <button
               type="button"
               onClick={handleRescheduleAllOverdueToToday}
@@ -703,7 +709,7 @@ export const TodayView = ({
             <button
               type="button"
               onClick={() => setActiveTab('overdue')}
-              className="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] hover:border-[var(--border-strong)] border border-[var(--border-default)] text-[var(--text-primary)] text-xs font-semibold transition-colors cursor-pointer"
             >
               Review Tasks →
             </button>
@@ -712,24 +718,24 @@ export const TodayView = ({
       )}
 
       {/* 5. INTERACTIVE OPERATIONAL DELIVERABLES & QUICK CAPTURE */}
-      <div className="rounded-2xl p-5 bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.08] shadow-xs space-y-4">
+      <div className="rounded-2xl p-5 bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-xs space-y-4">
         
         {/* Header & Tabs */}
-        <div className="flex items-center justify-between flex-wrap gap-3 pb-3 border-b border-slate-200 dark:border-white/[0.06]">
-          <div className="flex items-center gap-3">
+        <div className="flex items-center justify-between flex-wrap gap-3 pb-3 border-b border-[var(--border-default)]">
+          <div className="flex items-center flex-wrap gap-3">
             <div className="flex items-center gap-2">
-              <Activity size={16} className="text-[#2E7D5B] dark:text-[#72C68B]" />
-              <h3 className="text-xs font-black uppercase tracking-wider text-slate-900 dark:text-white font-mono">
+              <Activity size={16} className="text-[var(--accent-ink)]" />
+              <h3 className="text-xs font-black uppercase tracking-wider text-[var(--text-primary)] font-mono">
                 OPERATIONAL EXECUTION QUEUE
               </h3>
             </div>
 
-            <div className="hidden sm:flex items-center gap-2 text-[11px] font-semibold text-slate-400">
+            <div className="hidden sm:flex items-center gap-2 text-[11px] font-semibold text-[var(--text-muted)]">
               {onGoToMatrix && (
                 <button
                   type="button"
                   onClick={onGoToMatrix}
-                  className="hover:text-[#2E7D5B] dark:hover:text-[#72C68B] transition-colors cursor-pointer"
+                  className="hover:text-[var(--accent-ink)] transition-colors cursor-pointer"
                 >
                   Matrix →
                 </button>
@@ -738,7 +744,7 @@ export const TodayView = ({
                 <button
                   type="button"
                   onClick={onGoToInbox}
-                  className="hover:text-[#2E7D5B] dark:hover:text-[#72C68B] transition-colors cursor-pointer"
+                  className="hover:text-[var(--accent-ink)] transition-colors cursor-pointer"
                 >
                   Inbox →
                 </button>
@@ -746,12 +752,12 @@ export const TodayView = ({
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center flex-wrap gap-1.5">
             {onAddTask && (
               <button
                 type="button"
                 onClick={onAddTask}
-                className="px-2.5 py-1 rounded-lg bg-[#2E7D5B]/10 hover:bg-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] text-xs font-bold transition-colors cursor-pointer mr-1"
+                className="px-2.5 py-1 rounded-lg sankalp-btn-soft text-xs font-bold transition-colors cursor-pointer mr-1"
                 title="Open detailed task modal"
               >
                 + Modal
@@ -768,8 +774,8 @@ export const TodayView = ({
                 onClick={() => setActiveTab(tab.id as any)}
                 className={`px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
                   activeTab === tab.id
-                    ? 'bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/40'
-                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.04]'
+                    ? 'ui-badge-accent'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)]'
                 }`}
               >
                 {tab.label}
@@ -778,34 +784,34 @@ export const TodayView = ({
           </div>
         </div>
 
-        {/* Daily Planned Focus Capacity Meter (Sunsama / Linear 6h limit) */}
-        <div className="p-3 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.05] space-y-2">
-          <div className="flex items-center justify-between text-xs">
-            <div className="flex items-center gap-1.5 font-medium text-slate-700 dark:text-slate-300">
-              <Clock size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+        {/* Daily Planned Focus Capacity Meter */}
+        <div className="p-3 rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] space-y-2">
+          <div className="flex items-center justify-between flex-wrap gap-1.5 text-xs">
+            <div className="flex items-center gap-1.5 font-medium text-[var(--text-primary)]">
+              <Clock size={13} className="text-[var(--accent-ink)]" />
               <span>Planned Focus Capacity</span>
-              <span className="text-[11px] text-slate-400 font-mono">
+              <span className="text-[11px] text-[var(--text-muted)] font-mono">
                 ({focusStats.plannedHours}h / 6.0h target)
               </span>
             </div>
-            <span className={`text-[11px] font-bold font-mono ${
+            <span className={`text-[11px] font-bold font-mono tabular-nums ${
               focusStats.isOverloaded 
-                ? 'text-rose-500' 
+                ? 'text-[var(--status-danger)]' 
                 : focusStats.percentLoaded > 80 
-                ? 'text-[#2E7D5B] dark:text-[#72C68B]' 
-                : 'text-emerald-500'
+                ? 'text-[var(--accent-ink)]' 
+                : 'text-[var(--status-success)]'
             }`}>
               {focusStats.percentLoaded}% allocated {focusStats.isOverloaded && '(Overloaded)'}
             </span>
           </div>
-          <div className="h-1.5 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div className="h-1.5 w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-full overflow-hidden">
             <div 
               className={`h-full rounded-full transition-all duration-500 ${
                 focusStats.isOverloaded 
-                  ? 'bg-rose-500' 
+                  ? 'bg-[var(--status-danger)]' 
                   : focusStats.percentLoaded > 80 
-                  ? 'bg-[#2E7D5B] dark:bg-[#39845A]' 
-                  : 'bg-emerald-500'
+                  ? 'bg-[var(--accent-primary)]' 
+                  : 'bg-[var(--status-success)]'
               }`}
               style={{ width: `${Math.min(focusStats.percentLoaded, 100)}%` }}
             />
@@ -813,18 +819,18 @@ export const TodayView = ({
         </div>
 
         {/* Quick Task Capture Inline Form */}
-        <form onSubmit={handleCreateQuickTask} className="flex items-center gap-2">
+        <form onSubmit={handleCreateQuickTask} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
           <input
             type="text"
             placeholder="Type task or deliverable and press Enter..."
             value={quickTaskTitle}
             onChange={(e) => setQuickTaskTitle(e.target.value)}
-            className="flex-1 p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white placeholder:text-slate-400 outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A]"
+            className="flex-1 p-2.5 rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--border-focus)]"
           />
           <button
             type="submit"
             disabled={!quickTaskTitle.trim()}
-            className="px-4 py-2.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white text-xs font-bold disabled:opacity-40 cursor-pointer shadow-xs"
+            className="px-4 py-2.5 rounded-xl sankalp-btn-primary text-xs font-bold disabled:opacity-40 cursor-pointer"
           >
             Add Task
           </button>
@@ -834,31 +840,31 @@ export const TodayView = ({
         <div className="space-y-2 pt-1">
           {activeTab === 'today' && (
             dueTodayTasks.length === 0 ? (
-              <div className="text-center py-6 text-xs text-slate-400">
+              <div className="text-center py-6 text-xs text-[var(--text-muted)]">
                 No scheduled tasks due today. All nominal!
               </div>
             ) : (
-              dueTodayTasks.map(t => renderTaskCard(t, { label: 'Due Today', color: '#10B981' }))
+              dueTodayTasks.map(t => renderTaskCard(t, { label: 'Due Today', className: 'status-badge-success' }))
             )
           )}
 
           {activeTab === 'week' && (
             topPriorities.length === 0 ? (
-              <div className="text-center py-6 text-xs text-slate-400">
+              <div className="text-center py-6 text-xs text-[var(--text-muted)]">
                 No active priorities marked.
               </div>
             ) : (
-              topPriorities.map((t, idx) => renderTaskCard(t, { label: `#${idx + 1} Priority`, color: '#F59E0B' }))
+              topPriorities.map((t, idx) => renderTaskCard(t, { label: `#${idx + 1} Priority`, className: 'status-badge-warning' }))
             )
           )}
 
           {activeTab === 'overdue' && (
             overdueTasks.length === 0 ? (
-              <div className="text-center py-6 text-xs text-emerald-500 font-semibold">
+              <div className="text-center py-6 text-xs text-[var(--status-success)] font-semibold">
                 Zero overdue tasks. Operational momentum is 100%!
               </div>
             ) : (
-              overdueTasks.map(t => renderTaskCard(t, { label: 'Overdue', color: '#EF4444' }))
+              overdueTasks.map(t => renderTaskCard(t, { label: 'Overdue', className: 'status-badge-danger' }))
             )
           )}
         </div>

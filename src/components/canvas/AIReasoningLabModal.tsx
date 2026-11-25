@@ -264,24 +264,29 @@ export const AIReasoningLabModal: React.FC<AIReasoningLabModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 select-none">
-      <div className="w-full max-w-5xl h-[88vh] bg-white dark:bg-[#141A14] rounded-3xl border border-[#E1E8DF] dark:border-[#303B30] shadow-2xl flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="ai-reasoning-lab-title"
+        className="w-full max-w-5xl h-[88vh] bg-[var(--bg-surface)] rounded-3xl border border-[var(--border-default)] shadow-2xl flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200"
+      >
         
         {/* HEADER BAR */}
-        <div className="px-5 py-3.5 border-b border-[#E1E8DF] dark:border-[#2A352A] bg-[#F7F9F6] dark:bg-[#101510] flex items-center justify-between shrink-0">
+        <div className="px-5 py-3.5 border-b border-[var(--border-default)] bg-[var(--bg-surface-elevated)] flex items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-[#2E7D5B]/15 dark:bg-[#72C68B]/15 border border-[#2E7D5B]/30 flex items-center justify-center text-[#2E7D5B] dark:text-[#72C68B]">
+            <div className="w-8 h-8 rounded-xl ui-icon-accent flex items-center justify-center shrink-0">
               <Brain size={18} />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+              <div className="flex items-center flex-wrap gap-2">
+                <h3 id="ai-reasoning-lab-title" className="text-sm font-bold text-[var(--text-primary)]">
                   AI Cognitive Reasoning Lab
                 </h3>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#EAF2E8] dark:bg-[#202C20] text-[#2E7D5B] dark:text-[#72C68B] font-mono font-bold">
+                <span className="text-[10px] px-2 py-0.5 rounded-full ui-badge-accent font-mono font-bold">
                   Unit 2 Core AI
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] text-[var(--text-secondary)]">
                 Hierarchical Learning, Task Decomposition & Rule-Based Chaining
               </p>
             </div>
@@ -295,7 +300,7 @@ export const AIReasoningLabModal: React.FC<AIReasoningLabModalProps> = ({
                   onLoadAsMindMap(AI_REASONING_MINDMAP_DATA);
                   onClose();
                 }}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] text-white text-xs font-bold transition-all cursor-pointer shadow-xs active:scale-95"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl sankalp-btn-primary text-xs font-bold transition-all cursor-pointer active:scale-95"
                 title="Load into visual Mind Map canvas"
               >
                 <GitBranch size={13} />
@@ -312,7 +317,7 @@ export const AIReasoningLabModal: React.FC<AIReasoningLabModalProps> = ({
                     `# Hierarchical Learning in AI\n\nMachines learn by breaking down complex problems into smaller, simpler parts step-by-step.\n\n## Forward vs Backward Chaining\n\n- **Forward Chaining (Data-Driven):** Known facts -> Apply inference rules -> Derive conclusions.\n- **Backward Chaining (Goal-Driven):** Hypothesis -> Find evidence -> Recursively break down into subgoals.\n\n### Applications\n- Forward: Expert systems, monitoring\n- Backward: Prolog, diagnostic systems, theorem proving.`
                   );
                 }}
-                className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[#E1E8DF] dark:border-[#303B30] bg-white dark:bg-[#1C241C] text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-[#2E7D5B] transition-colors cursor-pointer"
+                className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
                 title="Save as note in Second Brain"
               >
                 <BookOpen size={13} />
@@ -322,17 +327,19 @@ export const AIReasoningLabModal: React.FC<AIReasoningLabModalProps> = ({
 
             <button
               type="button"
+              aria-label="Copy markdown summary"
               onClick={handleCopySummary}
-              className="p-1.5 rounded-xl border border-[#E1E8DF] dark:border-[#303B30] bg-white dark:bg-[#1C241C] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
+              className="p-1.5 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
               title="Copy markdown summary"
             >
-              {copied ? <Check size={14} className="text-emerald-500" /> : <Copy size={14} />}
+              {copied ? <Check size={14} className="text-[var(--status-success)]" /> : <Copy size={14} />}
             </button>
 
             <button
               type="button"
+              aria-label="Close AI Cognitive Reasoning Lab"
               onClick={onClose}
-              className="p-1.5 rounded-xl text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+              className="p-1.5 rounded-xl text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface)] transition-colors cursor-pointer"
             >
               <X size={16} />
             </button>
@@ -340,14 +347,14 @@ export const AIReasoningLabModal: React.FC<AIReasoningLabModalProps> = ({
         </div>
 
         {/* NAVIGATION TABS */}
-        <div className="px-5 pt-2 border-b border-[#E1E8DF] dark:border-[#2A352A] bg-white dark:bg-[#141A14] flex items-center gap-2 shrink-0 overflow-x-auto">
+        <div className="px-5 pt-2 border-b border-[var(--border-default)] bg-[var(--bg-surface)] flex items-center gap-2 shrink-0 overflow-x-auto [scrollbar-width:none]">
           <button
             type="button"
             onClick={() => setActiveTab('flowchart')}
             className={`flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold border-b-2 transition-all cursor-pointer whitespace-nowrap ${
               activeTab === 'flowchart'
-                ? 'border-[#2E7D5B] text-[#2E7D5B] dark:text-[#72C68B]'
-                : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-white'
+                ? 'border-[var(--accent-primary)] text-[var(--accent-ink)]'
+                : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
             <GitBranch size={13} />
@@ -359,8 +366,8 @@ export const AIReasoningLabModal: React.FC<AIReasoningLabModalProps> = ({
             onClick={() => setActiveTab('matrix')}
             className={`flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold border-b-2 transition-all cursor-pointer whitespace-nowrap ${
               activeTab === 'matrix'
-                ? 'border-[#2E7D5B] text-[#2E7D5B] dark:text-[#72C68B]'
-                : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-white'
+                ? 'border-[var(--accent-primary)] text-[var(--accent-ink)]'
+                : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
             <Table size={13} />
@@ -372,8 +379,8 @@ export const AIReasoningLabModal: React.FC<AIReasoningLabModalProps> = ({
             onClick={() => setActiveTab('hierarchical')}
             className={`flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold border-b-2 transition-all cursor-pointer whitespace-nowrap ${
               activeTab === 'hierarchical'
-                ? 'border-[#2E7D5B] text-[#2E7D5B] dark:text-[#72C68B]'
-                : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-white'
+                ? 'border-[var(--accent-primary)] text-[var(--accent-ink)]'
+                : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
             <Layers size={13} />
@@ -385,8 +392,8 @@ export const AIReasoningLabModal: React.FC<AIReasoningLabModalProps> = ({
             onClick={() => setActiveTab('interactive')}
             className={`flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold border-b-2 transition-all cursor-pointer whitespace-nowrap ${
               activeTab === 'interactive'
-                ? 'border-[#2E7D5B] text-[#2E7D5B] dark:text-[#72C68B]'
-                : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-white'
+                ? 'border-[var(--accent-primary)] text-[var(--accent-ink)]'
+                : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
             <HelpCircle size={13} />
@@ -395,7 +402,7 @@ export const AIReasoningLabModal: React.FC<AIReasoningLabModalProps> = ({
         </div>
 
         {/* TAB BODY */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 bg-[#F7F9F6]/50 dark:bg-[#101510]/50">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 bg-[var(--bg-base)]">
           
           {/* TAB 1: VISUAL FLOWCHART & INTERACTIVE SIMULATOR (IMAGE 1) */}
           {activeTab === 'flowchart' && (
@@ -630,7 +637,7 @@ export const AIReasoningLabModal: React.FC<AIReasoningLabModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setSimStep(prev => (prev < 3 ? prev + 1 : 0))}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#2E7D5B] text-white text-xs font-bold hover:bg-[#205C43] transition-colors cursor-pointer"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--accent-primary)] text-[var(--accent-text)] text-xs font-semibold hover:opacity-95 transition-opacity cursor-pointer"
                     >
                       <span>{simStep < 3 ? 'Next Step →' : 'Restart Cycle'}</span>
                     </button>
@@ -885,7 +892,7 @@ export const AIReasoningLabModal: React.FC<AIReasoningLabModalProps> = ({
                   onLoadAsMindMap(AI_REASONING_MINDMAP_DATA);
                   onClose();
                 }}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#2E7D5B] text-white text-xs font-bold hover:bg-[#205C43] transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--accent-primary)] text-[var(--accent-text)] text-xs font-semibold hover:opacity-95 transition-opacity cursor-pointer"
               >
                 <GitBranch size={13} />
                 <span>Render Mind Map</span>

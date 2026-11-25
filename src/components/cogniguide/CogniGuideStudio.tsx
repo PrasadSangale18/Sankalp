@@ -373,29 +373,30 @@ export const CogniGuideStudio: React.FC<CogniGuideStudioProps> = ({
     : `${branchCount} branches`;
 
   return (
-    <div className={`w-full flex flex-col items-center justify-start ${isModal ? 'p-2 sm:p-4' : 'p-4 sm:p-6'} bg-[#F7F9F6] dark:bg-[#0A0E14] text-slate-800 dark:text-slate-100 transition-colors`}>
+    <div className={`w-full flex flex-col items-center justify-start ${isModal ? 'p-2 sm:p-4' : 'p-4 sm:p-6'} bg-[var(--bg-base)] text-[var(--text-primary)] transition-colors`}>
       
-      {/* 1. TOP COGNIGUIDE STUDIO CARD (Matching the exact design of the user's reference) */}
-      <div className="w-full max-w-xl rounded-3xl bg-[#0E1520] border border-[#1A2536] shadow-2xl p-5 sm:p-7 text-white relative overflow-hidden">
+      {/* 1. TOP COGNIGUIDE STUDIO CARD */}
+      <div className="w-full max-w-xl rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-2xl p-5 sm:p-7 text-[var(--text-primary)] relative overflow-hidden">
         
         {/* Glow halo header backdrop */}
-        <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-80 h-40 bg-blue-600/15 blur-3xl pointer-events-none rounded-full" />
+        <div className="absolute -top-20 left-1/2 -translate-x-1/2 w-80 h-40 bg-blue-600/10 blur-3xl pointer-events-none rounded-full" />
 
         {/* Modal Close Button if opened in modal */}
         {isModal && onClose && (
           <button
             type="button"
+            aria-label="Close Studio"
             onClick={onClose}
-            className="absolute top-4 right-4 p-2 rounded-full text-slate-400 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
+            className="absolute top-4 right-4 p-2 rounded-full text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] transition-colors cursor-pointer"
             title="Close Studio"
           >
             <X size={16} />
           </button>
         )}
 
-        {/* Segmented Top Pill Tabs: [ Mind Map ] [ Flashcards ] [ Quizzes ] [ Template Hub 🌟 ] */}
+        {/* Segmented Top Pill Tabs */}
         <div className="flex items-center justify-center mb-6">
-          <div className="inline-flex items-center bg-[#131B26] border border-[#1E293B] rounded-full p-1 shadow-inner flex-wrap justify-center gap-1">
+          <div className="inline-flex items-center ui-segmented rounded-full p-1 flex-wrap justify-center gap-1">
             {[
               { id: 'mindmap', label: 'Mind Map' },
               { id: 'flashcards', label: 'Flashcards' },
@@ -409,12 +410,11 @@ export const CogniGuideStudio: React.FC<CogniGuideStudioProps> = ({
                   type="button"
                   onClick={() => {
                     setActiveMode(tab.id as CogniGuideMode);
-                    // If results exist in the target mode, keep them, otherwise reset view
                   }}
                   className={`px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
                     isActive
-                      ? 'bg-[#0B1017] text-[#3B82F6] shadow-[0_0_12px_rgba(59,130,246,0.3)] font-bold border border-[#2563EB]/40'
-                      : 'text-slate-400 hover:text-white hover:bg-white/[0.04]'
+                      ? 'bg-[var(--bg-surface)] text-[var(--accent-ink)] shadow-xs font-bold border border-[var(--border-default)]'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)]'
                   }`}
                 >
                   {tab.label}
@@ -432,7 +432,7 @@ export const CogniGuideStudio: React.FC<CogniGuideStudioProps> = ({
           className={`relative border-2 border-dashed rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center text-center transition-all duration-300 ${
             isDragging 
               ? 'border-blue-500 bg-blue-500/10' 
-              : 'border-[#1E2A3C] hover:border-[#2D4059] bg-[#0A1017]/80'
+              : 'border-[var(--border-default)] hover:border-[var(--border-strong)] bg-[var(--bg-surface-elevated)]'
           }`}
         >
           <input
@@ -448,23 +448,23 @@ export const CogniGuideStudio: React.FC<CogniGuideStudioProps> = ({
           />
 
           {/* Cloud Upload Icon in circular gradient */}
-          <div className="w-14 h-14 rounded-full bg-blue-500/10 border border-blue-500/20 flex items-center justify-center mb-3 shadow-[0_0_15px_rgba(59,130,246,0.2)]">
-            <UploadCloud className="w-7 h-7 text-[#3B82F6]" />
+          <div className="w-14 h-14 rounded-full bg-blue-500/10 border border-blue-500/20 flex items-center justify-center mb-3 shadow-xs">
+            <UploadCloud className="w-7 h-7 text-blue-500" />
           </div>
 
           {/* Upload Text */}
-          <p className="text-base sm:text-lg font-bold text-slate-100 tracking-tight">
+          <p className="text-base sm:text-lg font-bold text-[var(--text-primary)] tracking-tight">
             Drop files here or{' '}
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="text-[#3B82F6] hover:text-[#60A5FA] underline font-bold cursor-pointer"
+              className="text-[var(--accent-ink)] hover:opacity-80 underline font-bold cursor-pointer"
             >
               browse
             </button>
           </p>
 
-          <p className="text-xs text-slate-400 mt-1 font-medium">
+          <p className="text-xs text-[var(--text-secondary)] mt-1 font-medium">
             Support for PDF, DOCX, Images, and Markdown
           </p>
 

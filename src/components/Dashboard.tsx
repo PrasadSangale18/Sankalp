@@ -137,7 +137,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
       case 'trending': return <TrendingUp size={15} className="text-amber-500" />;
       case 'hourglass': return <Hourglass size={15} className="text-purple-500" />;
       case 'brain': return <Brain size={15} className="text-cyan-500" />;
-      default: return <Sparkles size={15} className="text-[#2E7D5B]" />;
+      default: return <Sparkles size={15} style={{ color: 'var(--accent-ink)' }} />;
     }
   };
 
@@ -902,7 +902,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                     <div 
                       key={p.name}
                       onClick={() => onSelectPillar?.(p.id)}
-                      className="p-3.5 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/60 dark:border-white/[0.05] hover:border-[#2E7D5B]/50 transition-all cursor-pointer group space-y-2"
+                      className="p-3.5 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/60 dark:border-white/[0.05] hover:border-[var(--accent-primary)]/50 transition-all cursor-pointer group space-y-2"
                     >
                       <div className="flex items-center justify-between">
                         <span className="flex items-center gap-1.5 text-[13px] font-semibold text-[var(--text-primary)]">

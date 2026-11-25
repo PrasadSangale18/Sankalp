@@ -344,7 +344,7 @@ export const NotionSidePeekPanel: React.FC<NotionSidePeekPanelProps> = ({
           <button
             type="button"
             onClick={handlePush}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white text-xs font-bold transition-all cursor-pointer shadow-sm shadow-[#2E7D5B]/20 active:scale-95"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[var(--accent-primary)] hover:opacity-95 text-[var(--accent-text)] text-xs font-semibold transition-all cursor-pointer shadow-sm active:scale-95"
             title="Push note directly to Sankalp's Second Brain Database"
           >
             {savedToDb ? <Check size={13} /> : <BookOpen size={13} />}

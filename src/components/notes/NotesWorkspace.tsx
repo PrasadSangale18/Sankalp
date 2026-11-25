@@ -506,7 +506,7 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 4px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <div style={{ width: 28, height: 28, borderRadius: 8, background: "rgba(99, 102, 241, 0.15)", color: "#6366f1", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <div className="ui-icon-accent" style={{ width: 28, height: 28, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center" }}>
                   <FileText size={16} />
                 </div>
                 <span style={{ fontSize: 14, fontWeight: 700, color: "var(--text-primary)", letterSpacing: "-0.01em" }}>Notes</span>
@@ -565,10 +565,10 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
 
             {[
               { id: 'all', label: 'All Notes', icon: FileText, count: viewCounts.all },
-              { id: 'pinned', label: 'Pinned', icon: Pin, count: viewCounts.pinned, color: '#6366f1' },
+              { id: 'pinned', label: 'Pinned', icon: Pin, count: viewCounts.pinned, color: 'var(--accent-ink)' },
               { id: 'favorites', label: 'Favorites', icon: Star, count: viewCounts.favorites, color: '#a855f7' },
               { id: 'archived', label: 'Archived', icon: Archive, count: viewCounts.archived },
-              { id: 'trash', label: 'Trash', icon: Trash2, count: viewCounts.trash, color: '#ef4444' }
+              { id: 'trash', label: 'Trash', icon: Trash2, count: viewCounts.trash, color: 'var(--status-danger)' }
             ].map(v => {
               const Icon = v.icon;
               const isActive = selectedView === v.id && !selectedNotebook;
@@ -803,7 +803,7 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
                   {/* Title & Status Badges */}
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6 }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 6, overflow: "hidden" }}>
-                      {note.pinned && <Pin size={11} color="#6366f1" fill="#6366f1" />}
+                      {note.pinned && <Pin size={11} style={{ color: "var(--accent-ink)" }} fill="currentColor" />}
                       {note.isFavorite && <Star size={11} color="#a855f7" fill="#a855f7" />}
                       <span style={{ 
                         fontSize: 13.5, 
@@ -1013,14 +1013,16 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
                 <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
                   {/* Color Picker Toggle */}
                   <div style={{ position: "relative" }}>
-                    <button
-                      onClick={() => setShowColorPicker(prev => !prev)}
-                      className="btn-ghost"
-                      style={{ padding: 6, color: colorPalette.dotColor }}
-                      title="Set Note Color Label (Google Keep)"
-                    >
-                      <Palette size={15} />
-                    </button>
+                      <button
+                        type="button"
+                        aria-label="Set note color label"
+                        onClick={() => setShowColorPicker(prev => !prev)}
+                        className="btn-ghost"
+                        style={{ padding: 6, color: colorPalette.dotColor }}
+                        title="Set Note Color Label (Google Keep)"
+                      >
+                        <Palette size={15} />
+                      </button>
 
                     {showColorPicker && (
                       <div 
@@ -1043,6 +1045,8 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
                         {Object.values(NOTE_COLOR_PALETTES).map(pal => (
                           <button
                             key={pal.id}
+                            type="button"
+                            aria-label={`Color ${pal.label}`}
                             onClick={() => {
                               updateItem(activeNote.id, { color: pal.id as NoteColorId });
                               setShowColorPicker(false);
@@ -1052,7 +1056,7 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
                               height: 28,
                               borderRadius: "50%",
                               background: pal.dotColor,
-                              border: activeNote.color === pal.id ? "2px solid #fff" : "1px solid rgba(0,0,0,0.2)",
+                              border: activeNote.color === pal.id ? "2px solid var(--text-primary)" : "1px solid var(--border-strong)",
                               cursor: "pointer"
                             }}
                             title={pal.label}
@@ -1064,16 +1068,20 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
 
                   {/* Pin Button */}
                   <button
+                    type="button"
+                    aria-label={activeNote.pinned ? "Unpin note" : "Pin note to top"}
                     onClick={() => updateItem(activeNote.id, { pinned: !activeNote.pinned })}
                     className="btn-ghost"
-                    style={{ padding: 6, color: activeNote.pinned ? "#6366f1" : "var(--text-tertiary)" }}
+                    style={{ padding: 6, color: activeNote.pinned ? "var(--accent-ink)" : "var(--text-tertiary)" }}
                     title={activeNote.pinned ? "Unpin note" : "Pin note to top"}
                   >
-                    <Pin size={15} fill={activeNote.pinned ? "#6366f1" : "none"} />
+                    <Pin size={15} fill={activeNote.pinned ? "currentColor" : "none"} />
                   </button>
 
                   {/* Favorite Star Button */}
                   <button
+                    type="button"
+                    aria-label={activeNote.isFavorite ? "Remove from Favorites" : "Add to Favorites"}
                     onClick={() => updateItem(activeNote.id, { isFavorite: !activeNote.isFavorite })}
                     className="btn-ghost"
                     style={{ padding: 6, color: activeNote.isFavorite ? "#a855f7" : "var(--text-tertiary)" }}
@@ -1084,9 +1092,11 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
 
                   {/* Focus Mode Button */}
                   <button
+                    type="button"
+                    aria-label={isFocusMode ? "Exit Focus Mode" : "Distraction-Free Focus Mode"}
                     onClick={() => setIsFocusMode(prev => !prev)}
                     className="btn-ghost"
-                    style={{ padding: 6, color: isFocusMode ? "var(--accent-hover)" : "var(--text-tertiary)" }}
+                    style={{ padding: 6, color: isFocusMode ? "var(--accent-ink)" : "var(--text-tertiary)" }}
                     title={isFocusMode ? "Exit Focus Mode (Esc)" : "Distraction-Free Focus Mode (Cmd+Shift+F)"}
                   >
                     {isFocusMode ? <Minimize2 size={15} /> : <Maximize2 size={15} />}

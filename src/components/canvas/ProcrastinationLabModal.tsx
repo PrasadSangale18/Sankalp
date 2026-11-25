@@ -367,10 +367,10 @@ export const ProcrastinationLabModal: React.FC<ProcrastinationLabModalProps> = (
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-5xl bg-white dark:bg-[#0D1117] border border-emerald-500/30 rounded-3xl shadow-[0_25px_60px_rgba(16,185,129,0.18)] flex flex-col text-slate-900 dark:text-slate-100 overflow-hidden max-h-[92vh]">
+      <div role="dialog" aria-modal="true" aria-labelledby="procrastination-lab-title" className="relative w-full max-w-5xl bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-3xl shadow-2xl flex flex-col text-[var(--text-primary)] overflow-hidden max-h-[92vh]">
         
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 bg-gradient-to-r from-emerald-500/10 via-emerald-500/5 to-transparent border-b border-slate-200 dark:border-white/[0.08]">
+        <div className="flex items-center justify-between px-6 py-4 bg-[var(--bg-surface-elevated)] border-b border-[var(--border-default)]">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-md shadow-emerald-500/30">
               <Flame size={20} className="fill-current animate-pulse" />
@@ -417,7 +417,7 @@ export const ProcrastinationLabModal: React.FC<ProcrastinationLabModalProps> = (
               <button
                 type="button"
                 onClick={() => onSaveToNotes('Psychology of Procrastination & Productivity Science', generateMarkdownReport())}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white text-xs font-bold transition-all cursor-pointer active:scale-95 shadow-sm shadow-[#2E7D5B]/30"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--accent-primary)] hover:opacity-95 text-[var(--accent-text)] text-xs font-semibold transition-all cursor-pointer active:scale-95 shadow-sm"
               >
                 <BookOpen size={13} />
                 <span>Save Note</span>
@@ -435,7 +435,7 @@ export const ProcrastinationLabModal: React.FC<ProcrastinationLabModalProps> = (
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex items-center gap-1 px-6 pt-3 border-b border-slate-200 dark:border-white/[0.08] bg-slate-50/50 dark:bg-white/[0.01]">
+        <div className="flex items-center gap-1 px-6 pt-3 border-b border-[var(--border-default)] bg-[var(--bg-base)] overflow-x-auto">
           {[
             { id: 'neuroscience', label: '1. Neuroscience & Why We Delay', icon: Brain },
             { id: 'archetypes', label: '2. The 4 Procrastinator Archetypes', icon: Target },

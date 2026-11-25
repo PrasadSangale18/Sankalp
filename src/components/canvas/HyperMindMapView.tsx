@@ -3034,18 +3034,18 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
     <div className={`flex flex-col h-full w-full bg-[var(--bg-canvas)] text-[var(--text-primary)] select-none overflow-hidden relative ${className}`}>
       
       {/* DOCKED TOP MIND MAP COMMAND BAR (Clean integrated header, never floats over or slices canvas nodes) */}
-      <div className="h-11 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 backdrop-blur-md px-3 sm:px-4 flex items-center justify-between shrink-0 z-30 gap-2 overflow-x-auto shadow-2xs">
+      <div className="h-11 border-b border-[var(--border-default)] bg-[var(--bg-surface)]/95 backdrop-blur-md px-3 sm:px-4 flex items-center justify-between shrink-0 z-30 gap-2 overflow-x-auto shadow-2xs">
         {/* LEFT: View Mode & Drawer Controls & Shortcut Hint */}
         <div className="flex items-center gap-2 shrink-0">
           {/* Visual / Outline Switcher */}
-          <div className="flex items-center bg-[#EAF2E8] dark:bg-[#202A21] rounded-xl p-0.5 shrink-0">
+          <div className="flex items-center ui-segmented p-0.5 rounded-xl shrink-0">
             <button
               type="button"
               onClick={() => setViewMode('mindmap')}
               className={`p-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                 viewMode === 'mindmap'
-                  ? 'bg-white dark:bg-[#101510] text-[#2E7D5B] dark:text-[#72C68B] shadow-xs'
-                  : 'text-[#667166] dark:text-slate-400 hover:text-[#202820] dark:hover:text-white'
+                  ? 'bg-[var(--bg-surface)] text-[var(--accent-ink)] shadow-xs'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
               title="Interactive Visual Mind Map Canvas"
             >
@@ -3057,8 +3057,8 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
               onClick={() => setViewMode('outline')}
               className={`p-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                 viewMode === 'outline'
-                  ? 'bg-white dark:bg-[#101510] text-[#2E7D5B] dark:text-[#72C68B] shadow-xs'
-                  : 'text-[#667166] dark:text-slate-400 hover:text-[#202820] dark:hover:text-white'
+                  ? 'bg-[var(--bg-surface)] text-[var(--accent-ink)] shadow-xs'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
               title="Hierarchical Document & Bullet Editor"
             >
@@ -3067,7 +3067,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
             </button>
           </div>
 
-          <div className="w-px h-5 bg-[#E1E8DF] dark:bg-[#303B30] mx-0.5 shrink-0" />
+          <div className="w-px h-5 bg-[var(--border-default)] mx-0.5 shrink-0" />
 
           {/* Nodes Drawer Toggle */}
           <button
@@ -3075,14 +3075,14 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
             onClick={() => setShowNodesDrawer(prev => !prev)}
             className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 ${
               showNodesDrawer
-                ? 'bg-[#EAF2E8] dark:bg-[#202C20] text-[#2E7D5B] dark:text-[#72C68B]'
-                : 'text-[#667166] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.08]'
+                ? 'ui-badge-accent'
+                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)]'
             }`}
             title="Toggle ThoughtFlow Nodes Drawer"
           >
             <ListOrdered size={13} />
             <span className="hidden md:inline">Nodes</span>
-            <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-black/5 dark:bg-white/10 font-mono font-bold">
+            <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] font-mono font-bold">
               {layout.allNodes.length}
             </span>
           </button>
@@ -3093,8 +3093,8 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
             onClick={() => setShowSplitTable(prev => !prev)}
             className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 ${
               showSplitTable
-                ? 'bg-[#EAF2E8] dark:bg-[#202C20] text-[#2E7D5B] dark:text-[#72C68B]'
-                : 'text-[#667166] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.08]'
+                ? 'ui-badge-accent'
+                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)]'
             }`}
             title="Toggle Database Table Split View"
           >
@@ -3107,36 +3107,37 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
             <button
               type="button"
               onClick={() => setShowShortcutsHelp(!showShortcutsHelp)}
-              className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#F7F9F6] dark:bg-[#202A21] border border-[#E1E8DF] dark:border-[#303B30] text-[11px] text-[#667166] dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer select-none"
+              className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer select-none"
               title="Keyboard Shortcuts & Editing Guide"
             >
-              <HelpCircle size={12} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+              <HelpCircle size={12} className="text-[var(--accent-ink)]" />
               <span className="hidden xl:inline font-mono font-medium">Shortcuts</span>
             </button>
 
             {showShortcutsHelp && (
               <div 
                 onClick={(e) => e.stopPropagation()}
-                className="absolute top-full mt-2 left-0 w-72 rounded-2xl bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-2xl p-3 z-50 animate-in fade-in zoom-in-95 duration-150 text-xs space-y-2"
+                className="absolute top-full mt-2 left-0 w-72 rounded-2xl bg-[var(--popover)] border border-[var(--border-default)] shadow-2xl p-3 z-50 animate-in fade-in zoom-in-95 duration-150 text-xs space-y-2"
               >
-                <div className="flex items-center justify-between pb-1.5 border-b border-[#E1E8DF] dark:border-[#2A352A]">
-                  <span className="font-bold text-slate-800 dark:text-white font-mono text-[11px] uppercase tracking-wider">
+                <div className="flex items-center justify-between pb-1.5 border-b border-[var(--border-default)]">
+                  <span className="font-bold text-[var(--text-primary)] font-mono text-[11px] uppercase tracking-wider">
                     Mind Map Controls
                   </span>
                   <button 
                     type="button" 
+                    aria-label="Close shortcuts guide"
                     onClick={() => setShowShortcutsHelp(false)}
-                    className="p-1 rounded text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer"
+                    className="p-1 rounded text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
                   >
                     <X size={12} />
                   </button>
                 </div>
-                <div className="space-y-1.5 text-[11.5px] font-mono text-slate-600 dark:text-slate-300">
-                  <div className="flex items-center justify-between"><kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/10 font-bold text-slate-900 dark:text-white">Tab</kbd><span>Add child node</span></div>
-                  <div className="flex items-center justify-between"><kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/10 font-bold text-slate-900 dark:text-white">Enter</kbd><span>Add sibling node</span></div>
-                  <div className="flex items-center justify-between"><kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/10 font-bold text-slate-900 dark:text-white">Dbl-Click</kbd><span>Edit node text</span></div>
-                  <div className="flex items-center justify-between"><kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/10 font-bold text-slate-900 dark:text-white">Del / Backspace</kbd><span>Delete node</span></div>
-                  <div className="flex items-center justify-between"><kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/10 font-bold text-slate-900 dark:text-white">Drag &amp; Drop</kbd><span>Reorder / reparent</span></div>
+                <div className="space-y-1.5 text-[11.5px] font-mono text-[var(--text-secondary)]">
+                  <div className="flex items-center justify-between"><kbd className="kbd">Tab</kbd><span>Add child node</span></div>
+                  <div className="flex items-center justify-between"><kbd className="kbd">Enter</kbd><span>Add sibling node</span></div>
+                  <div className="flex items-center justify-between"><kbd className="kbd">Dbl-Click</kbd><span>Edit node text</span></div>
+                  <div className="flex items-center justify-between"><kbd className="kbd">Del / Backspace</kbd><span>Delete node</span></div>
+                  <div className="flex items-center justify-between"><kbd className="kbd">Drag &amp; Drop</kbd><span>Reorder / reparent</span></div>
                 </div>
               </div>
             )}
@@ -3150,10 +3151,10 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
             <button
               type="button"
               onClick={() => setShowTemplateMenu(prev => !prev)}
-              className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold text-[#202820] dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-all cursor-pointer"
+              className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] transition-all cursor-pointer"
               title="Mind Map Templates"
             >
-              <BookOpen size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+              <BookOpen size={13} className="text-[var(--accent-ink)]" />
               <span className="hidden sm:inline">Templates</span>
               <ChevronDown size={11} className={`transition-transform ${showTemplateMenu ? 'rotate-180' : ''}`} />
             </button>
@@ -3161,16 +3162,17 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
             {showTemplateMenu && (
               <div 
                 onClick={(e) => e.stopPropagation()}
-                className="absolute top-full mt-1.5 left-0 w-64 rounded-2xl bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 duration-150"
+                className="absolute top-full mt-1.5 left-0 w-64 rounded-2xl bg-[var(--popover)] border border-[var(--border-default)] shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 duration-150"
               >
-                <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-[#E1E8DF] dark:border-[#2A352A] px-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-[var(--border-default)] px-2">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
                     Mind Map Templates
                   </span>
                   <button
                     type="button"
+                    aria-label="Close templates menu"
                     onClick={() => setShowTemplateMenu(false)}
-                    className="text-slate-400 hover:text-slate-700 dark:hover:text-white p-0.5 rounded cursor-pointer"
+                    className="text-[var(--text-muted)] hover:text-[var(--text-primary)] p-0.5 rounded cursor-pointer"
                   >
                     <X size={11} />
                   </button>
@@ -3183,7 +3185,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                     handleLoadFromLifeOS();
                     setShowTemplateMenu(false);
                   }}
-                  className="w-full flex items-center gap-2 px-2.5 py-2 mb-1.5 rounded-xl bg-[#EAF2E8] dark:bg-[#202A21] text-[#2E7D5B] dark:text-[#72C68B] text-xs font-bold hover:bg-[#DCE5D8] dark:hover:bg-[#253625] transition-colors cursor-pointer"
+                  className="w-full flex items-center gap-2 px-2.5 py-2 mb-1.5 rounded-xl sankalp-btn-soft text-xs font-bold transition-colors cursor-pointer"
                 >
                   <Sparkles size={13} />
                   <span>Sync 5 Life Pillars</span>
@@ -3201,10 +3203,10 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                         showToast(`Loaded ${t.name}`);
                         setShowTemplateMenu(false);
                       }}
-                      className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-white/[0.06] text-left text-xs font-medium text-slate-800 dark:text-slate-200 transition-colors cursor-pointer"
+                      className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl hover:bg-[var(--bg-surface-elevated)] text-left text-xs font-medium text-[var(--text-primary)] transition-colors cursor-pointer"
                     >
                       <span className="truncate">{t.name}</span>
-                      <ChevronRight size={11} className="text-slate-400 shrink-0" />
+                      <ChevronRight size={11} className="text-[var(--text-muted)] shrink-0" />
                     </button>
                   ))}
                 </div>
@@ -3216,7 +3218,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
           <button
             type="button"
             onClick={() => setShowAiModal(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#2E7D5B] to-[#4CAF50] text-white text-xs font-bold shadow-sm shadow-[#2E7D5B]/25 hover:opacity-90 active:scale-95 transition-all cursor-pointer shrink-0"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl sankalp-btn-primary text-xs font-bold active:scale-95 transition-all cursor-pointer shrink-0"
             title="AI Mind Map Generator"
           >
             <Sparkles size={12} className="animate-pulse" />
@@ -3227,10 +3229,10 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
           <button
             type="button"
             onClick={() => setShowProcrastinationLab(true)}
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-all cursor-pointer shrink-0"
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold text-[var(--accent-ink)] hover:bg-[var(--bg-surface-elevated)] transition-all cursor-pointer shrink-0"
             title="Anti-Procrastination Science Lab"
           >
-            <Flame size={12} className="text-emerald-500 fill-emerald-500/30" />
+            <Flame size={12} className="text-[var(--accent-ink)]" />
             <span className="hidden xl:inline">Procrastination</span>
           </button>
 
@@ -3238,7 +3240,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
           <button
             type="button"
             onClick={() => setShowReasoningLab(true)}
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold text-purple-700 dark:text-purple-300 hover:bg-purple-50 dark:hover:bg-purple-950/40 transition-all cursor-pointer shrink-0"
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold text-purple-600 dark:text-purple-400 hover:bg-purple-500/10 transition-all cursor-pointer shrink-0"
             title="AI Reasoning Lab (Forward/Backward Chaining)"
           >
             <Brain size={12} className="text-purple-500" />
@@ -3249,23 +3251,21 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
           <button
             type="button"
             onClick={() => setShowSystemsThinkingLab(true)}
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold text-cyan-700 dark:text-cyan-300 hover:bg-cyan-50 dark:hover:bg-cyan-950/40 transition-all cursor-pointer shrink-0"
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold text-cyan-600 dark:text-cyan-400 hover:bg-cyan-500/10 transition-all cursor-pointer shrink-0"
             title="Systems Thinking: See the Whole. Solve the Real."
           >
             <Workflow size={12} className="text-cyan-500" />
             <span className="hidden xl:inline">Systems Thinking</span>
           </button>
 
-
-
           {/* Import Markdown / Document */}
           <button
             type="button"
             onClick={() => setShowImportModal(true)}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-colors cursor-pointer shrink-0"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] transition-colors cursor-pointer shrink-0"
             title="Import Markdown Outline or Notes"
           >
-            <FileDown size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+            <FileDown size={13} className="text-[var(--accent-ink)]" />
             <span className="hidden lg:inline">Import</span>
           </button>
 
@@ -3274,26 +3274,26 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
             <button
               type="button"
               onClick={() => setShowExportDropdown(prev => !prev)}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-colors cursor-pointer shrink-0"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] transition-colors cursor-pointer shrink-0"
               title="Export Mind Map to Markdown Outline or JSON"
             >
-              <Download size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+              <Download size={13} className="text-[var(--accent-ink)]" />
               <span className="hidden lg:inline">Export</span>
             </button>
             {showExportDropdown && (
-              <div className="absolute right-0 top-full mt-1.5 w-48 rounded-2xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-xl p-1.5 z-50 animate-in fade-in duration-150">
+              <div className="absolute right-0 top-full mt-1.5 w-48 rounded-2xl bg-[var(--popover)] border border-[var(--border-default)] shadow-xl p-1.5 z-50 animate-in fade-in duration-150">
                 <button
                   type="button"
                   onClick={() => { setShowExportDropdown(false); handleExportMarkdown(); }}
-                  className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs text-left font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                  className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs text-left font-medium text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] transition-colors cursor-pointer"
                 >
-                  <FileText size={13} className="text-emerald-500" />
+                  <FileText size={13} className="text-[var(--accent-ink)]" />
                   <span>Markdown Outline (.md)</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => { setShowExportDropdown(false); handleCopyMarkdown(); }}
-                  className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs text-left font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                  className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs text-left font-medium text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] transition-colors cursor-pointer"
                 >
                   <Copy size={13} className="text-sky-500" />
                   <span>Copy Outline to Clipboard</span>
@@ -3301,7 +3301,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                 <button
                   type="button"
                   onClick={() => { setShowExportDropdown(false); handleExportJSON(); }}
-                  className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs text-left font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                  className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs text-left font-medium text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] transition-colors cursor-pointer"
                 >
                   <Download size={13} className="text-amber-500" />
                   <span>Full Backup (.json)</span>
@@ -3313,11 +3313,12 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
           {/* Side-Peek Toggle */}
           <button
             type="button"
+            aria-label="Toggle side-peek note inspector"
             onClick={() => setShowSidePeek(prev => !prev)}
             className={`p-1.5 rounded-xl transition-all cursor-pointer shrink-0 ${
               showSidePeek
-                ? 'bg-[#EAF2E8] dark:bg-[#202C20] text-[#2E7D5B] dark:text-[#72C68B]'
-                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.08]'
+                ? 'ui-badge-accent'
+                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)]'
             }`}
             title="Toggle Side-Peek note inspector"
           >
@@ -3327,22 +3328,24 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
           {/* Share Button */}
           <button
             type="button"
+            aria-label="Share mind map"
             onClick={() => setShowShareModal(true)}
-            className="p-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-colors cursor-pointer shrink-0"
+            className="p-1.5 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] transition-colors cursor-pointer shrink-0"
             title="Share & Collaborate"
           >
             <Share2 size={13} />
           </button>
 
           {/* Palette Themes */}
-          <div className="flex items-center gap-1 bg-[#EAF2E8] dark:bg-[#202A21] rounded-xl p-1 shrink-0">
+          <div className="flex items-center gap-1 bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] rounded-xl p-1 shrink-0">
             {(Object.keys(COLOR_PALETTES) as ColorTheme[]).map(themeKey => (
               <button
                 key={themeKey}
                 type="button"
+                aria-label={`Use ${COLOR_PALETTES[themeKey].name} canvas palette`}
                 onClick={() => setColorTheme(themeKey)}
                 className={`w-3.5 h-3.5 rounded-full transition-transform cursor-pointer ${
-                  colorTheme === themeKey ? 'scale-125 ring-2 ring-[#2E7D5B] dark:ring-[#72C68B]' : 'hover:scale-110 opacity-75'
+                  colorTheme === themeKey ? 'scale-125 ring-2 ring-[var(--accent-primary)]' : 'hover:scale-110 opacity-75'
                 }`}
                 style={{ backgroundColor: COLOR_PALETTES[themeKey].branches[0] }}
                 title={COLOR_PALETTES[themeKey].name}
@@ -3353,8 +3356,9 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
           {/* Copy Markdown Button */}
           <button
             type="button"
+            aria-label="Copy mind map as Markdown outline"
             onClick={handleCopyMarkdown}
-            className="p-1.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-colors cursor-pointer shrink-0"
+            className="p-1.5 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] transition-colors cursor-pointer shrink-0"
             title="Copy as Markdown outline"
           >
             <Copy size={13} />
@@ -3364,7 +3368,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
           <button
             type="button"
             onClick={handleSaveToNotes}
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] text-white text-xs font-bold transition-all cursor-pointer shadow-xs shrink-0"
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl sankalp-btn-primary text-xs font-bold transition-all cursor-pointer shrink-0"
             title="Save Mind Map to Notes & Knowledge"
           >
             <BookOpen size={12} />
@@ -3376,27 +3380,30 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
         <div className="flex items-center gap-1 shrink-0">
           <button
             type="button"
+            aria-label="Zoom in"
             onClick={handleZoomIn}
-            className="p-1.5 rounded-xl text-[#202820] dark:text-white hover:bg-[#EAF2E8] dark:hover:bg-[#202A21] transition-colors cursor-pointer"
+            className="p-1.5 rounded-xl text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] transition-colors cursor-pointer"
             title="Zoom In"
           >
             <ZoomIn size={14} />
           </button>
           <button
             type="button"
+            aria-label="Zoom out"
             onClick={handleZoomOut}
-            className="p-1.5 rounded-xl text-[#202820] dark:text-white hover:bg-[#EAF2E8] dark:hover:bg-[#202A21] transition-colors cursor-pointer"
+            className="p-1.5 rounded-xl text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] transition-colors cursor-pointer"
             title="Zoom Out"
           >
             <ZoomOut size={14} />
           </button>
-          <div className="px-1.5 py-0.5 text-xs font-mono font-bold text-[#667166] dark:text-slate-400">
+          <div className="px-1.5 py-0.5 text-xs font-mono font-bold text-[var(--text-secondary)] tabular-nums">
             {Math.round(zoom * 100)}%
           </div>
           <button
             type="button"
+            aria-label="Fit mind map to center"
             onClick={handleFitView}
-            className="p-1.5 rounded-xl text-[#202820] dark:text-white hover:bg-[#EAF2E8] dark:hover:bg-[#202A21] transition-colors cursor-pointer"
+            className="p-1.5 rounded-xl text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] transition-colors cursor-pointer"
             title="Fit to Center"
           >
             <Maximize2 size={14} />
@@ -3407,32 +3414,34 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
       {/* MAIN WORKSPACE AREA (SPLIT SCREEN FOR NOTION SIDE-PEEK & DATABASE TABLE) */}
       <div className="flex-1 relative overflow-hidden flex">
         
-        {/* Left: ThoughtFlow Nodes Outliner Drawer (Image 2) */}
+        {/* Left: ThoughtFlow Nodes Outliner Drawer */}
         {showNodesDrawer && (
-          <div className="w-56 sm:w-64 border-r border-[#E1E8DF] dark:border-[#303B30] bg-white/95 dark:bg-[#151C15]/95 backdrop-blur-md flex flex-col shrink-0 z-20 animate-in slide-in-from-left-4 duration-200">
-            <div className="p-2.5 border-b border-[#E1E8DF] dark:border-[#2A352A] flex items-center justify-between gap-1.5 bg-[#F7F9F6] dark:bg-[#131913]">
+          <div className="w-56 sm:w-64 border-r border-[var(--border-default)] bg-[var(--bg-surface)]/95 backdrop-blur-md flex flex-col shrink-0 z-20 animate-in slide-in-from-left-4 duration-200">
+            <div className="p-2.5 border-b border-[var(--border-default)] flex items-center justify-between gap-1.5 bg-[var(--bg-surface-elevated)]">
               <button
                 type="button"
+                aria-label="Collapse nodes drawer"
                 onClick={() => setShowNodesDrawer(false)}
-                className="p-1 rounded text-slate-400 hover:text-slate-800 dark:hover:text-white cursor-pointer"
+                className="p-1 rounded text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
                 title="Collapse Nodes Drawer"
               >
                 <ArrowLeft size={13} />
               </button>
               <div className="relative flex-1">
-                <Search size={11} className="absolute left-2 top-1/2 -translate-y-1/2 text-slate-400" />
+                <Search size={11} className="absolute left-2 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
                 <input
                   type="text"
                   value={nodeFilterQuery}
                   onChange={(e) => setNodeFilterQuery(e.target.value)}
                   placeholder="Q Nodes"
-                  className="w-full pl-6 pr-2 py-1 rounded-lg bg-white dark:bg-[#1C241C] border border-[#E1E8DF] dark:border-[#303B30] text-[11px] font-semibold text-slate-800 dark:text-white placeholder:text-slate-400 outline-none focus:border-[#2E7D5B]"
+                  className="w-full pl-6 pr-2 py-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-default)] text-[11px] font-semibold text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--border-focus)]"
                 />
               </div>
               <button
                 type="button"
+                aria-label="Add node"
                 onClick={() => addChildNode(selectedNodeId || rootData.id)}
-                className="p-1.5 rounded-lg bg-[#2E7D5B] text-white hover:bg-[#205C43] transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg sankalp-btn-primary transition-colors cursor-pointer"
                 title="Add node"
               >
                 <Plus size={12} />
@@ -3446,17 +3455,17 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                   onClick={() => handleSelectAndCenterNode(node.id)}
                   className={`flex items-center gap-1.5 px-2 py-1.5 rounded-xl cursor-pointer text-xs font-semibold transition-all group ${
                     selectedNodeId === node.id
-                      ? 'bg-[#EAF2E8] dark:bg-[#202C20] text-[#2E7D5B] dark:text-[#72C68B] font-bold border border-[#2E7D5B]/30'
-                      : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1C241C]'
+                      ? 'ui-badge-accent font-bold'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)]'
                   }`}
                   style={{ paddingLeft: `${Math.min(node.depth * 10 + 8, 40)}px` }}
                 >
-                  <span className="w-3.5 h-3.5 rounded bg-black/5 dark:bg-white/10 flex items-center justify-center font-mono text-[8px] font-black shrink-0">
+                  <span className="w-3.5 h-3.5 rounded bg-[var(--bg-surface-elevated)] flex items-center justify-center font-mono text-[8px] font-black shrink-0">
                     📄
                   </span>
                   <span className="truncate flex-1 text-[11px]">{node.text}</span>
                   {node.children && node.children.length > 0 && (
-                    <span className="text-[9px] px-1 py-0.2 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-500 font-mono shrink-0">
+                    <span className="text-[9px] px-1 py-0.2 rounded-full bg-[var(--bg-surface-elevated)] text-[var(--text-muted)] font-mono shrink-0">
                       {node.children.length}
                     </span>
                   )}
@@ -3601,7 +3610,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                                 ? 'ring-2 ring-offset-2 ring-offset-[var(--bg-canvas)] shadow-md scale-[1.02]'
                                 : 'hover:scale-[1.02]'
                             }`
-                      } ${isDragOver ? 'ring-4 ring-[#2E7D5B] ring-offset-2 border-dashed border-[#2E7D5B] scale-105 shadow-xl bg-emerald-50/80 dark:bg-emerald-950/50' : ''}`}
+                      } ${isDragOver ? 'ring-4 ring-[var(--accent-primary)] ring-offset-2 border-dashed border-[var(--accent-primary)] scale-105 shadow-xl bg-[var(--bg-surface-elevated)]' : ''}`}
                       style={{
                         backgroundColor: isRoot 
                           ? (node.branchColor || '#F59E0B')
@@ -3624,7 +3633,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                           value={editingText}
                           onChange={(e) => setEditingText(e.target.value)}
                           onBlur={handleFinishEditing}
-                          className="w-full bg-transparent border-none outline-none text-xs font-bold text-slate-900 dark:text-white px-0"
+                          className="w-full bg-transparent border-none outline-none text-xs font-bold text-[var(--text-primary)] px-0"
                           autoFocus
                         />
                       ) : (
@@ -3637,12 +3646,13 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                           {node.notes && (
                             <button
                               type="button"
+                              aria-label="Open node notes in Side-Peek"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 setSidePeekNodeId(node.id);
                                 setShowSidePeek(true);
                               }}
-                              className="text-emerald-500 opacity-75 hover:opacity-100 hover:scale-110 cursor-pointer shrink-0 transition-all p-0.5" 
+                              className="text-[var(--accent-ink)] opacity-75 hover:opacity-100 hover:scale-110 cursor-pointer shrink-0 transition-all p-0.5" 
                               title="Has notes — Open in Side-Peek"
                             >
                               <FileText size={11} />
@@ -3651,16 +3661,17 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                         </div>
                       )}
 
-                      {/* THOUGHTFLOW HOVER ACTION BUTTONS (Image 3 & 4) */}
+                      {/* THOUGHTFLOW HOVER ACTION BUTTONS */}
                       {!isEditing && (
                         <div className="flex items-center gap-1 ml-1 opacity-0 group-hover/node:opacity-100 transition-opacity shrink-0">
                           <button
                             type="button"
+                            aria-label={`Add child under ${node.text}`}
                             onClick={(e) => {
                               e.stopPropagation();
                               addChildNode(node.id);
                             }}
-                            className="w-4 h-4 rounded-full bg-[#2E7D5B] hover:bg-[#205C43] text-white flex items-center justify-center hover:scale-110 transition-transform cursor-pointer shadow-2xs"
+                            className="w-4 h-4 rounded-full sankalp-btn-primary flex items-center justify-center hover:scale-110 transition-transform cursor-pointer"
                             title="Add child node (+)"
                           >
                             <Plus size={10} strokeWidth={2.5} />
@@ -3668,14 +3679,15 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
 
                           <button
                             type="button"
+                            aria-label={`More options for ${node.text}`}
                             onClick={(e) => {
                               e.stopPropagation();
                               setNodeContextMenuId(nodeContextMenuId === node.id ? null : node.id);
                             }}
                             className={`w-4 h-4 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
                               nodeContextMenuId === node.id
-                                ? 'bg-slate-900 text-white dark:bg-white dark:text-black'
-                                : 'bg-black/10 dark:bg-white/15 text-slate-700 dark:text-slate-200 hover:bg-black/20'
+                                ? 'bg-[var(--accent-primary)] text-[var(--accent-text)]'
+                                : 'bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                             }`}
                             title="More options / Push to database"
                           >
@@ -3684,7 +3696,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                         </div>
                       )}
 
-                      {/* Collapse / Expand Toggle Button on branch forks (Image 1 Xiaomi count badge) */}
+                      {/* Collapse / Expand Toggle Button */}
                       {hasChildren && (
                         <button
                           type="button"
@@ -3694,8 +3706,8 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                           }}
                           className={`ml-1.5 rounded-full flex items-center justify-center transition-all cursor-pointer shrink-0 ${
                             node.isCollapsed
-                              ? 'px-2 py-0.5 min-w-[20px] h-5 bg-[#F59E0B]/20 text-[#F59E0B] border border-[#F59E0B]/50 hover:bg-[#F59E0B]/30 font-bold text-[10px]'
-                              : 'w-4 h-4 bg-black/10 dark:bg-white/15 hover:scale-110'
+                              ? 'px-2 py-0.5 min-w-[20px] h-5 bg-amber-500/20 text-amber-500 border border-amber-500/50 hover:bg-amber-500/30 font-bold text-[10px]'
+                              : 'w-4 h-4 bg-[var(--bg-surface-elevated)] hover:scale-110'
                           }`}
                           title={node.isCollapsed ? `Expand (${node.children.length} subtopics)` : 'Collapse subtopics'}
                         >
@@ -3708,34 +3720,35 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                       )}
                     </div>
 
-                    {/* DRAG-AND-DROP REPARENTING TOOLTIP INDICATOR (Image 3) */}
+                    {/* DRAG-AND-DROP REPARENTING TOOLTIP INDICATOR */}
                     {isDragOver && (
-                      <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 rounded-full bg-[#2E7D5B] text-white text-[9px] font-bold shadow-md z-30 animate-pulse pointer-events-none">
+                      <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 rounded-full sankalp-btn-primary text-[9px] font-bold shadow-md z-30 animate-pulse pointer-events-none">
                         Drop to move under "{node.text}"
                       </div>
                     )}
 
-                    {/* THOUGHTFLOW NODE CONTEXT DROPDOWN POPOVER (Image 4) */}
+                    {/* THOUGHTFLOW NODE CONTEXT DROPDOWN POPOVER */}
                     {nodeContextMenuId === node.id && (
                       <div 
                         onClick={(e) => e.stopPropagation()}
-                        className="absolute top-full left-0 mt-2 w-64 rounded-2xl bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 duration-150"
+                        className="absolute top-full left-0 mt-2 w-64 rounded-2xl bg-[var(--popover)] border border-[var(--border-default)] shadow-2xl p-2 z-50 animate-in fade-in zoom-in-95 duration-150"
                       >
-                        <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-[#E1E8DF] dark:border-[#2A352A] px-1">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                        <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-[var(--border-default)] px-1">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
                             Node Actions
                           </span>
                           <button
                             type="button"
+                            aria-label="Close node actions"
                             onClick={() => setNodeContextMenuId(null)}
-                            className="text-slate-400 hover:text-slate-700 dark:hover:text-white p-0.5 rounded cursor-pointer"
+                            className="text-[var(--text-muted)] hover:text-[var(--text-primary)] p-0.5 rounded cursor-pointer"
                           >
                             <X size={11} />
                           </button>
                         </div>
 
                         {/* Quick Editor Actions */}
-                        <div className="space-y-1 mb-2 pb-2 border-b border-[#E1E8DF] dark:border-[#2A352A]">
+                        <div className="space-y-1 mb-2 pb-2 border-b border-[var(--border-default)]">
                           <button
                             type="button"
                             onClick={() => {
@@ -3743,9 +3756,9 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                               setEditingText(node.text);
                               setNodeContextMenuId(null);
                             }}
-                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-white/[0.08] text-xs font-semibold text-slate-800 dark:text-slate-200 transition-colors cursor-pointer"
+                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-[var(--bg-surface-elevated)] text-xs font-semibold text-[var(--text-primary)] transition-colors cursor-pointer"
                           >
-                            <Edit3 size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+                            <Edit3 size={13} className="text-[var(--accent-ink)]" />
                             <span>Edit Node Text</span>
                           </button>
                           <button
@@ -3754,9 +3767,9 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                               addChildNode(node.id);
                               setNodeContextMenuId(null);
                             }}
-                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-white/[0.08] text-xs font-semibold text-slate-800 dark:text-slate-200 transition-colors cursor-pointer"
+                            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-[var(--bg-surface-elevated)] text-xs font-semibold text-[var(--text-primary)] transition-colors cursor-pointer"
                           >
-                            <Plus size={13} className="text-emerald-500" />
+                            <Plus size={13} className="text-[var(--accent-ink)]" />
                             <span>Add Child Subtopic</span>
                           </button>
                           {!isRoot && (
@@ -3775,10 +3788,10 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                         </div>
 
                         <div className="px-1 pb-1">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 font-mono">
-    <Brain size={12} className="text-emerald-500" />
-    Sync to Second Brain
-  </span>
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--accent-ink)] flex items-center gap-1.5 font-mono">
+                            <Brain size={12} />
+                            Sync to Second Brain
+                          </span>
                         </div>
 
                         <div className="space-y-1">
@@ -3789,26 +3802,26 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                                 key={target.id}
                                 type="button"
                                 onClick={() => handlePushNodeToTargetDatabase(node, target)}
-                                className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-[#EAF2E8] dark:hover:bg-[#202A21] text-left transition-colors cursor-pointer group"
+                                className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-[var(--bg-surface-elevated)] text-left transition-colors cursor-pointer group"
                               >
-                                <div className="w-5 h-5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-500/20">
+                                <div className="w-5 h-5 rounded-lg ui-icon-accent flex items-center justify-center shrink-0">
                                   <IconComponent size={11} />
                                 </div>
                                 <div className="flex-1 truncate">
-                                  <div className="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-[#2E7D5B] dark:group-hover:text-[#72C68B] truncate">
+                                  <div className="text-xs font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-ink)] truncate">
                                     {target.name}
                                   </div>
-                                  <div className="text-[10px] text-slate-400 capitalize">
+                                  <div className="text-[10px] text-[var(--text-muted)] capitalize">
                                     {target.pillar} • {target.type}
                                   </div>
                                 </div>
-                                <ChevronRight size={12} className="text-slate-400 group-hover:translate-x-0.5 transition-transform" />
+                                <ChevronRight size={12} className="text-[var(--text-muted)] group-hover:translate-x-0.5 transition-transform" />
                               </button>
                             );
                           })}
                         </div>
 
-                        <div className="pt-1.5 mt-1.5 border-t border-[#E1E8DF] dark:border-[#2A352A] flex items-center justify-between px-1">
+                        <div className="pt-1.5 mt-1.5 border-t border-[var(--border-default)] flex items-center justify-between px-1">
                           <button
                             type="button"
                             onClick={() => {
@@ -3816,7 +3829,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                               setShowSidePeek(true);
                               setNodeContextMenuId(null);
                             }}
-                            className="text-[11px] font-bold text-[#2E7D5B] dark:text-[#72C68B] hover:underline cursor-pointer flex items-center gap-1"
+                            className="text-[11px] font-bold text-[var(--accent-ink)] hover:underline cursor-pointer flex items-center gap-1"
                           >
                             <PanelRightOpen size={11} />
                             <span>Side-Peek</span>
@@ -3840,7 +3853,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
 
                     {/* HOVER QUICK CONTROLS (Side-Peek / Add Child / Add Sibling / Delete) */}
                     {isSelected && !isEditing && (
-                      <div className="absolute -top-7 left-1/2 -translate-x-1/2 flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-md text-xs z-30 animate-in fade-in zoom-in-95 duration-100 whitespace-nowrap">
+                      <div className="absolute -top-7 left-1/2 -translate-x-1/2 flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-[var(--popover)] border border-[var(--border-default)] shadow-md text-xs z-30 animate-in fade-in zoom-in-95 duration-100 whitespace-nowrap">
                         <button
                           type="button"
                           onClick={(e) => {
@@ -3848,8 +3861,8 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                             setSidePeekNodeId(node.id);
                             setShowSidePeek(true);
                           }}
-                          className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#182118] text-white dark:bg-white dark:text-[#101510] hover:opacity-90 transition-opacity flex items-center gap-1 cursor-pointer"
-                          title="View Notion contents in Side-Peek (Image 2)"
+                          className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[var(--text-primary)] text-[var(--bg-base)] hover:opacity-90 transition-opacity flex items-center gap-1 cursor-pointer"
+                          title="View Notion contents in Side-Peek"
                         >
                           <PanelRightOpen size={10} />
                           <span>Peek</span>
@@ -3861,7 +3874,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                             e.stopPropagation();
                             addChildNode(node.id);
                           }}
-                          className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#2E7D5B] text-white hover:bg-[#205C43] transition-colors flex items-center gap-1 cursor-pointer"
+                          className="px-2 py-0.5 rounded-full text-[11px] font-bold sankalp-btn-primary transition-colors flex items-center gap-1 cursor-pointer"
                           title="Add Child Subtopic (Tab)"
                         >
                           <Plus size={10} />
@@ -3875,7 +3888,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                               e.stopPropagation();
                               addSiblingNode(node.id);
                             }}
-                            className="px-2 py-0.5 rounded-full text-[11px] font-semibold hover:bg-slate-100 dark:hover:bg-[#202A21] text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+                            className="px-2 py-0.5 rounded-full text-[11px] font-semibold hover:bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
                             title="Add Sibling (Enter)"
                           >
                             <span>Sibling</span>
@@ -3884,12 +3897,13 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
 
                         <button
                           type="button"
+                          aria-label="Edit node text"
                           onClick={(e) => {
                             e.stopPropagation();
                             setEditingNodeId(node.id);
                             setEditingText(node.text);
                           }}
-                          className="p-1 text-slate-500 hover:text-slate-900 dark:hover:text-white rounded cursor-pointer"
+                          className="p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)] rounded cursor-pointer"
                           title="Edit Text (F2 / Space)"
                         >
                           <Edit3 size={11} />
@@ -3897,12 +3911,13 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
 
                         <button
                           type="button"
+                          aria-label="Open Side-Peek Note Inspector"
                           onClick={(e) => {
                             e.stopPropagation();
                             setSidePeekNodeId(node.id);
                             setShowSidePeek(true);
                           }}
-                          className="p-1 text-[#2E7D5B] hover:text-[#205C43] dark:hover:text-[#72C68B] rounded cursor-pointer"
+                          className="p-1 text-[var(--accent-ink)] hover:opacity-80 rounded cursor-pointer"
                           title="Open Side-Peek Note Inspector"
                         >
                           <FileText size={11} />
@@ -3911,6 +3926,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                         {!isRoot && (
                           <button
                             type="button"
+                            aria-label="Delete node"
                             onClick={(e) => {
                               e.stopPropagation();
                               deleteNode(node.id);
@@ -3945,29 +3961,30 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                 return (
                   <div 
                     onClick={(e) => e.stopPropagation()}
-                    className="absolute bottom-6 left-1/2 -translate-x-1/2 z-40 bg-white/95 dark:bg-[#181F19]/95 backdrop-blur-md border border-[#E1E8DF] dark:border-[#303B30] rounded-2xl shadow-2xl px-4 py-2 flex items-center gap-2.5 animate-in fade-in slide-in-from-bottom-2 duration-150 max-w-[94vw] overflow-x-auto"
+                    className="absolute bottom-6 left-1/2 -translate-x-1/2 z-40 bg-[var(--popover)]/95 backdrop-blur-md border border-[var(--border-default)] rounded-2xl shadow-2xl px-4 py-2 flex items-center gap-2.5 animate-in fade-in slide-in-from-bottom-2 duration-150 max-w-[94vw] overflow-x-auto"
                   >
-                    <div className="flex items-center gap-2 pr-2.5 border-r border-slate-200 dark:border-white/10 shrink-0">
-                      <span className="text-xs font-bold text-slate-800 dark:text-slate-100 max-w-[120px] truncate">
+                    <div className="flex items-center gap-2 pr-2.5 border-r border-[var(--border-default)] shrink-0">
+                      <span className="text-xs font-bold text-[var(--text-primary)] max-w-[120px] truncate">
                         {selectedNode.text}
                       </span>
-                      <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono font-bold">
+                      <span className="text-[10px] px-1.5 py-0.5 rounded-full ui-badge-accent font-mono font-bold">
                         L{selectedNode.depth}
                       </span>
                     </div>
 
                     {/* Color Swatches */}
-                    <div className="flex items-center gap-1.5 pr-2.5 border-r border-slate-200 dark:border-white/10 shrink-0">
-                      <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider font-mono mr-0.5">Color:</span>
+                    <div className="flex items-center gap-1.5 pr-2.5 border-r border-[var(--border-default)] shrink-0">
+                      <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider font-mono mr-0.5">Color:</span>
                       {COLOR_SWATCHES.map(color => (
                         <button
                           key={color.hex}
                           type="button"
+                          aria-label={`Set node color ${color.name}`}
                           onClick={() => {
                             setRootData(prev => updateNodeRecursively(prev, selectedNode.id, n => ({ ...n, branchColor: color.hex, color: color.hex })));
                             showToast(`Color updated to ${color.name}`);
                           }}
-                          className="w-4 h-4 rounded-full border border-black/10 dark:border-white/20 hover:scale-125 transition-transform cursor-pointer"
+                          className="w-4 h-4 rounded-full border border-[var(--border-strong)] hover:scale-125 transition-transform cursor-pointer"
                           style={{ backgroundColor: color.hex }}
                           title={`Set node color: ${color.name}`}
                         />
@@ -3979,7 +3996,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                       <button
                         type="button"
                         onClick={() => addChildNode(selectedNode.id)}
-                        className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] text-white text-xs font-bold transition-colors cursor-pointer shadow-xs"
+                        className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl sankalp-btn-primary text-xs font-bold transition-colors cursor-pointer"
                         title="Add Child Node (Tab)"
                       >
                         <Plus size={12} />
@@ -3989,7 +4006,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                       <button
                         type="button"
                         onClick={() => addSiblingNode(selectedNode.id)}
-                        className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/20 text-slate-800 dark:text-slate-100 text-xs font-bold transition-colors cursor-pointer"
+                        className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[var(--bg-surface-elevated)] hover:border-[var(--border-strong)] border border-[var(--border-default)] text-[var(--text-primary)] text-xs font-bold transition-colors cursor-pointer"
                         title="Add Sibling Node (Enter)"
                       >
                         <ArrowRight size={12} />
@@ -3998,11 +4015,12 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
 
                       <button
                         type="button"
+                        aria-label="Edit node label"
                         onClick={() => {
                           setEditingNodeId(selectedNode.id);
                           setEditingText(selectedNode.text);
                         }}
-                        className="p-1.5 rounded-xl text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer"
+                        className="p-1.5 rounded-xl text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] transition-colors cursor-pointer"
                         title="Edit Node Label"
                       >
                         <Edit3 size={13} />
@@ -4010,11 +4028,12 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
 
                       <button
                         type="button"
+                        aria-label="Open Markdown notes"
                         onClick={() => {
                           setSidePeekNodeId(selectedNode.id);
                           setShowSidePeek(true);
                         }}
-                        className="p-1.5 rounded-xl text-slate-500 hover:text-emerald-500 dark:hover:text-emerald-400 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors cursor-pointer"
+                        className="p-1.5 rounded-xl text-[var(--text-muted)] hover:text-[var(--accent-ink)] hover:bg-[var(--bg-surface-elevated)] transition-colors cursor-pointer"
                         title="Open Full Markdown Notes"
                       >
                         <FileText size={13} />
@@ -4044,7 +4063,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                           });
                           showToast(`Created task "${selectedNode.text}" in Q1 Dashboard! ✅`);
                         }}
-                        className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold transition-colors cursor-pointer border border-emerald-500/20"
+                        className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl status-badge-success hover:opacity-85 text-xs font-bold transition-colors cursor-pointer"
                         title="Create Actionable Task from this node directly in your Dashboard Q1"
                       >
                         <CheckSquare size={12} />
@@ -4054,6 +4073,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                       {selectedNode.depth > 0 && (
                         <button
                           type="button"
+                          aria-label="Delete selected node"
                           onClick={() => deleteNode(selectedNode.id)}
                           className="p-1.5 rounded-xl text-rose-500 hover:bg-rose-500/10 transition-colors cursor-pointer"
                           title="Delete Node (Delete)"
@@ -4064,8 +4084,9 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
 
                       <button
                         type="button"
+                        aria-label="Close floating inspector"
                         onClick={() => setSelectedNodeId(null)}
-                        className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white transition-colors cursor-pointer ml-0.5"
+                        className="p-1.5 rounded-xl text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer ml-0.5"
                         title="Close Inspector"
                       >
                         <X size={13} />
@@ -4123,35 +4144,35 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
           </div>
         )}
 
-        {/* VIEW B: HIERARCHICAL OUTLINE VIEW (NOTION TOGGLES OR SIMPLE LIST - METHOD 1) */}
+        {/* VIEW B: HIERARCHICAL OUTLINE VIEW */}
         {viewMode === 'outline' && (
           <div className="w-full h-full overflow-y-auto p-6 max-w-3xl mx-auto">
-            <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-sm">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 mb-4 border-b border-[#E1E8DF] dark:border-[#303B30] gap-3">
+            <div className="p-6 sm:p-8 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-xs">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 mb-4 border-b border-[var(--border-default)] gap-3">
                 <div>
-                  <h3 className="text-lg font-bold text-[#202820] dark:text-white flex items-center gap-2">
+                  <h3 className="text-lg font-bold text-[var(--text-primary)] flex items-center gap-2">
                     <span>{rootData.text}</span>
-                    <span className="text-xs px-2 py-0.5 rounded-full bg-[#EAF2E8] dark:bg-[#202A21] text-[#2E7D5B] dark:text-[#72C68B] font-mono">
+                    <span className="text-xs px-2 py-0.5 rounded-full ui-badge-accent font-mono">
                       {outlineStyle === 'notion-toggles' ? 'Nested Toggles' : 'Outline'}
                     </span>
                   </h3>
-                  <p className="text-xs text-[#667166] dark:text-slate-400 mt-0.5">
+                  <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                     {outlineStyle === 'notion-toggles' 
                       ? 'Method 1: Collapsible heading toggles with nested supporting notes and databases'
                       : 'Clean indented bullet list with live bidirectional mind map sync'}
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center flex-wrap gap-2">
                   {/* Outline Style Selector */}
-                  <div className="flex items-center bg-[#EAF2E8] dark:bg-[#202A21] border border-[#DCE5D8] dark:border-[#303B30] rounded-xl p-0.5 text-xs">
+                  <div className="flex items-center ui-segmented p-0.5 rounded-xl text-xs">
                     <button
                       type="button"
                       onClick={() => setOutlineStyle('notion-toggles')}
                       className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                         outlineStyle === 'notion-toggles'
-                          ? 'bg-white dark:bg-[#101510] text-[#2E7D5B] dark:text-[#72C68B] shadow-2xs'
-                          : 'text-[#667166] dark:text-slate-400'
+                          ? 'bg-[var(--bg-surface)] text-[var(--accent-ink)] shadow-2xs'
+                          : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                       }`}
                       title="Collapsible /toggle heading blocks"
                     >
@@ -4162,8 +4183,8 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                       onClick={() => setOutlineStyle('standard')}
                       className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                         outlineStyle === 'standard'
-                          ? 'bg-white dark:bg-[#101510] text-[#2E7D5B] dark:text-[#72C68B] shadow-2xs'
-                          : 'text-[#667166] dark:text-slate-400'
+                          ? 'bg-[var(--bg-surface)] text-[var(--accent-ink)] shadow-2xs'
+                          : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                       }`}
                       title="Standard indented bullet list"
                     >
@@ -4174,7 +4195,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setViewMode('mindmap')}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E1E8DF] dark:border-[#303B30] bg-white dark:bg-[#202A21] text-xs font-bold text-[#202820] dark:text-slate-200 hover:border-[#2E7D5B] transition-colors cursor-pointer shrink-0"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface-elevated)] text-xs font-bold text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer shrink-0"
                   >
                     <Share2 size={13} className="rotate-90" />
                     <span>Back to Mind Map</span>
@@ -4182,7 +4203,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                   <button
                     type="button"
                     onClick={() => addChildNode(rootData.id)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#2E7D5B] text-white text-xs font-bold hover:bg-[#205C43] transition-colors cursor-pointer shrink-0"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl sankalp-btn-primary text-xs font-bold transition-colors cursor-pointer shrink-0"
                   >
                     <Plus size={13} />
                     <span>Add Topic</span>
@@ -4215,9 +4236,9 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
         )}
         </div>
 
-        {/* RIGHT A: NOTION DATABASE TABLE SPLIT-VIEW (Image 1) */}
+        {/* RIGHT A: NOTION DATABASE TABLE SPLIT-VIEW */}
         {showSplitTable && (
-          <div className="w-[360px] md:w-[420px] lg:w-[480px] h-full shrink-0 border-l border-[#E1E8DF] dark:border-[#303B30] animate-in slide-in-from-right-4 duration-200">
+          <div className="w-[360px] md:w-[420px] lg:w-[480px] h-full shrink-0 border-l border-[var(--border-default)] animate-in slide-in-from-right-4 duration-200">
             <NotionDatabaseTableView
               rootNode={rootData}
               selectedNodeId={selectedNodeId}
@@ -4240,7 +4261,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
           </div>
         )}
 
-        {/* NOTION SIDE-PEEK DRAWER (Image 2 - View Notion contents in side-peek) */}
+        {/* NOTION SIDE-PEEK DRAWER */}
         {showSidePeek && (
           <NotionSidePeekPanel
             node={activeSidePeekNode}
@@ -4265,13 +4286,13 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
 
       {/* FEEDBACK TOAST */}
       {toastMessage && (
-        <div className="absolute top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#202820] text-white dark:bg-white dark:text-[#101510] text-xs font-bold shadow-xl animate-in fade-in slide-in-from-top-2 duration-150 flex items-center gap-2">
-          <Check size={14} className="text-[#4CAF50]" />
+        <div className="absolute top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[var(--text-primary)] text-[var(--bg-base)] text-xs font-bold shadow-xl animate-in fade-in slide-in-from-top-2 duration-150 flex items-center gap-2">
+          <Check size={14} className="text-[var(--status-success)]" />
           <span>{toastMessage}</span>
         </div>
       )}
 
-      {/* NOTION PAGES & DATABASE IMPORTER MODAL (Method 2) */}
+      {/* NOTION PAGES & DATABASE IMPORTER MODAL */}
       {showImportModal && (
         <NotionImporterModal
           isOpen={showImportModal}
@@ -4294,7 +4315,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
         />
       )}
 
-      {/* NOTION SHARE & /embed MODAL (Image 3 & Method 3) */}
+      {/* NOTION SHARE & /embed MODAL */}
       {showShareModal && (
         <NotionShareModal
           isOpen={showShareModal}
@@ -4305,7 +4326,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
         />
       )}
 
-      {/* AI COGNITIVE REASONING LAB MODAL (Unit 2 / GeeksForGeeks) */}
+      {/* AI COGNITIVE REASONING LAB MODAL */}
       {showReasoningLab && (
         <AIReasoningLabModal
           isOpen={showReasoningLab}
@@ -4322,29 +4343,35 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
       {/* AI MIND MAP GENERATOR MODAL */}
       {showAiModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="w-full max-w-xl bg-white dark:bg-[#181F19] rounded-3xl border border-[#E1E8DF] dark:border-[#303B30] shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-in fade-in zoom-in-95 duration-200">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="ai-mindmap-modal-title"
+            className="w-full max-w-xl bg-[var(--bg-surface)] rounded-3xl border border-[var(--border-default)] shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-in fade-in zoom-in-95 duration-200"
+          >
             {/* Modal Header */}
-            <div className="px-6 py-4 border-b border-[#E1E8DF] dark:border-[#303B30] flex items-center justify-between bg-[#F7F9F6] dark:bg-[#131913]">
+            <div className="px-6 py-4 border-b border-[var(--border-default)] flex items-center justify-between bg-[var(--bg-surface-elevated)]">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-[#2E7D5B]/10 dark:bg-[#72C68B]/10 border border-[#2E7D5B]/20 flex items-center justify-center text-[#2E7D5B] dark:text-[#72C68B]">
+                <div className="w-8 h-8 rounded-xl ui-icon-accent flex items-center justify-center">
                   <Sparkles size={18} />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-[#202820] dark:text-white flex items-center gap-2">
+                  <h3 id="ai-mindmap-modal-title" className="text-sm font-bold text-[var(--text-primary)] flex items-center gap-2">
                     <span>AI Mind Map Generator</span>
-                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#EAF2E8] dark:bg-[#202A21] text-[#2E7D5B] dark:text-[#72C68B]">
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full ui-badge-accent">
                       Xiaomi HyperOS Engine
                     </span>
                   </h3>
-                  <p className="text-xs text-[#667166] dark:text-slate-400">
+                  <p className="text-xs text-[var(--text-secondary)]">
                     Transform dense specifications, documents, or prompts into structured mind maps
                   </p>
                 </div>
               </div>
               <button
                 type="button"
+                aria-label="Close AI Mind Map Generator"
                 onClick={() => setShowAiModal(false)}
-                className="p-1.5 rounded-xl text-[#667166] dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-[#EAF2E8] dark:hover:bg-[#202A21] transition-colors cursor-pointer"
+                className="min-w-[32px] min-h-[32px] flex items-center justify-center p-1.5 rounded-xl text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface)] transition-colors cursor-pointer"
               >
                 <X size={18} />
               </button>
@@ -4354,7 +4381,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
             <div className="p-6 space-y-4 overflow-y-auto flex-1">
               {/* Topic / Prompt */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#667166] dark:text-slate-400 mb-1.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)] mb-1.5">
                   Concept, Product, or Subject
                 </label>
                 <div className="relative">
@@ -4363,7 +4390,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                     value={aiTopic}
                     onChange={(e) => setAiTopic(e.target.value)}
                     placeholder="e.g. Xiaomi Ecosystem Overview, Q4 Product Launch, System Architecture..."
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9F6] dark:bg-[#202A21] border border-[#E1E8DF] dark:border-[#303B30] text-xs font-medium text-[#202820] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2E7D5B] dark:focus:border-[#72C68B] transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] text-xs font-medium text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--border-focus)] transition-colors"
                     autoFocus
                   />
                 </div>
@@ -4371,7 +4398,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
 
               {/* Quick Topic Chips */}
               <div>
-                <span className="block text-[11px] font-semibold text-[#667166] dark:text-slate-400 mb-2">
+                <span className="block text-[11px] font-semibold text-[var(--text-secondary)] mb-2">
                   Quick Presets:
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -4390,8 +4417,8 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                       onClick={() => setAiTopic(preset)}
                       className={`text-xs px-2.5 py-1 rounded-lg border transition-all cursor-pointer ${
                         aiTopic === preset
-                          ? 'bg-[#2E7D5B] text-white border-[#2E7D5B] font-bold shadow-xs'
-                          : 'bg-white dark:bg-[#202A21] border-[#E1E8DF] dark:border-[#303B30] text-[#202820] dark:text-slate-300 hover:border-[#2E7D5B]'
+                          ? 'sankalp-btn-primary border-transparent font-bold shadow-xs'
+                          : 'bg-[var(--bg-surface-elevated)] border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)]'
                       }`}
                     >
                       {preset}
@@ -4403,7 +4430,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
               {/* Document Ingestion / Raw Markdown */}
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#667166] dark:text-slate-400">
+                  <label className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">
                     <FileText size={13} />
                     <span>Or Ingest Raw Specs / Document (Optional)</span>
                   </label>
@@ -4411,7 +4438,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setAiRawDoc('')}
-                      className="text-[11px] text-[#E53935] hover:underline cursor-pointer"
+                      className="text-[11px] text-rose-500 hover:underline cursor-pointer"
                     >
                       Clear
                     </button>
@@ -4422,13 +4449,13 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                   onChange={(e) => setAiRawDoc(e.target.value)}
                   rows={4}
                   placeholder="Paste raw markdown notes, product manuals, bullet lists (- or *), or technical documentation here. The engine will parse headers, sub-points, and specs directly into branch nodes..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F9F6] dark:bg-[#202A21] border border-[#E1E8DF] dark:border-[#303B30] text-xs font-mono text-[#202820] dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:border-[#2E7D5B] dark:focus:border-[#72C68B] transition-colors resize-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] text-xs font-mono text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--border-focus)] transition-colors resize-none"
                 />
               </div>
 
               {/* Tree Depth / Detail Level */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-[#667166] dark:text-slate-400 mb-1.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)] mb-1.5">
                   Depth & Structure Detail
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -4437,8 +4464,8 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                     onClick={() => setAiDepth('standard')}
                     className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                       aiDepth === 'standard'
-                        ? 'border-[#2E7D5B] bg-[#EAF2E8]/60 dark:bg-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] font-bold'
-                        : 'border-[#E1E8DF] dark:border-[#303B30] text-[#667166] dark:text-slate-400'
+                        ? 'ui-badge-accent font-bold'
+                        : 'bg-[var(--bg-surface-elevated)] border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                     }`}
                   >
                     <div className="text-xs font-bold">Standard Blueprint</div>
@@ -4449,8 +4476,8 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                     onClick={() => setAiDepth('deep')}
                     className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                       aiDepth === 'deep'
-                        ? 'border-[#2E7D5B] bg-[#EAF2E8]/60 dark:bg-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] font-bold'
-                        : 'border-[#E1E8DF] dark:border-[#303B30] text-[#667166] dark:text-slate-400'
+                        ? 'ui-badge-accent font-bold'
+                        : 'bg-[var(--bg-surface-elevated)] border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                     }`}
                   >
                     <div className="text-xs font-bold">Deep Dive Analysis</div>
@@ -4461,11 +4488,11 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
             </div>
 
             {/* Modal Footer */}
-            <div className="px-6 py-4 border-t border-[#E1E8DF] dark:border-[#303B30] flex items-center justify-end gap-2 bg-[#F7F9F6] dark:bg-[#131913]">
+            <div className="px-6 py-4 border-t border-[var(--border-default)] flex items-center justify-end gap-2 bg-[var(--bg-surface-elevated)]">
               <button
                 type="button"
                 onClick={() => setShowAiModal(false)}
-                className="px-4 py-2 rounded-xl border border-[#E1E8DF] dark:border-[#303B30] text-xs font-semibold text-[#202820] dark:text-slate-300 hover:bg-[#EAF2E8] dark:hover:bg-[#202A21] transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-[var(--border-default)] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface)] transition-colors cursor-pointer"
               >
                 Cancel
               </button>
@@ -4473,11 +4500,11 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                 type="button"
                 onClick={handleExecuteAiGeneration}
                 disabled={isGenerating}
-                className="flex items-center gap-2 px-5 py-2 rounded-xl bg-gradient-to-r from-[#2E7D5B] to-[#4CAF50] hover:from-[#205C43] hover:to-[#39845A] text-white text-xs font-bold transition-all cursor-pointer shadow-md shadow-[#2E7D5B]/20 active:scale-95 disabled:opacity-50"
+                className="flex items-center gap-2 px-5 py-2 rounded-xl sankalp-btn-primary text-xs font-bold transition-all cursor-pointer active:scale-95 disabled:opacity-50"
               >
                 {isGenerating ? (
                   <>
-                    <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    <div className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" />
                     <span>Synthesizing Mind Map...</span>
                   </>
                 ) : (
@@ -4600,35 +4627,36 @@ const OutlineItemNode: React.FC<OutlineItemProps> = ({
   return (
     <div 
       style={{ marginLeft: isNotionToggleStyle ? `${(level - 1) * 16}px` : `${(level - 1) * 20}px` }} 
-      className={`space-y-1 ${isNotionToggleStyle && level > 1 ? 'border-l-2 border-slate-200 dark:border-slate-800 pl-2.5 my-1' : ''}`}
+      className={`space-y-1 ${isNotionToggleStyle && level > 1 ? 'border-l-2 border-[var(--border-default)] pl-2.5 my-1' : ''}`}
     >
-      <div className="flex items-center gap-2 p-1.5 rounded-xl hover:bg-[#EAF2E8]/60 dark:hover:bg-[#202A21]/60 group transition-colors">
+      <div className="flex items-center gap-2 p-1.5 rounded-xl hover:bg-[var(--bg-surface-elevated)] group transition-colors">
         
-        {/* Toggle Arrow (Notion style) or Bullet Point */}
+        {/* Toggle Arrow or Bullet Point */}
         {isNotionToggleStyle ? (
           <button
             type="button"
+            aria-label={isExpanded ? 'Collapse toggle' : 'Expand toggle'}
             onClick={() => setIsExpanded(prev => !prev)}
-            className="w-4 h-4 flex items-center justify-center text-slate-400 hover:text-slate-800 dark:hover:text-white transition-transform cursor-pointer shrink-0"
+            className="w-4 h-4 flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-transform cursor-pointer shrink-0"
             title={isExpanded ? 'Collapse toggle' : 'Expand toggle'}
           >
             {hasChildren ? (
               isExpanded ? (
-                <ChevronDown size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+                <ChevronDown size={13} className="text-[var(--accent-ink)]" />
               ) : (
                 <ChevronRight size={13} />
               )
             ) : (
-              <span className="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--border-strong)]" />
             )}
           </button>
         ) : (
-          <span className="w-1.5 h-1.5 rounded-full bg-[#2E7D5B] dark:bg-[#72C68B] shrink-0" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-primary)] shrink-0" />
         )}
 
         {/* Notion Page Icon */}
         {isNotionToggleStyle && (
-          <span className="w-4 h-4 rounded bg-black/10 dark:bg-white/10 flex items-center justify-center font-mono text-[9px] font-black shrink-0">
+          <span className="w-4 h-4 rounded bg-[var(--bg-surface-elevated)] flex items-center justify-center font-mono text-[9px] font-black shrink-0">
             📄
           </span>
         )}
@@ -4648,7 +4676,7 @@ const OutlineItemNode: React.FC<OutlineItemProps> = ({
                 onUpdateText(node.id, val.trim() || 'Untitled');
               }
             }}
-            className="flex-1 bg-transparent border-b border-[#2E7D5B] text-xs font-bold text-slate-900 dark:text-white px-1 outline-none"
+            className="flex-1 bg-transparent border-b border-[var(--border-focus)] text-xs font-bold text-[var(--text-primary)] px-1 outline-none"
             autoFocus
           />
         ) : (
@@ -4656,10 +4684,10 @@ const OutlineItemNode: React.FC<OutlineItemProps> = ({
             <span 
               className={`truncate tracking-tight ${
                 isNotionToggleStyle && level === 1
-                  ? 'text-sm font-black text-slate-900 dark:text-white'
+                  ? 'text-sm font-black text-[var(--text-primary)]'
                   : isNotionToggleStyle && level === 2
-                  ? 'text-xs font-bold text-slate-800 dark:text-slate-200'
-                  : 'text-xs font-semibold text-slate-700 dark:text-slate-300'
+                  ? 'text-xs font-bold text-[var(--text-primary)]'
+                  : 'text-xs font-semibold text-[var(--text-secondary)]'
               }`}
             >
               {node.text}
@@ -4689,32 +4717,36 @@ const OutlineItemNode: React.FC<OutlineItemProps> = ({
         <div className="opacity-0 group-hover:opacity-100 flex items-center gap-1 transition-opacity">
           <button
             type="button"
+            aria-label={`Open ${node.text} in Side-Peek`}
             onClick={() => onOpenSidePeek(node.id)}
-            className="p-1 text-slate-400 hover:text-slate-900 dark:hover:text-white rounded cursor-pointer"
+            className="p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)] rounded cursor-pointer"
             title="Open Side-Peek"
           >
             <PanelRightOpen size={12} />
           </button>
           <button
             type="button"
+            aria-label={`Add subtopic to ${node.text}`}
             onClick={() => onAddChild(node.id)}
-            className="p-1 text-slate-400 hover:text-[#2E7D5B] rounded cursor-pointer"
+            className="p-1 text-[var(--text-muted)] hover:text-[var(--accent-ink)] rounded cursor-pointer"
             title="Add Subtopic"
           >
             <Plus size={12} />
           </button>
           <button
             type="button"
+            aria-label={`Edit ${node.text}`}
             onClick={() => setIsEditing(true)}
-            className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-white rounded cursor-pointer"
+            className="p-1 text-[var(--text-muted)] hover:text-[var(--text-primary)] rounded cursor-pointer"
             title="Edit"
           >
             <Edit3 size={12} />
           </button>
           <button
             type="button"
+            aria-label={`Delete ${node.text}`}
             onClick={() => onDelete(node.id)}
-            className="p-1 text-slate-400 hover:text-rose-500 rounded cursor-pointer"
+            className="p-1 text-[var(--text-muted)] hover:text-rose-500 rounded cursor-pointer"
             title="Delete"
           >
             <Trash2 size={12} />
@@ -4722,16 +4754,16 @@ const OutlineItemNode: React.FC<OutlineItemProps> = ({
         </div>
       </div>
 
-      {/* Supporting Content Box (Method 1: add supporting content inside each toggle) */}
+      {/* Supporting Content Box */}
       {isNotionToggleStyle && node.notes && isExpanded && (
-        <div className="ml-6 my-1 p-2.5 rounded-xl bg-[#F7F9F6] dark:bg-[#182118] border-l-2 border-[#2E7D5B] text-xs text-slate-700 dark:text-slate-300 font-sans space-y-1">
-          <div className="line-clamp-2 text-[11px] leading-relaxed opacity-80">
+        <div className="ml-6 my-1 p-2.5 rounded-xl bg-[var(--bg-surface-elevated)] border-l-2 border-[var(--accent-primary)] text-xs text-[var(--text-secondary)] font-sans space-y-1">
+          <div className="line-clamp-2 text-[11px] leading-relaxed opacity-85">
             {node.notes}
           </div>
           <button
             type="button"
             onClick={() => onOpenSidePeek(node.id)}
-            className="text-[10px] font-bold text-[#2E7D5B] dark:text-[#72C68B] hover:underline cursor-pointer"
+            className="text-[10px] font-bold text-[var(--accent-ink)] hover:underline cursor-pointer"
           >
             View in Side-Peek →
           </button>

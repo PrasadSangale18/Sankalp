@@ -92,7 +92,7 @@ export const NotionShareModal: React.FC<NotionShareModalProps> = ({
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] text-white text-xs font-bold transition-all cursor-pointer shrink-0"
+                className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[var(--accent-primary)] hover:opacity-95 text-[var(--accent-text)] text-xs font-semibold transition-all cursor-pointer shrink-0"
               >
                 {copiedLink ? <Check size={13} /> : <Copy size={13} />}
                 <span>{copiedLink ? 'Copied' : 'Copy'}</span>

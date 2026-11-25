@@ -417,8 +417,8 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
               onClick={() => setActivePillar('all')}
               className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors border ${
                 activePillar === 'all'
-                  ? 'bg-[#2E7D5B] text-white border-[#2E7D5B]'
-                  : 'bg-slate-100 dark:bg-white/[0.04] text-slate-600 dark:text-slate-400 border-slate-200 dark:border-white/[0.08] hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] border-transparent shadow-xs'
+                  : 'bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] border-[var(--border-default)] hover:text-[var(--text-primary)]'
               }`}
             >
               All Pillars
@@ -547,7 +547,7 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
                 <button
                   type="button"
                   onClick={() => handleAddNote('New Project Plan', '## Executive Summary\n\nOutline the primary milestones and deliverables...')}
-                  className="px-3 py-1.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] text-white text-xs font-bold transition-all cursor-pointer shadow-sm"
+                  className="px-3 py-1.5 rounded-xl bg-[var(--accent-primary)] text-[var(--accent-text)] hover:opacity-90 text-xs font-semibold transition-all cursor-pointer shadow-sm"
                 >
                   + Create First Note
                 </button>

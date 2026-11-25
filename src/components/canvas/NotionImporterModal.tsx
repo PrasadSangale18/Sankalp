@@ -280,7 +280,7 @@ export const NotionImporterModal: React.FC<NotionImporterModalProps> = ({
                     onImportPastedText(pastedDoc);
                     onClose();
                   }}
-                  className="px-4 py-2 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] text-white text-xs font-bold transition-all cursor-pointer disabled:opacity-50"
+                  className="px-4 py-2 rounded-xl bg-[var(--accent-primary)] hover:opacity-95 text-[var(--accent-text)] text-xs font-semibold transition-all cursor-pointer disabled:opacity-50"
                 >
                   Convert to Mind Map
                 </button>

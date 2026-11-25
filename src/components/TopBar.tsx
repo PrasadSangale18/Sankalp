@@ -215,7 +215,13 @@ export const TopBar: React.FC<TopBarProps> = ({
           onClick={(e) => {
             e.preventDefault();
             e.stopPropagation();
-            onToggleDarkMode();
+            const current = themeMode || (isDarkMode ? 'green-dark' : 'light');
+            const next = current === 'green-dark' ? 'full-dark' : current === 'full-dark' ? 'light' : 'green-dark';
+            if (onSetThemeMode) {
+              onSetThemeMode(next);
+            } else {
+              onToggleDarkMode();
+            }
           }}
           data-testid="theme-toggle-button"
           aria-label={

@@ -107,22 +107,22 @@ export class ErrorBoundary extends Component<Props, State> {
     if (this.state.hasError) {
       return (
         <div className="min-h-screen w-full bg-[#F7F9F6] dark:bg-[#101510] text-[#202820] dark:text-[#F1F5EF] flex items-center justify-center p-4 sm:p-6 font-sans">
-          <div className="max-w-lg w-full bg-white dark:bg-[#181F19] rounded-3xl border border-[#E1E8DF] dark:border-[#303B30] p-6 sm:p-8 shadow-[0_12px_40px_rgba(46,125,91,0.08)] dark:shadow-[0_16px_50px_rgba(0,0,0,0.5)] space-y-6 text-center">
+          <div className="max-w-lg w-full bg-[var(--bg-surface)] rounded-3xl border border-[var(--border-default)] p-6 sm:p-8 shadow-[var(--shadow-lg)] space-y-6 text-center">
             
             {/* Header Icon */}
-            <div className="w-14 h-14 rounded-2xl bg-[#EAF2E8] dark:bg-[#243528] text-[#2E7D5B] dark:text-[#72C68B] border border-[#A3B89B]/40 dark:border-[#39845A]/40 flex items-center justify-center mx-auto shadow-inner">
+            <div className="w-14 h-14 rounded-2xl bg-[var(--accent-bg)] text-[var(--accent-ink)] border border-[var(--accent-border)] flex items-center justify-center mx-auto shadow-inner">
               <AlertTriangle size={28} strokeWidth={2.2} />
             </div>
 
             {/* Title & Safeguard Message */}
             <div className="space-y-2">
-              <span className="px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-[#EAF2E8] text-[#2E7D5B] dark:bg-[#202A21] dark:text-[#72C68B] border border-[#A3B89B]/40">
+              <span className="px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-[var(--accent-bg)] text-[var(--accent-ink)] border border-[var(--accent-border)]">
                 Data Safeguard Active
               </span>
-              <h1 className="text-2xl font-black tracking-tight text-[#202820] dark:text-white">
+              <h1 className="text-2xl font-bold tracking-tight text-[var(--text-primary)]">
                 Something unexpected occurred
               </h1>
-              <p className="text-xs sm:text-sm text-[#667166] dark:text-[#A5B0A3] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
                 Your local database and notes are stored securely on your device. You can safely reload the workspace or download an emergency JSON backup below.
               </p>
             </div>
@@ -132,7 +132,7 @@ export class ErrorBoundary extends Component<Props, State> {
               <button
                 type="button"
                 onClick={this.handleReload}
-                className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm shadow-[#2E7D5B]/30 cursor-pointer active:scale-95 transition-all"
+                className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[var(--accent-primary)] text-[var(--accent-text)] text-xs font-semibold flex items-center justify-center gap-2 shadow-sm cursor-pointer active:scale-95 transition-all hover:opacity-95"
               >
                 <RefreshCw size={14} />
                 <span>Reload Application</span>
@@ -142,20 +142,20 @@ export class ErrorBoundary extends Component<Props, State> {
                 type="button"
                 onClick={this.handleEmergencyExport}
                 disabled={this.state.isExporting}
-                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-white hover:bg-[#EAF2E8] dark:bg-[#202A21] dark:hover:bg-[#243528] text-[#202820] dark:text-white text-xs font-bold border border-[#E1E8DF] dark:border-[#303B30] flex items-center justify-center gap-2 cursor-pointer active:scale-95 transition-all"
+                className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-primary)] text-xs font-semibold border border-[var(--border-default)] flex items-center justify-center gap-2 cursor-pointer active:scale-95 transition-all"
               >
-                <Download size={14} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+                <Download size={14} style={{ color: 'var(--accent-ink)' }} />
                 <span>{this.state.isExporting ? 'Exporting...' : this.state.exportSuccess ? 'Backup Downloaded!' : 'Emergency Backup'}</span>
               </button>
             </div>
 
             {/* Hard Reset Link */}
-            <div className="pt-2 text-[11px] text-[#667166] dark:text-slate-500">
+            <div className="pt-2 text-[11px] text-[var(--text-tertiary)]">
               Still having issues?{' '}
               <button
                 type="button"
                 onClick={this.handleHardReset}
-                className="text-[#2E7D5B] dark:text-[#72C68B] underline font-semibold cursor-pointer hover:opacity-80"
+                className="text-[var(--accent-ink)] underline font-semibold cursor-pointer hover:opacity-80"
               >
                 Clear session cache and restart
               </button>
@@ -163,8 +163,8 @@ export class ErrorBoundary extends Component<Props, State> {
 
             {/* Expandable Technical Details */}
             {this.state.error && (
-              <details className="text-left text-[11px] bg-[#F7F9F6] dark:bg-[#101510] border border-[#E1E8DF] dark:border-[#303B30] rounded-xl p-3 text-[#667166] dark:text-slate-400">
-                <summary className="font-mono font-bold cursor-pointer hover:text-[#2E7D5B] flex items-center gap-1.5 select-none">
+              <details className="text-left text-[11px] bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] rounded-xl p-3 text-[var(--text-secondary)]">
+                <summary className="font-mono font-bold cursor-pointer hover:text-[var(--accent-ink)] flex items-center gap-1.5 select-none">
                   <LifeBuoy size={12} />
                   <span>Technical Diagnostics</span>
                 </summary>

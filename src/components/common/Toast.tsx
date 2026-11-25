@@ -42,18 +42,18 @@ export const ToastContainer: React.FC = () => {
   const { toasts, removeToast } = ctx;
 
   const icons = {
-    success: <CheckCircle2 size={18} color="#2E7D5B" style={{ flexShrink: 0 }} />,
-    warning: <AlertTriangle size={18} color="#D97706" style={{ flexShrink: 0 }} />,
-    error: <XCircle size={18} color="#E11D48" style={{ flexShrink: 0 }} />,
-    info: <Info size={18} color="#39845A" style={{ flexShrink: 0 }} />
+    success: <CheckCircle2 size={18} color="var(--status-success)" style={{ flexShrink: 0 }} />,
+    warning: <AlertTriangle size={18} color="var(--status-warning)" style={{ flexShrink: 0 }} />,
+    error: <XCircle size={18} color="var(--status-danger)" style={{ flexShrink: 0 }} />,
+    info: <Info size={18} color="var(--status-info)" style={{ flexShrink: 0 }} />
   };
 
   const borderStyles = {
     success: {
-      border: 'rgba(46, 125, 91, 0.4)',
+      border: 'var(--status-success-border, rgba(46, 125, 91, 0.4))',
       bg: 'var(--bg-surface, #ffffff)',
-      accent: '#2E7D5B',
-      shadow: '0 8px 30px rgba(46, 125, 91, 0.15)'
+      accent: 'var(--status-success)',
+      shadow: 'var(--shadow-md)'
     },
     warning: {
       border: 'rgba(217, 119, 6, 0.35)',

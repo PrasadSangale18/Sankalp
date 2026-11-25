@@ -105,12 +105,12 @@ export const ExportModal = ({ isOpen, onClose }: ExportModalProps) => {
                 width: 32,
                 height: 32,
                 borderRadius: 8,
-                background: "rgba(46, 125, 91, 0.12)",
-                color: "#2E7D5B",
+                background: "var(--accent-bg)",
+                color: "var(--accent-ink)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                border: "1px solid rgba(46, 125, 91, 0.25)"
+                border: "1px solid var(--accent-border)"
               }}
             >
               <Download size={17} />
@@ -163,11 +163,11 @@ export const ExportModal = ({ isOpen, onClose }: ExportModalProps) => {
             </div>
             <div style={{ padding: "10px 12px", borderRadius: 8, background: "var(--bg-surface-elevated)", border: "1px solid var(--border-subtle)" }}>
               <div className="text-label" style={{ fontSize: 9.5 }}>Active Tasks</div>
-              <div style={{ fontSize: 17, fontWeight: 700, color: "#2E7D5B", marginTop: 2 }}>{activeTasks.length}</div>
+              <div style={{ fontSize: 17, fontWeight: 700, color: "var(--accent-ink)", marginTop: 2 }}>{activeTasks.length}</div>
             </div>
             <div style={{ padding: "10px 12px", borderRadius: 8, background: "var(--bg-surface-elevated)", border: "1px solid var(--border-subtle)" }}>
               <div className="text-label" style={{ fontSize: 9.5 }}>Notes & Knowledge</div>
-              <div style={{ fontSize: 17, fontWeight: 700, color: "#10b981", marginTop: 2 }}>{activeNotes.length}</div>
+              <div style={{ fontSize: 17, fontWeight: 700, color: "var(--status-success-ink)", marginTop: 2 }}>{activeNotes.length}</div>
             </div>
           </div>
 
@@ -176,9 +176,9 @@ export const ExportModal = ({ isOpen, onClose }: ExportModalProps) => {
               style={{
                 padding: "10px 14px",
                 borderRadius: 8,
-                background: "rgba(16, 185, 129, 0.15)",
-                border: "1px solid rgba(16, 185, 129, 0.35)",
-                color: "#10b981",
+                background: "var(--status-success-bg)",
+                border: "1px solid var(--status-success-border)",
+                color: "var(--status-success-ink)",
                 fontSize: 12.5,
                 fontWeight: 550,
                 display: "flex",
@@ -208,7 +208,7 @@ export const ExportModal = ({ isOpen, onClose }: ExportModalProps) => {
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                <div style={{ width: 36, height: 36, borderRadius: 8, background: "rgba(46, 125, 91, 0.1)", color: "#2E7D5B", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <div style={{ width: 36, height: 36, borderRadius: 8, background: "var(--accent-bg)", color: "var(--accent-ink)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   <FileJson size={18} />
                 </div>
                 <div>

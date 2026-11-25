@@ -411,24 +411,24 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
         onClick={e => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-slate-200/80 dark:border-white/[0.08] bg-slate-50/80 dark:bg-white/[0.02] flex items-center justify-between shrink-0">
+        <div className="p-4 sm:p-5 border-b border-[var(--border-default)] bg-[var(--bg-surface-elevated)] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full bg-[#2E7D5B]/10 border border-[#2E7D5B]/30 flex items-center justify-center text-[#2E7D5B] dark:text-[#72C68B] shrink-0">
+            <div className="w-9 h-9 rounded-full bg-[var(--accent-bg)] border border-[var(--accent-border)] flex items-center justify-center text-[var(--accent-ink)] shrink-0">
               <Sparkles size={18} />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white tracking-tight">
+                <h2 className="text-base sm:text-lg font-bold text-[var(--text-primary)] tracking-tight">
                   PromptWise AI Studio
                 </h2>
-                <span className="px-2 py-0.5 rounded-full bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/25 text-[10px] font-mono font-bold uppercase tracking-wider">
+                <span className="px-2 py-0.5 rounded-full bg-[var(--accent-bg)] text-[var(--accent-ink)] border border-[var(--accent-border)] text-[10px] font-mono font-bold uppercase tracking-wider">
                   {PRODUCTIVITY_PROMPTS_DATA.length}+ Curated Prompts
                 </span>
                 <span className="px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/25 text-[10px] font-mono font-bold">
                   ★ {favorites.length} Starred
                 </span>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
+              <p className="text-xs text-[var(--text-secondary)] mt-0.5 leading-snug">
                 Executive Prompt Operating System: Discover, customize variables, optimize with Promptenza Formula, and execute across ChatGPT, Claude & Gemini.
               </p>
             </div>
@@ -437,7 +437,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
           <button 
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer shrink-0"
+            className="p-1.5 rounded-full text-[var(--text-tertiary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] transition-colors cursor-pointer shrink-0"
             title="Close modal"
           >
             <X size={18} />
@@ -445,21 +445,21 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
         </div>
 
         {/* Top Segmented Navigation Pills */}
-        <div className="px-4 sm:px-5 py-2.5 border-b border-slate-200/80 dark:border-white/[0.08] bg-white dark:bg-[#161B22] flex items-center justify-between gap-3 flex-wrap shrink-0">
-          <div className="inline-flex items-center p-1 rounded-full bg-slate-100 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] gap-1 overflow-x-auto [scrollbar-width:none]">
+        <div className="px-4 sm:px-5 py-2.5 border-b border-[var(--border-default)] bg-[var(--bg-surface)] flex items-center justify-between gap-3 flex-wrap shrink-0">
+          <div className="inline-flex items-center p-1 rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] gap-1 overflow-x-auto [scrollbar-width:none]">
             <button
               type="button"
               onClick={() => setActiveTab('library')}
               className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all shrink-0 ${
                 activeTab === 'library'
-                  ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] shadow-xs'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               <BookOpen size={13} />
               <span>Prompt Library</span>
               <span className={`ml-1 px-1.5 py-0.2 rounded-full text-[9px] font-mono ${
-                activeTab === 'library' ? 'bg-white/20 text-white' : 'bg-slate-200 dark:bg-white/[0.08] text-slate-600 dark:text-slate-300'
+                activeTab === 'library' ? 'bg-black/20 dark:bg-white/20 text-inherit' : 'bg-[var(--bg-surface)] text-[var(--text-secondary)]'
               }`}>
                 {PRODUCTIVITY_PROMPTS_DATA.length}
               </span>
@@ -470,8 +470,8 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
               onClick={() => setActiveTab('playground')}
               className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all shrink-0 ${
                 activeTab === 'playground'
-                  ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] shadow-xs'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               <Sliders size={13} />
@@ -483,8 +483,8 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
               onClick={() => setActiveTab('optimizer')}
               className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all shrink-0 ${
                 activeTab === 'optimizer'
-                  ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] shadow-xs'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               <Wand2 size={13} className="text-amber-400" />
@@ -496,8 +496,8 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
               onClick={() => setActiveTab('generator')}
               className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all shrink-0 ${
                 activeTab === 'generator'
-                  ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] shadow-xs'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               <Zap size={13} />
@@ -509,8 +509,8 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
               onClick={() => setActiveTab('learn_faster')}
               className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all shrink-0 ${
                 activeTab === 'learn_faster'
-                  ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] shadow-xs'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               <Sparkles size={13} />
@@ -632,7 +632,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                       onClick={() => setSelectedModel(model)}
                       className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium cursor-pointer transition-all ${
                         selectedModel === model
-                          ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white font-bold shadow-2xs'
+                          ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] font-semibold shadow-2xs'
                           : 'bg-slate-100 dark:bg-white/[0.04] text-slate-500 hover:text-slate-900 dark:hover:text-white border border-slate-200/80 dark:border-white/[0.06]'
                       }`}
                     >
@@ -668,7 +668,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                       onClick={() => setSelectedCategory(cat.id)}
                       className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer transition-all shrink-0 ${
                         isSelected
-                          ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs'
+                          ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] shadow-xs'
                           : 'bg-slate-100 dark:bg-white/[0.04] hover:bg-slate-200 dark:hover:bg-white/[0.08] text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-white/[0.06]'
                       }`}
                     >
@@ -704,7 +704,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                             <Star size={14} fill={isStarred ? "#F59E0B" : "none"} color={isStarred ? "#F59E0B" : "currentColor"} />
                           </button>
 
-                          <span className="text-xs font-mono font-bold text-[#2E7D5B] dark:text-[#72C68B] px-2 py-0.5 rounded-full bg-[#2E7D5B]/10 border border-[#2E7D5B]/25">
+                          <span className="text-xs font-mono font-bold text-[var(--accent-ink)] px-2 py-0.5 rounded-full bg-[var(--accent-bg)] border border-[var(--accent-border)]">
                             #{p.id}
                           </span>
                           <span className="text-xs font-bold text-slate-900 dark:text-white">
@@ -796,10 +796,10 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                           <button
                             type="button"
                             onClick={() => handleCopyLibraryPrompt(p, true)}
-                            className={`px-3.5 py-1.5 rounded-full font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs ${
+                            className={`px-3.5 py-1.5 rounded-full font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-2xs ${
                               isCopied
-                                ? 'bg-[#39845A] text-white'
-                                : 'bg-[#2E7D5B] text-white hover:bg-[#205C43] hover:scale-[1.02] active:scale-[0.98]'
+                                ? 'bg-emerald-600 text-white'
+                                : 'bg-[var(--accent-primary)] text-[var(--accent-text)] hover:opacity-95 hover:scale-[1.02] active:scale-[0.98]'
                             }`}
                             title="Injects your current Sankalp tasks into the prompt placeholders and copies to clipboard"
                           >
@@ -827,7 +827,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
               <div className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between gap-3 flex-wrap">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-mono font-bold text-[#2E7D5B] dark:text-[#72C68B] px-2 py-0.5 rounded-full bg-[#2E7D5B]/10 border border-[#2E7D5B]/25">
+                    <span className="text-xs font-mono font-bold text-[var(--accent-ink)] px-2 py-0.5 rounded-full bg-[var(--accent-bg)] border border-[var(--accent-border)]">
                       #{playgroundPrompt.id}
                     </span>
                     <h3 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -843,7 +843,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                   <button
                     type="button"
                     onClick={handleAutoFillPlaygroundWithTasks}
-                    className="px-3.5 py-1.5 rounded-full bg-[#2E7D5B] hover:bg-[#205C43] text-white font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-xs"
+                    className="px-3.5 py-1.5 rounded-full bg-[var(--accent-primary)] hover:opacity-95 text-[var(--accent-text)] font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-xs"
                     title="Auto-fill task parameters with today's Sankalp tasks"
                   >
                     <Sparkles size={12} />
@@ -883,7 +883,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                           value={variableValues[variable] || ''}
                           onChange={e => setVariableValues(prev => ({ ...prev, [variable]: e.target.value }))}
                           placeholder={`Enter ${variable}...`}
-                          className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2E7D5B]"
+                          className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[var(--accent-primary)]"
                         />
                       </div>
                     ))}
@@ -894,7 +894,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
               {/* Real-time Rendered Preview with Token Metrics */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1">
-                  <span className="font-bold font-mono flex items-center gap-1.5 text-[#2E7D5B] dark:text-[#72C68B]">
+                  <span className="font-bold font-mono flex items-center gap-1.5 text-[var(--accent-ink)]">
                     <FileCode2 size={13} />
                     <span>Real-Time Output Preview</span>
                   </span>
@@ -903,7 +903,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                     <span>•</span>
                     <span>{tokenMetrics.words} words</span>
                     <span>•</span>
-                    <span className="text-[#2E7D5B] dark:text-[#72C68B] font-bold">~{tokenMetrics.estimatedTokens} tokens</span>
+                    <span className="text-[var(--accent-ink)] font-bold">~{tokenMetrics.estimatedTokens} tokens</span>
                   </div>
                 </div>
 
@@ -929,7 +929,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                       addToast('Customized prompt copied to clipboard!', 'success');
                       setTimeout(() => setPlaygroundCopied(false), 2000);
                     }}
-                    className="px-4 py-2 rounded-full bg-[#2E7D5B] hover:bg-[#205C43] text-white font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-xs"
+                    className="px-4 py-2 rounded-full bg-[var(--accent-primary)] hover:opacity-95 text-[var(--accent-text)] font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-xs"
                   >
                     {playgroundCopied ? <Check size={13} /> : <Copy size={13} />}
                     <span>{playgroundCopied ? 'Copied!' : 'Copy Customized Prompt'}</span>
@@ -943,7 +943,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
           {activeTab === 'optimizer' && (
             <div className="space-y-4">
               <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-transparent border border-emerald-500/20">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[#2E7D5B] dark:text-[#72C68B] font-mono flex items-center gap-2">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--accent-ink)] font-mono flex items-center gap-2">
                   <Wand2 size={14} />
                   <span>7-Factor Promptenza Formula Optimizer</span>
                 </h3>
@@ -962,7 +962,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                   onChange={e => setOptimizerInput(e.target.value)}
                   placeholder="e.g. 'Help me plan my day and prioritize my tasks', 'Design a quantitative trading algorithm backtesting architecture', 'Explain how to stay focused during 40-minute deep work blocks'..."
                   rows={4}
-                  className="w-full p-3.5 rounded-2xl bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2E7D5B]"
+                  className="w-full p-3.5 rounded-2xl bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[var(--accent-primary)]"
                 />
 
                 {/* Quick Preset Buttons */}
@@ -991,7 +991,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                   type="button"
                   onClick={handleRunOptimizer}
                   disabled={!optimizerInput.trim()}
-                  className="px-5 py-2 rounded-full bg-[#2E7D5B] hover:bg-[#205C43] disabled:opacity-40 disabled:pointer-events-none text-white font-bold text-xs flex items-center gap-2 shadow-xs cursor-pointer transition-all hover:scale-[1.02]"
+                  className="px-5 py-2 rounded-full bg-[var(--accent-primary)] hover:opacity-95 disabled:opacity-40 disabled:pointer-events-none text-[var(--accent-text)] font-semibold text-xs flex items-center gap-2 shadow-xs cursor-pointer transition-all hover:scale-[1.02]"
                 >
                   <Wand2 size={13} />
                   <span>Optimize Prompt</span>
@@ -1002,7 +1002,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
               {optimizedOutput && (
                 <div className="space-y-2 pt-2 animate-in fade-in duration-200">
                   <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1">
-                    <span className="font-bold font-mono text-[#2E7D5B] dark:text-[#72C68B] flex items-center gap-1.5">
+                    <span className="font-bold font-mono text-[var(--accent-ink)] flex items-center gap-1.5">
                       <Check size={13} />
                       <span>Optimized Production-Grade Prompt</span>
                     </span>
@@ -1036,7 +1036,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                         addToast('Optimized prompt copied to clipboard!', 'success');
                         setTimeout(() => setOptimizerCopied(false), 2000);
                       }}
-                      className="px-4 py-2 rounded-full bg-[#2E7D5B] hover:bg-[#205C43] text-white font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-xs"
+                      className="px-4 py-2 rounded-full bg-[var(--accent-primary)] hover:opacity-95 text-[var(--accent-text)] font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer shadow-xs"
                     >
                       {optimizerCopied ? <Check size={13} /> : <Copy size={13} />}
                       <span>{optimizerCopied ? 'Copied!' : 'Copy Optimized Prompt'}</span>
@@ -1066,7 +1066,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                         onClick={() => setTemplate(cat.id)}
                         className={`p-3 rounded-2xl text-left cursor-pointer transition-all flex flex-col gap-1.5 border ${
                           isSelected
-                            ? 'bg-[#2E7D5B]/10 border-[#2E7D5B]/40 text-slate-900 dark:text-white shadow-xs'
+                            ? 'bg-[var(--accent-bg)] border-[var(--accent-border)] text-[var(--text-primary)] shadow-xs'
                             : 'bg-white dark:bg-[#161B22] border-slate-200/80 dark:border-white/[0.08] text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-white/[0.18]'
                         }`}
                       >
@@ -1095,7 +1095,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                   value={customInstructions}
                   onChange={e => setCustomInstructions(e.target.value)}
                   placeholder="e.g. 'I have a 3-hour focus window', 'Prioritize high-revenue deliverables', 'Include 15-minute buffers'..."
-                  className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2E7D5B] dark:focus:border-[#72C68B]"
+                  className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[var(--accent-primary)]"
                 />
               </div>
 
@@ -1149,8 +1149,8 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
               <button 
                 type="button"
                 onClick={handleCopyGenerator}
-                className={`px-5 py-2.5 rounded-full font-bold text-xs flex items-center gap-2 shadow-xs cursor-pointer transition-all hover:scale-[1.02] active:scale-[0.98] ${
-                  copied ? 'bg-[#39845A] text-white' : 'bg-[#2E7D5B] text-white hover:bg-[#205C43]'
+                className={`px-5 py-2.5 rounded-full font-semibold text-xs flex items-center gap-2 shadow-xs cursor-pointer transition-all hover:scale-[1.02] active:scale-[0.98] ${
+                  copied ? 'bg-emerald-600 text-white' : 'bg-[var(--accent-primary)] text-[var(--accent-text)] hover:opacity-95'
                 }`}
               >
                 {copied ? <Check size={14} /> : <Copy size={14} />}

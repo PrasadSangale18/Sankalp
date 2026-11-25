@@ -147,19 +147,19 @@ export const DecisionDuelModal: React.FC<DecisionDuelModalProps> = ({
         <div className="absolute top-0 right-1/4 w-80 h-32 bg-[#2E7D5B]/10 blur-3xl pointer-events-none rounded-full" />
 
         {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/[0.08] relative z-10">
+        <div className="flex items-center justify-between pb-3 border-b border-[var(--border-default)] relative z-10">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[#2E7D5B]/10 dark:bg-[#39845A]/20 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20 dark:border-[#39845A]/30 flex items-center justify-center shadow-lg shadow-[#2E7D5B]/10">
+            <div className="w-10 h-10 rounded-2xl bg-[var(--accent-bg)] text-[var(--accent-ink)] border border-[var(--accent-border)] flex items-center justify-center shadow-sm">
               <Swords className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white tracking-wide flex items-center gap-2">
+              <h2 className="text-sm sm:text-base font-bold text-[var(--text-primary)] tracking-wide flex items-center gap-2">
                 <span>The Decision Duel</span>
-                <span className="text-[10px] font-mono font-normal px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-400">
+                <span className="text-[10px] font-mono font-normal px-2 py-0.5 rounded-full bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
                   Choice Engine
                 </span>
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-[var(--text-secondary)]">
                 {champion 
                   ? 'Your highest leverage focus has been determined'
                   : 'Break analysis paralysis: which task matters more before going to sleep?'}
@@ -169,7 +169,7 @@ export const DecisionDuelModal: React.FC<DecisionDuelModalProps> = ({
 
           <button 
             onClick={onClose}
-            className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/[0.04] hover:bg-slate-200 dark:hover:bg-white/[0.1] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-colors"
+            className="w-8 h-8 rounded-xl bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center justify-center transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -179,9 +179,9 @@ export const DecisionDuelModal: React.FC<DecisionDuelModalProps> = ({
         {!champion && currentLeft && currentRight ? (
           <div className="flex flex-col gap-5 relative z-10">
             {/* Progress Bar */}
-            <div className="flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
+            <div className="flex items-center justify-between text-xs font-mono text-[var(--text-secondary)]">
               <span>Decision {decisionsMade + 1} of {Math.max(1, totalDecisions)}</span>
-              <span>Use keys <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/[0.08] text-slate-800 dark:text-white">← 1</kbd> or <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/[0.08] text-slate-800 dark:text-white">→ 2</kbd></span>
+              <span>Use keys <kbd className="px-1.5 py-0.5 rounded bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] border border-[var(--border-subtle)]">← 1</kbd> or <kbd className="px-1.5 py-0.5 rounded bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] border border-[var(--border-subtle)]">→ 2</kbd></span>
             </div>
 
             {/* Side-by-side Duel Cards */}
@@ -189,35 +189,35 @@ export const DecisionDuelModal: React.FC<DecisionDuelModalProps> = ({
               {/* Option Left */}
               <button
                 onClick={() => handleChoose(currentLeft)}
-                className="group p-5 rounded-2xl bg-slate-50 dark:bg-white/[0.02] hover:bg-[#EAF2E8]/80 dark:hover:bg-[#2E7D5B]/15 border border-slate-200 dark:border-white/[0.08] hover:border-[#2E7D5B]/40 dark:hover:border-[#72C68B]/50 text-left transition-all duration-200 flex flex-col justify-between gap-4 cursor-pointer relative"
+                className="group p-5 rounded-2xl bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] hover:border-[var(--accent-primary)] text-left transition-all duration-200 flex flex-col justify-between gap-4 cursor-pointer relative shadow-xs"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-200/80 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--bg-surface)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
                     Key: [ 1 ] or [ ← ]
                   </span>
                   {currentLeft.pillar && (
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#2E7D5B] dark:text-[#72C68B]">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--accent-ink)]">
                       {currentLeft.pillar}
                     </span>
                   )}
                 </div>
 
                 <div>
-                  <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white group-hover:text-[#2E7D5B] dark:group-hover:text-[#72C68B] transition-colors leading-snug">
+                  <h4 className="text-sm sm:text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-ink)] transition-colors leading-snug">
                     {currentLeft.title}
                   </h4>
                   {currentLeft.body && (
-                    <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 mt-2 leading-relaxed">
+                    <p className="text-xs text-[var(--text-secondary)] line-clamp-2 mt-2 leading-relaxed">
                       {currentLeft.body}
                     </p>
                   )}
                 </div>
 
-                <div className="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-white/[0.06] text-xs text-slate-500 dark:text-slate-400">
+                <div className="flex items-center justify-between pt-3 border-t border-[var(--border-subtle)] text-xs text-[var(--text-secondary)]">
                   <span className="flex items-center gap-1 font-mono text-[11px]">
                     <Clock className="w-3 h-3" /> {currentLeft.estMinutes || 25}m
                   </span>
-                  <span className="text-xs font-semibold text-slate-900 dark:text-white group-hover:translate-x-1 transition-transform flex items-center gap-1">
+                  <span className="text-xs font-semibold text-[var(--text-primary)] group-hover:translate-x-1 transition-transform flex items-center gap-1">
                     Pick This <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
@@ -226,35 +226,35 @@ export const DecisionDuelModal: React.FC<DecisionDuelModalProps> = ({
               {/* Option Right */}
               <button
                 onClick={() => handleChoose(currentRight)}
-                className="group p-5 rounded-2xl bg-slate-50 dark:bg-white/[0.02] hover:bg-emerald-50/80 dark:hover:bg-[#2E7D5B]/15 border border-slate-200 dark:border-white/[0.08] hover:border-[#2E7D5B]/40 dark:hover:border-[#72C68B]/50 text-left transition-all duration-200 flex flex-col justify-between gap-4 cursor-pointer relative"
+                className="group p-5 rounded-2xl bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] hover:border-[var(--accent-primary)] text-left transition-all duration-200 flex flex-col justify-between gap-4 cursor-pointer relative shadow-xs"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-200/80 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--bg-surface)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
                     Key: [ 2 ] or [ → ]
                   </span>
                   {currentRight.pillar && (
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#2E7D5B] dark:text-[#72C68B]">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--accent-ink)]">
                       {currentRight.pillar}
                     </span>
                   )}
                 </div>
 
                 <div>
-                  <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white group-hover:text-[#2E7D5B] dark:group-hover:text-[#72C68B] transition-colors leading-snug">
+                  <h4 className="text-sm sm:text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-ink)] transition-colors leading-snug">
                     {currentRight.title}
                   </h4>
                   {currentRight.body && (
-                    <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 mt-2 leading-relaxed">
+                    <p className="text-xs text-[var(--text-secondary)] line-clamp-2 mt-2 leading-relaxed">
                       {currentRight.body}
                     </p>
                   )}
                 </div>
 
-                <div className="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-white/[0.06] text-xs text-slate-500 dark:text-slate-400">
+                <div className="flex items-center justify-between pt-3 border-t border-[var(--border-subtle)] text-xs text-[var(--text-secondary)]">
                   <span className="flex items-center gap-1 font-mono text-[11px]">
                     <Clock className="w-3 h-3" /> {currentRight.estMinutes || 25}m
                   </span>
-                  <span className="text-xs font-semibold text-slate-900 dark:text-white group-hover:translate-x-1 transition-transform flex items-center gap-1">
+                  <span className="text-xs font-semibold text-[var(--text-primary)] group-hover:translate-x-1 transition-transform flex items-center gap-1">
                     Pick This <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
@@ -264,18 +264,18 @@ export const DecisionDuelModal: React.FC<DecisionDuelModalProps> = ({
         ) : champion ? (
           /* Champion Showcase Podium */
           <div className="flex flex-col items-center text-center gap-5 py-4 relative z-10 animate-fade-in">
-            <div className="w-16 h-16 rounded-3xl bg-[#2E7D5B] dark:bg-[#39845A] text-white flex items-center justify-center shadow-xl shadow-[#2E7D5B]/30 animate-bounce">
+            <div className="w-16 h-16 rounded-3xl bg-[var(--accent-primary)] text-[var(--accent-text)] flex items-center justify-center shadow-lg animate-bounce">
               <Trophy className="w-8 h-8" />
             </div>
 
             <div>
-              <span className="text-xs font-mono font-bold text-[#2E7D5B] dark:text-[#72C68B] uppercase tracking-widest">
+              <span className="text-xs font-mono font-bold text-[var(--accent-ink)] uppercase tracking-widest">
                 Tournament Winner • True North
               </span>
-              <h3 className="text-lg sm:text-2xl font-black text-slate-900 dark:text-white mt-1 max-w-lg leading-tight">
+              <h3 className="text-lg sm:text-2xl font-bold text-[var(--text-primary)] mt-1 max-w-lg leading-tight">
                 {champion.title}
               </h3>
-              <p className="text-xs text-slate-600 dark:text-slate-400 mt-2 max-w-md mx-auto">
+              <p className="text-xs text-[var(--text-secondary)] mt-2 max-w-md mx-auto">
                 All competing options eliminated. Your cognitive energy should now be 100% focused on shipping this single deliverable.
               </p>
             </div>
@@ -288,7 +288,7 @@ export const DecisionDuelModal: React.FC<DecisionDuelModalProps> = ({
                     onClose();
                     onStartFocus(champion);
                   }}
-                  className="px-5 py-2.5 rounded-2xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-sm shadow-xl shadow-[#2E7D5B]/30 hover:opacity-95 transition-all flex items-center gap-2 cursor-pointer"
+                  className="px-5 py-2.5 rounded-2xl bg-[var(--accent-primary)] hover:opacity-95 text-[var(--accent-text)] font-semibold text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer"
                 >
                   <Radio className="w-4 h-4" />
                   <span>Launch Deep Work Cockpit</span>

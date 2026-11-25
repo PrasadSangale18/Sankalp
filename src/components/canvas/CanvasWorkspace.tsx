@@ -1206,10 +1206,10 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
   }, [items, libraryFilter, librarySearch]);
 
   return (
-    <div className="flex flex-col h-full w-full bg-[#F7F9F6] dark:bg-[#101510] text-slate-800 dark:text-[#F1F5EF] select-none overflow-hidden relative font-sans transition-colors">
+    <div className="flex flex-col h-full w-full bg-[var(--bg-base)] text-[var(--text-primary)] select-none overflow-hidden relative font-sans transition-colors">
       
       {/* 1. TOP COMMAND BAR & FIRST-CLASS VIEW SWITCHER */}
-      <div className="h-13 border-b border-slate-200 dark:border-[#303B30] bg-white/95 dark:bg-[#101510]/95 backdrop-blur-md px-4 flex items-center justify-between shrink-0 z-30 gap-3">
+      <div className="h-13 border-b border-[var(--border-default)] bg-[var(--bg-surface)]/95 backdrop-blur-md px-4 flex items-center justify-between shrink-0 z-30 gap-3">
         
         {/* Left: View Switcher (Canvas / Force Graph / Tree) & Drawer Toggle */}
         <div className="flex items-center gap-2.5 shrink-0">
@@ -1518,7 +1518,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
         
         {/* PANEL A: LEFT CANVASES / PILLARS LIBRARY DRAWER */}
         {showDrawer && (
-          <aside className="w-64 border-r border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#0C101A] flex flex-col shrink-0 z-20 overflow-hidden">
+          <aside className="w-64 border-r border-[var(--border-default)] bg-[var(--bg-surface)] flex flex-col shrink-0 z-20 overflow-hidden">
             {activeView === 'canvas' ? (
               <>
                 <div className="p-3 border-b border-slate-200 dark:border-white/[0.06]">
@@ -1666,7 +1666,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
           onDoubleClick={handleDoubleClickCanvas}
           onClick={handleCanvasClick}
           onWheel={handleWheel}
-          className={`flex-1 relative overflow-hidden select-none bg-[#F7F9F6] dark:bg-[#101510] transition-colors ${
+          className={`flex-1 relative overflow-hidden select-none bg-[var(--bg-base)] transition-colors ${
             activeTool === 'pointer' ? (isPanning ? 'cursor-grabbing' : 'cursor-grab') :
             activeTool === 'link' ? 'cursor-crosshair' : 'cursor-crosshair'
           }`}
@@ -2086,7 +2086,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
 
         {/* PANEL C: RIGHT BOARD OUTLINE & CARD INSPECTOR (NO FAKE CHAT) */}
         {activeView === 'canvas' && showDocPanel && (
-          <aside className="w-80 md:w-88 border-l border-slate-200 dark:border-[#303B30] bg-white dark:bg-[#181F19] flex flex-col shrink-0 z-20 overflow-hidden shadow-2xl">
+          <aside className="w-80 md:w-88 border-l border-[var(--border-default)] bg-[var(--bg-surface)] flex flex-col shrink-0 z-20 overflow-hidden shadow-2xl">
             {/* Header */}
             <div className="p-3.5 border-b border-slate-200 dark:border-white/[0.08] flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -2199,7 +2199,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
       {/* 3. MODAL: ADD ITEM FROM LIFE OS LIBRARY */}
       {showLibraryModal && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-lg rounded-2xl bg-[#181F19] border border-[#303B30] shadow-2xl overflow-hidden flex flex-col max-h-[80vh]">
+          <div role="dialog" aria-modal="true" className="w-full max-w-lg rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] text-[var(--text-primary)] shadow-2xl overflow-hidden flex flex-col max-h-[80vh]">
             <div className="p-4 border-b border-white/[0.08] flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Layers size={16} className="text-emerald-500" />
@@ -2291,7 +2291,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
       {/* 4. MODAL: CREATE NEW BOARD */}
       {showNewBoardModal && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-sm rounded-2xl bg-[#181F19] border border-[#303B30] shadow-2xl p-5 space-y-4">
+          <div role="dialog" aria-modal="true" className="w-full max-w-sm rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] text-[var(--text-primary)] shadow-2xl p-5 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-bold text-white">Create New Canvas Board</h3>
               <button 
@@ -2338,7 +2338,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
       {/* 4B. MODAL: MIND MAP & CANVAS TEMPLATES */}
       {showTemplatesModal && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-xl rounded-2xl bg-[#181F19] border border-[#303B30] shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+          <div role="dialog" aria-modal="true" className="w-full max-w-xl rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] text-[var(--text-primary)] shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
             <div className="p-4 border-b border-white/[0.08] flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <LayoutTemplate size={16} className="text-emerald-500" />
@@ -2388,7 +2388,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
       {/* 5. MODAL: COGNIGUIDE AI MIND MAP, FLASHCARDS & QUIZ STUDIO */}
       {showCogniGuideModal && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto custom-scrollbar">
-          <div className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[#0A0E14] border border-[#1A2536] shadow-2xl p-2 sm:p-4 custom-scrollbar my-auto">
+          <div className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl bg-[var(--bg-base)] border border-[var(--border-default)] shadow-2xl p-2 sm:p-4 custom-scrollbar my-auto">
             <CogniGuideStudio
               isModal={true}
               onClose={() => setShowCogniGuideModal(false)}

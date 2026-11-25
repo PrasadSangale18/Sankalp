@@ -159,14 +159,14 @@ export const LearnAnythingFasterTab: React.FC = () => {
       <div className="mb-6 p-5 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-sky-500/10 border border-emerald-500/20 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#2E7D5B] text-white">
+            <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold uppercase tracking-wider bg-[var(--accent-primary)] text-[var(--accent-text)]">
               Elevated Path & Moritz Kremb Framework
             </span>
             <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
               10 Prompt Warrior Strategies
             </span>
           </div>
-          <h2 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
             Use AI to Learn Anything Faster
           </h2>
           <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 max-w-2xl leading-relaxed">
@@ -176,7 +176,7 @@ export const LearnAnythingFasterTab: React.FC = () => {
 
         {/* Global Topic Input */}
         <div className="w-full md:w-80 shrink-0">
-          <label className="text-[11px] font-bold text-slate-700 dark:text-slate-300 block mb-1">
+          <label className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 block mb-1">
             Your Subject or Concept to Master:
           </label>
           <div className="relative">
@@ -185,7 +185,7 @@ export const LearnAnythingFasterTab: React.FC = () => {
               value={topicInput}
               onChange={e => setTopicInput(e.target.value)}
               placeholder="e.g. Distributed Consensus"
-              className="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#1A201B] border border-slate-200/90 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2E7D5B] transition-colors shadow-2xs"
+              className="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#1A201B] border border-slate-200/90 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[var(--accent-primary)] transition-colors shadow-2xs"
             />
             {topicInput && (
               <button
@@ -223,14 +223,14 @@ export const LearnAnythingFasterTab: React.FC = () => {
                   }`}
                 >
                   <div className={`p-2 rounded-lg shrink-0 mt-0.5 ${
-                    isSelected ? 'bg-[#2E7D5B] text-white' : 'bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-400'
+                    isSelected ? 'bg-[var(--accent-primary)] text-[var(--accent-text)]' : 'bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-400'
                   }`}>
                     <Icon size={14} />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className={`text-xs font-bold leading-tight ${
-                        isSelected ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-800 dark:text-slate-200'
+                      <span className={`text-xs font-semibold leading-tight ${
+                        isSelected ? 'text-[var(--accent-ink)]' : 'text-slate-800 dark:text-slate-200'
                       }`}>
                         {strat.title}
                       </span>
@@ -291,7 +291,7 @@ export const LearnAnythingFasterTab: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleCopy(currentStrategy)}
-                className="flex-1 sm:flex-initial px-4 py-2 rounded-xl bg-[#2E7D5B] hover:bg-[#246348] text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                className="flex-1 sm:flex-initial px-4 py-2 rounded-xl bg-[var(--accent-primary)] hover:opacity-95 text-[var(--accent-text)] text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-xs"
               >
                 {copiedId === currentStrategy.id ? <Check size={14} /> : <Copy size={14} />}
                 <span>{copiedId === currentStrategy.id ? 'Copied!' : 'Copy Prompt'}</span>
