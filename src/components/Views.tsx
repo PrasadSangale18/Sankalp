@@ -441,17 +441,19 @@ export const TrashView = () => {
             </div>
             <div style={{ display: "flex", gap: 8 }}>
               <button 
+                type="button"
                 onClick={() => restoreItem(item.id)} 
                 className="btn-secondary"
-                style={{ fontSize: 12, padding: "5px 10px", gap: 4, color: "#10b981", borderColor: "rgba(16,185,129,0.3)" }}
+                style={{ fontSize: 12, padding: "6px 10px", gap: 4, color: "var(--status-success)", borderColor: "var(--status-success-border, rgba(16,185,129,0.35))" }}
               >
                 <ArrowUpCircle size={13} />
                 <span>Restore</span>
               </button>
               <button 
+                type="button"
                 onClick={() => hardDeleteItem(item.id)} 
                 className="btn-danger"
-                style={{ fontSize: 12, padding: "5px 10px", gap: 4 }}
+                style={{ fontSize: 12, padding: "6px 10px", gap: 4 }}
               >
                 <Trash2 size={13} />
                 <span>Delete Forever</span>
@@ -460,12 +462,12 @@ export const TrashView = () => {
           </div>
         ))}
         {tab === 'trash' && trashed.length === 0 && (
-          <div className="p-12 text-center rounded-2xl bg-white/50 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.06] flex flex-col items-center justify-center gap-2">
-            <div className="w-10 h-10 rounded-2xl bg-slate-100 dark:bg-white/[0.04] text-slate-400 dark:text-slate-500 flex items-center justify-center mb-1">
+          <div className="p-10 sm:p-12 text-center rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] flex flex-col items-center justify-center gap-2">
+            <div className="w-10 h-10 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] text-[var(--text-muted)] flex items-center justify-center mb-1">
               <Trash2 size={20} />
             </div>
-            <h4 className="text-sm font-bold text-slate-900 dark:text-white">Trash is pristine</h4>
-            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm">
+            <h4 className="text-sm font-bold text-[var(--text-primary)]">Trash is pristine</h4>
+            <p className="text-xs text-[var(--text-secondary)] max-w-sm">
               Zero discarded tasks or drafts. Discarded items stay here safely until permanently purged.
             </p>
           </div>
