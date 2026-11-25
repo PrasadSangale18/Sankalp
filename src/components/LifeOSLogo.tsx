@@ -33,12 +33,12 @@ export const SankalpLogo: React.FC<SankalpLogoProps> = ({
           >
             <defs>
               <linearGradient id="sankalpApexGrad" x1="4" y1="3" x2="28" y2="15" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#818CF8" />
-                <stop offset="100%" stopColor="#4F46E5" />
+                <stop offset="0%" style={{ stopColor: 'var(--logo-stop-top, #72C68B)' }} />
+                <stop offset="100%" style={{ stopColor: 'var(--logo-stop-mid, #2E7D5B)' }} />
               </linearGradient>
               <linearGradient id="sankalpBaseGrad" x1="4" y1="16" x2="28" y2="29" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#4338CA" />
-                <stop offset="100%" stopColor="#312E81" />
+                <stop offset="0%" style={{ stopColor: 'var(--logo-stop-mid, #2E7D5B)' }} />
+                <stop offset="100%" style={{ stopColor: 'var(--logo-stop-bottom, #205C43)' }} />
               </linearGradient>
             </defs>
 
@@ -51,7 +51,7 @@ export const SankalpLogo: React.FC<SankalpLogoProps> = ({
             {/* Interlocking Central Traversal Blade */}
             <path
               d="M 10.5 15.5 L 16 11.2 L 21.5 15.5 L 21.5 19.5 L 16 15.2 L 10.5 19.5 Z"
-              fill="#6366F1"
+              style={{ fill: 'var(--logo-stop-mid, #2E7D5B)' }}
               opacity="0.95"
             />
             {/* Lower Foundation Blade */}
@@ -66,14 +66,15 @@ export const SankalpLogo: React.FC<SankalpLogoProps> = ({
       {variant !== 'icon' && (
         <div className="flex flex-col min-w-0">
           <span 
-            className="font-sans font-bold tracking-tight text-slate-900 dark:text-white leading-tight transition-colors"
-            style={{ fontSize: size ? Math.max(Math.round(size * 0.68), 13) : 15 }}
+            className="font-sans font-bold tracking-tight leading-tight transition-colors"
+            style={{ color: 'var(--text-primary)', fontSize: size ? Math.max(Math.round(size * 0.68), 13) : 15 }}
           >
             Sankalp
           </span>
           {variant === 'full' && showTagline && (
             <span 
-              className="font-mono text-[8.5px] tracking-[0.1em] text-indigo-600 dark:text-indigo-400 font-semibold uppercase mt-0.5 leading-none"
+              className="font-mono text-[8.5px] tracking-[0.1em] font-semibold uppercase mt-0.5 leading-none"
+              style={{ color: 'var(--accent-ink)' }}
             >
               Life OS
             </span>

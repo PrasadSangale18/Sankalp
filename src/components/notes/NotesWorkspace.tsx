@@ -695,7 +695,7 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
           {/* Footer: Storage Status */}
           <div style={{ marginTop: "auto", paddingTop: 12, borderTop: "1px solid var(--border-subtle)", display: "flex", alignItems: "center", gap: 6, fontSize: 11, color: "var(--text-tertiary)" }}>
             <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#10b981" }} />
-            <span>Local Dexie Storage • 100% Private</span>
+            <span>Local Dexie Storage • Origin-Isolated</span>
           </div>
         </aside>
       )}

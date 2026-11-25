@@ -311,34 +311,47 @@ export const Dashboard: React.FC<DashboardProps> = ({
     >
       <div className="w-full py-1 flex flex-col gap-4">
         {/* Executive Header & Quick Controls */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 pb-0.5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 pb-1">
           <div className="flex items-center gap-3 flex-wrap">
-            <h1 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white">
+            <h1 className="page-title">
               {(() => {
                 const hour = new Date().getHours();
                 const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
                 return `${greeting}, ${user?.name ? user.name.split(' ')[0] : 'Prasad'}`;
               })()}
             </h1>
-            <div className="flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 text-[11px] font-mono font-bold">
-              <Award size={12} className="text-emerald-500 shrink-0" />
+            <div
+              className="flex items-center gap-2 px-2.5 py-1 rounded-full border text-xs font-medium tabular-nums"
+              style={{
+                background: 'var(--bg-surface-elevated)',
+                color: 'var(--text-secondary)',
+                borderColor: 'var(--border-default)',
+              }}
+            >
+              <Award size={13} style={{ color: 'var(--accent-ink)' }} className="shrink-0" />
               <span>Level {lifeProgression.lifeLevel} · {lifeProgression.levelTitle}</span>
-              <span className="opacity-40">|</span>
-              <span>{lifeProgression.totalXP.toLocaleString()} XP</span>
+              <span style={{ color: 'var(--text-tertiary)' }}>·</span>
+              <span className="font-mono text-[11.5px] whitespace-nowrap">{lifeProgression.totalXP.toLocaleString()} XP</span>
             </div>
           </div>
 
           {/* Quick Header Actions: View Switcher (Matrix vs Life Cockpit) + Add Task */}
-          <div className="flex items-center gap-2 shrink-0">
-            <div className="flex items-center p-0.5 rounded-xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08]">
+          <div className="flex items-center gap-2 shrink-0 flex-wrap">
+            <div
+              className="flex items-center p-0.5 rounded-xl border"
+              style={{
+                background: 'var(--bg-surface)',
+                borderColor: 'var(--border-default)',
+              }}
+            >
               <button
                 type="button"
                 onClick={() => setDashboardTab('matrix')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  dashboardTab === 'matrix'
-                    ? 'bg-white dark:bg-white/[0.1] text-emerald-600 dark:text-emerald-400 shadow-2xs'
-                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                }`}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-semibold whitespace-nowrap transition-all cursor-pointer"
+                style={{
+                  background: dashboardTab === 'matrix' ? 'var(--accent-bg)' : 'transparent',
+                  color: dashboardTab === 'matrix' ? 'var(--accent-ink)' : 'var(--text-secondary)',
+                }}
               >
                 <CheckSquare size={13} />
                 <span>Matrix</span>
@@ -346,11 +359,11 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <button
                 type="button"
                 onClick={() => setDashboardTab('life-overview')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  dashboardTab === 'life-overview'
-                    ? 'bg-white dark:bg-white/[0.1] text-emerald-600 dark:text-emerald-400 shadow-2xs'
-                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                }`}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-semibold whitespace-nowrap transition-all cursor-pointer"
+                style={{
+                  background: dashboardTab === 'life-overview' ? 'var(--accent-bg)' : 'transparent',
+                  color: dashboardTab === 'life-overview' ? 'var(--accent-ink)' : 'var(--text-secondary)',
+                }}
               >
                 <Sparkles size={13} />
                 <span>Life Cockpit</span>
@@ -360,7 +373,11 @@ export const Dashboard: React.FC<DashboardProps> = ({
             <button
               type="button"
               onClick={() => onAddTaskClick('do')}
-              className="px-3.5 py-1.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-xs flex items-center gap-1.5 shadow-sm shadow-[#2E7D5B]/25 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+              className="px-3.5 py-1.5 rounded-xl type-button whitespace-nowrap flex items-center gap-1.5 shadow-sm hover:opacity-95 active:scale-95 transition-all cursor-pointer"
+              style={{
+                background: 'var(--accent-primary)',
+                color: 'var(--accent-text)',
+              }}
               title="Add task directly to Q1 Do First"
             >
               <Plus size={14} strokeWidth={2.5} />
@@ -370,33 +387,62 @@ export const Dashboard: React.FC<DashboardProps> = ({
             <button
               type="button"
               onClick={() => setShowSectionDirectory(true)}
-              className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] text-slate-700 dark:text-slate-300 font-bold text-xs flex items-center gap-1.5 border border-slate-200/80 dark:border-white/[0.08] hover:scale-105 active:scale-95 transition-all cursor-pointer"
+              className="px-2.5 py-1.5 rounded-xl type-button flex items-center gap-1.5 border hover:opacity-90 active:scale-95 transition-all cursor-pointer"
+              style={{
+                background: 'var(--bg-surface-elevated)',
+                color: 'var(--text-secondary)',
+                borderColor: 'var(--border-default)',
+              }}
               title="Section Directory: Master map of all tools & capabilities"
             >
-              <Compass size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+              <Compass size={13} style={{ color: 'var(--accent-ink)' }} />
               <span className="hidden sm:inline">Directory</span>
             </button>
           </div>
         </div>
 
-        {/* 🎯 Single High-Leverage MIT Priority Card (Only shown if priority task exists, sleek & uncluttered) */}
+        {/* 🎯 Single High-Leverage MIT Priority Card (Level 1 Critical Focus) */}
         {theMainThing && (
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-emerald-500/5 to-transparent border border-emerald-500/25 dark:border-emerald-500/30 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-xs">
+          <div
+            className="p-4 rounded-2xl border flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-[var(--shadow-sm)]"
+            style={{
+              background: 'var(--bg-surface)',
+              borderColor: 'var(--accent-border)',
+              borderLeftWidth: 4,
+              borderLeftColor: 'var(--accent-primary)',
+            }}
+          >
             <div className="flex items-center gap-3 min-w-0 flex-1">
-              <div className="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 border border-emerald-500/20">
+              <div
+                className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border"
+                style={{
+                  background: 'var(--accent-bg)',
+                  color: 'var(--accent-ink)',
+                  borderColor: 'var(--accent-border)',
+                }}
+              >
                 <Zap size={16} className="fill-current" />
               </div>
-              <div className="min-w-0 space-y-0.5">
-                <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <div className="min-w-0 space-y-1">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span
+                    className="text-[11.5px] font-semibold uppercase tracking-wider flex items-center gap-1.5"
+                    style={{ color: 'var(--accent-ink)' }}
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
                     Priority Focus
                   </span>
-                  <span className="text-[10px] font-mono px-1.5 py-0.2 rounded-full bg-slate-200/80 dark:bg-white/10 text-slate-600 dark:text-slate-300 capitalize">
+                  <span
+                    className="text-[11.5px] font-medium px-2 py-0.5 rounded-full capitalize"
+                    style={{
+                      background: 'var(--bg-surface-elevated)',
+                      color: 'var(--text-secondary)',
+                    }}
+                  >
                     {theMainThing.pillar || 'General'} · {theMainThing.quadrant === 'do' ? 'Q1 Urgent' : 'Q2 Strategic'}
                   </span>
                 </div>
-                <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white line-clamp-1 sm:line-clamp-2 break-words">
+                <h2 className="text-base sm:text-[17px] font-semibold text-[var(--text-primary)] leading-snug line-clamp-1 sm:line-clamp-2 break-words">
                   {theMainThing.title}
                 </h2>
               </div>
@@ -409,7 +455,11 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   setFlowTask(theMainThing);
                   setShowFlowCockpit(true);
                 }}
-                className="px-3 py-1.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-xs flex items-center gap-1.5 shadow-2xs hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                className="px-3.5 py-1.5 rounded-xl type-button flex items-center gap-1.5 shadow-2xs hover:opacity-95 active:scale-95 transition-all cursor-pointer"
+                style={{
+                  background: 'var(--accent-primary)',
+                  color: 'var(--accent-text)',
+                }}
                 title="Launch focused flow timer"
               >
                 <Play size={11} className="fill-current" />
@@ -422,10 +472,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   setResistanceTask(theMainThing);
                   setShowResistanceBuster(true);
                 }}
-                className="px-3 py-1.5 rounded-xl bg-white dark:bg-[#202A21] hover:bg-slate-100 dark:hover:bg-[#283529] text-emerald-700 dark:text-emerald-300 font-bold text-xs border border-emerald-500/30 flex items-center gap-1.5 shadow-2xs hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                className="px-3 py-1.5 rounded-xl bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] text-[var(--accent-ink)] font-bold text-xs border border-[var(--accent-border)] flex items-center gap-1.5 shadow-2xs hover:scale-105 active:scale-95 transition-all cursor-pointer"
                 title="Lower caloric resistance: Deconstruct into a 2-minute starter"
               >
-                <Zap size={11} className="text-emerald-500" />
+                <Zap size={11} className="ui-icon-accent" />
                 <span>Micro-Start (2m)</span>
               </button>
 
@@ -436,7 +486,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   setIsFiveMinRunning(true);
                   setShowFiveMinModal(true);
                 }}
-                className="px-2.5 py-1.5 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 dark:text-sky-400 font-bold text-xs flex items-center gap-1.5 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                className="px-2.5 py-1.5 rounded-xl status-badge-info font-bold text-xs flex items-center gap-1.5 hover:scale-105 active:scale-95 transition-all cursor-pointer"
                 title="5-Minute Rule: Commit to 300 seconds; stop if you want"
               >
                 <Timer size={11} />
@@ -446,7 +496,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <button
                 type="button"
                 onClick={() => setShowDoNothingModal(true)}
-                className="px-2.5 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 font-bold text-xs flex items-center gap-1.5 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                className="px-2.5 py-1.5 rounded-xl status-badge-warning font-bold text-xs flex items-center gap-1.5 hover:scale-105 active:scale-95 transition-all cursor-pointer"
                 title="Raymond Chandler method: Work or sit in complete boredom"
               >
                 <Clock size={11} />
@@ -458,8 +508,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 onClick={async () => {
                   await toggleTaskStatus(theMainThing.id);
                 }}
-                className="p-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 hover:scale-105 transition-all cursor-pointer"
+                className="p-1.5 rounded-xl status-badge-success hover:scale-105 transition-all cursor-pointer"
                 title="Mark Complete (+100 XP)"
+                aria-label="Mark top focus task complete"
               >
                 <CheckCircle2 size={16} />
               </button>
@@ -525,7 +576,13 @@ export const Dashboard: React.FC<DashboardProps> = ({
         {/* Life Pillars Filter & Framework Tools Row */}
         <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1 pb-1">
           {onSelectPillar && (
-            <div className="flex items-center gap-1 p-0.5 rounded-xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] overflow-x-auto scrollbar-none">
+            <div
+              className="flex items-center gap-1 p-0.5 rounded-xl border overflow-x-auto scrollbar-none"
+              style={{
+                background: 'var(--bg-surface)',
+                borderColor: 'var(--border-default)',
+              }}
+            >
               {[
                 { id: 'all', label: 'All', icon: Globe, count: items.filter(i => !i.deletedAt && !i.isArchived).length },
                 { id: 'mental', label: 'Mind', icon: Brain, count: lifeProgression.notesCount },
@@ -541,17 +598,21 @@ export const Dashboard: React.FC<DashboardProps> = ({
                     key={p.id}
                     type="button"
                     onClick={() => onSelectPillar(p.id as any)}
-                    className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 ${
-                      isActive
-                        ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs font-bold'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-white/[0.06]'
-                    }`}
+                    className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[13px] font-semibold transition-all cursor-pointer shrink-0"
+                    style={{
+                      background: isActive ? 'var(--accent-primary)' : 'transparent',
+                      color: isActive ? 'var(--accent-text)' : 'var(--text-secondary)',
+                    }}
                   >
-                    <PIcon size={12} className={isActive ? 'text-white' : 'text-slate-400'} />
+                    <PIcon size={13} className="opacity-85" />
                     <span>{p.label}</span>
-                    <span className={`text-[9.5px] font-mono px-1 rounded-full ${
-                      isActive ? 'bg-white/20 text-white' : 'bg-slate-200 dark:bg-white/10 text-slate-500'
-                    }`}>
+                    <span
+                      className="text-[11px] font-mono px-1.5 py-0.2 rounded-full tabular-nums"
+                      style={{
+                        background: isActive ? 'rgba(255,255,255,0.2)' : 'var(--bg-surface-elevated)',
+                        color: isActive ? 'var(--accent-text)' : 'var(--text-tertiary)',
+                      }}
+                    >
                       {p.count}
                     </span>
                   </button>
@@ -569,7 +630,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               className="text-xs font-bold flex items-center gap-1.5 shadow-2xs"
               title={`${PRODUCTIVITY_METHODS.length} Science-Backed Prioritization Frameworks`}
             >
-              <BookOpen size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+              <BookOpen size={13} className="ui-icon-accent" />
               <span>Methods ({PRODUCTIVITY_METHODS.length})</span>
             </Button>
 
@@ -582,7 +643,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 className="text-xs font-bold flex items-center gap-1.5 shadow-2xs"
                 title={`Open full ${HUB_TOOL_COUNT}-tool offline Productivity Hub`}
               >
-                <Sparkles size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+                <Sparkles size={13} className="ui-icon-accent" />
                 <span>Hub ({HUB_TOOL_COUNT} tools)</span>
               </Button>
             )}
@@ -628,49 +689,49 @@ export const Dashboard: React.FC<DashboardProps> = ({
             {/* 3 Core Life Dimensions Row */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {/* 1. Second Brain (Mental Vault) */}
-              <div className="p-5 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200/80 dark:border-white/[0.08] shadow-xs flex flex-col justify-between space-y-4">
+              <div className="p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-sm)] flex flex-col justify-between space-y-4">
                 <div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="w-9 h-9 rounded-xl bg-sky-500/10 text-sky-500 flex items-center justify-center">
+                      <div className="w-9 h-9 rounded-xl status-badge-info flex items-center justify-center">
                         <Brain size={18} />
                       </div>
                       <div>
-                        <h4 className="text-sm font-bold text-slate-900 dark:text-white">Second Brain</h4>
-                        <span className="text-[10px] font-mono text-slate-400">Mental Knowledge Vault</span>
+                        <h4 className="text-sm font-bold text-[var(--text-primary)]">Second Brain</h4>
+                        <span className="text-[10px] font-mono text-[var(--text-tertiary)]">Mental Knowledge Vault</span>
                       </div>
                     </div>
-                    <span className="text-xl font-black font-mono text-sky-500">
+                    <span className="text-xl font-black font-mono text-[var(--status-info-ink)]">
                       {lifeProgression.notesCount}
                     </span>
                   </div>
 
                   <div className="mt-4 space-y-2">
-                    <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">Recent Knowledge Items:</span>
+                    <span className="text-[11px] font-semibold text-[var(--text-secondary)] block">Recent Knowledge Items:</span>
                     {lifeProgression.recentNotes.length > 0 ? (
                       <div className="space-y-1.5">
                         {lifeProgression.recentNotes.map(n => (
                           <div 
                             key={n.id}
                             onClick={() => onNavigateSection?.('notes')}
-                            className="p-2 rounded-xl bg-slate-50 dark:bg-white/[0.03] hover:bg-sky-50 dark:hover:bg-sky-500/10 border border-slate-200/50 dark:border-white/[0.05] text-xs font-medium text-slate-700 dark:text-slate-300 flex items-center gap-1.5 cursor-pointer transition-colors"
+                            className="p-2 rounded-xl bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-subtle)] text-xs font-medium text-[var(--text-primary)] flex items-center gap-1.5 cursor-pointer transition-colors"
                           >
-                            <FileText size={12} className="text-sky-500 shrink-0" />
+                            <FileText size={12} className="text-[var(--status-info-ink)] shrink-0" />
                             <span className="truncate">{n.title}</span>
                           </div>
                         ))}
                       </div>
                     ) : (
-                      <p className="text-xs text-slate-400 italic">No notes yet. Capture your first thought.</p>
+                      <p className="text-xs text-[var(--text-muted)] italic">No notes yet. Capture your first thought.</p>
                     )}
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 dark:border-white/[0.05] flex items-center justify-between">
+                <div className="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between">
                   <button
                     type="button"
                     onClick={() => onNavigateSection?.('notes')}
-                    className="text-xs font-bold text-sky-600 dark:text-sky-400 hover:underline flex items-center gap-1 cursor-pointer"
+                    className="text-xs font-bold text-[var(--status-info-ink)] hover:underline flex items-center gap-1 cursor-pointer"
                   >
                     <span>Open Second Brain</span>
                     <ChevronRight size={13} />
@@ -678,7 +739,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   <button
                     type="button"
                     onClick={() => onNavigateSection?.('mindmap')}
-                    className="text-xs font-medium text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer"
+                    className="text-xs font-medium text-[var(--text-tertiary)] hover:text-[var(--text-primary)] cursor-pointer"
                   >
                     Mind Map Graph →
                   </button>
@@ -686,19 +747,19 @@ export const Dashboard: React.FC<DashboardProps> = ({
               </div>
 
               {/* 2. Fitness & Physical Health */}
-              <div className="p-5 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200/80 dark:border-white/[0.08] shadow-xs flex flex-col justify-between space-y-4">
+              <div className="p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-sm)] flex flex-col justify-between space-y-4">
                 <div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
+                      <div className="w-9 h-9 rounded-xl status-badge-success flex items-center justify-center">
                         <Activity size={18} />
                       </div>
                       <div>
-                        <h4 className="text-sm font-bold text-slate-900 dark:text-white">Fitness & Health</h4>
-                        <span className="text-[10px] font-mono text-slate-400">Physical Vitality</span>
+                        <h4 className="text-sm font-bold text-[var(--text-primary)]">Fitness & Health</h4>
+                        <span className="text-[10px] font-mono text-[var(--text-tertiary)]">Physical Vitality</span>
                       </div>
                     </div>
-                    <span className="text-xl font-black font-mono text-emerald-500">
+                    <span className="text-xl font-black font-mono text-[var(--status-success-ink)]">
                       {lifeProgression.physical.done}/{lifeProgression.physical.total}
                     </span>
                   </div>
@@ -706,21 +767,21 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   <div className="mt-4 space-y-3">
                     <div>
                       <div className="flex items-center justify-between text-xs mb-1">
-                        <span className="text-slate-500 dark:text-slate-400 font-medium">Physical Workload Progress</span>
-                        <span className="font-mono font-bold text-slate-900 dark:text-white">{lifeProgression.physical.pct}%</span>
+                        <span className="text-[var(--text-secondary)] font-medium">Physical Workload Progress</span>
+                        <span className="font-mono font-bold text-[var(--text-primary)]">{lifeProgression.physical.pct}%</span>
                       </div>
-                      <div className="w-full h-2 rounded-full bg-slate-100 dark:bg-white/[0.08] overflow-hidden">
+                      <div className="w-full h-2 rounded-full bg-[var(--bg-surface-elevated)] overflow-hidden">
                         <div 
-                          className="h-full bg-gradient-to-r from-emerald-500 to-[#2E7D5B] rounded-full transition-all"
+                          className="h-full bg-[var(--status-success)] rounded-full transition-all"
                           style={{ width: `${lifeProgression.physical.pct}%` }}
                         />
                       </div>
                     </div>
 
-                    <div className="p-3 rounded-2xl bg-emerald-500/5 border border-emerald-500/15 flex items-center justify-between">
+                    <div className="p-3 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <Flame size={16} className="text-amber-500" />
-                        <span className="text-xs font-bold text-slate-800 dark:text-slate-200">Daily Habit Streak</span>
+                        <span className="text-xs font-bold text-[var(--text-primary)]">Daily Habit Streak</span>
                       </div>
                       <span className="font-mono text-xs font-black text-amber-500">
                         {lifeProgression.maxHabitStreak} Days Active
@@ -729,11 +790,11 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 dark:border-white/[0.05] flex items-center justify-between">
+                <div className="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between">
                   <button
                     type="button"
                     onClick={() => onNavigateSection?.('habits')}
-                    className="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1 cursor-pointer"
+                    className="text-xs font-bold ui-icon-accent hover:underline flex items-center gap-1 cursor-pointer"
                   >
                     <span>View Habits & Streaks</span>
                     <ChevronRight size={13} />
@@ -741,7 +802,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   <button
                     type="button"
                     onClick={() => onAddTaskClick('do')}
-                    className="text-xs font-medium text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer"
+                    className="text-xs font-medium text-[var(--text-tertiary)] hover:text-[var(--text-primary)] cursor-pointer"
                   >
                     + Log Health Task
                   </button>
@@ -749,19 +810,19 @@ export const Dashboard: React.FC<DashboardProps> = ({
               </div>
 
               {/* 3. Business & Financial Horizons */}
-              <div className="p-5 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200/80 dark:border-white/[0.08] shadow-xs flex flex-col justify-between space-y-4">
+              <div className="p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-sm)] flex flex-col justify-between space-y-4">
                 <div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="w-9 h-9 rounded-xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center">
+                      <div className="w-9 h-9 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20 flex items-center justify-center">
                         <DollarSign size={18} />
                       </div>
                       <div>
-                        <h4 className="text-sm font-bold text-slate-900 dark:text-white">Business & Wealth</h4>
-                        <span className="text-[10px] font-mono text-slate-400">Financial Execution</span>
+                        <h4 className="text-sm font-bold text-[var(--text-primary)]">Business & Wealth</h4>
+                        <span className="text-[10px] font-mono text-[var(--text-tertiary)]">Financial Execution</span>
                       </div>
                     </div>
-                    <span className="text-xl font-black font-mono text-cyan-500">
+                    <span className="text-xl font-black font-mono text-cyan-600 dark:text-cyan-400">
                       {lifeProgression.financial.done}/{lifeProgression.financial.total}
                     </span>
                   </div>
@@ -769,19 +830,19 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   <div className="mt-4 space-y-3">
                     <div>
                       <div className="flex items-center justify-between text-xs mb-1">
-                        <span className="text-slate-500 dark:text-slate-400 font-medium">Deliverables Completion</span>
-                        <span className="font-mono font-bold text-slate-900 dark:text-white">{lifeProgression.financial.pct}%</span>
+                        <span className="text-[var(--text-secondary)] font-medium">Deliverables Completion</span>
+                        <span className="font-mono font-bold text-[var(--text-primary)]">{lifeProgression.financial.pct}%</span>
                       </div>
-                      <div className="w-full h-2 rounded-full bg-slate-100 dark:bg-white/[0.08] overflow-hidden">
+                      <div className="w-full h-2 rounded-full bg-[var(--bg-surface-elevated)] overflow-hidden">
                         <div 
-                          className="h-full bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full transition-all"
+                          className="h-full bg-cyan-500 rounded-full transition-all"
                           style={{ width: `${lifeProgression.financial.pct}%` }}
                         />
                       </div>
                     </div>
 
                     <div className="p-3 rounded-2xl bg-cyan-500/5 border border-cyan-500/15 flex items-center justify-between">
-                      <span className="text-xs font-medium text-slate-600 dark:text-slate-300">Active High-Leverage Tasks</span>
+                      <span className="text-xs font-medium text-[var(--text-secondary)]">Active High-Leverage Tasks</span>
                       <span className="font-mono text-xs font-black text-cyan-600 dark:text-cyan-400">
                         {lifeProgression.financial.active} Pending
                       </span>
@@ -789,7 +850,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 dark:border-white/[0.05] flex items-center justify-between">
+                <div className="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between">
                   <button
                     type="button"
                     onClick={() => onSelectPillar?.('financial')}
@@ -801,7 +862,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   <button
                     type="button"
                     onClick={() => onViewChange?.('projects')}
-                    className="text-xs font-medium text-slate-400 hover:text-slate-600 dark:hover:text-white cursor-pointer"
+                    className="text-xs font-medium text-[var(--text-tertiary)] hover:text-[var(--text-primary)] cursor-pointer"
                   >
                     Projects Horizon →
                   </button>
@@ -810,19 +871,19 @@ export const Dashboard: React.FC<DashboardProps> = ({
             </div>
 
             {/* 5 Life Pillars Balance Radar & Comprehensive Health */}
-            <div className="p-5 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200/80 dark:border-white/[0.08] shadow-xs space-y-4">
+            <div className="p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-sm)] space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <Layers size={16} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+                  <h4 className="text-sm font-bold text-[var(--text-primary)] flex items-center gap-2">
+                    <Layers size={16} className="ui-icon-accent" />
                     <span>5 Life Pillars Systemic Balance</span>
                   </h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Continuous cognitive calibration across all five vital dimensions</p>
+                  <p className="text-xs text-[var(--text-secondary)]">Continuous cognitive calibration across all five vital dimensions</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => onNavigateSection?.('architecture')}
-                  className="text-xs font-bold text-[#2E7D5B] dark:text-[#72C68B] hover:underline cursor-pointer self-start sm:self-auto"
+                  className="text-xs font-bold ui-icon-accent hover:underline cursor-pointer self-start sm:self-auto"
                 >
                   System Architecture Blueprint →
                 </button>
@@ -844,19 +905,19 @@ export const Dashboard: React.FC<DashboardProps> = ({
                       className="p-3.5 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/60 dark:border-white/[0.05] hover:border-[#2E7D5B]/50 transition-all cursor-pointer group space-y-2"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-[#2E7D5B] dark:group-hover:text-[#72C68B]">
+                        <span className="flex items-center gap-1.5 text-[13px] font-semibold text-[var(--text-primary)]">
                           <PIcon size={13} />
                           {p.name}
                         </span>
-                        <span className="text-[11px] font-mono text-slate-400">{p.data.done}/{p.data.total}</span>
+                        <span className="text-meta">{p.data.done}/{p.data.total}</span>
                       </div>
-                      <div className="w-full h-1.5 rounded-full bg-slate-200 dark:bg-white/[0.08] overflow-hidden">
+                      <div className="w-full h-1.5 rounded-full bg-[var(--bg-surface-elevated)] overflow-hidden">
                         <div 
                           className={`h-full bg-gradient-to-r ${p.color} rounded-full transition-all`} 
                           style={{ width: `${p.data.pct}%` }} 
                         />
                       </div>
-                      <div className="flex items-center justify-between text-[10px] text-slate-400 font-mono">
+                      <div className="flex items-center justify-between text-meta">
                         <span>{p.data.active} active</span>
                         <span>{p.data.pct}%</span>
                       </div>
@@ -871,8 +932,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
       <DragOverlay>
         {activeTask ? (
-          <div className="p-3 rounded-xl bg-[#161B22] border border-white/[0.18] shadow-[0_12px_36px_rgba(0,0,0,0.6)] text-[#F8FAFC] text-[13px] font-medium max-w-xs flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400" />
+          <div className="p-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-strong)] shadow-[var(--shadow-modal)] text-[var(--text-primary)] text-[13px] font-medium max-w-xs flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-[var(--accent-primary)]" />
             <span>{activeTask.title}</span>
           </div>
         ) : null}
@@ -906,23 +967,29 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
       {/* PRODUCTIVITY METHODS & RULES PLAYBOOK MODAL (Interactive 15 Methods & Frameworks) */}
       {showPlaybook && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="w-full max-w-4xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] rounded-3xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150 max-h-[90vh] flex flex-col my-auto">
+        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto" onClick={() => setShowPlaybook(false)}>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Productivity Methods Playbook"
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-4xl bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-3xl shadow-[var(--shadow-modal)] overflow-hidden animate-in fade-in zoom-in-95 duration-150 max-h-[90vh] flex flex-col my-auto"
+          >
             {/* Header */}
-            <div className="p-5 sm:p-6 border-b border-slate-200 dark:border-[#303B30] flex flex-col gap-4 shrink-0 bg-slate-50/50 dark:bg-[#101510]/50">
+            <div className="p-5 sm:p-6 border-b border-[var(--border-default)] flex flex-col gap-4 shrink-0 bg-[var(--bg-surface-elevated)]/60">
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-[#2E7D5B]/10 border border-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-2xl ui-badge-accent flex items-center justify-center shrink-0">
                     <BookOpen size={20} />
                   </div>
                   <div>
-                    <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                    <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)] flex items-center gap-2">
                       <span>15 Methods to Master Your Time</span>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold ui-badge-accent">
                         {playbookCategory === "all" ? `${PRODUCTIVITY_METHODS.length} Frameworks` : playbookCategory === "15-mastery" ? "15 Core Methods" : playbookCategory}
                       </span>
                     </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                    <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                       Curated from cognitive psychology, time-boxing science, and high-performance workflow systems.
                     </p>
                   </div>
@@ -930,7 +997,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowPlaybook(false)}
-                  className="text-slate-400 hover:text-slate-600 dark:hover:text-white p-2 rounded-xl bg-slate-100 dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] cursor-pointer transition-colors shrink-0"
+                  aria-label="Close playbook modal"
+                  className="text-[var(--text-tertiary)] hover:text-[var(--text-primary)] p-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] cursor-pointer transition-colors shrink-0"
                 >
                   <X size={16} />
                 </button>
@@ -957,24 +1025,25 @@ export const Dashboard: React.FC<DashboardProps> = ({
                         onClick={() => setPlaybookCategory(tab.id)}
                         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                           isSel
-                            ? "bg-[#2E7D5B] text-white shadow-xs"
-                            : "bg-white dark:bg-[#202A21] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-[#303B30] hover:border-[#2E7D5B]"
+                            ? "sankalp-btn-primary shadow-xs"
+                            : "bg-[var(--bg-surface)] text-[var(--text-secondary)] border border-[var(--border-default)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
                         }`}
                       >
-                        <TIcon size={12} className={isSel ? 'text-white' : 'text-slate-400'} />
+                        <TIcon size={12} className={isSel ? 'text-current' : 'opacity-70'} />
                         <span>{tab.label}</span>
                       </button>
                     );
                   })}
                 </div>
                 <div className="relative w-full sm:w-64">
-                  <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
                   <input
                     type="text"
                     value={playbookSearch}
                     onChange={(e) => setPlaybookSearch(e.target.value)}
-                    placeholder="Search 38+ methods, authors, rules..."
-                    className="w-full pl-8 pr-3 py-1.5 rounded-full text-xs bg-slate-100 dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] text-slate-900 dark:text-white outline-none focus:border-[#2E7D5B]"
+                    placeholder="Search methods, authors, rules..."
+                    aria-label="Search productivity methods"
+                    className="w-full pl-8 pr-3 py-1.5 rounded-full text-xs bg-[var(--bg-surface)] border border-[var(--border-default)] text-[var(--text-primary)] outline-none focus:border-[var(--border-focus)]"
                   />
                 </div>
               </div>
@@ -998,17 +1067,17 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 }).map((method, index) => (
                   <div
                     key={method.id}
-                    className="p-4 rounded-2xl bg-slate-50 dark:bg-[#202A21] border border-slate-200/80 dark:border-[#303B30] hover:border-[#2E7D5B]/60 transition-all flex flex-col justify-between group"
+                    className="p-4 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] hover:border-[var(--border-strong)] transition-all flex flex-col justify-between group"
                   >
                     <div className="space-y-2.5">
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <div className="w-7 h-7 rounded-lg bg-white dark:bg-[#181F19] border border-slate-200/70 dark:border-[#303B30] flex items-center justify-center shrink-0 shadow-2xs">
+                          <div className="w-7 h-7 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-default)] flex items-center justify-center shrink-0 shadow-2xs">
                             {renderMethodIcon(method.icon)}
                           </div>
                           <div>
-                            <span className="text-[10px] font-mono text-slate-400 block -mb-0.5">#{index + 1}</span>
-                            <h4 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-[#2E7D5B] dark:group-hover:text-[#72C68B] transition-colors leading-tight">
+                            <span className="text-[10px] font-mono text-[var(--text-muted)] block -mb-0.5">#{index + 1}</span>
+                            <h4 className="text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-ink)] transition-colors leading-tight">
                               {method.name}
                             </h4>
                           </div>
@@ -1018,7 +1087,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                         </span>
                       </div>
 
-                      <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+                      <p className="text-xs text-[var(--text-secondary)] leading-relaxed font-medium">
                         {method.tagline}
                       </p>
 
@@ -1028,28 +1097,28 @@ export const Dashboard: React.FC<DashboardProps> = ({
                           {method.steps.map((step, sIdx) => (
                             <div 
                               key={sIdx}
-                              className="px-2 py-1 rounded-lg bg-white/80 dark:bg-[#181F19]/80 border border-slate-200/60 dark:border-[#303B30] text-[10.5px] font-medium text-slate-700 dark:text-slate-300 flex items-center gap-1.5"
+                              className="px-2 py-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[10.5px] font-medium text-[var(--text-secondary)] flex items-center gap-1.5"
                             >
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#2E7D5B] dark:bg-[#72C68B] shrink-0" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-primary)] shrink-0" />
                               <span className="truncate">{step}</span>
                             </div>
                           ))}
                         </div>
                       )}
 
-                      <div className="p-2.5 rounded-xl bg-white dark:bg-[#181F19] border border-slate-200/60 dark:border-[#303B30] space-y-1">
-                        <div className="flex items-center gap-1.5 text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
-                          <Sparkles size={11} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+                      <div className="p-2.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-1">
+                        <div className="flex items-center gap-1.5 text-[10px] font-semibold text-[var(--text-tertiary)] uppercase tracking-wider">
+                          <Sparkles size={11} className="ui-icon-accent" />
                           <span>Origin: {method.origin}</span>
                         </div>
-                        <p className="text-[11px] text-slate-700 dark:text-slate-300 font-mono italic leading-snug">
+                        <p className="text-[11px] text-[var(--text-secondary)] font-mono italic leading-snug">
                           &ldquo;{method.rule}&rdquo;
                         </p>
                       </div>
                     </div>
 
-                    <div className="pt-3 mt-3 border-t border-slate-200/60 dark:border-[#303B30] flex items-center justify-between">
-                      <span className="text-[10px] text-slate-400 font-mono">
+                    <div className="pt-3 mt-3 border-t border-[var(--border-subtle)] flex items-center justify-between">
+                      <span className="text-[10px] text-[var(--text-muted)] font-mono">
                         Rule #{index + 1}
                       </span>
                       <button
@@ -1062,7 +1131,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                             window.location.href = `/productivity?util=${method.targetUtilId}`;
                           }
                         }}
-                        className="px-3 py-1.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                        className="px-3 py-1.5 rounded-xl sankalp-btn-primary font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-xs"
                       >
                         <span>Apply & Open {method.targetUtilName}</span>
                         <ChevronRight size={13} />
@@ -1074,14 +1143,14 @@ export const Dashboard: React.FC<DashboardProps> = ({
             </div>
 
             {/* Footer */}
-            <div className="p-4 border-t border-slate-200 dark:border-[#414441] bg-slate-50/50 dark:bg-[#0a0a0a]/50 flex items-center justify-between text-xs text-slate-400">
+            <div className="p-4 border-t border-[var(--border-default)] bg-[var(--bg-surface-elevated)]/60 flex items-center justify-between text-xs text-[var(--text-tertiary)]">
               <span className="font-mono">
-                {playbookCategory === "all" ? `${PRODUCTIVITY_METHODS.length} Science-Backed Frameworks` : playbookCategory === "15-mastery" ? "15 Time Mastery Methods" : `${playbookCategory} Frameworks`} • Integrated with 18 Offline Utilities
+                {playbookCategory === "all" ? `${PRODUCTIVITY_METHODS.length} Science-Backed Frameworks` : playbookCategory === "15-mastery" ? "15 Time Mastery Methods" : `${playbookCategory} Frameworks`} • Integrated with {HUB_TOOL_COUNT} Offline Utilities
               </span>
               <button
                 type="button"
                 onClick={() => setShowPlaybook(false)}
-                className="px-4 py-1.5 rounded-xl bg-slate-200 dark:bg-[#2a2b2a] hover:bg-slate-300 dark:hover:bg-[#3a3b3a] text-slate-700 dark:text-slate-200 font-semibold cursor-pointer transition-colors"
+                className="px-4 py-1.5 rounded-xl bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-[var(--text-primary)] font-semibold cursor-pointer transition-colors"
               >
                 Close Playbook
               </button>
@@ -1097,27 +1166,30 @@ export const Dashboard: React.FC<DashboardProps> = ({
           className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-150"
         >
           <div 
+            role="dialog"
+            aria-modal="true"
+            aria-label="5-Minute Rule Sprint"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-3xl bg-white dark:bg-[#181F19] border border-sky-500/30 shadow-2xl p-6 text-center space-y-4 animate-in zoom-in-95 duration-150"
+            className="w-full max-w-md rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-modal)] p-6 text-center space-y-4 animate-in zoom-in-95 duration-150"
           >
-            <div className="w-12 h-12 rounded-2xl bg-sky-500/10 text-sky-600 dark:text-sky-400 mx-auto flex items-center justify-center">
+            <div className="w-12 h-12 rounded-2xl status-badge-info mx-auto flex items-center justify-center">
               <Timer size={24} />
             </div>
             <div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">The 5-Minute Rule Sprint</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              <h3 className="text-base font-bold text-[var(--text-primary)]">The 5-Minute Rule Sprint</h3>
+              <p className="text-xs text-[var(--text-secondary)] mt-1">
                 Elevated Path Principle: Starting is the hardest part. Commit to 300 seconds; you can stop if you want.
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-sky-500/[0.05] border border-sky-500/20 space-y-2">
-              <div className="text-3xl font-mono font-black text-sky-600 dark:text-sky-400 tabular-nums">
+            <div className="p-4 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] space-y-2">
+              <div className="text-3xl font-mono font-black text-[var(--status-info-ink)] tabular-nums">
                 {Math.floor(fiveMinSecs / 60).toString().padStart(2, '0')}:{(fiveMinSecs % 60).toString().padStart(2, '0')}
               </div>
-              <div className="text-xs text-slate-700 dark:text-slate-300 font-semibold truncate">
+              <div className="text-xs text-[var(--text-primary)] font-semibold truncate">
                 Active: "{theMainThing?.title || 'The Main Thing'}"
               </div>
-              <p className="text-[11px] text-slate-500 italic">
+              <p className="text-[11px] text-[var(--text-tertiary)] italic">
                 95% of the time, once you start, momentum carries you forward.
               </p>
             </div>
@@ -1133,14 +1205,14 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <button
                 type="button"
                 onClick={() => setFiveMinSecs(300)}
-                className="px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300 font-bold text-xs cursor-pointer"
+                className="px-3 py-2 rounded-xl bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-[var(--text-secondary)] font-bold text-xs cursor-pointer"
               >
                 Reset
               </button>
               <button
                 type="button"
                 onClick={() => setFiveMinSecs(prev => prev + 300)}
-                className="px-3 py-2 rounded-xl bg-sky-500/10 text-sky-600 dark:text-sky-400 font-bold text-xs cursor-pointer"
+                className="px-3 py-2 rounded-xl status-badge-info font-bold text-xs cursor-pointer"
               >
                 +5m
               </button>
@@ -1153,7 +1225,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                     setShowFlowCockpit(true);
                   }
                 }}
-                className="px-4 py-2 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] text-white font-bold text-xs transition-all cursor-pointer"
+                className="px-4 py-2 rounded-xl sankalp-btn-primary font-bold text-xs cursor-pointer"
               >
                 Full Flow
               </button>
@@ -1169,23 +1241,26 @@ export const Dashboard: React.FC<DashboardProps> = ({
           className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-150"
         >
           <div 
+            role="dialog"
+            aria-modal="true"
+            aria-label="Do Nothing Chamber"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-3xl bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-2xl p-6 text-center space-y-4 animate-in zoom-in-95 duration-150"
+            className="w-full max-w-md rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-modal)] p-6 text-center space-y-4 animate-in zoom-in-95 duration-150"
           >
-            <div className="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 mx-auto flex items-center justify-center">
+            <div className="w-12 h-12 rounded-2xl status-badge-warning mx-auto flex items-center justify-center">
               <Clock size={24} />
             </div>
             <div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">The "Do Nothing" Chamber</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+              <h3 className="text-base font-bold text-[var(--text-primary)]">The "Do Nothing" Chamber</h3>
+              <p className="text-xs text-[var(--text-secondary)] mt-1">
                 Raymond Chandler Principle: You do not have to work, but you cannot do anything else.
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#131913] border border-[#E1E8DF] dark:border-[#303B30] space-y-2">
-              <div className="text-xs font-bold text-slate-800 dark:text-slate-200">Only 2 choices exist right now:</div>
-              <div className="text-xs text-emerald-600 dark:text-emerald-400 font-semibold">1. Work on "{theMainThing?.title || 'The Main Thing'}"</div>
-              <div className="text-xs text-slate-400 font-medium">2. Sit in complete silence and do NOTHING (literally)</div>
+            <div className="p-4 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] space-y-2">
+              <div className="text-xs font-bold text-[var(--text-primary)]">Only 2 choices exist right now:</div>
+              <div className="text-xs ui-icon-accent font-semibold">1. Work on "{theMainThing?.title || 'The Main Thing'}"</div>
+              <div className="text-xs text-[var(--text-tertiary)] font-medium">2. Sit in complete silence and do NOTHING (literally)</div>
             </div>
 
             <div className="flex gap-2">
@@ -1198,7 +1273,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                     setShowFlowCockpit(true);
                   }
                 }}
-                className="flex-1 py-2.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-md shadow-[#2E7D5B]/25 transition-all cursor-pointer"
+                className="flex-1 py-2.5 rounded-xl sankalp-btn-primary font-bold text-xs flex items-center justify-center gap-1.5 shadow-md transition-all cursor-pointer"
               >
                 <Play size={13} className="fill-current" />
                 <span>Option 1: Work on Task</span>
@@ -1206,7 +1281,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <button
                 type="button"
                 onClick={() => setShowDoNothingModal(false)}
-                className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/20 text-slate-700 dark:text-slate-300 font-bold text-xs transition-colors cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-[var(--text-secondary)] font-bold text-xs transition-colors cursor-pointer"
               >
                 Option 2: Boredom
               </button>

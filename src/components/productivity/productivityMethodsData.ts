@@ -214,7 +214,7 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
   {
     id: 'keep-it-simple-rule',
     name: "Keep It Simple Rule (Subtractive Design)",
-    tagline: "Complexity increases cognitive load. Ask: \"What can I remove instead of adding more?\"",
+    tagline: 'Complexity increases cognitive load. Ask: "What can I remove instead of adding more?"',
     origin: "Steve Jobs (Apple)",
     rule: "The best systems aren't those with the most features—they're the easiest to use. Simplicity removes distractions and makes execution effortless.",
     steps: ["Audit Task & System Complexity","Ask: What can I remove instead of adding?","Eliminate Low-Value Friction & Chores","Execute with Pure Clarity"],
@@ -229,7 +229,7 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
   {
     id: 'two-questions-technique',
     name: "The Two Questions Technique",
-    tagline: "Morning: \"What good shall I do today?\" Evening: \"What good have I done today?\"",
+    tagline: 'Morning: "What good shall I do today?" Evening: "What good have I done today?"',
     origin: "Benjamin Franklin",
     rule: "Regular self-reflection improves self-awareness. Bookend your day with these two questions to recognize mistakes and reinforce compound habits.",
     steps: ["Morning Intention: What good shall I do today?","Focus Daily Action on Stated Intent","Evening Review: What good have I done today?","Calibrate Habits for Tomorrow"],
@@ -521,7 +521,7 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     name: "Warren Buffett's 5/25 Rule (Rule #1)",
     tagline: 'Ruthlessly avoid good goals to protect your absolute best goals from fragmentation.',
     origin: 'Warren Buffett (Elevated Path)',
-    rule: 'Write down 25 goals you want to achieve. Choose your 5 most important ones. Focus on those 5. Everything else becomes a distraction until you\'ve made meaningful progress. More goals ≠ more progress.',
+    rule: 'Write down 25 goals you want to achieve. Choose your 5 most important ones. Focus on those 5. Everything else becomes a distraction until you have made meaningful progress. More goals ≠ more progress.',
     steps: ['List 25 Goals', 'Prioritize By Importance', 'Only Focus On The Top 5 Tasks', 'Ignore The Remaining 20 Tasks'],
     icon: 'target',
     targetUtilId: 'goal-tracker',
@@ -1037,7 +1037,7 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
       '1. Pause before reacting to stress or friction',
       '2. Ask the 5x5 question: "Will this matter in 5 years?"',
       '3. If No: Move on immediately with zero mental residue',
-      '4. Act, don\'t overthink; reframe instantly and repeat daily'
+      "4. Act, do not overthink; reframe instantly and repeat daily"
     ],
     icon: 'compass',
     targetUtilId: 'daily-journal',
@@ -1375,7 +1375,7 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
     name: 'Root Cause Analysis: Better Diagnosis > More Effort',
     tagline: 'Uncover why something happened, not just what happened, using 10 clinical RCA methods.',
     origin: 'Sakichi Toyoda (Elevated Path Master Series #5 & Lean Engineering)',
-    rule: '"Most problems don\'t need more effort. They need better diagnosis." Deploy the 5 Whys, Fishbone Diagram, FMEA, Barrier Analysis, and Fault-Trees to eradicate systemic failure modes.',
+    rule: '"Most problems do not need more effort. They need better diagnosis." Deploy the 5 Whys, Fishbone Diagram, FMEA, Barrier Analysis, and Fault-Trees to eradicate systemic failure modes.',
     steps: [
       '1. Define The Problem with empirical precision',
       '2. Identify Possible Causes (Fishbone Diagram & Barrier Analysis)',
@@ -1541,4 +1541,4 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
   }
 ];
 
-export const HUB_TOOL_COUNT = 18;
+export const HUB_TOOL_COUNT = 19;

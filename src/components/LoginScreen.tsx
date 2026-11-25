@@ -283,7 +283,7 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
                     Cloud Sync Active
                   </span>
                 ) : (
-                  <span className="ui-pill" style={{ color: 'var(--login-accent)', borderColor: 'rgba(99,102,241,0.25)', fontSize: 10 }}>
+                  <span className="ui-pill" style={{ color: 'var(--login-accent)', borderColor: 'var(--login-accent-border)', fontSize: 10 }}>
                     Local-First Engine
                   </span>
                 )}
@@ -355,7 +355,8 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
                   width: 28,
                   height: 28,
                   borderRadius: 8,
-                  background: 'rgba(99, 102, 241, 0.16)',
+                  background: 'var(--login-accent-bg)',
+                  border: '1px solid var(--login-accent-border)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',

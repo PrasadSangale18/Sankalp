@@ -221,9 +221,14 @@ export const ForceGraphView: React.FC<ForceGraphViewProps> = ({
 
     const width = dimensions.width;
     const height = dimensions.height;
-    const isDark = typeof document !== 'undefined' && document.documentElement.classList.contains('dark');
-    const theme = typeof document !== 'undefined' ? (document.documentElement.getAttribute('data-theme') || (isDark ? 'green-dark' : 'light')) : 'light';
-    const bgFill = theme === 'full-dark' ? '#000000' : (theme === 'green-dark' || theme === 'dark') ? '#101510' : '#F7F9F6';
+    const root = typeof document !== 'undefined' ? document.documentElement : null;
+    const theme = root?.classList.contains('theme-full-dark')
+      ? 'full-dark'
+      : root?.classList.contains('dark')
+        ? 'green-dark'
+        : 'light';
+    const isDark = theme !== 'light';
+    const bgFill = theme === 'full-dark' ? '#000000' : theme === 'green-dark' ? '#101510' : '#F7F9F6';
 
     const svg = select(svgRef.current);
     svg.selectAll('*').remove();

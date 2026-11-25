@@ -45,48 +45,18 @@ interface SortableTaskItemProps {
 
 const QUADRANT_STYLES: Record<QuadrantId, {
   accent: string;
-  topBorder: string;
-  headerBgLight: string;
-  badgeBg: string;
-  badgeText: string;
-  badgeBorder: string;
-  glow: string;
 }> = {
   do: {
-    accent: '#39845A', // Success Green
-    topBorder: 'border-t-4 border-t-[#39845A]',
-    headerBgLight: 'bg-[#EAF2E8]/90 border-b border-[#DCE5D8]',
-    badgeBg: '#DCE5D8',
-    badgeText: '#205C43',
-    badgeBorder: '#A3B89B',
-    glow: 'rgba(57, 132, 90, 0.2)'
+    accent: 'var(--status-success)',
   },
   decide: {
-    accent: '#2E7D5B', // Forest Green
-    topBorder: 'border-t-4 border-t-[#2E7D5B]',
-    headerBgLight: 'bg-[#EBF3ED]/75 border-b border-[#DCE5D8]',
-    badgeBg: '#EAF2E8',
-    badgeText: '#2E7D5B',
-    badgeBorder: '#A3B89B',
-    glow: 'rgba(46, 125, 91, 0.2)'
+    accent: 'var(--status-info)',
   },
   delegate: {
-    accent: '#A3B89B', // Sage Green
-    topBorder: 'border-t-4 border-t-[#A3B89B]',
-    headerBgLight: 'bg-[#F1F6F0]/85 border-b border-[#E1E8DF]',
-    badgeBg: '#F1F6F0',
-    badgeText: '#205C43',
-    badgeBorder: '#DCE5D8',
-    glow: 'rgba(163, 184, 155, 0.2)'
+    accent: 'var(--status-warning)',
   },
   delete: {
-    accent: '#E07A5F', // Terra Cotta / Soft Rose
-    topBorder: 'border-t-4 border-t-[#E07A5F]',
-    headerBgLight: 'bg-rose-50/80 border-b border-rose-100',
-    badgeBg: '#FFF0EC',
-    badgeText: '#C04B32',
-    badgeBorder: '#F5B8AA',
-    glow: 'rgba(224, 122, 95, 0.2)'
+    accent: 'var(--status-danger)',
   }
 };
 
@@ -128,8 +98,8 @@ const SortableTaskItem = ({
       style={{ ...style }}
       className={`group/task relative flex items-start gap-2.5 p-3.5 rounded-2xl transition-all duration-200 cursor-pointer ${
         isDone 
-          ? 'bg-[#EAF2E8]/60 dark:bg-white/[0.02] border border-[#E1E8DF] dark:border-white/[0.04]' 
-          : 'bg-white dark:bg-[#1E2530] border border-slate-200/80 dark:border-white/[0.08] shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:bg-[#EAF2E8] dark:hover:bg-[#252E3B] hover:border-[#A3B89B] dark:hover:border-white/[0.22] hover:shadow-xs hover:-translate-y-[1px]'
+          ? 'bg-[var(--bg-surface-elevated)]/55 border border-[var(--border-subtle)]' 
+          : 'bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-sm)] hover:bg-[var(--bg-surface-elevated)] hover:border-[var(--border-strong)] hover:-translate-y-[1px]'
       }`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -140,8 +110,9 @@ const SortableTaskItem = ({
         {...attributes} 
         {...listeners} 
         onClick={(e) => e.stopPropagation()}
-        className="cursor-grab text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 mt-0.5 touch-none transition-colors"
+        className="cursor-grab text-[var(--text-muted)] hover:text-[var(--text-secondary)] mt-0.5 touch-none transition-colors"
         title="Drag to move between quadrants"
+        aria-label="Drag handle"
       >
         <GripVertical size={13} strokeWidth={1.75} />
       </div>
@@ -153,11 +124,11 @@ const SortableTaskItem = ({
           e.stopPropagation();
           onToggle();
         }} 
-        aria-label="Toggle task status"
-        className={`w-4.5 h-4.5 rounded-full flex items-center justify-center mt-0.5 flex-shrink-0 transition-all duration-200 ${
+        aria-label={isDone ? `Mark ${task.title} incomplete` : `Mark ${task.title} complete`}
+        className={`w-4.5 h-4.5 rounded-full flex items-center justify-center mt-0.5 flex-shrink-0 transition-all duration-200 cursor-pointer ${
           isDone 
             ? 'border-transparent shadow-2xs' 
-            : 'border-2 border-[#A3B89B] dark:border-white/30 hover:border-[#2E7D5B] dark:hover:border-white bg-white dark:bg-white/[0.03]'
+            : 'border-2 border-[var(--border-strong)] hover:border-[var(--accent-primary)] bg-[var(--bg-surface)]'
         }`}
         style={{
           backgroundColor: isDone ? qColor : undefined
@@ -171,8 +142,8 @@ const SortableTaskItem = ({
         <span 
           className={`text-[13px] leading-snug tracking-tight transition-all ${
             isDone 
-              ? 'text-[#667166] dark:text-slate-500 line-through font-normal' 
-              : 'text-slate-900 dark:text-[#F8FAFC] font-semibold'
+              ? 'text-[var(--text-muted)] line-through font-normal' 
+              : 'text-[var(--text-primary)] font-semibold'
           }`}
           style={{ wordBreak: 'break-word' }}
         >
@@ -201,9 +172,9 @@ const SortableTaskItem = ({
               <span 
                 onClick={(e) => { e.stopPropagation(); onBustResistance?.(task); }}
                 className={`text-[10px] font-medium px-1.5 py-0.5 rounded border cursor-pointer hover:scale-105 active:scale-95 transition-all ${
-                  task.difficulty === 'Hard' ? 'bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/30' :
-                  task.difficulty === 'Easy' ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30' :
-                  'bg-slate-100 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/[0.06]'
+                  task.difficulty === 'Hard' ? 'status-badge-danger' :
+                  task.difficulty === 'Easy' ? 'status-badge-success' :
+                  'bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] border-[var(--border-default)]'
                 }`}
               >
                 {task.difficulty}
@@ -212,9 +183,9 @@ const SortableTaskItem = ({
 
             {task.estMinutes && (
               <span onClick={(e) => { e.stopPropagation(); onStartFocus?.(task); }}
-                className="inline-flex items-center gap-1 text-[10.5px] font-mono text-slate-600 dark:text-slate-400 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.06] tabular-nums cursor-pointer hover:bg-[#EAF2E8] dark:hover:bg-[#243528] hover:text-[#2E7D5B] dark:hover:text-[#72C68B] hover:scale-105 active:scale-95 transition-all"
+                className="inline-flex items-center gap-1 text-[10.5px] font-mono text-[var(--text-secondary)] px-1.5 py-0.5 rounded bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] tabular-nums cursor-pointer hover:bg-[var(--accent-bg)] hover:text-[var(--accent-ink)] hover:border-[var(--accent-border)] hover:scale-105 active:scale-95 transition-all"
                 title={`Launch ${task.estMinutes}m Flow Session for this task`}>
-                <Clock size={10} strokeWidth={1.75} className="text-slate-400" />
+                <Clock size={10} strokeWidth={1.75} className="opacity-70" />
                 <span>{task.estMinutes}m</span>
               </span>
             )}
@@ -222,13 +193,13 @@ const SortableTaskItem = ({
             {task.deadline && (
               <span 
                 onClick={(e) => { e.stopPropagation(); onEdit(); }}
-                className={`inline-flex items-center gap-1 text-[10.5px] font-mono px-1.5 py-0.5 rounded border tabular-nums cursor-pointer hover:border-slate-400 hover:scale-105 active:scale-95 transition-all ${
+                className={`inline-flex items-center gap-1 text-[10.5px] font-mono px-1.5 py-0.5 rounded border tabular-nums cursor-pointer hover:scale-105 active:scale-95 transition-all ${
                   isOverdue 
-                    ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/40 shadow-[0_0_8px_rgba(244,63,94,0.25)]' 
-                    : 'bg-slate-100 dark:bg-white/[0.04] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-white/[0.06]'
+                    ? 'status-badge-danger' 
+                    : 'bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] border-[var(--border-default)] hover:border-[var(--border-strong)]'
                 }`}
               >
-                <Calendar size={10} strokeWidth={1.75} className={isOverdue ? 'text-rose-600 dark:text-rose-400' : 'text-slate-400'} />
+                <Calendar size={10} strokeWidth={1.75} />
                 <span>{new Date(task.deadline).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
               </span>
             )}
@@ -241,7 +212,7 @@ const SortableTaskItem = ({
       {/* Action Buttons on Hover & Mobile */}
       <div 
         className={`flex items-center gap-1 transition-opacity ${
-          hovered ? 'opacity-100' : 'opacity-80 sm:opacity-0 group-hover/task:opacity-100'
+          hovered ? 'opacity-100' : 'opacity-80 sm:opacity-0 group-hover/task:opacity-100 group-focus-within/task:opacity-100'
         }`}
         onClick={(e) => e.stopPropagation()}
       >
@@ -249,37 +220,41 @@ const SortableTaskItem = ({
           <button
             type="button"
             onClick={() => onStartFocus(task)}
-            className="w-6 h-6 rounded-md flex items-center justify-center text-[#2E7D5B] dark:text-[#72C68B] hover:bg-[#EAF2E8] dark:hover:bg-[#243528] transition-colors"
+            className="w-7 h-7 rounded-lg flex items-center justify-center ui-icon-accent hover:bg-[var(--accent-bg)] transition-colors cursor-pointer"
             title="Launch Flow Focus Cockpit"
+            aria-label={`Start focus timer for ${task.title}`}
           >
-            <Radio size={12} strokeWidth={2} />
+            <Radio size={13} strokeWidth={2} />
           </button>
         )}
         {onBustResistance && !isDone && (
           <button
             type="button"
             onClick={() => onBustResistance(task)}
-            className="w-6 h-6 rounded-md flex items-center justify-center text-cyan-400 hover:bg-cyan-500/20 transition-colors"
+            className="w-7 h-7 rounded-lg flex items-center justify-center text-sky-500 hover:bg-sky-500/15 transition-colors cursor-pointer"
             title="Bust Procrastination / 2-Min Action"
+            aria-label={`Break resistance for ${task.title}`}
           >
-            <Flame size={12} fill="currentColor" strokeWidth={1.5} />
+            <Flame size={13} fill="currentColor" strokeWidth={1.5} />
           </button>
         )}
         <button
           type="button"
           onClick={onEdit}
-          className="w-6 h-6 rounded-md flex items-center justify-center text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-colors"
+          className="w-7 h-7 rounded-lg flex items-center justify-center text-[var(--text-tertiary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] transition-colors cursor-pointer"
           title="Edit Task"
+          aria-label={`Edit ${task.title}`}
         >
-          <Edit3 size={12} strokeWidth={1.75} />
+          <Edit3 size={13} strokeWidth={1.75} />
         </button>
         <button
           type="button"
           onClick={onTrash}
-          className="w-6 h-6 rounded-md flex items-center justify-center text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition-colors"
+          className="w-7 h-7 rounded-lg flex items-center justify-center text-[var(--text-tertiary)] hover:text-[var(--status-danger)] hover:bg-[var(--status-danger-bg)] transition-colors cursor-pointer"
           title="Trash Task"
+          aria-label={`Move ${task.title} to trash`}
         >
-          <Trash2 size={12} strokeWidth={1.75} />
+          <Trash2 size={13} strokeWidth={1.75} />
         </button>
       </div>
     </motion.div>
@@ -339,10 +314,10 @@ export const QuadrantCard = ({
   return (
     <div 
       ref={setNodeRef} 
-      className={`group/quadrant relative flex flex-col arch-alcove cove-lighting rounded-[28px] sm:rounded-[34px] bg-white dark:bg-[#161B22] border transition-all duration-300 overflow-hidden ${
+      className={`group/quadrant relative flex flex-col arch-alcove rounded-[24px] bg-[var(--bg-surface)] border transition-all duration-300 overflow-hidden ${
         isOver 
-          ? 'border-[#2E7D5B] ring-2 ring-[#2E7D5B]/30 shadow-lg' 
-          : 'border-slate-200/80 dark:border-white/[0.08] shadow-[0_4px_20px_rgba(0,0,0,0.03)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.25)] hover:border-[#A3B89B] dark:hover:border-white/[0.18]'
+          ? 'border-[var(--accent-primary)] ring-2 ring-[var(--accent-border)] shadow-[var(--shadow-lg)]' 
+          : 'border-[var(--border-default)] shadow-[var(--shadow-sm)] hover:border-[var(--border-strong)]'
       }`}
       style={{ 
         height: isMobile ? 'auto' : '100%',
@@ -350,29 +325,28 @@ export const QuadrantCard = ({
       }}
     >
       {/* Top Specular Micro-Highlight Line */}
-      <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#2E7D5B]/20 dark:via-white/10 to-transparent pointer-events-none" />
+      <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[var(--border-strong)]/40 to-transparent pointer-events-none" />
 
       {/* Header */}
-      <div className={`relative z-10 flex items-center justify-between px-5 py-4 dark:border-b dark:border-white/[0.06] dark:bg-white/[0.01] ${themeStyle.headerBgLight}`}>
+      <div className="relative z-10 flex items-center justify-between px-5 py-4 border-b border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/65">
         <div className="flex items-center gap-2.5">
-          {/* Crisp dot indicator with luminous glow */}
+          {/* Crisp dot indicator */}
           <div 
-            className="w-2.5 h-2.5 rounded-full"
+            className="w-2.5 h-2.5 rounded-full shrink-0"
             style={{ 
               backgroundColor: themeStyle.accent,
-              color: themeStyle.accent
             }} 
           />
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-sm font-bold text-slate-900 dark:text-white tracking-tight">
+              <span className="text-sm font-bold text-[var(--text-primary)] tracking-tight">
                 {q.name}
               </span>
-              <span className="text-[10px] uppercase font-bold tracking-wider text-slate-500 dark:text-slate-400 font-mono">
+              <span className="text-[10px] uppercase font-bold tracking-wider text-[var(--text-tertiary)] font-mono">
                 {q.label}
               </span>
             </div>
-            <div className="text-xs text-slate-500 dark:text-slate-400 tracking-tight mt-0.5">
+            <div className="text-xs text-[var(--text-secondary)] tracking-tight mt-0.5">
               {q.hint}
             </div>
           </div>
@@ -380,36 +354,32 @@ export const QuadrantCard = ({
 
         {/* Counter Badge & Add Button */}
         <div className="flex items-center gap-2">
-          <span 
+          <button
+            type="button"
             onClick={onAddTaskClick}
             title="Click to add task to this quadrant"
-            className="font-mono text-xs px-2.5 py-0.5 rounded-full border tabular-nums transition-all font-bold shadow-2xs cursor-pointer hover:scale-105 active:scale-95"
-            style={{
-              backgroundColor: themeStyle.badgeBg,
-              color: themeStyle.badgeText,
-              borderColor: themeStyle.badgeBorder
-            }}
+            className="font-mono text-xs px-2.5 py-0.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] tabular-nums transition-all font-semibold shadow-2xs cursor-pointer hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
           >
             {qTasks.length === 0 ? 'Empty' : `${qDone} done · ${qTasks.length}`}
-          </span>
+          </button>
           <button 
             type="button"
             onClick={onAddTaskClick}
-            className="w-7 h-7 rounded-full bg-white dark:bg-white/[0.06] hover:bg-[#EAF2E8] dark:hover:bg-white/[0.12] border border-[#DCE5D8] dark:border-white/[0.08] flex items-center justify-center text-[#2E7D5B] dark:text-slate-400 hover:text-[#205C43] dark:hover:text-white transition-all hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
+            className="w-7 h-7 rounded-full bg-[var(--bg-surface)] hover:bg-[var(--accent-bg)] border border-[var(--border-default)] hover:border-[var(--accent-border)] flex items-center justify-center text-[var(--accent-ink)] transition-all hover:scale-105 active:scale-95 cursor-pointer shadow-2xs"
             title="Add task to this quadrant"
+            aria-label={`Add task to ${q.name}`}
           >
             <Plus size={14} strokeWidth={2} />
           </button>
         </div>
 
         {/* Quadrant Progress Micro-Bar */}
-        <div className="absolute inset-x-0 bottom-0 h-[2px] bg-[#E1E8DF] dark:bg-white/[0.04] overflow-hidden">
+        <div className="absolute inset-x-0 bottom-0 h-[2px] bg-[var(--border-subtle)] overflow-hidden">
           <div 
             className="h-full transition-all duration-500 ease-out" 
             style={{ 
               width: `${percent}%`, 
               backgroundColor: themeStyle.accent,
-              boxShadow: percent > 0 ? `0 0 8px ${themeStyle.accent}` : 'none'
             }} 
           />
         </div>
@@ -419,28 +389,29 @@ export const QuadrantCard = ({
       <div className="relative z-10 flex-1 flex flex-col p-2.5 gap-2 overflow-y-auto">
         {qTasks.length === 0 ? (
           /* Interactive Tactile Dashed Drop Zone */
-          <div 
+          <button 
+            type="button"
             onClick={onAddTaskClick}
-            className={`flex-1 flex flex-col items-center justify-center border-2 border-dashed rounded-xl m-2 transition-all group cursor-pointer ${
+            className={`flex-1 flex flex-col items-center justify-center border-2 border-dashed rounded-xl m-2 p-4 transition-all group cursor-pointer ${
               isOver 
-                ? 'border-[#2E7D5B] bg-[#EAF2E8]/60 dark:bg-[#243528]/40 scale-[1.01]' 
-                : 'border-[#DCE5D8] dark:border-white/[0.06] hover:border-[#2E7D5B] dark:hover:border-white/[0.15] bg-[#F8FAF7]/80 dark:bg-white/[0.01] hover:bg-[#EAF2E8]/60 dark:hover:bg-white/[0.02]'
+                ? 'border-[var(--accent-primary)] bg-[var(--accent-bg)] scale-[1.01]' 
+                : 'border-[var(--border-default)] hover:border-[var(--accent-border)] bg-[var(--bg-surface-elevated)]/40 hover:bg-[var(--accent-bg)]'
             }`}
           >
             <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-all mb-2 ${
               isOver
-                ? 'bg-[#EAF2E8] dark:bg-[#243528] text-[#2E7D5B] dark:text-[#72C68B] scale-110'
-                : 'bg-[#EAF2E8] dark:bg-white/[0.04] text-[#2E7D5B] dark:text-slate-500 group-hover:scale-110'
+                ? 'bg-[var(--accent-bg-strong)] text-[var(--accent-ink)] scale-110'
+                : 'bg-[var(--bg-surface-elevated)] text-[var(--accent-ink)] group-hover:scale-110'
             }`}>
               <Plus className="w-4 h-4" strokeWidth={1.75} />
             </div>
-            <p className={`text-xs font-medium ${isOver ? 'text-[#2E7D5B] dark:text-[#72C68B] font-semibold' : 'text-[#667166] dark:text-slate-400 group-hover:text-[#202820] dark:group-hover:text-slate-200'}`}>
+            <p className={`text-xs font-medium ${isOver ? 'text-[var(--accent-ink)] font-semibold' : 'text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]'}`}>
               {isOver ? 'Drop task here' : 'No active tasks'}
             </p>
-            <p className="text-[10px] text-[#A3B89B] dark:text-slate-600 group-hover:text-[#667166] mt-0.5">
+            <p className="text-[11px] text-[var(--text-muted)] group-hover:text-[var(--text-secondary)] mt-0.5">
               {isOver ? `Move item to ${q.name}` : 'Click or drag items here'}
             </p>
-          </div>
+          </button>
         ) : (
           <AnimatePresence>
             {qTasks.map((task: Item) => (

@@ -63,7 +63,7 @@ export const TIME_WASTERS_DATA = [
   {
     hour: 6,
     title: 'Not Living Your Life',
-    coreTrap: 'Every moment in others\' shadow is irreplaceable time lost.',
+    coreTrap: "Every moment in others' shadow is irreplaceable time lost.",
     antidote: 'Anchor your weekly calendar to your 5 Life Pillars (Physical, Mental, Relational, Spiritual, Financial).',
     category: 'Life Alignment',
     color: 'from-blue-500/20 to-indigo-500/10 text-blue-500'
@@ -95,8 +95,8 @@ export const TIME_WASTERS_DATA = [
   {
     hour: 10,
     title: 'Trying to Please Everybody',
-    coreTrap: 'It\'s an impossible task that diverts you from your true path.',
-    antidote: 'Warren Buffett\'s 25-5 Rule: Say a firm, courteous "No" to good opportunities to defend the vital few.',
+    coreTrap: "It is an impossible task that diverts you from your true path.",
+    antidote: 'Warren Buffett 25-5 Rule: Say a firm, courteous "No" to good opportunities to defend the vital few.',
     category: 'Boundaries',
     color: 'from-emerald-500/20 to-teal-500/10 text-emerald-500'
   },
@@ -112,7 +112,7 @@ export const TIME_WASTERS_DATA = [
     hour: 12,
     title: 'Repeating the Same Mistakes',
     coreTrap: 'Repeating the same mistakes keeps you in perpetual stagnation.',
-    antidote: 'Apply Sakichi Toyoda\'s 5 Whys Root Cause Analysis (RCA) immediately when an error surfaces.',
+    antidote: "Apply Sakichi Toyoda 5 Whys Root Cause Analysis (RCA) immediately when an error surfaces.",
     category: 'Continuous Improvement',
     color: 'from-slate-500/20 to-zinc-500/10 text-slate-400'
   }

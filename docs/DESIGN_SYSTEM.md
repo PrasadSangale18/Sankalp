@@ -1,126 +1,117 @@
-# SANKALP DESIGN SYSTEM SPECIFICATION (v2.0 — Nature Green Edition)
-*Crafted using UI/UX Pro Max Intelligence & Shadcn UI Component Standards*
-
-## 1. Executive Summary & Brand Philosophy
-
-**Product**: SANKALP (Autonomous AI Life OS, Productivity Matrix & Second Brain)  
-**Essence**: *Turning intention (सङ्कल्प) into consistent, frictionless action.*  
-**Design Mood**: Calm, focused, deep work sanctuary. Inspired by nature, biological circadian balance, cognitive clarity, and zero-distraction execution.
+# SANKALP DESIGN SYSTEM SPECIFICATION (v3.0 — Three-Mode Sovereign Architecture)
 
 ---
 
-## 2. Color System & Semantic Tokens
+## 1. Design Philosophy & Visual Principles
 
-Sankalp utilizes a nature-inspired green palette designed to reduce ocular fatigue during 8+ hour deep-work sessions while maintaining WCAG AAA contrast ratios.
-
-### 2.1 Core Palette Tokens
-- **Forest Green (`#2E7D5B`)**: Primary brand anchor, primary action buttons, active navigation indicators, key highlights.
-- **Deep Forest Green (`#205C43`)**: Hover states for primary actions, dark accent badges in light mode.
-- **Fresh Green (`#4CAF50`)**: Completion indicators, habit streak checkmarks, positive progression feedback.
-- **Success Green Dark (`#72C68B`)**: High-visibility dark-mode progress and status indicator.
-- **Sage Green (`#A3B89B`)**: Supportive tertiary borders, subtle badges, inactive icons, secondary surfaces.
-- **Pale Green (`#DCE5D8`)**: Light mode secondary card fill, soft highlight backgrounds, divider accents.
-
-### 2.2 Semantic Tokens Mapping
-
-| Token | Light Theme | Dark Theme (Default) | Role |
-| :--- | :--- | :--- | :--- |
-| `--background` | `#F7F9F6` | `#101510` | Base canvas viewport |
-| `--foreground` | `#202820` | `#F1F5EF` | Primary reading typography (12:1+ contrast) |
-| `--card` | `#FFFFFF` | `#181F19` | Elevated functional cards & matrices |
-| `--card-foreground` | `#202820` | `#F1F5EF` | Text inside cards & modals |
-| `--popover` | `#FFFFFF` | `#181F19` | Dropdowns, tooltips, flyout popovers |
-| `--primary` | `#2E7D5B` | `#39845A` | Primary calls to action & active indicators |
-| `--primary-foreground`| `#FFFFFF` | `#FFFFFF` | High-contrast text on primary buttons |
-| `--secondary` | `#EAF2E8` | `#202A21` | Soft secondary buttons & pill surfaces |
-| `--secondary-foreground`| `#202820` | `#F1F5EF` | Text on secondary surfaces |
-| `--muted` | `#EAF2E8` | `#202A21` | Inactive tracks, empty-state backgrounds |
-| `--muted-foreground` | `#667166` | `#A5B0A3` | Secondary metadata, dates, helper text |
-| `--border` | `#E1E8DF` | `#303B30` | Structural card borders and dividing lines |
-| `--input` | `#E1E8DF` | `#303B30` | Input borders and toggles |
-| `--ring` | `#2E7D5B` | `#39845A` | Focus-visible rings (keyboard accessibility) |
-| `--destructive` | `#DC2626` | `#EF4444` | Delete, destructive actions, error banners |
-
-### 2.3 The 5 Life Pillars Color System
-- **Physical Pillar (`#00D97E`)**: Biological fuel, sleep architecture, fitness, hydration.
-- **Mental Pillar (`#38BDF8`)**: Cognitive mastery, intellect, coursework, writing, research.
-- **Relational Pillar (`#F472B6`)**: High-trust networks, family, mentorship, collaboration.
-- **Spiritual Pillar (`#C084FC`)**: Mindfulness, Stoic journaling, purpose axioms.
-- **Financial Pillar (`#FBBF24`)**: Cashflow engineering, investment allocation, wealth velocity.
+**Product:** SANKALP (Autonomous AI Life OS, Productivity Matrix & Second Brain)  
+**Essence:** Turning intention (*सङ्कल्प*) into disciplined, frictionless execution.  
+**Inspirations:**
+* **Apple:** Restrained typography, squircle radii, subtle borders, high visual clarity.
+* **Linear:** Precision command bar, instant keyboard shortcuts, compact high-density data tables.
+* **Notion:** Structured multi-document tabs, toggle lists, clean neutral monochrome dark/light surfaces.
+* **Stripe:** Semantic token architecture, accessible contrast ratios, seamless interactive states.
 
 ---
 
-## 3. Typography & Font Hierarchy
+## 2. The Three-Mode Visual System
 
-- **Primary Sans**: `Inter`, `-apple-system`, `BlinkMacSystemFont`, `Segoe UI`, `sans-serif`
-  - High x-height, optimized for dense UI dashboards, tables, and multi-column matrices.
-- **Editorial Serif**: `DM Serif Display`, `Georgia`, `serif`
-  - Used sparingly for reflective quotes, Morning Briefing titles, and Evening Chronicle headlines.
-- **Code & Numeric Monospace**: `JetBrains Mono`, `IBM Plex Mono`, `ui-monospace`
-  - Used for timers (Flow Cockpit), keyboard shortcuts (`⌘K`), dates, and statistical metrics.
+Sankalp provides three distinct, professionally engineered visual modes. Full Dark and Full Light are **not** tinted variations of Green Dark—they are independent, genuinely neutral monochromatic design systems.
+
+```
+┌─────────────────────────┬─────────────────────────┬─────────────────────────┐
+│   MODE 1: GREEN DARK    │    MODE 2: FULL DARK    │   MODE 3: FULL LIGHT    │
+│   (Sankalp Original)    │  (Notion Monochrome)    │   (White with Black)    │
+│                         │                         │                         │
+│  Canvas:   #101510      │  Canvas:   #191919      │  Canvas:   #FFFFFF      │
+│  Sidebar:  #0C100C      │  Sidebar:  #202020      │  Sidebar:  #FBFBFA      │
+│  Surface:  #181F19      │  Surface:  #222222      │  Surface:  #FFFFFF      │
+│  Elevated: #202A21      │  Elevated: #2A2A2A      │  Elevated: #F4F4F5      │
+│  Accent:   #2E7D5B      │  Accent:   #FFFFFF      │  Accent:   #09090B      │
+│  Text 1:   #F1F5EF      │  Text 1:   #FFFFFF      │  Text 1:   #09090B      │
+│  Text 2:   #A5B0A3      │  Text 2:   #9B9B9B      │  Text 2:   #52525B      │
+│  Border:   #303B30      │  Border:   rgba(255,    │  Border:   #E4E4E7      │
+│                         │            255,255,0.08)│                         │
+│  Identity: Forest Green │  Identity: Pure Neutral │  Identity: Pure Neutral │
+│  Buttons:  Green #2E7D5B│  Buttons:  White #FFF   │  Buttons:  Black #09090B│
+└─────────────────────────┴─────────────────────────┴─────────────────────────┘
+```
+
+### Complete Semantic Tokens Mapping
+
+| Token Name | Mode 1: Green Dark | Mode 2: Full Dark | Mode 3: Full Light | Component Role |
+| :--- | :--- | :--- | :--- | :--- |
+| `--bg-base` | `#101510` | `#191919` | `#FFFFFF` | Viewport canvas background |
+| `--bg-sidebar` | `#0C100C` | `#202020` | `#FBFBFA` | Navigation sidebar background |
+| `--bg-surface` | `#181F19` | `#222222` | `#FFFFFF` | Primary cards, panels, and tables |
+| `--bg-surface-elevated` | `#202A21` | `#2A2A2A` | `#F4F4F5` | Modals, popovers, and elevated controls |
+| `--bg-surface-hover` | `#243528` | `#303030` | `#ECECEE` | Interactive hover background |
+| `--text-primary` | `#F1F5EF` | `#FFFFFF` | `#09090B` | High-contrast body & header typography |
+| `--text-secondary` | `#A5B0A3` | `#9B9B9B` | `#52525B` | Metadata, helper text, and timestamps |
+| `--text-muted` | `#667166` | `#666666` | `#71717A` | Placeholder text, disabled labels |
+| `--border-default` | `#303B30` | `rgba(255, 255, 255, 0.08)` | `#E4E4E7` | Card borders, table dividers |
+| `--border-strong` | `#425242` | `rgba(255, 255, 255, 0.16)` | `#D4D4D8` | Active borders and inputs |
+| `--accent-primary` | `#2E7D5B` | `#FFFFFF` | `#09090B` | Primary call to action, active tabs |
+| `--accent-hover` | `#205C43` | `#E4E4E7` | `#27272A` | Primary CTA hover state |
+| `--accent-fg` | `#FFFFFF` | `#191919` | `#FFFFFF` | Text color on primary buttons |
+| `--accent-subtle` | `rgba(46, 125, 91, 0.12)` | `rgba(255, 255, 255, 0.06)` | `rgba(9, 9, 11, 0.05)` | Active background highlight |
+| `--focus-ring` | `#2E7D5B` | `rgba(255, 255, 255, 0.3)` | `rgba(9, 9, 11, 0.3)` | Accessible focus indicator |
+| `.btn-primary` Style | `#2E7D5B` (Green) | `#FFFFFF` (White) | `#09090B` (Deep Black) | Primary action button |
+| Active Tab Pill | `#2E7D5B` / `#FFF` | `#FFFFFF` / `#191919` | `#09090B` / `#FFFFFF` | Selected navigation pill |
+| Brand Color Tinting | Original Sankalp Green | **Strictly ZERO Green** | **Strictly ZERO Green** | Neutral purity guard |
+
+---
+
+## 3. The 5 Sovereign Life Pillars Color Anchor
+
+Pillar colors remain consistent across all 3 themes to preserve immediate spatial recognition:
+
+* **Physical (`#00D97E`):** Biological stamina, sleep architecture, workouts, nutrition.
+* **Mental (`#38BDF8`):** Cognitive capital, intellect, second brain, reading, coursework.
+* **Relational (`#F472B6`):** Family, partnerships, high-trust network, social accountability.
+* **Spiritual (`#C084FC`):** Mindfulness, Stoic journaling, purpose axioms, clarity.
+* **Financial (`#FBBF24`):** Cashflow systems, investment allocation, wealth velocity.
+
+---
+
+## 4. Typography Scale & Font Hierarchy
+
+* **Primary Interface Sans:** `'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`
+* **Editorial & Reflective Serif:** `'DM Serif Display', Georgia, serif` (used for Morning Briefings and Evening Chronicle)
+* **Code & Numeric Monospace:** `'JetBrains Mono', 'IBM Plex Mono', 'Geist Mono', ui-monospace, monospace` (used for timers, `⌘K`, metrics, and formulas)
 
 ### Type Scale
-- **Display 1** (Hero Greetings): `text-3xl` to `text-4xl` (`30px - 36px`), font-black, -0.03em tracking.
-- **Heading 1** (Section Headers): `text-xl` to `text-2xl` (`20px - 24px`), font-bold, -0.02em tracking.
-- **Heading 2** (Quadrant & Modal Titles): `text-base` to `text-lg` (`16px - 18px`), font-bold.
-- **Body Regular** (Task Titles, Notes): `text-sm` (`14px`), font-medium, leading-relaxed.
-- **Body Dense / Meta** (Helper labels, tags): `text-xs` (`12px`), font-semibold.
-- **Micro / Badge** (Pill counters, status): `text-[11px]` or `text-[10px]`, font-mono font-bold.
+* **Display 1 (Hero Title):** `28px - 32px` (`text-3xl`), font-bold, tracking `-0.025em`.
+* **Section Title:** `20px` (`text-xl`), font-semibold, tracking `-0.02em`.
+* **Card Title:** `15px` (`text-base`), font-semibold, tracking `-0.01em`.
+* **Body Regular:** `13.5px - 14px` (`text-sm`), font-medium, leading `1.5`.
+* **Secondary / Helper:** `12px - 13px` (`text-xs`), font-normal.
+* **Micro / Badge:** `10px - 11px`, font-mono, font-bold, uppercase, tracking `0.04em`.
 
 ---
 
-## 4. Spacing, Radii & Depth
+## 5. Spacing, Radii & Surface Depth
 
-### 4.1 Spacing Scale
-- `p-2` / `gap-2` (8px): Micro-controls, icon badges, inline tags.
-- `p-3.5` / `gap-3` (12-14px): Task list items, compact cards, drawer items.
-- `p-5` / `p-6` (20-24px): Standard dashboard cards, quadrant containers, modal padding.
-- `p-7` / `p-8` (28-32px): Hero executive banners, flow session cockpit container.
-
-### 4.2 Border Radii (`--radius: 0.625rem / 10px`)
-- **Inputs & Badges**: `rounded-md` (6px) or `rounded-lg` (8px).
-- **Task Items & Buttons**: `rounded-xl` (12px) to `rounded-2xl` (16px).
-- **Cards & Matrices**: `rounded-[24px]` to `rounded-[28px]` (Apple-style squircle curves).
-- **Pills & Floating Action Buttons**: `rounded-full` (9999px).
-
-### 4.3 Shadows & Cove Lighting
-- **Soft Ambient Light**: `0 4px 20px rgba(46, 125, 91, 0.05)` (Light mode subtle elevation).
-- **Dark Matte Shadow**: `0 8px 32px rgba(0, 0, 0, 0.45)` (Dark mode depth without neon glare).
-- **Modal Backdrop**: `rgba(16, 21, 16, 0.85)` with `backdrop-blur-md`.
+* **Micro-Padding:** `6px - 8px` (tags, small buttons, status indicators).
+* **Control Padding:** `10px - 12px` (input fields, list item rows).
+* **Card Padding:** `16px - 24px` (dashboard cards, matrix quadrants, modals).
+* **Border Radii:**
+  - Small: `6px` (badges, micro tags).
+  - Medium: `8px - 10px` (inputs, buttons, select menus).
+  - Large: `14px - 16px` (cards, dialogs, floating panels).
+  - Full: `9999px` (pills, circular floating action buttons).
+* **Elevation & Shadows:**
+  - Mode 1: Soft forest matte depth (`0 4px 20px rgba(0, 0, 0, 0.45)`).
+  - Mode 2: Specular OLED border contrast (`1px solid rgba(255, 255, 255, 0.08)`).
+  - Mode 3: Subtle slate elevation (`0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03)`).
 
 ---
 
-## 5. Shadcn UI Component Integration & Variants
+## 6. Shared Component Standards
 
-### 5.1 Button (`src/components/ui/button.tsx`)
-- `default`: Nature green solid button (`bg-[#2E7D5B] text-white hover:bg-[#205C43]`).
-- `secondary`: Soft sage tint (`bg-[#EAF2E8] text-[#2E7D5B] dark:bg-[#202A21] dark:text-[#72C68B]`).
-- `outline`: Clean border (`border-[#E1E8DF] dark:border-[#303B30] hover:bg-[#EAF2E8] dark:hover:bg-[#202A21]`).
-- `ghost`: Borderless hover utility (`hover:bg-[#EAF2E8] dark:hover:bg-[#202A21]`).
-- `destructive`: Red danger action with high-contrast text.
-
-### 5.2 Card (`src/components/ui/card.tsx`)
-- Features structural border `border-[#E1E8DF] dark:border-[#303B30]`, elevated background `bg-card`, subtle rounded corners, and cove lighting.
-
-### 5.3 Dialog & Modal (`src/components/ui/dialog.tsx`)
-- Keyboard-accessible with automatic escape key listener, focus trap, and focus restoration.
-- Includes backdrop blur and smooth entrance transition (`animate-in fade-in-0 zoom-in-95`).
-
-### 5.4 Tabs (`src/components/ui/tabs.tsx`)
-- Underlined or pill-based tab lists with smooth active pill transitions.
-
-### 5.5 Badge (`src/components/ui/badge.tsx`)
-- Status tags and Life Pillar tags with semantic borders and soft background tints.
-
----
-
-## 6. Accessibility & Keyboard Navigation (WCAG 2.1 AA+)
-
-1. **4.5:1 Minimum Contrast**: Primary text on background exceeds 12:1 in both light and dark modes. Helper text exceeds 4.8:1.
-2. **Visible Focus Rings**: All interactive elements (buttons, inputs, checkboxes, tabs) exhibit a distinct `focus-visible:ring-2 focus-visible:ring-[#2E7D5B] focus-visible:ring-offset-2`.
-3. **No Emoji as Only Icon**: Every action icon utilizes standard scalable SVG Lucide icons (`<Plus />`, `<Check />`, `<Sparkles />`).
-4. **Target Sizes**: Mobile touch targets maintain $\ge 44 \times 44\text{px}$ minimum clickable area.
-5. **Keyboard Operability**:
-   - `⌘K` / `Ctrl+K`: Opens the universal Command Palette from anywhere.
-   - `Escape`: Closes any open modal (Cockpit, Smart Organizer, Briefing).
-   - `Tab` / `Shift+Tab`: Predictable sequential DOM focus order.
+* **`.btn-primary`:** Direct call to action. High contrast against active canvas.
+* **`.btn-secondary`:** Elevated background with default border.
+* **`.btn-ghost`:** Transparent background with subtle hover background fill.
+* **`.glass-panel`:** Background `var(--bg-surface)` with `1px solid var(--border-default)`.
+* **`.ui-input`:** Background `var(--bg-surface-elevated)` with focus ring `var(--focus-ring)`.
+* **`.ui-pill`:** Small rounded container with mono typography for metadata tags.

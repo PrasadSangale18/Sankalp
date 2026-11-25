@@ -1,4 +1,4 @@
-export const FONT_URL = "https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap";
+export const FONT_URL = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap";
 
 // Prescribed Ergonomic Productivity Nature-Inspired Green Color System
 export const CHARCOAL = '#202820';
@@ -41,18 +41,19 @@ export const NOTE_COLORS = [
 export const NOTE_CATEGORIES = ["All", "Study", "Career", "Health", "Ideas", "Personal", "Finance", "Other"] as const;
 
 export const TYPOGRAPHY = {
-  fontSans: "'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-  fontSerif: "'DM Serif Display', Georgia, serif",
-  fontMono: "'IBM Plex Mono', 'JetBrains Mono', 'Geist Mono', ui-monospace, SFMono-Regular, monospace",
+  fontSans: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+  fontSerif: "'Inter', Georgia, serif",
+  fontMono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
   scale: {
-    pageTitle: { fontSize: '28px', fontWeight: 650, letterSpacing: '-0.025em', lineHeight: 1.2 },
-    sectionHeading: { fontSize: '20px', fontWeight: 600, letterSpacing: '-0.02em', lineHeight: 1.3 },
-    cardHeading: { fontSize: '15px', fontWeight: 600, letterSpacing: '-0.01em', lineHeight: 1.4 },
-    body: { fontSize: '14px', fontWeight: 400, letterSpacing: '-0.005em', lineHeight: 1.5 },
-    secondary: { fontSize: '13px', fontWeight: 400, letterSpacing: '0em', lineHeight: 1.45 },
-    label: { fontSize: '11px', fontWeight: 600, letterSpacing: '0.04em', textTransform: 'uppercase' as const },
-    button: { fontSize: '13px', fontWeight: 550, letterSpacing: '-0.005em' },
-    meta: { fontSize: '12px', fontWeight: 450, letterSpacing: '0em', fontFeatureSettings: "'tnum'" },
+    pageTitle: { fontSize: '28px', fontWeight: 700, letterSpacing: '-0.025em', lineHeight: 1.2 },
+    sectionHeading: { fontSize: '21px', fontWeight: 650, letterSpacing: '-0.02em', lineHeight: 1.3 },
+    cardHeading: { fontSize: '16px', fontWeight: 600, letterSpacing: '-0.01em', lineHeight: 1.35 },
+    body: { fontSize: '15px', fontWeight: 400, letterSpacing: '-0.005em', lineHeight: 1.55 },
+    secondary: { fontSize: '13.5px', fontWeight: 400, letterSpacing: '0em', lineHeight: 1.45 },
+    label: { fontSize: '12px', fontWeight: 500, letterSpacing: '0.03em', textTransform: 'uppercase' as const },
+    button: { fontSize: '13.5px', fontWeight: 600, letterSpacing: '-0.005em' },
+    metric: { fontSize: '30px', fontWeight: 700, letterSpacing: '-0.03em', lineHeight: 1.1, fontFeatureSettings: "'tnum'" },
+    meta: { fontSize: '11.5px', fontWeight: 450, letterSpacing: '0em', fontFeatureSettings: "'tnum'" },
   }
 } as const;
 

@@ -137,15 +137,19 @@ export const TaskModal = ({
     <div 
       onClick={onClose} 
       className="fixed inset-0 z-50 bg-black/60 dark:bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity"
+      aria-label="Modal backdrop — click to close"
     >
       <div 
         onClick={e => e.stopPropagation()} 
-        className="w-full max-w-xl bg-white dark:bg-[#151A15] border border-slate-200/80 dark:border-white/[0.1] rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh] sm:max-h-[88vh] animate-in fade-in zoom-in-95 duration-150"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="task-modal-title"
+        className="w-full max-w-xl bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-t-3xl sm:rounded-2xl shadow-[var(--shadow-modal)] overflow-hidden flex flex-col max-h-[92vh] sm:max-h-[88vh] animate-in fade-in zoom-in-95 duration-150"
       >
         {/* Modal Header */}
-        <div className="px-5 sm:px-6 py-4 border-b border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between shrink-0 bg-slate-50/50 dark:bg-white/[0.02]">
+        <div className="px-5 sm:px-6 py-4 border-b border-[var(--border-default)] flex items-center justify-between shrink-0 bg-[var(--bg-surface-elevated)]/60">
           <div className="flex items-center gap-2.5">
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">
+            <h3 id="task-modal-title" className="text-base font-bold text-[var(--text-primary)]">
               {isEdit ? 'Edit Task' : 'Quick Capture'}
             </h3>
             <span 
@@ -163,7 +167,7 @@ export const TaskModal = ({
             type="button"
             aria-label="Close modal" 
             onClick={onClose} 
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-[var(--text-tertiary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] transition-colors cursor-pointer"
           >
             <X size={16} />
           </button>
@@ -172,13 +176,15 @@ export const TaskModal = ({
         {/* Modal Body */}
         <div className="p-5 sm:p-6 overflow-y-auto space-y-4 flex-1">
           {/* Title Input */}
+          <label htmlFor="task-title-input" className="sr-only">Task title</label>
           <input 
+            id="task-title-input"
             value={title} 
             onChange={e => setTitle(e.target.value)} 
             onKeyDown={e => e.key === "Enter" && !e.shiftKey && handleSave()} 
             placeholder="What's on your mind? (Task, idea, milestone...)" 
             autoFocus 
-            className="w-full px-4 py-3 bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.1] rounded-xl text-base font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2E7D5B]/30 focus:border-[#2E7D5B] transition-all"
+            className="w-full px-4 py-3 bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] rounded-xl text-base font-semibold text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--border-focus)]/25 focus:border-[var(--border-focus)] transition-all"
           />
 
           {/* Task Status & Priority Toggle */}
@@ -277,19 +283,19 @@ export const TaskModal = ({
                 <button
                   type="button"
                   onClick={handleExportCurrentTask}
-                  className="py-1.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] border border-slate-200 dark:border-white/[0.08] text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                  className="py-1.5 px-3 rounded-xl bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-xs font-semibold text-[var(--text-primary)] flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                   title="Export task to Markdown"
                 >
-                  <Download size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+                  <Download size={13} className="ui-icon-accent" />
                   <span>Export Task</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowTaskPromptModal(true)}
-                  className="py-1.5 px-3 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/15 border border-indigo-500/25 text-xs font-semibold text-indigo-700 dark:text-indigo-300 flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                  className="py-1.5 px-3 rounded-xl status-badge-info text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                   title="Export structured prompt for AI"
                 >
-                  <Sparkles size={13} className="text-indigo-500" />
+                  <Sparkles size={13} />
                   <span>Prompt-Wise</span>
                 </button>
               </div>
@@ -299,13 +305,13 @@ export const TaskModal = ({
           {/* Pillar & Eisenhower Quadrant in 2 Columns */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <div>
-              <label className="text-[11px] font-mono uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400 block mb-1.5">
+              <label className="text-[11px] font-mono uppercase tracking-wider font-bold text-[var(--text-tertiary)] block mb-1.5">
                 Pillar
               </label>
               <select 
                 value={pillar} 
                 onChange={e => setPillar(e.target.value as PillarId)} 
-                className="w-full px-3 py-2 bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.1] rounded-xl text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-[#2E7D5B]"
+                className="w-full px-3 py-2 bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] rounded-xl text-xs font-semibold text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-focus)]"
               >
                 {PILLARS.map(p => (
                   <option key={p.id} value={p.id}>{p.name}</option>
@@ -314,7 +320,7 @@ export const TaskModal = ({
             </div>
 
             <div>
-              <label className="text-[11px] font-mono uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400 block mb-1.5">
+              <label className="text-[11px] font-mono uppercase tracking-wider font-bold text-[var(--text-tertiary)] block mb-1.5">
                 Eisenhower Quadrant
               </label>
               <div className="grid grid-cols-4 gap-1">
@@ -328,7 +334,7 @@ export const TaskModal = ({
                       className={`py-1.5 px-1 rounded-lg text-[11px] font-bold border transition-all cursor-pointer text-center ${
                         isSelected
                           ? 'shadow-2xs text-white'
-                          : 'border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.02] text-slate-600 dark:text-slate-400 hover:border-slate-300'
+                          : 'border-[var(--border-default)] bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]'
                       }`}
                       style={{
                         backgroundColor: isSelected ? q.color : undefined,
@@ -346,13 +352,13 @@ export const TaskModal = ({
           {/* Difficulty, Minutes, Deadline */}
           <div className="grid grid-cols-3 gap-2.5 pt-1">
             <div>
-              <label className="text-[11px] font-mono uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400 block mb-1.5">
+              <label className="text-[11px] font-mono uppercase tracking-wider font-bold text-[var(--text-tertiary)] block mb-1.5">
                 Difficulty
               </label>
               <select 
                 value={difficulty} 
                 onChange={e => setDifficulty(e.target.value as Difficulty)} 
-                className="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.1] rounded-xl text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-[#2E7D5B]"
+                className="w-full px-2.5 py-1.5 bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] rounded-xl text-xs font-semibold text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-focus)]"
               >
                 <option value="Easy">Easy</option>
                 <option value="Medium">Medium</option>
@@ -361,7 +367,7 @@ export const TaskModal = ({
             </div>
 
             <div>
-              <label className="text-[11px] font-mono uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400 block mb-1.5">
+              <label className="text-[11px] font-mono uppercase tracking-wider font-bold text-[var(--text-tertiary)] block mb-1.5">
                 Est. Mins
               </label>
               <input 
@@ -369,44 +375,44 @@ export const TaskModal = ({
                 placeholder="30" 
                 value={estMinutes} 
                 onChange={e => setEstMinutes(e.target.value)} 
-                className="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.1] rounded-xl text-xs font-semibold text-slate-900 dark:text-white text-center focus:outline-none focus:border-[#2E7D5B]"
+                className="w-full px-2.5 py-1.5 bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] rounded-xl text-xs font-semibold text-[var(--text-primary)] text-center focus:outline-none focus:border-[var(--border-focus)]"
               />
             </div>
 
             <div>
-              <label className="text-[11px] font-mono uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400 block mb-1.5">
+              <label className="text-[11px] font-mono uppercase tracking-wider font-bold text-[var(--text-tertiary)] block mb-1.5">
                 Deadline
               </label>
               <input 
                 type="date" 
                 value={deadline} 
                 onChange={e => setDeadline(e.target.value)} 
-                className="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.1] rounded-xl text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-[#2E7D5B]"
+                className="w-full px-2.5 py-1.5 bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] rounded-xl text-xs font-semibold text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-focus)]"
               />
             </div>
           </div>
 
           {/* Quick Scheduling Presets */}
           <div className="flex items-center gap-1.5 pt-0.5">
-            <span className="text-[11px] font-mono text-slate-400">Quick set:</span>
+            <span className="text-[11px] font-mono text-[var(--text-muted)]">Quick set:</span>
             <button 
               type="button" 
               onClick={() => setQuickDeadline(0)} 
-              className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] text-slate-600 dark:text-slate-400 cursor-pointer transition-colors"
+              className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] border border-[var(--border-subtle)] cursor-pointer transition-colors"
             >
               Today
             </button>
             <button 
               type="button" 
               onClick={() => setQuickDeadline(1)} 
-              className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] text-slate-600 dark:text-slate-400 cursor-pointer transition-colors"
+              className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] border border-[var(--border-subtle)] cursor-pointer transition-colors"
             >
               Tomorrow
             </button>
             <button 
               type="button" 
               onClick={() => setQuickDeadline(7)} 
-              className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] text-slate-600 dark:text-slate-400 cursor-pointer transition-colors"
+              className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] border border-[var(--border-subtle)] cursor-pointer transition-colors"
             >
               +7d 1 Wk
             </button>
@@ -414,7 +420,7 @@ export const TaskModal = ({
               <button 
                 type="button" 
                 onClick={() => setQuickDeadline(null)} 
-                className="px-2 py-0.5 rounded-md text-[11px] font-semibold text-rose-500 hover:bg-rose-500/10 cursor-pointer transition-colors"
+                className="px-2 py-0.5 rounded-md text-[11px] font-semibold text-[var(--status-danger)] hover:bg-[var(--status-danger-bg)] cursor-pointer transition-colors"
               >
                 Clear
               </button>
@@ -423,7 +429,7 @@ export const TaskModal = ({
           
           {/* Markdown Details / Body */}
           <div>
-            <label className="text-[11px] font-mono uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400 block mb-1.5">
+            <label className="text-[11px] font-mono uppercase tracking-wider font-bold text-[var(--text-tertiary)] block mb-1.5">
               Notes & Details (Markdown / [[Wiki Link]])
             </label>
             <textarea 
@@ -431,27 +437,27 @@ export const TaskModal = ({
               onChange={e => setBody(e.target.value)}
               placeholder="Add context, checklists, or link other notes with [[Note Title]]..."
               rows={3}
-              className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.1] rounded-xl text-xs font-normal text-slate-900 dark:text-white placeholder:text-slate-400 resize-y focus:outline-none focus:border-[#2E7D5B] transition-all leading-relaxed"
+              className="w-full px-3.5 py-2.5 bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] rounded-xl text-xs font-normal text-[var(--text-primary)] placeholder:text-[var(--text-muted)] resize-y focus:outline-none focus:border-[var(--border-focus)] transition-all leading-relaxed"
             />
           </div>
         </div>
         
         {/* Modal Footer */}
-        <div className="px-5 sm:px-6 py-3.5 border-t border-slate-200/80 dark:border-white/[0.08] flex items-center justify-between gap-3 bg-slate-50/50 dark:bg-white/[0.02] shrink-0">
+        <div className="px-5 sm:px-6 py-3.5 border-t border-[var(--border-default)] flex items-center justify-between gap-3 bg-[var(--bg-surface-elevated)]/60 shrink-0">
           <button 
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/[0.08] transition-all cursor-pointer"
+            className="px-4 py-2 rounded-xl text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] transition-all cursor-pointer"
           >
             Cancel
           </button>
           <button 
             type="button"
             onClick={handleSave} 
-            className="px-5 py-2 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white text-xs font-bold flex items-center gap-2 shadow-xs hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+            className="px-5 py-2 rounded-xl sankalp-btn-primary text-xs font-bold flex items-center gap-2 shadow-xs hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
           >
             <span>{isEdit ? 'Save Changes' : 'Create Item'}</span>
-            <kbd className="px-1.5 py-0.5 rounded bg-black/20 text-white font-mono text-[10px]">⌘↵</kbd>
+            <kbd className="px-1.5 py-0.5 rounded bg-black/20 text-current font-mono text-[10px]">⌘↵</kbd>
           </button>
         </div>
       </div>

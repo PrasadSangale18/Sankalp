@@ -116,7 +116,9 @@ export const TaskEstimatorUtil: React.FC = () => {
     let totalPert = 0;
     let sumVariance = 0;
 
-    const taskResults = tasks.map(t => {
+    const taskResults: Array<typeof tasks[0] & { pert: number; stdDev: number }> = [];
+
+    for (const t of tasks) {
       const o = Number(t.optimistic) || 0;
       const m = Number(t.likely) || 0;
       const p = Number(t.pessimistic) || 0;
@@ -133,12 +135,12 @@ export const TaskEstimatorUtil: React.FC = () => {
       const variance = stdDev * stdDev;
       sumVariance += variance;
 
-      return {
+      taskResults.push({
         ...t,
         pert,
         stdDev
-      };
-    });
+      });
+    }
 
     const standardDeviation = Math.sqrt(sumVariance);
     const withBuffer20 = totalPert * 1.2;

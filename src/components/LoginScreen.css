@@ -1,18 +1,25 @@
-/* Sankalp — Cinematic Animated Login Page Styles (Titanium Obsidian / Porcelain Slate) */
+/* Sankalp — 3-Theme Login Experience (Green Dark / Full Dark / Full Light) */
 
-:root {
-  --login-bg: #090B0E;
-  --login-bg-secondary: #0D1017;
-  --login-surface: #131822;
-  --login-surface-elevated: #1A202C;
-  --login-border: rgba(255, 255, 255, 0.08);
-  --login-border-focus: #10B981;
-  --login-text-primary: #F8FAFC;
-  --login-text-secondary: #94A3B8;
-  --login-text-tertiary: #64748B;
-  --login-accent: #10B981;
-  --login-accent-hover: #34D399;
-  --login-accent-glow: rgba(16, 185, 129, 0.25);
+:root,
+.theme-green-dark {
+  --login-bg: var(--bg-base, #101510);
+  --login-bg-secondary: var(--bg-sidebar, #0C100C);
+  --login-surface: var(--bg-surface, #171E18);
+  --login-surface-elevated: var(--bg-surface-elevated, #1F2920);
+  --login-border: var(--border-default, #2F3E30);
+  --login-border-focus: var(--border-focus, #72C68B);
+  --login-text-primary: var(--text-primary, #F1F5EF);
+  --login-text-secondary: var(--text-secondary, #A9B4A7);
+  --login-text-tertiary: var(--text-tertiary, #7D8C7C);
+  --login-accent: var(--accent-ink, #72C68B);
+  --login-accent-solid: var(--accent-primary, #2E7D5B);
+  --login-accent-solid-hover: var(--accent-hover, #39845A);
+  --login-btn-text: var(--accent-text, #FFFFFF);
+  --login-accent-bg: var(--accent-bg, rgba(46, 125, 91, 0.14));
+  --login-accent-border: var(--accent-border, rgba(114, 198, 139, 0.3));
+  --login-accent-glow: var(--accent-glow, rgba(46, 125, 91, 0.25));
+  --login-ambient-1: rgba(46, 125, 91, 0.12);
+  --login-ambient-2: rgba(57, 132, 90, 0.08);
   --login-emerald: #10B981;
   --login-sapphire: #3B82F6;
   --login-rose: #F43F5E;
@@ -20,20 +27,47 @@
   --login-amber: #F59E0B;
 }
 
-[data-theme="light"],
-.light {
+.theme-full-dark {
+  --login-bg: #000000;
+  --login-bg-secondary: #070708;
+  --login-surface: #0E0E10;
+  --login-surface-elevated: #17171A;
+  --login-border: rgba(255, 255, 255, 0.13);
+  --login-border-focus: #FFFFFF;
+  --login-text-primary: #FAFAFA;
+  --login-text-secondary: #D4D4D8;
+  --login-text-tertiary: #A1A1AA;
+  --login-accent: #FAFAFA;
+  --login-accent-solid: #F5F5F5;
+  --login-accent-solid-hover: #FFFFFF;
+  --login-btn-text: #09090B;
+  --login-accent-bg: rgba(255, 255, 255, 0.08);
+  --login-accent-border: rgba(255, 255, 255, 0.22);
+  --login-accent-glow: rgba(255, 255, 255, 0.16);
+  --login-ambient-1: rgba(255, 255, 255, 0.035);
+  --login-ambient-2: rgba(255, 255, 255, 0.025);
+}
+
+.light,
+.theme-light {
   --login-bg: #F8FAFC;
   --login-bg-secondary: #FFFFFF;
   --login-surface: #FFFFFF;
   --login-surface-elevated: #F1F5F9;
   --login-border: #E2E8F0;
-  --login-border-focus: #2E7D5B;
+  --login-border-focus: #0F172A;
   --login-text-primary: #0F172A;
   --login-text-secondary: #475569;
-  --login-text-tertiary: #94A3B8;
-  --login-accent: #2E7D5B;
-  --login-accent-hover: #205C43;
-  --login-accent-glow: rgba(46, 125, 91, 0.15);
+  --login-text-tertiary: #64748B;
+  --login-accent: #0F172A;
+  --login-accent-solid: #0F172A;
+  --login-accent-solid-hover: #1E293B;
+  --login-btn-text: #FFFFFF;
+  --login-accent-bg: #F1F5F9;
+  --login-accent-border: #CBD5E1;
+  --login-accent-glow: rgba(15, 23, 42, 0.12);
+  --login-ambient-1: rgba(15, 23, 42, 0.035);
+  --login-ambient-2: rgba(148, 163, 184, 0.06);
 }
 
 .login-viewport {
@@ -68,7 +102,7 @@
   max-width: 850px;
   max-height: 850px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, rgba(59, 130, 246, 0.04) 40%, transparent 70%);
+  background: radial-gradient(circle, var(--login-ambient-1) 0%, transparent 70%);
   filter: blur(50px);
   animation: ambient-drift-1 18s ease-in-out infinite alternate;
 }
@@ -82,7 +116,7 @@
   max-width: 750px;
   max-height: 750px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(168, 85, 247, 0.08) 0%, rgba(79, 70, 229, 0.03) 45%, transparent 70%);
+  background: radial-gradient(circle, var(--login-ambient-2) 0%, transparent 70%);
   filter: blur(60px);
   animation: ambient-drift-2 22s ease-in-out infinite alternate;
 }
@@ -94,7 +128,7 @@
   width: 40vw;
   height: 40vw;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.06) 0%, transparent 60%);
+  background: radial-gradient(circle, var(--login-ambient-1) 0%, transparent 60%);
   filter: blur(60px);
   animation: ambient-pulse 10s ease-in-out infinite;
 }
@@ -125,7 +159,8 @@
   pointer-events: none;
 }
 
-[data-theme="light"] .login-grid-overlay {
+.light .login-grid-overlay,
+.theme-light .login-grid-overlay {
   background-image: linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
                     linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
 }
@@ -193,8 +228,8 @@
   gap: 8px;
   padding: 5px 12px 5px 8px;
   border-radius: 9999px;
-  background: rgba(99, 102, 241, 0.1);
-  border: 1px solid rgba(99, 102, 241, 0.22);
+  background: var(--login-accent-bg);
+  border: 1px solid var(--login-accent-border);
   color: var(--login-accent);
   font-size: 11.5px;
   font-weight: 600;
@@ -349,7 +384,8 @@
   backdrop-filter: blur(20px);
 }
 
-[data-theme="light"] .auth-card {
+.light .auth-card,
+.theme-light .auth-card {
   box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(226, 232, 240, 0.9);
 }
 
@@ -409,8 +445,8 @@
   width: 100%;
   padding: 12px 14px;
   border-radius: 14px;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(59, 130, 246, 0.08));
-  border: 1px solid rgba(99, 102, 241, 0.3);
+  background: var(--login-accent-bg);
+  border: 1px solid var(--login-accent-border);
   color: var(--login-text-primary);
   cursor: pointer;
   display: flex;
@@ -418,14 +454,14 @@
   justify-content: space-between;
   margin-bottom: 18px;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 2px 10px rgba(99, 102, 241, 0.08);
+  box-shadow: 0 2px 10px var(--login-accent-glow);
 }
 
 .btn-instant-guest:hover {
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(59, 130, 246, 0.14));
-  border-color: rgba(99, 102, 241, 0.5);
+  background: var(--login-surface-elevated);
+  border-color: var(--login-accent);
   transform: translateY(-1px);
-  box-shadow: 0 4px 18px rgba(99, 102, 241, 0.16);
+  box-shadow: 0 4px 18px var(--login-accent-glow);
 }
 
 /* Form Styling */
@@ -513,9 +549,9 @@
 .btn-submit {
   width: 100%;
   height: 44px;
-  background: var(--login-accent);
-  color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: var(--login-accent-solid);
+  color: var(--login-btn-text);
+  border: 1px solid transparent;
   border-radius: 12px;
   font-family: var(--font-sans);
   font-size: 13.5px;
@@ -526,15 +562,15 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+  box-shadow: 0 4px 14px var(--login-accent-glow);
   transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
   margin-top: 4px;
 }
 
 .btn-submit:hover:not(:disabled) {
-  background: var(--login-accent-hover);
+  background: var(--login-accent-solid-hover);
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45);
+  box-shadow: 0 6px 20px var(--login-accent-glow);
 }
 
 .btn-submit:active:not(:disabled) {
@@ -598,7 +634,7 @@
 }
 
 .auth-link-btn:hover {
-  color: var(--login-accent-hover);
+  color: var(--login-text-primary);
   text-decoration: underline;
 }
 

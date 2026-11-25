@@ -325,8 +325,33 @@ export async function triggerSync() {
   }
 }
 
-// Automatically sync on online
-if (typeof window !== 'undefined') {
-  window.addEventListener('online', triggerSync);
-  window.setInterval(triggerSync, 30000); // sync every 30s
+let autoSyncIntervalId: ReturnType<typeof setInterval> | null = null;
+let isListeningToOnline = false;
+
+export function startAutoSync(): void {
+  if (typeof window === 'undefined') return;
+  if (!isListeningToOnline) {
+    window.addEventListener('online', triggerSync);
+    isListeningToOnline = true;
+  }
+  if (!autoSyncIntervalId) {
+    autoSyncIntervalId = setInterval(triggerSync, 30000); // sync every 30s
+  }
+}
+
+export function stopAutoSync(): void {
+  if (typeof window === 'undefined') return;
+  if (isListeningToOnline) {
+    window.removeEventListener('online', triggerSync);
+    isListeningToOnline = false;
+  }
+  if (autoSyncIntervalId) {
+    clearInterval(autoSyncIntervalId);
+    autoSyncIntervalId = null;
+  }
+}
+
+// Automatically sync on online in non-test browser environments
+if (typeof window !== 'undefined' && import.meta.env?.MODE !== 'test') {
+  startAutoSync();
 }

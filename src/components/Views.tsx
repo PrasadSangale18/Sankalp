@@ -141,53 +141,57 @@ export const ListView = ({ onEditTask }: { onEditTask: (item: Item) => void }) =
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div 
                   style={{ 
-                    fontSize: 14, 
-                    fontWeight: isDone ? 400 : 450, 
-                    color: isDone ? "var(--text-tertiary)" : "var(--text-primary)", 
+                    fontSize: 14.5, 
+                    fontWeight: isDone ? 400 : 550, 
+                    color: isDone ? "var(--text-muted)" : "var(--text-primary)", 
                     textDecoration: isDone ? "line-through" : "none",
-                    letterSpacing: "-0.01em"
+                    letterSpacing: "-0.01em",
+                    lineHeight: 1.4
                   }}
                 >
                   {task.title}
                 </div>
-                <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap", marginTop: 4 }}>
+                <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap", marginTop: 6 }}>
                   {task.pillar && (
-                    <span className="ui-pill" style={{ color: pillarColor, borderColor: `${pillarColor}33`, fontSize: 10 }}>
+                    <span className="ui-pill" style={{ color: pillarColor, borderColor: `${pillarColor}33`, fontSize: 11, fontWeight: 600 }}>
                       {task.pillar.toUpperCase()}
                     </span>
                   )}
                   {task.quadrant && (
-                    <span className="ui-pill" style={{ fontSize: 10 }}>
+                    <span className="ui-pill" style={{ fontSize: 11, color: "var(--text-secondary)" }}>
                       {task.quadrant.toUpperCase()}
                     </span>
                   )}
                   {task.difficulty && (
-                    <span className="ui-pill" style={{ fontSize: 10 }}>
+                    <span className="ui-pill" style={{ fontSize: 11, color: "var(--text-secondary)" }}>
                       {task.difficulty}
                     </span>
                   )}
                   {task.estMinutes && (
-                    <span className="ui-pill" style={{ fontSize: 10, gap: 3 }}>
-                      <Clock size={10} />
+                    <span className="ui-pill" style={{ fontSize: 11, gap: 4, color: "var(--text-tertiary)" }}>
+                      <Clock size={11} />
                       <span className="tabular-nums">{task.estMinutes}m</span>
                     </span>
                   )}
                   {task.deadline && (
                     <span 
-                      className="ui-pill" 
+                      className={`ui-pill ${isOverdue ? 'status-badge-danger' : ''}`}
                       style={{ 
-                        fontSize: 10, 
-                        gap: 3, 
-                        color: isOverdue ? "#f43f5e" : "var(--text-secondary)",
-                        borderColor: isOverdue ? "rgba(244,63,94,0.3)" : "var(--border-subtle)"
+                        fontSize: 11, 
+                        fontWeight: isOverdue ? 600 : 500,
+                        gap: 4, 
+                        ...(isOverdue ? {} : { color: "var(--text-secondary)", borderColor: "var(--border-subtle)" })
                       }}
                     >
-                      <Calendar size={10} />
-                      <span className="tabular-nums">{new Date(task.deadline).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>
+                      {isOverdue ? <AlertCircle size={11} /> : <Calendar size={11} />}
+                      <span className="tabular-nums">
+                        {isOverdue ? 'Overdue · ' : ''}
+                        {new Date(task.deadline).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+                      </span>
                     </span>
                   )}
                   {task.projectId && (
-                    <span className="ui-pill" style={{ fontSize: 10, gap: 2, color: "var(--accent-hover)" }}>
+                    <span className="ui-pill" style={{ fontSize: 11, gap: 2, color: "var(--accent-ink)" }}>
                       <Hash size={10} />
                       <span>{task.projectId}</span>
                     </span>
@@ -197,20 +201,22 @@ export const ListView = ({ onEditTask }: { onEditTask: (item: Item) => void }) =
 
               {/* Action buttons */}
               <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
-                <button 
-                  onClick={() => onEditTask(task)} 
-                  className="btn-ghost" 
-                  style={{ padding: 6, borderRadius: 6, color: "var(--text-secondary)" }}
-                  title="Edit task"
-                >
-                  <Edit3 size={14} />
-                </button>
-                <button 
-                  onClick={() => trashItem(task.id)} 
-                  className="btn-ghost" 
-                  style={{ padding: 6, borderRadius: 6, color: "var(--text-secondary)" }}
-                  onMouseEnter={e => e.currentTarget.style.color = "#f43f5e"}
-                  onMouseLeave={e => e.currentTarget.style.color = "var(--text-secondary)"}
+              <button 
+                type="button"
+                aria-label={`Edit ${task.title}`}
+                onClick={() => onEditTask(task)} 
+                className="btn-ghost" 
+                style={{ padding: 6, minWidth: 32, minHeight: 32, borderRadius: 6, color: "var(--text-secondary)" }}
+                title="Edit task"
+              >
+                <Edit3 size={14} aria-hidden="true" />
+              </button>
+              <button 
+                type="button"
+                aria-label={`Delete ${task.title}`}
+                onClick={() => trashItem(task.id)} 
+                className="btn-ghost hover:text-rose-500" 
+                style={{ padding: 6, minWidth: 32, minHeight: 32, borderRadius: 6, color: "var(--text-secondary)" }}
                   title="Move to trash"
                 >
                   <Trash2 size={14} />
@@ -287,20 +293,24 @@ export const InboxView = ({ onEditTask }: { onEditTask: (item: Item) => void }) 
               </div>
               <div style={{ display: "flex", gap: 4, flexShrink: 0 }}>
                 <button 
+                  type="button"
                   onClick={() => onEditTask(item)} 
-                  className="btn-ghost" 
-                  style={{ padding: 4, color: "var(--accent-hover)" }}
+                  className="btn-ghost min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg" 
+                  style={{ padding: 8, color: "var(--accent-hover)" }}
                   title="Edit item"
+                  aria-label={`Edit ${item.title}`}
                 >
-                  <Edit3 size={14} />
+                  <Edit3 size={14} aria-hidden="true" />
                 </button>
                 <button 
+                  type="button"
                   onClick={() => trashItem(item.id)} 
-                  className="btn-ghost" 
-                  style={{ padding: 4, color: "#f43f5e" }}
+                  className="btn-ghost min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg" 
+                  style={{ padding: 8, color: "#f43f5e" }}
                   title="Delete item"
+                  aria-label={`Delete ${item.title}`}
                 >
-                  <X size={14} />
+                  <X size={14} aria-hidden="true" />
                 </button>
               </div>
             </div>
@@ -345,13 +355,13 @@ export const InboxView = ({ onEditTask }: { onEditTask: (item: Item) => void }) 
         ))}
 
         {inboxItems.length === 0 && (
-          <div className="p-12 text-center rounded-2xl bg-white/50 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.06] flex flex-col items-center justify-center gap-2">
-            <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center mb-1">
+          <div className="p-10 sm:p-12 text-center rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] flex flex-col items-center justify-center gap-2">
+            <div className="w-10 h-10 rounded-2xl status-badge-success flex items-center justify-center mb-1">
               <Check size={20} strokeWidth={2.5} />
             </div>
-            <h4 className="text-sm font-bold text-slate-900 dark:text-white">Inbox Zero Achieved</h4>
-            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm">
-              All captured thoughts have been routed to specific life pillars and execution quadrants. Press <kbd className="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-white/10 text-[10px] font-mono">Q</kbd> to quick-capture anytime.
+            <h4 className="text-sm font-bold text-[var(--text-primary)]">Inbox Zero Achieved</h4>
+            <p className="text-xs text-[var(--text-secondary)] max-w-sm">
+              All captured thoughts have been routed to specific life pillars and execution quadrants. Press <kbd className="kbd">Q</kbd> to quick-capture anytime.
             </p>
           </div>
         )}

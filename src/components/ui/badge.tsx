@@ -16,11 +16,11 @@ const badgeVariants = cva(
           "border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80",
         outline: "border-border text-foreground",
         forest:
-          "border-transparent bg-[#2E7D5B] text-white hover:bg-[#205C43]",
+          "border-transparent bg-[var(--accent-primary)] text-[var(--accent-text)] hover:bg-[var(--accent-hover)]",
         sage:
-          "border-[#A3B89B]/40 bg-[#EAF2E8] text-[#2E7D5B] dark:bg-[#243528] dark:text-[#72C68B] dark:border-[#39845A]/40",
+          "border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--accent-ink)]",
         subtle:
-          "border-[#DCE5D8] dark:border-[#303B30] bg-[#F7F9F6] dark:bg-[#181F19] text-[#667166] dark:text-[#A5B0A3]",
+          "border-[var(--border-default)] bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)]",
       },
     },
     defaultVariants: {

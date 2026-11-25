@@ -1,5 +1,22 @@
 export type ThemeMode = 'green-dark' | 'full-dark' | 'light';
 
+/** The only theme preference key written by the application. */
+export const SANKALP_THEME_STORAGE_KEY = 'sankalp_theme_mode_v1';
+
+/** Read-only migration sources from earlier theme implementations. */
+export const LEGACY_THEME_STORAGE_KEYS = [
+  'lifeos_user_theme',
+  'lifeos_theme_mode',
+  'lifeos_theme',
+] as const;
+
+/** Normalizes historic values and safely defaults malformed storage values. */
+export function normalizeThemeMode(raw: unknown): ThemeMode {
+  if (raw === 'light') return 'light';
+  if (raw === 'full-dark' || raw === 'oled-dark') return 'full-dark';
+  return 'green-dark';
+}
+
 export interface ThemeConfig {
   id: ThemeMode;
   name: string;
@@ -27,8 +44,8 @@ export const THEME_MODES: ThemeConfig[] = [
     name: 'Full Dark (OLED Pitch Black)',
     shortName: 'Full Dark',
     icon: '🖤',
-    description: 'Pure 0-IRE OLED dark mode with pitch black canvas, specular borders & indigo accents',
-    accentColor: '#6366F1',
+    description: 'Pure 0-IRE OLED dark mode with pitch black canvas and neutral high-contrast controls',
+    accentColor: '#F5F5F5',
     canvasBg: '#000000',
     cardBg: '#090B0E',
   },
@@ -38,7 +55,7 @@ export const THEME_MODES: ThemeConfig[] = [
     shortName: 'Full Light',
     icon: '☀️',
     description: 'Crisp porcelain daylight canvas with high-contrast executive typography & slate cards',
-    accentColor: '#4F46E5',
+    accentColor: '#0F172A',
     canvasBg: '#F8FAFC',
     cardBg: '#FFFFFF',
   },

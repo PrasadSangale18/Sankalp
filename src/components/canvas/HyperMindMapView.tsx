@@ -299,7 +299,7 @@ export const CHRIS_BAILEY_12_HACKS_MINDMAP_DATA: MindMapNodeData = {
   pillar: 'mental',
   status: 'in-progress',
   color: '#2E7D5B',
-  notes: '# 12 Hacks for Extreme Productivity\n\n**Author:** Chris Bailey (*The Productivity Project* & *Hyperfocus*)\n\n### The Core Axiom:\n> \"You don\'t always have a productivity problem. Sometimes you have an **attention problem**.\\n> Too many meetings. Too many tasks. Too much switching.\\n> So instead of working harder, make your work easier to focus on.\"',
+  notes: "# 12 Hacks for Extreme Productivity\n\n**Author:** Chris Bailey (*The Productivity Project* & *Hyperfocus*)\n\n### The Core Axiom:\n> \"You don't always have a productivity problem. Sometimes you have an **attention problem**.\\n> Too many meetings. Too many tasks. Too much switching.\\n> So instead of working harder, make your work easier to focus on.\"",
   children: [
     {
       id: 'cb-branch-attention-shields',
@@ -2309,23 +2309,23 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
   }, [aiRawDoc, aiTopic, aiDepth]);
 
   // Node lookup and path tracing for Side-Peek
-  const findNodeById = useCallback((root: MindMapNodeData, id: string): MindMapNodeData | null => {
+  const findNodeById = useCallback(function findNode(root: MindMapNodeData, id: string): MindMapNodeData | null {
     if (root.id === id) return root;
     if (root.children) {
       for (const child of root.children) {
-        const found = findNodeById(child, id);
+        const found = findNode(child, id);
         if (found) return found;
       }
     }
     return null;
   }, []);
 
-  const getBreadcrumbs = useCallback((root: MindMapNodeData, targetId: string, currentPath: string[] = []): string[] | null => {
+  const getBreadcrumbs = useCallback(function tracePath(root: MindMapNodeData, targetId: string, currentPath: string[] = []): string[] | null {
     const newPath = [...currentPath, root.text];
     if (root.id === targetId) return newPath;
     if (root.children) {
       for (const child of root.children) {
-        const p = getBreadcrumbs(child, targetId, newPath);
+        const p = tracePath(child, targetId, newPath);
         if (p) return p;
       }
     }

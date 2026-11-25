@@ -27,7 +27,8 @@ import {
   Share2,
   Flame,
   Brain,
-  Star
+  Star,
+  ArrowUp
 } from 'lucide-react';
 import { useStore } from '../store';
 
@@ -37,16 +38,21 @@ const SystemsThinkingLabModal = lazy(() => import('./canvas/SystemsThinkingLabMo
 
 import { ProductivityUtilsView, UTILITIES_REGISTRY } from './productivity/ProductivityUtilsView';
 import type { UtilityId } from './productivity/productivityMethodsData';
+import type { ThemeMode } from '../types/theme';
 
 import { type ResearchArticle, AVAILABLE_LETTERS, RESEARCH_ARTICLES } from '../data/researchArticlesData';
 export { type ResearchArticle, AVAILABLE_LETTERS, RESEARCH_ARTICLES };
 
 interface SystemArchitectureViewProps {
   onNavigateSection?: (section: string) => void;
+  themeMode?: ThemeMode;
+  onSetThemeMode?: (mode: ThemeMode) => void;
 }
 
 export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
   onNavigateSection,
+  themeMode,
+  onSetThemeMode,
 }) => {
   const items = useStore(state => state.items);
   const addItem = useStore(state => state.addItem);
@@ -69,6 +75,19 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
   const [showProcrastinationLab, setShowProcrastinationLab] = useState(false);
   const [showReasoningLab, setShowReasoningLab] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [showScrollTop, setShowScrollTop] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowScrollTop(window.scrollY > 400);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -301,7 +320,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
       title: 'Cognitive Fragmentation & Tool Fatigue',
       crisis: 'Knowledge workers juggle 6 to 10 disconnected apps (Notion, Todoist, Miro, Pomodoro app, habit apps, calendar). Context switching drains up to 23 minutes per interruption (Gloria Mark, UC Irvine).',
       consequence: 'Attention residue, lost context, subscription fatigue, and broken focus loops.',
-      sankalpSolution: 'Single-Pane 6-Tier Architecture: Consolidates planning, focus, habit compounding, and knowledge into one unified browser workspace with 17 integrated offline utilities.',
+      sankalpSolution: `Single-Pane 6-Tier Architecture: Consolidates planning, focus, habit compounding, and knowledge into one unified browser workspace with ${UTILITIES_REGISTRY.length} integrated offline utilities.`,
       scienceCitation: 'Gloria Mark (UC Irvine) on Attention Residue & Context-Switching Penalties',
       accentColor: 'emerald'
     },
@@ -341,7 +360,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
       title: 'Cloud Lock-in, Privacy Leakage & Latency',
       crisis: 'Traditional productivity platforms lock your personal thoughts and tasks into closed cloud silos, suffer from network latency, and stop functioning when internet connectivity drops.',
       consequence: 'Data vulnerability, privacy exposure, monthly recurring fees, and zero offline capability.',
-      sankalpSolution: '100% Local-First Browser Sandbox: Data lives directly on your hardware in Dexie IndexedDB. Operates at 60fps with zero latency, zero cloud dependency, and 1-click encrypted JSON backup.',
+      sankalpSolution: '100% Local-First Browser Sandbox: Data lives directly on your hardware in Dexie IndexedDB. Operates at 60fps with zero latency, zero cloud dependency, and 1-click JSON backup export.',
       scienceCitation: 'Local-First Software Manifesto (Kleppmann et al., Ink & Switch)',
       accentColor: 'cyan'
     }
@@ -406,9 +425,51 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 <Activity size={12} className="animate-pulse" />
                 100% OPERATIONAL
               </span>
-              <span className="text-xs text-slate-400 font-mono hidden sm:inline">
-                Local-First Zero-Trust Architecture
-              </span>
+              
+              {/* Interactive Three-Theme Switcher Segmented Control */}
+              {onSetThemeMode && (
+                <div className="flex items-center gap-1 p-0.5 rounded-full bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.08] text-[10px] font-mono font-bold shadow-2xs">
+                  <button
+                    type="button"
+                    onClick={() => onSetThemeMode('green-dark')}
+                    className={`px-2.5 py-0.5 rounded-full transition-all cursor-pointer flex items-center gap-1 ${
+                      themeMode === 'green-dark'
+                        ? 'bg-[#2E7D5B] text-white shadow-xs'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    }`}
+                    title="Green Dark: Signature nature forest slate mode"
+                  >
+                    <span>🌲</span>
+                    <span>Green Dark</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onSetThemeMode('full-dark')}
+                    className={`px-2.5 py-0.5 rounded-full transition-all cursor-pointer flex items-center gap-1 ${
+                      themeMode === 'full-dark'
+                        ? 'bg-white text-black font-extrabold shadow-xs'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    }`}
+                    title="Full Dark: Pure 0-IRE OLED pitch-black mode"
+                  >
+                    <span>🖤</span>
+                    <span>Full Dark</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onSetThemeMode('light')}
+                    className={`px-2.5 py-0.5 rounded-full transition-all cursor-pointer flex items-center gap-1 ${
+                      themeMode === 'light'
+                        ? 'bg-slate-900 text-white shadow-xs'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    }`}
+                    title="Full Light: Crisp daylight porcelain mode"
+                  >
+                    <span>☀️</span>
+                    <span>Full Light</span>
+                  </button>
+                </div>
+              )}
             </div>
 
             <h1 className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
@@ -461,13 +522,13 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
               onClick={() => {
                 setHubTargetUtilId(null);
                 setActiveTab('productivity-hub');
-                showToast("Opening Integrated Productivity Hub (18 Tools)");
+                showToast(`Opening Integrated Productivity Hub (${UTILITIES_REGISTRY.length} Tools)`);
               }}
               className="px-3.5 py-2.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-[#2E7D5B] dark:text-[#72C68B] font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer border border-[#2E7D5B]/25 shadow-xs"
-              title="Launch Integrated Productivity Hub (18 Tools)"
+              title={`Launch Integrated Productivity Hub (${UTILITIES_REGISTRY.length} Tools)`}
             >
               <Layers size={14} className="text-[#2E7D5B] dark:text-[#72C68B]" />
-              <span>Productivity Hub (18 Tools)</span>
+              <span>Productivity Hub ({UTILITIES_REGISTRY.length} Tools)</span>
             </button>
           </div>
         </div>
@@ -477,10 +538,10 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           <div 
             onClick={() => {
               setActiveTab('layers');
-              showToast("Data Residency: 100% Client-Side Sandboxed IndexedDB");
+              showToast("Data Residency: Client-Side Sandboxed IndexedDB");
             }}
             className="p-2 -m-2 rounded-xl hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-all cursor-pointer group"
-            title="Inspect Zero-Trust Data Residency Architecture"
+            title="Inspect Data Residency Architecture"
           >
             <span className="text-slate-400 block text-[10px] uppercase">Data Residency</span>
             <span className="text-slate-900 dark:text-white font-bold flex items-center gap-1.5 mt-0.5 group-hover:text-emerald-500 transition-colors">
@@ -491,7 +552,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           <div 
             onClick={() => {
               setActiveTab('telemetry');
-              showToast("Storage Engine: Encrypted Dexie.js IndexedDB");
+              showToast("Storage Engine: Local Dexie.js IndexedDB");
             }}
             className="p-2 -m-2 rounded-xl hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-all cursor-pointer group"
             title="Inspect Dexie.js Storage Metrics"
@@ -540,7 +601,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
         {[
           { id: 'overview', label: 'Overview & Mission', icon: Fingerprint },
           { id: 'task-roadmap', label: 'Task Organization Roadmap', icon: Target },
-          { id: 'productivity-hub', label: 'Productivity Hub (18 Tools)', icon: Layers },
+          { id: 'productivity-hub', label: `Productivity Hub (${UTILITIES_REGISTRY.length} Tools)`, icon: Layers },
           { id: 'systems-thinking', label: 'Systems Thinking (10 Laws)', icon: Workflow },
           { id: 'procrastination-lab', label: 'Anti-Procrastination Engine', icon: Flame },
           { id: 'reasoning-lab', label: 'AI Cognitive Reasoning', icon: Brain },
@@ -556,10 +617,13 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             <button
               key={tab.id}
               type="button"
-              onClick={() => setActiveTab(tab.id as any)}
+              onClick={() => {
+                setActiveTab(tab.id as any);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
               className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
                 isActive
-                  ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs'
+                  ? 'sankalp-nav-item-active shadow-sm font-bold'
                   : 'bg-white dark:bg-[#111827] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-white/[0.08]'
               }`}
             >
@@ -657,7 +721,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             <div 
               onClick={() => {
                 setActiveTab('telemetry');
-                showToast("Opening Encrypted Dexie.js Storage Metrics");
+                showToast("Opening Dexie.js Storage Metrics");
               }}
               className="p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-xs flex items-center gap-3 cursor-pointer hover:border-purple-500/40 hover:bg-purple-500/[0.02] transition-all group"
               title="Inspect Storage Engine Telemetry"
@@ -667,7 +731,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
               </div>
               <div>
                 <span className="text-[10px] text-slate-400 uppercase block">Storage Engine Status</span>
-                <span className="text-xs font-bold text-slate-900 dark:text-white block mt-0.5 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">Encrypted Dexie.js</span>
+                <span className="text-xs font-bold text-slate-900 dark:text-white block mt-0.5 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">Origin-Isolated Dexie.js</span>
                 <span className="text-[10px] text-purple-600 dark:text-purple-400 font-semibold">(12ms Local Read)</span>
               </div>
             </div>
@@ -675,7 +739,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             <div 
               onClick={() => {
                 setActiveTab('productivity-hub');
-                showToast("Opening Decision Logic Hub (18 Tools)");
+                showToast(`Opening Decision Logic Hub (${UTILITIES_REGISTRY.length} Tools)`);
               }}
               className="p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-xs flex items-center gap-3 cursor-pointer hover:border-emerald-500/40 hover:bg-emerald-500/[0.02] transition-all group"
               title="Inspect Deterministic Decision Logic"
@@ -748,7 +812,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   End-to-End Operational Pipeline
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-2xl leading-relaxed">
-                  Mission-grade deterministic flow aligning sensory intake, cognitive triage, mathematical prioritization, encrypted storage, and real-time execution.
+                  Mission-grade deterministic flow aligning sensory intake, cognitive triage, mathematical prioritization, local-first persistent storage, and real-time execution.
                 </p>
               </div>
               <div className="flex items-center gap-2 font-mono text-[11px] shrink-0">
@@ -819,14 +883,14 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
               <div 
                 onClick={() => {
                   setActiveTab('productivity-hub');
-                  showToast("Opening Stage 3: Decision Sciences Hub (18 Tools)");
+                  showToast(`Opening Stage 3: Decision Sciences Hub (${UTILITIES_REGISTRY.length} Tools)`);
                 }}
                 className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/[0.06] hover:border-emerald-500/40 hover:bg-emerald-500/[0.02] transition-all cursor-pointer group flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-2 font-mono text-[10px]">
                     <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold">STAGE 03</span>
-                    <span className="text-slate-400">18 Tools</span>
+                    <span className="text-slate-400">{UTILITIES_REGISTRY.length} Tools</span>
                   </div>
                   <h4 className="text-xs font-black text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors flex items-center gap-1.5">
                     <ShieldCheck size={13} className="text-emerald-500" />
@@ -853,7 +917,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 <div>
                   <div className="flex items-center justify-between mb-2 font-mono text-[10px]">
                     <span className="px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-600 dark:text-purple-400 font-bold">STAGE 04</span>
-                    <span className="text-slate-400">100% Private</span>
+                    <span className="text-slate-400">Origin-Isolated</span>
                   </div>
                   <h4 className="text-xs font-black text-slate-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors flex items-center gap-1.5">
                     <Database size={13} className="text-purple-500" />
@@ -1014,11 +1078,11 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                       </li>
                       <li className="flex items-center gap-2">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                        <span><strong>What users say:</strong> "Finally, an OS that doesn\'t guilt-trip me."</span>
+                        <span><strong>What users say:</strong> "Finally, an OS that doesn't guilt-trip me."</span>
                       </li>
                       <li className="flex items-center gap-2">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                        <span><strong>How we treat user data:</strong> 100% Client-Side zero surveillance</span>
+                        <span><strong>How we treat user data:</strong> Client-side storage with local IndexedDB under browser origin sandbox</span>
                       </li>
                       <li className="flex items-center gap-2">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
@@ -1029,7 +1093,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/5 text-[11px] text-slate-600 dark:text-slate-400 flex items-center justify-between">
-                  <span>Want to explore all 18 actionable decision frameworks?</span>
+                  <span>Want to explore all {UTILITIES_REGISTRY.length} actionable decision frameworks?</span>
                   <button
                     type="button"
                     onClick={() => setActiveTab('productivity-hub')}
@@ -1257,7 +1321,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                     Make Work Easier to Focus On
                   </h4>
                   <p className="text-xs text-slate-300 leading-relaxed">
-                    "Too many meetings. Too many tasks. Too much switching. Instead of working harder, make your work easier to focus on. You don\'t need 8 hours of uninterrupted productivity; you need periods where nothing else gets your attention."
+                    "Too many meetings. Too many tasks. Too much switching. Instead of working harder, make your work easier to focus on. You don't need 8 hours of uninterrupted productivity; you need periods where nothing else gets your attention."
                   </p>
                 </div>
                 <div className="pt-2 border-t border-white/5 flex flex-wrap gap-1.5 font-mono text-[9px] text-slate-400">
@@ -1282,7 +1346,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                     "What Can I Remove Instead of Adding More?"
                   </h4>
                   <p className="text-xs text-slate-300 leading-relaxed">
-                    "Complexity increases cognitive load, forcing your brain to process unnecessary information. Simplicity removes distractions, making decisions faster and execution easier. The best systems aren\'t those with the most features—they\'re the easiest to use."
+                    "Complexity increases cognitive load, forcing your brain to process unnecessary information. Simplicity removes distractions, making decisions faster and execution easier. The best systems aren't those with the most features—they're the easiest to use."
                   </p>
                 </div>
                 <div className="pt-2 border-t border-white/5 flex flex-wrap gap-1.5 font-mono text-[9px] text-slate-400">
@@ -1307,7 +1371,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                     High Productivity = Better Attention Decisions
                   </h4>
                   <p className="text-xs text-slate-300 leading-relaxed">
-                    "High productivity isn\'t about squeezing more tasks into your day. It\'s about making better decisions about where your limited attention goes. List 25 goals, circle the top 5, and ruthlessly avoid the remaining 20. More goals ≠ more progress."
+                    "High productivity isn't about squeezing more tasks into your day. It's about making better decisions about where your limited attention goes. List 25 goals, circle the top 5, and ruthlessly avoid the remaining 20. More goals ≠ more progress."
                   </p>
                 </div>
                 <div className="pt-2 border-t border-white/5 flex flex-wrap gap-1.5 font-mono text-[9px] text-slate-400">
@@ -1392,7 +1456,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   className="px-3.5 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/30 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
                 >
                   <Layers size={13} />
-                  <span>Productivity Hub (18 Tools)</span>
+                  <span>Productivity Hub ({UTILITIES_REGISTRY.length} Tools)</span>
                   <ChevronRight size={13} />
                 </button>
                 <button
@@ -1407,7 +1471,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveTab('problems')}
-                  className="text-xs font-bold text-slate-400 hover:text-white flex items-center gap-1 cursor-pointer transition-colors"
+                  className="text-xs font-bold text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1 cursor-pointer transition-colors"
                 >
                   <span>5 Problems</span>
                   <ChevronRight size={14} />
@@ -1487,7 +1551,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setRoadmapQuery('')}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs px-2 py-1 rounded"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-900 dark:hover:text-white text-xs px-2 py-1 rounded"
                   >
                     Clear
                   </button>
@@ -1916,7 +1980,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
       )}
 
       {/* =========================================================================
-          TAB: INTEGRATED PRODUCTIVITY HUB (18 OFFLINE-FIRST TOOLS)
+          TAB: INTEGRATED PRODUCTIVITY HUB (${UTILITIES_REGISTRY.length} OFFLINE-FIRST TOOLS)
          ========================================================================= */}
       {activeTab === 'productivity-hub' && (
         <div className="space-y-6 animate-in fade-in">
@@ -1927,14 +1991,14 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 <span className="px-2.5 py-0.5 rounded-full bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20 text-[10px] font-mono font-bold uppercase tracking-wider">
                   Operational Core • Layer 1 &amp; 2 Execution
                 </span>
-                <span className="text-xs text-slate-400 font-mono hidden sm:inline-block">18 Offline Tools • 6 Cognitive Tiers</span>
+                <span className="text-xs text-slate-400 font-mono hidden sm:inline-block">{UTILITIES_REGISTRY.length} Offline Tools • 6 Cognitive Tiers</span>
               </div>
               <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
                 <Layers className="text-[#2E7D5B] dark:text-[#72C68B]" size={26} />
                 <span>Integrated Productivity Hub</span>
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                Direct execution surface embedded inside System Architecture. All 18 tools run zero-latency, local-first in your browser IndexedDB with zero cloud telemetry, complete data privacy, and immediate state persistence.
+                Direct execution surface embedded inside System Architecture. All {UTILITIES_REGISTRY.length} tools run zero-latency, local-first in your browser IndexedDB with zero cloud telemetry, complete data privacy, and immediate state persistence.
               </p>
             </div>
 
@@ -1943,12 +2007,12 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 type="button"
                 onClick={() => {
                   setHubTargetUtilId(null);
-                  showToast("Showing all 18 tools catalog");
+                  showToast(`Showing all ${UTILITIES_REGISTRY.length} tools catalog`);
                 }}
                 className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-[#202922] dark:hover:bg-[#29362c] text-slate-700 dark:text-slate-300 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer border border-slate-200 dark:border-white/[0.08]"
               >
                 <Grid size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
-                <span>All 18 Tools</span>
+                <span>All {UTILITIES_REGISTRY.length} Tools</span>
               </button>
 
               {onNavigateSection && (
@@ -3325,17 +3389,17 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
 
               {/* Research Metrics */}
               <div className="flex items-center gap-2 sm:gap-4 shrink-0">
-                <div className="px-3 py-2 rounded-2xl bg-white dark:bg-[#111827] border dark:border-white/[0.08] text-center">
+                <div className="px-3 py-2 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] text-center">
                   <span className="text-[10px] font-mono text-slate-400 uppercase block">Articles</span>
-                  <span className="text-base font-bold text-white font-mono">{RESEARCH_ARTICLES.length}</span>
+                  <span className="text-base font-bold text-slate-900 dark:text-white font-mono">{RESEARCH_ARTICLES.length}</span>
                 </div>
-                <div className="px-3 py-2 rounded-2xl bg-white dark:bg-[#111827] border dark:border-white/[0.08] text-center">
+                <div className="px-3 py-2 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] text-center">
                   <span className="text-[10px] font-mono text-slate-400 uppercase block">Frameworks</span>
                   <span className="text-base font-bold text-[#2E7D5B] dark:text-[#72C68B] font-mono">17</span>
                 </div>
-                <div className="px-3 py-2 rounded-2xl bg-white dark:bg-[#111827] border dark:border-white/[0.08] text-center">
+                <div className="px-3 py-2 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] text-center">
                   <span className="text-[10px] font-mono text-slate-400 uppercase block">Implementation</span>
-                  <span className="text-base font-bold text-emerald-400 font-mono">100% Local</span>
+                  <span className="text-base font-bold text-emerald-600 dark:text-emerald-400 font-mono">100% Local</span>
                 </div>
               </div>
             </div>
@@ -3369,8 +3433,8 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                     onClick={() => setArticleCategory(cat.id)}
                     className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap ${
                       articleCategory === cat.id
-                        ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white'
-                        : 'bg-slate-100 dark:bg-[#090d16] border border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-400 hover:text-white'
+                        ? 'sankalp-btn-primary shadow-xs'
+                        : 'bg-slate-100 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
                     {cat.label}
@@ -3387,8 +3451,8 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 onClick={() => setSelectedLetter('all')}
                 className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold cursor-pointer transition-colors ${
                   selectedLetter === 'all'
-                    ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white'
-                    : 'bg-white dark:bg-[#111827] text-slate-400 border dark:border-white/[0.08] hover:text-white'
+                    ? 'sankalp-btn-primary shadow-xs'
+                    : 'bg-white dark:bg-white/[0.04] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/[0.08] hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 All
@@ -3400,8 +3464,8 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   onClick={() => setSelectedLetter(letter)}
                   className={`w-6 h-6 rounded flex items-center justify-center text-[10px] font-mono font-bold cursor-pointer transition-colors ${
                     selectedLetter === letter
-                      ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white'
-                      : 'bg-white dark:bg-[#111827] text-slate-400 border dark:border-white/[0.08] hover:text-white'
+                      ? 'sankalp-btn-primary shadow-xs'
+                      : 'bg-white dark:bg-white/[0.04] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/[0.08] hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   {letter}
@@ -3429,7 +3493,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                         <span className="w-6 h-6 rounded-lg bg-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/30 flex items-center justify-center text-xs font-mono font-bold">
                           {article.indexLetter}
                         </span>
-                        <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-white dark:bg-[#111827] text-slate-300 border dark:border-white/[0.08]">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-white dark:bg-[#111827] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/[0.08]">
                           {article.publication} • {article.date}
                         </span>
                         <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20">
@@ -3440,7 +3504,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                         {article.title}
                       </h3>
                       <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-medium">
-                        <span>By <strong className="text-slate-300">{article.authors}</strong></span>
+                        <span>By <strong className="text-slate-700 dark:text-slate-200">{article.authors}</strong></span>
                         <span>•</span>
                         <span className="italic">{article.authorRole}</span>
                       </div>
@@ -3491,9 +3555,9 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                       <span className="text-[10px] font-mono font-bold text-cyan-400 uppercase tracking-wider block">
                         Mathematical & Operational Rules:
                       </span>
-                      <div className="space-y-2 font-mono text-xs text-slate-300">
+                      <div className="space-y-2 font-mono text-xs text-slate-800 dark:text-slate-200">
                         {article.keyRulesOrFormulas.map((rule, idx) => (
-                          <div key={idx} className="p-2 rounded-xl bg-white dark:bg-[#111827] border dark:border-white/[0.08] text-[11px] leading-relaxed">
+                          <div key={idx} className="p-2 rounded-xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] text-[11px] leading-relaxed">
                             {rule}
                           </div>
                         ))}
@@ -3511,13 +3575,13 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                         100% OPERATIONAL
                       </span>
                     </div>
-                    <p className="text-xs text-slate-300 leading-relaxed font-medium">
+                    <p className="text-xs text-slate-800 dark:text-slate-200 leading-relaxed font-medium">
                       {article.sankalpFeatureMapping}
                     </p>
                   </div>
 
                   {/* Direct Quote Callout */}
-                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-white/[0.08] text-xs text-slate-400 italic flex items-start gap-2">
+                  <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#111827] border border-slate-200/80 dark:border-white/[0.08] text-xs text-slate-600 dark:text-slate-300 italic flex items-start gap-2">
                     <Quote size={14} className="text-[#2E7D5B] dark:text-[#72C68B] shrink-0 mt-0.5 not-italic" />
                     <span>&ldquo;{article.directQuote}&rdquo;</span>
                   </div>
@@ -3546,7 +3610,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   <div>
                     <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                       <span>{layer.name}</span>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-[#090d16] text-slate-400 border border-slate-200 dark:border-white/[0.08]">
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-[#090d16] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/[0.08]">
                         {layer.level}
                       </span>
                     </h3>
@@ -3822,6 +3886,19 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             }}
           />
         </Suspense>
+      )}
+
+      {/* Floating Scroll to Top Quick-Action */}
+      {showScrollTop && (
+        <button
+          type="button"
+          onClick={scrollToTop}
+          aria-label="Scroll to top of architecture documentation"
+          className="fixed bottom-6 right-6 z-40 p-3 rounded-2xl bg-white dark:bg-[#1E2530] text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10 shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all cursor-pointer flex items-center gap-2 text-xs font-mono font-bold"
+        >
+          <ArrowUp size={16} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+          <span className="hidden sm:inline">Top</span>
+        </button>
       )}
 
     </div>

@@ -340,8 +340,15 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
     <div className="flex flex-col gap-6 w-full pb-16 font-sans">
       {/* Toast Notification */}
       {feedbackMsg && (
-        <div className="fixed top-5 right-5 z-50 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#181F19] text-[#72C68B] border border-[#303B30] shadow-xl text-xs font-semibold animate-in fade-in slide-in-from-top-2">
-          <Check size={14} className="text-[#72C68B]" />
+        <div
+          className="fixed top-5 right-5 z-50 flex items-center gap-2 px-4 py-2.5 rounded-xl border shadow-xl text-xs font-semibold animate-in fade-in slide-in-from-top-2"
+          style={{
+            background: 'var(--bg-surface)',
+            color: 'var(--status-success-ink)',
+            borderColor: 'var(--status-success-border)',
+          }}
+        >
+          <Check size={14} />
           <span>{feedbackMsg}</span>
         </div>
       )}
@@ -349,26 +356,46 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
       {/* Header Banner */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#2E7D5B] dark:text-[#72C68B] bg-[#EAF2E8] dark:bg-[#202A21] px-2.5 py-0.5 rounded-full border border-[#DCE5D8] dark:border-[#303B30] flex items-center gap-1.5">
-              <Trophy size={11} className="text-emerald-500" />
+          <div className="flex items-center gap-2 flex-wrap">
+            <span
+              className="text-label px-2.5 py-0.5 rounded-full border flex items-center gap-1.5"
+              style={{
+                background: 'var(--accent-bg)',
+                color: 'var(--accent-ink)',
+                borderColor: 'var(--accent-border)',
+              }}
+            >
+              <Trophy size={11} />
               Dashboard of Life • Execution Game
             </span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold border border-emerald-500/20">
+            <span
+              className="text-[11.5px] font-mono px-2.5 py-0.5 rounded-full font-semibold border"
+              style={{
+                background: 'var(--bg-surface-elevated)',
+                color: 'var(--text-secondary)',
+                borderColor: 'var(--border-default)',
+              }}
+            >
               Lv. {playerLevel} {playerTitle}
             </span>
           </div>
-          <h1 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight mt-1.5 flex items-center gap-2">
-            <Trophy className="w-6 h-6 text-[#2E7D5B] dark:text-[#72C68B]" />
+          <h1 className="page-title mt-2 flex items-center gap-2">
+            <Trophy className="w-6 h-6" style={{ color: 'var(--accent-ink)' }} />
             Dashboard of Life: Action Scoreboard
           </h1>
-          <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
+          <p className="text-secondary mt-1">
             First Principles of Action: Minimizing latency from intention to execution across 2nd Brain, Fitness &amp; Business.
           </p>
         </div>
 
         {/* Time Window Switcher */}
-        <div className="flex items-center gap-1.5 bg-slate-100 dark:bg-white/[0.04] p-1 rounded-xl border border-slate-200 dark:border-white/[0.08] self-start sm:self-auto">
+        <div
+          className="flex items-center gap-1 p-1 rounded-xl border self-start sm:self-auto"
+          style={{
+            background: 'var(--bg-surface)',
+            borderColor: 'var(--border-default)',
+          }}
+        >
           {(['7d', '30d', 'all'] as const).map(w => (
             <button
               key={w}
@@ -377,11 +404,11 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
                 setTimeWindow(w);
                 setSelectedDayTasks(null);
               }}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                timeWindow === w
-                  ? 'bg-white dark:bg-[#202A21] text-[#2E7D5B] dark:text-[#72C68B] shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-              }`}
+              className="px-3 py-1.5 rounded-lg text-[13px] font-semibold transition-all cursor-pointer"
+              style={{
+                background: timeWindow === w ? 'var(--accent-bg)' : 'transparent',
+                color: timeWindow === w ? 'var(--accent-ink)' : 'var(--text-secondary)',
+              }}
             >
               {w === '7d' ? 'Last 7 Days' : w === '30d' ? 'Last 30 Days' : 'All Time'}
             </button>
@@ -390,9 +417,21 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
       </div>
 
       {/* GAMIFIED LIFE OS LEVEL & XP PROGRESSION HUD */}
-      <div className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-5">
+      <div
+        className="p-4 sm:p-5 rounded-3xl border shadow-[var(--shadow-sm)] flex flex-col md:flex-row md:items-center justify-between gap-5"
+        style={{
+          background: 'var(--bg-surface)',
+          borderColor: 'var(--border-default)',
+        }}
+      >
         <div className="flex items-center gap-4">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#2E7D5B] to-[#10B981] text-white flex flex-col items-center justify-center font-mono font-black shadow-lg shadow-[#2E7D5B]/20 shrink-0">
+          <div
+            className="w-14 h-14 rounded-2xl flex flex-col items-center justify-center font-mono font-bold shadow-md shrink-0"
+            style={{
+              background: 'var(--accent-primary)',
+              color: 'var(--accent-text)',
+            }}
+          >
             <span className="text-[10px] uppercase tracking-wider opacity-80 leading-none">LEVEL</span>
             <span className="text-xl leading-none mt-1">{playerLevel}</span>
           </div>
@@ -410,13 +449,13 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
             </p>
             {/* XP Progress Bar */}
             <div className="mt-2.5 flex items-center gap-3">
-              <div className="w-48 sm:w-64 h-2.5 rounded-full bg-slate-100 dark:bg-white/10 overflow-hidden">
+              <div className="w-48 sm:w-64 h-2.5 rounded-full bg-[var(--bg-surface-elevated)] overflow-hidden">
                 <div 
-                  className="h-full rounded-full bg-gradient-to-r from-[#2E7D5B] to-[#10B981] transition-all duration-500"
+                  className="h-full rounded-full bg-[var(--accent-primary)] transition-all duration-500"
                   style={{ width: `${xpProgressPercent}%` }}
                 />
               </div>
-              <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 font-semibold">
+              <span className="text-[11px] font-mono text-[var(--text-secondary)] font-semibold">
                 {xpCurrentLevel} / {xpRequiredForNext} XP to Level {playerLevel + 1}
               </span>
             </div>
@@ -426,57 +465,57 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
         {/* 3 Life Domains Mini-Scorecard (2nd Brain, Fitness, Business) */}
         <div className="flex items-center gap-3 shrink-0 flex-wrap sm:flex-nowrap">
           {/* Domain 1: 2nd Brain */}
-          <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#131913] border border-[#E1E8DF] dark:border-[#303B30] flex items-center gap-2.5 min-w-[125px]">
+          <div className="p-3 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] flex items-center gap-2.5 min-w-[125px]">
             <div className="w-8 h-8 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
               <Brain size={16} />
             </div>
             <div>
-              <div className="text-[10px] uppercase font-bold text-slate-400 font-mono">2nd Brain</div>
-              <div className="text-sm font-black text-slate-900 dark:text-white font-mono">{secondBrainNotes.length} Notes</div>
+              <div className="text-[10px] uppercase font-bold text-[var(--text-tertiary)] font-mono">2nd Brain</div>
+              <div className="text-sm font-black text-[var(--text-primary)] font-mono">{secondBrainNotes.length} Notes</div>
             </div>
           </div>
 
           {/* Domain 2: Fitness */}
-          <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#131913] border border-[#E1E8DF] dark:border-[#303B30] flex items-center gap-2.5 min-w-[125px]">
-            <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+          <div className="p-3 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] flex items-center gap-2.5 min-w-[125px]">
+            <div className="w-8 h-8 rounded-xl status-badge-success flex items-center justify-center shrink-0">
               <Dumbbell size={16} />
             </div>
             <div>
-              <div className="text-[10px] uppercase font-bold text-slate-400 font-mono">Fitness</div>
-              <div className="text-sm font-black text-slate-900 dark:text-white font-mono">{fitnessHabits.length} Habits</div>
+              <div className="text-[10px] uppercase font-bold text-[var(--text-tertiary)] font-mono">Fitness</div>
+              <div className="text-sm font-black text-[var(--text-primary)] font-mono">{fitnessHabits.length} Habits</div>
             </div>
           </div>
 
           {/* Domain 3: Business */}
-          <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#131913] border border-[#E1E8DF] dark:border-[#303B30] flex items-center gap-2.5 min-w-[125px]">
-            <div className="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+          <div className="p-3 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] flex items-center gap-2.5 min-w-[125px]">
+            <div className="w-8 h-8 rounded-xl status-badge-warning flex items-center justify-center shrink-0">
               <Briefcase size={16} />
             </div>
             <div>
-              <div className="text-[10px] uppercase font-bold text-slate-400 font-mono">Business</div>
-              <div className="text-sm font-black text-slate-900 dark:text-white font-mono">{businessItems.length} Moves</div>
+              <div className="text-[10px] uppercase font-bold text-[var(--text-tertiary)] font-mono">Business</div>
+              <div className="text-sm font-black text-[var(--text-primary)] font-mono">{businessItems.length} Moves</div>
             </div>
           </div>
         </div>
       </div>
 
       {/* Action Acceleration Engine — Rapid Decision & Immediate Execution */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-transparent border border-emerald-500/30 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+      <div className="p-4 sm:p-5 rounded-2xl sankalp-focus-banner flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-[var(--shadow-sm)]">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <Zap size={14} className="text-emerald-500 fill-emerald-500" />
-            <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-mono">
+            <Zap size={14} className="ui-icon-accent fill-current" />
+            <span className="text-[11px] font-bold uppercase tracking-wider ui-icon-accent font-mono">
               Action Acceleration Engine
             </span>
           </div>
-          <h3 className="text-base font-bold text-slate-900 dark:text-white">
+          <h3 className="text-base font-bold text-[var(--text-primary)]">
             {pendingTasks.length > 0 ? (
-              <>Highest Leverage Move: <span className="text-emerald-600 dark:text-emerald-400">"{pendingTasks[0].title}"</span></>
+              <>Highest Leverage Move: <span className="ui-icon-accent">"{pendingTasks[0].title}"</span></>
             ) : (
               'All Active Priorities Cleared! Queue is 100% Executed.'
             )}
           </h3>
-          <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+          <p className="text-xs text-[var(--text-secondary)] leading-relaxed max-w-2xl">
             Analytics purpose: eliminate contemplation delay. Jump straight into focused execution or rebalance neglected life domains with 1 click.
           </p>
         </div>
@@ -487,7 +526,7 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
               <button
                 type="button"
                 onClick={() => onNavigate?.('focus')}
-                className="px-3.5 py-2 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] text-white font-bold text-xs flex items-center gap-1.5 shadow-md shadow-[#2E7D5B]/25 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                className="px-3.5 py-2 rounded-xl sankalp-btn-primary font-bold text-xs flex items-center gap-1.5 shadow-md hover:scale-105 active:scale-95 transition-all cursor-pointer"
                 title="Launch a 25-minute Pomodoro focus sprint"
               >
                 <Zap size={13} className="fill-current" />
@@ -496,7 +535,7 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
               <button
                 type="button"
                 onClick={() => onNavigate?.('tasks')}
-                className="px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer"
+                className="px-3 py-2 rounded-xl status-badge-warning font-bold text-xs flex items-center gap-1.5 transition-all cursor-pointer"
                 title="Open Eisenhower Matrix Cockpit"
               >
                 <Clock size={13} />
@@ -509,7 +548,7 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
             <button
               type="button"
               onClick={() => onNavigate?.('tasks')}
-              className="px-3.5 py-2 rounded-xl border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer"
+              className="px-3.5 py-2 rounded-xl status-badge-warning font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer"
               title={`Rebalance ${neglectedPillar.pillar.name} Pillar`}
             >
               <Target size={13} />
@@ -522,21 +561,21 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
       {/* Top Metric Cards Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Velocity */}
-        <div className="p-4 rounded-2xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-xs flex flex-col justify-between">
+        <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-sm)] flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono font-bold text-slate-500 dark:text-slate-400 uppercase">
+            <span className="text-[11px] font-mono font-bold text-[var(--text-tertiary)] uppercase">
               {timeWindow === '7d' ? '7D Velocity' : timeWindow === '30d' ? '30D Velocity' : 'All Velocity'}
             </span>
-            <div className="w-7 h-7 rounded-lg bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] flex items-center justify-center">
+            <div className="w-7 h-7 rounded-lg ui-badge-accent flex items-center justify-center">
               <TrendingUp size={15} />
             </div>
           </div>
           <div className="mt-3">
-            <div className="text-3xl font-black text-slate-900 dark:text-white font-mono">
+            <div className="text-3xl font-black text-[var(--text-primary)] font-mono">
               {windowCompletedTasks.length}
             </div>
-            <div className="flex items-center gap-1 text-[11px] mt-1 text-slate-500 dark:text-slate-400">
-              <span className={`font-semibold ${velocityDiff >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-500'}`}>
+            <div className="flex items-center gap-1 text-[11px] mt-1 text-[var(--text-secondary)]">
+              <span className={`font-semibold ${velocityDiff >= 0 ? 'text-[var(--status-success-ink)]' : 'text-[var(--status-danger-ink)]'}`}>
                 {velocityDiff >= 0 ? `+${velocityDiff}` : velocityDiff}
               </span>
               <span>vs prior window</span>
@@ -545,67 +584,67 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
         </div>
 
         {/* Card 2: Focus Capacity & Logged Flow */}
-        <div className="p-4 rounded-2xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-xs flex flex-col justify-between">
+        <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-sm)] flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono font-bold text-slate-500 dark:text-slate-400 uppercase">
+            <span className="text-[11px] font-mono font-bold text-[var(--text-tertiary)] uppercase">
               Focus Capacity
             </span>
-            <div className="w-7 h-7 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+            <div className="w-7 h-7 rounded-lg status-badge-info flex items-center justify-center">
               <Clock size={15} />
             </div>
           </div>
           <div className="mt-3">
             <div className="flex items-baseline gap-2">
-              <div className="text-3xl font-black text-slate-900 dark:text-white font-mono">
+              <div className="text-3xl font-black text-[var(--text-primary)] font-mono">
                 {focusHours}h
               </div>
               {actualLoggedMinutes > 0 && (
-                <span className="text-xs font-mono font-semibold text-emerald-600 dark:text-emerald-400">
+                <span className="text-xs font-mono font-semibold text-[var(--status-success-ink)]">
                   {Math.round(actualLoggedMinutes / 60)}h logged
                 </span>
               )}
             </div>
-            <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+            <div className="text-[11px] text-[var(--text-secondary)] mt-1">
               {pendingTasks.length} pending tasks • ~{totalEstimatedMinutes} mins
             </div>
           </div>
         </div>
 
         {/* Card 3: 5-Pillar Balance */}
-        <div className="p-4 rounded-2xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-xs flex flex-col justify-between">
+        <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-sm)] flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono font-bold text-slate-500 dark:text-slate-400 uppercase">
+            <span className="text-[11px] font-mono font-bold text-[var(--text-tertiary)] uppercase">
               Pillar Balance Index
             </span>
-            <div className="w-7 h-7 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <div className="w-7 h-7 rounded-lg status-badge-success flex items-center justify-center">
               <ShieldCheck size={15} />
             </div>
           </div>
           <div className="mt-3">
-            <div className="text-3xl font-black text-slate-900 dark:text-white font-mono">
+            <div className="text-3xl font-black text-[var(--text-primary)] font-mono">
               {balanceScore}%
             </div>
-            <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+            <div className="text-[11px] text-[var(--text-secondary)] mt-1">
               Harmonized across 5 Life Pillars
             </div>
           </div>
         </div>
 
         {/* Card 4: Habit Consistency */}
-        <div className="p-4 rounded-2xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-xs flex flex-col justify-between">
+        <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-sm)] flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-mono font-bold text-slate-500 dark:text-slate-400 uppercase">
+            <span className="text-[11px] font-mono font-bold text-[var(--text-tertiary)] uppercase">
               Habit Peak Streak
             </span>
-            <div className="w-7 h-7 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+            <div className="w-7 h-7 rounded-lg status-badge-warning flex items-center justify-center">
               <Flame size={15} />
             </div>
           </div>
           <div className="mt-3">
-            <div className="text-3xl font-black text-slate-900 dark:text-white font-mono">
+            <div className="text-3xl font-black text-[var(--text-primary)] font-mono">
               {maxHabitStreak}d
             </div>
-            <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+            <div className="text-[11px] text-[var(--text-secondary)] mt-1">
               {activeHabitsCount} atomic daily routines tracked
             </div>
           </div>
@@ -615,19 +654,19 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
       {/* Middle Grid: Dynamic Cadence Chart & Attention Bottlenecks */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left 2 Cols: Execution Cadence Chart */}
-        <div className="lg:col-span-2 p-5 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-xs flex flex-col justify-between">
+        <div className="lg:col-span-2 p-5 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-sm)] flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <TrendingUp size={16} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+                <h3 className="text-sm font-bold text-[var(--text-primary)] flex items-center gap-2">
+                  <TrendingUp size={16} className="ui-icon-accent" />
                   {timeWindow === '7d' ? '7-Day' : timeWindow === '30d' ? '30-Day' : 'All-Time'} Output & Execution Cadence
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                   Tasks crossed off per interval (click any bar to inspect completed tasks)
                 </p>
               </div>
-              <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20">
+              <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-lg ui-badge-accent">
                 {cadenceData.reduce((acc, d) => acc + d.count, 0)} Total
               </span>
             </div>
@@ -656,8 +695,8 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
                     {/* Tooltip / Counter */}
                     <span className={`text-[11px] font-mono font-bold transition-all ${
                       isSelected 
-                        ? 'text-[#2E7D5B] dark:text-[#72C68B] scale-110' 
-                        : 'text-slate-600 dark:text-slate-300'
+                        ? 'ui-icon-accent scale-110' 
+                        : 'text-[var(--text-secondary)]'
                     }`}>
                       {d.count}
                     </span>
@@ -665,17 +704,15 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
                     {/* Bar Pillar */}
                     <div className={`w-full max-w-[42px] rounded-xl flex items-end overflow-hidden h-32 p-1 transition-all ${
                       isSelected 
-                        ? 'bg-[#2E7D5B]/20 dark:bg-[#202A21] ring-2 ring-[#2E7D5B]' 
-                        : 'bg-slate-100 dark:bg-white/[0.04]'
+                        ? 'bg-[var(--accent-bg)] ring-2 ring-[var(--accent-primary)]' 
+                        : 'bg-[var(--bg-surface-elevated)]'
                     }`}>
                       <div 
                         style={{ height: `${heightPct}%` }}
                         className={`w-full rounded-lg transition-all duration-500 ${
-                          isSelected
-                            ? 'bg-gradient-to-t from-[#2E7D5B] to-[#72C68B]'
-                            : isToday 
-                              ? 'bg-gradient-to-t from-[#2E7D5B] to-[#72C68B]' 
-                              : 'bg-gradient-to-t from-slate-300 dark:from-white/10 to-slate-400 dark:to-white/20 group-hover:from-[#2E7D5B]/70 group-hover:to-[#72C68B]/70'
+                          isSelected || isToday
+                            ? 'bg-[var(--accent-primary)]'
+                            : 'bg-[var(--text-muted)]/40 group-hover:bg-[var(--accent-primary)]/70'
                         }`}
                       />
                     </div>
@@ -683,8 +720,8 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
                     {/* Day Label */}
                     <span className={`text-[11px] font-mono ${
                       isSelected || isToday 
-                        ? 'font-bold text-[#2E7D5B] dark:text-[#72C68B]' 
-                        : 'text-slate-500 dark:text-slate-400'
+                        ? 'font-bold ui-icon-accent' 
+                        : 'text-[var(--text-tertiary)]'
                     }`}>
                       {d.label}
                     </span>
@@ -695,36 +732,38 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
 
             {/* Clicked Day Tasks Inspection Drawer */}
             {selectedDayTasks && (
-              <div className="mt-4 p-4 rounded-2xl bg-slate-50 dark:bg-[#121613] border border-slate-200 dark:border-[#303B30] animate-in fade-in">
-                <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-200 dark:border-[#303B30]">
+              <div className="mt-4 p-4 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] animate-in fade-in">
+                <div className="flex items-center justify-between pb-2 mb-2 border-b border-[var(--border-default)]">
                   <div className="flex items-center gap-2">
-                    <Calendar size={14} className="text-[#2E7D5B] dark:text-[#72C68B]" />
-                    <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
+                    <Calendar size={14} className="ui-icon-accent" />
+                    <span className="text-xs font-bold text-[var(--text-primary)]">
                       Accomplished on {selectedDayTasks.label} ({selectedDayTasks.tasks.length} tasks)
                     </span>
                   </div>
                   <button 
+                    type="button"
                     onClick={() => setSelectedDayTasks(null)}
-                    className="p-1 rounded-md text-slate-400 hover:text-slate-600 dark:hover:text-white"
+                    aria-label="Close day detail"
+                    className="p-1 rounded-md text-[var(--text-tertiary)] hover:text-[var(--text-primary)] cursor-pointer"
                   >
                     <X size={13} />
                   </button>
                 </div>
 
                 {selectedDayTasks.tasks.length === 0 ? (
-                  <div className="text-xs text-slate-500 dark:text-slate-400 italic py-2">
+                  <div className="text-xs text-[var(--text-secondary)] italic py-2">
                     No completed tasks recorded for this interval. Rest days are essential for cognitive recharge!
                   </div>
                 ) : (
                   <div className="max-h-44 overflow-y-auto space-y-1.5 pr-1">
                     {selectedDayTasks.tasks.map(t => (
-                      <div key={t.id} className="flex items-center justify-between p-2 rounded-lg bg-white dark:bg-[#181F19] border border-slate-200 dark:border-white/[0.05] text-xs">
+                      <div key={t.id} className="flex items-center justify-between p-2 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs">
                         <div className="flex items-center gap-2 truncate pr-2">
-                          <CheckCircle2 size={13} className="text-[#2E7D5B] dark:text-[#72C68B] shrink-0" />
-                          <span className="truncate text-slate-800 dark:text-slate-200">{t.title}</span>
+                          <CheckCircle2 size={13} className="text-[var(--status-success)] shrink-0" />
+                          <span className="truncate text-[var(--text-primary)]">{t.title}</span>
                         </div>
                         {t.pillar && (
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded uppercase font-semibold shrink-0 bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-300">
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded uppercase font-semibold shrink-0 bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)]">
                             {t.pillar}
                           </span>
                         )}
@@ -737,8 +776,8 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
           </div>
 
           {/* Circadian Rhythm & Footnote */}
-          <div className="pt-4 mt-4 border-t border-slate-100 dark:border-white/[0.06] space-y-2">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-500 dark:text-slate-400 gap-2">
+          <div className="pt-4 mt-4 border-t border-[var(--border-subtle)] space-y-2">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs text-[var(--text-secondary)] gap-2">
               <span className="font-mono text-[11px]">Circadian Energy Breakdown:</span>
               <div className="flex items-center gap-3 font-mono text-[11px]">
                 <span className="flex items-center gap-1 text-amber-500 font-semibold">
@@ -756,7 +795,7 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
         </div>
 
         {/* Right 1 Col: Attention & Triage Radar */}
-        <div className="p-5 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-xs flex flex-col justify-between">
+        <div className="p-5 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-sm)] flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -856,16 +895,18 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
 
             {/* In-Line Triage Mini Drawer */}
             {activeBottleneckModal && (
-              <div className="mt-4 p-3.5 rounded-2xl bg-slate-50 dark:bg-[#121613] border border-slate-200 dark:border-[#303B30] animate-in fade-in">
-                <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-200 dark:border-[#303B30]">
-                  <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
+              <div className="mt-4 p-3.5 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] animate-in fade-in">
+                <div className="flex items-center justify-between pb-2 mb-2 border-b border-[var(--border-default)]">
+                  <span className="text-xs font-bold text-[var(--text-primary)]">
                     {activeBottleneckModal === 'overdue' && `Overdue Triage (${overdueTasks.length})`}
                     {activeBottleneckModal === 'stalled' && `Stalled Tasks (${stalledTasks.length})`}
                     {activeBottleneckModal === 'q1' && `Q1 Load Shedding (${q1Tasks.length})`}
                   </span>
                   <button 
+                    type="button"
                     onClick={() => setActiveBottleneckModal(null)}
-                    className="p-1 rounded text-slate-400 hover:text-slate-600 dark:hover:text-white"
+                    aria-label="Close triage drawer"
+                    className="p-1 rounded text-[var(--text-tertiary)] hover:text-[var(--text-primary)] cursor-pointer"
                   >
                     <X size={12} />
                   </button>
@@ -873,15 +914,15 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
 
                 <div className="max-h-48 overflow-y-auto space-y-2 pr-1">
                   {(activeBottleneckModal === 'overdue' ? overdueTasks : activeBottleneckModal === 'stalled' ? stalledTasks : q1Tasks).slice(0, 5).map(task => (
-                    <div key={task.id} className="p-2.5 rounded-xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-white/[0.05] space-y-2">
-                      <div className="text-xs font-semibold text-slate-800 dark:text-slate-200 truncate">
+                    <div key={task.id} className="p-2.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-2">
+                      <div className="text-xs font-semibold text-[var(--text-primary)] truncate">
                         {task.title}
                       </div>
                       <div className="flex items-center gap-1.5 pt-1">
                         <button
                           type="button"
                           onClick={() => handleCompleteTask(task)}
-                          className="px-2 py-1 rounded bg-[#2E7D5B]/10 hover:bg-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] text-[10px] font-bold flex items-center gap-1 cursor-pointer"
+                          className="px-2 py-1 rounded status-badge-success text-[10px] font-bold flex items-center gap-1 cursor-pointer"
                         >
                           <Check size={11} />
                           Done
@@ -890,7 +931,7 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
                           <button
                             type="button"
                             onClick={() => handleMoveToQ2(task)}
-                            className="px-2 py-1 rounded bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-[10px] font-bold flex items-center gap-1 cursor-pointer"
+                            className="px-2 py-1 rounded status-badge-info text-[10px] font-bold flex items-center gap-1 cursor-pointer"
                           >
                             <ArrowRight size={11} />
                             Move Q2
@@ -899,7 +940,7 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
                           <button
                             type="button"
                             onClick={() => handleBumpToToday(task)}
-                            className="px-2 py-1 rounded bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 text-[10px] font-bold flex items-center gap-1 cursor-pointer"
+                            className="px-2 py-1 rounded status-badge-warning text-[10px] font-bold flex items-center gap-1 cursor-pointer"
                           >
                             <Zap size={11} />
                             Today
@@ -908,7 +949,7 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
                         <button
                           type="button"
                           onClick={() => handleArchiveTask(task)}
-                          className="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.06] text-slate-600 dark:text-slate-400 text-[10px] font-bold flex items-center gap-1 cursor-pointer ml-auto"
+                          className="px-2 py-1 rounded bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] text-[10px] font-bold flex items-center gap-1 cursor-pointer ml-auto"
                         >
                           <Archive size={11} />
                           Archive
@@ -917,7 +958,7 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
                     </div>
                   ))}
                   {(activeBottleneckModal === 'overdue' ? overdueTasks : activeBottleneckModal === 'stalled' ? stalledTasks : q1Tasks).length === 0 && (
-                    <div className="text-xs text-slate-400 py-2 italic text-center">
+                    <div className="text-xs text-[var(--text-tertiary)] py-2 italic text-center">
                       Zero bottlenecks in this queue! Excellent focus discipline.
                     </div>
                   )}
@@ -926,12 +967,12 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
             )}
           </div>
 
-          <div className="pt-4 mt-2 border-t border-slate-100 dark:border-white/[0.06]">
+          <div className="pt-4 mt-2 border-t border-[var(--border-subtle)]">
             {onNavigate && (
               <button
                 type="button"
                 onClick={() => onNavigate('review')}
-                className="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] text-xs font-bold text-slate-800 dark:text-slate-200 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                className="w-full py-2 px-3 rounded-xl bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-xs font-bold text-[var(--text-primary)] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <span>Launch Weekly Review Triage</span>
                 <ArrowUpRight size={13} />
@@ -944,28 +985,28 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
       {/* Bottom Grid: 5 Life Pillars Balance Radar & Eisenhower Matrix Breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* 5 Life Pillars Allocation & Completion Progress */}
-        <div className="p-5 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-xs flex flex-col justify-between">
+        <div className="p-5 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-sm)] flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Target size={16} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+              <h3 className="text-sm font-bold text-[var(--text-primary)] flex items-center gap-2">
+                <Target size={16} className="ui-icon-accent" />
                 5 Life Pillars Balance Radar
               </h3>
-              <span className="text-xs font-mono font-bold text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-mono font-bold text-[var(--text-secondary)]">
                 {allTasks.length} total tasks
               </span>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-xs text-[var(--text-secondary)] mt-0.5">
               Dual telemetry: Completion rate within pillar vs Life allocation share
             </p>
 
             {/* Holistic Multi-Segment Life Allocation Bar */}
-            <div className="mt-4 p-2.5 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-100 dark:border-white/[0.06]">
-              <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400 mb-1.5">
+            <div className="mt-4 p-2.5 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)]">
+              <div className="flex items-center justify-between text-[11px] font-mono text-[var(--text-secondary)] mb-1.5">
                 <span>Holistic Life Allocation:</span>
                 <span>100% Backlog</span>
               </div>
-              <div className="h-2.5 w-full bg-slate-200 dark:bg-white/[0.06] rounded-full overflow-hidden flex gap-0.5">
+              <div className="h-2.5 w-full bg-[var(--bg-surface)] rounded-full overflow-hidden flex gap-0.5">
                 {pillarStats.map(ps => (
                   <div
                     key={ps.pillar.id}
@@ -985,22 +1026,22 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
               {pillarStats.map(ps => (
                 <div key={ps.pillar.id} className="space-y-1.5">
                   <div className="flex items-center justify-between text-xs">
-                    <div className="flex items-center gap-2 font-bold text-slate-800 dark:text-slate-200">
+                    <div className="flex items-center gap-2 font-bold text-[var(--text-primary)]">
                       <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: ps.pillar.color }} />
                       <span>{ps.pillar.name}</span>
-                      <span className="text-[10px] font-normal text-slate-400">({ps.pillar.subtitle})</span>
+                      <span className="text-[10px] font-normal text-[var(--text-tertiary)]">({ps.pillar.subtitle})</span>
                     </div>
                     <div className="flex items-center gap-2 font-mono text-[11px]">
-                      <span className="text-slate-500 dark:text-slate-400">{ps.done}/{ps.total} done</span>
-                      <span className="font-bold text-[#2E7D5B] dark:text-[#72C68B]">{ps.completionRate}% complete</span>
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/[0.05] text-slate-500 dark:text-slate-400">
+                      <span className="text-[var(--text-secondary)]">{ps.done}/{ps.total} done</span>
+                      <span className="font-bold ui-icon-accent">{ps.completionRate}% complete</span>
+                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)]">
                         {ps.percent}% share
                       </span>
                     </div>
                   </div>
 
                   {/* Progress Track: Represents actual completion percentage within that pillar */}
-                  <div className="h-2 w-full bg-slate-100 dark:bg-white/[0.04] rounded-full overflow-hidden flex">
+                  <div className="h-2 w-full bg-[var(--bg-surface-elevated)] rounded-full overflow-hidden flex">
                     <div 
                       style={{ 
                         width: `${ps.completionRate}%`,
@@ -1015,10 +1056,10 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
 
             {/* Proactive Neglected Pillar Warning */}
             {neglectedPillar && (
-              <div className="mt-4 p-3 rounded-2xl bg-amber-500/[0.06] border border-amber-500/20 flex items-start gap-2.5 text-xs">
-                <Info size={15} className="text-amber-500 shrink-0 mt-0.5" />
-                <div className="text-slate-700 dark:text-slate-300">
-                  <span className="font-bold text-amber-600 dark:text-amber-400">Pillar Alert:</span> {neglectedPillar.pillar.name} represents only {neglectedPillar.percent}% of your focus. Scheduling 1 high-leverage proactive task prevents life asymmetry.
+              <div className="mt-4 p-3 rounded-2xl status-badge-warning flex items-start gap-2.5 text-xs">
+                <Info size={15} className="shrink-0 mt-0.5" />
+                <div>
+                  <span className="font-bold">Pillar Alert:</span> {neglectedPillar.pillar.name} represents only {neglectedPillar.percent}% of your focus. Scheduling 1 high-leverage proactive task prevents life asymmetry.
                 </div>
               </div>
             )}
@@ -1026,18 +1067,18 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
         </div>
 
         {/* Eisenhower Matrix Distribution & Quadrant Drill-Down */}
-        <div className="p-5 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-xs flex flex-col justify-between">
+        <div className="p-5 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-sm)] flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <Layers size={16} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+              <h3 className="text-sm font-bold text-[var(--text-primary)] flex items-center gap-2">
+                <Layers size={16} className="ui-icon-accent" />
                 Eisenhower Decision Quadrants
               </h3>
-              <span className="text-xs font-mono font-bold text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-mono font-bold text-[var(--text-tertiary)]">
                 Executive Prioritization
               </span>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-xs text-[var(--text-secondary)] mt-0.5">
               Click any quadrant to inspect and balance focus allocation
             </p>
 
@@ -1049,13 +1090,9 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
                     key={qs.quadrant.id}
                     type="button"
                     onClick={() => setSelectedQuadrant(isSelected ? null : qs.quadrant.id as QuadrantId)}
-                    className={`p-3.5 rounded-2xl border flex flex-col justify-between text-left transition-all cursor-pointer ${
-                      isSelected ? 'ring-2 ring-[#2E7D5B] shadow-md scale-[1.02]' : 'hover:scale-[1.01]'
+                    className={`p-3.5 rounded-2xl border flex flex-col justify-between text-left transition-all cursor-pointer bg-[var(--bg-surface-elevated)] border-[var(--border-default)] ${
+                      isSelected ? 'ring-2 ring-[var(--accent-primary)] shadow-md scale-[1.02]' : 'hover:border-[var(--border-strong)] hover:scale-[1.01]'
                     }`}
-                    style={{
-                      backgroundColor: qs.quadrant.bg,
-                      borderColor: qs.quadrant.border
-                    }}
                   >
                     <div>
                       <div className="flex items-center justify-between">
@@ -1066,12 +1103,12 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
                           {qs.ratio}%
                         </span>
                       </div>
-                      <div className="text-[11px] font-medium text-slate-600 dark:text-slate-300 mt-1">
+                      <div className="text-[11px] font-medium text-[var(--text-secondary)] mt-1">
                         {qs.quadrant.label}
                       </div>
                     </div>
 
-                    <div className="mt-3 pt-2 border-t border-black/5 dark:border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                    <div className="mt-3 pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between text-[11px] font-mono text-[var(--text-tertiary)]">
                       <span>{qs.active} active</span>
                       <span>{qs.done} done</span>
                     </div>
@@ -1082,14 +1119,16 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
 
             {/* Selected Quadrant Task Inspection Drawer */}
             {selectedQuadrant && (
-              <div className="mt-4 p-3.5 rounded-2xl bg-slate-50 dark:bg-[#121613] border border-slate-200 dark:border-[#303B30] animate-in fade-in">
-                <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-200 dark:border-[#303B30]">
-                  <span className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase font-mono">
+              <div className="mt-4 p-3.5 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] animate-in fade-in">
+                <div className="flex items-center justify-between pb-2 mb-2 border-b border-[var(--border-default)]">
+                  <span className="text-xs font-bold text-[var(--text-primary)] uppercase font-mono">
                     {selectedQuadrant.toUpperCase()} Active Queue ({allTasks.filter(t => t.quadrant === selectedQuadrant && t.status !== 'done').length} tasks)
                   </span>
                   <button 
+                    type="button"
                     onClick={() => setSelectedQuadrant(null)}
-                    className="p-1 rounded text-slate-400 hover:text-slate-600 dark:hover:text-white"
+                    aria-label="Close quadrant drawer"
+                    className="p-1 rounded text-[var(--text-tertiary)] hover:text-[var(--text-primary)] cursor-pointer"
                   >
                     <X size={12} />
                   </button>
@@ -1097,13 +1136,13 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
 
                 <div className="max-h-40 overflow-y-auto space-y-1.5 pr-1">
                   {allTasks.filter(t => t.quadrant === selectedQuadrant && t.status !== 'done').slice(0, 6).map(t => (
-                    <div key={t.id} className="flex items-center justify-between p-2 rounded-lg bg-white dark:bg-[#181F19] border border-slate-200 dark:border-white/[0.05] text-xs">
-                      <span className="truncate text-slate-800 dark:text-slate-200 pr-2">{t.title}</span>
+                    <div key={t.id} className="flex items-center justify-between p-2 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs">
+                      <span className="truncate text-[var(--text-primary)] pr-2">{t.title}</span>
                       <div className="flex items-center gap-1">
                         <button
                           type="button"
                           onClick={() => handleCompleteTask(t)}
-                          className="px-2 py-0.5 rounded bg-[#2E7D5B]/10 hover:bg-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] text-[10px] font-bold cursor-pointer"
+                          className="px-2 py-0.5 rounded sankalp-btn-soft text-[10px] font-bold cursor-pointer"
                         >
                           Done
                         </button>
@@ -1111,7 +1150,7 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
                     </div>
                   ))}
                   {allTasks.filter(t => t.quadrant === selectedQuadrant && t.status !== 'done').length === 0 && (
-                    <div className="text-xs text-slate-400 py-2 italic text-center">
+                    <div className="text-xs text-[var(--text-tertiary)] py-2 italic text-center">
                       No active tasks in this quadrant.
                     </div>
                   )}
@@ -1120,7 +1159,7 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
             )}
           </div>
 
-          <div className="pt-4 mt-2 border-t border-slate-100 dark:border-white/[0.06] text-xs text-slate-500 dark:text-slate-400 flex items-center justify-between font-mono">
+          <div className="pt-4 mt-2 border-t border-[var(--border-subtle)] text-xs text-[var(--text-tertiary)] flex items-center justify-between font-mono">
             <span>High performers spend &gt; 60% of focus in Q2 (Decide).</span>
           </div>
         </div>

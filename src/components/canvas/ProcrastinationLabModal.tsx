@@ -115,7 +115,7 @@ export const PROCRASTINATION_MINDMAP_DATA: MindMapNodeData = {
         {
           id: 'type-overwhelmed',
           text: 'Overwhelmed (Cognitive Saturation)',
-          notes: 'Core belief: "There is too much to track; I don\'t know where to begin." Antidote: Single-atomic-action reduction (1 physical step).'
+          notes: 'Core belief: "There is too much to track; I do not know where to begin." Antidote: Single-atomic-action reduction (1 physical step).'
         }
       ]
     },

@@ -3,9 +3,12 @@ import { useStore } from '../store';
 import { db } from '../db';
 import { supabase, hasSupabase } from '../utils/supabaseClient';
 import { syncState, subscribeSync, triggerSync, type SyncStatus, resolveConflict } from '../utils/syncEngine';
-import { Settings, Cloud, Database, History, AlertTriangle, Download, Upload, RotateCw, Wifi, WifiOff, Sparkles, ShieldCheck, Lock, CheckCircle2, ExternalLink, User as UserIcon, Check, Palette } from 'lucide-react';
+import { Settings, Cloud, Database, History, AlertTriangle, Download, Upload, RotateCw, Wifi, WifiOff, Sparkles, ShieldCheck, Lock, CheckCircle2, ExternalLink, Check, Palette } from 'lucide-react';
 import { SocialGridWidget } from './common/SocialGridWidget';
+import { ProfileForm } from './ProfileForm';
+import { SettingsPanel } from './SettingsPanel';
 import { THEME_MODES, type ThemeMode } from '../types/theme';
+import { applyThemeToDocument, getStoredTheme, persistTheme } from '../theme/themePersistence';
 
 interface SettingsViewProps {
   themeMode?: ThemeMode;
@@ -17,19 +20,10 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
   const importData = useStore(s => s.importData);
   const undoImport = useStore(s => s.undoImport);
   const seedDefaultData = useStore(s => s.seedDefaultData);
-  const resetToCleanState = useStore(s => s.resetToCleanState);
   const user = useStore(s => s.user);
   const setUser = useStore(s => s.setUser);
-  const items = useStore(s => s.items);
 
-  const [activeTheme, setActiveTheme] = useState<ThemeMode>(() => {
-    if (themeMode) return themeMode;
-    if (typeof window !== 'undefined') {
-      const stored = sessionStorage.getItem('lifeos_user_theme') || localStorage.getItem('lifeos_theme_mode');
-      if (stored === 'light' || stored === 'full-dark' || stored === 'green-dark') return stored as ThemeMode;
-    }
-    return 'green-dark';
-  });
+  const [activeTheme, setActiveTheme] = useState<ThemeMode>(() => themeMode ?? getStoredTheme());
 
   useEffect(() => {
     if (themeMode) setActiveTheme(themeMode);
@@ -40,37 +34,9 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
     if (onSetThemeMode) {
       onSetThemeMode(mode);
     } else {
-      document.documentElement.setAttribute('data-theme', mode);
-      if (mode === 'green-dark') {
-        document.documentElement.classList.add('dark', 'theme-green-dark');
-        document.documentElement.classList.remove('light', 'theme-full-dark');
-      } else if (mode === 'full-dark') {
-        document.documentElement.classList.add('dark', 'theme-full-dark');
-        document.documentElement.classList.remove('light', 'theme-green-dark');
-      } else {
-        document.documentElement.classList.remove('dark', 'theme-green-dark', 'theme-full-dark');
-        document.documentElement.classList.add('light');
-      }
-      try {
-        localStorage.setItem('lifeos_theme_mode', mode);
-        sessionStorage.setItem('lifeos_user_theme', mode);
-      } catch {}
+      applyThemeToDocument(mode);
+      persistTheme(mode);
     }
-  };
-
-  const [userName, setUserName] = useState(user?.name || 'Prasad Sangale');
-  const [userRole, setUserRole] = useState(user?.role || 'Engineering Founder • Sovereign Life OS');
-  const [isSaved, setIsSaved] = useState(false);
-
-  const handleSaveProfile = async (e: React.FormEvent) => {
-    e.preventDefault();
-    await setUser({
-      name: userName.trim() || 'Prasad Sangale',
-      email: user?.email || 'prasad@sankalp.internal',
-      role: userRole.trim() || 'Engineering Founder • Sovereign Life OS'
-    });
-    setIsSaved(true);
-    setTimeout(() => setIsSaved(false), 2500);
   };
 
   const [snapshots, setSnapshots] = useState<any[]>([]);
@@ -254,114 +220,24 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
         </div>
       </div>
 
-      {/* Executive User Profile & Identity (Linear / Raycast Standard) */}
-      <div className="glass-panel" style={{ padding: "20px 24px", display: "flex", flexDirection: "column", gap: 16 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <UserIcon size={16} color="#10b981" />
-            <span className="card-title" style={{ fontSize: 15 }}>Executive Profile & Identity</span>
-          </div>
+      {/* Progressive Disclosure User Profile (Sweller 1988 Working Memory Standard) */}
+      <ProfileForm
+        initialData={{
+          name: user?.name,
+          email: user?.email,
+          role: user?.role,
+        }}
+        onSaveSection={async (_section, updates) => {
+          await setUser({
+            name: updates.name ?? user?.name ?? 'Prasad Sangale',
+            email: updates.email ?? user?.email ?? 'prasad@sankalp.internal',
+            role: updates.role ?? user?.role ?? 'Engineering Founder • Sovereign Life OS'
+          });
+        }}
+      />
 
-          <span 
-            className="ui-pill" 
-            style={{ 
-              color: '#10b981',
-              borderColor: 'rgba(16,185,129,0.3)',
-              background: 'rgba(16,185,129,0.08)',
-              fontWeight: 600,
-              fontSize: 11
-            }}
-          >
-            SOVEREIGN PRO
-          </span>
-        </div>
-
-        <form onSubmit={handleSaveProfile} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
-            <div 
-              style={{
-                width: 56,
-                height: 56,
-                borderRadius: 16,
-                background: "linear-gradient(135deg, #10B981 0%, #059669 50%, #047857 100%)",
-                color: "#ffffff",
-                fontSize: 20,
-                fontWeight: 800,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                boxShadow: "0 8px 20px rgba(16,185,129,0.25)",
-                flexShrink: 0
-              }}
-            >
-              {userName ? userName.slice(0, 2).toUpperCase() : 'PS'}
-            </div>
-
-            <div style={{ flex: 1, minWidth: 220, display: "flex", flexDirection: "column", gap: 8 }}>
-              <div>
-                <label style={{ fontSize: 11, fontWeight: 600, color: "var(--text-secondary)", textTransform: "uppercase", letterSpacing: "0.05em", display: "block", marginBottom: 4 }}>
-                  Full Legal / Display Name
-                </label>
-                <input 
-                  type="text" 
-                  value={userName} 
-                  onChange={e => setUserName(e.target.value)} 
-                  className="ui-input"
-                  style={{ width: "100%", fontWeight: 600 }}
-                  placeholder="e.g. Prasad Sangale"
-                />
-              </div>
-
-              <div>
-                <label style={{ fontSize: 11, fontWeight: 600, color: "var(--text-secondary)", textTransform: "uppercase", letterSpacing: "0.05em", display: "block", marginBottom: 4 }}>
-                  Professional Role / Headline
-                </label>
-                <input 
-                  type="text" 
-                  value={userRole} 
-                  onChange={e => setUserRole(e.target.value)} 
-                  className="ui-input"
-                  style={{ width: "100%" }}
-                  placeholder="e.g. Engineering Founder • Sovereign Life OS"
-                />
-              </div>
-            </div>
-          </div>
-
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 10, borderTop: "1px solid var(--border-subtle)", paddingTop: 12 }}>
-            <div style={{ fontSize: 12, color: "var(--text-secondary)", display: "flex", alignItems: "center", gap: 6 }}>
-              <ShieldCheck size={14} color="#10b981" />
-              <span>{items.length} records in encrypted local Dexie vault. Zero cloud leakage.</span>
-            </div>
-
-            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <button 
-                type="button" 
-                onClick={async () => {
-                  if (window.confirm("Reset workspace to clean executive Sankalp dataset (Computer Science, HFT, Stoicism, LeetCode, Quant)? All legacy items will be wiped.")) {
-                    await resetToCleanState();
-                    alert("Reset workspace to clean executive dataset successfully!");
-                  }
-                }}
-                className="btn-secondary" 
-                style={{ padding: "8px 14px", fontSize: 12, color: "#10b981", borderColor: "rgba(16,185,129,0.3)" }}
-              >
-                <Sparkles size={13} color="#10b981" />
-                <span>Reset to Clean Sovereign Data</span>
-              </button>
-
-              {isSaved && (
-                <span style={{ fontSize: 12, color: "#10b981", fontWeight: 600, display: "flex", alignItems: "center", gap: 4 }}>
-                  <Check size={14} /> Profile Saved!
-                </span>
-              )}
-              <button type="submit" className="btn-primary" style={{ padding: "8px 16px", fontSize: 12, fontWeight: 600 }}>
-                Save Profile
-              </button>
-            </div>
-          </div>
-        </form>
-      </div>
+      {/* Progressive Disclosure Quick Settings (Tidwell 2005 Staged Revelation) */}
+      <SettingsPanel />
 
       {/* Visual Theme & Appearance Section */}
       <div className="glass-panel" style={{ padding: "20px 24px", display: "flex", flexDirection: "column", gap: 16 }}>
@@ -406,7 +282,7 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
                   padding: "14px 16px",
                   borderRadius: 14,
                   background: isSelected 
-                    ? (t.id === 'green-dark' ? 'rgba(46, 125, 91, 0.12)' : t.id === 'full-dark' ? 'rgba(255, 255, 255, 0.08)' : 'rgba(79, 70, 229, 0.08)')
+                    ? (t.id === 'green-dark' ? 'rgba(46, 125, 91, 0.14)' : t.id === 'full-dark' ? 'rgba(255, 255, 255, 0.08)' : 'rgba(15, 23, 42, 0.06)')
                     : 'var(--bg-surface-elevated)',
                   border: isSelected ? `2px solid ${t.accentColor}` : '1px solid var(--border-subtle)',
                   textAlign: "left",
@@ -427,7 +303,7 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
                         height: 18, 
                         borderRadius: "50%", 
                         background: t.accentColor, 
-                        color: "#fff", 
+                        color: t.id === 'full-dark' ? '#09090B' : '#FFFFFF', 
                         display: "flex", 
                         alignItems: "center", 
                         justifyContent: "center" 
@@ -440,9 +316,9 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
 
                 {/* Mini Swatch Bar */}
                 <div style={{ display: "flex", alignItems: "center", gap: 4, width: "100%", marginBottom: 10 }}>
-                  <div style={{ flex: 2, height: 14, borderRadius: 4, background: t.canvasBg, border: "1px solid rgba(255,255,255,0.1)" }} title="Canvas background" />
-                  <div style={{ flex: 2, height: 14, borderRadius: 4, background: t.cardBg, border: "1px solid rgba(255,255,255,0.1)" }} title="Card surface" />
-                  <div style={{ flex: 1, height: 14, borderRadius: 4, background: t.accentColor }} title="Accent color" />
+                  <div style={{ flex: 2, height: 14, borderRadius: 4, background: t.canvasBg, border: "1px solid var(--border-default)" }} title="Canvas background" />
+                  <div style={{ flex: 2, height: 14, borderRadius: 4, background: t.cardBg, border: "1px solid var(--border-default)" }} title="Card surface" />
+                  <div style={{ flex: 1, height: 14, borderRadius: 4, background: t.accentColor, border: "1px solid var(--border-default)" }} title="Accent color" />
                 </div>
 
                 <span style={{ fontSize: 11.5, color: "var(--text-secondary)", lineHeight: 1.4 }}>
@@ -588,7 +464,7 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
       {/* Backup & Restore Section */}
       <div className="glass-panel" style={{ padding: "20px 24px", display: "flex", flexDirection: "column", gap: 14 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <Database size={16} color="#10b981" />
+          <Database size={16} color="var(--accent-ink)" />
           <span className="card-title" style={{ fontSize: 15 }}>Full Backup & Restore</span>
         </div>
 
@@ -618,10 +494,10 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
                 alert("Seeded default Sankalp dataset successfully!");
               }
             }} 
-            className="btn-secondary" 
-            style={{ gap: 6, borderColor: "rgba(0, 217, 126, 0.35)", color: "#00d97e" }}
+            className="btn-secondary sankalp-btn-soft" 
+            style={{ gap: 6 }}
           >
-            <Sparkles size={14} color="#00d97e" />
+            <Sparkles size={14} color="var(--accent-ink)" />
             <span>Load Prasad's Sankalp Data</span>
           </button>
         </div>

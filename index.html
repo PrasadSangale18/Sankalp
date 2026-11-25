@@ -6,7 +6,7 @@
     <link rel="apple-touch-icon" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
     <title>Sankalp</title>
-    <meta name="description" content="Sankalp — Autonomous Personal Operating System & Cognitive Second Brain. Eisenhower action matrix, 31 offline productivity tools, connected markdown notes, and deep work focus ergonomics." />
+    <meta name="description" content="Sankalp — Autonomous Personal Operating System & Cognitive Second Brain. Eisenhower action matrix, 19 registered offline productivity tools, connected markdown notes, and deep work focus ergonomics." />
     <meta name="application-name" content="Sankalp" />
     <meta name="apple-mobile-web-app-title" content="Sankalp" />
     <meta name="theme-color" content="#090B0E" media="(prefers-color-scheme: dark)" />
@@ -16,34 +16,50 @@
     <!-- Open Graph / Social Preview -->
     <meta property="og:title" content="Sankalp" />
     <meta property="og:site_name" content="Sankalp" />
-    <meta property="og:description" content="Autonomous Personal Operating System & Cognitive Second Brain. Eisenhower action matrix, 31 offline productivity tools, connected markdown notes, and deep work focus ergonomics." />
+    <meta property="og:description" content="Autonomous Personal Operating System & Cognitive Second Brain. Eisenhower action matrix, 19 registered offline productivity tools, connected markdown notes, and deep work focus ergonomics." />
     <meta property="og:url" content="https://aisankalp.vercel.app/" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Sankalp" />
-    <meta name="twitter:description" content="Autonomous Personal Operating System & Cognitive Second Brain. Eisenhower action matrix, 31 offline productivity tools, connected markdown notes, and deep work focus ergonomics." />
+    <meta name="twitter:description" content="Autonomous Personal Operating System & Cognitive Second Brain. Eisenhower action matrix, 19 registered offline productivity tools, connected markdown notes, and deep work focus ergonomics." />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <script>
       (function() {
         try {
-          // Default initial load must start in dark mode unless user explicitly selected light
-          var stored = sessionStorage.getItem('lifeos_user_theme') || localStorage.getItem('lifeos_theme_mode');
-          var t = stored === 'light' ? 'light' : (stored === 'full-dark' || stored === 'oled-dark') ? 'full-dark' : 'green-dark';
-          document.documentElement.setAttribute('data-theme', t);
-          if (t === 'light') {
-            document.documentElement.classList.add('light');
-            document.documentElement.classList.remove('dark', 'theme-green-dark', 'theme-full-dark');
-          } else if (t === 'full-dark') {
-            document.documentElement.classList.add('dark', 'theme-full-dark');
-            document.documentElement.classList.remove('light', 'theme-green-dark');
-          } else {
-            document.documentElement.classList.add('dark', 'theme-green-dark');
-            document.documentElement.classList.remove('light', 'theme-full-dark');
+          var stored = localStorage.getItem('sankalp_theme_mode_v1');
+          if (!stored) {
+            stored = sessionStorage.getItem('lifeos_user_theme') ||
+              localStorage.getItem('lifeos_theme_mode') ||
+              localStorage.getItem('lifeos_theme');
           }
-        } catch (e) {}
+          var mode = stored === 'light' ? 'light' :
+            (stored === 'full-dark' || stored === 'oled-dark') ? 'full-dark' : 'green-dark';
+          var root = document.documentElement;
+          root.classList.remove('dark', 'light', 'theme-green-dark', 'theme-full-dark', 'theme-light');
+          root.classList.add(
+            mode === 'light' ? 'light' : 'dark',
+            mode === 'green-dark' ? 'theme-green-dark' : mode === 'full-dark' ? 'theme-full-dark' : 'theme-light'
+          );
+          var background = mode === 'light' ? '#F8FAFC' : mode === 'full-dark' ? '#000000' : '#101510';
+          var foreground = mode === 'light' ? '#0F172A' : mode === 'full-dark' ? '#FFFFFF' : '#F1F5EF';
+          var muted = mode === 'light' ? '#475569' : mode === 'full-dark' ? '#A1A1AA' : '#A5B0A3';
+          var accent = mode === 'light' ? '#0F172A' : mode === 'full-dark' ? '#F5F5F5' : '#2E7D5B';
+          var accentSoft = mode === 'light' ? 'rgba(15, 23, 42, 0.08)' : mode === 'full-dark' ? 'rgba(255, 255, 255, 0.08)' : 'rgba(46, 125, 91, 0.2)';
+          root.style.backgroundColor = background;
+          root.style.setProperty('--sankalp-prepaint-background', background);
+          root.style.setProperty('--sankalp-prepaint-foreground', foreground);
+          root.style.setProperty('--sankalp-prepaint-muted', muted);
+          root.style.setProperty('--sankalp-prepaint-accent', accent);
+          root.style.setProperty('--sankalp-prepaint-accent-soft', accentSoft);
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) metaTheme.setAttribute('content', background);
+        } catch (e) {
+          document.documentElement.classList.add('dark', 'theme-green-dark');
+          document.documentElement.style.backgroundColor = '#101510';
+        }
 
         // Unregister any stale legacy Service Workers & wipe outdated CacheStorage
         if ('serviceWorker' in navigator) {
@@ -61,35 +77,25 @@
       })();
     </script>
   </head>
-  <body style="margin: 0; padding: 0; background-color: #101510;">
+  <body style="margin: 0; padding: 0;">
     <div id="root">
-      <div id="app-pre-paint" style="position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: #101510; color: #F8FAFC; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; z-index: 99999; user-select: none;">
+      <div id="app-pre-paint" style="position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: var(--sankalp-prepaint-background, #101510); color: var(--sankalp-prepaint-foreground, #F1F5EF); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; z-index: 99999; user-select: none;">
         <!-- Top Hairline Progress Stream -->
-        <div style="position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, #10B981, #34D399, transparent); animation: prePaintStream 1.8s ease-in-out infinite;"></div>
+        <div style="position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--sankalp-prepaint-accent, #2E7D5B), transparent); animation: prePaintStream 1.8s ease-in-out infinite;"></div>
         
-        <!-- Glowing Apex Monogram -->
+        <!-- Monogram -->
         <div style="position: relative; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
-          <div style="position: absolute; inset: -12px; border-radius: 50%; background: radial-gradient(circle, rgba(99,102,241,0.25) 0%, transparent 70%); filter: blur(10px); animation: prePaintPulse 2.4s ease-in-out infinite;"></div>
+          <div style="position: absolute; inset: -12px; border-radius: 50%; background: radial-gradient(circle, var(--sankalp-prepaint-accent-soft, rgba(46,125,91,0.2)) 0%, transparent 70%); filter: blur(10px); animation: prePaintPulse 2.4s ease-in-out infinite;"></div>
           <svg width="48" height="48" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" style="position: relative; z-index: 2;">
-            <defs>
-              <linearGradient id="pApex" x1="4" y1="3" x2="28" y2="15" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#34D399" />
-                <stop offset="100%" stopColor="#059669" />
-              </linearGradient>
-              <linearGradient id="pBase" x1="4" y1="16" x2="28" y2="29" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#047857" />
-                <stop offset="100%" stopColor="#064E3B" />
-              </linearGradient>
-            </defs>
-            <path d="M 16 3 L 27 11.5 L 21.5 15.5 L 16 11.2 L 10.5 15.5 L 5 11.5 Z" fill="url(#pApex)" />
-            <path d="M 10.5 15.5 L 16 11.2 L 21.5 15.5 L 21.5 19.5 L 16 15.2 L 10.5 19.5 Z" fill="#10B981" opacity="0.95" />
-            <path d="M 16 29 L 5 20.5 L 10.5 16.5 L 16 20.8 L 21.5 16.5 L 27 20.5 Z" fill="url(#pBase)" />
+            <path d="M 16 3 L 27 11.5 L 21.5 15.5 L 16 11.2 L 10.5 15.5 L 5 11.5 Z" fill="var(--sankalp-prepaint-accent, #39845A)" opacity="0.92" />
+            <path d="M 10.5 15.5 L 16 11.2 L 21.5 15.5 L 21.5 19.5 L 16 15.2 L 10.5 19.5 Z" fill="var(--sankalp-prepaint-accent, #2E7D5B)" />
+            <path d="M 16 29 L 5 20.5 L 10.5 16.5 L 16 20.8 L 21.5 16.5 L 27 20.5 Z" fill="var(--sankalp-prepaint-foreground, #F1F5EF)" opacity="0.72" />
           </svg>
         </div>
 
-        <div style="font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: #FFFFFF; margin-bottom: 6px;">Sankalp</div>
-        <div style="display: flex; align-items: center; gap: 6px; font-size: 11px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #94A3B8; letter-spacing: 0.08em; text-transform: uppercase;">
-          <span style="width: 5px; height: 5px; border-radius: 50%; background: #10B981; display: inline-block;"></span>
+        <div style="font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: var(--sankalp-prepaint-foreground, #F1F5EF); margin-bottom: 6px;">Sankalp</div>
+        <div style="display: flex; align-items: center; gap: 6px; font-size: 11px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--sankalp-prepaint-muted, #A5B0A3); letter-spacing: 0.08em; text-transform: uppercase;">
+          <span style="width: 5px; height: 5px; border-radius: 50%; background: var(--sankalp-prepaint-accent, #2E7D5B); display: inline-block;"></span>
           <span>Initializing Workspace</span>
         </div>
       </div>
@@ -101,13 +107,6 @@
         @keyframes prePaintPulse {
           0%, 100% { opacity: 0.4; transform: scale(0.95); }
           50% { opacity: 0.85; transform: scale(1.08); }
-        }
-        [data-theme="light"] #app-pre-paint {
-          background-color: #F8FAFC !important;
-          color: #0F172A !important;
-        }
-        [data-theme="light"] #app-pre-paint div[style*="font-weight: 800"] {
-          color: #0F172A !important;
         }
       </style>
     </div>

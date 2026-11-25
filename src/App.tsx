@@ -41,6 +41,7 @@ const LoginScreen = safeLazy(() => import('./components/LoginScreen').then(m => 
 const DayTimeline = safeLazy(() => import('./components/productivity/DayTimeline').then(m => ({ default: m.DayTimeline })));
 const ProductivityUtilsView = safeLazy(() => import('./components/productivity/ProductivityUtilsView').then(m => ({ default: m.ProductivityUtilsView })));
 const SystemArchitectureView = safeLazy(() => import('./components/SystemArchitectureView').then(m => ({ default: m.SystemArchitectureView })));
+const AffordanceButtonShowcase = safeLazy(() => import('./components/ui/AffordanceButtonShowcase').then(m => ({ default: m.AffordanceButtonShowcase })));
 const ProductivityAnalyticsView = safeLazy(() => import('./components/ProductivityAnalyticsView').then(m => ({ default: m.ProductivityAnalyticsView })));
 
 // On-demand Modals & Slide-out Panels (deferred until invoked)
@@ -54,7 +55,9 @@ const ProcrastinationLabModal = safeLazy(() => import('./components/canvas/Procr
 import { FONT_URL } from './theme/tokens';
 import { HUB_TOOL_COUNT } from './components/productivity/productivityMethodsData';
 import type { PillarId } from './theme/tokens';
-import type { Item, ItemType, ThemeMode } from './types';
+import type { Item, ItemType } from './types';
+import type { ThemeMode } from './types/theme';
+import { applyThemeToDocument, getStoredTheme, persistTheme } from './theme/themePersistence';
 import { 
   Plus, 
   Sparkles,
@@ -68,7 +71,11 @@ import {
   Download,
   Trash2,
   Clock,
-  Wrench
+  Wrench,
+  Grid3X3,
+  ListTodo,
+  FolderKanban,
+  Inbox
 } from 'lucide-react';
 import './App.css';
 
@@ -99,6 +106,8 @@ const PATH_TO_SECTION: Record<string, string> = {
   '/productivity': 'utils',
   '/architecture': 'architecture',
   '/system-architecture': 'architecture',
+  '/design-system': 'design-system',
+  '/affordances': 'design-system',
 };
 
 const SECTION_TO_PATH: Record<string, string> = {
@@ -121,6 +130,7 @@ const SECTION_TO_PATH: Record<string, string> = {
   trash: '/trash',
   utils: '/productivity',
   architecture: '/architecture',
+  'design-system': '/design-system',
 };
 
 const SECTION_TITLES: Record<string, string> = {
@@ -142,7 +152,8 @@ const SECTION_TITLES: Record<string, string> = {
   trash: 'Trash & Archive',
   utils: 'Productivity Hub',
   architecture: 'System Architecture',
-  analytics: 'Productivity Analytics'
+  analytics: 'Productivity Analytics',
+  'design-system': 'Design System'
 };
 
 const getInitialSection = (): string => {
@@ -241,46 +252,18 @@ export default function App() {
   const [flowFocusTask, setFlowFocusTask] = useState<Item | null>(null);
   const [showJournalModal, setShowJournalModal] = useState(false);
   
-  const [theme, setTheme] = useState<ThemeMode>(() => {
-    if (typeof window !== 'undefined') {
-      try {
-        const stored = sessionStorage.getItem('lifeos_user_theme') || localStorage.getItem('lifeos_theme_mode');
-        if (stored === 'light') return 'light';
-        if (stored === 'full-dark' || stored === 'oled-dark') return 'full-dark';
-        if (stored === 'green-dark' || stored === 'dark') return 'green-dark';
-      } catch {}
-    }
-    return 'green-dark'; // Default initial page load strictly defaults to green-dark
-  });
+  const [theme, setTheme] = useState<ThemeMode>(getStoredTheme);
 
   const [showExportModal, setShowExportModal] = useState(false);
   const [showPromptModal, setShowPromptModal] = useState(false);
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    if (theme === 'green-dark') {
-      document.documentElement.classList.add('dark', 'theme-green-dark');
-      document.documentElement.classList.remove('light', 'theme-full-dark');
-    } else if (theme === 'full-dark') {
-      document.documentElement.classList.add('dark', 'theme-full-dark');
-      document.documentElement.classList.remove('light', 'theme-green-dark');
-    } else {
-      document.documentElement.classList.remove('dark', 'theme-green-dark', 'theme-full-dark');
-      document.documentElement.classList.add('light');
-    }
-    try {
-      sessionStorage.setItem('lifeos_user_theme', theme);
-      localStorage.setItem('lifeos_theme_mode', theme);
-      localStorage.setItem('lifeos_theme', theme);
-    } catch {}
+    applyThemeToDocument(theme);
+    persistTheme(theme);
   }, [theme]);
 
   const toggleTheme = () => {
-    const next: ThemeMode = theme === 'green-dark' ? 'full-dark' : theme === 'full-dark' ? 'light' : 'green-dark';
-    setTheme(next);
-    try {
-      sessionStorage.setItem('lifeos_user_theme', next);
-    } catch {}
+    setTheme(prev => prev === 'green-dark' ? 'full-dark' : prev === 'full-dark' ? 'light' : 'green-dark');
   };
 
   const [showTaskModal, setShowTaskModal] = useState(false);
@@ -404,13 +387,7 @@ export default function App() {
 
   return (
     <div 
-      className={`flex h-screen ${
-        theme === 'green-dark' 
-          ? 'bg-[#101510] text-[#F1F5EF]' 
-          : theme === 'full-dark'
-          ? 'bg-[#000000] text-white'
-          : 'bg-[#F8FAFC] text-slate-900'
-      } font-sans overflow-hidden relative`}
+      className="flex h-screen bg-[var(--bg-base)] text-[var(--text-primary)] font-sans overflow-hidden relative"
     >
       {/* Dynamic Visual Theme Atmosphere Backdrop */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
@@ -424,17 +401,24 @@ export default function App() {
         {theme === 'full-dark' && (
           <>
             <div className="absolute -top-[15%] left-[10%] w-[40rem] h-[30rem] bg-white/[0.02] rounded-full blur-[140px] pointer-events-none" />
-            <div className="absolute top-[20%] right-[-5%] w-[35rem] h-[35rem] bg-emerald-500/[0.03] rounded-full blur-[150px] pointer-events-none" />
+            <div className="absolute top-[20%] right-[-5%] w-[35rem] h-[35rem] bg-white/[0.015] rounded-full blur-[150px] pointer-events-none" />
           </>
         )}
         {theme === 'light' && (
           <>
-            <div className="absolute -top-[15%] left-[10%] w-[55rem] h-[35rem] bg-emerald-100/30 rounded-full blur-[140px] pointer-events-none" />
-            <div className="absolute top-[20%] right-[-5%] w-[45rem] h-[45rem] bg-slate-100/60 rounded-full blur-[150px] pointer-events-none" />
-            <div className="absolute -bottom-[10%] left-[25%] w-[50rem] h-[30rem] bg-emerald-50/40 rounded-full blur-[140px] pointer-events-none" />
+            <div className="absolute -top-[15%] left-[10%] w-[55rem] h-[35rem] bg-slate-200/45 rounded-full blur-[140px] pointer-events-none" />
+            <div className="absolute top-[20%] right-[-5%] w-[45rem] h-[45rem] bg-slate-100/70 rounded-full blur-[150px] pointer-events-none" />
           </>
         )}
       </div>
+
+      {/* Skip to main content link for keyboard & screen-reader users (WCAG 2.4.1) */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-slate-900 focus:text-white dark:focus:bg-white dark:focus:text-slate-900 focus:text-xs focus:font-bold focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
+      >
+        Skip to main content
+      </a>
 
       {/* Left Edge & Slide Trigger Proximity Strip (Smooth slide peek when unpinned) */}
       {!isPinned && (
@@ -475,7 +459,9 @@ export default function App() {
 
       {/* Main Content Area with Dynamic 3-Column Split Offsets */}
       <main 
-        className={`flex-1 flex flex-col h-screen relative z-1 overflow-hidden transition-all duration-300 ease-in-out ${
+        id="main-content"
+        tabIndex={-1}
+        className={`flex-1 flex flex-col h-screen relative z-1 overflow-hidden transition-all duration-300 ease-in-out focus:outline-none ${
           isPinned ? 'lg:pl-[214px]' : 'lg:pl-0'
         }`}
       >
@@ -496,6 +482,8 @@ export default function App() {
             onToggleDarkMode={toggleTheme}
             onSetThemeMode={setTheme}
             activePillar={activeSection === 'tasks' ? activePillar : undefined}
+            activeSection={activeSection}
+            onNavigateSection={(sec) => setActiveSection(sec)}
             onOpenPromptWise={() => setShowPromptModal(true)}
             onQuickCapture={() => {
               setEditingTask(undefined);
@@ -547,7 +535,59 @@ export default function App() {
           }}>
           {/* 1. NOTES FOR TASK WORKSPACE */}
           {(activeSection === "tasks" || activeSection === "dashboard" || activeSection === "today") && (
-            <AnimatePresence mode="wait">
+            <>
+              {/* Workspace View Switcher (relocated from TopBar for cleaner header hierarchy) */}
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <div
+                  role="tablist"
+                  aria-label="Task workspace views"
+                  className="inline-flex items-center gap-1 p-1 rounded-xl border"
+                  style={{
+                    background: 'var(--bg-surface)',
+                    borderColor: 'var(--border-subtle)',
+                  }}
+                >
+                  {[
+                    { id: 'matrix', label: 'Matrix', icon: Grid3X3 },
+                    { id: 'list', label: 'List', icon: ListTodo },
+                    { id: 'projects', label: 'Projects', icon: FolderKanban },
+                    { id: 'inbox', label: 'Inbox', icon: Inbox, count: inboxCount },
+                  ].map((v) => {
+                    const VIcon = v.icon;
+                    const isActive = taskViewMode === v.id;
+                    return (
+                      <button
+                        key={v.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        onClick={() => setTaskViewMode(v.id as any)}
+                        className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer"
+                        style={{
+                          background: isActive ? 'var(--accent-bg)' : 'transparent',
+                          color: isActive ? 'var(--accent-primary)' : 'var(--text-secondary)',
+                        }}
+                      >
+                        <VIcon size={13} />
+                        <span>{v.label}</span>
+                        {v.count !== undefined && v.count > 0 && (
+                          <span
+                            className="text-[10px] font-mono px-1.5 py-0.2 rounded-full font-bold"
+                            style={{
+                              background: isActive ? 'var(--accent-primary)' : 'var(--bg-surface-elevated)',
+                              color: isActive ? '#ffffff' : 'var(--text-secondary)',
+                            }}
+                          >
+                            {v.count}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <AnimatePresence mode="wait">
               {taskViewMode === 'matrix' && (
                 <motion.div 
                   key="matrix"
@@ -650,6 +690,7 @@ export default function App() {
                 </motion.div>
               )}
             </AnimatePresence>
+            </>
           )}
 
           {/* 2. NOTES FOR THOUGHT WORKSPACE */}
@@ -769,35 +810,35 @@ export default function App() {
           {activeSection === "journal" && (
             <div className="max-w-4xl mx-auto w-full py-4 space-y-4">
               <div className="rounded-2xl p-6 bg-white dark:bg-[#131822] border border-slate-200/80 dark:border-white/[0.08] shadow-[0_4px_20px_rgba(15,23,42,0.06)] space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/[0.08]">
+                <div className="flex items-center justify-between pb-3 border-b border-[var(--border-default)]">
                   <div>
-                    <h2 className="text-xl font-black text-slate-900 dark:text-white">Daily Journal & Evening Chronicle</h2>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Daily win reflection, energy pulse calibration, and closing ritual</p>
+                    <h2 className="text-xl font-black text-[var(--text-primary)]">Daily Journal & Evening Chronicle</h2>
+                    <p className="text-xs text-[var(--text-secondary)] font-medium">Daily win reflection, energy pulse calibration, and closing ritual</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setShowJournalModal(true)}
-                    className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer shadow-xs active:scale-95 transition-all"
+                    className="sankalp-btn-primary px-4 py-2 rounded-xl text-xs font-bold cursor-pointer shadow-xs active:scale-95 transition-all"
                   >
                     Open Evening Chronicle
                   </button>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#1A202C] border border-slate-200 dark:border-white/[0.08] shadow-2xs">
-                    <span className="text-[10px] font-mono font-bold uppercase text-slate-500 dark:text-slate-400 block">Completed Today</span>
-                    <span className="text-2xl font-black text-emerald-600 dark:text-emerald-400 font-mono mt-1 block">{doneTasks}</span>
-                    <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Tasks closed</span>
+                  <div className="p-4 rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] shadow-2xs">
+                    <span className="text-[10px] font-mono font-bold uppercase text-[var(--text-tertiary)] block">Completed Today</span>
+                    <span className="text-2xl font-black font-mono mt-1 block" style={{ color: 'var(--status-success-ink)' }}>{doneTasks}</span>
+                    <span className="text-[11px] text-[var(--text-secondary)] font-medium">Tasks closed</span>
                   </div>
-                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#1A202C] border border-slate-200 dark:border-white/[0.08] shadow-2xs">
-                    <span className="text-[10px] font-mono font-bold uppercase text-slate-500 dark:text-slate-400 block">Active Notes</span>
-                    <span className="text-2xl font-black text-indigo-600 dark:text-indigo-400 font-mono mt-1 block">{totalNotesCount}</span>
-                    <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Captured insights</span>
+                  <div className="p-4 rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] shadow-2xs">
+                    <span className="text-[10px] font-mono font-bold uppercase text-[var(--text-tertiary)] block">Active Notes</span>
+                    <span className="text-2xl font-black font-mono mt-1 block text-[var(--accent-ink)]">{totalNotesCount}</span>
+                    <span className="text-[11px] text-[var(--text-secondary)] font-medium">Captured insights</span>
                   </div>
-                  <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#1A202C] border border-slate-200 dark:border-white/[0.08] shadow-2xs">
-                    <span className="text-[10px] font-mono font-bold uppercase text-slate-500 dark:text-slate-400 block">Focus Momentum</span>
-                    <span className="text-2xl font-black text-indigo-600 dark:text-indigo-400 font-mono mt-1 block">{pt.length ? Math.round((doneTasks / pt.length) * 100) : 0}%</span>
-                    <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Tasks closed vs active queue</span>
+                  <div className="p-4 rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] shadow-2xs">
+                    <span className="text-[10px] font-mono font-bold uppercase text-[var(--text-tertiary)] block">Focus Momentum</span>
+                    <span className="text-2xl font-black font-mono mt-1 block text-[var(--accent-ink)]">{pt.length ? Math.round((doneTasks / pt.length) * 100) : 0}%</span>
+                    <span className="text-[11px] text-[var(--text-secondary)] font-medium">Tasks closed vs active queue</span>
                   </div>
                 </div>
               </div>
@@ -830,7 +871,16 @@ export default function App() {
             <Suspense fallback={<SankalpLoadingFallback message="Loading System Architecture & Literature Archive..." />}>
               <SystemArchitectureView 
                 onNavigateSection={(sec) => setActiveSection(sec)}
+                themeMode={theme}
+                onSetThemeMode={setTheme}
               />
+            </Suspense>
+          )}
+          {activeSection === "design-system" && (
+            <Suspense fallback={<SankalpLoadingFallback message="Loading Design System..." />}>
+              <div className="min-h-screen bg-[var(--bg-base)]">
+                <AffordanceButtonShowcase />
+              </div>
             </Suspense>
           )}
           {activeSection === "analytics" && (
@@ -844,7 +894,8 @@ export default function App() {
         {/* Mobile Fixed Bottom Navigation Bar - Exactly 4 Core Workspaces + Central Capture */}
         {isMobile && (
           <nav 
-            className="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-white/95 dark:bg-[#0D1117]/95 backdrop-blur-xl border-t border-slate-200/80 dark:border-white/[0.08] flex items-center justify-around z-35 px-2 pb-[env(safe-area-inset-bottom,0px)] shadow-[0_-4px_20px_rgba(0,0,0,0.05)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.3)]"
+            aria-label="Mobile navigation"
+            className="md:hidden fixed bottom-0 left-0 right-0 h-16 ui-topbar backdrop-blur-xl border-t flex items-center justify-around z-35 px-2 pb-[env(safe-area-inset-bottom,0px)] shadow-[0_-4px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.35)]"
           >
             {/* 1. To-do list */}
             <button
@@ -852,7 +903,7 @@ export default function App() {
               onClick={() => setActiveSection("tasks")}
               className={`flex flex-col items-center gap-1 bg-transparent border-0 cursor-pointer p-1.5 min-w-[52px] transition-colors ${
                 activeSection === "tasks" 
-                  ? "text-indigo-600 dark:text-indigo-400 font-bold" 
+                  ? "text-[var(--accent-primary)] font-bold" 
                   : "text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-medium"
               }`}
             >
@@ -866,7 +917,7 @@ export default function App() {
               onClick={() => setActiveSection("notes")}
               className={`flex flex-col items-center gap-1 bg-transparent border-0 cursor-pointer p-1.5 min-w-[52px] transition-colors ${
                 activeSection === "notes" 
-                  ? "text-indigo-600 dark:text-indigo-400 font-bold" 
+                  ? "text-[var(--accent-primary)] font-bold" 
                   : "text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-medium"
               }`}
             >
@@ -884,7 +935,7 @@ export default function App() {
                 setShowTaskModal(true); 
               }}
               aria-label="Quick Capture"
-              className="w-12 h-12 rounded-full -translate-y-3 bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shadow-lg shadow-indigo-600/35 hover:scale-105 active:scale-95 transition-all cursor-pointer border-2 border-white dark:border-[#0D1117] shrink-0"
+              className="w-12 h-12 rounded-full -translate-y-3 bg-[var(--accent-primary)] text-[var(--accent-text)] flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all cursor-pointer border-2 border-white dark:border-[#0D1117] shrink-0"
             >
               <Plus size={22} strokeWidth={2.8} />
             </button>
@@ -895,7 +946,7 @@ export default function App() {
               onClick={() => setActiveSection("mindmap")}
               className={`flex flex-col items-center gap-1 bg-transparent border-0 cursor-pointer p-1.5 min-w-[52px] transition-colors ${
                 activeSection === "mindmap" 
-                  ? "text-indigo-600 dark:text-indigo-400 font-bold" 
+                  ? "text-[var(--accent-primary)] font-bold" 
                   : "text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-medium"
               }`}
             >
@@ -909,7 +960,7 @@ export default function App() {
               onClick={() => setActiveSection("organizer")}
               className={`flex flex-col items-center gap-1 bg-transparent border-0 cursor-pointer p-1.5 min-w-[52px] transition-colors ${
                 activeSection === "organizer" 
-                  ? "text-indigo-600 dark:text-indigo-400 font-bold" 
+                  ? "text-[var(--accent-primary)] font-bold" 
                   : "text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-medium"
               }`}
             >

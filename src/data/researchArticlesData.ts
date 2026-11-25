@@ -160,7 +160,7 @@ export const RESEARCH_ARTICLES: ResearchArticle[] = [
       'Asana Master List Invariant: Every master list entry must contain 4 metadata coordinates: (1) Estimated Time, (2) Hard Due Date, (3) Urgency/Importance Priority Level, and (4) Subtask Decomposition.',
       'The 20% Buffer Invariant: Daily scheduled commitments must never exceed 80% of total working hours; reserve ≥20% buffer for unexpected interrupts, emergencies, and next-day review.',
       'Monotasking Focus Rule: Strictly execute one task at a time; multitasking degrades cognitive throughput by up to 40% and exponentially increases error rates.',
-      'Evening Plan-Ahead Rule: Review completed work at the end of each day and stage tomorrow\'s schedule with pre-assigned focus blocks.'
+      'Evening Plan-Ahead Rule: Review completed work at the end of each day and stage tomorrow’s schedule with pre-assigned focus blocks.'
     ],
     sankalpToolId: 'simple-todo',
     sankalpToolName: 'TODO List & Master Task Console',
@@ -219,14 +219,14 @@ export const RESEARCH_ARTICLES: ResearchArticle[] = [
       'Batch & Conquer (Group emails, calls, and admin to eradicate attention residue)'
     ],
     keyRulesOrFormulas: [
-      'Core Axiom: "You don\'t always have a productivity problem. Sometimes you have an attention problem. Too many meetings. Too many tasks. Too much switching. Make your work easier to focus on."',
+      'Core Axiom: "You don’t always have a productivity problem. Sometimes you have an attention problem. Too many meetings. Too many tasks. Too much switching. Make your work easier to focus on."',
       'Mini-Crisis Formula: Allocate half the expected time window to force immediate isolation of the critical path.',
       '4-Quarter Rule: If Q1 or Q2 is derailed, execute an immediate mental reset at Q3 without guilt or delay.'
     ],
     sankalpToolId: 'focus-timer',
     sankalpToolName: 'Focus Timer & Flow Cockpit',
     sankalpFeatureMapping: 'Flow Cockpit with 40Hz binaural synthesis, Daily Planner with 4-Quarter Day Theming, Focus Mode Timer with sacred distraction lockouts, and Habit Tracker.',
-    directQuote: 'You don\'t always have a productivity problem. Sometimes you have an attention problem. Too many meetings. Too many tasks. Too much switching. So instead of working harder, make your work easier to focus on.'
+    directQuote: 'You don’t always have a productivity problem. Sometimes you have an attention problem. Too many meetings. Too many tasks. Too much switching. So instead of working harder, make your work easier to focus on.'
   },
   {
     id: 'dan-silvestre-prioritization',
@@ -883,11 +883,11 @@ export const RESEARCH_ARTICLES: ResearchArticle[] = [
     keyRulesOrFormulas: [
       'Core Axiom: "More goals ≠ more progress."',
       'Simplification Test: "Can I make this simpler? What can I remove instead of adding more?"',
-      'The Real Productivity Lesson: "High productivity isn\'t about squeezing more tasks into your day. It\'s about making better decisions about where your limited attention goes."'
+      'The Real Productivity Lesson: "High productivity isn’t about squeezing more tasks into your day. It’s about making better decisions about where your limited attention goes."'
     ],
     sankalpToolId: 'goal-tracker',
     sankalpToolName: 'Goal Tracker & 5/25 Filter',
     sankalpFeatureMapping: 'Goal Tracker (Tool #7) with strict 5-item active goal caps, Action Priority Matrix (Tool #11) with $10K leverage tiering, and Eisenhower Matrix Q1-Q4 auto-triage.',
-    directQuote: 'High productivity isn\'t about squeezing more tasks into your day. It\'s about making better decisions about where your limited attention goes: Choose fewer priorities. Simplify. Think independently. Act when it matters. Quit what keeps hurting you.'
+    directQuote: 'High productivity isn’t about squeezing more tasks into your day. It’s about making better decisions about where your limited attention goes: Choose fewer priorities. Simplify. Think independently. Act when it matters. Quit what keeps hurting you.'
   },
 ];

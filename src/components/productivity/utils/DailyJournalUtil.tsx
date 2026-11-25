@@ -346,12 +346,13 @@ export const DailyJournalUtil: React.FC = () => {
   }, [entries, search, sortDesc]);
 
   // Statistics for active entry
+  const activeEntryContent = activeEntry?.content;
   const wordCount = useMemo(() => {
-    if (!activeEntry?.content) return 0;
-    return (activeEntry.content.trim().match(/\S+/g) || []).length;
-  }, [activeEntry?.content]);
+    if (!activeEntryContent) return 0;
+    return (activeEntryContent.trim().match(/\S+/g) || []).length;
+  }, [activeEntryContent]);
 
-  const charCount = activeEntry?.content ? activeEntry.content.length : 0;
+  const charCount = activeEntryContent ? activeEntryContent.length : 0;
 
   // Format date readable
   const formatReadableDate = (dateStr: string) => {

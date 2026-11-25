@@ -23,7 +23,7 @@ describe('TopBar Component', () => {
     expect(greenDark?.canvasBg).toBe('#101510');
 
     const fullDark = THEME_MODES.find(t => t.id === 'full-dark');
-    expect(fullDark?.accentColor).toBe('#10B981');
+    expect(fullDark?.accentColor).toBe('#F5F5F5');
     expect(fullDark?.canvasBg).toBe('#000000');
 
     const fullLight = THEME_MODES.find(t => t.id === 'light');

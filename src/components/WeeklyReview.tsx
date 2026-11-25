@@ -135,15 +135,15 @@ export const WeeklyReview = () => {
                 onClick={() => setStep(s.num)}
                 className={`flex items-center gap-2 px-3 py-2.5 rounded-xl border transition-all cursor-pointer text-left shrink-0 min-w-[130px] sm:min-w-0 ${
                   isActive
-                    ? 'bg-slate-100 dark:bg-[#202A21] border-[#2E7D5B]/40 text-slate-900 dark:text-white shadow-xs'
-                    : 'bg-white dark:bg-[#181F19] border-slate-200/80 dark:border-[#303B30] text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-[var(--bg-surface-elevated)] border-[var(--accent-border)] text-[var(--text-primary)] shadow-xs'
+                    : 'bg-[var(--bg-surface)] border-[var(--border-default)] text-[var(--text-tertiary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 <div 
                   className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 font-mono ${
                     isActive 
-                      ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white' 
-                      : (isCompleted ? 'bg-[#39845A] dark:bg-[#72C68B] text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-500')
+                      ? 'sankalp-btn-primary' 
+                      : (isCompleted ? 'bg-[var(--status-success)] text-white' : 'bg-[var(--bg-surface-elevated)] text-[var(--text-tertiary)]')
                   }`}
                 >
                   {isCompleted ? <Check size={11} strokeWidth={3} /> : s.num}
@@ -171,11 +171,11 @@ export const WeeklyReview = () => {
             {inboxItems.map(i => (
               <div 
                 key={i.id} 
-                className="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-xl bg-white dark:bg-[#181F19] border border-slate-200/80 dark:border-[#303B30] gap-3"
+                className="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] gap-3"
               >
                 <div className="flex flex-col gap-1.5 flex-1 min-w-0">
-                  <span className="text-sm font-semibold text-slate-900 dark:text-white break-words">{i.title}</span>
-                  <span className="self-start text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20 font-mono">Needs Classification</span>
+                  <span className="text-sm font-semibold text-[var(--text-primary)] break-words">{i.title}</span>
+                  <span className="self-start text-[10px] font-bold px-2 py-0.5 rounded-full ui-badge-accent font-mono">Needs Classification</span>
                 </div>
 
                 {/* 1-Click Triage Controls */}
@@ -184,7 +184,7 @@ export const WeeklyReview = () => {
                   <select
                     value={i.pillar || ''}
                     onChange={e => updateItem(i.id, { pillar: (e.target.value as PillarId) || undefined })}
-                    className="flex-1 sm:w-36 h-9 px-2.5 py-1 text-xs rounded-xl border border-slate-200/80 dark:border-[#303B30] bg-slate-50 dark:bg-[#202A21] text-slate-800 dark:text-slate-200 font-medium cursor-pointer"
+                    className="flex-1 sm:w-36 h-9 px-2.5 py-1 text-xs rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] font-medium cursor-pointer"
                   >
                     <option value="">Select Pillar...</option>
                     {PILLARS.map(p => (
@@ -196,7 +196,7 @@ export const WeeklyReview = () => {
                   <select
                     value={i.quadrant || ''}
                     onChange={e => updateItem(i.id, { quadrant: (e.target.value as QuadrantId) || undefined })}
-                    className="flex-1 sm:w-40 h-9 px-2.5 py-1 text-xs rounded-xl border border-slate-200/80 dark:border-[#303B30] bg-slate-50 dark:bg-[#202A21] text-slate-800 dark:text-slate-200 font-medium cursor-pointer"
+                    className="flex-1 sm:w-40 h-9 px-2.5 py-1 text-xs rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] font-medium cursor-pointer"
                   >
                     <option value="">Assign Quadrant...</option>
                     {QUADRANTS.map(q => (
@@ -206,9 +206,11 @@ export const WeeklyReview = () => {
 
                   {/* Trash button */}
                   <button
+                    type="button"
                     onClick={() => trashItem(i.id)}
-                    className="w-9 h-9 rounded-xl border border-slate-200/80 dark:border-[#303B30] bg-slate-50 dark:bg-[#202A21] text-slate-400 hover:text-red-500 transition-colors flex items-center justify-center shrink-0 cursor-pointer"
+                    className="w-9 h-9 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface-elevated)] text-[var(--text-tertiary)] hover:text-[var(--status-danger)] hover:border-[var(--status-danger-border)] transition-colors flex items-center justify-center shrink-0 cursor-pointer"
                     title="Move to Trash"
+                    aria-label={`Move ${i.title} to trash`}
                   >
                     <Trash2 size={14} />
                   </button>
@@ -331,28 +333,28 @@ export const WeeklyReview = () => {
 
           <div style={{ display: "flex", flexDirection: "column", gap: 8, maxHeight: 360, overflowY: "auto" }}>
             {allActiveTasks.map(t => (
-              <div key={t.id} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 14px", borderRadius: 8, background: t.isPriority ? "rgba(245,158,11,0.08)" : "rgba(255,255,255,0.02)", border: `1px solid ${t.isPriority ? "rgba(245,158,11,0.3)" : "var(--border-subtle)"}` }}>
-                <span style={{ fontSize: 13.5, color: "var(--text-primary)", fontWeight: t.isPriority ? 600 : 450 }}>{t.title}</span>
+              <div key={t.id} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8, padding: "10px 14px", borderRadius: 8, background: t.isPriority ? "var(--status-warning-bg, rgba(245,158,11,0.08))" : "var(--bg-surface-elevated)", border: `1px solid ${t.isPriority ? "var(--status-warning-border, rgba(245,158,11,0.35))" : "var(--border-default)"}` }}>
+                <span style={{ fontSize: 13.5, color: "var(--text-primary)", fontWeight: t.isPriority ? 600 : 450, minWidth: 0, flex: "1 1 180px" }}>{t.title}</span>
                 <button 
+                  type="button"
                   onClick={() => updateItem(t.id, { isPriority: !t.isPriority })} 
                   disabled={!t.isPriority && priorityItems.length >= 3}
-                  className={t.isPriority ? "btn-secondary" : "btn-ghost"}
+                  className={t.isPriority ? "sankalp-btn-soft" : "btn-ghost"}
                   style={{ 
                     fontSize: 12, 
-                    padding: "5px 12px", 
-                    color: t.isPriority ? "#2E7D5B" : "var(--text-secondary)",
-                    borderColor: t.isPriority ? "rgba(46,125,91,0.4)" : "transparent",
+                    padding: "6px 12px", 
+                    color: t.isPriority ? "var(--accent-ink)" : "var(--text-secondary)",
                     gap: 4
                   }}
                 >
-                  <Star size={12} fill={t.isPriority ? "#2E7D5B" : "none"} />
+                  <Star size={12} fill={t.isPriority ? "currentColor" : "none"} />
                   <span>{t.isPriority ? 'Top Priority' : 'Select'}</span>
                 </button>
               </div>
             ))}
           </div>
 
-          <button onClick={() => setStep(4)} className="btn-primary" style={{ alignSelf: "flex-start", marginTop: 8, gap: 6 }}>
+          <button type="button" onClick={() => setStep(4)} className="sankalp-btn-primary" style={{ alignSelf: "flex-start", marginTop: 8, gap: 6, padding: "9px 16px", borderRadius: 10, fontSize: 13, fontWeight: 600, display: "inline-flex", alignItems: "center", cursor: "pointer" }}>
             <span>Continue to Pillar Balance & Archive</span>
             <ArrowRight size={13} />
           </button>
@@ -377,7 +379,7 @@ export const WeeklyReview = () => {
                 style={{ 
                   padding: "12px 14px", 
                   borderRadius: 8, 
-                  background: "rgba(255,255,255,0.02)", 
+                  background: "var(--bg-surface-elevated)", 
                   border: `1px solid ${pillar.border}`,
                   display: "flex", 
                   flexDirection: "column", 
@@ -392,7 +394,7 @@ export const WeeklyReview = () => {
                   <span>{active} active</span>
                   <span>{finished} done</span>
                 </div>
-                <div style={{ height: 4, background: "rgba(255,255,255,0.06)", borderRadius: 9999, overflow: "hidden" }}>
+                <div style={{ height: 4, background: "var(--border-default)", borderRadius: 9999, overflow: "hidden" }}>
                   <div 
                     style={{ 
                       height: "100%", 
@@ -410,16 +412,17 @@ export const WeeklyReview = () => {
           {finishedItems.length > 0 && (
             <div style={{ display: "flex", flexDirection: "column", gap: 8, paddingTop: 6 }}>
               <button 
+                type="button"
                 onClick={archiveAllFinished} 
-                className="btn-primary"
-                style={{ alignSelf: "flex-start", padding: "10px 18px", gap: 6 }}
+                className="sankalp-btn-primary"
+                style={{ alignSelf: "flex-start", padding: "10px 18px", gap: 6, borderRadius: 10, fontSize: 13, fontWeight: 600, display: "inline-flex", alignItems: "center", cursor: "pointer" }}
               >
                 <Archive size={14} />
                 <span>Archive All {finishedItems.length} Finished Items</span>
               </button>
               <div style={{ display: "flex", flexDirection: "column", gap: 6, maxHeight: 200, overflowY: "auto" }}>
                 {finishedItems.map(t => (
-                  <div key={t.id} style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 12px", borderRadius: 6, background: "rgba(16,185,129,0.06)", color: "#10b981", fontSize: 13 }}>
+                  <div key={t.id} className="status-badge-success" style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 12px", borderRadius: 8, fontSize: 13 }}>
                     <Check size={14} strokeWidth={2.5} />
                     <span>{t.title}</span>
                   </div>
@@ -429,12 +432,12 @@ export const WeeklyReview = () => {
           )}
 
           {finishedItems.length === 0 && (
-            <div style={{ color: "var(--text-tertiary)", fontSize: 13, padding: "12px 0" }}>
+            <div style={{ color: "var(--text-muted)", fontSize: 13, padding: "12px 0" }}>
               No completed tasks currently pending archive.
             </div>
           )}
 
-          <button onClick={() => setStep(5)} className="btn-primary" style={{ alignSelf: "flex-start", marginTop: 8, gap: 6 }}>
+          <button type="button" onClick={() => setStep(5)} className="sankalp-btn-primary" style={{ alignSelf: "flex-start", marginTop: 8, gap: 6, padding: "9px 16px", borderRadius: 10, fontSize: 13, fontWeight: 600, display: "inline-flex", alignItems: "center", cursor: "pointer" }}>
             <span>Complete Review & View Summary</span>
             <ArrowRight size={13} />
           </button>
@@ -445,7 +448,7 @@ export const WeeklyReview = () => {
       {step === 5 && (
         <div className="glass-panel" style={{ padding: "22px 26px", display: "flex", flexDirection: "column", gap: 18 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <div style={{ width: 34, height: 34, borderRadius: 10, background: "rgba(16,185,129,0.14)", color: "#10b981", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <div className="status-badge-success" style={{ width: 34, height: 34, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center" }}>
               <CheckCircle2 size={20} strokeWidth={2.5} />
             </div>
             <div>
@@ -456,8 +459,8 @@ export const WeeklyReview = () => {
 
           {/* Summary Checklist Cards */}
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 12 }}>
-            <div style={{ padding: "14px 16px", borderRadius: 10, background: "rgba(255,255,255,0.02)", border: "1px solid var(--border-subtle)", display: "flex", flexDirection: "column", gap: 6 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 7, color: inboxItems.length === 0 ? "#10b981" : "#06b6d4", fontSize: 13, fontWeight: 600 }}>
+            <div style={{ padding: "14px 16px", borderRadius: 10, background: "var(--bg-surface-elevated)", border: "1px solid var(--border-default)", display: "flex", flexDirection: "column", gap: 6 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 7, color: inboxItems.length === 0 ? "var(--status-success)" : "var(--status-info)", fontSize: 13, fontWeight: 600 }}>
                 <Inbox size={15} />
                 <span>Inbox Status</span>
               </div>
@@ -466,8 +469,8 @@ export const WeeklyReview = () => {
               </div>
             </div>
 
-            <div style={{ padding: "14px 16px", borderRadius: 10, background: "rgba(255,255,255,0.02)", border: "1px solid var(--border-subtle)", display: "flex", flexDirection: "column", gap: 6 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 7, color: stalledTasks.length === 0 ? "#10b981" : "#f43f5e", fontSize: 13, fontWeight: 600 }}>
+            <div style={{ padding: "14px 16px", borderRadius: 10, background: "var(--bg-surface-elevated)", border: "1px solid var(--border-default)", display: "flex", flexDirection: "column", gap: 6 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 7, color: stalledTasks.length === 0 ? "var(--status-success)" : "var(--status-danger)", fontSize: 13, fontWeight: 600 }}>
                 <AlertTriangle size={15} />
                 <span>Stalled Backlog</span>
               </div>
@@ -476,9 +479,9 @@ export const WeeklyReview = () => {
               </div>
             </div>
 
-            <div style={{ padding: "14px 16px", borderRadius: 10, background: "rgba(255,255,255,0.02)", border: "1px solid var(--border-subtle)", display: "flex", flexDirection: "column", gap: 6 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 7, color: "#2E7D5B", fontSize: 13, fontWeight: 600 }}>
-                <Star size={15} fill="#2E7D5B" />
+            <div style={{ padding: "14px 16px", borderRadius: 10, background: "var(--bg-surface-elevated)", border: "1px solid var(--border-default)", display: "flex", flexDirection: "column", gap: 6 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 7, color: "var(--accent-ink)", fontSize: 13, fontWeight: 600 }}>
+                <Star size={15} fill="currentColor" />
                 <span>Weekly Priorities ({priorityItems.length}/3)</span>
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 4, marginTop: 4 }}>
@@ -490,7 +493,7 @@ export const WeeklyReview = () => {
                     </div>
                   ))
                 ) : (
-                  <span style={{ fontSize: 12, color: "var(--text-tertiary)" }}>No priorities locked yet.</span>
+                  <span style={{ fontSize: 12, color: "var(--text-muted)" }}>No priorities locked yet.</span>
                 )}
               </div>
             </div>
@@ -498,6 +501,7 @@ export const WeeklyReview = () => {
 
           <div style={{ display: "flex", alignItems: "center", gap: 10, paddingTop: 6 }}>
             <button 
+              type="button"
               onClick={() => setStep(1)} 
               className="btn-secondary" 
               style={{ padding: "8px 16px", fontSize: 13 }}

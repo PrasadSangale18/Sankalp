@@ -24,16 +24,23 @@ export const EveningChronicleModal: React.FC<EveningChronicleModalProps> = ({
   onClose
 }) => {
   const { items, addItem } = useStore();
+  const [today] = useState(() => new Date());
 
-  const todayStr = useMemo(() => new Date().toISOString().split('T')[0], []);
+  const todayStr = useMemo(() => today.toISOString().split('T')[0], [today]);
   const todayFormatted = useMemo(() => {
-    return new Date().toLocaleDateString('en-US', {
+    return today.toLocaleDateString('en-US', {
       weekday: 'long',
       month: 'long',
       day: 'numeric',
       year: 'numeric'
     });
-  }, []);
+  }, [today]);
+
+  const startOfTodayMs = useMemo(() => {
+    const d = new Date(today);
+    d.setHours(0, 0, 0, 0);
+    return d.getTime();
+  }, [today]);
 
   // Today's Pulse
   const todayPulse = useMemo(() => {
@@ -46,15 +53,13 @@ export const EveningChronicleModal: React.FC<EveningChronicleModalProps> = ({
 
   // Tasks completed today
   const completedToday = useMemo(() => {
-    const startOfToday = new Date();
-    startOfToday.setHours(0, 0, 0, 0);
     return items.filter(i => 
       (i.type === 'task' || !i.type) && 
       !i.deletedAt && 
       i.status === 'done' && 
-      (i.updatedAt || 0) >= startOfToday.getTime()
+      (i.updatedAt || 0) >= startOfTodayMs
     );
-  }, [items]);
+  }, [items, startOfTodayMs]);
 
   // Habits completed today
   const habitsDoneToday = useMemo(() => {
@@ -68,14 +73,12 @@ export const EveningChronicleModal: React.FC<EveningChronicleModalProps> = ({
 
   // Parked thoughts / distractions saved today
   const parkedThoughts = useMemo(() => {
-    const startOfToday = new Date();
-    startOfToday.setHours(0, 0, 0, 0);
     return items.filter(i => 
       !i.deletedAt && 
-      (i.createdAt || 0) >= startOfToday.getTime() && 
+      (i.createdAt || 0) >= startOfTodayMs && 
       (i.body && i.body.includes('Captured during deep work session'))
     );
-  }, [items]);
+  }, [items, startOfTodayMs]);
 
   // Dimensional breakdown
   const pillarBreakdown = useMemo(() => {

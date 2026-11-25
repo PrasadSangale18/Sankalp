@@ -124,7 +124,7 @@ export const SectionDirectoryModal: React.FC<SectionDirectoryModalProps> = ({
         'Dr. Huberman Brain Energy & Guise Elastic Habit Tier (Mini/Plus/Elite) systems'
       ],
       bestUsedFor: 'Breaking severe procrastination, evaluating high-stakes decisions, and diagnosing time wasters.',
-      statusBadge: '18 Tools · 25 Methods'
+      statusBadge: '19 Interactive Tools · 17 Frameworks'
     },
     {
       id: 'notes',
@@ -288,8 +288,8 @@ export const SectionDirectoryModal: React.FC<SectionDirectoryModalProps> = ({
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   selectedCategory === cat
-                    ? 'bg-[#2E7D5B] text-white shadow-xs'
-                    : 'bg-white dark:bg-[#191F1A] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.06] border border-slate-200/80 dark:border-white/[0.06]'
+                    ? 'sankalp-btn-primary shadow-xs'
+                    : 'bg-white dark:bg-white/[0.06] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.1] border border-slate-200/80 dark:border-white/[0.06]'
                 }`}
               >
                 {cat}
@@ -362,7 +362,7 @@ export const SectionDirectoryModal: React.FC<SectionDirectoryModalProps> = ({
                     onNavigateSection(section.id);
                     onClose();
                   }}
-                  className="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-[#2E7D5B] dark:bg-white/[0.05] dark:hover:bg-[#2E7D5B] text-slate-800 hover:text-white dark:text-slate-200 dark:hover:text-white text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer group-hover:bg-[#2E7D5B] group-hover:text-white"
+                  className="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-900 hover:text-white dark:bg-white/[0.05] dark:hover:bg-white dark:hover:text-black text-slate-800 dark:text-slate-200 text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer group-hover:bg-[#2E7D5B] group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-black theme-green-dark:group-hover:bg-[#2E7D5B] theme-green-dark:group-hover:text-white"
                 >
                   <span>Enter {section.name.split(' ')[0]}</span>
                   <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
