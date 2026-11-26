@@ -64,7 +64,7 @@ export const UserProfileMenu = ({
       <button
         type="button"
         onClick={() => setIsOpen(prev => !prev)}
-        className="flex items-center gap-2 p-0.5 xl:px-2.5 xl:py-1 rounded-xl bg-transparent xl:bg-white xl:dark:bg-[#111827] xl:border xl:border-slate-200 xl:dark:border-white/10 shadow-none xl:shadow-xs hover:border-slate-300 dark:hover:border-white/20 transition-all cursor-pointer outline-none"
+        className="flex items-center gap-2 p-0.5 xl:px-2.5 xl:py-1 rounded-xl bg-transparent xl:bg-[var(--bg-surface)] xl:border xl:border-[var(--border-default)] shadow-none xl:shadow-xs hover:border-[var(--border-strong)] transition-all cursor-pointer outline-none"
         title="Account & System Profile"
       >
         {/* Avatar Badge Nature Green Theme */}
@@ -76,15 +76,15 @@ export const UserProfileMenu = ({
 
         {/* Name & Subtitle - Desktop Only */}
         <div className="hidden xl:flex flex-col text-left leading-tight pr-1">
-          <span className="text-xs font-bold text-slate-900 dark:text-white whitespace-nowrap">
+          <span className="text-xs font-bold text-[var(--text-primary)] whitespace-nowrap">
             {user.name || "Prasad Sangale"}
           </span>
-          <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium whitespace-nowrap">
+          <span className="text-[10px] text-[var(--text-secondary)] font-medium whitespace-nowrap">
             Executive & Knowledge Lead
           </span>
         </div>
 
-        <ChevronDown size={12} className="hidden xl:block text-slate-400" />
+        <ChevronDown size={12} className="hidden xl:block text-[var(--text-tertiary)]" />
       </button>
 
       {/* Floating Dropdown Card matching Prahari (media_1791717165817.png) */}

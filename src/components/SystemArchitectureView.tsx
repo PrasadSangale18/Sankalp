@@ -2663,7 +2663,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           </div>
 
           {/* SECTION 8B: WARREN BUFFETT'S 5 GOLDEN RULES FOR EFFECTIVE PRODUCTIVITY */}
-          <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#111827] border border-amber-500/20 shadow-sm space-y-6">
+          <div className="p-6 sm:p-8 rounded-3xl bg-[var(--bg-surface)] border border-amber-500/20 shadow-sm space-y-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-white/[0.06]">
               <div>
                 <div className="flex items-center gap-2 text-xs font-bold font-mono uppercase tracking-wider text-amber-500 mb-1">
@@ -2785,7 +2785,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           </div>
 
           {/* SECTION 8C: 7 BEST PRODUCTIVITY TECHNIQUES (SHARED BY FAMOUS PEOPLE) */}
-          <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#111827] border border-emerald-500/20 shadow-sm space-y-6">
+          <div className="p-6 sm:p-8 rounded-3xl bg-[var(--bg-surface)] border border-emerald-500/20 shadow-sm space-y-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-white/[0.06]">
               <div>
                 <div className="flex items-center gap-2 text-xs font-bold font-mono uppercase tracking-wider text-[var(--accent-ink)] mb-1">
