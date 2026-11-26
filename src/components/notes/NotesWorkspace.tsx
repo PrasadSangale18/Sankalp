@@ -476,21 +476,24 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
           ? "1fr" 
           : isMobile 
             ? "1fr" 
-            : "240px 340px 1fr",
+            : "minmax(180px, 220px) minmax(240px, 290px) minmax(0, 1fr)",
         height: "calc(100vh - 120px)",
         minHeight: 640,
         borderRadius: 14,
         overflow: "hidden",
         border: "1px solid var(--border-default)",
         background: "var(--bg-surface)",
-        position: "relative"
+        position: "relative",
+        width: "100%",
+        maxWidth: "100%"
       }}
     >
       {/* ========================================================
           PANEL 1: LEFT SIDEBAR NAVIGATION (Apple Notes / Obsidian)
           ======================================================== */}
       {(!isFocusMode && (!isMobile || mobilePane === 'sidebar')) && (
-        <aside 
+        <nav 
+          aria-label="Notes navigation"
           style={{
             background: "var(--bg-surface-elevated)",
             borderRight: "1px solid var(--border-subtle)",
@@ -498,6 +501,8 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
             flexDirection: "column",
             height: "100%",
             overflowY: "auto",
+            overflowX: "hidden",
+            minWidth: 0,
             padding: "16px 12px",
             gap: 16
           }}
@@ -697,7 +702,7 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
             <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#10b981" }} />
             <span>Local Dexie Storage • Origin-Isolated</span>
           </div>
-        </aside>
+        </nav>
       )}
 
       {/* ========================================================
@@ -705,13 +710,15 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
           ======================================================== */}
       {(!isFocusMode && (!isMobile || mobilePane === 'list')) && (
         <section
+          aria-label="Notes list"
           style={{
             background: "var(--bg-surface)",
             borderRight: "1px solid var(--border-subtle)",
             display: "flex",
             flexDirection: "column",
             height: "100%",
-            overflow: "hidden"
+            overflow: "hidden",
+            minWidth: 0
           }}
         >
           {/* Header Row */}
@@ -879,7 +886,8 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
             flexDirection: "column",
             height: "100%",
             position: "relative",
-            overflow: "hidden"
+            overflow: "hidden",
+            minWidth: 0
           }}
         >
           {activeNote ? (
@@ -892,6 +900,7 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
                   background: 'var(--bg-surface-elevated)', 
                   borderBottom: '1px solid var(--border-subtle)', 
                   overflowX: 'auto', 
+                  maxWidth: '100%',
                   padding: '0 8px',
                   scrollbarWidth: 'none'
                 }}
@@ -902,6 +911,7 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
                     <button
                       key={n.id}
                       onClick={() => setSelectedNoteId(n.id)}
+                      className="shrink-0"
                       style={{
                         display: 'flex',
                         alignItems: 'center',
@@ -927,6 +937,7 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
                 })}
                 <button
                   onClick={handleCreateNewNote}
+                  className="shrink-0"
                   style={{ background: 'none', border: 'none', padding: '8px 10px', color: 'var(--text-tertiary)', cursor: 'pointer', display: 'flex', alignItems: 'center' }}
                   title="New Tab / Page (+)"
                 >

@@ -1658,8 +1658,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
 
         {/* PANEL B: CENTER INFINITE 2D CANVAS */}
         {activeView === 'canvas' && (
-        <main 
-          ref={canvasRef}
+        <div role="region" aria-label="Infinite 2D Canvas" ref={canvasRef}
           onMouseDown={handleMouseDownCanvas}
           onMouseMove={handleMouseMoveCanvas}
           onMouseUp={handleMouseUpCanvas}
@@ -2051,7 +2050,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
               </button>
             </div>
           </div>
-        </main>
+        </div>
         )}
 
         {/* PANEL B: FORCE GRAPH VIEW */}

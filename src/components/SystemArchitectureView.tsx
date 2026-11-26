@@ -31,6 +31,7 @@ import {
   ArrowUp
 } from 'lucide-react';
 import { useStore } from '../store';
+import { SankalpVisualArchitecture } from './architecture/SankalpVisualArchitecture';
 
 const ProcrastinationLabModal = lazy(() => import('./canvas/ProcrastinationLabModal').then(m => ({ default: m.ProcrastinationLabModal })));
 const AIReasoningLabModal = lazy(() => import('./canvas/AIReasoningLabModal').then(m => ({ default: m.AIReasoningLabModal })));
@@ -639,6 +640,11 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
          ========================================================================= */}
       {activeTab === 'overview' && (
         <div className="space-y-6">
+          {/* VISUAL ARCHITECTURE BLUEPRINT & PROCESS PIPELINE */}
+          <SankalpVisualArchitecture 
+            onNavigateSection={onNavigateSection}
+          />
+
           {/* SECTION 1: CLOSING THE EXISTING SOLUTION GAP (Prahari Executive Benchmark) */}
           <div className="p-6 rounded-3xl bg-amber-500/[0.04] dark:bg-amber-500/[0.02] border border-amber-500/20 shadow-xs">
             <div className="flex items-center gap-2 text-xs font-bold font-mono uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-4">
