@@ -279,7 +279,7 @@ export const NotionSidePeekPanel: React.FC<NotionSidePeekPanelProps> = ({
                     const isChecked = line.startsWith('- [x] ');
                     return (
                       <div key={i} className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
-                        <input type="checkbox" checked={isChecked} readOnly className="rounded text-[#2E7D5B]" />
+                        <input type="checkbox" checked={isChecked} readOnly className="rounded accent-[var(--accent-primary)]" />
                         <span className={isChecked ? 'line-through opacity-60' : ''}>{line.slice(6)}</span>
                       </div>
                     );
@@ -316,7 +316,7 @@ export const NotionSidePeekPanel: React.FC<NotionSidePeekPanelProps> = ({
               onChange={handleNotesChange}
               rows={12}
               placeholder="Write rich notes, documentation, sub-tasks, or research here. Any text typed will live-sync with your Mind Map..."
-              className="w-full p-4 rounded-2xl bg-[#F7F9F6] dark:bg-[#182118] border border-[#E1E8DF] dark:border-[#263326] text-xs font-mono leading-relaxed text-[#202820] dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:border-[var(--accent-primary)] dark:focus:border-[#72C68B] transition-colors resize-none"
+              className="w-full p-4 rounded-2xl bg-[var(--bg-base)] border border-[var(--border-default)] text-xs font-mono leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--border-focus)] transition-colors resize-none"
             />
           )}
         </div>
