@@ -400,8 +400,8 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
               if (onNewNote) onNewNote();
               else handleAddNote();
             }}
-            className="btn-primary"
-            style={{ gap: 6, padding: "6px 14px", fontSize: 12.5, whiteSpace: "nowrap" }}
+            className="btn-primary shrink-0 flex items-center justify-center whitespace-nowrap"
+            style={{ gap: 6, padding: "6px 14px", fontSize: 12.5 }}
             title="Create a new note"
           >
             <Plus size={13} strokeWidth={2.5} />

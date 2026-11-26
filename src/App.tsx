@@ -537,11 +537,11 @@ export default function App() {
           {(activeSection === "tasks" || activeSection === "dashboard" || activeSection === "today") && (
             <>
               {/* Workspace View Switcher (relocated from TopBar for cleaner header hierarchy) */}
-              <div className="flex items-center justify-between gap-2 mb-3">
+              <div className="flex items-center justify-between gap-2 mb-3 relative z-10">
                 <div
                   role="tablist"
                   aria-label="Task workspace views"
-                  className="inline-flex items-center gap-1 p-1 rounded-xl border"
+                  className="inline-flex items-center gap-1 p-1 rounded-xl border relative z-10 select-none"
                   style={{
                     background: 'var(--bg-surface)',
                     borderColor: 'var(--border-subtle)',
@@ -561,8 +561,13 @@ export default function App() {
                         type="button"
                         role="tab"
                         aria-selected={isActive}
-                        onClick={() => setTaskViewMode(v.id as any)}
-                        className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer"
+                        aria-label={v.label}
+                        data-testid={`workspace-tab-${v.id}`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setTaskViewMode(v.id as any);
+                        }}
+                        className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer relative z-10"
                         style={{
                           background: isActive ? 'var(--accent-bg)' : 'transparent',
                           color: isActive ? 'var(--accent-primary)' : 'var(--text-secondary)',
@@ -587,7 +592,7 @@ export default function App() {
                 </div>
               </div>
 
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode="popLayout" initial={false}>
               {taskViewMode === 'matrix' && (
                 <motion.div 
                   key="matrix"

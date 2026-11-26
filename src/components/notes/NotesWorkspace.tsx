@@ -871,7 +871,8 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
           PANEL 3: RIGHT EDITORIAL CANVAS (Full Featured Rich Writer)
           ======================================================== */}
       {(!isMobile || mobilePane === 'editor') && (
-        <main
+        <section
+          aria-label="Note editor"
           style={{
             background: "var(--bg-surface)",
             display: "flex",
@@ -1700,7 +1701,7 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
               </button>
             </div>
           )}
-        </main>
+        </section>
       )}
 
       {/* New Notebook Modal */}

@@ -597,7 +597,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
       {/* =========================================================================
           2. NAVIGATION PILLS: ARCHITECTURE SECTIONS
          ========================================================================= */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+      <div className="flex items-center gap-2 overflow-x-auto pb-2.5 custom-scrollbar scroll-smooth" role="tablist" aria-label="System Architecture Sections">
         {[
           { id: 'overview', label: 'Overview & Mission', icon: Fingerprint },
           { id: 'task-roadmap', label: 'Task Organization Roadmap', icon: Target },
@@ -1559,7 +1559,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
               </div>
 
               {/* Sample Presets */}
-              <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+              <div className="flex items-center gap-2 overflow-x-auto pb-2.5 custom-scrollbar scroll-smooth" role="tablist" aria-label="System Architecture Sections">
                 <span className="text-[11px] font-mono text-slate-400 shrink-0">Try Presets:</span>
                 {[
                   'Write an assignment',

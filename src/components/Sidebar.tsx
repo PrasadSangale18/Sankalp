@@ -96,6 +96,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
     };
   }, []);
 
+  const getInitials = (name?: string) => {
+    if (!name) return 'PS';
+    const parts = name.trim().split(/\s+/);
+    if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+    return name.slice(0, 2).toUpperCase() || 'PS';
+  };
+
   const navGroups: NavGroup[] = [
     {
       category: 'EXECUTION & FOCUS',
@@ -232,7 +239,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               {/* Profile Card Header */}
               <div className="p-2.5 rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] flex items-center gap-2.5 mb-2">
                 <div className="ui-avatar w-9 h-9 rounded-xl font-bold text-xs flex items-center justify-center shadow-xs shrink-0">
-                  {user?.name ? user.name.slice(0, 2).toUpperCase() : 'PS'}
+                  {getInitials(user?.name)}
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="text-xs font-bold text-[var(--text-primary)] truncate">
@@ -338,7 +345,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           >
             <div className="relative shrink-0">
               <div className="ui-avatar w-8 h-8 rounded-lg font-bold text-xs flex items-center justify-center shadow-xs">
-                {user?.name ? user.name.slice(0, 2).toUpperCase() : 'PS'}
+                {getInitials(user?.name)}
               </div>
               <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-[var(--status-success)] ring-2 ring-[var(--bg-sidebar)]" />
             </div>

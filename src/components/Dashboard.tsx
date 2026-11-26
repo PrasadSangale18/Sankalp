@@ -584,9 +584,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
               }}
             >
               {[
-                { id: 'all', label: 'All', icon: Globe, count: items.filter(i => !i.deletedAt && !i.isArchived).length },
-                { id: 'mental', label: 'Mind', icon: Brain, count: lifeProgression.notesCount },
-                { id: 'physical', label: 'Body', icon: Flame, count: lifeProgression.habitsCount },
+                { id: 'all', label: 'All', icon: Globe, count: items.filter(i => !i.deletedAt && !i.isArchived && (i.type === 'task' || !i.type)).length },
+                { id: 'mental', label: 'Mind', icon: Brain, count: lifeProgression.mental.total },
+                { id: 'physical', label: 'Body', icon: Flame, count: lifeProgression.physical.total },
                 { id: 'financial', label: 'Wealth', icon: Briefcase, count: lifeProgression.financial.total },
                 { id: 'relational', label: 'People', icon: HeartHandshake, count: lifeProgression.relational.total },
                 { id: 'spiritual', label: 'Spirit', icon: Sparkles, count: lifeProgression.spiritual.total }
