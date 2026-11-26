@@ -23,7 +23,7 @@ interface TaskModalProps {
 
 const STATUS_OPTIONS: { id: TaskStatus; label: string; color: string }[] = [
   { id: 'todo', label: 'To Do', color: '#94a3b8' },
-  { id: 'doing', label: 'Doing', color: '#2E7D5B' },
+  { id: 'doing', label: 'Doing', color: 'var(--accent-primary)' },
   { id: 'waiting', label: 'Waiting', color: '#818cf8' },
   { id: 'done', label: 'Done', color: '#4CAF50' },
   { id: 'dropped', label: 'Dropped', color: '#ef4444' },
@@ -32,7 +32,7 @@ const STATUS_OPTIONS: { id: TaskStatus; label: string; color: string }[] = [
 const PRIORITY_OPTIONS: { id: PriorityLevel; label: string; color: string }[] = [
   { id: 'critical', label: 'Critical', color: '#ef4444' },
   { id: 'high', label: 'High', color: '#818cf8' },
-  { id: 'normal', label: 'Normal', color: '#39845A' },
+  { id: 'normal', label: 'Normal', color: 'var(--accent-primary)' },
   { id: 'low', label: 'Low', color: '#64748b' },
 ];
 

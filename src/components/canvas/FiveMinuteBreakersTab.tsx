@@ -420,7 +420,7 @@ export const FiveMinuteBreakersTab: React.FC<FiveMinuteBreakersTabProps> = ({
           <div className="p-5 rounded-3xl bg-gradient-to-br from-emerald-500/10 via-teal-500/5 to-transparent border border-emerald-500/30 shadow-md space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-2xl bg-[var(--accent-bg)] text-[var(--accent-ink)] border border-[var(--accent-border)] flex items-center justify-center">
                   <Zap size={20} className="fill-current" />
                 </div>
                 <div>

@@ -34,7 +34,7 @@ export function getCircadianEnergy(hour: number): CircadianInfo {
       label: 'Prime Time Peak',
       badge: '⚡ Peak Focus',
       description: 'Biological Prime Time: High-cognition deep work',
-      colorClass: 'text-[#2E7D5B] dark:text-[#72C68B] bg-[#2E7D5B]/10 border-[#2E7D5B]/30 dark:border-[#39845A]/30'
+      colorClass: 'text-[var(--accent-ink)] bg-[#2E7D5B]/10 border-[var(--accent-primary)]/30 dark:border-[#39845A]/30'
     };
   }
   if (hour >= 12 && hour < 14) {
@@ -57,7 +57,7 @@ export function getCircadianEnergy(hour: number): CircadianInfo {
     label: 'Evening Shutdown',
     badge: '🌙 Wind-down',
     description: 'Daily shutdown ritual, review & rest',
-    colorClass: 'text-[#2E7D5B] dark:text-[#72C68B] bg-[#2E7D5B]/10 border-[#2E7D5B]/20 dark:border-[#39845A]/20'
+    colorClass: 'text-[var(--accent-ink)] bg-[#2E7D5B]/10 border-[var(--accent-primary)]/20 dark:border-[#39845A]/20'
   };
 }
 
@@ -385,7 +385,7 @@ export const DailyPlannerUtil: React.FC = () => {
                 <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
                   Daily Planner
                 </h1>
-                <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20 dark:border-[#39845A]/20">
+                <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#2E7D5B]/10 text-[var(--accent-ink)] border border-[var(--accent-primary)]/20 dark:border-[#39845A]/20">
                   Tool #4 • Chronobiology
                 </span>
               </div>
@@ -414,7 +414,7 @@ export const DailyPlannerUtil: React.FC = () => {
               className="p-1.5 rounded-lg hover:bg-slate-800 hover:text-slate-200 transition-colors"
               title="Bookmark tool"
             >
-              <Bookmark size={18} className={isBookmarked ? 'fill-[#2E7D5B] dark:fill-[#72C68B] text-[#2E7D5B] dark:text-[#72C68B]' : ''} />
+              <Bookmark size={18} className={isBookmarked ? 'fill-[#2E7D5B] dark:fill-[#72C68B] text-[var(--accent-ink)]' : ''} />
             </button>
             <button 
               type="button" 
@@ -422,7 +422,7 @@ export const DailyPlannerUtil: React.FC = () => {
               className="p-1.5 rounded-lg hover:bg-slate-800 hover:text-slate-200 transition-colors"
               title="Star tool"
             >
-              <Star size={18} className={isStarred ? 'fill-[#2E7D5B] dark:fill-[#72C68B] text-[#2E7D5B] dark:text-[#72C68B]' : ''} />
+              <Star size={18} className={isStarred ? 'fill-[#2E7D5B] dark:fill-[#72C68B] text-[var(--accent-ink)]' : ''} />
             </button>
           </div>
         </div>
@@ -437,7 +437,7 @@ export const DailyPlannerUtil: React.FC = () => {
         <button
           type="button"
           onClick={() => changeDay(-1)}
-          className="p-2 rounded-lg border border-[#414441] bg-[#141A22] hover:bg-[#1E2631] text-[#2E7D5B] dark:text-[#72C68B] transition-colors cursor-pointer flex items-center justify-center shadow-xs"
+          className="p-2 rounded-lg border border-[#414441] bg-[#141A22] hover:bg-[#1E2631] text-[var(--accent-ink)] transition-colors cursor-pointer flex items-center justify-center shadow-xs"
           title="Previous day"
         >
           <span className="font-bold text-xs leading-none">◀</span>
@@ -460,7 +460,7 @@ export const DailyPlannerUtil: React.FC = () => {
           <button
             type="button"
             onClick={() => changeDay(1)}
-            className="p-2 rounded-lg border border-[#414441] bg-[#141A22] hover:bg-[#1E2631] text-[#2E7D5B] dark:text-[#72C68B] transition-colors cursor-pointer flex items-center justify-center shadow-xs"
+            className="p-2 rounded-lg border border-[#414441] bg-[#141A22] hover:bg-[#1E2631] text-[var(--accent-ink)] transition-colors cursor-pointer flex items-center justify-center shadow-xs"
             title="Next day"
           >
             <span className="font-bold text-xs leading-none">▶</span>
@@ -471,7 +471,7 @@ export const DailyPlannerUtil: React.FC = () => {
       {/* 3 METRIC STAT CARDS */}
       <div className="grid grid-cols-3 gap-3">
         <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center">
-          <div className="text-2xl font-bold text-[#2E7D5B] dark:text-[#72C68B] font-mono">{scheduledCount}</div>
+          <div className="text-2xl font-bold text-[var(--accent-ink)] font-mono">{scheduledCount}</div>
           <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1">
             Scheduled
           </div>
@@ -496,11 +496,11 @@ export const DailyPlannerUtil: React.FC = () => {
       <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-sky-500/10 to-amber-500/10 border border-emerald-500/20 space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <RefreshCw size={15} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+            <RefreshCw size={15} className="text-[var(--accent-ink)]" />
             <span className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider font-mono">
               The 4-Quarter Comeback & Task Batching
             </span>
-            <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B] font-mono font-bold">
+            <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#2E7D5B]/15 text-[var(--accent-ink)] font-mono font-bold">
               Hacks #9 & #10
             </span>
           </div>
@@ -513,7 +513,7 @@ export const DailyPlannerUtil: React.FC = () => {
           {/* Q1 */}
           <div className={`p-2.5 rounded-xl border transition-all ${
             currentHour >= 6 && currentHour < 11 
-              ? 'bg-[#2E7D5B]/15 border-[#2E7D5B] shadow-xs' 
+              ? 'bg-[#2E7D5B]/15 border-[var(--accent-primary)] shadow-xs' 
               : currentHour >= 11 
                 ? 'bg-slate-800/40 border-slate-700/60 opacity-70' 
                 : 'bg-[#141A22] border-[#414441]'
@@ -610,10 +610,10 @@ export const DailyPlannerUtil: React.FC = () => {
             <button
               type="button"
               onClick={handleLoadDevotTemplate}
-              className="px-2.5 py-1 rounded-md border border-[#2E7D5B]/40 dark:border-[#39845A]/40 bg-[#2E7D5B]/10 hover:bg-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-2.5 py-1 rounded-md border border-[var(--accent-primary)]/40 dark:border-[#39845A]/40 bg-[#2E7D5B]/10 hover:bg-[#2E7D5B]/20 text-[var(--accent-ink)] text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
               title="Auto-load chronobiology time-blocked day based on DEVOT / Iva P. research"
             >
-              <Sparkles size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+              <Sparkles size={13} className="text-[var(--accent-ink)]" />
               <span>DEVOT Schedule</span>
             </button>
             <button
@@ -655,7 +655,7 @@ export const DailyPlannerUtil: React.FC = () => {
                 >
                   <div className="col-span-5 sm:col-span-4 flex flex-col sm:flex-row sm:items-center gap-1.5 select-none pr-2">
                     <span className={`font-medium ${
-                      isCurrentHour ? 'text-[#2E7D5B] dark:text-[#72C68B] font-bold' : isPastHour ? 'text-slate-500' : 'text-slate-300'
+                      isCurrentHour ? 'text-[var(--accent-ink)] font-bold' : isPastHour ? 'text-slate-500' : 'text-slate-300'
                     }`}>
                       {slot.label}
                     </span>
@@ -680,7 +680,7 @@ export const DailyPlannerUtil: React.FC = () => {
                         }}
                         placeholder="Type task or activity..."
                         autoFocus
-                        className="flex-1 bg-[#1A222D] px-2.5 py-1 rounded border border-[#2E7D5B] dark:border-[#39845A] outline-none text-xs text-white"
+                        className="flex-1 bg-[#1A222D] px-2.5 py-1 rounded border border-[var(--accent-primary)] dark:border-[#39845A] outline-none text-xs text-white"
                       />
                     ) : (
                       <div

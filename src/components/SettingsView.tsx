@@ -359,7 +359,7 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
             <span 
               className="ui-pill" 
               style={{ 
-                color: status === 'synced' ? '#10b981' : status === 'error' ? '#f43f5e' : status === 'syncing' ? '#2E7D5B' : 'var(--text-secondary)',
+                color: status === 'synced' ? '#10b981' : status === 'error' ? '#f43f5e' : status === 'syncing' ? 'var(--accent-ink)' : 'var(--text-secondary)',
                 borderColor: status === 'synced' ? 'rgba(16,185,129,0.3)' : status === 'error' ? 'rgba(244,63,94,0.3)' : status === 'syncing' ? 'rgba(46,125,91,0.3)' : 'var(--border-subtle)',
                 background: status === 'synced' ? 'rgba(16,185,129,0.08)' : status === 'syncing' ? 'rgba(46,125,91,0.08)' : 'rgba(255,255,255,0.04)',
                 fontWeight: 600,

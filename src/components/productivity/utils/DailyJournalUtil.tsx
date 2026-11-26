@@ -394,7 +394,7 @@ export const DailyJournalUtil: React.FC = () => {
             <button 
               type="button" 
               onClick={() => setViewMode(v => v === 'split' ? 'stacked' : 'split')} 
-              className={`p-1.5 rounded-lg hover:bg-slate-800 hover:text-slate-200 transition-colors ${viewMode === 'split' ? 'text-[#2E7D5B] dark:text-[#72C68B] bg-slate-800/60' : ''}`}
+              className={`p-1.5 rounded-lg hover:bg-slate-800 hover:text-slate-200 transition-colors ${viewMode === 'split' ? 'text-[var(--accent-ink)] bg-slate-800/60' : ''}`}
               title="Toggle split/side view"
             >
               <Columns2 size={18} />
@@ -413,7 +413,7 @@ export const DailyJournalUtil: React.FC = () => {
               className="p-1.5 rounded-lg hover:bg-slate-800 hover:text-slate-200 transition-colors"
               title="Bookmark tool"
             >
-              <Bookmark size={18} className={isBookmarked ? 'fill-[#2E7D5B] dark:fill-[#72C68B] text-[#2E7D5B] dark:text-[#72C68B]' : ''} />
+              <Bookmark size={18} className={isBookmarked ? 'fill-[#2E7D5B] dark:fill-[#72C68B] text-[var(--accent-ink)]' : ''} />
             </button>
             <button 
               type="button" 
@@ -421,7 +421,7 @@ export const DailyJournalUtil: React.FC = () => {
               className="p-1.5 rounded-lg hover:bg-slate-800 hover:text-slate-200 transition-colors"
               title="Star tool"
             >
-              <Star size={18} className={isStarred ? 'fill-[#2E7D5B] dark:fill-[#72C68B] text-[#2E7D5B] dark:text-[#72C68B]' : ''} />
+              <Star size={18} className={isStarred ? 'fill-[#2E7D5B] dark:fill-[#72C68B] text-[var(--accent-ink)]' : ''} />
             </button>
           </div>
         </div>
@@ -530,11 +530,11 @@ export const DailyJournalUtil: React.FC = () => {
                 }}
                 className={`group px-3 py-1.5 rounded-lg text-xs font-mono shrink-0 transition-all cursor-pointer flex items-center gap-2 border ${
                   isSelected
-                    ? 'bg-[#1E2632] border-[#2E7D5B]/50 dark:border-[#39845A]/50 text-white shadow-sm'
+                    ? 'bg-[#1E2632] border-[var(--accent-primary)]/50 dark:border-[#39845A]/50 text-white shadow-sm'
                     : 'bg-[#141A22] border-[#414441] text-slate-400 hover:text-slate-200 hover:border-slate-600'
                 }`}
               >
-                <CalendarIcon size={12} className={isSelected ? 'text-[#2E7D5B] dark:text-[#72C68B]' : 'text-slate-500'} />
+                <CalendarIcon size={12} className={isSelected ? 'text-[var(--accent-ink)]' : 'text-slate-500'} />
                 <span>{entry.date}</span>
                 {isSelected && (
                   <span

@@ -184,7 +184,7 @@ ${recommendation.verdict}: ${recommendation.description}
       <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Scale className="w-5 h-5 text-[#2E7D5B] dark:text-[#72C68B]" />
+            <Scale className="w-5 h-5 text-[var(--accent-ink)]" />
             <span>Weighted Pros & Cons Decision Matrix</span>
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">Algorithmic decision-making with importance weights and net verdict</p>
@@ -222,14 +222,14 @@ ${recommendation.verdict}: ${recommendation.description}
 
       {/* New Decision Form */}
       {isCreatingNew && (
-        <form onSubmit={handleCreateDecision} className="p-4 rounded-2xl bg-white dark:bg-[#191a19] border border-[#2E7D5B]/30 dark:border-[#39845A]/30 shadow-md flex items-center gap-2">
+        <form onSubmit={handleCreateDecision} className="p-4 rounded-2xl bg-white dark:bg-[#191a19] border border-[var(--accent-primary)]/30 dark:border-[#39845A]/30 shadow-md flex items-center gap-2">
           <input
             type="text"
             value={newDecisionTitle}
             onChange={(e) => setNewDecisionTitle(e.target.value)}
             placeholder="What decision or dilemma are you evaluating?"
             autoFocus
-            className="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A]"
+            className="flex-1 px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-[var(--accent-primary)] dark:focus:border-[#39845A]"
           />
           <button
             type="submit"

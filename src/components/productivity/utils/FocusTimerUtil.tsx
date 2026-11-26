@@ -278,7 +278,7 @@ export const FocusTimerUtil: React.FC = () => {
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
                 Focus Mode Timer
               </h1>
-              <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20 dark:border-[#39845A]/20">
+              <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#2E7D5B]/10 text-[var(--accent-ink)] border border-[var(--accent-primary)]/20 dark:border-[#39845A]/20">
                 Tool #7 • Empirical Focus
               </span>
             </div>
@@ -306,7 +306,7 @@ export const FocusTimerUtil: React.FC = () => {
               className="p-1.5 rounded-lg hover:bg-slate-800 hover:text-slate-200 transition-colors"
               title="Bookmark tool"
             >
-              <Bookmark size={18} className={isBookmarked ? 'fill-[#2E7D5B] dark:fill-[#72C68B] text-[#2E7D5B] dark:text-[#72C68B]' : ''} />
+              <Bookmark size={18} className={isBookmarked ? 'fill-[#2E7D5B] dark:fill-[#72C68B] text-[var(--accent-ink)]' : ''} />
             </button>
             <button 
               type="button" 
@@ -314,7 +314,7 @@ export const FocusTimerUtil: React.FC = () => {
               className="p-1.5 rounded-lg hover:bg-slate-800 hover:text-slate-200 transition-colors"
               title="Star tool"
             >
-              <Star size={18} className={isStarred ? 'fill-[#2E7D5B] dark:fill-[#72C68B] text-[#2E7D5B] dark:text-[#72C68B]' : ''} />
+              <Star size={18} className={isStarred ? 'fill-[#2E7D5B] dark:fill-[#72C68B] text-[var(--accent-ink)]' : ''} />
             </button>
           </div>
         </div>
@@ -340,7 +340,7 @@ export const FocusTimerUtil: React.FC = () => {
       <div className="space-y-2">
         <div className="flex items-center justify-between">
           <label className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
-            <Zap size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+            <Zap size={13} className="text-[var(--accent-ink)]" />
             <span>Science-Backed Focus Boosters (DEVOT / Empirical Ratios)</span>
           </label>
           <span className="text-[11px] text-slate-500">Auto-tunes work/rest ratio</span>
@@ -355,12 +355,12 @@ export const FocusTimerUtil: React.FC = () => {
                 onClick={() => handleSelectBooster(booster)}
                 className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-1.5 ${
                   isSelected
-                    ? 'bg-[#2E7D5B] dark:bg-[#39845A]/15 border-[#2E7D5B] dark:border-[#39845A] shadow-xs'
+                    ? 'bg-[#2E7D5B] dark:bg-[#39845A]/15 border-[var(--accent-primary)] dark:border-[#39845A] shadow-xs'
                     : 'bg-[#141A22] border-[#414441] hover:border-slate-500'
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className={`text-xs font-bold ${isSelected ? 'text-[#2E7D5B] dark:text-[#72C68B]' : 'text-slate-200'}`}>
+                  <span className={`text-xs font-bold ${isSelected ? 'text-[var(--accent-ink)]' : 'text-slate-200'}`}>
                     {booster.name}
                   </span>
                   <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700/60">
@@ -424,7 +424,7 @@ export const FocusTimerUtil: React.FC = () => {
         {/* Circular Dial */}
         <div className={`w-64 h-64 rounded-full border-[3px] flex flex-col items-center justify-center transition-all ${
           mode === 'focus' 
-            ? 'border-[#2E7D5B] dark:border-[#39845A] shadow-lg shadow-[#2E7D5B]/10' 
+            ? 'border-[var(--accent-primary)] dark:border-[#39845A] shadow-lg shadow-[#2E7D5B]/10' 
             : 'border-emerald-500 shadow-lg shadow-emerald-500/10'
         }`}>
           <span className="text-xs uppercase tracking-widest text-slate-400 font-semibold mb-1">
@@ -503,7 +503,7 @@ export const FocusTimerUtil: React.FC = () => {
       {/* 4 STAT METRIC CARDS */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center">
-          <div className="text-2xl font-bold text-[#2E7D5B] dark:text-[#72C68B] font-mono">{sessions.length}</div>
+          <div className="text-2xl font-bold text-[var(--accent-ink)] font-mono">{sessions.length}</div>
           <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1">
             Sessions
           </div>
@@ -524,7 +524,7 @@ export const FocusTimerUtil: React.FC = () => {
         </div>
 
         <div className="p-4 rounded-xl bg-[#141A22] border border-[#414441] text-center">
-          <div className="text-2xl font-bold text-[#2E7D5B] dark:text-[#72C68B] font-mono">{longestSessionMins}m</div>
+          <div className="text-2xl font-bold text-[var(--accent-ink)] font-mono">{longestSessionMins}m</div>
           <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1">
             Longest
           </div>

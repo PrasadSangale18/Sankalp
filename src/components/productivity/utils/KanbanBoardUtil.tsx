@@ -264,7 +264,7 @@ export const KanbanBoardUtil: React.FC = () => {
     }
     if (lower === 'should' || lower === 'should have') {
       return (
-        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/30 dark:border-[#39845A]/30 inline-block font-mono">
+        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#2E7D5B]/20 text-[var(--accent-ink)] border border-[var(--accent-primary)]/30 dark:border-[#39845A]/30 inline-block font-mono">
           Should Have
         </span>
       );
@@ -292,7 +292,7 @@ export const KanbanBoardUtil: React.FC = () => {
     }
     if (lower === 'medium') {
       return (
-        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/30 dark:border-[#39845A]/30 inline-block">
+        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#2E7D5B]/20 text-[var(--accent-ink)] border border-[var(--accent-primary)]/30 dark:border-[#39845A]/30 inline-block">
           Medium
         </span>
       );
@@ -356,7 +356,7 @@ export const KanbanBoardUtil: React.FC = () => {
           <button 
             type="button"
             onClick={() => setIsBookmarked(!isBookmarked)}
-            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isBookmarked ? 'text-[#2E7D5B] dark:text-[#72C68B]' : 'hover:text-slate-200'}`}
+            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isBookmarked ? 'text-[var(--accent-ink)]' : 'hover:text-slate-200'}`}
             title="Bookmark"
           >
             <Bookmark size={16} className={isBookmarked ? 'fill-[#2E7D5B] dark:fill-[#72C68B]' : ''} />
@@ -364,7 +364,7 @@ export const KanbanBoardUtil: React.FC = () => {
           <button 
             type="button"
             onClick={() => setIsStarred(!isStarred)}
-            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isStarred ? 'text-[#2E7D5B] dark:text-[#72C68B]' : 'hover:text-slate-200'}`}
+            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isStarred ? 'text-[var(--accent-ink)]' : 'hover:text-slate-200'}`}
             title="Star"
           >
             <Star size={16} className={isStarred ? 'fill-[#2E7D5B] dark:fill-[#72C68B]' : ''} />
@@ -465,7 +465,7 @@ export const KanbanBoardUtil: React.FC = () => {
               onDragLeave={handleDragLeave}
               onDrop={(e) => handleDrop(e, col.id)}
               className={`rounded-xl border bg-[#181F19] p-3 flex flex-col min-h-[460px] transition-colors ${
-                isOver ? 'border-[#2E7D5B]/80 bg-[#243528]' : 'border-[#303B30]'
+                isOver ? 'border-[var(--accent-primary)]/80 bg-[#243528]' : 'border-[#303B30]'
               }`}
             >
               {/* Column Header */}
@@ -506,7 +506,7 @@ export const KanbanBoardUtil: React.FC = () => {
                               onChange={(e) => setEditingText(e.target.value)}
                               placeholder="Task text..."
                               autoFocus
-                              className="w-full px-2.5 py-1.5 rounded bg-[#12161A] border border-[#414441] text-xs text-slate-100 outline-none focus:border-[#2E7D5B] dark:focus:border-[#72C68B]"
+                              className="w-full px-2.5 py-1.5 rounded bg-[#12161A] border border-[#414441] text-xs text-slate-100 outline-none focus:border-[var(--accent-primary)] dark:focus:border-[#72C68B]"
                             />
                             <div className="flex items-center gap-2">
                               <input
@@ -615,7 +615,7 @@ export const KanbanBoardUtil: React.FC = () => {
                     }}
                     placeholder="Task description..."
                     autoFocus
-                    className="w-full px-2.5 py-1.5 rounded bg-[#12161A] border border-[#414441] text-xs text-slate-100 outline-none focus:border-[#2E7D5B] dark:focus:border-[#72C68B]"
+                    className="w-full px-2.5 py-1.5 rounded bg-[#12161A] border border-[#414441] text-xs text-slate-100 outline-none focus:border-[var(--accent-primary)] dark:focus:border-[#72C68B]"
                   />
                   <div className="flex items-center gap-2">
                     <input
@@ -648,7 +648,7 @@ export const KanbanBoardUtil: React.FC = () => {
                         key={tag}
                         type="button"
                         onClick={() => setNewCardLabel(tag)}
-                        className="px-1.5 py-0.5 rounded text-[9px] font-mono font-semibold bg-white/[0.04] hover:bg-[#2E7D5B]/20 text-slate-400 hover:text-[#2E7D5B] dark:text-[#72C68B] transition-colors cursor-pointer"
+                        className="px-1.5 py-0.5 rounded text-[9px] font-mono font-semibold bg-white/[0.04] hover:bg-[#2E7D5B]/20 text-slate-400 hover:text-[var(--accent-ink)] transition-colors cursor-pointer"
                       >
                         {tag}
                       </button>

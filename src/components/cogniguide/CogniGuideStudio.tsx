@@ -669,7 +669,7 @@ export const CogniGuideStudio: React.FC<CogniGuideStudioProps> = ({
                 <button
                   type="button"
                   onClick={handleSaveToNotes}
-                  className="px-3 py-1.5 rounded-xl bg-[#2E7D5B]/15 hover:bg-[#2E7D5B]/25 text-[#2E7D5B] dark:text-[#72C68B] text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl bg-[var(--accent-bg)] hover:opacity-90 text-[var(--accent-ink)] border border-[var(--accent-border)] text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
                 >
                   {saveFeedback ? <Check size={13} className="text-emerald-500" /> : <BookOpen size={13} />}
                   <span>{saveFeedback ? 'Saved!' : 'Save to Notes'}</span>
@@ -961,7 +961,7 @@ export const CogniGuideStudio: React.FC<CogniGuideStudioProps> = ({
               <button
                 type="button"
                 onClick={handleSaveToNotes}
-                className="px-3.5 py-1.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] text-white text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5"
+                className="px-3.5 py-1.5 rounded-xl bg-[var(--accent-primary)] hover:opacity-95 text-[var(--accent-text)] text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5"
               >
                 {saveFeedback ? <Check size={13} /> : <BookOpen size={13} />}
                 <span>{saveFeedback ? 'Saved in Notes' : 'Save as Note'}</span>

@@ -104,7 +104,7 @@ export const NotionSidePeekPanel: React.FC<NotionSidePeekPanelProps> = ({
           {breadcrumbs.map((crumb, idx) => (
             <React.Fragment key={idx}>
               <ChevronRight size={11} className="shrink-0 text-slate-400" />
-              <span className={`truncate max-w-[100px] shrink-0 ${idx === breadcrumbs.length - 1 ? 'font-bold text-[#2E7D5B] dark:text-[#72C68B]' : ''}`}>
+              <span className={`truncate max-w-[100px] shrink-0 ${idx === breadcrumbs.length - 1 ? 'font-bold text-[var(--accent-ink)]' : ''}`}>
                 {crumb}
               </span>
             </React.Fragment>
@@ -119,7 +119,7 @@ export const NotionSidePeekPanel: React.FC<NotionSidePeekPanelProps> = ({
             className="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-colors cursor-pointer"
             title="Copy Page Markdown"
           >
-            {copied ? <Check size={14} className="text-[#2E7D5B] dark:text-[#72C68B]" /> : <Copy size={14} />}
+            {copied ? <Check size={14} className="text-[var(--accent-ink)]" /> : <Copy size={14} />}
           </button>
 
           <button
@@ -142,7 +142,7 @@ export const NotionSidePeekPanel: React.FC<NotionSidePeekPanelProps> = ({
             <div 
               className="w-9 h-9 rounded-xl flex items-center justify-center font-mono font-black text-sm shadow-2xs border"
               style={{
-                backgroundColor: node.color || '#2E7D5B',
+                backgroundColor: node.color || 'var(--accent-primary)',
                 color: '#FFFFFF',
                 borderColor: 'rgba(255,255,255,0.2)'
               }}
@@ -174,7 +174,7 @@ export const NotionSidePeekPanel: React.FC<NotionSidePeekPanelProps> = ({
             <select
               value={node.pillar || 'mental'}
               onChange={(e) => onUpdateProperty(node.id, 'pillar', e.target.value)}
-              className="bg-white dark:bg-[#111711] border border-[#E1E8DF] dark:border-[#263326] rounded-lg px-2 py-0.5 text-xs font-bold text-[#2E7D5B] dark:text-[#72C68B] cursor-pointer outline-none"
+              className="bg-white dark:bg-[#111711] border border-[#E1E8DF] dark:border-[#263326] rounded-lg px-2 py-0.5 text-xs font-bold text-[var(--accent-ink)] cursor-pointer outline-none"
             >
               <option value="mental">Mental & Cognitive</option>
               <option value="physical">Physical Health</option>
@@ -254,7 +254,7 @@ export const NotionSidePeekPanel: React.FC<NotionSidePeekPanelProps> = ({
             <button
               type="button"
               onClick={() => setIsPreview(prev => !prev)}
-              className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#EAF2E8] dark:bg-[#202C20] text-[#2E7D5B] dark:text-[#72C68B] cursor-pointer hover:bg-[#DCE5D8] transition-colors"
+              className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#EAF2E8] dark:bg-[#202C20] text-[var(--accent-ink)] cursor-pointer hover:bg-[#DCE5D8] transition-colors"
             >
               {isPreview ? <Edit3 size={12} /> : <Eye size={12} />}
               <span>{isPreview ? 'Edit' : 'Preview'}</span>
@@ -287,7 +287,7 @@ export const NotionSidePeekPanel: React.FC<NotionSidePeekPanelProps> = ({
                   if (line.startsWith('- ') || line.startsWith('• ')) {
                     return (
                       <div key={i} className="flex items-start gap-2 pl-2 text-slate-700 dark:text-slate-300">
-                        <span className="text-[#2E7D5B] mt-0.5">•</span>
+                        <span className="text-[var(--accent-ink)] mt-0.5">•</span>
                         <span>{line.slice(2)}</span>
                       </div>
                     );
@@ -316,7 +316,7 @@ export const NotionSidePeekPanel: React.FC<NotionSidePeekPanelProps> = ({
               onChange={handleNotesChange}
               rows={12}
               placeholder="Write rich notes, documentation, sub-tasks, or research here. Any text typed will live-sync with your Mind Map..."
-              className="w-full p-4 rounded-2xl bg-[#F7F9F6] dark:bg-[#182118] border border-[#E1E8DF] dark:border-[#263326] text-xs font-mono leading-relaxed text-[#202820] dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:border-[#2E7D5B] dark:focus:border-[#72C68B] transition-colors resize-none"
+              className="w-full p-4 rounded-2xl bg-[#F7F9F6] dark:bg-[#182118] border border-[#E1E8DF] dark:border-[#263326] text-xs font-mono leading-relaxed text-[#202820] dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:border-[var(--accent-primary)] dark:focus:border-[#72C68B] transition-colors resize-none"
             />
           )}
         </div>
@@ -333,7 +333,7 @@ export const NotionSidePeekPanel: React.FC<NotionSidePeekPanelProps> = ({
             <button
               type="button"
               onClick={() => onOpenInNotes(node.noteId, title)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E1E8DF] dark:border-[#263326] bg-white dark:bg-[#182118] text-xs font-semibold text-[#202820] dark:text-slate-200 hover:border-[#2E7D5B] transition-all cursor-pointer shadow-2xs"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E1E8DF] dark:border-[#263326] bg-white dark:bg-[#182118] text-xs font-semibold text-[#202820] dark:text-slate-200 hover:border-[var(--accent-primary)] transition-all cursor-pointer shadow-2xs"
               title="Open full note in Notes Workspace"
             >
               <ExternalLink size={12} />

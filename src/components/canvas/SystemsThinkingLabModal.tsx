@@ -1212,7 +1212,7 @@ ${concepts.map(c => `## ${c.id}. ${c.name}
 
         {/* Footer */}
         <div className="p-4 px-6 border-t border-white/[0.08] flex items-center justify-between text-xs text-slate-400 bg-[#141A14]">
-          <span className="font-mono text-[11px] text-[#72C68B]">
+          <span className="font-mono text-[11px] text-[var(--accent-ink)]">
             Sankalp Systems Thinking Engine • First-Principles Architecture
           </span>
           <span className="text-[11px] italic">

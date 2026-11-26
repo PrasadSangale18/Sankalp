@@ -63,7 +63,7 @@ export const WpmEstimatorUtil: React.FC = () => {
       <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Gauge className="w-5 h-5 text-[#2E7D5B] dark:text-[#72C68B]" />
+            <Gauge className="w-5 h-5 text-[var(--accent-ink)]" />
             <span>Words Per Minute (WPM) Estimator</span>
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">Measure words per minute and accuracy across customizable passages</p>
@@ -77,7 +77,7 @@ export const WpmEstimatorUtil: React.FC = () => {
               onClick={() => { setCategory(cat); handleReset(); }}
               className={`px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
                 category === cat
-                  ? 'bg-white dark:bg-[#414441] text-[#2E7D5B] dark:text-[#72C68B] shadow-xs'
+                  ? 'bg-white dark:bg-[#414441] text-[var(--accent-ink)] shadow-xs'
                   : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -98,7 +98,7 @@ export const WpmEstimatorUtil: React.FC = () => {
             value={customText}
             onChange={(e) => { setCustomText(e.target.value); handleReset(); }}
             placeholder="Paste document text, essay, or code to benchmark..."
-            className="w-full p-3 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs font-mono text-slate-900 dark:text-white outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A]"
+            className="w-full p-3 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs font-mono text-slate-900 dark:text-white outline-none focus:border-[var(--accent-primary)] dark:focus:border-[#39845A]"
           />
         </div>
       )}
@@ -109,7 +109,7 @@ export const WpmEstimatorUtil: React.FC = () => {
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] text-center">
             <span className="text-[10px] font-mono uppercase text-slate-400 block">Current Velocity</span>
-            <span className="text-3xl font-black text-[#2E7D5B] dark:text-[#72C68B] font-mono mt-0.5 block">{wpm}</span>
+            <span className="text-3xl font-black text-[var(--accent-ink)] font-mono mt-0.5 block">{wpm}</span>
             <span className="text-[11px] text-slate-400">Words Per Minute</span>
           </div>
 
@@ -141,7 +141,7 @@ export const WpmEstimatorUtil: React.FC = () => {
                 bg = 'bg-rose-500/20 rounded';
               }
             } else if (index === typedText.length) {
-              bg = 'bg-[#2E7D5B]/30 rounded border-b-2 border-[#2E7D5B] dark:border-[#39845A]';
+              bg = 'bg-[#2E7D5B]/30 rounded border-b-2 border-[var(--accent-primary)] dark:border-[#39845A]';
             }
             return (
               <span key={index} className={`${color} ${bg}`}>
@@ -160,7 +160,7 @@ export const WpmEstimatorUtil: React.FC = () => {
             onChange={handleType}
             disabled={isFinished}
             placeholder="Click here and begin typing to benchmark your pace..."
-            className="w-full p-3.5 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs sm:text-sm font-mono text-slate-900 dark:text-white outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A] disabled:opacity-50"
+            className="w-full p-3.5 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs sm:text-sm font-mono text-slate-900 dark:text-white outline-none focus:border-[var(--accent-primary)] dark:focus:border-[#39845A] disabled:opacity-50"
           />
 
           <div className="flex items-center justify-between">

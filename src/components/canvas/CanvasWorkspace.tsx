@@ -1220,7 +1220,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                 onClick={() => handleViewChange('graph')}
                 className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
                   activeView === 'graph'
-                    ? 'bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/30 shadow-xs'
+                    ? 'bg-[var(--accent-bg)] text-[var(--accent-ink)] border border-[var(--accent-border)] shadow-xs'
                     : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-white/[0.06]'
                 }`}
                 title="Interactive D3 Force Graph"
@@ -1233,7 +1233,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                 onClick={() => handleViewChange('tree')}
                 className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
                   activeView === 'tree'
-                    ? 'bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/30 shadow-xs'
+                    ? 'bg-[var(--accent-bg)] text-[var(--accent-ink)] border border-[var(--accent-border)] shadow-xs'
                     : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-white/[0.06]'
                 }`}
                 title="Pillar Hierarchy Tree"
@@ -1272,11 +1272,11 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                     }}
                     className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs transition-all cursor-pointer whitespace-nowrap shrink-0 border ${
                       isActive
-                        ? 'bg-slate-100 dark:bg-white/[0.12] text-slate-900 dark:text-white font-semibold border-[#2E7D5B] dark:border-[#72C68B]/60 shadow-xs'
+                        ? 'bg-slate-100 dark:bg-white/[0.12] text-slate-900 dark:text-white font-semibold border-[var(--accent-primary)] shadow-xs'
                         : 'bg-white dark:bg-white/[0.02] border-slate-200 dark:border-white/[0.05] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/[0.05]'
                     }`}
                   >
-                    <FileText size={12} className={isActive ? 'text-[#2E7D5B] dark:text-[#72C68B]' : 'text-slate-400'} />
+                    <FileText size={12} className={isActive ? 'text-[var(--accent-ink)]' : 'text-slate-400'} />
                     <span className="max-w-[140px] truncate">{c.title}</span>
                     <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-slate-200 dark:bg-black/40 text-slate-600 dark:text-slate-400 font-mono">
                       {c.nodes.length}
@@ -1377,10 +1377,10 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
           <button
             type="button"
             onClick={() => setShowCogniGuideModal(true)}
-            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold cursor-pointer shadow-sm transition-all hover:scale-105 active:scale-95"
+            className="sankalp-btn-primary flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer shadow-sm transition-all hover:scale-105 active:scale-95"
             title="CogniGuide AI Studio — Generate Mind Maps, Flashcards & Practice Quizzes"
           >
-            <Sparkles size={13} className="text-yellow-300 animate-pulse" />
+            <Sparkles size={13} />
             <span className="hidden sm:inline">AI Mind Map Maker</span>
             <span className="sm:hidden">AI Maker</span>
           </button>
@@ -1388,10 +1388,10 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
           <button
             type="button"
             onClick={() => setShowTemplatesModal(true)}
-            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] text-xs font-semibold cursor-pointer shadow-xs transition-colors"
+            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] text-xs font-semibold cursor-pointer shadow-xs transition-colors"
             title="Browse Professional Mind Map & Canvas Templates"
           >
-            <LayoutTemplate size={13} className="text-emerald-500" />
+            <LayoutTemplate size={13} className="text-[var(--accent-ink)]" />
             <span className="hidden sm:inline">Templates</span>
           </button>
 
@@ -1410,7 +1410,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={handleAutoTidyLayout}
-                className="flex items-center gap-1 px-2 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] text-xs transition-colors cursor-pointer"
+                className="flex items-center gap-1 px-2 py-1.5 rounded-lg border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] text-xs transition-colors cursor-pointer"
                 title="Auto-Tidy Layout (Clean non-overlapping grid)"
               >
                 <Sliders size={12} className="text-[#38BDF8]" />
@@ -1420,7 +1420,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={handleAutoLinkRelated}
-                className="flex items-center gap-1 px-2 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] text-xs transition-colors cursor-pointer"
+                className="flex items-center gap-1 px-2 py-1.5 rounded-lg border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] text-xs transition-colors cursor-pointer"
                 title="Auto-Link related cards by pillar & tags"
               >
                 <Link2 size={12} className="text-pink-400" />
@@ -1430,17 +1430,17 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={handleExportAsNote}
-                className="flex items-center gap-1 px-2 py-1.5 rounded-lg border border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] text-xs transition-colors cursor-pointer"
+                className="flex items-center gap-1 px-2 py-1.5 rounded-lg border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] text-xs transition-colors cursor-pointer"
                 title="Save as Note in Notes & Knowledge"
               >
-                <BookOpen size={12} className="text-emerald-500" />
+                <BookOpen size={12} className="text-[var(--accent-ink)]" />
                 <span className="hidden sm:inline">Save Note</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleFitCanvas}
-                className="p-1.5 rounded-lg border border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] transition-colors cursor-pointer"
                 title="Fit to View"
               >
                 <Maximize2 size={13} />
@@ -1450,7 +1450,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                 type="button"
                 onClick={() => setShowDocPanel(prev => !prev)}
                 className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
-                  showDocPanel ? 'bg-[#38BDF8]/20 border-[#38BDF8]/50 text-[#38BDF8]' : 'border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06]'
+                  showDocPanel ? 'ui-badge-accent' : 'border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)]'
                 }`}
                 title="Toggle Board Outline & Cards"
               >
@@ -1548,7 +1548,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                         }}
                         className={`w-full text-left p-2.5 rounded-xl border transition-all cursor-pointer group ${
                           isActive
-                            ? 'bg-slate-100 dark:bg-white/[0.08] border-[#2E7D5B] dark:border-[#72C68B]/60 shadow-sm ring-1 ring-[#2E7D5B]/40'
+                            ? 'bg-slate-100 dark:bg-white/[0.08] border-[var(--accent-primary)] shadow-sm ring-1 ring-[#2E7D5B]/40'
                             : 'bg-slate-50 dark:bg-white/[0.02] border-slate-200 dark:border-white/[0.06] hover:border-slate-300 dark:hover:border-white/[0.14] hover:bg-slate-100 dark:hover:bg-white/[0.04]'
                         }`}
                       >
@@ -1575,7 +1575,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowNewBoardModal(true)}
-                    className="flex items-center gap-1.5 text-xs text-[#2E7D5B] dark:text-[#72C68B] hover:underline font-semibold cursor-pointer"
+                    className="flex items-center gap-1.5 text-xs text-[var(--accent-ink)] hover:underline font-semibold cursor-pointer"
                   >
                     <FolderPlus size={13} />
                     <span>New Board</span>
@@ -1606,7 +1606,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                     onClick={() => setSelectedPillarFilter(null)}
                     className={`w-full text-left p-2.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between ${
                       selectedPillarFilter === null
-                        ? 'bg-[#2E7D5B]/10 dark:bg-white/[0.08] border-[#2E7D5B] dark:border-[#38BDF8]/60 text-slate-900 dark:text-white font-bold shadow-xs'
+                        ? 'bg-[var(--accent-bg)] dark:bg-white/[0.08] border-[var(--accent-primary)] text-slate-900 dark:text-white font-bold shadow-xs'
                         : 'bg-white dark:bg-white/[0.02] border-slate-200 dark:border-white/[0.06] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.04]'
                     }`}
                   >
@@ -1673,14 +1673,14 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
         >
           {/* Linking Mode Banner */}
           {activeTool === 'link' && (
-            <div className="absolute top-4 inset-x-0 mx-auto w-fit z-30 px-4 py-2 rounded-xl bg-white/95 dark:bg-[#181F19]/90 border border-[#2E7D5B]/50 text-slate-800 dark:text-white text-xs shadow-2xl flex items-center gap-2 backdrop-blur-md animate-fade-in">
-              <Link2 size={14} className="text-[#2E7D5B] dark:text-[#72C68B] animate-pulse" />
+            <div className="absolute top-4 inset-x-0 mx-auto w-fit z-30 px-4 py-2 rounded-xl bg-[var(--popover)] border border-[var(--border-focus)]/50 text-[var(--text-primary)] text-xs shadow-2xl flex items-center gap-2 backdrop-blur-md animate-fade-in">
+              <Link2 size={14} className="text-[var(--accent-ink)] animate-pulse" />
               <span>{linkNotification || 'Connecting Mode: Click first card, then click second card.'}</span>
               {linkSourceNodeId && (
                 <button 
                   type="button" 
                   onClick={() => setLinkSourceNodeId(null)}
-                  className="ml-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white underline cursor-pointer"
+                  className="ml-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -1692,11 +1692,11 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
           {selectedNode && activeTool !== 'link' && (
             <div 
               onClick={(e) => e.stopPropagation()} 
-              className="absolute top-4 inset-x-0 mx-auto w-fit max-w-[92vw] z-30 px-3.5 py-2 rounded-2xl bg-white/95 dark:bg-[#181F19]/95 border border-emerald-500/50 shadow-2xl backdrop-blur-xl flex flex-wrap items-center gap-2.5 text-xs animate-in fade-in slide-in-from-top-2 duration-150"
+              className="absolute top-4 inset-x-0 mx-auto w-fit max-w-[92vw] z-30 px-3.5 py-2 rounded-2xl bg-[var(--popover)] border border-[var(--border-focus)]/50 shadow-2xl backdrop-blur-xl flex flex-wrap items-center gap-2.5 text-xs animate-in fade-in slide-in-from-top-2 duration-150"
             >
-              <div className="flex items-center gap-2 border-r border-slate-200 dark:border-white/10 pr-2.5">
-                <div className="flex items-center gap-1.5"><Sliders size={12} className="text-emerald-500 shrink-0" /><span className="font-mono text-[10px] font-bold text-slate-400 uppercase">Card:</span><span className="font-bold text-slate-800 dark:text-white truncate max-w-[140px]">{selectedNode.title}</span></div>
-                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold uppercase">{selectedNode.pillar || 'mental'}</span>
+              <div className="flex items-center gap-2 border-r border-[var(--border-default)] pr-2.5">
+                <div className="flex items-center gap-1.5"><Sliders size={12} className="text-[var(--accent-ink)] shrink-0" /><span className="font-mono text-[10px] font-bold text-[var(--text-muted)] uppercase">Card:</span><span className="font-bold text-[var(--text-primary)] truncate max-w-[140px]">{selectedNode.title}</span></div>
+                <span className="ui-badge-accent text-[10px] font-mono px-1.5 py-0.5 rounded font-bold uppercase">{selectedNode.pillar || 'mental'}</span>
               </div>
 
               {/* Color Palette Buttons */}
@@ -1713,7 +1713,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                     key={pal.id}
                     type="button"
                     onClick={() => handleUpdateNode(selectedNode.id, { pillar: pal.id as any })}
-                    className={`w-4 h-4 rounded-full transition-transform cursor-pointer ${selectedNode.pillar === pal.id ? 'scale-125 ring-2 ring-emerald-500 ring-offset-1 dark:ring-offset-[#181F19]' : 'hover:scale-110 opacity-70 hover:opacity-100'}`}
+                    className={`w-4 h-4 rounded-full transition-transform cursor-pointer ${selectedNode.pillar === pal.id ? 'scale-125 ring-2 ring-[var(--border-focus)] ring-offset-1 ring-offset-[var(--popover)]' : 'hover:scale-110 opacity-75 hover:opacity-100'}`}
                     style={{ backgroundColor: pal.color }}
                     title={pal.label}
                   />
@@ -1726,7 +1726,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
               <select
                 value={selectedNode.type || 'note'}
                 onChange={(e) => handleUpdateNode(selectedNode.id, { type: e.target.value as any })}
-                className="bg-slate-100 dark:bg-black/40 border border-slate-200 dark:border-white/10 rounded-lg px-2 py-1 text-[11px] font-semibold text-slate-800 dark:text-white outline-none cursor-pointer"
+                className="bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] rounded-lg px-2 py-1 text-[11px] font-semibold text-[var(--text-primary)] outline-none focus:border-[var(--border-focus)] cursor-pointer"
                 title="Change Card Type"
               >
                 <option value="task">Task</option>
@@ -1741,7 +1741,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={() => handleAddConnectedChild(selectedNode.id)}
-                className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emerald-400 font-bold text-xs transition-colors cursor-pointer shadow-2xs"
+                className="sankalp-btn-soft flex items-center gap-1 px-2.5 py-1 rounded-lg font-bold text-xs transition-colors cursor-pointer shadow-2xs"
                 title="Add connected child card"
               >
                 <Plus size={12} strokeWidth={2.5} />
@@ -1755,7 +1755,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                   setActiveTool('link');
                   handleLinkNodeClick(selectedNode.id);
                 }}
-                className="flex items-center gap-1 px-2 py-1 rounded-lg border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-white/[0.06] text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
+                className="flex items-center gap-1 px-2 py-1 rounded-lg border border-[var(--border-default)] hover:bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
                 title="Connect to another card"
               >
                 <Link2 size={12} />
@@ -1811,7 +1811,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
           )}
 
           {/* Floating Left Tools Palette */}
-          <div className="absolute left-4 top-4 z-20 flex flex-col gap-1.5 p-1.5 rounded-2xl bg-white/95 dark:bg-[#181F19]/90 border border-slate-200 dark:border-white/[0.1] backdrop-blur-md shadow-2xl">
+          <div className="absolute left-4 top-4 z-20 flex flex-col gap-1.5 p-1.5 rounded-2xl bg-[var(--popover)] border border-[var(--border-default)] backdrop-blur-md shadow-2xl">
             {[
               { id: 'pointer', icon: Move, label: 'Move & Pan' },
               { id: 'text', icon: Type, label: 'Drop Note Card (Click canvas)' },
@@ -1826,8 +1826,8 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                 }}
                 className={`p-2 rounded-xl transition-all cursor-pointer ${
                   activeTool === tool.id
-                    ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-lg font-bold'
-                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08]'
+                    ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] shadow-lg font-bold'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)]'
                 }`}
                 title={tool.label}
               >
@@ -1835,12 +1835,12 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
               </button>
             ))}
 
-            <div className="w-full h-[1px] bg-white/[0.08] my-0.5" />
+            <div className="w-full h-[1px] bg-[var(--border-default)] my-0.5" />
 
             <button
               type="button"
               onClick={() => setShowLibraryModal(true)}
-              className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
+              className="p-2 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] transition-colors cursor-pointer"
               title="Add Sankalp Item"
             >
               <Plus size={15} />
@@ -1917,7 +1917,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                       <div className="flex items-center justify-between mb-2 pl-1.5">
                         <div className="flex items-center gap-1.5">
                           {node.type === 'task' ? (
-                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/30">
+                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[var(--accent-bg)] text-[var(--accent-ink)] border border-[var(--accent-border)]">
                               <CheckSquare size={10} />
                               <span>Task</span>
                             </span>
@@ -1927,7 +1927,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                               <span>{node.type}</span>
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/30">
+                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[var(--accent-bg)] text-[var(--accent-ink)] border border-[var(--accent-border)]">
                               <FileText size={10} />
                               <span>Note</span>
                             </span>
@@ -2128,7 +2128,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={handleExportAsNote}
-                className="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg bg-[#2E7D5B]/15 hover:bg-[#2E7D5B]/25 border border-[#2E7D5B]/30 text-xs text-[#2E7D5B] dark:text-[#72C68B] font-semibold cursor-pointer transition-colors"
+                className="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg bg-[#2E7D5B]/15 hover:bg-[#2E7D5B]/25 border border-[#2E7D5B]/30 text-xs text-[var(--accent-ink)] font-semibold cursor-pointer transition-colors"
                 title="Save as Note"
               >
                 <BookOpen size={12} />

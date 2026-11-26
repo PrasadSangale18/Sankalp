@@ -127,7 +127,7 @@ export const NotionDatabaseTableView: React.FC<NotionDatabaseTableViewProps> = (
                   {isCollapsed ? (
                     <ChevronRight size={12} />
                   ) : (
-                    <ChevronDown size={12} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+                    <ChevronDown size={12} className="text-[var(--accent-ink)]" />
                   )}
                 </button>
               ) : (
@@ -154,7 +154,7 @@ export const NotionDatabaseTableView: React.FC<NotionDatabaseTableViewProps> = (
                   }}
                   autoFocus
                   onClick={(e) => e.stopPropagation()}
-                  className="flex-1 bg-white dark:bg-[#101510] border border-[#2E7D5B] rounded px-1.5 py-0.5 text-xs font-bold text-slate-900 dark:text-white outline-none"
+                  className="flex-1 bg-white dark:bg-[#101510] border border-[var(--accent-primary)] rounded px-1.5 py-0.5 text-xs font-bold text-slate-900 dark:text-white outline-none"
                 />
               ) : (
                 <span 
@@ -217,7 +217,7 @@ export const NotionDatabaseTableView: React.FC<NotionDatabaseTableViewProps> = (
 
           {/* Column 4: Pillar */}
           <td className="py-2 px-3 whitespace-nowrap">
-            <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-md bg-[#EAF2E8] dark:bg-[#202A21] text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20 font-semibold uppercase tracking-wider text-[10px]">
+            <span className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-md bg-[var(--accent-bg)] text-[var(--accent-ink)] border border-[var(--accent-primary)]/20 font-semibold uppercase tracking-wider text-[10px]">
               {node.pillar || 'career'}
             </span>
           </td>
@@ -277,7 +277,7 @@ export const NotionDatabaseTableView: React.FC<NotionDatabaseTableViewProps> = (
       {/* Table Header Bar */}
       <div className="p-3 sm:p-4 border-b border-[#E1E8DF] dark:border-[#303B30] flex items-center justify-between gap-3 bg-[#F7F9F6] dark:bg-[#131913] shrink-0">
         <div className="flex items-center gap-2">
-          <div className="w-6 h-6 rounded-lg bg-[#2E7D5B]/10 dark:bg-[#72C68B]/10 border border-[#2E7D5B]/20 flex items-center justify-center text-[#2E7D5B] dark:text-[#72C68B]">
+          <div className="w-6 h-6 rounded-lg bg-[#2E7D5B]/10 dark:bg-[#72C68B]/10 border border-[var(--accent-primary)]/20 flex items-center justify-center text-[var(--accent-ink)]">
             <Brain size={13} className="text-emerald-500" />
           </div>
           <div>
@@ -295,7 +295,7 @@ export const NotionDatabaseTableView: React.FC<NotionDatabaseTableViewProps> = (
             <button
               type="button"
               onClick={onPushAllToDatabase}
-              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#2E7D5B] text-white text-[11px] font-bold hover:bg-[#205C43] transition-colors cursor-pointer shadow-xs"
+              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--accent-primary)] text-[var(--accent-text)] text-[11px] font-semibold hover:opacity-95 transition-colors cursor-pointer shadow-xs"
               title="Push all items and sub-items to Second Brain"
             >
               <ExternalLink size={11} />
@@ -325,14 +325,14 @@ export const NotionDatabaseTableView: React.FC<NotionDatabaseTableViewProps> = (
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Filter database rows..."
-            className="w-full pl-7 pr-3 py-1 rounded-lg bg-[#F7F9F6] dark:bg-[#1E281E] border border-[#E1E8DF] dark:border-[#303B30] text-xs font-medium text-slate-800 dark:text-white placeholder:text-slate-400 outline-none focus:border-[#2E7D5B]"
+            className="w-full pl-7 pr-3 py-1 rounded-lg bg-[#F7F9F6] dark:bg-[#1E281E] border border-[#E1E8DF] dark:border-[#303B30] text-xs font-medium text-slate-800 dark:text-white placeholder:text-slate-400 outline-none focus:border-[var(--accent-primary)]"
           />
         </div>
 
         <button
           type="button"
           onClick={() => onAddChild(rootNode.id)}
-          className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EAF2E8] dark:bg-[#202A21] border border-[#A3B89B]/40 dark:border-[#39845A]/40 text-[#2E7D5B] dark:text-[#72C68B] text-xs font-bold hover:bg-[#DCE5D8] transition-colors cursor-pointer"
+          className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--accent-bg)] border border-[#A3B89B]/40 dark:border-[#39845A]/40 text-[var(--accent-ink)] text-xs font-bold hover:bg-[#DCE5D8] transition-colors cursor-pointer"
         >
           <Plus size={12} />
           <span>New Page</span>

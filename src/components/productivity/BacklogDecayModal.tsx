@@ -177,7 +177,7 @@ export const BacklogDecayModal: React.FC<BacklogDecayModalProps> = ({
 
                     <button
                       onClick={() => handleDemoteToSomeday(t)}
-                      className="px-3 py-1.5 rounded-xl bg-white dark:bg-white/[0.04] hover:bg-emerald-50 dark:hover:bg-[#2E7D5B]/15 hover:border-[#2E7D5B]/40 dark:hover:border-[#72C68B]/40 hover:text-[#2E7D5B] dark:hover:text-[#72C68B] border border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 text-xs font-medium transition-all flex items-center gap-1.5"
+                      className="px-3 py-1.5 rounded-xl bg-white dark:bg-white/[0.04] hover:bg-[var(--accent-bg)] hover:border-[var(--accent-border)] hover:text-[var(--accent-ink)] border border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 text-xs font-medium transition-all flex items-center gap-1.5"
                       title="Keep as reference note but remove from daily focus"
                     >
                       <Bookmark className="w-3.5 h-3.5" />

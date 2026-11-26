@@ -41,7 +41,7 @@ export const ReadingTimeUtil: React.FC = () => {
       <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Clock className="w-5 h-5 text-[#2E7D5B] dark:text-[#72C68B]" />
+            <Clock className="w-5 h-5 text-[var(--accent-ink)]" />
             <span>Reading & Presentation Time Estimator</span>
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">Accurately calculate silent reading, spoken keynote, and presentation durations</p>
@@ -61,7 +61,7 @@ export const ReadingTimeUtil: React.FC = () => {
         <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm flex flex-col justify-between">
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-[10px] font-mono font-bold uppercase tracking-wider">Silent Reading</span>
-            <BookOpen size={16} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+            <BookOpen size={16} className="text-[var(--accent-ink)]" />
           </div>
           <div className="my-2">
             <span className="text-3xl font-black text-slate-900 dark:text-white font-mono">
@@ -87,7 +87,7 @@ export const ReadingTimeUtil: React.FC = () => {
         <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm flex flex-col justify-between">
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-[10px] font-mono font-bold uppercase tracking-wider">Slide Presentation</span>
-            <Presentation size={16} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+            <Presentation size={16} className="text-[var(--accent-ink)]" />
           </div>
           <div className="my-2">
             <span className="text-3xl font-black text-slate-900 dark:text-white font-mono">
@@ -102,7 +102,7 @@ export const ReadingTimeUtil: React.FC = () => {
       <div className="p-4 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">Target Reading Speed:</span>
-          <span className="font-mono text-xs font-bold text-[#2E7D5B] dark:text-[#72C68B]">{readingWpm} WPM</span>
+          <span className="font-mono text-xs font-bold text-[var(--accent-ink)]">{readingWpm} WPM</span>
         </div>
         <div className="flex items-center gap-3 flex-1 max-w-sm">
           <span className="text-[10px] text-slate-400 font-mono">150</span>
@@ -129,7 +129,7 @@ export const ReadingTimeUtil: React.FC = () => {
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="Paste document, draft, speech, or chapter here..."
-          className="w-full p-3.5 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs sm:text-sm font-mono text-slate-900 dark:text-white outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A] leading-relaxed"
+          className="w-full p-3.5 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs sm:text-sm font-mono text-slate-900 dark:text-white outline-none focus:border-[var(--accent-primary)] dark:focus:border-[#39845A] leading-relaxed"
         />
 
         {/* Text Breakdown Stats */}

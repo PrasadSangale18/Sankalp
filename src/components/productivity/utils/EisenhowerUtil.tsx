@@ -82,9 +82,9 @@ export const QUADRANT_CONFIGS: Record<MatrixQuadrantId, {
     label: 'Q3 · DELEGATE',
     sub: 'Urgent, Not Important',
     actionText: 'Delegate to Team — High dependency, hand off ownership',
-    borderColor: 'border-[#2E7D5B]/40 dark:border-[#39845A]/40',
-    textColor: 'text-[#2E7D5B] dark:text-[#72C68B]',
-    badgeBg: 'bg-[#2E7D5B]/10 border-[#2E7D5B]/30 dark:border-[#39845A]/30 text-[#2E7D5B] dark:text-[#72C68B]',
+    borderColor: 'border-[var(--accent-primary)]/40 dark:border-[#39845A]/40',
+    textColor: 'text-[var(--accent-ink)]',
+    badgeBg: 'bg-[#2E7D5B]/10 border-[var(--accent-primary)]/30 dark:border-[#39845A]/30 text-[var(--accent-ink)]',
     accentHex: '#818cf8',
     description: 'Administrative tasks, vendor replies, dependency updates. Trust others to execute.'
   },
@@ -573,24 +573,24 @@ export const EisenhowerUtil: React.FC = () => {
   };
 
   return (
-    <div className={`w-full max-w-5xl mx-auto space-y-6 text-slate-100 transition-all ${
-      isFullscreen ? 'fixed inset-0 z-50 p-6 bg-[#0a0a0a] overflow-y-auto max-w-none' : ''
+    <div className={`w-full max-w-5xl mx-auto space-y-6 text-[var(--text-primary)] transition-all ${
+      isFullscreen ? 'fixed inset-0 z-50 p-6 bg-[var(--bg-base)] overflow-y-auto max-w-none' : ''
     }`}>
       {/* 1. HEADER SECTION */}
       <div className="space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#2E7D5B]/10 border border-[#2E7D5B]/20 dark:border-[#39845A]/20 flex items-center justify-center shrink-0 shadow-sm text-[#2E7D5B] dark:text-[#72C68B]">
+            <div className="w-10 h-10 rounded-xl ui-icon-accent flex items-center justify-center shrink-0 shadow-xs">
               <Grid className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+              <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[var(--text-primary)] flex items-center flex-wrap gap-2">
                 <span>Eisenhower Matrix</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20 dark:border-[#39845A]/20">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded ui-badge-accent">
                   DECISION ENGINE
                 </span>
               </h1>
-              <p className="text-xs sm:text-sm text-slate-400 max-w-2xl mt-0.5 font-medium">
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-2xl mt-0.5 font-medium">
                 “The urgent are not important, and the important are never urgent.” — Dwight D. Eisenhower. Organize priorities across urgency and importance, cap Q1 capacity at 5–7, and defend strategic Q2 focus blocks.
               </p>
             </div>
@@ -601,17 +601,17 @@ export const EisenhowerUtil: React.FC = () => {
             <button
               type="button"
               onClick={copyPrioritySummary}
-              className="px-3 py-1.5 rounded-lg bg-[#191a19] hover:bg-[#2a2b2a] border border-[#414441] text-xs font-semibold text-slate-300 flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-lg bg-[var(--bg-surface-elevated)] hover:border-[var(--border-strong)] border border-[var(--border-default)] text-xs font-semibold text-[var(--text-primary)] flex items-center gap-1.5 transition-colors cursor-pointer"
               title="Copy prioritized summary to clipboard"
             >
-              {copiedNotification ? <Check size={13} className="text-emerald-400" /> : <Copy size={13} />}
+              {copiedNotification ? <Check size={13} className="text-[var(--status-success)]" /> : <Copy size={13} />}
               <span>{copiedNotification ? 'Copied' : 'Copy'}</span>
             </button>
 
             <button
               type="button"
               onClick={exportCSV}
-              className="px-3 py-1.5 rounded-lg bg-[#191a19] hover:bg-[#2a2b2a] border border-[#414441] text-xs font-semibold text-slate-300 flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-lg bg-[var(--bg-surface-elevated)] hover:border-[var(--border-strong)] border border-[var(--border-default)] text-xs font-semibold text-[var(--text-primary)] flex items-center gap-1.5 transition-colors cursor-pointer"
               title="Export tasks to CSV"
             >
               <Download size={13} />
@@ -620,8 +620,9 @@ export const EisenhowerUtil: React.FC = () => {
 
             <button 
               type="button" 
+              aria-label="Toggle fullscreen"
               onClick={() => setIsFullscreen(f => !f)} 
-              className="p-1.5 rounded-lg bg-[#191a19] hover:bg-[#2a2b2a] border border-[#414441] text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg bg-[var(--bg-surface-elevated)] hover:border-[var(--border-strong)] border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
               title="Toggle fullscreen"
             >
               {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
@@ -629,17 +630,19 @@ export const EisenhowerUtil: React.FC = () => {
 
             <button 
               type="button" 
+              aria-label="Bookmark tool"
               onClick={() => setIsBookmarked(b => !b)} 
-              className="p-1.5 rounded-lg bg-[#191a19] hover:bg-[#2a2b2a] border border-[#414441] text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg bg-[var(--bg-surface-elevated)] hover:border-[var(--border-strong)] border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
               title="Bookmark tool"
             >
-              <Bookmark size={16} className={isBookmarked ? 'fill-[#2E7D5B] dark:fill-[#72C68B] text-[#2E7D5B] dark:text-[#72C68B]' : ''} />
+              <Bookmark size={16} className={isBookmarked ? 'fill-[var(--accent-ink)] text-[var(--accent-ink)]' : ''} />
             </button>
 
             <button 
               type="button" 
+              aria-label="Star tool"
               onClick={() => setIsStarred(s => !s)} 
-              className="p-1.5 rounded-lg bg-[#191a19] hover:bg-[#2a2b2a] border border-[#414441] text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg bg-[var(--bg-surface-elevated)] hover:border-[var(--border-strong)] border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
               title="Star tool"
             >
               <Star size={16} className={isStarred ? 'fill-cyan-400 text-cyan-400' : ''} />
@@ -648,16 +651,16 @@ export const EisenhowerUtil: React.FC = () => {
         </div>
 
         {/* Tactical Toolbar: Domain Filter, Templates & Brain Dump Toggle */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/[0.06]">
-          {/* Work vs Personal Domain Switcher (Tip 4) */}
-          <div className="flex items-center gap-1 p-1 rounded-xl bg-[#141A22] border border-[#414441]">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--border-default)]">
+          {/* Work vs Personal Domain Switcher */}
+          <div className="flex items-center gap-1 p-1 rounded-xl ui-segmented">
             <button
               type="button"
               onClick={() => setDomainFilter('all')}
               className={`px-3 py-1 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
                 domainFilter === 'all'
-                  ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'sankalp-btn-primary shadow-xs'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               All Focus
@@ -667,8 +670,8 @@ export const EisenhowerUtil: React.FC = () => {
               onClick={() => setDomainFilter('work')}
               className={`px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors ${
                 domainFilter === 'work'
-                  ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'sankalp-btn-primary shadow-xs'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               <Briefcase size={12} />
@@ -679,8 +682,8 @@ export const EisenhowerUtil: React.FC = () => {
               onClick={() => setDomainFilter('personal')}
               className={`px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors ${
                 domainFilter === 'personal'
-                  ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'sankalp-btn-primary shadow-xs'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               <User size={12} />
@@ -690,13 +693,13 @@ export const EisenhowerUtil: React.FC = () => {
 
           {/* Preset templates & Brain-Dump Drawer toggle */}
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-mono text-slate-500 uppercase tracking-wider hidden md:inline">
+            <span className="text-[11px] font-mono text-[var(--text-muted)] uppercase tracking-wider hidden md:inline">
               Templates:
             </span>
             <button
               type="button"
               onClick={() => loadPreset('pm')}
-              className="px-2.5 py-1 rounded-lg bg-[#191a19] hover:bg-[#2a2b2a] border border-[#414441] text-[11px] font-mono text-slate-300 transition-colors cursor-pointer"
+              className="px-2.5 py-1 rounded-lg bg-[var(--bg-surface-elevated)] hover:border-[var(--border-strong)] border border-[var(--border-default)] text-[11px] font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
               title="Load Project Manager real-world preset"
             >
               Project Mgr
@@ -704,7 +707,7 @@ export const EisenhowerUtil: React.FC = () => {
             <button
               type="button"
               onClick={() => loadPreset('scrum')}
-              className="px-2.5 py-1 rounded-lg bg-[#191a19] hover:bg-[#2a2b2a] border border-[#414441] text-[11px] font-mono text-slate-300 transition-colors cursor-pointer"
+              className="px-2.5 py-1 rounded-lg bg-[var(--bg-surface-elevated)] hover:border-[var(--border-strong)] border border-[var(--border-default)] text-[11px] font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
               title="Load Scrum Manager real-world preset"
             >
               Scrum Mgr
@@ -715,8 +718,8 @@ export const EisenhowerUtil: React.FC = () => {
               onClick={() => setShowBrainDump(!showBrainDump)}
               className={`px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer border ${
                 showBrainDump || brainDumpItems.length > 0
-                  ? 'bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border-[#2E7D5B]/30 dark:border-[#39845A]/30'
-                  : 'bg-[#191a19] text-slate-400 border-[#414441] hover:text-slate-200'
+                  ? 'ui-badge-accent'
+                  : 'bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] border-[var(--border-default)] hover:text-[var(--text-primary)]'
               }`}
               title="Dump raw tasks first before categorizing (Tip 1)"
             >
@@ -726,8 +729,9 @@ export const EisenhowerUtil: React.FC = () => {
 
             <button
               type="button"
+              aria-label="Eliminate-First Decision Rule"
               onClick={() => setShowEliminationGuide(!showEliminationGuide)}
-              className="p-1 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-[#191a19] transition-colors cursor-pointer"
+              className="p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] transition-colors cursor-pointer"
               title="Eliminate-First Decision Rule"
             >
               <HelpCircle size={15} />
@@ -735,78 +739,79 @@ export const EisenhowerUtil: React.FC = () => {
           </div>
         </div>
 
-        {/* Elimination Guide Banner (Tip 2: Eliminate Then Prioritize) */}
+        {/* Elimination Guide Banner */}
         {showEliminationGuide && (
-          <div className="p-3.5 rounded-xl bg-[#141A22] border border-[#414441] flex items-start justify-between gap-3 text-xs">
+          <div className="p-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] flex items-start justify-between gap-3 text-xs">
             <div className="space-y-1">
-              <span className="font-bold text-slate-200 flex items-center gap-1.5">
-                <Sparkles size={14} className="text-cyan-400" />
+              <span className="font-bold text-[var(--text-primary)] flex items-center gap-1.5">
+                <Sparkles size={14} className="text-cyan-500" />
                 ProofHub Principle: Eliminate Before Prioritizing
               </span>
-              <p className="text-slate-400 leading-relaxed font-sans">
+              <p className="text-[var(--text-secondary)] leading-relaxed font-sans">
                 Before slotting tasks into quadrants, evaluate: <em>“Will this task contribute to long-term success in the near or distant future?”</em> If <strong>No</strong>, do not manage or schedule it — drop it immediately into Q4 or trash it. Every “yes” to a low-value task is an automatic “no” to what matters.
               </p>
             </div>
             <button
               type="button"
+              aria-label="Dismiss guide"
               onClick={() => setShowEliminationGuide(false)}
-              className="text-slate-500 hover:text-slate-300 p-1"
+              className="text-[var(--text-muted)] hover:text-[var(--text-primary)] p-1 cursor-pointer"
             >
               <X size={14} />
             </button>
           </div>
         )}
 
-        {/* Q1 Capacity Warning Strip (Tip 3: Avoid Overcrowding Q1) */}
+        {/* Q1 Capacity Warning Strip */}
         {activeQ1Count > 7 && (
-          <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 flex items-center justify-between gap-3 text-xs font-mono">
+          <div className="p-3.5 rounded-xl status-badge-danger flex items-center justify-between gap-3 text-xs font-mono">
             <div className="flex items-center gap-2">
-              <ShieldAlert size={16} className="text-rose-400 shrink-0" />
+              <ShieldAlert size={16} className="shrink-0" />
               <span>
                 <strong>Warning (Capacity Cap Exceeded):</strong> Quadrant 1 has {activeQ1Count} active items. HBS & ProofHub rule: Cap Q1 at 5–7 tasks maximum to prevent permanent crisis firefighting. Shift less critical tasks to Q2 (Schedule) or Q3 (Delegate).
               </span>
             </div>
-            <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold shrink-0">
+            <span className="px-2 py-0.5 rounded status-badge-danger font-bold shrink-0">
               {activeQ1Count} / 7 MAX
             </span>
           </div>
         )}
 
-        {/* Real-time Quadrant Time Investment Telemetry (Tip 6 & 7) */}
+        {/* Real-time Quadrant Time Investment Telemetry */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs font-mono">
-          <div className="p-2.5 rounded-xl bg-[#141A22] border border-emerald-500/20 flex flex-col justify-between">
-            <span className="text-[10px] text-slate-400 uppercase">Q1 Urgent Work</span>
-            <span className="text-sm font-bold text-emerald-400 mt-0.5">{timeBreakdown.q1Hours} hrs</span>
+          <div className="p-2.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] flex flex-col justify-between">
+            <span className="text-[10px] text-[var(--text-muted)] uppercase">Q1 Urgent Work</span>
+            <span className="text-sm font-bold text-[var(--status-success)] mt-0.5 tabular-nums">{timeBreakdown.q1Hours} hrs</span>
           </div>
-          <div className="p-2.5 rounded-xl bg-[#141A22] border border-sky-500/20 flex flex-col justify-between">
+          <div className="p-2.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] text-slate-400 uppercase">Q2 Strategic Focus</span>
-              <span className="text-[10px] text-sky-400 font-bold">{timeBreakdown.q2StrategicPercent}%</span>
+              <span className="text-[10px] text-[var(--text-muted)] uppercase">Q2 Strategic Focus</span>
+              <span className="text-[10px] text-[var(--status-info)] font-bold tabular-nums">{timeBreakdown.q2StrategicPercent}%</span>
             </div>
-            <span className="text-sm font-bold text-sky-400 mt-0.5">{timeBreakdown.q2Hours} hrs</span>
+            <span className="text-sm font-bold text-[var(--status-info)] mt-0.5 tabular-nums">{timeBreakdown.q2Hours} hrs</span>
           </div>
-          <div className="p-2.5 rounded-xl bg-[#141A22] border border-[#2E7D5B]/20 dark:border-[#39845A]/20 flex flex-col justify-between">
-            <span className="text-[10px] text-slate-400 uppercase">Q3 Delegated Work</span>
-            <span className="text-sm font-bold text-[#2E7D5B] dark:text-[#72C68B] mt-0.5">{timeBreakdown.q3Hours} hrs</span>
+          <div className="p-2.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] flex flex-col justify-between">
+            <span className="text-[10px] text-[var(--text-muted)] uppercase">Q3 Delegated Work</span>
+            <span className="text-sm font-bold text-[var(--accent-ink)] mt-0.5 tabular-nums">{timeBreakdown.q3Hours} hrs</span>
           </div>
-          <div className="p-2.5 rounded-xl bg-[#141A22] border border-rose-500/20 flex flex-col justify-between">
-            <span className="text-[10px] text-slate-400 uppercase">Q4 Pruned / Dropped</span>
-            <span className="text-sm font-bold text-rose-400 mt-0.5">{timeBreakdown.q4Hours} hrs</span>
+          <div className="p-2.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] flex flex-col justify-between">
+            <span className="text-[10px] text-[var(--text-muted)] uppercase">Q4 Pruned / Dropped</span>
+            <span className="text-sm font-bold text-[var(--status-danger)] mt-0.5 tabular-nums">{timeBreakdown.q4Hours} hrs</span>
           </div>
         </div>
       </div>
 
-      {/* 2. BRAIN-DUMP INVENTORY DRAWER (Tip 1: Brain-Dump Inventory First) */}
+      {/* 2. BRAIN-DUMP INVENTORY DRAWER */}
       {showBrainDump && (
-        <div className="p-4 rounded-2xl bg-[#141A22] border border-[#2E7D5B]/30 dark:border-[#39845A]/30 space-y-3 animate-in fade-in duration-150">
-          <div className="flex items-center justify-between pb-2 border-b border-white/[0.06]">
+        <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] space-y-3 animate-in fade-in duration-150">
+          <div className="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-[var(--border-default)]">
             <div className="flex items-center gap-2">
-              <Inbox size={15} className="text-[#2E7D5B] dark:text-[#72C68B]" />
-              <span className="text-xs font-bold text-white uppercase tracking-wider font-mono">
+              <Inbox size={15} className="text-[var(--accent-ink)]" />
+              <span className="text-xs font-bold text-[var(--text-primary)] uppercase tracking-wider font-mono">
                 Raw Brain-Dump Inventory (Tip 1)
               </span>
             </div>
-            <span className="text-[11px] text-slate-400 font-mono">
+            <span className="text-[11px] text-[var(--text-muted)] font-mono">
               Dump everything here first before categorizing
             </span>
           </div>
@@ -817,12 +822,12 @@ export const EisenhowerUtil: React.FC = () => {
               value={brainDumpInput}
               onChange={(e) => setBrainDumpInput(e.target.value)}
               placeholder="Dump a thought, urgent email, or unverified task..."
-              className="flex-1 bg-[#0a0a0a] border border-[#414441] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A] transition-colors font-sans"
+              className="flex-1 bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--border-focus)] transition-colors font-sans"
             />
             <button
               type="submit"
               disabled={!brainDumpInput.trim()}
-              className="px-4 py-2 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] disabled:opacity-40 text-white font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
+              className="px-4 py-2 rounded-xl sankalp-btn-primary disabled:opacity-40 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
             >
               <Plus size={14} />
               <span>Intake</span>
@@ -834,44 +839,45 @@ export const EisenhowerUtil: React.FC = () => {
               {brainDumpItems.map(item => (
                 <div
                   key={item.id}
-                  className="p-2.5 rounded-xl bg-[#0a0a0a] border border-[#414441] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+                  className="p-2.5 rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
                 >
-                  <span className="text-slate-200 font-medium truncate flex-1">
+                  <span className="text-[var(--text-primary)] font-medium truncate flex-1">
                     {item.title}
                   </span>
-                  <div className="flex items-center gap-1.5 shrink-0">
+                  <div className="flex items-center flex-wrap gap-1.5 shrink-0">
                     <button
                       type="button"
                       onClick={() => slotBrainDumpToQuadrant(item, 'q1')}
-                      className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20 cursor-pointer"
+                      className="px-2 py-0.5 rounded text-[10px] font-mono font-bold status-badge-success hover:opacity-85 cursor-pointer"
                     >
                       Do (Q1)
                     </button>
                     <button
                       type="button"
                       onClick={() => slotBrainDumpToQuadrant(item, 'q2')}
-                      className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-sky-500/10 text-sky-400 border border-sky-500/20 hover:bg-sky-500/20 cursor-pointer"
+                      className="px-2 py-0.5 rounded text-[10px] font-mono font-bold status-badge-info hover:opacity-85 cursor-pointer"
                     >
                       Schedule (Q2)
                     </button>
                     <button
                       type="button"
                       onClick={() => slotBrainDumpToQuadrant(item, 'q3')}
-                      className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20 dark:border-[#39845A]/20 hover:bg-[#2E7D5B]/20 cursor-pointer"
+                      className="px-2 py-0.5 rounded text-[10px] font-mono font-bold ui-badge-accent hover:opacity-85 cursor-pointer"
                     >
                       Delegate (Q3)
                     </button>
                     <button
                       type="button"
                       onClick={() => slotBrainDumpToQuadrant(item, 'q4')}
-                      className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-500/10 text-rose-400 border border-rose-500/20 hover:bg-rose-500/20 cursor-pointer"
+                      className="px-2 py-0.5 rounded text-[10px] font-mono font-bold status-badge-danger hover:opacity-85 cursor-pointer"
                     >
                       Delete (Q4)
                     </button>
                     <button
                       type="button"
+                      aria-label="Discard item"
                       onClick={() => removeBrainDumpItem(item.id)}
-                      className="p-1 text-slate-500 hover:text-rose-400 cursor-pointer"
+                      className="p-1 text-[var(--text-muted)] hover:text-rose-500 cursor-pointer"
                       title="Discard item"
                     >
                       <Trash2 size={12} />
@@ -885,20 +891,21 @@ export const EisenhowerUtil: React.FC = () => {
       )}
 
       {/* 3. TASK INTAKE BAR */}
-      <form onSubmit={handleAddTask} className="p-3.5 rounded-2xl bg-[#141A22] border border-[#414441] space-y-2.5">
+      <form onSubmit={handleAddTask} className="p-3.5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] space-y-2.5">
         <div className="flex flex-col sm:flex-row items-center gap-2">
           <input
             type="text"
             value={inputTitle}
             onChange={(e) => setInputTitle(e.target.value)}
             placeholder={`Add a new task in ${domainFilter === 'personal' ? 'Personal Life' : 'Work Mode'}...`}
-            className="flex-1 w-full bg-[#0a0a0a] border border-[#414441] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A] transition-colors font-sans"
+            className="flex-1 w-full bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--border-focus)] transition-colors font-sans"
           />
 
           <select
+            aria-label="Target quadrant"
             value={selectedQuadrant}
             onChange={(e) => setSelectedQuadrant(e.target.value as MatrixQuadrantId)}
-            className="w-full sm:w-auto bg-[#0a0a0a] border border-[#414441] rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A] font-sans cursor-pointer shrink-0"
+            className="w-full sm:w-auto bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] rounded-xl px-3 py-2 text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-focus)] font-sans cursor-pointer shrink-0"
           >
             <option value="q1">Q1 · Do First (Urgent & Important)</option>
             <option value="q2">Q2 · Schedule (Important, Not Urgent)</option>
@@ -909,17 +916,17 @@ export const EisenhowerUtil: React.FC = () => {
           <button
             type="submit"
             disabled={!inputTitle.trim()}
-            className="w-full sm:w-auto px-5 py-2 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] disabled:opacity-40 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0 shadow-sm"
+            className="w-full sm:w-auto px-5 py-2 rounded-xl sankalp-btn-primary disabled:opacity-40 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0"
           >
             <Plus size={15} />
             <span>Add Task</span>
           </button>
         </div>
 
-        {/* Task Attributes Bar (Time Estimate & Pareto 80/20 Lever) */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/[0.04]">
-          <div className="flex items-center gap-1.5 font-mono text-[11px]">
-            <span className="text-slate-500 uppercase tracking-wider text-[10px]">
+        {/* Task Attributes Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[var(--border-default)]">
+          <div className="flex items-center flex-wrap gap-1.5 font-mono text-[11px]">
+            <span className="text-[var(--text-muted)] uppercase tracking-wider text-[10px]">
               Estimate:
             </span>
             {[15, 30, 45, 60, 90, 120].map(mins => (
@@ -929,8 +936,8 @@ export const EisenhowerUtil: React.FC = () => {
                 onClick={() => setInputEstMinutes(mins)}
                 className={`px-2 py-0.5 rounded text-[10px] font-mono cursor-pointer transition-colors ${
                   inputEstMinutes === mins
-                    ? 'bg-slate-200 text-slate-900 font-bold'
-                    : 'bg-white/[0.03] text-slate-400 hover:text-slate-200'
+                    ? 'sankalp-btn-primary font-bold'
+                    : 'bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 {mins}m
@@ -943,12 +950,12 @@ export const EisenhowerUtil: React.FC = () => {
             onClick={() => setInputIsPareto(!inputIsPareto)}
             className={`px-2.5 py-0.5 rounded text-[10px] font-mono font-bold flex items-center gap-1 transition-all cursor-pointer border ${
               inputIsPareto
-                ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40 ring-1 ring-cyan-500/30'
-                : 'bg-white/[0.03] text-slate-400 border-transparent hover:text-slate-200'
+                ? 'ui-badge-accent'
+                : 'bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] border-[var(--border-default)] hover:text-[var(--text-primary)]'
             }`}
             title="Pareto 80/20 Principle (Tip 5): Flag as 20% high-impact needle-mover"
           >
-            <Sparkles size={11} className={inputIsPareto ? 'fill-current text-cyan-400' : ''} />
+            <Sparkles size={11} className={inputIsPareto ? 'fill-current' : ''} />
             <span>{inputIsPareto ? '80/20 Key Lever (Active)' : 'Flag as 80/20 Lever'}</span>
           </button>
         </div>
@@ -963,7 +970,7 @@ export const EisenhowerUtil: React.FC = () => {
 
         <div className="flex gap-2">
           {/* Vertical Axis: IMPORTANCE */}
-          <div className="hidden sm:flex flex-col items-center justify-center pr-1 text-[10px] font-mono font-bold text-slate-500 uppercase tracking-widest select-none [writing-mode:vertical-lr] rotate-180">
+          <div className="hidden sm:flex flex-col items-center justify-center pr-1 text-[10px] font-mono font-bold text-[var(--text-muted)] uppercase tracking-widest select-none [writing-mode:vertical-lr] rotate-180">
             ← Important • Not Important →
           </div>
 
@@ -979,14 +986,14 @@ export const EisenhowerUtil: React.FC = () => {
                   key={qId}
                   onDragOver={handleDragOver}
                   onDrop={() => handleDrop(qId)}
-                  className={`rounded-2xl bg-[#141A22] border ${conf.borderColor} p-4 sm:p-5 flex flex-col min-h-[260px] justify-between transition-colors shadow-sm`}
+                  className={`rounded-2xl bg-[var(--bg-surface)] border ${conf.borderColor} p-4 sm:p-5 flex flex-col min-h-[260px] justify-between transition-colors shadow-xs`}
                 >
                   <div>
                     {/* Top Bar of Quadrant */}
-                    <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-white/[0.06]">
+                    <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[var(--border-default)]">
                       <div>
                         <div className="flex items-center gap-2">
-                          <h3 className="text-sm sm:text-base font-bold text-white">
+                          <h3 className="text-sm sm:text-base font-bold text-[var(--text-primary)]">
                             {conf.label}
                           </h3>
                           <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${conf.badgeBg}`}>
@@ -998,16 +1005,16 @@ export const EisenhowerUtil: React.FC = () => {
                         </span>
                       </div>
 
-                      <span className="text-[10px] font-mono text-slate-500 text-right max-w-[140px] leading-tight hidden sm:block">
+                      <span className="text-[10px] font-mono text-[var(--text-muted)] text-right max-w-[140px] leading-tight hidden sm:block">
                         {conf.actionText.split('—')[0]}
                       </span>
                     </div>
 
                     {/* Tasks or Empty State */}
                     {quadTasks.length === 0 ? (
-                      <div className="flex-1 flex flex-col items-center justify-center text-center text-xs text-slate-500 font-mono py-12 select-none space-y-1">
+                      <div className="flex-1 flex flex-col items-center justify-center text-center text-xs text-[var(--text-muted)] font-mono py-12 select-none space-y-1">
                         <span>No tasks in {conf.label}</span>
-                        <span className="text-[10px] text-slate-600">Drag tasks here or add above</span>
+                        <span className="text-[10px] opacity-75">Drag tasks here or add above</span>
                       </div>
                     ) : (
                       <div className="space-y-2 flex-1 overflow-y-auto max-h-72 pr-1">
@@ -1017,7 +1024,7 @@ export const EisenhowerUtil: React.FC = () => {
                             draggable
                             onDragStart={() => handleDragStart(t.id)}
                             onDoubleClick={() => startEdit(t)}
-                            className={`p-3 rounded-xl bg-[#0a0a0a] border border-[#414441] flex flex-col gap-2 text-xs group cursor-grab active:cursor-grabbing hover:border-slate-500 transition-all ${
+                            className={`p-3 rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] flex flex-col gap-2 text-xs group cursor-grab active:cursor-grabbing hover:border-[var(--border-strong)] transition-all ${
                               t.isCompleted ? 'opacity-50' : ''
                             }`}
                             title="Drag to move quadrant, double-click to edit text"
@@ -1026,11 +1033,12 @@ export const EisenhowerUtil: React.FC = () => {
                               <div className="flex items-start gap-2 flex-1 min-w-0">
                                 <button
                                   type="button"
+                                  aria-label={t.isCompleted ? `Mark ${t.title} incomplete` : `Mark ${t.title} complete`}
                                   onClick={() => toggleTask(t.id)}
                                   className={`mt-0.5 w-4 h-4 rounded border flex items-center justify-center transition-all cursor-pointer shrink-0 ${
                                     t.isCompleted
-                                      ? 'bg-[#2E7D5B] dark:bg-[#39845A] border-[#2E7D5B] dark:border-[#39845A] text-white'
-                                      : 'border-slate-600 hover:border-slate-400 bg-transparent'
+                                      ? 'sankalp-btn-primary border-transparent'
+                                      : 'border-[var(--border-strong)] hover:border-[var(--accent-primary)] bg-transparent'
                                   }`}
                                   title={t.isCompleted ? 'Mark incomplete' : 'Mark complete'}
                                 >
@@ -1048,11 +1056,11 @@ export const EisenhowerUtil: React.FC = () => {
                                       if (e.key === 'Escape') setEditingTaskId(null);
                                     }}
                                     autoFocus
-                                    className="flex-1 bg-[#141A22] px-2 py-0.5 rounded border border-[#2E7D5B] dark:border-[#39845A] outline-none text-xs text-white"
+                                    className="flex-1 bg-[var(--bg-surface)] px-2 py-0.5 rounded border border-[var(--border-focus)] outline-none text-xs text-[var(--text-primary)]"
                                   />
                                 ) : (
                                   <span className={`flex-1 select-none leading-snug break-words ${
-                                    t.isCompleted ? 'line-through text-slate-500' : 'text-slate-200'
+                                    t.isCompleted ? 'line-through text-[var(--text-muted)]' : 'text-[var(--text-primary)]'
                                   }`}>
                                     {t.title}
                                   </span>
@@ -1061,27 +1069,28 @@ export const EisenhowerUtil: React.FC = () => {
 
                               <button
                                 type="button"
+                                aria-label={`Delete ${t.title}`}
                                 onClick={() => deleteTask(t.id)}
-                                className="p-1 text-slate-500 hover:text-rose-400 transition-colors cursor-pointer opacity-0 group-hover:opacity-100 shrink-0"
+                                className="p-1 text-[var(--text-muted)] hover:text-rose-500 transition-colors cursor-pointer opacity-0 group-hover:opacity-100 shrink-0"
                                 title="Delete task"
                               >
                                 <Trash2 size={13} />
                               </button>
                             </div>
 
-                            {/* Task Meta Footer: Domain, Duration & Pareto */}
-                            <div className="flex items-center justify-between gap-2 pt-1 border-t border-white/[0.04] text-[10px] font-mono">
+                            {/* Task Meta Footer */}
+                            <div className="flex items-center justify-between flex-wrap gap-2 pt-1 border-t border-[var(--border-default)] text-[10px] font-mono">
                               <div className="flex items-center gap-1.5">
                                 <button
                                   type="button"
                                   onClick={() => toggleDomain(t.id)}
-                                  className="text-slate-400 hover:text-slate-200 cursor-pointer"
+                                  className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
                                   title="Click to toggle Work vs Personal"
                                 >
                                   {t.domain === 'personal' ? '🌱 Personal' : '🏢 Work'}
                                 </button>
-                                <span className="text-slate-600">•</span>
-                                <span className="text-slate-400 flex items-center gap-1">
+                                <span className="text-[var(--text-muted)]">•</span>
+                                <span className="text-[var(--text-muted)] flex items-center gap-1">
                                   <Clock size={10} />
                                   {t.estMinutes || 30}m
                                 </span>
@@ -1091,10 +1100,10 @@ export const EisenhowerUtil: React.FC = () => {
                                 <button
                                   type="button"
                                   onClick={() => handleBridgeToMatrix(t)}
-                                  className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold transition-all cursor-pointer border flex items-center gap-1 ${
+                                  className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold transition-all cursor-pointer flex items-center gap-1 ${
                                     bridgedIds[t.id]
-                                      ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400'
-                                      : 'bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border-emerald-500/20 hover:scale-105 active:scale-95'
+                                      ? 'status-badge-success'
+                                      : 'ui-badge-accent hover:scale-105 active:scale-95'
                                   }`}
                                   title="Bridge task to Life OS task matrix"
                                 >
@@ -1107,8 +1116,8 @@ export const EisenhowerUtil: React.FC = () => {
                                   onClick={() => togglePareto(t.id)}
                                   className={`px-1.5 py-0.5 rounded cursor-pointer transition-colors ${
                                     t.isParetoLever
-                                      ? 'bg-cyan-500/20 text-cyan-300 font-bold'
-                                      : 'text-slate-600 hover:text-slate-400'
+                                      ? 'status-badge-info font-bold'
+                                      : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                                   }`}
                                   title="Pareto 80/20 lever toggle"
                                 >
@@ -1123,7 +1132,7 @@ export const EisenhowerUtil: React.FC = () => {
                   </div>
 
                   {/* Quadrant Footer Rule */}
-                  <div className="pt-3 border-t border-white/[0.04] text-[11px] font-mono text-slate-400 flex items-center gap-1.5">
+                  <div className="pt-3 border-t border-[var(--border-default)] text-[11px] font-mono text-[var(--text-secondary)] flex items-center gap-1.5">
                     <ArrowRight size={12} className={conf.textColor} />
                     <span className="truncate">{conf.actionText}</span>
                   </div>

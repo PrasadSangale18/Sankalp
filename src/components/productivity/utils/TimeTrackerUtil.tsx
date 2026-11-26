@@ -361,7 +361,7 @@ export const TimeTrackerUtil: React.FC = () => {
               type="button"
               onClick={() => setIsBookmarked(!isBookmarked)}
               className={`p-1.5 rounded-lg hover:bg-[#1E2530] transition-colors cursor-pointer ${
-                isBookmarked ? 'text-[#2E7D5B] dark:text-[#72C68B]' : 'hover:text-slate-200'
+                isBookmarked ? 'text-[var(--accent-ink)]' : 'hover:text-slate-200'
               }`}
               title="Bookmark"
             >
@@ -371,7 +371,7 @@ export const TimeTrackerUtil: React.FC = () => {
               type="button"
               onClick={() => setIsStarred(!isStarred)}
               className={`p-1.5 rounded-lg hover:bg-[#1E2530] transition-colors cursor-pointer ${
-                isStarred ? 'text-[#2E7D5B] dark:text-[#72C68B]' : 'hover:text-slate-200'
+                isStarred ? 'text-[var(--accent-ink)]' : 'hover:text-slate-200'
               }`}
               title="Star"
             >
@@ -401,7 +401,7 @@ export const TimeTrackerUtil: React.FC = () => {
 
           {/* Live timer badge if running */}
           {isRunning && (
-            <div className="px-3 py-2 rounded-lg bg-[#141A22] border border-[#2E7D5B]/40 font-mono text-xs sm:text-sm font-semibold text-[#2E7D5B] dark:text-[#72C68B] shrink-0">
+            <div className="px-3 py-2 rounded-lg bg-[#141A22] border border-[var(--accent-primary)]/40 font-mono text-xs sm:text-sm font-semibold text-[var(--accent-ink)] shrink-0">
               {formatLiveClock(elapsedSeconds)}
             </div>
           )}
@@ -432,7 +432,7 @@ export const TimeTrackerUtil: React.FC = () => {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {/* Entries Today */}
         <div className="p-4 rounded-xl bg-[#181F19] border border-[#303B30] text-center flex flex-col justify-center min-h-[92px]">
-          <div className="text-2xl font-bold text-[#2E7D5B] dark:text-[#72C68B] font-sans tracking-tight">
+          <div className="text-2xl font-bold text-[var(--accent-ink)] font-sans tracking-tight">
             {entriesToday}
           </div>
           <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1 select-none">
@@ -442,7 +442,7 @@ export const TimeTrackerUtil: React.FC = () => {
 
         {/* Total Today */}
         <div className="p-4 rounded-xl bg-[#181F19] border border-[#303B30] text-center flex flex-col justify-center min-h-[92px]">
-          <div className="text-2xl font-bold text-[#2E7D5B] dark:text-[#72C68B] font-sans tracking-tight">
+          <div className="text-2xl font-bold text-[var(--accent-ink)] font-sans tracking-tight">
             {formatDuration(totalTodaySeconds)}
           </div>
           <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1 select-none">
@@ -452,7 +452,7 @@ export const TimeTrackerUtil: React.FC = () => {
 
         {/* Projects */}
         <div className="p-4 rounded-xl bg-[#181F19] border border-[#303B30] text-center flex flex-col justify-center min-h-[92px]">
-          <div className="text-2xl font-bold text-[#2E7D5B] dark:text-[#72C68B] font-sans tracking-tight">
+          <div className="text-2xl font-bold text-[var(--accent-ink)] font-sans tracking-tight">
             {projectsCount}
           </div>
           <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1 select-none">
@@ -462,7 +462,7 @@ export const TimeTrackerUtil: React.FC = () => {
 
         {/* Longest Entry */}
         <div className="p-4 rounded-xl bg-[#181F19] border border-[#303B30] text-center flex flex-col justify-center min-h-[92px]">
-          <div className="text-2xl font-bold text-[#2E7D5B] dark:text-[#72C68B] font-sans tracking-tight">
+          <div className="text-2xl font-bold text-[var(--accent-ink)] font-sans tracking-tight">
             {formatDuration(longestEntrySeconds)}
           </div>
           <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-1 select-none">
@@ -587,7 +587,7 @@ export const TimeTrackerUtil: React.FC = () => {
                   <span className="col-span-3 sm:col-span-2 font-mono text-xs text-slate-400">
                     {new Date(log.endTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                   </span>
-                  <span className="col-span-2 sm:col-span-2 text-right font-mono text-xs text-[#2E7D5B] dark:text-[#72C68B] font-medium">
+                  <span className="col-span-2 sm:col-span-2 text-right font-mono text-xs text-[var(--accent-ink)] font-medium">
                     {formatDuration(log.durationSeconds)}
                   </span>
                   <span className="hidden sm:flex sm:col-span-1 justify-end">

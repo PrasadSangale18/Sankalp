@@ -410,7 +410,7 @@ export const AIReasoningLabModal: React.FC<AIReasoningLabModalProps> = ({
               {/* Top concept overview */}
               <div className="p-4 rounded-2xl bg-white dark:bg-[#182118] border border-[#E1E8DF] dark:border-[#2A352A] shadow-xs">
                 <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <Sparkles size={14} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+                  <Sparkles size={14} className="text-[var(--accent-ink)]" />
                   <span>Forward vs Backward Chaining Inference Dynamics</span>
                 </h4>
                 <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
@@ -488,7 +488,7 @@ export const AIReasoningLabModal: React.FC<AIReasoningLabModalProps> = ({
                   <div>
                     <div className="flex items-center justify-between pb-3 mb-3 border-b border-emerald-500/20">
                       <div>
-                        <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-[#2E7D5B] dark:text-[#72C68B]">
+                        <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-[var(--accent-ink)]">
                           Goal-Driven (Top-Down)
                         </span>
                         <h4 className="text-base font-black text-slate-900 dark:text-white">
@@ -549,7 +549,7 @@ export const AIReasoningLabModal: React.FC<AIReasoningLabModalProps> = ({
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-[#E1E8DF] dark:border-[#2A352A] gap-3">
                   <div>
                     <h5 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-                      <Play size={13} className="text-[#2E7D5B]" />
+                      <Play size={13} className="text-[var(--accent-ink)]" />
                       <span>Interactive Inference Stepper Simulator</span>
                     </h5>
                     <p className="text-xs text-slate-800 dark:text-slate-200 mt-0.5">
@@ -558,7 +558,7 @@ export const AIReasoningLabModal: React.FC<AIReasoningLabModalProps> = ({
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <div className="flex items-center bg-[#EAF2E8] dark:bg-[#202C20] p-0.5 rounded-xl text-xs font-bold">
+                    <div className="flex items-center bg-[var(--accent-bg)] p-0.5 rounded-xl text-xs font-bold">
                       <button
                         type="button"
                         onClick={() => { setSimMode('forward'); setSimStep(0); }}
@@ -572,7 +572,7 @@ export const AIReasoningLabModal: React.FC<AIReasoningLabModalProps> = ({
                         type="button"
                         onClick={() => { setSimMode('backward'); setSimStep(0); }}
                         className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
-                          simMode === 'backward' ? 'bg-white dark:bg-[#141A14] text-[#2E7D5B] shadow-2xs' : 'text-slate-500'
+                          simMode === 'backward' ? 'bg-white dark:bg-[#141A14] text-[var(--accent-ink)] shadow-2xs' : 'text-slate-500'
                         }`}
                       >
                         Backward
@@ -654,7 +654,7 @@ export const AIReasoningLabModal: React.FC<AIReasoningLabModalProps> = ({
                 <div>
                   <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <span>Unit 2 Exam Reference: Forward vs Backward Chaining</span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#EAF2E8] dark:bg-[#202C20] text-[#2E7D5B] dark:text-[#72C68B] font-mono">
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-[var(--accent-bg)] text-[var(--accent-ink)] font-mono">
                       10 Key Aspects
                     </span>
                   </h4>
@@ -670,7 +670,7 @@ export const AIReasoningLabModal: React.FC<AIReasoningLabModalProps> = ({
                     value={matrixSearch}
                     onChange={(e) => setMatrixSearch(e.target.value)}
                     placeholder="Filter comparison..."
-                    className="w-full pl-7 pr-3 py-1.5 rounded-xl bg-[#F7F9F6] dark:bg-[#101510] border border-[#E1E8DF] dark:border-[#2A352A] text-xs font-semibold text-slate-800 dark:text-white placeholder:text-slate-400 outline-none focus:border-[#2E7D5B]"
+                    className="w-full pl-7 pr-3 py-1.5 rounded-xl bg-[#F7F9F6] dark:bg-[#101510] border border-[#E1E8DF] dark:border-[#2A352A] text-xs font-semibold text-slate-800 dark:text-white placeholder:text-slate-400 outline-none focus:border-[var(--accent-primary)]"
                   />
                 </div>
               </div>
@@ -722,7 +722,7 @@ export const AIReasoningLabModal: React.FC<AIReasoningLabModalProps> = ({
             <div className="space-y-6 max-w-4xl mx-auto">
               <div className="p-5 rounded-2xl bg-white dark:bg-[#182118] border border-[#E1E8DF] dark:border-[#2A352A]">
                 <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <Layers size={15} className="text-[#2E7D5B]" />
+                  <Layers size={15} className="text-[var(--accent-ink)]" />
                   <span>Hierarchical Learning Architecture</span>
                 </h4>
                 <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
@@ -833,7 +833,7 @@ export const AIReasoningLabModal: React.FC<AIReasoningLabModalProps> = ({
             <div className="space-y-4 max-w-2xl mx-auto">
               <div className="p-4 rounded-2xl bg-white dark:bg-[#182118] border border-[#E1E8DF] dark:border-[#2A352A]">
                 <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <CheckCircle2 size={16} className="text-[#2E7D5B]" />
+                  <CheckCircle2 size={16} className="text-[var(--accent-ink)]" />
                   <span>High-Yield Active Recall Self-Test</span>
                 </h4>
                 <p className="text-xs text-slate-500 mt-0.5">

@@ -205,7 +205,7 @@ export const WikiLinkPeekPopover: React.FC<WikiLinkPeekPopoverProps> = ({
               <button
                 type="button"
                 onClick={handleCreateNote}
-                className="w-full mt-1 px-3 py-1.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-2xs transition-all cursor-pointer"
+                className="w-full mt-1 px-3 py-1.5 rounded-xl bg-[var(--accent-primary)] hover:opacity-95 text-[var(--accent-text)] text-xs font-semibold flex items-center justify-center gap-1.5 shadow-2xs transition-all cursor-pointer"
               >
                 <Plus size={12} strokeWidth={2.5} />
                 <span>Create [[{linkTitle}]]</span>

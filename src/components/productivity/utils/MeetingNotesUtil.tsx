@@ -92,7 +92,7 @@ ${actions.map(a => `| ${a.isDone ? '✅ Done' : '⏳ Pending'} | ${a.assignee} |
       <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <FileText className="w-5 h-5 text-[#2E7D5B] dark:text-[#72C68B]" />
+            <FileText className="w-5 h-5 text-[var(--accent-ink)]" />
             <span>Structured Meeting Notes Template</span>
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">Capture attendees, decisions, and action items with 1-click Markdown or PDF export</p>
@@ -153,7 +153,7 @@ ${actions.map(a => `| ${a.isDone ? '✅ Done' : '⏳ Pending'} | ${a.assignee} |
             value={attendees}
             onChange={(e) => setAttendees(e.target.value)}
             placeholder="e.g. Alice, Bob, Charlie (PM)"
-            className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A]"
+            className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-[var(--accent-primary)] dark:focus:border-[#39845A]"
           />
         </div>
 
@@ -167,7 +167,7 @@ ${actions.map(a => `| ${a.isDone ? '✅ Done' : '⏳ Pending'} | ${a.assignee} |
             value={objectives}
             onChange={(e) => setObjectives(e.target.value)}
             placeholder="Primary goal of this meeting session..."
-            className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A]"
+            className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-[var(--accent-primary)] dark:focus:border-[#39845A]"
           />
         </div>
 
@@ -181,7 +181,7 @@ ${actions.map(a => `| ${a.isDone ? '✅ Done' : '⏳ Pending'} | ${a.assignee} |
             value={agenda}
             onChange={(e) => setAgenda(e.target.value)}
             placeholder="Record discussion points, trade-offs, and perspectives..."
-            className="w-full p-3 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs font-mono text-slate-900 dark:text-white outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A] leading-relaxed"
+            className="w-full p-3 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs font-mono text-slate-900 dark:text-white outline-none focus:border-[var(--accent-primary)] dark:focus:border-[#39845A] leading-relaxed"
           />
         </div>
 
@@ -201,7 +201,7 @@ ${actions.map(a => `| ${a.isDone ? '✅ Done' : '⏳ Pending'} | ${a.assignee} |
 
         {/* Action Items Table */}
         <div className="space-y-3 pt-2">
-          <label className="block text-xs font-bold uppercase tracking-wider text-[#2E7D5B] dark:text-[#72C68B] font-mono">
+          <label className="block text-xs font-bold uppercase tracking-wider text-[var(--accent-ink)] font-mono">
             Action Items & Ownership ({actions.length})
           </label>
 
@@ -211,21 +211,21 @@ ${actions.map(a => `| ${a.isDone ? '✅ Done' : '⏳ Pending'} | ${a.assignee} |
               value={newAssignee}
               onChange={(e) => setNewAssignee(e.target.value)}
               placeholder="Assignee"
-              className="sm:col-span-3 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A]"
+              className="sm:col-span-3 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-[var(--accent-primary)] dark:focus:border-[#39845A]"
             />
             <input
               type="text"
               value={newTask}
               onChange={(e) => setNewTask(e.target.value)}
               placeholder="Action deliverable task..."
-              className="sm:col-span-6 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A]"
+              className="sm:col-span-6 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-[var(--accent-primary)] dark:focus:border-[#39845A]"
             />
             <input
               type="text"
               value={newDueDate}
               onChange={(e) => setNewDueDate(e.target.value)}
               placeholder="Due Date"
-              className="sm:col-span-2 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A]"
+              className="sm:col-span-2 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-[var(--accent-primary)] dark:focus:border-[#39845A]"
             />
             <button
               type="submit"

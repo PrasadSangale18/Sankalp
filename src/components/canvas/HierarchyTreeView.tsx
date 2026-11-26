@@ -269,10 +269,10 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
                               </button>
                             ) : (
                               <div className="text-slate-400 shrink-0">
-                                {item.type === 'project' ? <Folder size={15} className="text-[#2E7D5B] dark:text-[#72C68B]" /> :
+                                {item.type === 'project' ? <Folder size={15} style={{ color: 'var(--accent-ink)' }} /> :
                                  item.type === 'goal' ? <Target size={15} className="text-purple-500 dark:text-purple-400" /> :
                                  item.type === 'idea' ? <Sparkles size={15} className="text-[#4CAF50] dark:text-[#72C68B]" /> :
-                                 <FileText size={15} className="text-[#2E7D5B] dark:text-[#72C68B]" />}
+                                 <FileText size={15} style={{ color: 'var(--accent-ink)' }} />}
                               </div>
                             )}
 
@@ -288,7 +288,7 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
                             {item.priority && item.priority !== 'normal' && (
                               <span className={`px-1.5 py-0.5 rounded text-[9.5px] font-bold uppercase tracking-wider font-mono ${
                                 item.priority === 'critical' ? 'bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/30' :
-                                item.priority === 'high' ? 'bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/30' :
+                                item.priority === 'high' ? 'bg-[var(--accent-bg)] text-[var(--accent-ink)] border border-[var(--accent-border)]' :
                                 'bg-slate-200 dark:bg-slate-500/15 text-slate-600 dark:text-slate-400'
                               }`}>
                                 {item.priority}
@@ -356,10 +356,10 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
                   >
                     <div className="flex items-center gap-2.5 min-w-0 flex-1">
                       <div className="text-slate-400 shrink-0">
-                        {item.type === 'project' ? <Folder size={15} className="text-[#2E7D5B] dark:text-[#72C68B]" /> :
+                        {item.type === 'project' ? <Folder size={15} style={{ color: 'var(--accent-ink)' }} /> :
                          item.type === 'goal' ? <Target size={15} className="text-purple-500 dark:text-purple-400" /> :
                          item.type === 'idea' ? <Sparkles size={15} className="text-[#4CAF50] dark:text-[#72C68B]" /> :
-                         <FileText size={15} className="text-[#2E7D5B] dark:text-[#72C68B]" />}
+                         <FileText size={15} style={{ color: 'var(--accent-ink)' }} />}
                       </div>
                       <span className="text-xs font-medium text-slate-800 dark:text-slate-200 group-hover:text-slate-900 dark:group-hover:text-white truncate">
                         {item.title || 'Untitled'}

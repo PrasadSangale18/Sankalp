@@ -407,7 +407,9 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
       onClick={onClose}
     >
       <div 
-        className="w-full max-w-5xl bg-white dark:bg-[#11161D] border border-slate-200 dark:border-white/[0.08] rounded-3xl arch-alcove cove-lighting flex flex-col max-h-[92vh] overflow-hidden shadow-2xl transition-all"
+        role="dialog"
+        aria-modal="true"
+        className="w-full max-w-5xl bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-3xl arch-alcove cove-lighting flex flex-col max-h-[92vh] overflow-hidden shadow-2xl transition-all"
         onClick={e => e.stopPropagation()}
       >
         {/* Header */}
@@ -527,7 +529,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                   type="button"
                   onClick={() => setScope('single')}
                   className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium cursor-pointer transition-all ${
-                    scope === 'single' ? 'bg-white dark:bg-[#1E2530] text-slate-900 dark:text-white shadow-2xs font-bold' : 'text-slate-500'
+                    scope === 'single' ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-2xs font-bold' : 'text-[var(--text-secondary)]'
                   }`}
                 >
                   Current Task
@@ -537,7 +539,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                 type="button"
                 onClick={() => setScope('today')}
                 className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium cursor-pointer transition-all ${
-                  scope === 'today' ? 'bg-white dark:bg-[#1E2530] text-slate-900 dark:text-white shadow-2xs font-bold' : 'text-slate-500'
+                  scope === 'today' ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-2xs font-bold' : 'text-[var(--text-secondary)]'
                 }`}
               >
                 Today&apos;s Workload
@@ -546,7 +548,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                 type="button"
                 onClick={() => setScope('open')}
                 className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium cursor-pointer transition-all ${
-                  scope === 'open' ? 'bg-white dark:bg-[#1E2530] text-slate-900 dark:text-white shadow-2xs font-bold' : 'text-slate-500'
+                  scope === 'open' ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-2xs font-bold' : 'text-[var(--text-secondary)]'
                 }`}
               >
                 All Open Tasks
@@ -691,7 +693,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                   return (
                     <div 
                       key={p.id}
-                      className="p-4 rounded-2xl bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.08] shadow-2xs hover:border-slate-300 dark:hover:border-white/[0.18] transition-all flex flex-col gap-2.5 group"
+                      className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-2xs hover:border-[var(--border-strong)] transition-all flex flex-col gap-2.5 group"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-center gap-2 flex-wrap">
@@ -766,7 +768,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                           <button
                             type="button"
                             onClick={() => handleOpenInPlayground(p)}
-                            className="px-3 py-1.5 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 text-[#2E7D5B] dark:text-[#72C68B] font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer border border-emerald-500/25"
+                            className="px-3 py-1.5 rounded-full sankalp-btn-soft font-semibold text-xs flex items-center gap-1.5 transition-all cursor-pointer"
                             title="Customize variables in Playground"
                           >
                             <Sliders size={11} />
@@ -862,7 +864,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
               </div>
 
               {/* Variable Input Fields */}
-              <div className="p-4 rounded-2xl bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.08] space-y-3">
+              <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] space-y-3">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 font-mono">
                   Extracted Parameters ({extractedVariables.length})
                 </h4>
@@ -883,7 +885,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                           value={variableValues[variable] || ''}
                           onChange={e => setVariableValues(prev => ({ ...prev, [variable]: e.target.value }))}
                           placeholder={`Enter ${variable}...`}
-                          className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[var(--accent-primary)]"
+                          className="w-full px-3 py-2 rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--border-focus)]"
                         />
                       </div>
                     ))}
@@ -942,7 +944,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
           {/* TAB 3: PROMPT OPTIMIZER */}
           {activeTab === 'optimizer' && (
             <div className="space-y-4">
-              <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-transparent border border-emerald-500/20">
+              <div className="p-4 rounded-2xl bg-[var(--accent-soft)] border border-[var(--border-focus)]/30">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--accent-ink)] font-mono flex items-center gap-2">
                   <Wand2 size={14} />
                   <span>7-Factor Promptenza Formula Optimizer</span>
@@ -962,7 +964,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                   onChange={e => setOptimizerInput(e.target.value)}
                   placeholder="e.g. 'Help me plan my day and prioritize my tasks', 'Design a quantitative trading algorithm backtesting architecture', 'Explain how to stay focused during 40-minute deep work blocks'..."
                   rows={4}
-                  className="w-full p-3.5 rounded-2xl bg-white dark:bg-[#161B22] border border-slate-200/80 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[var(--accent-primary)]"
+                  className="w-full p-3.5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--border-focus)]"
                 />
 
                 {/* Quick Preset Buttons */}
@@ -1066,8 +1068,8 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                         onClick={() => setTemplate(cat.id)}
                         className={`p-3 rounded-2xl text-left cursor-pointer transition-all flex flex-col gap-1.5 border ${
                           isSelected
-                            ? 'bg-[var(--accent-bg)] border-[var(--accent-border)] text-[var(--text-primary)] shadow-xs'
-                            : 'bg-white dark:bg-[#161B22] border-slate-200/80 dark:border-white/[0.08] text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-white/[0.18]'
+                            ? 'ui-badge-accent shadow-xs'
+                            : 'bg-[var(--bg-surface-elevated)] border-[var(--border-default)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
                         }`}
                       >
                         <div className="flex items-center gap-2">

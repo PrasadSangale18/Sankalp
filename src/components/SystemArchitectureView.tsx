@@ -417,8 +417,8 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-3 max-w-3xl">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20 flex items-center gap-1.5">
-                <ShieldCheck size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+              <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#2E7D5B]/10 text-[var(--accent-ink)] border border-[#2E7D5B]/20 flex items-center gap-1.5">
+                <ShieldCheck size={13} className="text-[var(--accent-ink)]" />
                 Sankalp Kernel Specification • v2.4
               </span>
               <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center gap-1.5">
@@ -434,7 +434,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                     onClick={() => onSetThemeMode('green-dark')}
                     className={`px-2.5 py-0.5 rounded-full transition-all cursor-pointer flex items-center gap-1 ${
                       themeMode === 'green-dark'
-                        ? 'bg-[#2E7D5B] text-white shadow-xs'
+                        ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] shadow-xs'
                         : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                     }`}
                     title="Green Dark: Signature nature forest slate mode"
@@ -524,10 +524,10 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 setActiveTab('productivity-hub');
                 showToast(`Opening Integrated Productivity Hub (${UTILITIES_REGISTRY.length} Tools)`);
               }}
-              className="px-3.5 py-2.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-[#2E7D5B] dark:text-[#72C68B] font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer border border-[#2E7D5B]/25 shadow-xs"
+              className="px-3.5 py-2.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-[var(--accent-ink)] font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer border border-[var(--accent-border)] shadow-xs"
               title={`Launch Integrated Productivity Hub (${UTILITIES_REGISTRY.length} Tools)`}
             >
-              <Layers size={14} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+              <Layers size={14} className="text-[var(--accent-ink)]" />
               <span>Productivity Hub ({UTILITIES_REGISTRY.length} Tools)</span>
             </button>
           </div>
@@ -559,7 +559,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           >
             <span className="text-slate-400 block text-[10px] uppercase">Storage Engine</span>
             <span className="text-slate-900 dark:text-white font-bold flex items-center gap-1.5 mt-0.5 group-hover:text-[#2E7D5B] dark:group-hover:text-[#72C68B] transition-colors">
-              <Database size={12} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+              <Database size={12} className="text-[var(--accent-ink)]" />
               Dexie.js IndexedDB
             </span>
           </div>
@@ -655,7 +655,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 </p>
               </div>
               <div>
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#2E7D5B] dark:text-[#72C68B] block mb-1 flex items-center gap-1.5">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--accent-ink)] block mb-1 flex items-center gap-1.5">
                   <CheckCircle2 size={12} />
                   The Sankalp Solution
                 </span>
@@ -804,7 +804,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-white/[0.06]">
               <div>
-                <div className="flex items-center gap-2 text-xs font-bold font-mono uppercase tracking-wider text-[#2E7D5B] dark:text-[#72C68B] mb-1">
+                <div className="flex items-center gap-2 text-xs font-bold font-mono uppercase tracking-wider text-[var(--accent-ink)] mb-1">
                   <Workflow size={16} />
                   <span>Recommended Pipeline Architecture</span>
                 </div>
@@ -966,7 +966,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm space-y-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-white/[0.06]">
               <div>
-                <div className="flex items-center gap-2 text-xs font-bold font-mono uppercase tracking-wider text-[#2E7D5B] dark:text-[#72C68B] mb-1">
+                <div className="flex items-center gap-2 text-xs font-bold font-mono uppercase tracking-wider text-[var(--accent-ink)] mb-1">
                   <ShieldCheck size={16} />
                   <span>The Frame Model • Brand Architecture</span>
                 </div>
@@ -978,7 +978,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 </p>
               </div>
               <div className="flex items-center gap-2 self-start md:self-auto font-mono text-[11px]">
-                <span className="px-3 py-1 rounded-full bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20 font-bold">
+                <span className="px-3 py-1 rounded-full bg-[#2E7D5B]/10 text-[var(--accent-ink)] border border-[#2E7D5B]/20 font-bold">
                   The Frame Framework
                 </span>
               </div>
@@ -989,8 +989,8 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
               <div className="lg:col-span-5 flex flex-col items-center justify-center p-6 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/60 dark:border-white/[0.04]">
                 <div className="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center">
                   {/* Outer Sphere: Branding */}
-                  <div className="absolute inset-0 rounded-full border-2 border-dashed border-[#2E7D5B]/30 dark:border-[#72C68B]/30 bg-[#2E7D5B]/[0.03] dark:bg-[#72C68B]/[0.02] flex items-start justify-center pt-2">
-                    <span className="text-[10px] font-mono uppercase font-bold tracking-widest text-[#2E7D5B] dark:text-[#72C68B]">
+                  <div className="absolute inset-0 rounded-full border-2 border-dashed border-[var(--accent-border)] dark:border-[#72C68B]/30 bg-[#2E7D5B]/[0.03] dark:bg-[#72C68B]/[0.02] flex items-start justify-center pt-2">
+                    <span className="text-[10px] font-mono uppercase font-bold tracking-widest text-[var(--accent-ink)]">
                       1. BRANDING (Values • Privacy • Tone)
                     </span>
                   </div>
@@ -1014,15 +1014,15 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
 
                 <div className="grid grid-cols-3 gap-2 w-full mt-4 text-center font-mono text-[9.5px]">
                   <div className="p-2 rounded-lg bg-white dark:bg-white/[0.04] border border-slate-200 dark:border-white/5">
-                    <span className="font-bold text-[#2E7D5B] dark:text-[#72C68B] block">Airy Space</span>
+                    <span className="font-bold text-[var(--accent-ink)] block">Airy Space</span>
                     <span className="text-slate-400">Zero Cramping</span>
                   </div>
                   <div className="p-2 rounded-lg bg-white dark:bg-white/[0.04] border border-slate-200 dark:border-white/5">
-                    <span className="font-bold text-[#2E7D5B] dark:text-[#72C68B] block">Palette</span>
+                    <span className="font-bold text-[var(--accent-ink)] block">Palette</span>
                     <span className="text-slate-400">#2E7D5B Sage</span>
                   </div>
                   <div className="p-2 rounded-lg bg-white dark:bg-white/[0.04] border border-slate-200 dark:border-white/5">
-                    <span className="font-bold text-[#2E7D5B] dark:text-[#72C68B] block">Typography</span>
+                    <span className="font-bold text-[var(--accent-ink)] block">Typography</span>
                     <span className="text-slate-400">Inter &amp; Mono</span>
                   </div>
                 </div>
@@ -1064,10 +1064,10 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   {/* Brand Card */}
                   <div className="p-5 rounded-2xl bg-[#2E7D5B]/[0.05] dark:bg-[#72C68B]/[0.04] border border-[#2E7D5B]/20 dark:border-[#72C68B]/20 space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#2E7D5B] dark:text-[#72C68B]">
+                      <span className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--accent-ink)]">
                         Brand (The Reality)
                       </span>
-                      <span className="text-[10px] px-2 py-0.5 rounded bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] font-mono font-bold">
+                      <span className="text-[10px] px-2 py-0.5 rounded bg-[#2E7D5B]/10 text-[var(--accent-ink)] font-mono font-bold">
                         Reputation
                       </span>
                     </div>
@@ -1097,7 +1097,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setActiveTab('productivity-hub')}
-                    className="font-bold text-[#2E7D5B] dark:text-[#72C68B] hover:underline flex items-center gap-1 cursor-pointer"
+                    className="font-bold text-[var(--accent-ink)] hover:underline flex items-center gap-1 cursor-pointer"
                   >
                     <span>Open Productivity Hub</span>
                     <ArrowRight size={12} />
@@ -1199,7 +1199,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   <span className="font-mono text-slate-500 dark:text-slate-400 italic">
                     # the few tasks that matter most
                   </span>
-                  <span className="font-bold text-[#2E7D5B] dark:text-[#72C68B]">
+                  <span className="font-bold text-[var(--accent-ink)]">
                     Clear &amp; Productive
                   </span>
                 </div>
@@ -1387,7 +1387,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {/* Mission Pillar 1 */}
             <div className="p-6 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] flex items-center justify-center border border-[#2E7D5B]/20">
+              <div className="w-10 h-10 rounded-xl bg-[#2E7D5B]/10 text-[var(--accent-ink)] flex items-center justify-center border border-[#2E7D5B]/20">
                 <Target size={20} />
               </div>
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
@@ -1413,7 +1413,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
 
             {/* Mission Pillar 3 */}
             <div className="p-6 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] flex items-center justify-center border border-[#2E7D5B]/20">
+              <div className="w-10 h-10 rounded-xl bg-[#2E7D5B]/10 text-[var(--accent-ink)] flex items-center justify-center border border-[#2E7D5B]/20">
                 <Cpu size={20} />
               </div>
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
@@ -1431,7 +1431,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
               <div>
                 <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                   <span>How Sankalp Transformed Industry Literature Into Software</span>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B]">Verified Research</span>
+                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#2E7D5B]/10 text-[var(--accent-ink)]">Verified Research</span>
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                   Direct translation of research papers from ProofHub, HBS, Upwork, and cognitive science into production algorithms.
@@ -1441,7 +1441,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveTab('task-roadmap')}
-                  className="px-3.5 py-1.5 rounded-xl bg-[#2E7D5B]/15 hover:bg-[#2E7D5B]/25 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/30 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                  className="px-3.5 py-1.5 rounded-xl bg-[#2E7D5B]/15 hover:bg-[#2E7D5B]/25 text-[var(--accent-ink)] border border-[var(--accent-border)] font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
                 >
                   <Target size={13} />
                   <span>Task Execution Roadmap (e.g. &ldquo;Write an assignment&rdquo;)</span>
@@ -1453,7 +1453,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                     setHubTargetUtilId(null);
                     setActiveTab('productivity-hub');
                   }}
-                  className="px-3.5 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/30 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                  className="px-3.5 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-[var(--accent-ink)] border border-[var(--accent-border)] font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
                 >
                   <Layers size={13} />
                   <span>Productivity Hub ({UTILITIES_REGISTRY.length} Tools)</span>
@@ -1486,7 +1486,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                     <span className="text-[10px] font-mono font-bold uppercase text-slate-400">
                       Issue {p.number}
                     </span>
-                    <span className="text-[10px] font-mono text-[#2E7D5B] dark:text-[#72C68B] font-bold truncate max-w-[200px]">
+                    <span className="text-[10px] font-mono text-[var(--accent-ink)] font-bold truncate max-w-[200px]">
                       {p.scienceCitation.split('(')[0]}
                     </span>
                   </div>
@@ -1513,7 +1513,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-[#303B30]">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="w-8 h-8 rounded-xl bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B] flex items-center justify-center font-bold">
+                  <span className="w-8 h-8 rounded-xl bg-[#2E7D5B]/15 text-[var(--accent-ink)] flex items-center justify-center font-bold">
                     <Target size={18} />
                   </span>
                   <h3 className="text-xl font-bold text-slate-900 dark:text-white">
@@ -1526,7 +1526,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
-                <span className="px-3 py-1 rounded-full text-[10px] font-mono font-bold bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20">
+                <span className="px-3 py-1 rounded-full text-[10px] font-mono font-bold bg-[#2E7D5B]/10 text-[var(--accent-ink)] border border-[#2E7D5B]/20">
                   Deterministic Pipeline (8 Stages)
                 </span>
               </div>
@@ -1574,7 +1574,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                     onClick={() => setRoadmapQuery(sample)}
                     className={`px-3 py-1 rounded-xl text-xs font-medium transition-all shrink-0 cursor-pointer ${
                       roadmapQuery === sample
-                        ? 'bg-[#2E7D5B] text-white shadow-xs font-bold'
+                        ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] shadow-xs font-bold'
                         : 'bg-slate-100 dark:bg-[#101510] hover:bg-slate-200 dark:hover:bg-[#202A21] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#303B30]'
                     }`}
                   >
@@ -1585,13 +1585,13 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             </div>
 
             {/* Quick Resolution Summary Strip */}
-            <div className="p-4 rounded-2xl bg-[#EAF2E8] dark:bg-[#101510] border border-[#2E7D5B]/30 flex flex-wrap items-center justify-between gap-3">
+            <div className="p-4 rounded-2xl bg-[#EAF2E8] dark:bg-[#101510] border border-[var(--accent-border)] flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <span className="text-xl">{roadmapResolved.pillarIcon}</span>
                 <div>
                   <div className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <span>Task: &ldquo;{roadmapResolved.query}&rdquo;</span>
-                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B]">
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#2E7D5B]/20 text-[var(--accent-ink)]">
                       {roadmapResolved.entityType.toUpperCase()}
                     </span>
                   </div>
@@ -1602,7 +1602,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="px-2.5 py-1 rounded-xl text-[10.5px] font-mono font-bold bg-[#2E7D5B] text-white">
+                <span className="px-2.5 py-1 rounded-xl text-[10.5px] font-mono font-bold bg-[var(--accent-primary)] text-[var(--accent-text)]">
                   {roadmapResolved.quadrantBadge}
                 </span>
               </div>
@@ -1612,7 +1612,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           {/* Stepper Pipeline Overview (8 Deterministic Stages) */}
           <div className="p-6 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-sm space-y-4">
             <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Workflow size={15} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+              <Workflow size={15} className="text-[var(--accent-ink)]" />
               <span>The 8-Stage Sequential Organization Pipeline</span>
             </h4>
 
@@ -1631,7 +1631,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   key={s.num}
                   className="p-3 rounded-2xl bg-slate-50 dark:bg-[#101510] border border-slate-200 dark:border-[#303B30] text-center space-y-1 relative"
                 >
-                  <span className="text-[10px] font-mono font-bold text-[#2E7D5B] dark:text-[#72C68B]">
+                  <span className="text-[10px] font-mono font-bold text-[var(--accent-ink)]">
                     Stage {s.num}
                   </span>
                   <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
@@ -1656,7 +1656,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             <div className="p-6 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-sm space-y-3">
               <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-[#303B30]">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B]">
+                  <span className="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-[#2E7D5B]/15 text-[var(--accent-ink)]">
                     STAGE 01
                   </span>
                   <h4 className="text-base font-bold text-slate-900 dark:text-white">
@@ -1694,14 +1694,14 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             <div className="p-6 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-sm space-y-3">
               <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-[#303B30]">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B]">
+                  <span className="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-[#2E7D5B]/15 text-[var(--accent-ink)]">
                     STAGE 02
                   </span>
                   <h4 className="text-base font-bold text-slate-900 dark:text-white">
                     Entity Type Resolution (Task vs. Note vs. Goal)
                   </h4>
                 </div>
-                <span className="px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-[#2E7D5B] text-white">
+                <span className="px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-[var(--accent-primary)] text-[var(--accent-text)]">
                   Type: {roadmapResolved.entityType}
                 </span>
               </div>
@@ -1718,7 +1718,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             <div className="p-6 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-sm space-y-4">
               <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-[#303B30]">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B]">
+                  <span className="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-[#2E7D5B]/15 text-[var(--accent-ink)]">
                     STAGE 03
                   </span>
                   <h4 className="text-base font-bold text-slate-900 dark:text-white">
@@ -1754,7 +1754,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                     }`}
                   >
                     <span className="text-lg block">{p.icon}</span>
-                    <span className={`text-xs font-bold block ${p.active ? 'text-[#2E7D5B] dark:text-[#72C68B]' : 'text-slate-700 dark:text-slate-300'}`}>
+                    <span className={`text-xs font-bold block ${p.active ? 'text-[var(--accent-ink)]' : 'text-slate-700 dark:text-slate-300'}`}>
                       {p.name}
                     </span>
                     <span className="text-[10px] text-slate-500 dark:text-slate-400 block line-clamp-1">
@@ -1769,7 +1769,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             <div className="p-6 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-sm space-y-4">
               <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-[#303B30]">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B]">
+                  <span className="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-[#2E7D5B]/15 text-[var(--accent-ink)]">
                     STAGE 04
                   </span>
                   <h4 className="text-base font-bold text-slate-900 dark:text-white">
@@ -1841,14 +1841,14 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             <div className="p-6 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-sm space-y-4">
               <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-[#303B30]">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B]">
+                  <span className="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-[#2E7D5B]/15 text-[var(--accent-ink)]">
                     STAGE 05
                   </span>
                   <h4 className="text-base font-bold text-slate-900 dark:text-white">
                     Smart Deconstruction &amp; Friction Elimination (Resistance Buster)
                   </h4>
                 </div>
-                <span className="text-xs text-[#2E7D5B] dark:text-[#72C68B] font-mono font-bold">
+                <span className="text-xs text-[var(--accent-ink)] font-mono font-bold">
                   4 Atomic Checkpoints
                 </span>
               </div>
@@ -1864,7 +1864,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                     className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#101510] border border-slate-200 dark:border-[#303B30] space-y-1.5"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-mono font-bold text-[#2E7D5B] dark:text-[#72C68B]">
+                      <span className="text-[10px] font-mono font-bold text-[var(--accent-ink)]">
                         Checkpoint {idx + 1}
                       </span>
                       <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-200 dark:bg-white/[0.08] text-slate-700 dark:text-slate-300">
@@ -1886,7 +1886,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             <div className="p-6 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-sm space-y-3">
               <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-[#303B30]">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B]">
+                  <span className="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-[#2E7D5B]/15 text-[var(--accent-ink)]">
                     STAGE 06
                   </span>
                   <h4 className="text-base font-bold text-slate-900 dark:text-white">
@@ -1903,7 +1903,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   <span className="font-bold text-slate-900 dark:text-white block">Circadian Alignment:</span>
                   <span className="text-slate-500 dark:text-slate-400">Slotted into Morning Ultradian Block (90 min uninterrupted deep work)</span>
                 </div>
-                <div className="font-mono text-[11px] text-[#2E7D5B] dark:text-[#72C68B] font-bold">
+                <div className="font-mono text-[11px] text-[var(--accent-ink)] font-bold">
                   Calculated Duration: 130 min + 30 min Buffer
                 </div>
               </div>
@@ -1913,14 +1913,14 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             <div className="p-6 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-sm space-y-3">
               <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-[#303B30]">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B]">
+                  <span className="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-[#2E7D5B]/15 text-[var(--accent-ink)]">
                     STAGE 07
                   </span>
                   <h4 className="text-base font-bold text-slate-900 dark:text-white">
                     Deep Work Execution via Flow Cockpit
                   </h4>
                 </div>
-                <span className="text-xs text-[#2E7D5B] dark:text-[#72C68B] font-mono font-bold">
+                <span className="text-xs text-[var(--accent-ink)] font-mono font-bold">
                   40Hz Gamma Audio Active
                 </span>
               </div>
@@ -1928,7 +1928,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 Clicking <strong>&ldquo;Launch Flow Session&rdquo;</strong> on the assignment card opens Sankalp&rsquo;s full-screen <strong>Flow Cockpit</strong>. A 25m Pomodoro or 50m Ultradian timer starts, accompanied by 40Hz binaural focus audio to synchronize prefrontal brain waves and block digital distraction loops.
               </p>
               <div className="flex items-center gap-2 pt-1">
-                <span className="px-3 py-1 rounded-xl text-xs font-semibold bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/30 flex items-center gap-1.5">
+                <span className="px-3 py-1 rounded-xl text-xs font-semibold bg-[#2E7D5B]/15 text-[var(--accent-ink)] border border-[var(--accent-border)] flex items-center gap-1.5">
                   <Zap size={13} /> Gamma 40Hz Waves
                 </span>
                 <span className="px-3 py-1 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-[#101510] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#303B30] flex items-center gap-1.5">
@@ -1944,7 +1944,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             <div className="p-6 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-sm space-y-3">
               <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-[#303B30]">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B]">
+                  <span className="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-[#2E7D5B]/15 text-[var(--accent-ink)]">
                     STAGE 08
                   </span>
                   <h4 className="text-base font-bold text-slate-900 dark:text-white">
@@ -1988,13 +1988,13 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#181F19] border border-slate-200 dark:border-[#303B30] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
               <div className="flex items-center gap-2">
-                <span className="px-2.5 py-0.5 rounded-full bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20 text-[10px] font-mono font-bold uppercase tracking-wider">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#2E7D5B]/10 text-[var(--accent-ink)] border border-[#2E7D5B]/20 text-[10px] font-mono font-bold uppercase tracking-wider">
                   Operational Core • Layer 1 &amp; 2 Execution
                 </span>
                 <span className="text-xs text-slate-400 font-mono hidden sm:inline-block">{UTILITIES_REGISTRY.length} Offline Tools • 6 Cognitive Tiers</span>
               </div>
               <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
-                <Layers className="text-[#2E7D5B] dark:text-[#72C68B]" size={26} />
+                <Layers className="text-[var(--accent-ink)]" size={26} />
                 <span>Integrated Productivity Hub</span>
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -2011,7 +2011,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 }}
                 className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-[#202922] dark:hover:bg-[#29362c] text-slate-700 dark:text-slate-300 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer border border-slate-200 dark:border-white/[0.08]"
               >
-                <Grid size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+                <Grid size={13} className="text-[var(--accent-ink)]" />
                 <span>All {UTILITIES_REGISTRY.length} Tools</span>
               </button>
 
@@ -2159,7 +2159,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   onClick={() => onNavigateSection('focus')}
                   className="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
-                  <Clock size={14} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+                  <Clock size={14} className="text-[var(--accent-ink)]" />
                   <span>Start Flow Cockpit</span>
                 </button>
               )}
@@ -2524,7 +2524,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm space-y-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-white/[0.06]">
               <div>
-                <div className="flex items-center gap-2 text-xs font-bold font-mono uppercase tracking-wider text-[#2E7D5B] dark:text-[#72C68B] mb-1">
+                <div className="flex items-center gap-2 text-xs font-bold font-mono uppercase tracking-wider text-[var(--accent-ink)] mb-1">
                   <Flame size={16} />
                   <span>Execution Cadence • Daily Attention Protocol</span>
                 </div>
@@ -2535,7 +2535,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   How high performers bridge biological readiness, single-task execution, task batching, and daily reset cadences.
                 </p>
               </div>
-              <span className="px-3 py-1 rounded-full bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20 font-mono text-xs font-bold self-start md:self-auto">
+              <span className="px-3 py-1 rounded-full bg-[#2E7D5B]/10 text-[var(--accent-ink)] border border-[#2E7D5B]/20 font-mono text-xs font-bold self-start md:self-auto">
                 Daily Sequence
               </span>
             </div>
@@ -2788,7 +2788,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#111827] border border-emerald-500/20 shadow-sm space-y-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-white/[0.06]">
               <div>
-                <div className="flex items-center gap-2 text-xs font-bold font-mono uppercase tracking-wider text-[#2E7D5B] dark:text-[#72C68B] mb-1">
+                <div className="flex items-center gap-2 text-xs font-bold font-mono uppercase tracking-wider text-[var(--accent-ink)] mb-1">
                   <Sparkles size={16} />
                   <span>Executive Mastery • Elevated Path Wisdom</span>
                 </div>
@@ -2931,7 +2931,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm space-y-6">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-white/[0.06]">
               <div>
-                <div className="flex items-center gap-2 text-xs font-bold font-mono uppercase tracking-wider text-[#2E7D5B] dark:text-[#72C68B] mb-1">
+                <div className="flex items-center gap-2 text-xs font-bold font-mono uppercase tracking-wider text-[var(--accent-ink)] mb-1">
                   <Brain size={16} />
                   <span>Mental Models Suite • Elevated Path Decision Frameworks</span>
                 </div>
@@ -3202,7 +3202,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
               <div className="p-6 rounded-2xl bg-slate-50/70 dark:bg-white/[0.02] border border-emerald-500/20 space-y-4 flex flex-col justify-between">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-mono font-bold text-[#2E7D5B] dark:text-[#72C68B] uppercase tracking-wider">Strategic Tempo Cycles</span>
+                    <span className="text-[11px] font-mono font-bold text-[var(--accent-ink)] uppercase tracking-wider">Strategic Tempo Cycles</span>
                     <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-bold border border-emerald-500/20">Col. John Boyd (USAF)</span>
                   </div>
                   <h4 className="text-base font-bold text-slate-900 dark:text-white">The OODA Learning & Decision Loop</h4>
@@ -3324,7 +3324,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                     {item.title}
                   </h3>
                 </div>
-                <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20 self-start sm:self-auto">
+                <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold bg-[#2E7D5B]/10 text-[var(--accent-ink)] border border-[#2E7D5B]/20 self-start sm:self-auto">
                   Grounding: {item.scienceCitation}
                 </span>
               </div>
@@ -3370,13 +3370,13 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1 max-w-3xl">
                 <div className="flex items-center gap-2">
-                  <div className="p-2 rounded-xl bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20">
+                  <div className="p-2 rounded-xl bg-[#2E7D5B]/10 text-[var(--accent-ink)] border border-[#2E7D5B]/20">
                     <BookOpen size={20} />
                   </div>
                   <div>
                     <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2">
                       <span>Empirical Literature & Articles Archive</span>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20">
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#2E7D5B]/10 text-[var(--accent-ink)] border border-[#2E7D5B]/20">
                         A–Z DIRECTORY
                       </span>
                     </h2>
@@ -3395,7 +3395,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 </div>
                 <div className="px-3 py-2 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] text-center">
                   <span className="text-[10px] font-mono text-slate-400 uppercase block">Frameworks</span>
-                  <span className="text-base font-bold text-[#2E7D5B] dark:text-[#72C68B] font-mono">17</span>
+                  <span className="text-base font-bold text-[var(--accent-ink)] font-mono">17</span>
                 </div>
                 <div className="px-3 py-2 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] text-center">
                   <span className="text-[10px] font-mono text-slate-400 uppercase block">Implementation</span>
@@ -3484,19 +3484,19 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
               filteredArticles.map(article => (
                 <div
                   key={article.id}
-                  className="p-6 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm space-y-4 hover:border-[#2E7D5B]/40 dark:hover:border-[#39845A]/40 transition-colors"
+                  className="p-6 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm space-y-4 hover:border-[var(--accent-primary)]/40 dark:hover:border-[#39845A]/40 transition-colors"
                 >
                   {/* Article Header */}
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                     <div className="space-y-1.5 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="w-6 h-6 rounded-lg bg-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/30 flex items-center justify-center text-xs font-mono font-bold">
+                        <span className="w-6 h-6 rounded-lg bg-[#2E7D5B]/20 text-[var(--accent-ink)] border border-[var(--accent-border)] flex items-center justify-center text-xs font-mono font-bold">
                           {article.indexLetter}
                         </span>
                         <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-white dark:bg-[#111827] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/[0.08]">
                           {article.publication} • {article.date}
                         </span>
-                        <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/20">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#2E7D5B]/10 text-[var(--accent-ink)] border border-[#2E7D5B]/20">
                           {article.category}
                         </span>
                       </div>
@@ -3537,7 +3537,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {/* Core Frameworks */}
                     <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#090d16] border border-slate-200/80 dark:border-white/[0.06] space-y-2">
-                      <span className="text-[10px] font-mono font-bold text-[#2E7D5B] dark:text-[#72C68B] uppercase tracking-wider block">
+                      <span className="text-[10px] font-mono font-bold text-[var(--accent-ink)] uppercase tracking-wider block">
                         Scientific Frameworks Extracted:
                       </span>
                       <ul className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300 font-medium">
@@ -3568,7 +3568,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   {/* Sankalp Engineering Implementation */}
                   <div className="p-4 rounded-2xl bg-[#2E7D5B]/10 border border-[#2E7D5B]/20 space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-mono font-bold text-[#2E7D5B] dark:text-[#72C68B] uppercase tracking-wider">
+                      <span className="text-[10px] font-mono font-bold text-[var(--accent-ink)] uppercase tracking-wider">
                         Sankalp Production Implementation
                       </span>
                       <span className="text-[10px] font-mono text-emerald-400 font-bold">
@@ -3582,7 +3582,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
 
                   {/* Direct Quote Callout */}
                   <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#111827] border border-slate-200/80 dark:border-white/[0.08] text-xs text-slate-600 dark:text-slate-300 italic flex items-start gap-2">
-                    <Quote size={14} className="text-[#2E7D5B] dark:text-[#72C68B] shrink-0 mt-0.5 not-italic" />
+                    <Quote size={14} className="text-[var(--accent-ink)] shrink-0 mt-0.5 not-italic" />
                     <span>&ldquo;{article.directQuote}&rdquo;</span>
                   </div>
                 </div>
@@ -3604,7 +3604,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-white/[0.06]">
                 <div className="flex items-center gap-3">
-                  <span className="w-8 h-8 rounded-xl bg-[#2E7D5B]/10 border border-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                  <span className="w-8 h-8 rounded-xl bg-[#2E7D5B]/10 border border-[#2E7D5B]/20 text-[var(--accent-ink)] font-mono font-bold text-xs flex items-center justify-center shrink-0">
                     {index + 1}
                   </span>
                   <div>
@@ -3614,7 +3614,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                         {layer.level}
                       </span>
                     </h3>
-                    <p className="text-[11px] text-[#2E7D5B] dark:text-[#72C68B] font-mono mt-0.5">
+                    <p className="text-[11px] text-[var(--accent-ink)] font-mono mt-0.5">
                       {layer.tech}
                     </p>
                   </div>
@@ -3662,7 +3662,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 step: '1. Intake',
                 title: 'Capture & Ingest',
                 desc: 'Quick Add, AI Copilot, CSV bulk import, voice prompts',
-                color: 'bg-[#2E7D5B]/10 text-[#2E7D5B] dark:text-[#72C68B] border-[#2E7D5B]/30'
+                color: 'bg-[#2E7D5B]/10 text-[var(--accent-ink)] border-[var(--accent-border)]'
               },
               {
                 step: '2. Triage',
@@ -3715,7 +3715,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           {/* Zero Cloud Dependency Statement */}
           <div className="p-4 rounded-2xl bg-[#2E7D5B]/10 border border-[#2E7D5B]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#2E7D5B]/20 text-[#2E7D5B] dark:text-[#72C68B] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#2E7D5B]/20 text-[var(--accent-ink)] flex items-center justify-center shrink-0">
                 <ShieldCheck size={20} />
               </div>
               <div>
@@ -3755,7 +3755,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
 
             <div className="p-5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm">
               <span className="text-[10px] font-mono font-bold uppercase text-slate-400 block mb-1">Active Tasks</span>
-              <span className="text-3xl font-black text-[#2E7D5B] dark:text-[#72C68B] font-mono">{metrics.activeTasksCount}</span>
+              <span className="text-3xl font-black text-[var(--accent-ink)] font-mono">{metrics.activeTasksCount}</span>
               <span className="text-[11px] text-slate-400 block mt-1">{metrics.doneTasksCount} marked completed</span>
             </div>
 
@@ -3775,7 +3775,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           {/* Storage Diagnostics */}
           <div className="p-6 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm space-y-4">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Database size={16} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+              <Database size={16} className="text-[var(--accent-ink)]" />
               <span>Browser Storage Quota & Footprint</span>
             </h3>
 
@@ -3896,7 +3896,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           aria-label="Scroll to top of architecture documentation"
           className="fixed bottom-6 right-6 z-40 p-3 rounded-2xl bg-white dark:bg-[#1E2530] text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-white/10 shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all cursor-pointer flex items-center gap-2 text-xs font-mono font-bold"
         >
-          <ArrowUp size={16} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+          <ArrowUp size={16} className="text-[var(--accent-ink)]" />
           <span className="hidden sm:inline">Top</span>
         </button>
       )}

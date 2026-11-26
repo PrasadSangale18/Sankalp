@@ -144,7 +144,7 @@ export const PowerPointGenUtil: React.FC = () => {
       <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Presentation className="w-5 h-5 text-[#2E7D5B] dark:text-[#72C68B]" />
+            <Presentation className="w-5 h-5 text-[var(--accent-ink)]" />
             <input
               type="text"
               value={deckTitle}
@@ -180,7 +180,7 @@ export const PowerPointGenUtil: React.FC = () => {
       {/* 16:9 Interactive Slide Preview Canvas */}
       <div className="p-8 rounded-2xl bg-[#0a0a0a] border border-slate-800 text-white shadow-xl aspect-video flex flex-col justify-between relative overflow-hidden">
         <div>
-          <div className="flex items-center justify-between text-xs font-mono text-[#2E7D5B] dark:text-[#72C68B] font-bold uppercase tracking-wider mb-2">
+          <div className="flex items-center justify-between text-xs font-mono text-[var(--accent-ink)] font-bold uppercase tracking-wider mb-2">
             <span>Slide {activeSlideIdx + 1} of {slides.length}</span>
             <span>{deckTitle}</span>
           </div>
@@ -199,7 +199,7 @@ export const PowerPointGenUtil: React.FC = () => {
 
         {currentSlide.kpiNumber && (
           <div className="pt-4 border-t border-white/10 flex items-baseline gap-3">
-            <span className="text-4xl font-mono font-black text-[#2E7D5B] dark:text-[#72C68B]">{currentSlide.kpiNumber}</span>
+            <span className="text-4xl font-mono font-black text-[var(--accent-ink)]">{currentSlide.kpiNumber}</span>
             <span className="text-xs uppercase tracking-wider font-semibold text-slate-400">{currentSlide.kpiLabel}</span>
           </div>
         )}
@@ -248,7 +248,7 @@ export const PowerPointGenUtil: React.FC = () => {
             type="text"
             value={currentSlide.title}
             onChange={(e) => updateActiveSlide({ title: e.target.value })}
-            className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs font-bold text-slate-900 dark:text-white outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A]"
+            className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs font-bold text-slate-900 dark:text-white outline-none focus:border-[var(--accent-primary)] dark:focus:border-[#39845A]"
           />
         </div>
 
@@ -258,7 +258,7 @@ export const PowerPointGenUtil: React.FC = () => {
             rows={3}
             value={currentSlide.bullets.join('\n')}
             onChange={(e) => updateActiveSlide({ bullets: e.target.value.split('\n').filter(b => b.trim().length > 0) })}
-            className="w-full p-3 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs font-mono text-slate-900 dark:text-white outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A]"
+            className="w-full p-3 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs font-mono text-slate-900 dark:text-white outline-none focus:border-[var(--accent-primary)] dark:focus:border-[#39845A]"
           />
         </div>
 
@@ -270,7 +270,7 @@ export const PowerPointGenUtil: React.FC = () => {
               value={currentSlide.kpiNumber || ''}
               onChange={(e) => updateActiveSlide({ kpiNumber: e.target.value })}
               placeholder="e.g. 10x or 99.9%"
-              className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs font-mono text-slate-900 dark:text-white outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A]"
+              className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs font-mono text-slate-900 dark:text-white outline-none focus:border-[var(--accent-primary)] dark:focus:border-[#39845A]"
             />
           </div>
           <div>
@@ -280,7 +280,7 @@ export const PowerPointGenUtil: React.FC = () => {
               value={currentSlide.kpiLabel || ''}
               onChange={(e) => updateActiveSlide({ kpiLabel: e.target.value })}
               placeholder="e.g. Performance Improvement"
-              className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A]"
+              className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-[var(--accent-primary)] dark:focus:border-[#39845A]"
             />
           </div>
         </div>

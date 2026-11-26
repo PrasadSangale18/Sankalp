@@ -1000,7 +1000,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
           <button 
             type="button"
             onClick={() => setIsBookmarked(!isBookmarked)}
-            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isBookmarked ? 'text-[#2E7D5B] dark:text-[#72C68B]' : 'hover:text-slate-200'}`}
+            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isBookmarked ? 'text-[var(--accent-ink)]' : 'hover:text-slate-200'}`}
             title="Bookmark"
           >
             <Bookmark size={16} className={isBookmarked ? 'fill-[#2E7D5B] dark:fill-[#72C68B]' : ''} />
@@ -1008,7 +1008,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
           <button 
             type="button"
             onClick={() => setIsStarred(!isStarred)}
-            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isStarred ? 'text-[#2E7D5B] dark:text-[#72C68B]' : 'hover:text-slate-200'}`}
+            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isStarred ? 'text-[var(--accent-ink)]' : 'hover:text-slate-200'}`}
             title="Star"
           >
             <Star size={16} className={isStarred ? 'fill-[#2E7D5B] dark:fill-[#72C68B]' : ''} />
@@ -1116,7 +1116,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
             type="button"
             onClick={() => setIsToolLocked(!isToolLocked)}
             className={`p-2 rounded-lg text-xs transition-colors cursor-pointer ${
-              isToolLocked ? 'text-[#2E7D5B] dark:text-[#72C68B] bg-[#2a2b2a]' : 'text-slate-400 hover:text-slate-200'
+              isToolLocked ? 'text-[var(--accent-ink)] bg-[#2a2b2a]' : 'text-slate-400 hover:text-slate-200'
             }`}
             title={isToolLocked ? 'Tool locked (keeps active)' : 'Lock tool'}
           >
@@ -1308,7 +1308,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
                 onClick={() => handleInsertLibraryItem('card')}
                 className="w-full text-left px-2 py-1.5 rounded hover:bg-[#2a2b2a] text-slate-200 flex items-center gap-2 cursor-pointer"
               >
-                <Square size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+                <Square size={13} className="text-[var(--accent-ink)]" />
                 <span>Process Card</span>
               </button>
               <button
@@ -1523,7 +1523,7 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
             type="checkbox"
             checked={transparentBg}
             onChange={(e) => setTransparentBg(e.target.checked)}
-            className="rounded border-[#414441] bg-[#2a2b2a] text-[#2E7D5B] dark:text-[#72C68B] focus:ring-0 cursor-pointer"
+            className="rounded border-[#414441] bg-[#2a2b2a] text-[var(--accent-ink)] focus:ring-0 cursor-pointer"
           />
           <span>Transparent PNG background</span>
         </label>

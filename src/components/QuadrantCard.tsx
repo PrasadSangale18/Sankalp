@@ -159,9 +159,9 @@ const SortableTaskItem = ({
                 onClick={(e) => { e.stopPropagation(); onSelectPillar?.(task.pillar as PillarId); }}
                 className="text-[9.5px] font-bold px-1.5 py-0.2 rounded capitalize cursor-pointer hover:scale-105 active:scale-95 transition-all"
                 style={{
-                  backgroundColor: `${PILLARS.find(p => p.id === task.pillar)?.color || '#2E7D5B'}15`,
-                  color: PILLARS.find(p => p.id === task.pillar)?.color || '#2E7D5B',
-                  border: `1px solid ${PILLARS.find(p => p.id === task.pillar)?.color || '#2E7D5B'}35`
+                  backgroundColor: `${PILLARS.find(p => p.id === task.pillar)?.color || 'var(--accent-primary)'}15`,
+                  color: PILLARS.find(p => p.id === task.pillar)?.color || 'var(--accent-primary)',
+                  border: `1px solid ${PILLARS.find(p => p.id === task.pillar)?.color || 'var(--accent-primary)'}35`
                 }}
               >
                 {task.pillar}

@@ -10,7 +10,7 @@ const alertVariants = cva(
       variant: {
         default: "bg-card text-foreground border-border",
         nature:
-          "border-[#2E7D5B]/30 bg-[#EAF2E8]/60 dark:bg-[#202A21]/60 text-[#202820] dark:text-[#F1F5EF] [&>svg]:text-[#2E7D5B] dark:[&>svg]:text-[#72C68B]",
+          "border-[var(--accent-border)] bg-[var(--accent-bg)] text-[var(--text-primary)] [&>svg]:text-[var(--accent-ink)]",
         destructive:
           "border-destructive/50 text-destructive dark:border-destructive [&>svg]:text-destructive",
       },

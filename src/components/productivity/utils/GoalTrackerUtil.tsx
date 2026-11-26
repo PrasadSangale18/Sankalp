@@ -229,7 +229,7 @@ export const GoalTrackerUtil: React.FC = () => {
               className="p-1.5 rounded-lg hover:bg-slate-800 hover:text-slate-200 transition-colors"
               title="Bookmark tool"
             >
-              <Bookmark size={18} className={isBookmarked ? 'fill-[#2E7D5B] dark:fill-[#72C68B] text-[#2E7D5B] dark:text-[#72C68B]' : ''} />
+              <Bookmark size={18} className={isBookmarked ? 'fill-[#2E7D5B] dark:fill-[#72C68B] text-[var(--accent-ink)]' : ''} />
             </button>
             <button 
               type="button" 
@@ -237,7 +237,7 @@ export const GoalTrackerUtil: React.FC = () => {
               className="p-1.5 rounded-lg hover:bg-slate-800 hover:text-slate-200 transition-colors"
               title="Star tool"
             >
-              <Star size={18} className={isStarred ? 'fill-[#2E7D5B] dark:fill-[#72C68B] text-[#2E7D5B] dark:text-[#72C68B]' : ''} />
+              <Star size={18} className={isStarred ? 'fill-[#2E7D5B] dark:fill-[#72C68B] text-[var(--accent-ink)]' : ''} />
             </button>
           </div>
         </div>
@@ -318,7 +318,7 @@ export const GoalTrackerUtil: React.FC = () => {
               onClick={() => setFilter(tab)}
               className={`px-3 py-1 rounded-md text-xs font-medium cursor-pointer transition-colors whitespace-nowrap ${
                 filter === tab
-                  ? 'bg-[#2E7D5B] dark:bg-[#39845A] border border-[#2E7D5B] dark:border-[#39845A] text-white shadow-xs'
+                  ? 'bg-[#2E7D5B] dark:bg-[#39845A] border border-[var(--accent-primary)] dark:border-[#39845A] text-white shadow-xs'
                   : 'text-slate-400 hover:text-slate-200 border border-transparent'
               }`}
             >
@@ -382,7 +382,7 @@ export const GoalTrackerUtil: React.FC = () => {
 
                         <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${
                           status === 'Completed' ? 'bg-[#39845A]/15 text-[#39845A] dark:text-[#72C68B] border border-[#39845A]/30' :
-                          status === 'In Progress' ? 'bg-[#2E7D5B]/15 text-[#2E7D5B] dark:text-[#72C68B] border border-[#2E7D5B]/30' :
+                          status === 'In Progress' ? 'bg-[#2E7D5B]/15 text-[var(--accent-ink)] border border-[var(--accent-primary)]/30' :
                           status === 'Overdue' ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20' :
                           'bg-slate-500/10 text-slate-400 border border-slate-500/20'
                         }`}>

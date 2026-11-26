@@ -50,13 +50,13 @@ export const NotionShareModal: React.FC<NotionShareModalProps> = ({
         {/* Header */}
         <div className="px-6 py-4 border-b border-[#E1E8DF] dark:border-[#303B30] flex items-center justify-between bg-[#F7F9F6] dark:bg-[#131913]">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-[#2E7D5B]/10 dark:bg-[#72C68B]/10 border border-[#2E7D5B]/20 flex items-center justify-center text-[#2E7D5B] dark:text-[#72C68B]">
+            <div className="w-8 h-8 rounded-xl bg-[var(--accent-bg)] border border-[var(--accent-border)] flex items-center justify-center text-[var(--accent-ink)]">
               <Share2 size={16} />
             </div>
             <div>
               <h3 className="text-sm font-bold text-[#202820] dark:text-white flex items-center gap-2">
                 <span>Share & Notion Embed</span>
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#EAF2E8] dark:bg-[#202A21] text-[#2E7D5B] dark:text-[#72C68B]">
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[var(--accent-bg)] text-[var(--accent-ink)]">
                   Live Sync
                 </span>
               </h3>
@@ -110,7 +110,7 @@ export const NotionShareModal: React.FC<NotionShareModalProps> = ({
               <button
                 type="button"
                 onClick={handleCopyEmbed}
-                className="text-[11px] font-bold text-[#2E7D5B] dark:text-[#72C68B] hover:underline cursor-pointer flex items-center gap-1"
+                className="text-[11px] font-bold text-[var(--accent-ink)] hover:underline cursor-pointer flex items-center gap-1"
               >
                 {copiedEmbed ? <Check size={11} /> : <Copy size={11} />}
                 <span>{copiedEmbed ? 'Snippet Copied' : 'Copy Embed Code'}</span>
@@ -123,7 +123,7 @@ export const NotionShareModal: React.FC<NotionShareModalProps> = ({
               className="w-full px-3.5 py-2 rounded-xl bg-[#F7F9F6] dark:bg-[#202A21] border border-[#E1E8DF] dark:border-[#303B30] text-xs font-mono text-slate-600 dark:text-slate-400 outline-none resize-none"
             />
             <p className="text-[11px] text-[#667166] dark:text-slate-400">
-              In Notion, type <code className="text-[#2E7D5B] dark:text-[#72C68B] font-mono">/embed</code> and paste this URL to display this live interactive Mind Map inside your page.
+              In Notion, type <code className="text-[var(--accent-ink)] font-mono">/embed</code> and paste this URL to display this live interactive Mind Map inside your page.
             </p>
           </div>
 
@@ -131,7 +131,7 @@ export const NotionShareModal: React.FC<NotionShareModalProps> = ({
           <div className="p-4 rounded-2xl bg-[#F7F9F6] dark:bg-[#202A21] border border-[#E1E8DF] dark:border-[#303B30] space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Users size={16} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+                <Users size={16} className="text-[var(--accent-ink)]" />
                 <div>
                   <div className="text-xs font-bold text-[#202820] dark:text-white">
                     Simulate Live Team Presence
@@ -146,7 +146,7 @@ export const NotionShareModal: React.FC<NotionShareModalProps> = ({
                 type="checkbox"
                 checked={showCollabCursors}
                 onChange={(e) => onToggleCollabCursors(e.target.checked)}
-                className="w-4 h-4 rounded text-[#2E7D5B] focus:ring-0 cursor-pointer"
+                className="w-4 h-4 rounded accent-[var(--accent-primary)] focus:ring-0 cursor-pointer"
               />
             </div>
 

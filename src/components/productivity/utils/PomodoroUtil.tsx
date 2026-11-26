@@ -373,7 +373,7 @@ export const PomodoroUtil: React.FC = () => {
           <button 
             type="button"
             onClick={() => setIsBookmarked(!isBookmarked)}
-            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isBookmarked ? 'text-[#2E7D5B] dark:text-[#72C68B]' : 'hover:text-slate-200'}`}
+            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isBookmarked ? 'text-[var(--accent-ink)]' : 'hover:text-slate-200'}`}
             title="Bookmark"
           >
             <Bookmark size={16} className={isBookmarked ? 'fill-[#2E7D5B] dark:fill-[#72C68B]' : ''} />
@@ -381,7 +381,7 @@ export const PomodoroUtil: React.FC = () => {
           <button 
             type="button"
             onClick={() => setIsStarred(!isStarred)}
-            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isStarred ? 'text-[#2E7D5B] dark:text-[#72C68B]' : 'hover:text-slate-200'}`}
+            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isStarred ? 'text-[var(--accent-ink)]' : 'hover:text-slate-200'}`}
             title="Star"
           >
             <Star size={16} className={isStarred ? 'fill-[#2E7D5B] dark:fill-[#72C68B]' : ''} />
@@ -554,7 +554,7 @@ export const PomodoroUtil: React.FC = () => {
                   isCompletedInCycle
                     ? 'bg-[#2E7D5B] dark:bg-[#72C68B]'
                     : isCurrent
-                      ? 'border border-[#2E7D5B] dark:border-[#72C68B] bg-transparent'
+                      ? 'border border-[var(--accent-primary)] dark:border-[#72C68B] bg-transparent'
                       : 'border border-[#414441] bg-transparent'
                 }`}
                 title={`Pomodoro ${idx + 1} of ${settings.perCycle}`}
@@ -605,7 +605,7 @@ export const PomodoroUtil: React.FC = () => {
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="p-3.5 rounded-xl bg-[#141A22] border border-[#414441] text-center space-y-1">
-            <span className="text-xl sm:text-2xl font-bold font-mono text-[#2E7D5B] dark:text-[#72C68B] block">
+            <span className="text-xl sm:text-2xl font-bold font-mono text-[var(--accent-ink)] block">
               {stats.pomodoros}
             </span>
             <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block">
@@ -614,7 +614,7 @@ export const PomodoroUtil: React.FC = () => {
           </div>
 
           <div className="p-3.5 rounded-xl bg-[#141A22] border border-[#414441] text-center space-y-1">
-            <span className="text-xl sm:text-2xl font-bold font-mono text-[#2E7D5B] dark:text-[#72C68B] block">
+            <span className="text-xl sm:text-2xl font-bold font-mono text-[var(--accent-ink)] block">
               {stats.focusMinutes}m
             </span>
             <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block">
@@ -623,7 +623,7 @@ export const PomodoroUtil: React.FC = () => {
           </div>
 
           <div className="p-3.5 rounded-xl bg-[#141A22] border border-[#414441] text-center space-y-1">
-            <span className="text-xl sm:text-2xl font-bold font-mono text-[#2E7D5B] dark:text-[#72C68B] block">
+            <span className="text-xl sm:text-2xl font-bold font-mono text-[var(--accent-ink)] block">
               {stats.breakMinutes}m
             </span>
             <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block">
@@ -632,7 +632,7 @@ export const PomodoroUtil: React.FC = () => {
           </div>
 
           <div className="p-3.5 rounded-xl bg-[#141A22] border border-[#414441] text-center space-y-1">
-            <span className="text-xl sm:text-2xl font-bold font-mono text-[#2E7D5B] dark:text-[#72C68B] block">
+            <span className="text-xl sm:text-2xl font-bold font-mono text-[var(--accent-ink)] block">
               {stats.fullCycles}
             </span>
             <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block">

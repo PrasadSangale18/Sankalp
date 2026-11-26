@@ -97,7 +97,7 @@ export const TypingSpeedUtil: React.FC = () => {
       <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Keyboard className="w-5 h-5 text-[#2E7D5B] dark:text-[#72C68B]" />
+            <Keyboard className="w-5 h-5 text-[var(--accent-ink)]" />
             <span>Timed Typing Speed Test</span>
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">Benchmark your typing cadence, raw WPM, and net accuracy</p>
@@ -113,7 +113,7 @@ export const TypingSpeedUtil: React.FC = () => {
                 disabled={isActive}
                 className={`px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer disabled:opacity-50 ${
                   selectedDuration === d
-                    ? 'bg-white dark:bg-[#414441] text-[#2E7D5B] dark:text-[#72C68B] shadow-xs'
+                    ? 'bg-white dark:bg-[#414441] text-[var(--accent-ink)] shadow-xs'
                     : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -139,7 +139,7 @@ export const TypingSpeedUtil: React.FC = () => {
         <div className="flex items-center justify-between font-mono text-xs pb-3 border-b border-slate-100 dark:border-white/[0.06]">
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1 text-slate-700 dark:text-slate-300">
-              <Clock size={13} className="text-[#2E7D5B] dark:text-[#72C68B]" />
+              <Clock size={13} className="text-[var(--accent-ink)]" />
               <span>{timeLeft}s remaining</span>
             </span>
             <span className="text-slate-400">Errors: {errorCount}</span>
@@ -147,7 +147,7 @@ export const TypingSpeedUtil: React.FC = () => {
 
           <div className="flex items-center gap-4">
             <span className="text-slate-700 dark:text-slate-300 font-bold">
-              Current: <span className="text-[#2E7D5B] dark:text-[#72C68B]">{netWpm}</span> WPM
+              Current: <span className="text-[var(--accent-ink)]">{netWpm}</span> WPM
             </span>
             <span className="text-slate-400">Accuracy: {accuracy}%</span>
           </div>
@@ -166,7 +166,7 @@ export const TypingSpeedUtil: React.FC = () => {
                 bg = 'bg-rose-500/20 rounded';
               }
             } else if (index === inputVal.length) {
-              bg = 'bg-[#2E7D5B]/30 rounded border-b-2 border-[#2E7D5B] dark:border-[#39845A]';
+              bg = 'bg-[#2E7D5B]/30 rounded border-b-2 border-[var(--accent-primary)] dark:border-[#39845A]';
             }
             return (
               <span key={index} className={`${color} ${bg}`}>
@@ -186,12 +186,12 @@ export const TypingSpeedUtil: React.FC = () => {
               onChange={handleInputChange}
               placeholder="Start typing to begin the countdown..."
               autoFocus
-              className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-sm font-mono text-slate-900 dark:text-white outline-none focus:border-[#2E7D5B] dark:focus:border-[#39845A]"
+              className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-sm font-mono text-slate-900 dark:text-white outline-none focus:border-[var(--accent-primary)] dark:focus:border-[#39845A]"
             />
           </div>
         ) : (
           /* Finished Result Scorecard */
-          <div className="p-6 rounded-xl bg-[#2E7D5B]/10 border border-[#2E7D5B]/20 dark:border-[#39845A]/20 text-center space-y-4 animate-in fade-in zoom-in duration-300">
+          <div className="p-6 rounded-xl bg-[#2E7D5B]/10 border border-[var(--accent-primary)]/20 dark:border-[#39845A]/20 text-center space-y-4 animate-in fade-in zoom-in duration-300">
             <span className="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-[#2E7D5B] dark:bg-[#39845A] text-white inline-flex items-center gap-1.5">
               <Trophy size={13} />
               Test Completed
@@ -200,7 +200,7 @@ export const TypingSpeedUtil: React.FC = () => {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
               <div className="p-3 rounded-xl bg-white dark:bg-[#191a19]">
                 <span className="text-[10px] font-mono uppercase text-slate-400 block">Net WPM</span>
-                <span className="text-2xl font-black text-[#2E7D5B] dark:text-[#72C68B] font-mono">{netWpm}</span>
+                <span className="text-2xl font-black text-[var(--accent-ink)] font-mono">{netWpm}</span>
               </div>
               <div className="p-3 rounded-xl bg-white dark:bg-[#191a19]">
                 <span className="text-[10px] font-mono uppercase text-slate-400 block">Accuracy</span>
@@ -212,7 +212,7 @@ export const TypingSpeedUtil: React.FC = () => {
               </div>
               <div className="p-3 rounded-xl bg-white dark:bg-[#191a19]">
                 <span className="text-[10px] font-mono uppercase text-slate-400 block">Personal Best</span>
-                <span className="text-2xl font-black text-[#2E7D5B] dark:text-[#72C68B] font-mono">{Math.max(netWpm, bestWpm)}</span>
+                <span className="text-2xl font-black text-[var(--accent-ink)] font-mono">{Math.max(netWpm, bestWpm)}</span>
               </div>
             </div>
 

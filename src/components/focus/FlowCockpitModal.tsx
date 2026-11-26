@@ -401,19 +401,19 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.94 }}
           transition={{ duration: 0.2 }}
-          className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-[#101510] border border-[#303B30] rounded-3xl shadow-[0_24px_64px_rgba(0,0,0,0.85)] flex flex-col text-slate-100"
+          className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-3xl shadow-[0_24px_64px_rgba(0,0,0,0.85)] flex flex-col text-[var(--text-primary)]"
         >
           {/* Top Control Bar */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.08] shrink-0 gap-4">
+          <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border-default)] shrink-0 gap-4">
             <div className="flex items-center gap-3 min-w-0 flex-1">
-              <div className="w-8 h-8 rounded-xl bg-[#2E7D5B] dark:bg-[#39845A] flex items-center justify-center shadow-[0_0_15px_rgba(46,125,91,0.4)] shrink-0">
-                <Radio className="w-4 h-4 text-white animate-pulse" />
+              <div className="w-8 h-8 rounded-xl bg-[var(--accent-primary)] text-[var(--accent-text)] flex items-center justify-center shadow-sm shrink-0">
+                <Radio className="w-4 h-4 animate-pulse" />
               </div>
               <div className="min-w-0 flex-1">
-                <span className="text-[11px] font-mono tracking-widest text-[#72C68B] uppercase font-bold block">
+                <span className="text-[11px] font-mono tracking-widest text-[var(--accent-ink)] uppercase font-bold block">
                   Deep Work Flow State
                 </span>
-                <h3 className="text-sm font-semibold text-slate-100 leading-snug break-words max-w-2xl" title={task.title}>
+                <h3 className="text-sm font-semibold text-[var(--text-primary)] leading-snug break-words max-w-2xl" title={task.title}>
                   {task.title}
                 </h3>
               </div>
@@ -423,7 +423,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
               <button
                 type="button"
                 onClick={handleRequestExit}
-                className="w-9 h-9 rounded-xl flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/[0.08] transition-all cursor-pointer"
+                className="w-9 h-9 rounded-xl flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] transition-all cursor-pointer"
                 title="Exit Cockpit"
               >
                 <X className="w-5 h-5" />
@@ -435,7 +435,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 p-6 sm:p-8">
             
             {/* Left Column: Focus Dial & Ambient Sound Synth (7 cols) */}
-            <div className="md:col-span-7 flex flex-col items-center justify-center gap-5 p-6 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
+            <div className="md:col-span-7 flex flex-col items-center justify-center gap-5 p-6 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)]">
               {/* Circular SVG Chronometer */}
               <div className="relative flex items-center justify-center">
                 <svg className="w-56 h-56 transform -rotate-90">
@@ -443,7 +443,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                     cx="112"
                     cy="112"
                     r={radius}
-                    stroke="rgba(255,255,255,0.08)"
+                    stroke="var(--border-default)"
                     strokeWidth="8"
                     fill="transparent"
                   />
@@ -451,7 +451,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                     cx="112"
                     cy="112"
                     r={radius}
-                    stroke={isCompleted ? "#4CAF50" : "#2E7D5B"}
+                    stroke={isCompleted ? "var(--status-success)" : "var(--accent-primary)"}
                     strokeWidth="8"
                     fill="transparent"
                     strokeDasharray={circumference}
@@ -462,10 +462,10 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                 </svg>
 
                 <div className="absolute flex flex-col items-center justify-center">
-                  <span className="text-4xl sm:text-5xl font-mono font-bold tracking-tight text-white drop-shadow-[0_2px_12px_rgba(46,125,91,0.25)]">
+                  <span className="text-4xl sm:text-5xl font-mono font-bold tracking-tight text-[var(--text-primary)] drop-shadow-sm">
                     {formatTime(remainingSeconds)}
                   </span>
-                  <span className="text-xs uppercase tracking-wider font-mono text-slate-400 mt-1">
+                  <span className="text-xs uppercase tracking-wider font-mono text-[var(--text-secondary)] mt-1">
                     {isRunning ? 'Flow Active' : isCompleted ? 'Block Completed!' : 'Ready to Start'}
                   </span>
                 </div>
@@ -488,8 +488,8 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                       }}
                       className={`px-2.5 py-1 rounded-lg text-[11px] font-mono transition-all cursor-pointer ${
                         isCurrent
-                          ? 'bg-[#2E7D5B] text-white font-bold shadow-[0_0_10px_rgba(46,125,91,0.4)]'
-                          : 'bg-white/[0.04] text-slate-400 hover:bg-white/[0.08] hover:text-white border border-white/[0.06]'
+                          ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] font-semibold shadow-xs'
+                          : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-surface-hover)] hover:text-[var(--text-primary)] border border-[var(--border-default)]'
                       }`}
                       title={`Set timer to ${mins} minutes`}
                     >
@@ -504,10 +504,10 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsRunning(!isRunning)}
-                  className={`px-5 py-2.5 rounded-xl font-medium text-sm flex items-center gap-2 shadow-lg transition-all cursor-pointer ${
+                  className={`px-5 py-2.5 rounded-xl font-semibold text-sm flex items-center gap-2 shadow-md transition-all cursor-pointer ${
                     isRunning 
-                      ? 'bg-emerald-500/20 text-[#4CAF50] border border-emerald-500/30 hover:bg-emerald-500/30' 
-                      : 'bg-[#2E7D5B] text-white hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] shadow-[0_4px_16px_rgba(46,125,91,0.35)]'
+                      ? 'bg-emerald-500/20 text-emerald-500 border border-emerald-500/30 hover:bg-emerald-500/30' 
+                      : 'bg-[var(--accent-primary)] text-[var(--accent-text)] hover:opacity-95'
                   }`}
                 >
                   {isRunning ? <Pause className="w-4 h-4 fill-current" /> : <Play className="w-4 h-4 fill-current" />}
@@ -547,16 +547,16 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
               </div>
 
               {/* Ambient Sound Synthesizer Controls */}
-              <div className="w-full max-w-sm pt-4 border-t border-white/[0.08] flex flex-col gap-3">
+              <div className="w-full max-w-sm pt-4 border-t border-[var(--border-subtle)] flex flex-col gap-3">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-xs font-medium text-slate-300">
-                    <Headphones className="w-3.5 h-3.5 text-[#72C68B]" />
+                  <div className="flex items-center gap-2 text-xs font-medium text-[var(--text-primary)]">
+                    <Headphones className="w-3.5 h-3.5 text-[var(--accent-ink)]" />
                     <span>Focus Ambient Noise</span>
                   </div>
                   <button 
                     type="button"
                     onClick={() => setIsMuted(!isMuted)} 
-                    className="text-slate-400 hover:text-white cursor-pointer"
+                    className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
                   >
                     {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
                   </button>
@@ -570,8 +570,8 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                       onClick={() => handleSelectSound(type)}
                       className={`px-2 py-1.5 rounded-lg text-[11px] font-mono capitalize transition-all cursor-pointer ${
                         selectedSound === type 
-                          ? 'bg-[#2E7D5B]/20 text-[#72C68B] border border-[#2E7D5B]/40 font-bold' 
-                          : 'bg-white/[0.04] text-slate-400 hover:bg-white/[0.08] border border-white/[0.06]'
+                          ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] font-semibold shadow-xs' 
+                          : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)]'
                       }`}
                     >
                       {type === 'whitenoise' ? 'White' : type}
@@ -581,7 +581,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
 
                 {selectedSound !== 'none' && (
                   <div className="flex items-center gap-2 mt-1">
-                    <span className="text-[10px] font-mono text-slate-500">Vol</span>
+                    <span className="text-[10px] font-mono text-[var(--text-tertiary)]">Vol</span>
                     <input
                       type="range"
                       min="0"
@@ -589,7 +589,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                       step="0.05"
                       value={volume}
                       onChange={e => setVolume(parseFloat(e.target.value))}
-                      className="w-full accent-[#2E7D5B] h-1.5 bg-white/[0.1] rounded-lg cursor-pointer"
+                      className="w-full accent-[var(--accent-primary)] h-1.5 bg-[var(--bg-surface-elevated)] rounded-lg cursor-pointer"
                     />
                   </div>
                 )}
@@ -597,7 +597,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
             </div>
 
             {/* Right Column: Execution Subtasks (5 cols) */}
-            <div className="md:col-span-5 flex flex-col justify-between gap-5 bg-white/[0.02] border border-white/[0.06] p-6 rounded-2xl">
+            <div className="md:col-span-5 flex flex-col justify-between gap-5 bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] p-6 rounded-2xl">
               
               {/* Micro-Execution Checklist */}
               <div className="flex flex-col gap-3">
@@ -671,7 +671,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                     value={newSubtaskText}
                     onChange={e => setNewSubtaskText(e.target.value)}
                     placeholder="Add custom step..."
-                    className="flex-1 bg-white/[0.04] border border-white/[0.08] rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#2E7D5B]"
+                    className="flex-1 bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-xl px-3 py-2 text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-primary)]"
                   />
                   <button
                     type="submit"

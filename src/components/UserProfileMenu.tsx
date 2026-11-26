@@ -69,7 +69,7 @@ export const UserProfileMenu = ({
       >
         {/* Avatar Badge Nature Green Theme */}
         <div 
-          className="w-9 h-9 rounded-xl bg-[#EAF2E8] dark:bg-[#202A21] border border-[#DCE5D8] dark:border-[#303B30] text-[#2E7D5B] dark:text-[#72C68B] text-xs font-bold flex items-center justify-center shrink-0 shadow-xs hover:scale-105 transition-transform"
+          className="w-9 h-9 rounded-xl bg-[var(--accent-bg)] border border-[var(--accent-border)] text-[var(--accent-ink)] text-xs font-bold flex items-center justify-center shrink-0 shadow-xs hover:scale-105 transition-transform"
         >
           {initials}
         </div>
@@ -124,8 +124,8 @@ export const UserProfileMenu = ({
                 width: 34,
                 height: 34,
                 borderRadius: "50%",
-                background: "linear-gradient(135deg, #2E7D5B 0%, #205C43 100%)",
-                color: "#ffffff",
+                background: "var(--accent-primary)",
+                color: "var(--accent-text)",
                 fontSize: 13,
                 fontWeight: 700,
                 display: "flex",
@@ -283,7 +283,7 @@ export const UserProfileMenu = ({
                 e.currentTarget.style.color = "var(--text-secondary)";
               }}
             >
-              <Layers size={14} color="#2E7D5B" />
+              <Layers size={14} style={{ color: "var(--accent-ink)" }} />
               <span>System Architecture</span>
             </button>
           )}

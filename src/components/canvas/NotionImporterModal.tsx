@@ -59,7 +59,7 @@ export const NotionImporterModal: React.FC<NotionImporterModalProps> = ({
             <div>
               <h3 className="text-sm font-bold text-[#202820] dark:text-white flex items-center gap-2">
                 <span>Notion & Database Importer</span>
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#EAF2E8] dark:bg-[#202A21] text-[#2E7D5B] dark:text-[#72C68B]">
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[var(--accent-bg)] text-[var(--accent-ink)]">
                   Mindmap.so Engine
                 </span>
               </h3>
@@ -84,7 +84,7 @@ export const NotionImporterModal: React.FC<NotionImporterModalProps> = ({
             onClick={() => setActiveTab('db')}
             className={`flex items-center gap-1.5 px-3 py-2 text-xs font-bold border-b-2 transition-colors cursor-pointer ${
               activeTab === 'db'
-                ? 'border-[#2E7D5B] text-[#2E7D5B] dark:text-[#72C68B]'
+                ? 'border-[var(--accent-primary)] text-[var(--accent-ink)]'
                 : 'border-transparent text-[#667166] dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
@@ -97,7 +97,7 @@ export const NotionImporterModal: React.FC<NotionImporterModalProps> = ({
             onClick={() => setActiveTab('templates')}
             className={`flex items-center gap-1.5 px-3 py-2 text-xs font-bold border-b-2 transition-colors cursor-pointer ${
               activeTab === 'templates'
-                ? 'border-[#2E7D5B] text-[#2E7D5B] dark:text-[#72C68B]'
+                ? 'border-[var(--accent-primary)] text-[var(--accent-ink)]'
                 : 'border-transparent text-[#667166] dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
@@ -110,7 +110,7 @@ export const NotionImporterModal: React.FC<NotionImporterModalProps> = ({
             onClick={() => setActiveTab('text')}
             className={`flex items-center gap-1.5 px-3 py-2 text-xs font-bold border-b-2 transition-colors cursor-pointer ${
               activeTab === 'text'
-                ? 'border-[#2E7D5B] text-[#2E7D5B] dark:text-[#72C68B]'
+                ? 'border-[var(--accent-primary)] text-[var(--accent-ink)]'
                 : 'border-transparent text-[#667166] dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
@@ -133,7 +133,7 @@ export const NotionImporterModal: React.FC<NotionImporterModalProps> = ({
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search notes, projects, tasks..."
-                    className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-[#F7F9F6] dark:bg-[#202A21] border border-[#E1E8DF] dark:border-[#303B30] text-xs font-medium text-[#202820] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2E7D5B] transition-colors"
+                    className="w-full pl-9 pr-3.5 py-2 rounded-xl bg-[#F7F9F6] dark:bg-[#202A21] border border-[#E1E8DF] dark:border-[#303B30] text-xs font-medium text-[#202820] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[var(--accent-primary)] transition-colors"
                   />
                 </div>
 
@@ -143,7 +143,7 @@ export const NotionImporterModal: React.FC<NotionImporterModalProps> = ({
                     onImportAllAsStarMap();
                     onClose();
                   }}
-                  className="px-3.5 py-2 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] text-white text-xs font-bold transition-all cursor-pointer shadow-xs whitespace-nowrap flex items-center gap-1.5"
+                  className="px-3.5 py-2 rounded-xl bg-[var(--accent-primary)] hover:opacity-95 text-[var(--accent-text)] text-xs font-semibold transition-all cursor-pointer shadow-xs whitespace-nowrap flex items-center gap-1.5"
                   title="Generate a Notion-style Star Mind Map of your entire Second Brain"
                 >
                   <Layers size={13} />
@@ -157,7 +157,7 @@ export const NotionImporterModal: React.FC<NotionImporterModalProps> = ({
                   notesAndTasks.map((item) => (
                     <div
                       key={item.id}
-                      className="p-3 rounded-2xl border border-[#E1E8DF] dark:border-[#303B30] bg-[#F7F9F6] dark:bg-[#202A21] hover:border-[#2E7D5B] transition-all flex items-center justify-between gap-3 group"
+                      className="p-3 rounded-2xl border border-[#E1E8DF] dark:border-[#303B30] bg-[#F7F9F6] dark:bg-[#202A21] hover:border-[var(--accent-primary)] transition-all flex items-center justify-between gap-3 group"
                     >
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
@@ -184,7 +184,7 @@ export const NotionImporterModal: React.FC<NotionImporterModalProps> = ({
                           onImportItem(item);
                           onClose();
                         }}
-                        className="px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] hover:border-[#2E7D5B] text-xs font-bold text-[#2E7D5B] dark:text-[#72C68B] transition-all cursor-pointer flex items-center gap-1 group-hover:bg-[#2E7D5B] group-hover:text-white"
+                        className="px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] hover:border-[var(--accent-primary)] text-xs font-bold text-[var(--accent-ink)] transition-all cursor-pointer flex items-center gap-1 group-hover:bg-[#2E7D5B] group-hover:text-white"
                       >
                         <Plus size={12} />
                         <span>Add</span>
@@ -235,11 +235,11 @@ export const NotionImporterModal: React.FC<NotionImporterModalProps> = ({
                     onSelectTemplate(tmpl.id);
                     onClose();
                   }}
-                  className="p-4 rounded-2xl border border-[#E1E8DF] dark:border-[#303B30] bg-[#F7F9F6] dark:bg-[#202A21] hover:border-[#2E7D5B] hover:shadow-md transition-all cursor-pointer flex flex-col justify-between group"
+                  className="p-4 rounded-2xl border border-[#E1E8DF] dark:border-[#303B30] bg-[#F7F9F6] dark:bg-[#202A21] hover:border-[var(--accent-primary)] hover:shadow-md transition-all cursor-pointer flex flex-col justify-between group"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EAF2E8] dark:bg-[#182118] text-[#2E7D5B] dark:text-[#72C68B]">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#EAF2E8] dark:bg-[#182118] text-[var(--accent-ink)]">
                         {tmpl.badge}
                       </span>
                     </div>
@@ -250,7 +250,7 @@ export const NotionImporterModal: React.FC<NotionImporterModalProps> = ({
                       {tmpl.desc}
                     </p>
                   </div>
-                  <div className="mt-3 flex items-center gap-1 text-[11px] font-bold text-[#2E7D5B] dark:text-[#72C68B]">
+                  <div className="mt-3 flex items-center gap-1 text-[11px] font-bold text-[var(--accent-ink)]">
                     <span>Load Template</span>
                     <ArrowRight size={11} className="group-hover:translate-x-1 transition-transform" />
                   </div>
@@ -270,7 +270,7 @@ export const NotionImporterModal: React.FC<NotionImporterModalProps> = ({
                 onChange={(e) => setPastedDoc(e.target.value)}
                 rows={9}
                 placeholder={`▶ Notion Workspace Overview\n  ▶ Personal Organization\n    - Daily Journal\n    - Habit Tracker\n  ▶ Professional Use\n    - Strategic Roadmap Q4\n    - Client Portfolios\n  ▶ Knowledge Base\n    - System Architecture`}
-                className="w-full p-3.5 rounded-2xl bg-[#F7F9F6] dark:bg-[#202A21] border border-[#E1E8DF] dark:border-[#303B30] text-xs font-mono leading-relaxed text-[#202820] dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:border-[#2E7D5B] transition-colors resize-none"
+                className="w-full p-3.5 rounded-2xl bg-[#F7F9F6] dark:bg-[#202A21] border border-[#E1E8DF] dark:border-[#303B30] text-xs font-mono leading-relaxed text-[#202820] dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:border-[var(--accent-primary)] transition-colors resize-none"
               />
               <div className="flex justify-end">
                 <button

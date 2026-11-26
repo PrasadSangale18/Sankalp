@@ -404,7 +404,7 @@ export const NoteTakingTemplateUtil: React.FC = () => {
           <button 
             type="button"
             onClick={() => setIsBookmarked(!isBookmarked)}
-            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isBookmarked ? 'text-[#2E7D5B] dark:text-[#72C68B]' : 'hover:text-slate-200'}`}
+            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isBookmarked ? 'text-[var(--accent-ink)]' : 'hover:text-slate-200'}`}
             title="Bookmark"
           >
             <Bookmark size={16} className={isBookmarked ? 'fill-[#2E7D5B] dark:fill-[#72C68B]' : ''} />
@@ -412,7 +412,7 @@ export const NoteTakingTemplateUtil: React.FC = () => {
           <button 
             type="button"
             onClick={() => setIsStarred(!isStarred)}
-            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isStarred ? 'text-[#2E7D5B] dark:text-[#72C68B]' : 'hover:text-slate-200'}`}
+            className={`p-1.5 hover:bg-slate-800/50 rounded-md transition-colors cursor-pointer ${isStarred ? 'text-[var(--accent-ink)]' : 'hover:text-slate-200'}`}
             title="Star"
           >
             <Star size={16} className={isStarred ? 'fill-[#2E7D5B] dark:fill-[#72C68B]' : ''} />
@@ -432,7 +432,7 @@ export const NoteTakingTemplateUtil: React.FC = () => {
                 value={renameValue}
                 onChange={(e) => setRenameValue(e.target.value)}
                 autoFocus
-                className="flex-1 px-3 py-2 rounded-lg bg-[#2a2b2a] border border-[#2E7D5B] dark:border-[#72C68B] text-xs text-slate-100 outline-none"
+                className="flex-1 px-3 py-2 rounded-lg bg-[#2a2b2a] border border-[var(--accent-primary)] dark:border-[#72C68B] text-xs text-slate-100 outline-none"
               />
               <button
                 type="button"
@@ -746,7 +746,7 @@ export const NoteTakingTemplateUtil: React.FC = () => {
                         const updatedBranches = currentData.mindmap.branches.map(x => x.id === b.id ? { ...x, title: e.target.value } : x);
                         updateMethodData('mindmap', { ...currentData.mindmap, branches: updatedBranches });
                       }}
-                      className="px-2 py-1 rounded bg-[#12161A] border border-[#414441] text-xs font-semibold text-[#2E7D5B] dark:text-[#72C68B] outline-none flex-1"
+                      className="px-2 py-1 rounded bg-[#12161A] border border-[#414441] text-xs font-semibold text-[var(--accent-ink)] outline-none flex-1"
                     />
                     <button
                       type="button"
@@ -762,7 +762,7 @@ export const NoteTakingTemplateUtil: React.FC = () => {
                   </div>
 
                   {/* Sub-items */}
-                  <div className="space-y-1.5 pl-2 border-l-2 border-[#2E7D5B]/30 dark:border-[#39845A]/30">
+                  <div className="space-y-1.5 pl-2 border-l-2 border-[var(--accent-primary)]/30 dark:border-[#39845A]/30">
                     {b.items.map((it, itIdx) => (
                       <div key={itIdx} className="flex items-center gap-1.5">
                         <input
@@ -868,7 +868,7 @@ export const NoteTakingTemplateUtil: React.FC = () => {
                             newHeaders[hIdx] = e.target.value;
                             updateMethodData('charting', { ...currentData.charting, headers: newHeaders });
                           }}
-                          className="w-full bg-transparent font-semibold text-slate-200 outline-none focus:text-[#2E7D5B] dark:text-[#72C68B]"
+                          className="w-full bg-transparent font-semibold text-slate-200 outline-none focus:text-[var(--accent-ink)]"
                         />
                       </th>
                     ))}
