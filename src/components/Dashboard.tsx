@@ -14,6 +14,7 @@ import { QUADRANTS } from '../theme/tokens';
 import type { PillarId } from '../theme/tokens';
 import { QuadrantCard } from './QuadrantCard';
 import { MetricCard } from './common/MetricCard';
+import { useToast } from './common/toastContext';
 import { selectDashboardTasks } from '../utils/selectors';
 import type { Item } from '../types';
 import { 
@@ -94,6 +95,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
   const user = useStore(state => state.user);
   const updateItem = useStore(state => state.updateItem);
   const toggleTaskStatus = useStore(state => state.toggleTaskStatus);
+  const { addToast } = useToast();
   const [activeId, setActiveId] = useState<string | null>(null);
   const [flowTask, setFlowTask] = useState<Item | null>(null);
   const [showFlowCockpit, setShowFlowCockpit] = useState(false);
@@ -507,8 +509,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 type="button"
                 onClick={async () => {
                   await toggleTaskStatus(theMainThing.id);
+                  addToast('Focus Mission Crushed! +100 XP', `Completed top priority: "${theMainThing.title}". Momentum score boosted!`, 'success');
                 }}
-                className="p-1.5 rounded-xl status-badge-success hover:scale-105 transition-all cursor-pointer"
+                className="p-1.5 rounded-xl status-badge-success hover:scale-105 active:scale-95 transition-all cursor-pointer"
                 title="Mark Complete (+100 XP)"
                 aria-label="Mark top focus task complete"
               >

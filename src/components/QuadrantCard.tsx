@@ -9,7 +9,8 @@ import {
   Clock, 
   Calendar, 
   Radio,
-  Flame
+  Flame,
+  Sparkles
 } from 'lucide-react';
 import { useStore } from '../store';
 import { QUADRANTS, PILLARS } from '../theme/tokens';
@@ -78,6 +79,7 @@ const SortableTaskItem = ({
   });
   
   const [hovered, setHovered] = useState(false);
+  const [showXpFloat, setShowXpFloat] = useState(false);
   const isDone = task.status === 'done';
 
   const style = { 
@@ -117,25 +119,47 @@ const SortableTaskItem = ({
         <GripVertical size={13} strokeWidth={1.75} />
       </div>
 
-      {/* Pill status circular checkbox */}
-      <button 
-        type="button"
-        onClick={(e) => {
-          e.stopPropagation();
-          onToggle();
-        }} 
-        aria-label={isDone ? `Mark ${task.title} incomplete` : `Mark ${task.title} complete`}
-        className={`w-4.5 h-4.5 rounded-full flex items-center justify-center mt-0.5 flex-shrink-0 transition-all duration-200 cursor-pointer ${
-          isDone 
-            ? 'border-transparent shadow-2xs' 
-            : 'border-2 border-[var(--border-strong)] hover:border-[var(--accent-primary)] bg-[var(--bg-surface)]'
-        }`}
-        style={{
-          backgroundColor: isDone ? qColor : undefined
-        }}
-      >
-        {isDone && <Check size={10} color="#fff" strokeWidth={3} />}
-      </button>
+      {/* Pill status circular checkbox with floating XP celebration */}
+      <div className="relative flex items-center justify-center">
+        <button 
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            if (!isDone) {
+              setShowXpFloat(true);
+              setTimeout(() => setShowXpFloat(false), 1200);
+            }
+            onToggle();
+          }} 
+          aria-label={isDone ? `Mark ${task.title} incomplete` : `Mark ${task.title} complete`}
+          className={`w-4.5 h-4.5 rounded-full flex items-center justify-center mt-0.5 flex-shrink-0 transition-all duration-200 cursor-pointer active:scale-90 ${
+            isDone 
+              ? 'border-transparent shadow-2xs' 
+              : 'border-2 border-[var(--border-strong)] hover:border-[var(--accent-primary)] bg-[var(--bg-surface)]'
+          }`}
+          style={{
+            backgroundColor: isDone ? qColor : undefined
+          }}
+        >
+          {isDone && <Check size={10} color="#fff" strokeWidth={3} />}
+        </button>
+
+        {/* Floating Dopamine XP Particle */}
+        <AnimatePresence>
+          {showXpFloat && (
+            <motion.span
+              initial={{ opacity: 0, y: 0, scale: 0.7 }}
+              animate={{ opacity: 1, y: -22, scale: 1 }}
+              exit={{ opacity: 0, y: -34, scale: 0.8 }}
+              transition={{ duration: 0.65, ease: "easeOut" }}
+              className="absolute -top-3 left-0 z-30 px-2 py-0.5 rounded-full text-[10px] font-mono font-black bg-[var(--accent-primary)] text-[var(--accent-text)] shadow-md pointer-events-none flex items-center gap-1 whitespace-nowrap"
+            >
+              <Sparkles size={9} />
+              <span>+60 XP</span>
+            </motion.span>
+          )}
+        </AnimatePresence>
+      </div>
 
       {/* Title & Micro-Chips */}
       <div className="flex-1 min-w-0 flex flex-col gap-1.5">

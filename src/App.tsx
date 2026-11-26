@@ -51,6 +51,7 @@ const PromptWiseModal = safeLazy(() => import('./components/PromptWiseModal').th
 const FlowCockpitModal = safeLazy(() => import('./components/focus/FlowCockpitModal').then(m => ({ default: m.FlowCockpitModal })));
 const EveningChronicleModal = safeLazy(() => import('./components/productivity/EveningChronicleModal').then(m => ({ default: m.EveningChronicleModal })));
 const ProcrastinationLabModal = safeLazy(() => import('./components/canvas/ProcrastinationLabModal').then(m => ({ default: m.ProcrastinationLabModal })));
+const MobileQuickActionSheet = safeLazy(() => import('./components/mobile/MobileQuickActionSheet').then(m => ({ default: m.MobileQuickActionSheet })));
 
 import { FONT_URL } from './theme/tokens';
 import { HUB_TOOL_COUNT } from './components/productivity/productivityMethodsData';
@@ -63,8 +64,6 @@ import {
   Sparkles,
   CheckSquare,
   BookOpen,
-  GitBranch,
-  Wand2,
   Settings,
   X,
   CalendarCheck,
@@ -75,7 +74,8 @@ import {
   Grid3X3,
   ListTodo,
   FolderKanban,
-  Inbox
+  Inbox,
+  Flame
 } from 'lucide-react';
 import './App.css';
 
@@ -267,6 +267,7 @@ export default function App() {
   };
 
   const [showTaskModal, setShowTaskModal] = useState(false);
+  const [showMobileActionSheet, setShowMobileActionSheet] = useState(false);
   const [showCommandPalette, setShowCommandPalette] = useState(false);
   const [showProcrastinationLab, setShowProcrastinationLab] = useState(false);
   const [editingTask, setEditingTask] = useState<Item | undefined>(undefined);
@@ -741,23 +742,23 @@ export default function App() {
           {(activeSection === "focus" || activeSection === "calendar") && (
             <div className="max-w-5xl mx-auto w-full py-6 space-y-6">
               {/* Top: Deep Work Flow Cockpit Card */}
-              <div className="rounded-3xl p-8 bg-white dark:bg-[#131822] border border-slate-200/80 dark:border-white/[0.08] shadow-[0_4px_24px_rgba(15,23,42,0.06)] text-center space-y-5">
-                <div className="w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 border border-indigo-200/80 dark:border-indigo-800/60 flex items-center justify-center mx-auto shadow-inner">
+              <div className="rounded-3xl p-8 bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[0_4px_24px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.3)] text-center space-y-5">
+                <div className="w-14 h-14 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 flex items-center justify-center mx-auto shadow-inner">
                   <Clock size={28} />
                 </div>
                 <div>
-                  <h2 className="text-2xl font-black text-slate-900 dark:text-white">Deep Work Flow Cockpit</h2>
-                  <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto mt-1 font-medium">
+                  <h2 className="text-2xl font-black text-[var(--text-primary)]">Deep Work Flow Cockpit</h2>
+                  <p className="text-xs md:text-sm text-[var(--text-secondary)] max-w-md mx-auto mt-1 font-medium">
                     Binaural audio synthesis (40Hz gamma / 10Hz alpha), 25-minute Pomodoro focus blocks, and distraction parking.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#1A202C] border border-slate-200/80 dark:border-white/[0.08] max-w-md mx-auto text-left space-y-2 text-xs">
-                  <div className="flex items-center justify-between text-slate-900 dark:text-slate-300 font-bold">
+                <div className="p-4 rounded-2xl bg-[var(--bg-base)] border border-[var(--border-default)] max-w-md mx-auto text-left space-y-2 text-xs">
+                  <div className="flex items-center justify-between text-[var(--text-primary)] font-bold">
                     <span>Active Focus Candidate:</span>
                     <span className="font-mono text-indigo-600 dark:text-indigo-400">{pt.find(t => t.quadrant === 'do' && t.status !== 'done')?.title || pt.find(t => t.status !== 'done')?.title || 'Pick a task from the matrix'}</span>
                   </div>
-                  <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 font-medium">
+                  <div className="flex items-center justify-between text-[var(--text-secondary)] font-medium">
                     <span>Estimated Duration:</span>
                     <span className="font-mono">{pt.find(t => t.quadrant === 'do' && t.status !== 'done')?.estMinutes || pt.find(t => t.status !== 'done')?.estMinutes || 25} minutes</span>
                   </div>
@@ -814,7 +815,7 @@ export default function App() {
           {/* 8. DAILY JOURNAL & EVENING CHRONICLE */}
           {activeSection === "journal" && (
             <div className="max-w-4xl mx-auto w-full py-4 space-y-4">
-              <div className="rounded-2xl p-6 bg-white dark:bg-[#131822] border border-slate-200/80 dark:border-white/[0.08] shadow-[0_4px_20px_rgba(15,23,42,0.06)] space-y-4">
+              <div className="rounded-2xl p-6 bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[0_4px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.3)] space-y-4">
                 <div className="flex items-center justify-between pb-3 border-b border-[var(--border-default)]">
                   <div>
                     <h2 className="text-xl font-black text-[var(--text-primary)]">Daily Journal & Evening Chronicle</h2>
@@ -896,85 +897,99 @@ export default function App() {
         </div>
         </div>
         
-        {/* Mobile Fixed Bottom Navigation Bar - Exactly 4 Core Workspaces + Central Capture */}
+        {/* Mobile Fixed Bottom Navigation Bar - Exactly 4 Core Workspaces + Central Quick Action FAB */}
         {isMobile && (
           <nav 
             aria-label="Mobile navigation"
             className="md:hidden fixed bottom-0 left-0 right-0 h-16 ui-topbar backdrop-blur-xl border-t flex items-center justify-around z-35 px-2 pb-[env(safe-area-inset-bottom,0px)] shadow-[0_-4px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.35)]"
           >
-            {/* 1. To-do list */}
+            {/* 1. Dashboard */}
             <button
               type="button"
               onClick={() => setActiveSection("tasks")}
-              className={`flex flex-col items-center gap-1 bg-transparent border-0 cursor-pointer p-1.5 min-w-[52px] transition-colors ${
+              className={`flex flex-col items-center gap-1 bg-transparent border-0 cursor-pointer p-1.5 min-w-[52px] transition-all active:scale-95 ${
                 activeSection === "tasks" 
                   ? "text-[var(--accent-primary)] font-bold" 
-                  : "text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-medium"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-medium"
               }`}
             >
               <CheckSquare size={19} strokeWidth={activeSection === "tasks" ? 2.5 : 1.8} />
               <span className="text-[10px] tracking-tight">Dashboard</span>
             </button>
 
-            {/* 2. My Notes */}
+            {/* 2. Focus Cockpit */}
+            <button
+              type="button"
+              onClick={() => setActiveSection("focus")}
+              className={`flex flex-col items-center gap-1 bg-transparent border-0 cursor-pointer p-1.5 min-w-[52px] transition-all active:scale-95 ${
+                activeSection === "focus" 
+                  ? "text-[var(--accent-primary)] font-bold" 
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-medium"
+              }`}
+            >
+              <Flame size={19} strokeWidth={activeSection === "focus" ? 2.5 : 1.8} />
+              <span className="text-[10px] tracking-tight">Focus</span>
+            </button>
+
+            {/* 3. Central Elevated Quick Actions FAB (TikTok/Instagram style) */}
+            <button
+              type="button"
+              onClick={() => setShowMobileActionSheet(true)}
+              aria-label="Quick Actions"
+              className="w-12 h-12 rounded-full -translate-y-3 bg-[var(--accent-primary)] text-[var(--accent-text)] flex items-center justify-center shadow-lg hover:scale-105 active:scale-90 transition-all cursor-pointer border-2 border-[var(--bg-surface)] shrink-0"
+            >
+              <Plus size={22} strokeWidth={2.8} />
+            </button>
+
+            {/* 4. Notes / Second Brain */}
             <button
               type="button"
               onClick={() => setActiveSection("notes")}
-              className={`flex flex-col items-center gap-1 bg-transparent border-0 cursor-pointer p-1.5 min-w-[52px] transition-colors ${
+              className={`flex flex-col items-center gap-1 bg-transparent border-0 cursor-pointer p-1.5 min-w-[52px] transition-all active:scale-95 ${
                 activeSection === "notes" 
                   ? "text-[var(--accent-primary)] font-bold" 
-                  : "text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-medium"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-medium"
               }`}
             >
               <BookOpen size={19} strokeWidth={activeSection === "notes" ? 2.5 : 1.8} />
               <span className="text-[10px] tracking-tight">Notes</span>
             </button>
 
-            {/* 3. Central Elevated Quick Capture */}
+            {/* 5. Productivity Hub */}
             <button
               type="button"
-              onClick={() => { 
-                setEditingTask(undefined); 
-                setCaptureTarget('inbox'); 
-                setNewTaskQuadrant('do'); 
-                setShowTaskModal(true); 
-              }}
-              aria-label="Quick Capture"
-              className="w-12 h-12 rounded-full -translate-y-3 bg-[var(--accent-primary)] text-[var(--accent-text)] flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all cursor-pointer border-2 border-white dark:border-[#0D1117] shrink-0"
-            >
-              <Plus size={22} strokeWidth={2.8} />
-            </button>
-
-            {/* 4. Mind Map & Graph */}
-            <button
-              type="button"
-              onClick={() => setActiveSection("mindmap")}
-              className={`flex flex-col items-center gap-1 bg-transparent border-0 cursor-pointer p-1.5 min-w-[52px] transition-colors ${
-                activeSection === "mindmap" 
+              onClick={() => setActiveSection("utils")}
+              className={`flex flex-col items-center gap-1 bg-transparent border-0 cursor-pointer p-1.5 min-w-[52px] transition-all active:scale-95 ${
+                activeSection === "utils" 
                   ? "text-[var(--accent-primary)] font-bold" 
-                  : "text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-medium"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-medium"
               }`}
             >
-              <GitBranch size={19} strokeWidth={activeSection === "mindmap" ? 2.5 : 1.8} />
-              <span className="text-[10px] tracking-tight">Mind Map</span>
-            </button>
-
-            {/* 5. Smart AI Organizer */}
-            <button
-              type="button"
-              onClick={() => setActiveSection("organizer")}
-              className={`flex flex-col items-center gap-1 bg-transparent border-0 cursor-pointer p-1.5 min-w-[52px] transition-colors ${
-                activeSection === "organizer" 
-                  ? "text-[var(--accent-primary)] font-bold" 
-                  : "text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-medium"
-              }`}
-            >
-              <Wand2 size={19} strokeWidth={activeSection === "organizer" ? 2.5 : 1.8} />
-              <span className="text-[10px] tracking-tight">Organizer</span>
+              <Grid3X3 size={19} strokeWidth={activeSection === "utils" ? 2.5 : 1.8} />
+              <span className="text-[10px] tracking-tight">Hub</span>
             </button>
           </nav>
         )}
       </main>
+
+      {/* Mobile Quick Action Sheet */}
+      {isMobile && (
+        <Suspense fallback={null}>
+          <MobileQuickActionSheet
+            isOpen={showMobileActionSheet}
+            onClose={() => setShowMobileActionSheet(false)}
+            onOpenTaskModal={() => {
+              setEditingTask(undefined);
+              setCaptureTarget('inbox');
+              setNewTaskQuadrant('do');
+              setShowTaskModal(true);
+            }}
+            onNavigateSection={(sec) => {
+              setActiveSection(sec);
+            }}
+          />
+        </Suspense>
+      )}
 
       {/* Task Modal */}
       {showTaskModal && (
