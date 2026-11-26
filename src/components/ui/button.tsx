@@ -5,21 +5,25 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 cursor-pointer",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)] disabled:pointer-events-none disabled:opacity-45 disabled:cursor-not-allowed disabled:shadow-none disabled:transform-none [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 cursor-pointer select-none active:translate-y-[0.5px]",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm active:scale-[0.98]",
-        nature: "bg-[var(--accent-primary)] text-[var(--accent-text,#ffffff)] hover:opacity-90 shadow-sm active:scale-[0.98]",
+        default:
+          "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm active:scale-[0.98]",
+        nature:
+          "bg-[var(--accent-primary)] text-[var(--accent-text,#ffffff)] hover:bg-[var(--accent-hover)] shadow-sm active:scale-[0.98] border border-white/10",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-sm active:scale-[0.98]",
         outline:
-          "border border-border bg-background hover:bg-accent hover:text-accent-foreground active:scale-[0.98]",
+          "border border-[var(--border-default)] bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] hover:text-[var(--text-primary)] text-[var(--text-secondary)] shadow-2xs active:scale-[0.98]",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80 active:scale-[0.98]",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
-        subtle: "bg-[var(--accent-bg)] text-[var(--text-primary)] border border-[var(--border-default)] hover:opacity-85 active:scale-[0.98]",
+          "bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] border border-[var(--border-default)] hover:bg-[var(--bg-surface-hover)] shadow-2xs active:scale-[0.98]",
+        ghost:
+          "text-[var(--text-secondary)] hover:bg-[var(--bg-surface-elevated)] hover:text-[var(--text-primary)] active:scale-[0.98]",
+        link: "text-[var(--accent-ink)] underline-offset-4 hover:underline",
+        subtle:
+          "bg-[var(--accent-bg)] text-[var(--accent-ink)] border border-[var(--accent-border)] hover:bg-[var(--accent-bg-strong)] shadow-2xs active:scale-[0.98]",
       },
       size: {
         default: "h-10 px-4 py-2",

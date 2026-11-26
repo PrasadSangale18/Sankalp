@@ -173,11 +173,11 @@ export const TopBar: React.FC<TopBarProps> = ({
               e.stopPropagation();
               onSearchClick();
             }}
-            className="p-2 rounded-xl text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] border border-transparent hover:border-slate-200 dark:hover:border-white/[0.1] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0"
+            className="p-2 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent hover:border-[var(--border-default)] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0"
             title="Search tasks, notes, commands (⌘K)"
             aria-label="Search or jump to (⌘K)"
           >
-            <Search className="w-5 h-5 text-slate-600 dark:text-slate-300" strokeWidth={2} />
+            <Search className="w-5 h-5 text-[var(--text-secondary)]" strokeWidth={2} />
           </button>
         )}
 
@@ -231,7 +231,7 @@ export const TopBar: React.FC<TopBarProps> = ({
               ? "Current theme: Full Dark OLED — click to switch to Full Light"
               : "Current theme: Full Light — click to switch to Green Dark"
           }
-          className="w-9 h-9 rounded-xl text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] border border-transparent hover:border-slate-200 dark:hover:border-white/[0.1] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0 select-none"
+          className="w-9 h-9 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent hover:border-[var(--border-default)] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0 select-none"
           title={
             (themeMode || (isDarkMode ? 'green-dark' : 'light')) === 'green-dark'
               ? "Theme: Green Dark (Click for Full Dark OLED)"
@@ -396,14 +396,14 @@ export const TopBar: React.FC<TopBarProps> = ({
                   <button
                     type="button"
                     onClick={() => { setShowProfileMenu(false); onOpenPrompt(); }}
-                    className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                    className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] transition-colors cursor-pointer"
                   >
                     <Sparkles size={14} className="text-amber-500" />
                     <span>Prompt-Wise Decomposition</span>
                   </button>
                 )}
                 
-                <div className="h-px bg-slate-200/80 dark:bg-white/[0.08] my-1" />
+                <div className="h-px bg-[var(--border-default)] my-1" />
 
                 {onSignOut && (
                   <button

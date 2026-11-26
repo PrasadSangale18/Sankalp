@@ -57,14 +57,14 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({ initialData, onSaveSec
   const completedCount = ['essentials', 'bio', 'social', 'preferences'].filter(s => savedSections[s]).length;
 
   return (
-    <div className={`p-5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-white/[0.08] shadow-sm space-y-5 ${className}`}>
+    <div className={`p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-sm space-y-5 ${className}`}>
       {/* Header & Progress Indicator */}
-      <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/[0.06]">
+      <div className="flex items-center justify-between pb-3 border-b border-[var(--border-subtle)]">
         <div className="flex items-center gap-2">
-          <UserIcon size={18} className="text-emerald-500" />
-          <h2 className="text-sm font-bold text-slate-900 dark:text-white">Profile Settings</h2>
+          <UserIcon size={18} className="ui-icon-accent" />
+          <h2 className="text-sm font-bold text-[var(--text-primary)]">Profile Settings</h2>
         </div>
-        <div role="status" aria-live="polite" className="text-xs font-mono text-slate-500 dark:text-slate-400">
+        <div role="status" aria-live="polite" className="text-xs font-mono text-[var(--text-secondary)]">
           {completedCount}/4 completed
         </div>
       </div>
@@ -72,20 +72,20 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({ initialData, onSaveSec
       {/* 1. ESSENTIALS (Always visible, completed in ~30 seconds) */}
       <section aria-labelledby="essentials-heading" className="space-y-3">
         <div className="flex items-center justify-between">
-          <h3 id="essentials-heading" className="text-xs font-mono uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400">
+          <h3 id="essentials-heading" className="text-xs font-mono uppercase tracking-wider font-bold text-[var(--text-secondary)]">
             Essential Details
           </h3>
           {savedSections.essentials && (
-            <span className="flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+            <span className="flex items-center gap-1 text-[11px] font-semibold text-[var(--accent-ink)]">
               <CheckCircle2 size={13} /> Completed
             </span>
           )}
         </div>
 
         <div className="flex items-center gap-4">
-          <Avatar className="w-12 h-12 ring-2 ring-slate-200 dark:ring-white/10 shrink-0">
+          <Avatar className="w-12 h-12 ring-2 ring-[var(--border-default)] shrink-0">
             <AvatarImage src={profile.avatarUrl} alt={profile.name} />
-            <AvatarFallback className="font-bold text-sm bg-slate-900 text-white dark:bg-white dark:text-slate-900">
+            <AvatarFallback className="font-bold text-sm bg-[var(--accent-primary)] text-[var(--accent-text)]">
               {profile.name ? profile.name.slice(0, 2).toUpperCase() : 'PS'}
             </AvatarFallback>
           </Avatar>
@@ -95,7 +95,7 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({ initialData, onSaveSec
               placeholder="Full Name"
               value={profile.name}
               onChange={e => setProfile({ ...profile, name: e.target.value })}
-              className="text-xs h-9"
+              className="text-xs h-9 bg-[var(--bg-base)] border-[var(--border-default)] text-[var(--text-primary)]"
             />
             <Input
               aria-label="Email Address"
@@ -103,13 +103,13 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({ initialData, onSaveSec
               placeholder="Email Address"
               value={profile.email}
               onChange={e => setProfile({ ...profile, email: e.target.value })}
-              className="text-xs h-9"
+              className="text-xs h-9 bg-[var(--bg-base)] border-[var(--border-default)] text-[var(--text-primary)]"
             />
           </div>
           <button
             type="button"
             onClick={() => saveSection('essentials', { name: profile.name, email: profile.email })}
-            className="px-3 py-2 rounded-lg text-xs font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:opacity-90 transition-opacity shrink-0"
+            className="px-3 py-2 rounded-lg text-xs font-bold sankalp-btn-primary shrink-0"
           >
             Save
           </button>
@@ -119,11 +119,11 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({ initialData, onSaveSec
       {/* 2. OPTIONAL SECTIONS (Progressive Disclosure - Collapsed by Default) */}
       <Accordion type="single" collapsible value={openSection} onValueChange={setOpenSection} className="w-full">
         {/* Section: Bio & Role */}
-        <AccordionItem value="bio" className="border-slate-100 dark:border-white/[0.06]">
-          <AccordionTrigger className="text-xs font-bold py-3 hover:no-underline">
+        <AccordionItem value="bio" className="border-[var(--border-subtle)]">
+          <AccordionTrigger className="text-xs font-bold py-3 text-[var(--text-primary)] hover:no-underline">
             <div className="flex items-center gap-2">
               <span>Bio & Headline</span>
-              {savedSections.bio && <CheckCircle2 size={13} className="text-emerald-500" aria-label="Bio completed" />}
+              {savedSections.bio && <CheckCircle2 size={13} className="text-[var(--accent-ink)]" aria-label="Bio completed" />}
             </div>
           </AccordionTrigger>
           <AccordionContent className="space-y-3 pt-1">
@@ -132,7 +132,7 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({ initialData, onSaveSec
               placeholder="e.g. Senior Product Architect"
               value={profile.role}
               onChange={e => setProfile({ ...profile, role: e.target.value })}
-              className="text-xs h-9"
+              className="text-xs h-9 bg-[var(--bg-base)] border-[var(--border-default)] text-[var(--text-primary)]"
             />
             <textarea
               aria-label="Personal Bio"
@@ -140,13 +140,13 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({ initialData, onSaveSec
               placeholder="Short bio or focus philosophy..."
               value={profile.bio}
               onChange={e => setProfile({ ...profile, bio: e.target.value })}
-              className="w-full rounded-md border border-input bg-background p-2 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="w-full rounded-md border border-[var(--border-default)] bg-[var(--bg-base)] p-2 text-xs text-[var(--text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)]"
             />
             <div className="flex justify-end gap-2 pt-1">
-              <button type="button" onClick={() => setOpenSection('')} className="px-3 py-1.5 rounded-lg text-xs text-slate-500 hover:text-slate-900 dark:hover:text-white">
+              <button type="button" onClick={() => setOpenSection('')} className="px-3 py-1.5 rounded-lg text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]">
                 Complete later
               </button>
-              <button type="button" onClick={() => saveSection('bio', { role: profile.role, bio: profile.bio })} className="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900">
+              <button type="button" onClick={() => saveSection('bio', { role: profile.role, bio: profile.bio })} className="px-3 py-1.5 rounded-lg text-xs font-bold sankalp-btn-primary">
                 Save Bio
               </button>
             </div>
@@ -154,11 +154,11 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({ initialData, onSaveSec
         </AccordionItem>
 
         {/* Section: Social Links */}
-        <AccordionItem value="social" className="border-slate-100 dark:border-white/[0.06]">
-          <AccordionTrigger className="text-xs font-bold py-3 hover:no-underline">
+        <AccordionItem value="social" className="border-[var(--border-subtle)]">
+          <AccordionTrigger className="text-xs font-bold py-3 text-[var(--text-primary)] hover:no-underline">
             <div className="flex items-center gap-2">
               <span>Social & Links</span>
-              {savedSections.social && <CheckCircle2 size={13} className="text-emerald-500" aria-label="Social completed" />}
+              {savedSections.social && <CheckCircle2 size={13} className="text-[var(--accent-ink)]" aria-label="Social completed" />}
             </div>
           </AccordionTrigger>
           <AccordionContent className="space-y-3 pt-1">
@@ -167,20 +167,20 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({ initialData, onSaveSec
               placeholder="GitHub (e.g. github.com/username)"
               value={profile.github}
               onChange={e => setProfile({ ...profile, github: e.target.value })}
-              className="text-xs h-9"
+              className="text-xs h-9 bg-[var(--bg-base)] border-[var(--border-default)] text-[var(--text-primary)]"
             />
             <Input
               aria-label="Twitter or X Handle"
               placeholder="Twitter / X (e.g. @username)"
               value={profile.twitter}
               onChange={e => setProfile({ ...profile, twitter: e.target.value })}
-              className="text-xs h-9"
+              className="text-xs h-9 bg-[var(--bg-base)] border-[var(--border-default)] text-[var(--text-primary)]"
             />
             <div className="flex justify-end gap-2 pt-1">
-              <button type="button" onClick={() => setOpenSection('')} className="px-3 py-1.5 rounded-lg text-xs text-slate-500 hover:text-slate-900 dark:hover:text-white">
+              <button type="button" onClick={() => setOpenSection('')} className="px-3 py-1.5 rounded-lg text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]">
                 Complete later
               </button>
-              <button type="button" onClick={() => saveSection('social', { github: profile.github, twitter: profile.twitter })} className="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900">
+              <button type="button" onClick={() => saveSection('social', { github: profile.github, twitter: profile.twitter })} className="px-3 py-1.5 rounded-lg text-xs font-bold sankalp-btn-primary">
                 Save Links
               </button>
             </div>
@@ -189,40 +189,40 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({ initialData, onSaveSec
 
         {/* Section: Preferences */}
         <AccordionItem value="preferences" className="border-none">
-          <AccordionTrigger className="text-xs font-bold py-3 hover:no-underline">
+          <AccordionTrigger className="text-xs font-bold py-3 text-[var(--text-primary)] hover:no-underline">
             <div className="flex items-center gap-2">
               <span>Preferences & Focus</span>
-              {savedSections.preferences && <CheckCircle2 size={13} className="text-emerald-500" aria-label="Preferences completed" />}
+              {savedSections.preferences && <CheckCircle2 size={13} className="text-[var(--accent-ink)]" aria-label="Preferences completed" />}
             </div>
           </AccordionTrigger>
           <AccordionContent className="space-y-3 pt-1">
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="text-[10px] font-mono text-slate-500 uppercase block mb-1">Focus Session (min)</label>
+                <label className="text-[10px] font-mono text-[var(--text-secondary)] uppercase block mb-1">Focus Session (min)</label>
                 <Input
                   type="number"
                   aria-label="Focus Session Duration"
                   value={profile.focusDuration}
                   onChange={e => setProfile({ ...profile, focusDuration: Number(e.target.value) })}
-                  className="text-xs h-9"
+                  className="text-xs h-9 bg-[var(--bg-base)] border-[var(--border-default)] text-[var(--text-primary)]"
                 />
               </div>
               <div>
-                <label className="text-[10px] font-mono text-slate-500 uppercase block mb-1">Daily Task Target</label>
+                <label className="text-[10px] font-mono text-[var(--text-secondary)] uppercase block mb-1">Daily Task Target</label>
                 <Input
                   type="number"
                   aria-label="Daily Goal Target"
                   value={profile.dailyGoal}
                   onChange={e => setProfile({ ...profile, dailyGoal: Number(e.target.value) })}
-                  className="text-xs h-9"
+                  className="text-xs h-9 bg-[var(--bg-base)] border-[var(--border-default)] text-[var(--text-primary)]"
                 />
               </div>
             </div>
             <div className="flex justify-end gap-2 pt-1">
-              <button type="button" onClick={() => setOpenSection('')} className="px-3 py-1.5 rounded-lg text-xs text-slate-500 hover:text-slate-900 dark:hover:text-white">
+              <button type="button" onClick={() => setOpenSection('')} className="px-3 py-1.5 rounded-lg text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]">
                 Complete later
               </button>
-              <button type="button" onClick={() => saveSection('preferences', { focusDuration: profile.focusDuration, dailyGoal: profile.dailyGoal })} className="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white dark:bg-white dark:text-slate-900">
+              <button type="button" onClick={() => saveSection('preferences', { focusDuration: profile.focusDuration, dailyGoal: profile.dailyGoal })} className="px-3 py-1.5 rounded-lg text-xs font-bold sankalp-btn-primary">
                 Save Preferences
               </button>
             </div>
@@ -232,7 +232,7 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({ initialData, onSaveSec
 
       {/* Ephemeral Feedback Toast */}
       {feedback && (
-        <div role="status" className="flex items-center gap-1.5 text-xs text-emerald-600 dark:text-emerald-400 font-bold animate-in fade-in">
+        <div role="status" className="flex items-center gap-1.5 text-xs text-[var(--accent-ink)] font-bold animate-in fade-in">
           <Check size={14} />
           <span>{feedback}</span>
         </div>

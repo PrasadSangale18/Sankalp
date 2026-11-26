@@ -854,23 +854,67 @@ button, a {
 .sankalp-btn-primary {
   background-color: var(--accent-primary);
   color: var(--accent-text);
-  border: 1px solid transparent;
-  transition: all 0.15s ease-in-out;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .sankalp-btn-primary:hover {
   background-color: var(--accent-hover);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.sankalp-btn-primary:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.sankalp-btn-primary:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--border-focus);
+}
+
+.sankalp-btn-primary:disabled,
+.sankalp-btn-primary[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none;
+  box-shadow: none;
 }
 
 .sankalp-btn-soft {
   background-color: var(--accent-bg);
   color: var(--accent-ink);
   border: 1px solid var(--accent-border);
-  transition: all 0.15s ease-in-out;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .sankalp-btn-soft:hover {
   background-color: var(--accent-bg-strong);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.sankalp-btn-soft:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+.sankalp-btn-soft:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--border-focus);
+}
+
+.sankalp-btn-soft:disabled,
+.sankalp-btn-soft[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none;
+  box-shadow: none;
 }
 
 .ui-topbar {
