@@ -29,9 +29,9 @@ export const MindMap: React.FC<MindMapProps> = ({
   );
 
   return (
-    <div className="w-full h-full flex flex-col relative overflow-hidden bg-[#F7F9F6] dark:bg-[#101510] text-[#202820] dark:text-[#F1F5EF] transition-colors">
+    <div className="w-full h-full flex flex-col relative overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)] transition-colors">
       {/* Visual Navigation Pill Switcher */}
-      <div className="h-11 border-b border-[#E1E8DF] dark:border-[#303B30] bg-white/90 dark:bg-[#181F19]/90 backdrop-blur-md px-4 flex items-center justify-between shrink-0 z-30">
+      <div className="h-11 border-b border-[var(--border-default)] bg-[var(--bg-surface)]/90 backdrop-blur-md px-4 flex items-center justify-between shrink-0 z-30">
         <div className="flex items-center gap-1.5 bg-[var(--bg-surface)] p-0.5 rounded-xl border border-[var(--border-default)]">
           <button
             type="button"
@@ -76,7 +76,7 @@ export const MindMap: React.FC<MindMapProps> = ({
           </button>
         </div>
 
-        <div className="hidden sm:flex items-center gap-2 text-xs text-[#667166] dark:text-slate-400 font-mono">
+        <div className="hidden sm:flex items-center gap-2 text-xs text-[var(--text-tertiary)] font-mono">
           <span>Sankalp Visual Brain</span>
         </div>
       </div>

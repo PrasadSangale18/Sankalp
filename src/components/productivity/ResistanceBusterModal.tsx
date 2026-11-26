@@ -107,10 +107,10 @@ export const ResistanceBusterModal: React.FC<ResistanceBusterModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ duration: 0.18 }}
-            className="relative w-full max-w-xl bg-white dark:bg-[#0D1117] border border-cyan-500/30 rounded-3xl shadow-[0_20px_50px_rgba(6,182,212,0.15)] flex flex-col text-slate-900 dark:text-slate-100 overflow-hidden"
+            className="relative w-full max-w-xl bg-[var(--bg-surface)] border border-cyan-500/30 rounded-3xl shadow-[0_20px_50px_rgba(6,182,212,0.15)] flex flex-col text-[var(--text-primary)] overflow-hidden"
           >
             {/* Header Banner */}
-            <div className="flex items-center justify-between px-6 py-4 bg-gradient-to-r from-cyan-500/10 via-transparent to-transparent border-b border-slate-200 dark:border-white/[0.08]">
+            <div className="flex items-center justify-between px-6 py-4 bg-gradient-to-r from-cyan-500/10 via-transparent to-transparent border-b border-[var(--border-default)]">
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 rounded-xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-600 dark:text-cyan-400">
                   <Flame className="w-4 h-4 fill-current" />
@@ -124,7 +124,7 @@ export const ResistanceBusterModal: React.FC<ResistanceBusterModalProps> = ({
                       Emotion Regulation
                     </span>
                   </div>
-                  <h3 className="text-sm font-semibold text-slate-900 dark:text-white truncate max-w-sm mt-0.5">
+                  <h3 className="text-sm font-semibold text-[var(--text-primary)] truncate max-w-sm mt-0.5">
                     {task.title}
                   </h3>
                 </div>
@@ -143,7 +143,7 @@ export const ResistanceBusterModal: React.FC<ResistanceBusterModalProps> = ({
 
                 <button
                   onClick={onClose}
-                  className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/[0.08] transition-all cursor-pointer ml-1"
+                  className="w-8 h-8 rounded-lg flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] transition-all cursor-pointer ml-1"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -156,10 +156,10 @@ export const ResistanceBusterModal: React.FC<ResistanceBusterModalProps> = ({
               {/* Step 1: Diagnose the friction */}
               <div className="flex flex-col gap-2.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold">
+                  <label className="text-xs font-mono uppercase tracking-wider text-[var(--text-secondary)] font-bold">
                     1. Diagnose Your Procrastinator Archetype
                   </label>
-                  <span className="text-[10px] text-slate-400">Psychology Today Framework</span>
+                  <span className="text-[10px] text-[var(--text-muted)]">Psychology Today Framework</span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -179,21 +179,21 @@ export const ResistanceBusterModal: React.FC<ResistanceBusterModalProps> = ({
                       className={`p-2.5 rounded-xl border text-left flex flex-col justify-between transition-all cursor-pointer ${
                         selectedFriction === opt.id
                           ? 'bg-cyan-500/15 border-cyan-500/50 text-cyan-700 dark:text-cyan-300 shadow-[0_0_12px_rgba(6,182,212,0.25)] font-bold'
-                          : 'bg-slate-50 dark:bg-white/[0.02] border-slate-200 dark:border-white/[0.08] text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-white/[0.18]'
+                          : 'bg-[var(--bg-base)] border-[var(--border-default)] text-[var(--text-secondary)] hover:border-[var(--border-hover)]'
                       }`}
                     >
                       <span className="text-xs font-bold">{opt.label}</span>
-                      <span className="text-[10px] text-slate-400 dark:text-slate-500 mt-1">{opt.desc}</span>
+                      <span className="text-[10px] text-[var(--text-muted)] mt-1">{opt.desc}</span>
                     </button>
                   ))}
                 </div>
               </div>
 
               {/* Step 2: Behavioral Diagnostic & Starter Prescription */}
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.08] flex flex-col gap-3">
+              <div className="p-4 rounded-2xl bg-[var(--bg-base)] border border-[var(--border-default)] flex flex-col gap-3">
                 <div className="flex items-start gap-2.5">
                   <Brain className="w-4 h-4 text-cyan-600 dark:text-cyan-400 shrink-0 mt-0.5" />
-                  <div className="text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+                  <div className="text-xs leading-relaxed text-[var(--text-secondary)]">
                     <span className="font-semibold text-cyan-600 dark:text-cyan-400">Diagnostic: </span>
                     {proposal.diagnostic}
                   </div>
@@ -204,23 +204,23 @@ export const ResistanceBusterModal: React.FC<ResistanceBusterModalProps> = ({
                     <Zap className="w-3.5 h-3.5 fill-current" />
                     Irresistible 2-Minute Starter
                   </span>
-                  <p className="text-xs font-medium text-slate-900 dark:text-white leading-normal">
+                  <p className="text-xs font-medium text-[var(--text-primary)] leading-normal">
                     "{proposal.starter}"
                   </p>
-                  <span className="text-[10px] text-slate-500 dark:text-slate-400 italic">
+                  <span className="text-[10px] text-[var(--text-muted)] italic">
                     💡 {proposal.prescription}
                   </span>
                 </div>
 
                 {/* Optional Custom Rewrite */}
                 <div className="flex flex-col gap-1">
-                  <span className="text-[10px] text-slate-500">Or customize your 2-minute starter:</span>
+                  <span className="text-[10px] text-[var(--text-secondary)]">Or customize your 2-minute starter:</span>
                   <input
                     type="text"
                     value={customMicroAction}
                     onChange={e => setCustomMicroAction(e.target.value)}
                     placeholder="e.g. Open browser tab and write the first paragraph..."
-                    className="w-full bg-white dark:bg-black/40 border border-slate-200 dark:border-white/[0.1] rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400"
+                    className="w-full bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-xl px-3 py-2 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-cyan-400"
                   />
                 </div>
               </div>
@@ -241,7 +241,7 @@ export const ResistanceBusterModal: React.FC<ResistanceBusterModalProps> = ({
                       handleApplyMicroStarter(proposal.starter);
                       onStartFocus(task);
                     }}
-                    className="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.08] dark:hover:bg-white/[0.15] text-slate-700 dark:text-white font-medium text-xs flex items-center gap-2 transition-all border border-slate-200 dark:border-white/[0.1] cursor-pointer active:scale-95"
+                    className="px-4 py-3 rounded-xl bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-primary)] font-medium text-xs flex items-center gap-2 transition-all border border-[var(--border-default)] cursor-pointer active:scale-95"
                     title="Shrink and launch Focus Cockpit"
                   >
                     <Clock className="w-4 h-4 text-emerald-500" />

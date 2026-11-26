@@ -84,25 +84,25 @@ export const BacklogDecayModal: React.FC<BacklogDecayModalProps> = ({
     >
       <div 
         onClick={e => e.stopPropagation()}
-        className="w-full max-w-2xl bg-white dark:bg-[#0D1117] border border-slate-200 dark:border-white/[0.12] rounded-3xl p-5 sm:p-7 shadow-2xl relative overflow-hidden flex flex-col gap-6 max-h-[88vh] overflow-y-auto text-slate-900 dark:text-slate-100"
+        className="w-full max-w-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-3xl p-5 sm:p-7 shadow-2xl relative overflow-hidden flex flex-col gap-6 max-h-[88vh] overflow-y-auto text-[var(--text-primary)]"
       >
         {/* Subtle Ambient Glow */}
         <div className="absolute top-0 right-1/4 w-80 h-32 bg-violet-500/10 blur-3xl pointer-events-none rounded-full" />
 
         {/* Header */}
-        <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/[0.08] relative z-10">
+        <div className="flex items-center justify-between pb-3 border-b border-[var(--border-default)] relative z-10">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-violet-500/10 dark:bg-violet-500/20 text-violet-600 dark:text-violet-400 border border-violet-500/20 dark:border-violet-500/30 flex items-center justify-center shadow-lg shadow-violet-500/10">
               <RotateCcw className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white tracking-wide flex items-center gap-2">
+              <h2 className="text-sm sm:text-base font-bold text-[var(--text-primary)] tracking-wide flex items-center gap-2">
                 <span>Cognitive Drift & Backlog Decay Radar</span>
-                <span className="text-[10px] font-mono font-normal px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/[0.06] text-violet-700 dark:text-violet-300">
+                <span className="text-[10px] font-mono font-normal px-2 py-0.5 rounded-full bg-[var(--bg-base)] text-violet-700 dark:text-violet-300 border border-[var(--border-subtle)]">
                   {staleTasks.length} Decaying Items
                 </span>
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-[var(--text-secondary)]">
                 Guilt-free closure for tasks neglected &gt; 14 days or repeatedly postponed
               </p>
             </div>
@@ -110,16 +110,16 @@ export const BacklogDecayModal: React.FC<BacklogDecayModalProps> = ({
 
           <button 
             onClick={onClose}
-            className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/[0.04] hover:bg-slate-200 dark:hover:bg-white/[0.1] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-colors"
+            className="w-8 h-8 rounded-xl bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center justify-center transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Framing Banner */}
-        <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.06] flex items-start gap-3 relative z-10">
+        <div className="p-3.5 rounded-2xl bg-[var(--bg-base)] border border-[var(--border-default)] flex items-start gap-3 relative z-10">
           <ShieldCheck className="w-5 h-5 text-violet-600 dark:text-violet-400 shrink-0 mt-0.5" />
-          <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
             Hanging onto stale tasks produces psychological debt and creates list blindness. If a task hasn&apos;t moved in two weeks, its context has changed. Choose guilt-free closure below.
           </p>
         </div>
@@ -135,7 +135,7 @@ export const BacklogDecayModal: React.FC<BacklogDecayModalProps> = ({
         {/* Stale Tasks List */}
         <div className="flex flex-col gap-3 relative z-10">
           {staleTasks.length === 0 ? (
-            <div className="py-12 text-center text-slate-400 text-sm flex flex-col items-center gap-2">
+            <div className="py-12 text-center text-[var(--text-muted)] text-sm flex flex-col items-center gap-2">
               <ShieldCheck className="w-8 h-8 text-emerald-500" />
               <span>Your backlog is pristine! Zero stale or decaying tasks detected.</span>
             </div>
@@ -145,30 +145,30 @@ export const BacklogDecayModal: React.FC<BacklogDecayModalProps> = ({
               return (
                 <div 
                   key={t.id}
-                  className="p-4 rounded-2xl bg-slate-50/70 dark:bg-white/[0.02] border border-slate-200 dark:border-white/[0.06] hover:border-slate-300 dark:hover:border-white/[0.12] transition-all flex flex-col gap-3"
+                  className="p-4 rounded-2xl bg-[var(--bg-base)] border border-[var(--border-default)] hover:border-[var(--border-hover)] transition-all flex flex-col gap-3"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <h4 className="text-sm font-semibold text-slate-900 dark:text-white leading-snug">
+                      <h4 className="text-sm font-semibold text-[var(--text-primary)] leading-snug">
                         {t.title}
                       </h4>
-                      <div className="flex flex-wrap items-center gap-2 mt-1.5 text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                      <div className="flex flex-wrap items-center gap-2 mt-1.5 text-[11px] font-mono text-[var(--text-secondary)]">
                         <span className="text-violet-600 dark:text-violet-400 font-medium">Created {daysOld} days ago</span>
                         {t.postponedCount && t.postponedCount > 0 && (
                           <span className="text-rose-500 dark:text-rose-400">• Postponed {t.postponedCount}×</span>
                         )}
                         {t.pillar && (
-                          <span className="text-slate-400 dark:text-slate-500 uppercase">• {t.pillar}</span>
+                          <span className="text-[var(--text-muted)] uppercase">• {t.pillar}</span>
                         )}
                       </div>
                     </div>
                   </div>
 
                   {/* 1-Click Action Bar */}
-                  <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200/60 dark:border-white/[0.04]">
+                  <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--border-subtle)]">
                     <button
                       onClick={() => handleArchive(t)}
-                      className="px-3 py-1.5 rounded-xl bg-white dark:bg-white/[0.04] hover:bg-rose-50 dark:hover:bg-rose-500/10 hover:border-rose-300 dark:hover:border-rose-500/30 hover:text-rose-600 dark:hover:text-rose-300 border border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 text-xs font-medium transition-all flex items-center gap-1.5"
+                      className="px-3 py-1.5 rounded-xl bg-[var(--bg-surface-elevated)] hover:bg-rose-50 dark:hover:bg-rose-500/10 hover:border-rose-300 dark:hover:border-rose-500/30 hover:text-rose-600 dark:hover:text-rose-300 border border-[var(--border-default)] text-[var(--text-secondary)] text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer"
                       title="Archive item and clear cognitive clutter"
                     >
                       <Archive className="w-3.5 h-3.5" />
@@ -177,7 +177,7 @@ export const BacklogDecayModal: React.FC<BacklogDecayModalProps> = ({
 
                     <button
                       onClick={() => handleDemoteToSomeday(t)}
-                      className="px-3 py-1.5 rounded-xl bg-white dark:bg-white/[0.04] hover:bg-[var(--accent-bg)] hover:border-[var(--accent-border)] hover:text-[var(--accent-ink)] border border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 text-xs font-medium transition-all flex items-center gap-1.5"
+                      className="px-3 py-1.5 rounded-xl bg-[var(--bg-surface-elevated)] hover:bg-[var(--accent-bg)] hover:border-[var(--accent-border)] hover:text-[var(--accent-ink)] border border-[var(--border-default)] text-[var(--text-secondary)] text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer"
                       title="Keep as reference note but remove from daily focus"
                     >
                       <Bookmark className="w-3.5 h-3.5" />
@@ -190,7 +190,7 @@ export const BacklogDecayModal: React.FC<BacklogDecayModalProps> = ({
                           onClose();
                           onBustResistance(t);
                         }}
-                        className="px-3 py-1.5 rounded-xl bg-white dark:bg-white/[0.04] hover:bg-cyan-50 dark:hover:bg-cyan-500/10 hover:border-cyan-300 dark:hover:border-cyan-500/30 hover:text-cyan-600 dark:hover:text-cyan-400 border border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer"
+                        className="px-3 py-1.5 rounded-xl bg-[var(--bg-surface-elevated)] hover:bg-cyan-50 dark:hover:bg-cyan-500/10 hover:border-cyan-300 dark:hover:border-cyan-500/30 hover:text-cyan-600 dark:hover:text-cyan-400 border border-[var(--border-default)] text-[var(--text-secondary)] text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer"
                       >
                         <Flame className="w-3.5 h-3.5 text-cyan-500 dark:text-cyan-400" />
                         <span>Bust Resistance</span>
@@ -199,7 +199,7 @@ export const BacklogDecayModal: React.FC<BacklogDecayModalProps> = ({
 
                     <button
                       onClick={() => handleRecommit(t)}
-                      className="px-3 py-1.5 rounded-xl bg-white dark:bg-white/[0.04] hover:bg-emerald-50 dark:hover:bg-emerald-500/10 hover:border-emerald-300 dark:hover:border-emerald-500/30 hover:text-emerald-600 dark:hover:text-emerald-300 border border-slate-200 dark:border-white/[0.08] text-slate-700 dark:text-slate-300 text-xs font-medium transition-all flex items-center gap-1.5"
+                      className="px-3 py-1.5 rounded-xl bg-[var(--bg-surface-elevated)] hover:bg-emerald-50 dark:hover:bg-emerald-500/10 hover:border-emerald-300 dark:hover:border-emerald-500/30 hover:text-emerald-600 dark:hover:text-emerald-300 border border-[var(--border-default)] text-[var(--text-secondary)] text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer"
                     >
                       <Check className="w-3.5 h-3.5" />
                       <span>Keep Active</span>
@@ -213,13 +213,13 @@ export const BacklogDecayModal: React.FC<BacklogDecayModalProps> = ({
 
         {/* Batch Footer */}
         {staleTasks.length > 1 && (
-          <div className="flex items-center justify-between pt-3 border-t border-white/[0.08] relative z-10">
-            <span className="text-xs text-slate-400">
+          <div className="flex items-center justify-between pt-3 border-t border-[var(--border-default)] relative z-10">
+            <span className="text-xs text-[var(--text-muted)]">
               Bulk actions for rapid clearing
             </span>
             <button
               onClick={handleArchiveAll}
-              className="px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-bold transition-all flex items-center gap-2"
+              className="px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-500 dark:text-rose-300 text-xs font-bold transition-all flex items-center gap-2 cursor-pointer"
             >
               <Archive className="w-3.5 h-3.5" />
               <span>Archive All {staleTasks.length} Stale Items</span>

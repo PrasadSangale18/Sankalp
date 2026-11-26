@@ -9,6 +9,7 @@ import { ProfileForm } from './ProfileForm';
 import { SettingsPanel } from './SettingsPanel';
 import { THEME_MODES, type ThemeMode } from '../types/theme';
 import { applyThemeToDocument, getStoredTheme, persistTheme } from '../theme/themePersistence';
+import { useToast } from './common/toastContext';
 
 interface SettingsViewProps {
   themeMode?: ThemeMode;
@@ -22,6 +23,7 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
   const seedDefaultData = useStore(s => s.seedDefaultData);
   const user = useStore(s => s.user);
   const setUser = useStore(s => s.setUser);
+  const { addToast } = useToast();
 
   const [activeTheme, setActiveTheme] = useState<ThemeMode>(() => themeMode ?? getStoredTheme());
 
@@ -143,7 +145,7 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
             fileBatches: data.snapshots?.length || 0
           });
         } catch {
-          alert('Failed to read backup: Invalid file format.');
+          addToast('Invalid Format', 'Failed to read backup: Invalid file format.', 'error');
         }
       }
     };
@@ -155,11 +157,11 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
     if (!pendingRestore) return;
     try {
       await importData(pendingRestore.jsonData);
-      alert('Backup restored successfully!');
+      addToast('Backup Restored', 'Backup restored successfully!', 'success');
       setPendingRestore(null);
       db.snapshots.toArray().then(setSnapshots);
     } catch {
-      alert('Failed to restore backup: Invalid data.');
+      addToast('Restore Failed', 'Failed to restore backup: Invalid data.', 'error');
     }
   };
 
@@ -491,7 +493,7 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
             onClick={async () => {
               if (window.confirm("Seed default Sankalp dataset (Prasad's authentic tasks & notes)? This will merge with your current items.")) {
                 await seedDefaultData();
-                alert("Seeded default Sankalp dataset successfully!");
+                addToast('Data Seeded', "Seeded default Sankalp dataset successfully!", 'success');
               }
             }} 
             className="btn-secondary sankalp-btn-soft" 

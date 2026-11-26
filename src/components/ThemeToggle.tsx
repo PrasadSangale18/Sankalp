@@ -16,7 +16,7 @@ export const ThemeToggle = ({ theme, onToggle, className = '' }: ThemeToggleProp
     <button
       type="button"
       onClick={onToggle}
-      className={`group w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#181F19] border border-slate-200/80 dark:border-[#303B30] text-slate-500 hover:text-[var(--accent-ink)] hover:border-[var(--accent-border)] hover:bg-[var(--accent-bg)] transition-all duration-200 cursor-pointer flex items-center justify-center shrink-0 ${className}`}
+      className={`group w-9 h-9 rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--accent-ink)] hover:border-[var(--accent-border)] hover:bg-[var(--accent-bg)] transition-all duration-200 cursor-pointer flex items-center justify-center shrink-0 ${className}`}
       aria-label={isLight ? "Switch to Green Dark Mode" : isGreenDark ? "Switch to Full Dark OLED Mode" : "Switch to Light Mode"}
       title={isLight ? "Theme: Light (Click for Green Dark)" : isGreenDark ? "Theme: Green Dark (Click for Full Dark OLED)" : "Theme: Full Dark OLED (Click for Light)"}
     >

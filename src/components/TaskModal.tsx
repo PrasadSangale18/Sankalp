@@ -190,7 +190,7 @@ export const TaskModal = ({
           {/* Task Status & Priority Toggle */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400">
+              <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-[var(--text-secondary)]">
                 Task Status
               </span>
               <button
@@ -199,14 +199,14 @@ export const TaskModal = ({
                 className={`flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                   isPriority 
                     ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 font-bold'
-                    : 'text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'
+                    : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 <Star size={11} className={isPriority ? 'fill-amber-500 text-amber-500' : ''} />
                 <span>{isPriority ? 'Top Priority' : 'Mark as Priority'}</span>
               </button>
             </div>
-            <div className="grid grid-cols-5 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-white/[0.04] border border-slate-200/60 dark:border-white/[0.06]">
+            <div className="grid grid-cols-5 gap-1.5 p-1 rounded-xl bg-[var(--bg-base)] border border-[var(--border-default)]">
               {STATUS_OPTIONS.map(st => {
                 const isSel = status === st.id;
                 return (
@@ -216,8 +216,8 @@ export const TaskModal = ({
                     onClick={() => setStatus(st.id)}
                     className={`py-1.5 px-2 rounded-lg text-xs font-bold transition-all text-center cursor-pointer ${
                       isSel 
-                        ? 'bg-white dark:bg-white/[0.12] text-slate-900 dark:text-white shadow-2xs' 
-                        : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white'
+                        ? 'bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] shadow-2xs border border-[var(--border-default)]' 
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                     }`}
                   >
                     {st.label}
@@ -230,10 +230,10 @@ export const TaskModal = ({
           {/* Priority Level Selector */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-slate-500 dark:text-slate-400">
+              <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-[var(--text-secondary)]">
                 Priority Level
               </span>
-              <span className="text-[11px] font-mono text-slate-400">
+              <span className="text-[11px] font-mono text-[var(--text-muted)]">
                 {priority === 'critical' ? 'Urgent blocker' : priority === 'high' ? 'High focus' : priority === 'low' ? 'Low / Backlog' : 'Normal execution'}
               </span>
             </div>
@@ -253,7 +253,7 @@ export const TaskModal = ({
                     className={`py-1.5 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer text-center ${
                       isSel
                         ? 'border-transparent text-white shadow-xs'
-                        : 'border-slate-200 dark:border-white/[0.08] bg-slate-50 dark:bg-white/[0.02] text-slate-600 dark:text-slate-400 hover:border-slate-300'
+                        : 'border-[var(--border-default)] bg-[var(--bg-base)] text-[var(--text-secondary)] hover:border-[var(--border-hover)]'
                     }`}
                     style={{
                       backgroundColor: isSel ? po.color : undefined

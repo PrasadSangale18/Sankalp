@@ -3057,7 +3057,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
               title="Interactive Visual Mind Map Canvas"
             >
               <Share2 size={13} className="rotate-90" />
-              <span className="hidden xl:inline">Map</span>
+              <span className="hidden 2xl:inline">Map</span>
             </button>
             <button
               type="button"
@@ -3070,7 +3070,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
               title="Hierarchical Document & Bullet Editor"
             >
               <List size={13} />
-              <span className="hidden xl:inline">Outline</span>
+              <span className="hidden 2xl:inline">Outline</span>
             </button>
           </div>
 
@@ -3088,7 +3088,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
             title="Toggle ThoughtFlow Nodes Drawer"
           >
             <ListOrdered size={13} />
-            <span className="hidden xl:inline">Nodes</span>
+            <span className="hidden 2xl:inline">Nodes</span>
             <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] font-mono font-bold">
               {layout.allNodes.length}
             </span>
@@ -3106,7 +3106,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
             title="Toggle Database Table Split View"
           >
             <Columns size={13} />
-            <span className="hidden xl:inline">Table</span>
+            <span className="hidden 2xl:inline">Table</span>
           </button>
 
           {/* Keyboard Shortcuts & Help Popover */}
@@ -3162,7 +3162,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
               title="Mind Map Templates"
             >
               <BookOpen size={13} className="text-[var(--accent-ink)]" />
-              <span className="hidden xl:inline">Templates</span>
+              <span className="hidden 2xl:inline">Templates</span>
               <ChevronDown size={11} className={`transition-transform ${showTemplateMenu ? 'rotate-180' : ''}`} />
             </button>
 
@@ -3229,7 +3229,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
             title="AI Mind Map Generator"
           >
             <Sparkles size={12} className="animate-pulse" />
-            <span className="hidden xl:inline">AI Generate</span>
+            <span className="hidden 2xl:inline">AI Generate</span>
           </button>
 
           {/* AI Cognitive Labs Dropdown (Anti-Procrastination, Reasoning, Systems Thinking) */}
@@ -3241,7 +3241,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
               title="Cognitive & AI Labs: Anti-Procrastination, Reasoning, Systems Thinking"
             >
               <FlaskConical size={13} className="text-[var(--accent-ink)]" />
-              <span className="hidden sm:inline">AI Labs</span>
+              <span className="hidden 2xl:inline">AI Labs</span>
               <ChevronDown size={11} className={`transition-transform ${showLabsDropdown ? 'rotate-180' : ''}`} />
             </button>
 
@@ -3427,7 +3427,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
             title="Save Mind Map to Notes & Knowledge"
           >
             <BookOpen size={12} />
-            <span className="hidden sm:inline">Save</span>
+            <span className="hidden 2xl:inline">Save</span>
           </button>
         </div>
 

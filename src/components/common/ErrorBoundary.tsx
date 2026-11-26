@@ -106,7 +106,7 @@ export class ErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen w-full bg-[#F7F9F6] dark:bg-[#101510] text-[#202820] dark:text-[#F1F5EF] flex items-center justify-center p-4 sm:p-6 font-sans">
+        <div className="min-h-screen w-full bg-[var(--bg-canvas)] text-[var(--text-primary)] flex items-center justify-center p-4 sm:p-6 font-sans">
           <div className="max-w-lg w-full bg-[var(--bg-surface)] rounded-3xl border border-[var(--border-default)] p-6 sm:p-8 shadow-[var(--shadow-lg)] space-y-6 text-center">
             
             {/* Header Icon */}
