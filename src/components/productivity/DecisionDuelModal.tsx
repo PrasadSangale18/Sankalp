@@ -144,7 +144,7 @@ export const DecisionDuelModal: React.FC<DecisionDuelModalProps> = ({
         className="w-full max-w-2xl bg-white dark:bg-[#0D1117] border border-slate-200 dark:border-white/[0.12] rounded-3xl p-5 sm:p-7 shadow-2xl relative overflow-hidden flex flex-col gap-6 text-slate-900 dark:text-slate-100"
       >
         {/* Subtle Ambient Glow */}
-        <div className="absolute top-0 right-1/4 w-80 h-32 bg-[#2E7D5B]/10 blur-3xl pointer-events-none rounded-full" />
+        <div className="absolute top-0 right-1/4 w-80 h-32 bg-[var(--accent-soft)] blur-3xl pointer-events-none rounded-full" />
 
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-[var(--border-default)] relative z-10">

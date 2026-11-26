@@ -830,7 +830,7 @@ export const ProcrastinationLabModal: React.FC<ProcrastinationLabModalProps> = (
                 </div>
 
                 {/* Irresistible 2-Minute Action */}
-                <div className="p-4 rounded-xl bg-white dark:bg-[#161B22] border border-slate-200 dark:border-white/[0.08] space-y-2">
+                <div className="p-4 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] space-y-2">
                   <div className="text-[10px] font-mono text-slate-400 uppercase tracking-wider font-semibold">
                     1. Irresistible 2-Minute Starter
                   </div>
@@ -843,7 +843,7 @@ export const ProcrastinationLabModal: React.FC<ProcrastinationLabModalProps> = (
                 </div>
 
                 {/* Implementation Intention */}
-                <div className="p-4 rounded-xl bg-white dark:bg-[#161B22] border border-slate-200 dark:border-white/[0.08] space-y-2">
+                <div className="p-4 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] space-y-2">
                   <div className="text-[10px] font-mono text-slate-400 uppercase tracking-wider font-semibold">
                     2. Gollwitzer Implementation Intention (If-Then Plan)
                   </div>
@@ -919,7 +919,7 @@ export const ProcrastinationLabModal: React.FC<ProcrastinationLabModalProps> = (
               </div>
 
               {/* Matrix Table (Direct Grounding from Image) */}
-              <div className="p-5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] shadow-sm space-y-4">
+              <div className="p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-sm space-y-4">
                 <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/[0.06]">
                   <div>
                     <h4 className="text-sm font-bold text-slate-900 dark:text-white">The 4x4 Daily Routine Matrix</h4>
@@ -1104,7 +1104,7 @@ export const ProcrastinationLabModal: React.FC<ProcrastinationLabModalProps> = (
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                       {styleDetails.steps.map((step) => (
-                        <div key={step.num} className="p-4 rounded-2xl bg-white dark:bg-[#161B22] border border-slate-200 dark:border-white/[0.08] shadow-xs space-y-2">
+                        <div key={step.num} className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-xs space-y-2">
                           <span className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/[0.06] ${styleDetails.color}`}>
                             Step {step.num}
                           </span>
@@ -1129,7 +1129,7 @@ export const ProcrastinationLabModal: React.FC<ProcrastinationLabModalProps> = (
               })()}
 
               {/* Take Quiz Mini Section */}
-              <div className="p-5 rounded-2xl bg-slate-50 dark:bg-[#111827] border border-slate-200 dark:border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="p-5 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1">
                   <div className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <Award size={15} className="text-emerald-500" />

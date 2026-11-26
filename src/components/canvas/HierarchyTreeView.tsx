@@ -139,7 +139,7 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
   }, [updateItem]);
 
   return (
-    <div className="w-full h-full overflow-y-auto p-4 md:p-6 bg-slate-50 dark:bg-[#0a0a0a] select-none font-sans transition-colors">
+    <div className="w-full h-full overflow-y-auto p-4 md:p-6 bg-[var(--bg-base)] select-none font-sans transition-colors">
       <div className="max-w-5xl mx-auto space-y-4">
         
         {/* 5 Strategic Pillars Cards */}
@@ -159,7 +159,7 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
               key={pillar.id}
               className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
                 isExpanded 
-                  ? 'bg-white dark:bg-[#191a19] border-slate-300 dark:border-[#414441] shadow-md dark:shadow-lg' 
+                  ? 'bg-[var(--bg-surface)] border-[var(--border-strong)] shadow-md dark:shadow-lg' 
                   : 'bg-white/80 dark:bg-[#0D1219] border-slate-200 dark:border-white/[0.06] hover:border-slate-300 dark:hover:border-white/[0.12]'
               }`}
             >
@@ -237,7 +237,7 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
 
               {/* Pillar Expanded Items List */}
               {isExpanded && (
-                <div className="border-t border-slate-200 dark:border-[#414441] bg-slate-50/70 dark:bg-[#0A0E15] p-2.5 sm:p-3 space-y-1.5">
+                <div className="border-t border-[var(--border-default)] bg-[var(--bg-surface-elevated)] p-2.5 sm:p-3 space-y-1.5">
                   {pillarItems.length === 0 ? (
                     <div className="py-6 text-center text-xs text-slate-500">
                       No matching items in {pillar.name}. Click "Add" above to create one.
@@ -271,7 +271,7 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
                               <div className="text-slate-400 shrink-0">
                                 {item.type === 'project' ? <Folder size={15} style={{ color: 'var(--accent-ink)' }} /> :
                                  item.type === 'goal' ? <Target size={15} className="text-purple-500 dark:text-purple-400" /> :
-                                 item.type === 'idea' ? <Sparkles size={15} className="text-[#4CAF50] dark:text-[#72C68B]" /> :
+                                 item.type === 'idea' ? <Sparkles size={15} className="text-[var(--accent-ink)]" /> :
                                  <FileText size={15} style={{ color: 'var(--accent-ink)' }} />}
                               </div>
                             )}
@@ -347,7 +347,7 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
             </div>
 
             {expandedPillars.unassigned && (
-              <div className="border-t border-slate-200 dark:border-[#414441] bg-slate-50/70 dark:bg-[#0A0E15] p-2.5 sm:p-3 space-y-1.5">
+              <div className="border-t border-[var(--border-default)] bg-[var(--bg-surface-elevated)] p-2.5 sm:p-3 space-y-1.5">
                 {unassignedItems.map(item => (
                   <div
                     key={item.id}
@@ -358,7 +358,7 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
                       <div className="text-slate-400 shrink-0">
                         {item.type === 'project' ? <Folder size={15} style={{ color: 'var(--accent-ink)' }} /> :
                          item.type === 'goal' ? <Target size={15} className="text-purple-500 dark:text-purple-400" /> :
-                         item.type === 'idea' ? <Sparkles size={15} className="text-[#4CAF50] dark:text-[#72C68B]" /> :
+                         item.type === 'idea' ? <Sparkles size={15} className="text-[var(--accent-ink)]" /> :
                          <FileText size={15} style={{ color: 'var(--accent-ink)' }} />}
                       </div>
                       <span className="text-xs font-medium text-slate-800 dark:text-slate-200 group-hover:text-slate-900 dark:group-hover:text-white truncate">

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Play, 
@@ -393,7 +394,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
 
   if (!isOpen || !task) return null;
 
-  return (
+  const content = (
     <AnimatePresence>
       <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-xl">
         <motion.div
@@ -602,23 +603,23 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
               {/* Micro-Execution Checklist */}
               <div className="flex flex-col gap-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--text-secondary)] flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
                     Subtask Checklist
                   </span>
                   <div className="flex items-center gap-2">
                     {subtasks.length > 0 && subtasks.every(s => s.done) && (
-                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-medium font-mono">
+                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-500 border border-emerald-500/30 font-medium font-mono">
                         All done!
                       </span>
                     )}
-                    <span className="text-xs font-mono text-slate-400">
+                    <span className="text-xs font-mono text-[var(--text-tertiary)]">
                       {subtasks.filter(s => s.done).length}/{subtasks.length}
                     </span>
                     <button
                       type="button"
                       onClick={handleRegenerateSubtasks}
-                      className="text-[10px] px-2 py-0.5 rounded-md bg-white/[0.06] hover:bg-white/[0.12] text-slate-300 border border-white/[0.1] transition-all cursor-pointer font-mono flex items-center gap-1"
+                      className="text-[10px] px-2 py-0.5 rounded-md bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-default)] transition-all cursor-pointer font-mono flex items-center gap-1"
                       title="Regenerate task-tailored steps"
                     >
                       <RotateCcw className="w-2.5 h-2.5" />
@@ -683,13 +684,13 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
               </div>
 
               {/* Finish & Mark Complete Button */}
-              <div className="pt-4 border-t border-white/[0.08]">
+              <div className="pt-4 border-t border-[var(--border-subtle)]">
                 <button
                   type="button"
                   onClick={handleCompleteActiveTask}
-                  className="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-slate-950 font-bold text-sm flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(16,185,129,0.35)] transition-all cursor-pointer"
+                  className="w-full py-3.5 rounded-xl bg-[var(--accent-primary)] hover:opacity-95 active:scale-[0.99] text-[var(--accent-text)] font-bold text-sm flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
                 >
-                  <CheckCircle2 className="w-5 h-5 fill-current text-slate-950" />
+                  <CheckCircle2 className="w-5 h-5 fill-current text-[var(--accent-text)]" />
                   <span>Mark Task Complete</span>
                 </button>
               </div>
@@ -700,4 +701,6 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
       </div>
     </AnimatePresence>
   );
+
+  return typeof document !== 'undefined' ? createPortal(content, document.body) : null;
 };

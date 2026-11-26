@@ -48,7 +48,7 @@ export const NotionImporterModal: React.FC<NotionImporterModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="w-full max-w-2xl bg-white dark:bg-[#181F19] rounded-3xl border border-[#E1E8DF] dark:border-[#303B30] shadow-2xl overflow-hidden flex flex-col max-h-[88vh] animate-in fade-in zoom-in-95 duration-200">
+      <div className="w-full max-w-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-2xl overflow-hidden flex flex-col max-h-[88vh] animate-in fade-in zoom-in-95 duration-200">
         
         {/* Header */}
         <div className="px-6 py-4 border-b border-[#E1E8DF] dark:border-[#303B30] flex items-center justify-between bg-[#F7F9F6] dark:bg-[#131913]">
@@ -167,7 +167,7 @@ export const NotionImporterModal: React.FC<NotionImporterModalProps> = ({
                           <span className="text-xs font-bold text-[#202820] dark:text-white truncate">
                             {item.title || 'Untitled Note'}
                           </span>
-                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] text-[#667166] dark:text-slate-400">
+                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] text-[var(--text-secondary)]">
                             {item.pillar || 'general'}
                           </span>
                         </div>
@@ -184,7 +184,7 @@ export const NotionImporterModal: React.FC<NotionImporterModalProps> = ({
                           onImportItem(item);
                           onClose();
                         }}
-                        className="px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#181F19] border border-[#E1E8DF] dark:border-[#303B30] hover:border-[var(--accent-primary)] text-xs font-bold text-[var(--accent-ink)] transition-all cursor-pointer flex items-center gap-1 group-hover:bg-[#2E7D5B] group-hover:text-white"
+                        className="px-2.5 py-1.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] hover:border-[var(--border-focus)] text-xs font-bold text-[var(--accent-ink)] transition-all cursor-pointer flex items-center gap-1 group-hover:bg-[var(--accent-primary)] group-hover:text-[var(--accent-text)]"
                       >
                         <Plus size={12} />
                         <span>Add</span>
@@ -243,7 +243,7 @@ export const NotionImporterModal: React.FC<NotionImporterModalProps> = ({
                         {tmpl.badge}
                       </span>
                     </div>
-                    <h4 className="text-xs font-bold text-[#202820] dark:text-white group-hover:text-[#2E7D5B] transition-colors">
+                    <h4 className="text-xs font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-ink)] transition-colors">
                       {tmpl.title}
                     </h4>
                     <p className="text-[11px] text-[#667166] dark:text-slate-400 mt-1 leading-relaxed">

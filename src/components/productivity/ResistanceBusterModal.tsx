@@ -1,4 +1,5 @@
 import React, { useState, lazy, Suspense } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Flame, 
@@ -97,7 +98,7 @@ export const ResistanceBusterModal: React.FC<ResistanceBusterModalProps> = ({
     onClose();
   };
 
-  return (
+  const content = (
     <>
       <AnimatePresence>
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md">
@@ -269,4 +270,6 @@ export const ResistanceBusterModal: React.FC<ResistanceBusterModalProps> = ({
       )}
     </>
   );
+
+  return typeof document !== 'undefined' ? createPortal(content, document.body) : null;
 };

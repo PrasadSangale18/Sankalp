@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { 
   X, 
   CheckSquare, 
@@ -230,7 +231,7 @@ export const SectionDirectoryModal: React.FC<SectionDirectoryModalProps> = ({
     return matchesSearch && matchesCat;
   });
 
-  return (
+  const content = (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/75 backdrop-blur-md animate-in fade-in duration-200">
       <div 
         className="w-full max-w-5xl max-h-[92vh] flex flex-col rounded-3xl bg-[var(--bg-base)] border border-[var(--border-default)] shadow-2xl overflow-hidden font-sans text-[var(--text-primary)]"
@@ -390,4 +391,6 @@ export const SectionDirectoryModal: React.FC<SectionDirectoryModalProps> = ({
       </div>
     </div>
   );
+
+  return typeof document !== 'undefined' ? createPortal(content, document.body) : null;
 };

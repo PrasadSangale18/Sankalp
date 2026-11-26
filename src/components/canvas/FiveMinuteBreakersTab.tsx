@@ -444,7 +444,7 @@ export const FiveMinuteBreakersTab: React.FC<FiveMinuteBreakersTabProps> = ({
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="p-3.5 rounded-2xl bg-white dark:bg-[#181F19] border border-emerald-500/20 shadow-2xs space-y-1">
+              <div className="p-3.5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-2xs space-y-1">
                 <div className="flex items-center gap-2 text-xs font-bold text-emerald-700 dark:text-emerald-300 font-mono">
                   <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
                   <span>1. Control the Cue</span>
@@ -454,7 +454,7 @@ export const FiveMinuteBreakersTab: React.FC<FiveMinuteBreakersTabProps> = ({
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-white dark:bg-[#181F19] border border-emerald-500/20 shadow-2xs space-y-1">
+              <div className="p-3.5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-2xs space-y-1">
                 <div className="flex items-center gap-2 text-xs font-bold text-teal-700 dark:text-teal-300 font-mono">
                   <span className="w-2 h-2 rounded-full bg-teal-500 shrink-0" />
                   <span>2. Reduce Friction</span>
@@ -464,7 +464,7 @@ export const FiveMinuteBreakersTab: React.FC<FiveMinuteBreakersTabProps> = ({
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-white dark:bg-[#181F19] border border-emerald-500/20 shadow-2xs space-y-1">
+              <div className="p-3.5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-2xs space-y-1">
                 <div className="flex items-center gap-2 text-xs font-bold text-amber-700 dark:text-amber-300 font-mono">
                   <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
                   <span>3. Lower Threat Level</span>

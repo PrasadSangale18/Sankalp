@@ -41,25 +41,25 @@ const ROUTINE_CONFIG: Record<RoutinePhase, { label: string; icon: React.Componen
   afternoon: {
     label: 'Midday Focus',
     icon: Sun,
-    color: 'text-emerald-500',
-    bg: 'bg-emerald-500/10',
-    border: 'border-emerald-500/25',
+    color: 'text-sky-600 dark:text-sky-400',
+    bg: 'bg-sky-500/10',
+    border: 'border-sky-500/25',
     sub: 'Workday posture resets, hydration & relational check-ins'
   },
   evening: {
     label: 'Evening Wind-Down',
     icon: Moon,
-    color: 'text-indigo-400',
-    bg: 'bg-indigo-500/10',
-    border: 'border-indigo-500/25',
+    color: 'text-purple-600 dark:text-purple-400',
+    bg: 'bg-purple-500/10',
+    border: 'border-purple-500/25',
     sub: 'Financial audits, shutdown rituals & parasympathetic calm'
   },
   anytime: {
     label: 'Anytime Rituals',
     icon: Zap,
-    color: 'text-teal-500',
-    bg: 'bg-teal-500/10',
-    border: 'border-teal-500/25',
+    color: 'text-[var(--accent-ink)]',
+    bg: 'bg-[var(--accent-soft)]',
+    border: 'border-[var(--accent-border)]',
     sub: 'Micro-habits stacked onto recurring context switches'
   }
 };

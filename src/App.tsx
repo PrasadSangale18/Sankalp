@@ -394,7 +394,7 @@ export default function App() {
         {theme === 'green-dark' && (
           <>
             <div className="absolute -top-[15%] left-[10%] w-[55rem] h-[35rem] bg-emerald-900/15 rounded-full blur-[140px] pointer-events-none" />
-            <div className="absolute top-[20%] right-[-5%] w-[45rem] h-[45rem] bg-[#2E7D5B]/10 rounded-full blur-[150px] pointer-events-none" />
+            <div className="absolute top-[20%] right-[-5%] w-[45rem] h-[45rem] bg-[var(--accent-soft)] rounded-full blur-[150px] pointer-events-none" />
             <div className="absolute -bottom-[10%] left-[25%] w-[50rem] h-[30rem] bg-teal-950/20 rounded-full blur-[140px] pointer-events-none" />
           </>
         )}
@@ -461,7 +461,7 @@ export default function App() {
       <main 
         id="main-content"
         tabIndex={-1}
-        className={`flex-1 flex flex-col h-screen relative z-1 overflow-hidden transition-all duration-300 ease-in-out focus:outline-none ${
+        className={`flex-1 flex flex-col h-screen relative overflow-hidden transition-all duration-300 ease-in-out focus:outline-none ${
           isPinned ? 'lg:pl-[214px]' : 'lg:pl-0'
         }`}
       >

@@ -137,7 +137,7 @@ export const WikiLinkPeekPopover: React.FC<WikiLinkPeekPopoverProps> = ({
             width: 280,
             zIndex: 9999
           }}
-          className="rounded-2xl bg-white dark:bg-[#161B22] border border-slate-200 dark:border-white/10 shadow-[0_16px_40px_rgba(0,0,0,0.18)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.6)] p-3.5 space-y-2.5 animate-in fade-in zoom-in-95 duration-150 text-left pointer-events-auto"
+          className="rounded-2xl bg-[var(--popover)] border border-[var(--border-default)] shadow-[0_16px_40px_rgba(0,0,0,0.18)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.6)] p-3.5 space-y-2.5 animate-in fade-in zoom-in-95 duration-150 text-left pointer-events-auto"
         >
           {isResolved ? (
             <>

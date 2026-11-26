@@ -70,7 +70,7 @@ export const ToastContainer: React.FC = () => {
     info: {
       border: 'rgba(57, 132, 90, 0.4)',
       bg: 'var(--bg-surface, #ffffff)',
-      accent: '#39845A',
+      accent: 'var(--accent-ink)',
       shadow: '0 8px 30px rgba(57, 132, 90, 0.15)'
     }
   };

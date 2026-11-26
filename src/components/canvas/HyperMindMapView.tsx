@@ -32,7 +32,8 @@ import {
   Flame,
   Workflow,
   CheckSquare,
-  Briefcase
+  Briefcase,
+  FlaskConical
 } from 'lucide-react';
 import { useStore } from '../../store';
 import { PILLARS, type PillarId } from '../../theme/tokens';
@@ -2969,10 +2970,16 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
   const [showExportDropdown, setShowExportDropdown] = useState(false);
   const exportDropdownRef = useRef<HTMLDivElement>(null);
 
+  const [showLabsDropdown, setShowLabsDropdown] = useState(false);
+  const labsDropdownRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (exportDropdownRef.current && !exportDropdownRef.current.contains(e.target as Node)) {
         setShowExportDropdown(false);
+      }
+      if (labsDropdownRef.current && !labsDropdownRef.current.contains(e.target as Node)) {
+        setShowLabsDropdown(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -3225,38 +3232,86 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
             <span className="hidden md:inline">AI Generate</span>
           </button>
 
-          {/* Anti-Procrastination Button */}
-          <button
-            type="button"
-            onClick={() => setShowProcrastinationLab(true)}
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold text-[var(--accent-ink)] hover:bg-[var(--bg-surface-elevated)] transition-all cursor-pointer shrink-0"
-            title="Anti-Procrastination Science Lab"
-          >
-            <Flame size={12} className="text-[var(--accent-ink)]" />
-            <span className="hidden 2xl:inline">Procrastination</span>
-          </button>
+          {/* AI Cognitive Labs Dropdown (Anti-Procrastination, Reasoning, Systems Thinking) */}
+          <div className="relative shrink-0" ref={labsDropdownRef}>
+            <button
+              type="button"
+              onClick={() => setShowLabsDropdown(prev => !prev)}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold text-[var(--accent-ink)] hover:bg-[var(--bg-surface-elevated)] transition-all cursor-pointer"
+              title="Cognitive & AI Labs: Anti-Procrastination, Reasoning, Systems Thinking"
+            >
+              <FlaskConical size={13} className="text-[var(--accent-ink)]" />
+              <span className="hidden sm:inline">AI Labs</span>
+              <ChevronDown size={11} className={`transition-transform ${showLabsDropdown ? 'rotate-180' : ''}`} />
+            </button>
 
-          {/* Reasoning Lab Button */}
-          <button
-            type="button"
-            onClick={() => setShowReasoningLab(true)}
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold text-purple-600 dark:text-purple-400 hover:bg-purple-500/10 transition-all cursor-pointer shrink-0"
-            title="AI Reasoning Lab (Forward/Backward Chaining)"
-          >
-            <Brain size={12} className="text-purple-500" />
-            <span className="hidden 2xl:inline">Reasoning</span>
-          </button>
+            {showLabsDropdown && (
+              <div 
+                onClick={(e) => e.stopPropagation()}
+                className="absolute top-full mt-1.5 left-0 w-64 rounded-2xl bg-[var(--popover)] border border-[var(--border-default)] shadow-2xl p-1.5 z-50 animate-in fade-in zoom-in-95 duration-150"
+              >
+                <div className="px-2 py-1.5 border-b border-[var(--border-default)] mb-1 flex items-center justify-between">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                    Cognitive Science Labs
+                  </span>
+                  <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[var(--bg-surface-elevated)] text-[var(--accent-ink)] font-bold">
+                    3 Labs
+                  </span>
+                </div>
 
-          {/* Systems Thinking Lab Button */}
-          <button
-            type="button"
-            onClick={() => setShowSystemsThinkingLab(true)}
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold text-cyan-600 dark:text-cyan-400 hover:bg-cyan-500/10 transition-all cursor-pointer shrink-0"
-            title="Systems Thinking: See the Whole. Solve the Real."
-          >
-            <Workflow size={12} className="text-cyan-500" />
-            <span className="hidden 2xl:inline">Systems</span>
-          </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowLabsDropdown(false);
+                    setShowProcrastinationLab(true);
+                  }}
+                  className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-left text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] transition-colors cursor-pointer group"
+                >
+                  <div className="w-6 h-6 rounded-lg bg-rose-500/10 text-rose-500 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                    <Flame size={13} />
+                  </div>
+                  <div>
+                    <div className="text-[12px] font-bold text-[var(--text-primary)]">Anti-Procrastination</div>
+                    <div className="text-[10px] text-[var(--text-secondary)]">Diagnose friction & 2-min micro-starters</div>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowLabsDropdown(false);
+                    setShowReasoningLab(true);
+                  }}
+                  className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-left text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] transition-colors cursor-pointer group"
+                >
+                  <div className="w-6 h-6 rounded-lg bg-purple-500/10 text-purple-500 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                    <Brain size={13} />
+                  </div>
+                  <div>
+                    <div className="text-[12px] font-bold text-[var(--text-primary)]">AI Reasoning Lab</div>
+                    <div className="text-[10px] text-[var(--text-secondary)]">Forward & backward chaining deduction</div>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowLabsDropdown(false);
+                    setShowSystemsThinkingLab(true);
+                  }}
+                  className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-left text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] transition-colors cursor-pointer group"
+                >
+                  <div className="w-6 h-6 rounded-lg bg-cyan-500/10 text-cyan-500 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                    <Workflow size={13} />
+                  </div>
+                  <div>
+                    <div className="text-[12px] font-bold text-[var(--text-primary)]">Systems Thinking</div>
+                    <div className="text-[10px] text-[var(--text-secondary)]">Causal loops & iceberg architecture</div>
+                  </div>
+                </button>
+              </div>
+            )}
+          </div>
 
           {/* Import Markdown / Document */}
           <button

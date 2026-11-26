@@ -307,7 +307,7 @@ export const RiceScorerUtil: React.FC = () => {
           onSubmit={handleAddItem}
           className="lg:col-span-2 p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-sm space-y-4"
         >
-          <div className="flex items-center justify-between border-b border-slate-100 dark:border-white/[0.06] pb-3">
+          <div className="flex items-center justify-between border-b border-[var(--border-default)] pb-3">
             <span className="text-xs font-bold text-[var(--text-primary)] uppercase tracking-wider font-mono flex items-center gap-1.5">
               <Plus size={14} className="text-[var(--accent-ink)]" />
               Score a New Task / Feature
@@ -435,7 +435,7 @@ export const RiceScorerUtil: React.FC = () => {
             <button
               type="submit"
               disabled={!title.trim()}
-              className="px-4 py-2 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] disabled:opacity-40 text-white font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+              className="sankalp-btn-primary px-4 py-2 rounded-xl disabled:opacity-40 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
             >
               <Plus size={14} />
               <span>Add to Leaderboard</span>
@@ -460,16 +460,16 @@ export const RiceScorerUtil: React.FC = () => {
               <div className="text-slate-400 text-[10px]">Axiom: &ldquo;If everything is a priority, nothing is.&rdquo;</div>
             </div>
 
-            <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-white/[0.04]">
-              <div className="text-[11px] text-slate-300 flex items-center justify-between">
+            <div className="space-y-2 pt-2 border-t border-[var(--border-default)]">
+              <div className="text-[11px] text-[var(--text-secondary)] flex items-center justify-between">
                 <span className="font-semibold text-slate-400">Total Items Scored:</span>
-                <span className="font-mono font-bold text-white">{items.length}</span>
+                <span className="font-mono font-bold text-[var(--text-primary)]">{items.length}</span>
               </div>
-              <div className="text-[11px] text-slate-300 flex items-center justify-between">
+              <div className="text-[11px] text-[var(--text-secondary)] flex items-center justify-between">
                 <span className="font-semibold text-slate-400">Top RICE Score:</span>
                 <span className="font-mono font-bold text-emerald-400">{maxScore}</span>
               </div>
-              <div className="text-[11px] text-slate-300 flex items-center justify-between">
+              <div className="text-[11px] text-[var(--text-secondary)] flex items-center justify-between">
                 <span className="font-semibold text-slate-400">Categories:</span>
                 <span className="font-mono font-bold text-[var(--accent-ink)]">{categories.length - 1}</span>
               </div>
@@ -495,7 +495,7 @@ export const RiceScorerUtil: React.FC = () => {
               onClick={() => setFilterCategory(cat)}
               className={`px-3 py-1 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                 filterCategory === cat
-                  ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs'
+                  ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] shadow-xs'
                   : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-default)]'
               }`}
             >
@@ -533,9 +533,9 @@ export const RiceScorerUtil: React.FC = () => {
                   <div className="flex items-center gap-3">
                     <span className={`w-7 h-7 rounded-lg text-xs font-mono font-bold flex items-center justify-center shrink-0 border ${
                       isTopRank 
-                        ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30'
+                        ? 'status-badge-success'
                         : index === 1
-                        ? 'bg-[#2E7D5B]/20 text-[var(--accent-ink)] border-[var(--accent-primary)]/30 dark:border-[#39845A]/30'
+                        ? 'ui-badge-accent'
                         : 'bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] border-[var(--border-default)]'
                     }`}>
                       #{index + 1}
@@ -544,7 +544,7 @@ export const RiceScorerUtil: React.FC = () => {
                       <h4 className="text-sm font-bold text-[var(--text-primary)] flex items-center gap-2">
                         <span>{item.title}</span>
                         {isTopRank && (
-                          <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                          <span className="status-badge-success px-2 py-0.5 rounded text-[10px] font-mono font-bold">
                             Highest ROI
                           </span>
                         )}
@@ -569,10 +569,10 @@ export const RiceScorerUtil: React.FC = () => {
                       onClick={() => handleBridgeToMatrix(item, isTopRank ? 'do' : 'decide')}
                       className={`px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer border ${
                         bridgedIds[item.id]
-                          ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400 font-bold'
+                          ? 'status-badge-success font-bold'
                           : isTopRank
-                          ? 'bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white border-transparent shadow-2xs hover:scale-105 active:scale-95'
-                          : 'bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border-emerald-500/20 hover:scale-105 active:scale-95'
+                          ? 'sankalp-btn-primary border-transparent shadow-2xs hover:scale-105 active:scale-95'
+                          : 'sankalp-btn-soft hover:scale-105 active:scale-95'
                       }`}
                       title={isTopRank ? "Add top ROI item to Q1 Urgent Do" : "Add to Q2 Strategic Schedule"}
                     >
@@ -617,7 +617,7 @@ export const RiceScorerUtil: React.FC = () => {
                 </div>
 
                 {/* Score Formula Breakdown Pills & Progress Bar */}
-                <div className="pt-2 border-t border-slate-100 dark:border-white/[0.04] space-y-2">
+                <div className="pt-2 border-t border-[var(--border-default)] space-y-2">
                   <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
                     <span className="px-2 py-0.5 rounded bg-[var(--bg-base)] text-[var(--text-secondary)] border border-[var(--border-default)]">
                       Reach: <strong className="text-[var(--accent-ink)]">{item.reach}</strong>
@@ -640,7 +640,7 @@ export const RiceScorerUtil: React.FC = () => {
                   <div className="w-full bg-[var(--bg-surface-elevated)] h-1.5 rounded-full overflow-hidden">
                     <div
                       className={`h-full rounded-full transition-all duration-300 ${
-                        isTopRank ? 'bg-emerald-500' : 'bg-[#2E7D5B] dark:bg-[#39845A]'
+                        isTopRank ? 'bg-[var(--status-success)]' : 'bg-[var(--accent-primary)]'
                       }`}
                       style={{ width: `${percentOfMax}%` }}
                     />

@@ -1548,12 +1548,12 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                         }}
                         className={`w-full text-left p-2.5 rounded-xl border transition-all cursor-pointer group ${
                           isActive
-                            ? 'bg-slate-100 dark:bg-white/[0.08] border-[var(--accent-primary)] shadow-sm ring-1 ring-[#2E7D5B]/40'
+                            ? 'bg-[var(--accent-soft)] border-[var(--border-focus)] shadow-sm ring-1 ring-[var(--border-focus)]/40'
                             : 'bg-slate-50 dark:bg-white/[0.02] border-slate-200 dark:border-white/[0.06] hover:border-slate-300 dark:hover:border-white/[0.14] hover:bg-slate-100 dark:hover:bg-white/[0.04]'
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-slate-800 dark:text-white group-hover:text-[#2E7D5B] dark:group-hover:text-[#72C68B] transition-colors truncate">
+                          <span className="text-xs font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-ink)] transition-colors truncate">
                             {c.title}
                           </span>
                           <span className="text-[10px] text-slate-400 font-mono">
@@ -1571,7 +1571,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                 </div>
 
                 {/* Bottom Drawer Actions */}
-                <div className="p-3 border-t border-slate-200 dark:border-[#303B30] bg-slate-50 dark:bg-[#181F19] flex items-center justify-between">
+                <div className="p-3 border-t border-[var(--border-default)] bg-[var(--bg-surface-elevated)] flex items-center justify-between">
                   <button
                     type="button"
                     onClick={() => setShowNewBoardModal(true)}
@@ -1646,7 +1646,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                   })}
                 </div>
 
-                <div className="p-3 border-t border-slate-200 dark:border-[#303B30] bg-slate-50 dark:bg-[#181F19]">
+                <div className="p-3 border-t border-[var(--border-default)] bg-[var(--bg-surface-elevated)]">
                   <div className="text-[10.5px] text-slate-500 dark:text-slate-400 leading-snug">
                     Filter nodes or tree sections by tapping any core pillar above.
                   </div>
@@ -2020,8 +2020,8 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
 
           {/* Bottom Floating Status Bar */}
           <div className="absolute bottom-3 left-4 right-4 z-20 flex items-center justify-between pointer-events-none">
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/95 dark:bg-[#181F19]/90 border border-slate-200 dark:border-[#303B30] backdrop-blur-md text-xs text-slate-600 dark:text-slate-400 pointer-events-auto shadow-xl">
-              <span className="w-2 h-2 rounded-full bg-[#4CAF50] animate-pulse" />
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[var(--popover)] border border-[var(--border-default)] backdrop-blur-md text-xs text-[var(--text-secondary)] pointer-events-auto shadow-xl">
+              <span className="w-2 h-2 rounded-full bg-[var(--accent-ink)] animate-pulse" />
               <span className="font-semibold text-slate-800 dark:text-white">{activeCanvas.title}</span>
               <span>•</span>
               <span>{canvasSummary.total} cards</span>
@@ -2029,7 +2029,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
               <span>{canvasSummary.edges} connections</span>
             </div>
 
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/95 dark:bg-[#181F19]/90 border border-slate-200 dark:border-[#303B30] backdrop-blur-md text-xs pointer-events-auto shadow-xl">
+            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--popover)] border border-[var(--border-default)] backdrop-blur-md text-xs pointer-events-auto shadow-xl">
               <button 
                 type="button" 
                 onClick={() => setZoom(prev => Math.max(prev - 0.1, 0.4))}
@@ -2113,7 +2113,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                 className="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg bg-white dark:bg-white/[0.05] hover:bg-slate-100 dark:hover:bg-white/[0.1] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-700 dark:text-slate-200 cursor-pointer transition-colors"
                 title="Auto-Tidy Layout"
               >
-                <Sliders size={12} className="text-[#72C68B]" />
+                <Sliders size={12} className="text-[var(--accent-ink)]" />
                 <span>Auto-Tidy</span>
               </button>
               <button
@@ -2128,7 +2128,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
               <button
                 type="button"
                 onClick={handleExportAsNote}
-                className="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg bg-[#2E7D5B]/15 hover:bg-[#2E7D5B]/25 border border-[#2E7D5B]/30 text-xs text-[var(--accent-ink)] font-semibold cursor-pointer transition-colors"
+                className="sankalp-btn-soft flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors"
                 title="Save as Note"
               >
                 <BookOpen size={12} />
@@ -2163,7 +2163,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                   <button
                     type="button"
                     onClick={() => setShowLibraryModal(true)}
-                    className="text-[11px] text-[#2E7D5B] dark:text-[#38BDF8] hover:underline font-semibold flex items-center gap-1 cursor-pointer"
+                    className="text-[11px] text-[var(--accent-ink)] hover:underline font-semibold flex items-center gap-1 cursor-pointer"
                   >
                     <Plus size={11} /> Add
                   </button>
@@ -2181,7 +2181,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                       title="Click to view or edit item details"
                     >
                       <div className="min-w-0 pr-2">
-                        <span className="text-slate-900 dark:text-white font-medium truncate block group-hover:text-[#2E7D5B] dark:group-hover:text-[#38BDF8] transition-colors">{n.title}</span>
+                        <span className="text-slate-900 dark:text-white font-medium truncate block group-hover:text-[var(--accent-ink)] transition-colors">{n.title}</span>
                         <span className="text-[10px] text-slate-500 dark:text-slate-400 block truncate">{n.subtitle}</span>
                       </div>
                       <span className="text-[9.5px] uppercase font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/[0.06] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/[0.06] shrink-0">
@@ -2263,7 +2263,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
                     <div className="min-w-0 pr-2">
                       <div className="flex items-center gap-2">
                         <span className={`text-[10px] font-bold uppercase px-1.5 py-0.5 rounded ${
-                          item.type === 'task' ? 'bg-[#2E7D5B]/20 text-[#72C68B]' : 'bg-[#39845A]/20 text-[#72C68B]'
+                          item.type === 'task' ? 'ui-badge-accent' : 'status-badge-success'
                         }`}>
                           {item.type}
                         </span>

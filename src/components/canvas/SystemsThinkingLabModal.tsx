@@ -718,7 +718,7 @@ ${concepts.map(c => `## ${c.id}. ${c.name}
             </div>
 
             {/* Interactive Six Thinking Hats Studio */}
-            <div className="p-5 rounded-2xl bg-[#141A22] border border-white/[0.08] space-y-4">
+            <div className="p-5 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-white/[0.06]">
                 <div>
                   <span className="text-[10px] font-mono font-bold text-amber-400 uppercase">Interactive Studio • Model #3</span>
@@ -788,7 +788,7 @@ ${concepts.map(c => `## ${c.id}. ${c.name}
             </div>
 
             {/* 10 Root Cause Analysis Methods Tree */}
-            <div className="p-5 rounded-2xl bg-[#141A22] border border-white/[0.08] space-y-4">
+            <div className="p-5 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
                 <div>
                   <span className="text-[10px] font-mono font-bold text-rose-400 uppercase">Sakichi Toyoda • Model #5</span>
@@ -824,7 +824,7 @@ ${concepts.map(c => `## ${c.id}. ${c.name}
             {/* First Principles & Occam's Razor Comparison */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* First Principles Card / Interactive Workbench */}
-              <div className="p-5 rounded-2xl bg-[#141A22] border border-cyan-500/20 space-y-3 md:col-span-2">
+              <div className="p-5 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--status-info)]/25 space-y-3 md:col-span-2">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span className="text-[10px] font-mono font-bold text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded border border-cyan-500/30 uppercase">
@@ -1049,7 +1049,7 @@ ${concepts.map(c => `## ${c.id}. ${c.name}
               </div>
 
               {/* Occam's Razor */}
-              <div className="p-5 rounded-2xl bg-[#141A22] border border-emerald-500/20 space-y-3 md:col-span-2">
+              <div className="p-5 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--status-success)]/25 space-y-3 md:col-span-2">
                 <div className="flex items-center gap-2">
                   <span className="text-[10px] font-mono font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/30 uppercase">
                     Model #6 • Parsimony Principle

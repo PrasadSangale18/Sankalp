@@ -243,7 +243,7 @@ export const NotionDatabaseTableView: React.FC<NotionDatabaseTableViewProps> = (
                   e.stopPropagation();
                   onAddChild(node.id);
                 }}
-                className="p-1 rounded text-[#2E7D5B] hover:text-[#205C43] dark:hover:text-[#72C68B] hover:bg-[#EAF2E8] dark:hover:bg-[#202A21] cursor-pointer"
+                className="p-1 rounded text-[var(--accent-ink)] hover:opacity-80 hover:bg-[var(--accent-soft)] cursor-pointer"
                 title="Add Child Sub-item"
               >
                 <Plus size={12} />
@@ -277,7 +277,7 @@ export const NotionDatabaseTableView: React.FC<NotionDatabaseTableViewProps> = (
       {/* Table Header Bar */}
       <div className="p-3 sm:p-4 border-b border-[#E1E8DF] dark:border-[#303B30] flex items-center justify-between gap-3 bg-[#F7F9F6] dark:bg-[#131913] shrink-0">
         <div className="flex items-center gap-2">
-          <div className="w-6 h-6 rounded-lg bg-[#2E7D5B]/10 dark:bg-[#72C68B]/10 border border-[var(--accent-primary)]/20 flex items-center justify-center text-[var(--accent-ink)]">
+          <div className="ui-icon-accent w-6 h-6 rounded-lg flex items-center justify-center">
             <Brain size={13} className="text-emerald-500" />
           </div>
           <div>
@@ -332,7 +332,7 @@ export const NotionDatabaseTableView: React.FC<NotionDatabaseTableViewProps> = (
         <button
           type="button"
           onClick={() => onAddChild(rootNode.id)}
-          className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--accent-bg)] border border-[#A3B89B]/40 dark:border-[#39845A]/40 text-[var(--accent-ink)] text-xs font-bold hover:bg-[#DCE5D8] transition-colors cursor-pointer"
+          className="sankalp-btn-soft flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer"
         >
           <Plus size={12} />
           <span>New Page</span>

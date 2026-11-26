@@ -320,24 +320,24 @@ export const DeadlineBufferPlannerUtil: React.FC = () => {
   };
 
   return (
-    <div className={`w-full max-w-5xl mx-auto space-y-6 text-slate-100 ${
-      isFullscreen ? 'fixed inset-0 z-50 p-6 bg-[#0a0a0a] overflow-y-auto max-w-none' : ''
+    <div className={`w-full max-w-5xl mx-auto space-y-6 text-[var(--text-primary)] ${
+      isFullscreen ? 'fixed inset-0 z-50 p-6 bg-[var(--bg-base)] overflow-y-auto max-w-none' : ''
     }`}>
       {/* 1. HEADER SECTION */}
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-[#2E7D5B]/10 border border-[var(--accent-primary)]/20 dark:border-[#39845A]/20 text-[var(--accent-ink)]">
+            <div className="ui-icon-accent p-2 rounded-xl">
               <Calendar className="w-6 h-6" />
             </div>
             <div>
               <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
                 <span>Deadline & Buffer Planner</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#2E7D5B]/10 text-[var(--accent-ink)] border border-[var(--accent-primary)]/20 dark:border-[#39845A]/20">
+                <span className="ui-badge-accent text-[10px] font-mono px-2 py-0.5 rounded">
                   WORK-BACKWARD ENGINE
                 </span>
               </h1>
-              <p className="text-xs sm:text-sm text-slate-400 max-w-2xl mt-0.5 font-medium">
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-2xl mt-0.5 font-medium">
                 Abdul Majid Framework 4: Instead of sorting by due date, work backward from deadlines, inject a mandatory 20–30% safety buffer to defeat Parkinson’s Law, and lock in your Daily Top 3 Priorities.
               </p>
             </div>
@@ -349,7 +349,7 @@ export const DeadlineBufferPlannerUtil: React.FC = () => {
           <button
             type="button"
             onClick={handleCopyPlan}
-            className="px-3 py-1.5 rounded-lg bg-[#191a19] hover:bg-[#2a2b2a] border border-[#414441] text-xs font-semibold text-slate-300 flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center gap-1.5 transition-colors cursor-pointer"
             title="Copy Daily Top 3 and Schedule to clipboard"
           >
             {copiedNotification ? <Check size={13} className="text-emerald-400" /> : <Copy size={13} />}
@@ -359,7 +359,7 @@ export const DeadlineBufferPlannerUtil: React.FC = () => {
           <button
             type="button"
             onClick={handleExportCSV}
-            className="px-3 py-1.5 rounded-lg bg-[#191a19] hover:bg-[#2a2b2a] border border-[#414441] text-xs font-semibold text-slate-300 flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center gap-1.5 transition-colors cursor-pointer"
             title="Export schedule to CSV"
           >
             <Download size={13} />
@@ -369,7 +369,7 @@ export const DeadlineBufferPlannerUtil: React.FC = () => {
           <button
             type="button"
             onClick={resetDefaults}
-            className="p-1.5 rounded-lg bg-[#191a19] hover:bg-[#2a2b2a] border border-[#414441] text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             title="Reset to default tasks"
           >
             <RotateCcw size={14} />
@@ -378,7 +378,7 @@ export const DeadlineBufferPlannerUtil: React.FC = () => {
           <button
             type="button"
             onClick={() => setIsFullscreen(!isFullscreen)}
-            className="p-1.5 rounded-lg bg-[#191a19] hover:bg-[#2a2b2a] border border-[#414441] text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
           >
             {isFullscreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
@@ -388,8 +388,8 @@ export const DeadlineBufferPlannerUtil: React.FC = () => {
 
       {/* 2. TELEMETRY STRIP & DAILY TOP 3 CAPACITY BANNER */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
-        <div className="p-3 rounded-2xl bg-[#141A22] border border-[#414441] flex flex-col justify-between">
-          <span className="text-[10px] text-slate-400 uppercase">Daily Top 3 Locked</span>
+        <div className="p-3 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] flex flex-col justify-between">
+          <span className="text-[10px] text-[var(--text-muted)] uppercase">Daily Top 3 Locked</span>
           <div className="flex items-center gap-1.5 mt-1">
             <span className={`text-base font-bold ${topThreeCount <= 3 ? 'text-[var(--accent-ink)]' : 'text-rose-400'}`}>
               {topThreeCount} / 3
@@ -400,22 +400,22 @@ export const DeadlineBufferPlannerUtil: React.FC = () => {
           </div>
         </div>
 
-        <div className="p-3 rounded-2xl bg-[#141A22] border border-[#414441] flex flex-col justify-between">
-          <span className="text-[10px] text-slate-400 uppercase">Must Start Today</span>
+        <div className="p-3 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] flex flex-col justify-between">
+          <span className="text-[10px] text-[var(--text-muted)] uppercase">Must Start Today</span>
           <span className={`text-base font-bold mt-1 ${telemetry.startNowCount > 0 ? 'text-sky-400' : 'text-slate-300'}`}>
             {telemetry.startNowCount} Tasks
           </span>
         </div>
 
-        <div className="p-3 rounded-2xl bg-[#141A22] border border-[#414441] flex flex-col justify-between">
-          <span className="text-[10px] text-slate-400 uppercase">Buffer Eroding</span>
+        <div className="p-3 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] flex flex-col justify-between">
+          <span className="text-[10px] text-[var(--text-muted)] uppercase">Buffer Eroding</span>
           <span className={`text-base font-bold mt-1 ${telemetry.bufferErodingCount > 0 ? 'text-rose-400' : 'text-emerald-400'}`}>
             {telemetry.bufferErodingCount} At Risk
           </span>
         </div>
 
-        <div className="p-3 rounded-2xl bg-[#141A22] border border-[#414441] flex flex-col justify-between">
-          <span className="text-[10px] text-slate-400 uppercase">Total Buffered Work</span>
+        <div className="p-3 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] flex flex-col justify-between">
+          <span className="text-[10px] text-[var(--text-muted)] uppercase">Total Buffered Work</span>
           <span className="text-base font-bold mt-1 text-emerald-400">
             {telemetry.totalBufferedHours} hrs
           </span>
@@ -423,11 +423,11 @@ export const DeadlineBufferPlannerUtil: React.FC = () => {
       </div>
 
       {/* 3. TASK INTAKE CARD WITH BACKWARD BUFFER CALCULATOR */}
-      <form onSubmit={handleAddTask} className="p-4 sm:p-5 rounded-2xl bg-[#141A22] border border-[#414441] space-y-4 shadow-sm">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-white/[0.06]">
+      <form onSubmit={handleAddTask} className="p-4 sm:p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] space-y-4 shadow-sm">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[var(--border-default)]">
           <div className="flex items-center gap-2">
             <Sparkles size={16} className="text-[var(--accent-ink)]" />
-            <span className="text-xs font-bold text-white uppercase tracking-wider font-mono">
+            <span className="text-xs font-bold text-[var(--text-primary)] uppercase tracking-wider font-mono">
               Schedule Task Backward with Buffer Time
             </span>
           </div>
@@ -439,7 +439,7 @@ export const DeadlineBufferPlannerUtil: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
           <div className="sm:col-span-2 space-y-1">
-            <label className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider font-mono">
+            <label className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider font-mono">
               Deliverable Title
             </label>
             <input
@@ -447,18 +447,18 @@ export const DeadlineBufferPlannerUtil: React.FC = () => {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Q4 Executive Proposal, System Security Audit..."
-              className="w-full bg-[#0a0a0a] border border-[#414441] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-[var(--accent-primary)] dark:focus:border-[#39845A] transition-colors font-sans"
+              className="w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--border-focus)] transition-colors font-sans"
             />
           </div>
 
           <div className="space-y-1">
-            <label className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider font-mono">
+            <label className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider font-mono">
               Category
             </label>
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full bg-[#0a0a0a] border border-[#414441] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-[var(--accent-primary)] dark:focus:border-[#39845A] transition-colors font-sans cursor-pointer"
+              className="w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-focus)] transition-colors font-sans cursor-pointer"
             >
               <option value="Work">🏢 Work</option>
               <option value="Client">🤝 Client</option>
@@ -469,14 +469,14 @@ export const DeadlineBufferPlannerUtil: React.FC = () => {
           </div>
 
           <div className="space-y-1">
-            <label className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider font-mono">
+            <label className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider font-mono">
               Target Deadline
             </label>
             <input
               type="date"
               value={deadline}
               onChange={(e) => setDeadline(e.target.value)}
-              className="w-full bg-[#0a0a0a] border border-[#414441] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-[var(--accent-primary)] dark:focus:border-[#39845A] transition-colors font-mono cursor-pointer"
+              className="w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-focus)] transition-colors font-mono cursor-pointer"
             />
           </div>
         </div>
@@ -484,7 +484,7 @@ export const DeadlineBufferPlannerUtil: React.FC = () => {
         {/* Duration, Buffer & Dependency Row */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="space-y-1">
-            <div className="flex justify-between items-center text-[11px] font-semibold text-slate-400 uppercase tracking-wider font-mono">
+            <div className="flex justify-between items-center text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider font-mono">
               <span>Estimated Duration</span>
               <span className="text-[var(--accent-ink)] font-bold">{durationHours} Hours</span>
             </div>
@@ -495,12 +495,12 @@ export const DeadlineBufferPlannerUtil: React.FC = () => {
               step="0.5"
               value={durationHours}
               onChange={(e) => setDurationHours(parseFloat(e.target.value))}
-              className="w-full accent-[#2E7D5B] dark:accent-[#39845A] cursor-pointer"
+              className="w-full accent-[var(--accent-primary)] cursor-pointer"
             />
           </div>
 
           <div className="space-y-1">
-            <div className="flex justify-between items-center text-[11px] font-semibold text-slate-400 uppercase tracking-wider font-mono">
+            <div className="flex justify-between items-center text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider font-mono">
               <span>Safety Buffer %</span>
               <span className="text-cyan-400 font-bold">+{bufferPercent}%</span>
             </div>
@@ -512,8 +512,8 @@ export const DeadlineBufferPlannerUtil: React.FC = () => {
                   onClick={() => setBufferPercent(pct)}
                   className={`flex-1 py-1 rounded-lg text-[10px] font-mono cursor-pointer transition-colors ${
                     bufferPercent === pct
-                      ? 'bg-cyan-500/20 text-cyan-300 font-bold border border-cyan-500/40'
-                      : 'bg-[#0a0a0a] text-slate-400 border border-[#414441] hover:text-slate-200'
+                      ? 'status-badge-info font-bold'
+                      : 'bg-[var(--bg-base)] text-[var(--text-secondary)] border border-[var(--border-default)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   {pct}%
@@ -523,7 +523,7 @@ export const DeadlineBufferPlannerUtil: React.FC = () => {
           </div>
 
           <div className="space-y-1">
-            <label className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider font-mono">
+            <label className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider font-mono">
               Blocked By / Dependency
             </label>
             <input
@@ -531,21 +531,21 @@ export const DeadlineBufferPlannerUtil: React.FC = () => {
               value={blockedBy}
               onChange={(e) => setBlockedBy(e.target.value)}
               placeholder="e.g. Design signoff, API spec..."
-              className="w-full bg-[#0a0a0a] border border-[#414441] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-[var(--accent-primary)] dark:focus:border-[#39845A] transition-colors font-sans"
+              className="w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--border-focus)] transition-colors font-sans"
             />
           </div>
         </div>
 
         {/* Calculated Backward Plan Preview */}
         {deadline && (
-          <div className="p-3 rounded-xl bg-[#0a0a0a] border border-[#414441] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs font-mono">
+          <div className="p-3 rounded-xl bg-[var(--bg-base)] border border-[var(--border-default)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs font-mono">
             {(() => {
               const preview = calculateBackwardSchedule(deadline, durationHours, bufferPercent);
               return (
                 <>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-slate-400">Work-Backward Plan:</span>
-                    <span className="text-white font-bold">
+                    <span className="text-[var(--text-secondary)]">Work-Backward Plan:</span>
+                    <span className="text-[var(--text-primary)] font-bold">
                       Must Start By: <span className="text-[var(--accent-ink)] underline">{preview.recommendedStartDate}</span>
                     </span>
                     <span className="text-slate-500">
@@ -558,8 +558,8 @@ export const DeadlineBufferPlannerUtil: React.FC = () => {
                       onClick={() => setIsTopThree(!isTopThree)}
                       className={`px-2.5 py-1 rounded-lg text-[10px] font-bold flex items-center gap-1 transition-colors cursor-pointer border ${
                         isTopThree
-                          ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white border-[var(--accent-primary)] dark:border-[#39845A]'
-                          : 'bg-[#141A22] text-slate-400 border-[#414441] hover:text-white'
+                          ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] border-[var(--accent-primary)]'
+                          : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border-default)] hover:text-[var(--text-primary)]'
                       }`}
                     >
                       <Target size={11} />
@@ -576,7 +576,7 @@ export const DeadlineBufferPlannerUtil: React.FC = () => {
           <button
             type="submit"
             disabled={!title.trim() || !deadline}
-            className="px-5 py-2.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] disabled:opacity-40 text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition-colors cursor-pointer shadow-sm"
+            className="sankalp-btn-primary px-5 py-2.5 rounded-xl disabled:opacity-40 font-bold text-xs sm:text-sm flex items-center gap-2 transition-colors cursor-pointer shadow-sm"
           >
             <Plus size={16} />
             <span>Add to Critical Path Schedule</span>
@@ -598,8 +598,8 @@ export const DeadlineBufferPlannerUtil: React.FC = () => {
             onClick={() => setFilterMode(tab.id as any)}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
               filterMode === tab.id
-                ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs'
-                : 'bg-[#141A22] border border-[#414441] text-slate-400 hover:text-slate-200'
+                ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] shadow-xs'
+                : 'bg-[var(--bg-surface)] border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
             {tab.label}
@@ -610,7 +610,7 @@ export const DeadlineBufferPlannerUtil: React.FC = () => {
       {/* 5. SCHEDULED TASKS LIST */}
       <div className="space-y-3">
         {processedTasks.length === 0 ? (
-          <div className="text-center py-16 rounded-2xl bg-[#141A22] border border-[#414441] text-xs sm:text-sm text-slate-500 font-mono">
+          <div className="text-center py-16 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] text-xs sm:text-sm text-[var(--text-muted)] font-mono">
             No tasks found in this view.
           </div>
         ) : (
@@ -618,10 +618,10 @@ export const DeadlineBufferPlannerUtil: React.FC = () => {
             const s = item.schedule;
 
             const statusBadges = {
-              safe: { label: 'Safe Buffer', class: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' },
-              start_now: { label: 'Start Today', class: 'bg-sky-500/10 text-sky-400 border-sky-500/30' },
-              buffer_eroding: { label: 'Buffer Burning', class: 'bg-rose-500/10 text-rose-400 border-rose-500/30 animate-pulse' },
-              overdue: { label: 'Past Deadline', class: 'bg-rose-900/30 text-rose-300 border-rose-500/50' }
+              safe: { label: 'Safe Buffer', class: 'status-badge-success' },
+              start_now: { label: 'Start Today', class: 'status-badge-info' },
+              buffer_eroding: { label: 'Buffer Burning', class: 'status-badge-danger animate-pulse' },
+              overdue: { label: 'Past Deadline', class: 'status-badge-danger' }
             };
 
             const badge = statusBadges[s.status];
@@ -631,10 +631,10 @@ export const DeadlineBufferPlannerUtil: React.FC = () => {
                 key={item.id}
                 className={`p-4 rounded-2xl bg-[#141A22] border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 group ${
                   item.isCompleted
-                    ? 'opacity-50 border-[#414441]'
+                    ? 'opacity-50 border-[var(--border-default)]'
                     : item.isTopThree
-                    ? 'border-[var(--accent-primary)]/40 dark:border-[#39845A]/40 bg-[#2E7D5B]/10'
-                    : 'border-[#414441] hover:border-slate-500'
+                    ? 'border-[var(--border-focus)]/50 bg-[var(--accent-soft)]'
+                    : 'border-[var(--border-default)] hover:border-[var(--border-strong)]'
                 }`}
               >
                 <div className="flex items-start gap-3 flex-1 min-w-0">
@@ -643,8 +643,8 @@ export const DeadlineBufferPlannerUtil: React.FC = () => {
                     onClick={() => toggleComplete(item.id)}
                     className={`mt-1 w-4 h-4 rounded border flex items-center justify-center transition-all cursor-pointer shrink-0 ${
                       item.isCompleted
-                        ? 'bg-[#2E7D5B] dark:bg-[#39845A] border-[var(--accent-primary)] dark:border-[#39845A] text-white'
-                        : 'border-slate-600 hover:border-slate-400 bg-transparent'
+                        ? 'bg-[var(--accent-primary)] border-[var(--accent-primary)] text-[var(--accent-text)]'
+                        : 'border-[var(--border-strong)] hover:border-[var(--border-focus)] bg-transparent'
                     }`}
                     title={item.isCompleted ? 'Mark incomplete' : 'Mark complete'}
                   >
@@ -653,13 +653,13 @@ export const DeadlineBufferPlannerUtil: React.FC = () => {
 
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className={`text-xs sm:text-sm font-bold text-slate-100 ${
-                        item.isCompleted ? 'line-through text-slate-500' : ''
+                      <span className={`text-xs sm:text-sm font-bold text-[var(--text-primary)] ${
+                        item.isCompleted ? 'line-through text-[var(--text-muted)]' : ''
                       }`}>
                         {item.title}
                       </span>
                       {item.isTopThree && (
-                        <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#2E7D5B]/20 text-[var(--accent-ink)] border border-[var(--accent-primary)]/30 dark:border-[#39845A]/30">
+                        <span className="ui-badge-accent px-2 py-0.5 rounded text-[10px] font-mono font-bold">
                           ★ Daily Top 3
                         </span>
                       )}
@@ -668,8 +668,8 @@ export const DeadlineBufferPlannerUtil: React.FC = () => {
                       </span>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono text-slate-400">
-                      <span>Deadline: <strong className="text-slate-200">{item.deadline}</strong> ({s.daysUntilDeadline}d left)</span>
+                    <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono text-[var(--text-secondary)]">
+                      <span>Deadline: <strong className="text-[var(--text-primary)]">{item.deadline}</strong> ({s.daysUntilDeadline}d left)</span>
                       <span>•</span>
                       <span>Must Start: <strong className="text-[var(--accent-ink)]">{s.recommendedStartDate}</strong></span>
                       <span>•</span>
@@ -691,8 +691,8 @@ export const DeadlineBufferPlannerUtil: React.FC = () => {
                     onClick={() => handleBridgeToMatrix(item)}
                     className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold transition-all cursor-pointer border flex items-center gap-1 ${
                       bridgedIds[item.id]
-                        ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400'
-                        : 'bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border-emerald-500/20 hover:scale-105 active:scale-95'
+                        ? 'status-badge-success'
+                        : 'sankalp-btn-soft hover:scale-105 active:scale-95'
                     }`}
                     title="Bridge scheduled task directly to Life OS Matrix"
                   >
@@ -714,8 +714,8 @@ export const DeadlineBufferPlannerUtil: React.FC = () => {
                     onClick={() => toggleTopThree(item.id)}
                     className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold transition-colors cursor-pointer border ${
                       item.isTopThree
-                        ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white border-[var(--accent-primary)] dark:border-[#39845A]'
-                        : 'bg-[#0a0a0a] text-slate-400 border-[#414441] hover:text-white'
+                        ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] border-[var(--accent-primary)]'
+                        : 'bg-[var(--bg-base)] text-[var(--text-secondary)] border border-[var(--border-default)] hover:text-[var(--text-primary)]'
                     }`}
                     title="Toggle Daily Top 3 Priority lock"
                   >
@@ -725,7 +725,7 @@ export const DeadlineBufferPlannerUtil: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => deleteTask(item.id)}
-                    className="p-1 rounded text-slate-500 hover:text-rose-400 transition-colors cursor-pointer opacity-0 group-hover:opacity-100"
+                    className="p-1 rounded text-[var(--text-muted)] hover:text-[var(--status-danger)] transition-colors cursor-pointer opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100"
                     title="Delete task"
                   >
                     <Trash2 size={13} />
