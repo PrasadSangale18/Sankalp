@@ -3041,7 +3041,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
     <div className={`flex flex-col h-full w-full bg-[var(--bg-canvas)] text-[var(--text-primary)] select-none overflow-hidden relative ${className}`}>
       
       {/* DOCKED TOP MIND MAP COMMAND BAR (Clean integrated header, never floats over or slices canvas nodes) */}
-      <div className="h-11 border-b border-[var(--border-default)] bg-[var(--bg-surface)]/95 backdrop-blur-md px-3 sm:px-4 flex items-center justify-between shrink-0 z-30 gap-2 overflow-x-auto [scrollbar-width:none] shadow-2xs">
+      <div className="h-11 border-b border-[var(--border-default)] bg-[var(--bg-surface)]/95 backdrop-blur-md px-3 sm:px-4 flex items-center justify-between shrink-0 z-30 gap-2 relative overflow-visible shadow-2xs">
         {/* LEFT: View Mode & Drawer Controls & Shortcut Hint */}
         <div className="flex items-center gap-2 shrink-0">
           {/* Visual / Outline Switcher */}
@@ -3057,7 +3057,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
               title="Interactive Visual Mind Map Canvas"
             >
               <Share2 size={13} className="rotate-90" />
-              <span className="hidden sm:inline">Visual Map</span>
+              <span className="hidden xl:inline">Map</span>
             </button>
             <button
               type="button"
@@ -3070,7 +3070,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
               title="Hierarchical Document & Bullet Editor"
             >
               <List size={13} />
-              <span className="hidden sm:inline">Outline Editor</span>
+              <span className="hidden xl:inline">Outline</span>
             </button>
           </div>
 
@@ -3088,7 +3088,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
             title="Toggle ThoughtFlow Nodes Drawer"
           >
             <ListOrdered size={13} />
-            <span className="hidden md:inline">Nodes</span>
+            <span className="hidden xl:inline">Nodes</span>
             <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] font-mono font-bold">
               {layout.allNodes.length}
             </span>
@@ -3106,7 +3106,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
             title="Toggle Database Table Split View"
           >
             <Columns size={13} />
-            <span className="hidden md:inline">Table</span>
+            <span className="hidden xl:inline">Table</span>
           </button>
 
           {/* Keyboard Shortcuts & Help Popover */}
@@ -3118,7 +3118,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
               title="Keyboard Shortcuts & Editing Guide"
             >
               <HelpCircle size={12} className="text-[var(--accent-ink)]" />
-              <span className="hidden xl:inline font-mono font-medium">Shortcuts</span>
+              <span className="hidden 2xl:inline font-mono font-medium">Shortcuts</span>
             </button>
 
             {showShortcutsHelp && (
@@ -3162,7 +3162,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
               title="Mind Map Templates"
             >
               <BookOpen size={13} className="text-[var(--accent-ink)]" />
-              <span className="hidden sm:inline">Templates</span>
+              <span className="hidden xl:inline">Templates</span>
               <ChevronDown size={11} className={`transition-transform ${showTemplateMenu ? 'rotate-180' : ''}`} />
             </button>
 
@@ -3229,7 +3229,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
             title="AI Mind Map Generator"
           >
             <Sparkles size={12} className="animate-pulse" />
-            <span className="hidden md:inline">AI Generate</span>
+            <span className="hidden xl:inline">AI Generate</span>
           </button>
 
           {/* AI Cognitive Labs Dropdown (Anti-Procrastination, Reasoning, Systems Thinking) */}
@@ -3431,8 +3431,8 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
           </button>
         </div>
 
-        {/* RIGHT: Zoom & Fit Controls */}
-        <div className="flex items-center gap-1 shrink-0">
+        {/* RIGHT: Zoom & Fit Controls (On <2xl screens, floating canvas zoom cluster handles this; on >=2xl both are available) */}
+        <div className="hidden 2xl:flex items-center gap-1 shrink-0">
           <button
             type="button"
             aria-label="Zoom in"

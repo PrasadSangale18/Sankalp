@@ -241,12 +241,12 @@ export const TopBar: React.FC<TopBarProps> = ({
           }
         >
           {(themeMode || (isDarkMode ? 'green-dark' : 'light')) === 'green-dark' ? (
-            <span className="relative flex items-center justify-center pointer-events-none" title="Green Dark: Forest Nature Mode">
+            <span className="relative flex items-center justify-center pointer-events-none">
               <Moon className="w-5 h-5 ui-icon-accent transition-colors" strokeWidth={2.2} />
               <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-[var(--accent-primary)] animate-pulse" />
             </span>
           ) : (themeMode || (isDarkMode ? 'green-dark' : 'light')) === 'full-dark' ? (
-            <span className="relative flex items-center justify-center pointer-events-none" title="Full Dark: 0-IRE OLED Mode">
+            <span className="relative flex items-center justify-center pointer-events-none">
               <Moon className="w-5 h-5 text-white transition-colors" strokeWidth={2.4} />
               <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-white ring-1 ring-black shadow-xs" />
             </span>
