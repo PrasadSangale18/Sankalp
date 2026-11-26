@@ -395,7 +395,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-xl">
+      <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-xl">
         <motion.div
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -521,7 +521,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                     setRemainingSeconds(totalSeconds);
                     setIsCompleted(false);
                   }}
-                  className="p-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 border border-white/[0.08] transition-all cursor-pointer"
+                  className="p-2.5 rounded-xl bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-primary)] border border-[var(--border-default)] transition-all cursor-pointer shadow-2xs"
                   title="Reset Timer"
                 >
                   <RotateCcw className="w-4 h-4" />
@@ -530,7 +530,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setRemainingSeconds(prev => Math.max(60, prev - 5 * 60))}
-                  className="px-2.5 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-xs font-mono text-slate-300 border border-white/[0.08] transition-all cursor-pointer"
+                  className="px-2.5 py-2 rounded-xl bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] text-xs font-mono font-semibold text-[var(--text-primary)] border border-[var(--border-default)] transition-all cursor-pointer shadow-2xs"
                   title="Subtract 5 Minutes"
                 >
                   -5m
@@ -539,7 +539,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setRemainingSeconds(prev => prev + 5 * 60)}
-                  className="px-2.5 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-xs font-mono text-slate-300 border border-white/[0.08] transition-all cursor-pointer"
+                  className="px-2.5 py-2 rounded-xl bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] text-xs font-mono font-semibold text-[var(--text-primary)] border border-[var(--border-default)] transition-all cursor-pointer shadow-2xs"
                   title="Add 5 Minutes"
                 >
                   +5m
@@ -633,8 +633,8 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                       key={item.id}
                       className={`group flex items-start justify-between gap-3 p-3 rounded-xl border transition-all cursor-pointer ${
                         item.done
-                          ? 'bg-emerald-500/10 border-emerald-500/20 text-slate-400'
-                          : 'bg-white/[0.03] border-white/[0.08] hover:border-white/[0.18] text-slate-200'
+                          ? 'bg-emerald-500/10 border-emerald-500/20 text-[var(--text-muted)]'
+                          : 'bg-[var(--bg-surface)] border-[var(--border-default)] hover:border-[var(--border-focus)] text-[var(--text-primary)]'
                       }`}
                     >
                       <div 
@@ -642,11 +642,11 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                         className="flex items-start gap-2.5 flex-1 min-w-0"
                       >
                         {item.done ? (
-                          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                          <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                         ) : (
-                          <Circle className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
+                          <Circle className="w-4 h-4 text-[var(--text-muted)] shrink-0 mt-0.5" />
                         )}
-                        <span className={`text-xs leading-relaxed ${item.done ? 'line-through text-slate-500' : ''}`}>
+                        <span className={`text-xs leading-relaxed ${item.done ? 'line-through text-[var(--text-muted)]' : ''}`}>
                           {item.title}
                         </span>
                       </div>
@@ -656,7 +656,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                           e.stopPropagation();
                           handleDeleteSubtask(item.id);
                         }}
-                        className="opacity-0 group-hover:opacity-100 p-1 text-slate-500 hover:text-rose-400 rounded-md transition-all cursor-pointer"
+                        className="opacity-0 group-hover:opacity-100 p-1 text-[var(--text-muted)] hover:text-rose-500 rounded-md transition-all cursor-pointer"
                         title="Delete subtask"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -675,7 +675,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                   />
                   <button
                     type="submit"
-                    className="px-3.5 py-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.15] text-xs font-medium text-white transition-all shrink-0 cursor-pointer"
+                    className="px-3.5 py-2 rounded-xl bg-[var(--accent-primary)] hover:opacity-95 text-xs font-semibold text-[var(--accent-text)] transition-all shrink-0 cursor-pointer shadow-2xs"
                   >
                     Add
                   </button>

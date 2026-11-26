@@ -164,10 +164,10 @@ export const QUADRANT_CONFIG: Record<QuadrantType, {
     label: 'Major Projects',
     tagline: 'High Impact · High Effort',
     strategy: 'Strategic Scheduling — Plan and break down',
-    badgeClass: 'bg-[#2E7D5B]/10 text-[var(--accent-ink)] border-[var(--accent-primary)]/30 dark:border-[#39845A]/30',
-    borderClass: 'border-[var(--accent-primary)]/30 dark:border-[#39845A]/30',
-    cardBgClass: 'bg-[#2E7D5B]/10',
-    accentHex: '#2E7D5B'
+    badgeClass: 'ui-badge-accent',
+    borderClass: 'border-[var(--border-focus)]/35',
+    cardBgClass: 'bg-[var(--bg-surface)]',
+    accentHex: 'var(--accent-ink)'
   },
   'fill-ins': {
     label: 'Fill-Ins',
@@ -207,7 +207,7 @@ export const KAMALNATH_ACTION_LEVELS: Record<KamalnathActionLevel, {
     label: 'High',
     action: 'Schedule Today',
     meaning: 'Important with upcoming deadline',
-    badgeClass: 'bg-[#2E7D5B]/10 text-[var(--accent-ink)] border-[var(--accent-primary)]/30 dark:border-[#39845A]/30'
+    badgeClass: 'ui-badge-accent'
   },
   medium: {
     label: 'Medium',
@@ -219,7 +219,7 @@ export const KAMALNATH_ACTION_LEVELS: Record<KamalnathActionLevel, {
     label: 'Low',
     action: 'Complete Later',
     meaning: 'Nice to have / Eliminate',
-    badgeClass: 'bg-slate-500/10 text-slate-400 border-slate-500/30'
+    badgeClass: 'bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] border-[var(--border-default)]'
   }
 };
 
@@ -462,24 +462,24 @@ export const ImpactEffortUtil: React.FC = () => {
   const previewLeverage = calculateLeverageRatio(impact, effort);
 
   return (
-    <div className={`w-full max-w-5xl mx-auto space-y-6 text-slate-100 ${
-      isFullscreen ? 'fixed inset-0 z-50 p-6 bg-[#0a0a0a] overflow-y-auto max-w-none' : ''
+    <div className={`w-full max-w-5xl mx-auto space-y-6 text-[var(--text-primary)] ${
+      isFullscreen ? 'fixed inset-0 z-50 p-6 bg-[var(--bg-base)] overflow-y-auto max-w-none' : ''
     }`}>
       {/* 1. HEADER SECTION */}
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-[#2E7D5B]/10 border border-[var(--accent-primary)]/20 dark:border-[#39845A]/20 text-[var(--accent-ink)]">
+            <div className="ui-icon-accent p-2 rounded-xl">
               <Grid className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+              <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[var(--text-primary)] flex flex-wrap items-center gap-2">
                 <span>Action Priority Matrix</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                <span className="ui-badge-accent text-[10px] font-mono px-2 py-0.5 rounded">
                   IMPACT VS EFFORT
                 </span>
               </h1>
-              <p className="text-xs sm:text-sm text-slate-400 max-w-2xl mt-0.5">
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-2xl mt-0.5">
                 ProofHub, HBS & Kamalnath 2026 Enterprise Model: Plot tasks on Impact vs. Effort to instantly reveal Quick Wins (Critical/Do Now), schedule Major Projects (High), batch Fill-Ins (Medium), and eliminate Time Wasters (Low).
               </p>
             </div>
@@ -491,17 +491,17 @@ export const ImpactEffortUtil: React.FC = () => {
           <button
             type="button"
             onClick={handleCopyRanked}
-            className="px-3 py-1.5 rounded-lg bg-[#191a19] hover:bg-[#2a2b2a] border border-[#414441] text-xs font-semibold text-slate-300 flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center gap-1.5 transition-colors cursor-pointer"
             title="Copy ranked priority list to clipboard"
           >
-            {copiedId === 'all' ? <Check size={13} className="text-emerald-400" /> : <Copy size={13} />}
+            {copiedId === 'all' ? <Check size={13} className="text-[var(--status-success)]" /> : <Copy size={13} />}
             <span>{copiedId === 'all' ? 'Copied' : 'Copy Ranked'}</span>
           </button>
 
           <button
             type="button"
             onClick={handleExportCSV}
-            className="px-3 py-1.5 rounded-lg bg-[#191a19] hover:bg-[#2a2b2a] border border-[#414441] text-xs font-semibold text-slate-300 flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center gap-1.5 transition-colors cursor-pointer"
             title="Export tasks to CSV"
           >
             <Download size={13} />
@@ -511,7 +511,7 @@ export const ImpactEffortUtil: React.FC = () => {
           <button
             type="button"
             onClick={handleReset}
-            className="p-1.5 rounded-lg bg-[#191a19] hover:bg-[#2a2b2a] border border-[#414441] text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             title="Reset to default seed items"
           >
             <RotateCcw size={14} />
@@ -520,7 +520,7 @@ export const ImpactEffortUtil: React.FC = () => {
           <button
             type="button"
             onClick={() => setIsFullscreen(!isFullscreen)}
-            className="p-1.5 rounded-lg bg-[#191a19] hover:bg-[#2a2b2a] border border-[#414441] text-slate-400 hover:text-slate-200 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
           >
             {isFullscreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
@@ -529,11 +529,11 @@ export const ImpactEffortUtil: React.FC = () => {
       </div>
 
       {/* 2. ADD TASK INTAKE CARD WITH LIVE QUADRANT PREVIEW */}
-      <form onSubmit={handleAddItem} className="p-4 sm:p-5 rounded-2xl bg-[#141A22] border border-[#414441] space-y-4 shadow-sm">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-white/[0.06]">
+      <form onSubmit={handleAddItem} className="p-4 sm:p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] space-y-4 shadow-sm">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[var(--border-default)]">
           <div className="flex items-center gap-2">
             <Sparkles size={16} className="text-[var(--accent-ink)]" />
-            <span className="text-xs font-bold text-white uppercase tracking-wider font-mono">
+            <span className="text-xs font-bold text-[var(--text-primary)] uppercase tracking-wider font-mono">
               Score & Slot New Task
             </span>
           </div>
@@ -550,7 +550,7 @@ export const ImpactEffortUtil: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="sm:col-span-2 space-y-1">
-            <label className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider font-mono">
+            <label className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider font-mono">
               Task Title
             </label>
             <input
@@ -558,11 +558,11 @@ export const ImpactEffortUtil: React.FC = () => {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g., Fix database connection pool leak, Launch pilot onboarding..."
-              className="w-full bg-[#0a0a0a] border border-[#414441] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-[var(--accent-primary)] dark:focus:border-[#39845A] transition-colors font-sans"
+              className="w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--border-focus)] transition-colors font-sans"
             />
           </div>
           <div className="space-y-1">
-            <label className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider font-mono">
+            <label className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider font-mono">
               Category
             </label>
             <input
@@ -570,7 +570,7 @@ export const ImpactEffortUtil: React.FC = () => {
               value={category}
               onChange={(e) => setCategory(e.target.value)}
               placeholder="Engineering, Ops..."
-              className="w-full bg-[#0a0a0a] border border-[#414441] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-[var(--accent-primary)] dark:focus:border-[#39845A] transition-colors font-sans"
+              className="w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-xl px-3.5 py-2 text-xs sm:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--border-focus)] transition-colors font-sans"
             />
           </div>
         </div>
@@ -578,12 +578,12 @@ export const ImpactEffortUtil: React.FC = () => {
         {/* Sliders for Impact & Effort */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
           {/* Impact Slider */}
-          <div className="p-3 rounded-xl bg-[#0a0a0a] border border-[#414441] space-y-2">
+          <div className="p-3 rounded-xl bg-[var(--bg-base)] border border-[var(--border-default)] space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-slate-300 flex items-center gap-1.5">
+              <span className="text-xs font-bold text-[var(--text-primary)] flex items-center gap-1.5">
                 <span>Expected Impact (Value / Return)</span>
               </span>
-              <span className="text-xs font-mono font-bold text-[var(--accent-ink)] bg-[#2E7D5B]/10 px-2 py-0.5 rounded border border-[var(--accent-primary)]/20 dark:border-[#39845A]/20">
+              <span className="ui-badge-accent text-xs font-mono font-bold px-2 py-0.5 rounded">
                 {impact.toFixed(1)} / 10
               </span>
             </div>
@@ -594,9 +594,9 @@ export const ImpactEffortUtil: React.FC = () => {
               step="0.5"
               value={impact}
               onChange={(e) => setImpact(parseFloat(e.target.value))}
-              className="w-full accent-[#2E7D5B] dark:accent-[#39845A] cursor-pointer"
+              className="w-full accent-[var(--accent-primary)] cursor-pointer"
             />
-            <div className="flex justify-between text-[10px] text-slate-500 font-mono">
+            <div className="flex justify-between text-[10px] text-[var(--text-muted)] font-mono">
               <span>1.0 (Marginal)</span>
               <span>5.5 (Threshold)</span>
               <span>10.0 (Transformative)</span>
@@ -604,9 +604,9 @@ export const ImpactEffortUtil: React.FC = () => {
           </div>
 
           {/* Effort Slider */}
-          <div className="p-3 rounded-xl bg-[#0a0a0a] border border-[#414441] space-y-2">
+          <div className="p-3 rounded-xl bg-[var(--bg-base)] border border-[var(--border-default)] space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-slate-300 flex items-center gap-1.5">
+              <span className="text-xs font-bold text-[var(--text-primary)] flex items-center gap-1.5">
                 <span>Required Effort (Time / Cost / Complexity)</span>
               </span>
               <span className="text-xs font-mono font-bold text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded border border-cyan-500/20">
@@ -622,7 +622,7 @@ export const ImpactEffortUtil: React.FC = () => {
               onChange={(e) => setEffort(parseFloat(e.target.value))}
               className="w-full accent-cyan-500 cursor-pointer"
             />
-            <div className="flex justify-between text-[10px] text-slate-500 font-mono">
+            <div className="flex justify-between text-[10px] text-[var(--text-muted)] font-mono">
               <span>1.0 (&lt; 1 Hour)</span>
               <span>5.5 (Threshold)</span>
               <span>10.0 (Multi-Week)</span>
@@ -634,7 +634,7 @@ export const ImpactEffortUtil: React.FC = () => {
           <button
             type="submit"
             disabled={!title.trim()}
-            className="px-5 py-2.5 rounded-xl bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] disabled:opacity-40 text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition-colors cursor-pointer shadow-sm"
+            className="sankalp-btn-primary px-5 py-2.5 rounded-xl disabled:opacity-40 font-bold text-xs sm:text-sm flex items-center gap-2 transition-colors cursor-pointer shadow-sm"
           >
             <Plus size={16} />
             <span>Add to Action Priority Matrix</span>
@@ -645,7 +645,7 @@ export const ImpactEffortUtil: React.FC = () => {
       {/* 3. VIEW MODE & CATEGORY FILTER STRIP */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
         {/* View mode switcher */}
-        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#141A22] border border-[#414441] self-start sm:self-auto">
+        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] self-start sm:self-auto">
           {[
             { id: 'matrix', label: '2x2 Matrix', icon: Grid },
             { id: 'ranked', label: 'Ranked Leaderboard', icon: BarChart2 },
@@ -660,8 +660,8 @@ export const ImpactEffortUtil: React.FC = () => {
                 onClick={() => setViewMode(tab.id as any)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors ${
                   isActive
-                    ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] shadow-xs'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 <Icon size={14} />
@@ -683,8 +683,8 @@ export const ImpactEffortUtil: React.FC = () => {
               onClick={() => setFilterCategory(cat)}
               className={`px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer transition-colors shrink-0 ${
                 filterCategory === cat
-                  ? 'bg-slate-200 text-slate-900 font-bold'
-                  : 'bg-[#191a19] border border-[#414441] text-slate-400 hover:text-slate-200'
+                  ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] font-bold'
+                  : 'bg-[var(--bg-surface)] border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               {cat}
@@ -708,31 +708,31 @@ export const ImpactEffortUtil: React.FC = () => {
             return (
               <div
                 key={qKey}
-                className={`p-4 sm:p-5 rounded-2xl bg-[#141A22] border ${conf.borderClass} space-y-3.5 flex flex-col justify-between`}
+                className={`p-4 sm:p-5 rounded-2xl bg-[var(--bg-surface)] border ${conf.borderClass} space-y-3.5 flex flex-col justify-between`}
               >
                 <div>
-                  <div className="flex items-center justify-between pb-2.5 border-b border-white/[0.06]">
+                  <div className="flex items-center justify-between pb-2.5 border-b border-[var(--border-default)]">
                     <div>
                       <div className="flex items-center gap-2">
-                        <h3 className="text-base font-bold text-white">
+                        <h3 className="text-base font-bold text-[var(--text-primary)]">
                           {conf.label}
                         </h3>
                         <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${conf.badgeClass}`}>
                           {qItems.length}
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-400 font-mono mt-0.5">
+                      <p className="text-[11px] text-[var(--text-secondary)] font-mono mt-0.5">
                         {conf.tagline}
                       </p>
                     </div>
-                    <span className="text-[10px] font-mono text-slate-500 text-right max-w-[140px] leading-tight hidden sm:block">
+                    <span className="text-[10px] font-mono text-[var(--text-muted)] text-right max-w-[140px] leading-tight hidden sm:block">
                       {conf.strategy}
                     </span>
                   </div>
 
                   <div className="space-y-2 mt-3 min-h-[140px]">
                     {qItems.length === 0 ? (
-                      <div className="h-32 flex flex-col items-center justify-center text-center text-xs text-slate-500 font-mono">
+                      <div className="h-32 flex flex-col items-center justify-center text-center text-xs text-[var(--text-muted)] font-mono">
                         No tasks in {conf.label}
                       </div>
                     ) : (
@@ -741,7 +741,7 @@ export const ImpactEffortUtil: React.FC = () => {
                         return (
                           <div
                             key={item.id}
-                            className={`p-3 rounded-xl bg-[#0a0a0a] border border-[#414441] hover:border-slate-500 transition-all flex flex-col gap-2 group ${
+                            className={`p-3 rounded-xl bg-[var(--bg-base)] border border-[var(--border-default)] hover:border-slate-500 transition-all flex flex-col gap-2 group ${
                               item.isCompleted ? 'opacity-50' : ''
                             }`}
                           >
@@ -752,15 +752,15 @@ export const ImpactEffortUtil: React.FC = () => {
                                   onClick={() => toggleComplete(item.id)}
                                   className={`mt-0.5 w-4 h-4 rounded border flex items-center justify-center transition-all cursor-pointer shrink-0 ${
                                     item.isCompleted
-                                      ? 'bg-[#2E7D5B] dark:bg-[#39845A] border-[var(--accent-primary)] dark:border-[#39845A] text-white'
-                                      : 'border-slate-600 hover:border-slate-400 bg-transparent'
+                                      ? 'bg-[var(--accent-primary)] border-[var(--accent-primary)] text-[var(--accent-text)]'
+                                      : 'border-[var(--border-strong)] hover:border-[var(--border-focus)] bg-transparent'
                                   }`}
                                   title={item.isCompleted ? 'Mark incomplete' : 'Mark complete'}
                                 >
                                   {item.isCompleted && <Check size={11} className="stroke-[3]" />}
                                 </button>
-                                <span className={`text-xs font-semibold text-slate-200 leading-snug break-words ${
-                                  item.isCompleted ? 'line-through text-slate-500' : ''
+                                <span className={`text-xs font-semibold text-[var(--text-primary)] leading-snug break-words ${
+                                  item.isCompleted ? 'line-through text-[var(--text-muted)]' : ''
                                 }`}>
                                   {item.title}
                                 </span>
@@ -769,14 +769,14 @@ export const ImpactEffortUtil: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => deleteItem(item.id)}
-                                className="text-slate-600 hover:text-rose-400 p-1 rounded transition-colors cursor-pointer opacity-0 group-hover:opacity-100 shrink-0"
+                                className="text-[var(--text-muted)] hover:text-[var(--status-danger)] p-1 rounded transition-colors cursor-pointer opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 shrink-0"
                                 title="Delete task"
                               >
                                 <Trash2 size={13} />
                               </button>
                             </div>
 
-                            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/[0.04] text-[10px] font-mono">
+                            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[var(--border-default)] text-[10px] font-mono">
                               <div className="flex items-center gap-1.5 flex-wrap">
                                 <span className="text-slate-500">
                                   {item.category}
@@ -795,12 +795,12 @@ export const ImpactEffortUtil: React.FC = () => {
                                 <span className="text-[var(--accent-ink)] font-bold">
                                   I: {item.impact.toFixed(1)}
                                 </span>
-                                <span className="text-slate-600">|</span>
+                                <span className="text-[var(--text-muted)]">|</span>
                                 <span className="text-cyan-400 font-bold">
                                   E: {item.effort.toFixed(1)}
                                 </span>
-                                <span className="text-slate-600">|</span>
-                                <span className="px-1.5 py-0.5 rounded bg-white/[0.04] text-slate-300 font-bold">
+                                <span className="text-[var(--text-muted)]">|</span>
+                                <span className="px-1.5 py-0.5 rounded bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] border border-[var(--border-default)] font-bold">
                                   {leverage}x ROI
                                 </span>
                                 <button
@@ -808,8 +808,8 @@ export const ImpactEffortUtil: React.FC = () => {
                                   onClick={() => handleBridgeToMatrix(item)}
                                   className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold transition-all cursor-pointer border flex items-center gap-1 ${
                                     bridgedIds[item.id]
-                                      ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400'
-                                      : 'bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border-emerald-500/20 hover:scale-105'
+                                      ? 'status-badge-success'
+                                      : 'sankalp-btn-soft hover:scale-105'
                                   }`}
                                   title="Bridge to Life OS task matrix"
                                 >
@@ -825,7 +825,7 @@ export const ImpactEffortUtil: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="pt-2 text-[11px] text-slate-400 font-mono flex items-center gap-1.5">
+                <div className="pt-2 text-[11px] text-[var(--text-secondary)] font-mono flex items-center gap-1.5">
                   <ArrowUpRight size={13} className="text-[var(--accent-ink)]" />
                   <span>Rule: {conf.strategy}</span>
                 </div>
@@ -837,12 +837,12 @@ export const ImpactEffortUtil: React.FC = () => {
 
       {/* RANKED LEADERBOARD VIEW */}
       {viewMode === 'ranked' && (
-        <div className="p-5 rounded-2xl bg-[#141A22] border border-[#414441] space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
+        <div className="p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-[var(--border-default)]">
             <div>
-              <h3 className="text-base font-bold text-white flex items-center gap-2">
+              <h3 className="text-base font-bold text-[var(--text-primary)] flex flex-wrap items-center gap-2">
                 <span>Leverage Leaderboard (Impact ÷ Effort)</span>
-                <span className="text-xs font-mono text-[var(--accent-ink)] bg-[#2E7D5B]/10 px-2 py-0.5 rounded border border-[var(--accent-primary)]/20 dark:border-[#39845A]/20">
+                <span className="ui-badge-accent text-xs font-mono px-2 py-0.5 rounded">
                   Sorted by ROI
                 </span>
               </h3>
@@ -864,10 +864,10 @@ export const ImpactEffortUtil: React.FC = () => {
               return (
                 <div
                   key={item.id}
-                  className="p-3.5 rounded-xl bg-[#0a0a0a] border border-[#414441] hover:border-slate-500 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 group"
+                  className="p-3.5 rounded-xl bg-[var(--bg-base)] border border-[var(--border-default)] hover:border-slate-500 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 group"
                 >
                   <div className="flex items-center gap-3 flex-1 min-w-0">
-                    <span className="w-6 h-6 rounded-lg bg-white/[0.04] text-slate-400 font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                    <span className="w-6 h-6 rounded-lg bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] border border-[var(--border-default)] font-mono font-bold text-xs flex items-center justify-center shrink-0">
                       #{idx + 1}
                     </span>
 
@@ -876,20 +876,20 @@ export const ImpactEffortUtil: React.FC = () => {
                       onClick={() => toggleComplete(item.id)}
                       className={`w-4 h-4 rounded border flex items-center justify-center transition-all cursor-pointer shrink-0 ${
                         item.isCompleted
-                          ? 'bg-[#2E7D5B] dark:bg-[#39845A] border-[var(--accent-primary)] dark:border-[#39845A] text-white'
-                          : 'border-slate-600 hover:border-slate-400 bg-transparent'
+                          ? 'bg-[var(--accent-primary)] border-[var(--accent-primary)] text-[var(--accent-text)]'
+                          : 'border-[var(--border-strong)] hover:border-[var(--border-focus)] bg-transparent'
                       }`}
                     >
                       {item.isCompleted && <Check size={11} className="stroke-[3]" />}
                     </button>
 
                     <div className="min-w-0 flex-1">
-                      <span className={`text-xs sm:text-sm font-semibold text-slate-200 block truncate ${
-                        item.isCompleted ? 'line-through text-slate-500' : ''
+                      <span className={`text-xs sm:text-sm font-semibold text-[var(--text-primary)] block truncate ${
+                        item.isCompleted ? 'line-through text-[var(--text-muted)]' : ''
                       }`}>
                         {item.title}
                       </span>
-                      <span className="text-[10px] font-mono text-slate-500">
+                      <span className="text-[10px] font-mono text-[var(--text-muted)]">
                         {item.category} • Created {new Date(item.createdAt).toLocaleDateString()}
                       </span>
                     </div>
@@ -915,7 +915,7 @@ export const ImpactEffortUtil: React.FC = () => {
                       <span className="text-cyan-400">E: {item.effort.toFixed(1)}</span>
                     </div>
 
-                    <div className="px-2.5 py-1 rounded-lg bg-[#2E7D5B]/10 border border-[var(--accent-primary)]/20 dark:border-[#39845A]/20 text-[var(--accent-ink)] font-mono font-bold text-xs">
+                    <div className="ui-badge-accent px-2.5 py-1 rounded-lg font-mono font-bold text-xs">
                       {leverage}x
                     </div>
 
@@ -924,10 +924,10 @@ export const ImpactEffortUtil: React.FC = () => {
                       onClick={() => handleBridgeToMatrix(item)}
                       className={`px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer border ${
                         bridgedIds[item.id]
-                          ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-400 font-bold'
+                          ? 'status-badge-success font-bold'
                           : q === 'quick-wins'
-                          ? 'bg-[#2E7D5B] hover:bg-[#205C43] dark:bg-[#39845A] dark:hover:bg-[#4CAF50] text-white border-transparent shadow-2xs hover:scale-105 active:scale-95'
-                          : 'bg-white/[0.06] hover:bg-white/[0.12] text-slate-200 border-white/[0.1] hover:scale-105 active:scale-95'
+                          ? 'sankalp-btn-primary border-transparent shadow-2xs hover:scale-105 active:scale-95'
+                          : 'bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-base)] text-[var(--text-primary)] border-[var(--border-default)] hover:scale-105 active:scale-95'
                       }`}
                       title={`Add to ${conf.label} Matrix quadrant`}
                     >
@@ -947,7 +947,7 @@ export const ImpactEffortUtil: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => deleteItem(item.id)}
-                      className="text-slate-600 hover:text-rose-400 p-1 rounded transition-colors cursor-pointer opacity-0 group-hover:opacity-100"
+                      className="text-[var(--text-muted)] hover:text-[var(--status-danger)] p-1 rounded transition-colors cursor-pointer opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100"
                     >
                       <Trash2 size={13} />
                     </button>
@@ -961,10 +961,10 @@ export const ImpactEffortUtil: React.FC = () => {
 
       {/* SCATTER 2D COORDINATE PLOT VIEW */}
       {viewMode === 'scatter' && (
-        <div className="p-5 rounded-2xl bg-[#141A22] border border-[#414441] space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
+        <div className="p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-[var(--border-default)]">
             <div>
-              <h3 className="text-base font-bold text-white flex items-center gap-2">
+              <h3 className="text-base font-bold text-[var(--text-primary)] flex flex-wrap items-center gap-2">
                 <span>2D Impact vs. Effort Coordinate Space</span>
               </h3>
               <p className="text-xs text-slate-400 mt-0.5">
@@ -976,13 +976,13 @@ export const ImpactEffortUtil: React.FC = () => {
           <div className="relative w-full h-80 bg-[#0a0a0a] rounded-xl border border-[#414441] p-4 flex flex-col justify-between overflow-hidden">
             {/* Quadrant grid lines */}
             <div className="absolute inset-0 grid grid-cols-2 grid-rows-2 pointer-events-none">
-              <div className="border-r border-b border-white/[0.06] p-2 text-[10px] font-mono text-emerald-400/50">
+              <div className="border-r border-b border-[var(--border-default)] p-2 text-[10px] font-mono text-[var(--status-success)] opacity-75">
                 QUICK WINS (High Impact, Low Effort)
               </div>
-              <div className="border-b border-white/[0.06] p-2 text-[10px] font-mono text-[var(--accent-ink)]/50 text-right">
+              <div className="border-b border-[var(--border-default)] p-2 text-[10px] font-mono text-[var(--accent-ink)] opacity-75 text-right">
                 MAJOR PROJECTS (High Impact, High Effort)
               </div>
-              <div className="border-r border-white/[0.06] p-2 text-[10px] font-mono text-sky-400/50 flex items-end">
+              <div className="border-r border-[var(--border-default)] p-2 text-[10px] font-mono text-sky-400/50 flex items-end">
                 FILL-INS (Low Impact, Low Effort)
               </div>
               <div className="p-2 text-[10px] font-mono text-rose-400/50 flex items-end justify-end">
@@ -1008,13 +1008,13 @@ export const ImpactEffortUtil: React.FC = () => {
                     title={`${item.title} (Impact: ${item.impact}, Effort: ${item.effort})`}
                   >
                     <div 
-                      className="w-3.5 h-3.5 rounded-full border-2 border-[#0a0a0a] shadow-md group-hover:scale-150 transition-transform"
+                      className="w-3.5 h-3.5 rounded-full border-2 border-[var(--bg-base)] shadow-md group-hover:scale-150 transition-transform"
                       style={{ backgroundColor: conf.accentHex }}
                     />
                     <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 hidden group-hover:block z-20 pointer-events-none whitespace-nowrap">
-                      <div className="p-2 rounded-lg bg-[#191a19] border border-white/[0.15] text-[10px] font-mono text-white shadow-xl space-y-0.5">
-                        <div className="font-bold text-slate-100">{item.title}</div>
-                        <div className="text-slate-400">Impact: {item.impact} | Effort: {item.effort}</div>
+                      <div className="p-2 rounded-lg bg-[var(--popover)] border border-[var(--border-default)] text-[10px] font-mono text-[var(--text-primary)] shadow-xl space-y-0.5">
+                        <div className="font-bold text-[var(--text-primary)]">{item.title}</div>
+                        <div className="text-[var(--text-secondary)]">Impact: {item.impact} | Effort: {item.effort}</div>
                         <div style={{ color: conf.accentHex }} className="font-bold">{conf.label}</div>
                       </div>
                     </div>

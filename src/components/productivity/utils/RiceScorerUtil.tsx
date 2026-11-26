@@ -262,19 +262,19 @@ export const RiceScorerUtil: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-[#EAF2E8] dark:bg-[#202A21] border border-[#A3B89B]/40 dark:border-[#303B30] flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="p-4 sm:p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#2E7D5B]/15 text-[var(--accent-ink)] flex items-center justify-center shrink-0 border border-[var(--accent-primary)]/20">
+          <div className="ui-icon-accent w-10 h-10 rounded-xl flex items-center justify-center shrink-0">
             <Calculator size={20} />
           </div>
           <div>
-            <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <h2 className="text-base sm:text-lg font-bold text-[var(--text-primary)] flex flex-wrap items-center gap-2">
               <span>RICE &amp; ICE Scoring Prioritizer</span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#2E7D5B]/15 text-[var(--accent-ink)] border border-[var(--accent-primary)]/20">
+              <span className="ui-badge-accent px-2 py-0.5 rounded text-[10px] font-mono font-bold">
                 Formula: (R × I × C) / E | (I + C + E) / 3
               </span>
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-xs text-[var(--text-secondary)] mt-0.5">
               Rank competing tasks and feature investments with mathematical objectivity. Prioritize by calculated ROI rather than emotional urgency.
             </p>
           </div>
@@ -284,7 +284,7 @@ export const RiceScorerUtil: React.FC = () => {
           <button
             type="button"
             onClick={handleExportCSV}
-            className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#191a19] hover:bg-slate-200 dark:hover:bg-[#2a2b2a] text-slate-700 dark:text-slate-300 font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer border border-slate-200 dark:border-white/[0.08]"
+            className="px-3 py-1.5 rounded-xl bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-base)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer border border-[var(--border-default)]"
           >
             <Download size={13} />
             <span>Export CSV</span>
@@ -292,7 +292,7 @@ export const RiceScorerUtil: React.FC = () => {
           <button
             type="button"
             onClick={handleResetDefaults}
-            className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#191a19] hover:bg-slate-200 dark:hover:bg-[#2a2b2a] text-slate-400 hover:text-slate-200 font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer border border-slate-200 dark:border-white/[0.08]"
+            className="px-3 py-1.5 rounded-xl bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-base)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer border border-[var(--border-default)]"
             title="Reset to sample RICE items"
           >
             <RotateCcw size={13} />
@@ -305,10 +305,10 @@ export const RiceScorerUtil: React.FC = () => {
         {/* Creator Form */}
         <form 
           onSubmit={handleAddItem}
-          className="lg:col-span-2 p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm space-y-4"
+          className="lg:col-span-2 p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-sm space-y-4"
         >
           <div className="flex items-center justify-between border-b border-slate-100 dark:border-white/[0.06] pb-3">
-            <span className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider font-mono flex items-center gap-1.5">
+            <span className="text-xs font-bold text-[var(--text-primary)] uppercase tracking-wider font-mono flex items-center gap-1.5">
               <Plus size={14} className="text-[var(--accent-ink)]" />
               Score a New Task / Feature
             </span>
@@ -319,7 +319,7 @@ export const RiceScorerUtil: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="sm:col-span-2 space-y-1">
-              <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
+              <label className="text-[11px] font-semibold text-[var(--text-secondary)]">
                 Task / Project Title
               </label>
               <input
@@ -327,12 +327,12 @@ export const RiceScorerUtil: React.FC = () => {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. Build Automated Weekly Review Pipeline"
-                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-[var(--accent-primary)] dark:focus:border-[#39845A]"
+                className="w-full px-3 py-2 rounded-xl bg-[var(--bg-base)] border border-[var(--border-default)] text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--border-focus)]"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
+              <label className="text-[11px] font-semibold text-[var(--text-secondary)]">
                 Category
               </label>
               <input
@@ -340,7 +340,7 @@ export const RiceScorerUtil: React.FC = () => {
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
                 placeholder="e.g. Product, Marketing"
-                className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white outline-none focus:border-[var(--accent-primary)] dark:focus:border-[#39845A]"
+                className="w-full px-3 py-2 rounded-xl bg-[var(--bg-base)] border border-[var(--border-default)] text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--border-focus)]"
               />
             </div>
           </div>
@@ -348,9 +348,9 @@ export const RiceScorerUtil: React.FC = () => {
           {/* RICE Sliders & Selectors */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
             {/* Reach */}
-            <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.06] space-y-2">
+            <div className="p-3 rounded-xl bg-[var(--bg-base)] border border-[var(--border-default)] space-y-2">
               <div className="flex items-center justify-between text-xs font-semibold">
-                <span className="text-slate-700 dark:text-slate-300">Reach (R)</span>
+                <span className="text-[var(--text-primary)]">Reach (R)</span>
                 <span className="font-mono text-[var(--accent-ink)] font-bold">{reach}</span>
               </div>
               <input
@@ -360,7 +360,7 @@ export const RiceScorerUtil: React.FC = () => {
                 step="5"
                 value={reach}
                 onChange={(e) => setReach(Number(e.target.value))}
-                className="w-full accent-[#2E7D5B] dark:accent-[#39845A] cursor-pointer h-1.5 bg-slate-200 dark:bg-slate-800 rounded-lg"
+                className="w-full accent-[var(--accent-primary)] cursor-pointer h-1.5 bg-[var(--bg-surface-elevated)] rounded-lg"
               />
               <span className="text-[10px] text-slate-400 block leading-tight">
                 Users or instances impacted in 1 month
@@ -368,15 +368,15 @@ export const RiceScorerUtil: React.FC = () => {
             </div>
 
             {/* Impact */}
-            <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.06] space-y-2">
+            <div className="p-3 rounded-xl bg-[var(--bg-base)] border border-[var(--border-default)] space-y-2">
               <div className="flex items-center justify-between text-xs font-semibold">
-                <span className="text-slate-700 dark:text-slate-300">Impact (I)</span>
+                <span className="text-[var(--text-primary)]">Impact (I)</span>
                 <span className="font-mono text-emerald-400 font-bold">{impact}x</span>
               </div>
               <select
                 value={impact}
                 onChange={(e) => setImpact(Number(e.target.value))}
-                className="w-full px-2 py-1.5 rounded-lg bg-white dark:bg-[#191a19] border border-slate-200 dark:border-white/[0.08] text-xs font-medium text-slate-900 dark:text-white outline-none"
+                className="w-full px-2 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-default)] text-xs font-medium text-[var(--text-primary)] outline-none focus:border-[var(--border-focus)]"
               >
                 {IMPACT_OPTIONS.map(opt => (
                   <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -388,15 +388,15 @@ export const RiceScorerUtil: React.FC = () => {
             </div>
 
             {/* Confidence */}
-            <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.06] space-y-2">
+            <div className="p-3 rounded-xl bg-[var(--bg-base)] border border-[var(--border-default)] space-y-2">
               <div className="flex items-center justify-between text-xs font-semibold">
-                <span className="text-slate-700 dark:text-slate-300">Confidence (C)</span>
+                <span className="text-[var(--text-primary)]">Confidence (C)</span>
                 <span className="font-mono text-cyan-400 font-bold">{Math.round(confidence * 100)}%</span>
               </div>
               <select
                 value={confidence}
                 onChange={(e) => setConfidence(Number(e.target.value))}
-                className="w-full px-2 py-1.5 rounded-lg bg-white dark:bg-[#191a19] border border-slate-200 dark:border-white/[0.08] text-xs font-medium text-slate-900 dark:text-white outline-none"
+                className="w-full px-2 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-default)] text-xs font-medium text-[var(--text-primary)] outline-none focus:border-[var(--border-focus)]"
               >
                 {CONFIDENCE_OPTIONS.map(opt => (
                   <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -408,9 +408,9 @@ export const RiceScorerUtil: React.FC = () => {
             </div>
 
             {/* Effort */}
-            <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.06] space-y-2">
+            <div className="p-3 rounded-xl bg-[var(--bg-base)] border border-[var(--border-default)] space-y-2">
               <div className="flex items-center justify-between text-xs font-semibold">
-                <span className="text-slate-700 dark:text-slate-300">Effort (E)</span>
+                <span className="text-[var(--text-primary)]">Effort (E)</span>
                 <span className="font-mono text-rose-400 font-bold">{effort}w</span>
               </div>
               <input
@@ -420,7 +420,7 @@ export const RiceScorerUtil: React.FC = () => {
                 step="0.5"
                 value={effort}
                 onChange={(e) => setEffort(Number(e.target.value))}
-                className="w-full accent-rose-500 cursor-pointer h-1.5 bg-slate-200 dark:bg-slate-800 rounded-lg"
+                className="w-full accent-rose-500 cursor-pointer h-1.5 bg-[var(--bg-surface-elevated)] rounded-lg"
               />
               <span className="text-[10px] text-slate-400 block leading-tight">
                 Person-weeks or time cost to complete
@@ -444,17 +444,17 @@ export const RiceScorerUtil: React.FC = () => {
         </form>
 
         {/* Methodology Summary Card */}
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] shadow-sm flex flex-col justify-between space-y-4">
+        <div className="p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-sm flex flex-col justify-between space-y-4">
           <div className="space-y-3">
-            <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider font-mono">
+            <div className="flex items-center gap-2 text-xs font-bold text-[var(--text-primary)] uppercase tracking-wider font-mono">
               <Sparkles size={14} className="text-[var(--accent-ink)]" />
               <span>RICE & ICE Frameworks</span>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+            <p className="text-xs text-[var(--text-secondary)] leading-relaxed font-medium">
               Popularized by Intercom and validated by <strong>actiTIME Research</strong>. Solves the <em>&ldquo;everything is top priority&rdquo;</em> paradox through quantitative ROI and ease calibration.
             </p>
 
-            <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.06] text-[11px] font-mono space-y-1">
+            <div className="p-2.5 rounded-xl bg-[var(--bg-base)] border border-[var(--border-default)] text-[11px] font-mono space-y-1">
               <div className="text-[var(--accent-ink)] font-bold">RICE = (Reach × Impact × Confidence) ÷ Effort</div>
               <div className="text-cyan-400 font-bold">ICE = (Impact + Confidence + Ease) ÷ 3</div>
               <div className="text-slate-400 text-[10px]">Axiom: &ldquo;If everything is a priority, nothing is.&rdquo;</div>
@@ -476,7 +476,7 @@ export const RiceScorerUtil: React.FC = () => {
             </div>
           </div>
 
-          <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#0a0a0a] border border-slate-200 dark:border-white/[0.06] text-[11px] text-slate-400 italic">
+          <div className="p-3 rounded-xl bg-[var(--bg-base)] border border-[var(--border-default)] text-[11px] text-slate-400 italic">
             &ldquo;Prioritization gives structure to our efforts and helps us invest time where it counts.&rdquo;
           </div>
         </div>
@@ -496,7 +496,7 @@ export const RiceScorerUtil: React.FC = () => {
               className={`px-3 py-1 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                 filterCategory === cat
                   ? 'bg-[#2E7D5B] dark:bg-[#39845A] text-white shadow-xs'
-                  : 'bg-slate-100 dark:bg-[#191a19] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-white/[0.06]'
+                  : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-default)]'
               }`}
             >
               {cat}
@@ -512,7 +512,7 @@ export const RiceScorerUtil: React.FC = () => {
       {/* Scored Items Leaderboard */}
       <div className="space-y-3">
         {scoredItems.length === 0 ? (
-          <div className="p-8 text-center rounded-2xl bg-white dark:bg-[#191a19] border border-slate-200 dark:border-[#414441] text-slate-400 text-xs">
+          <div className="p-8 text-center rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] text-slate-400 text-xs">
             No items in this category. Add a task above to calculate its RICE priority.
           </div>
         ) : (
@@ -523,10 +523,10 @@ export const RiceScorerUtil: React.FC = () => {
             return (
               <div
                 key={item.id}
-                className={`p-4 rounded-2xl bg-white dark:bg-[#191a19] border transition-all space-y-3 ${
+                className={`p-4 rounded-2xl bg-[var(--bg-surface)] border transition-all space-y-3 ${
                   isTopRank
                     ? 'border-emerald-500/40 shadow-sm shadow-emerald-500/5'
-                    : 'border-slate-200 dark:border-[#414441]'
+                    : 'border-[var(--border-default)]'
                 }`}
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -536,12 +536,12 @@ export const RiceScorerUtil: React.FC = () => {
                         ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30'
                         : index === 1
                         ? 'bg-[#2E7D5B]/20 text-[var(--accent-ink)] border-[var(--accent-primary)]/30 dark:border-[#39845A]/30'
-                        : 'bg-slate-100 dark:bg-[#0a0a0a] text-slate-500 border-slate-200 dark:border-white/[0.08]'
+                        : 'bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] border-[var(--border-default)]'
                     }`}>
                       #{index + 1}
                     </span>
                     <div>
-                      <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                      <h4 className="text-sm font-bold text-[var(--text-primary)] flex items-center gap-2">
                         <span>{item.title}</span>
                         {isTopRank && (
                           <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
@@ -559,7 +559,7 @@ export const RiceScorerUtil: React.FC = () => {
                   <div className="flex items-center gap-3 self-end sm:self-auto">
                     <div className="text-right">
                       <span className="text-[10px] font-mono uppercase text-slate-400 block">RICE Score</span>
-                      <span className="text-xl font-black text-slate-900 dark:text-white font-mono">
+                      <span className="text-xl font-black text-[var(--text-primary)] font-mono">
                         {item.score}
                       </span>
                     </div>
@@ -592,7 +592,7 @@ export const RiceScorerUtil: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => copyAsTask(item)}
-                      className="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-[#0a0a0a] hover:bg-slate-200 dark:hover:bg-[#2a2b2a] text-slate-700 dark:text-slate-300 text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer border border-slate-200 dark:border-white/[0.08]"
+                      className="px-2.5 py-1.5 rounded-xl bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-base)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer border border-[var(--border-default)]"
                       title="Copy structured task format"
                     >
                       {copiedId === item.id ? (
@@ -619,25 +619,25 @@ export const RiceScorerUtil: React.FC = () => {
                 {/* Score Formula Breakdown Pills & Progress Bar */}
                 <div className="pt-2 border-t border-slate-100 dark:border-white/[0.04] space-y-2">
                   <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
-                    <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-[#0a0a0a] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/[0.06]">
+                    <span className="px-2 py-0.5 rounded bg-[var(--bg-base)] text-[var(--text-secondary)] border border-[var(--border-default)]">
                       Reach: <strong className="text-[var(--accent-ink)]">{item.reach}</strong>
                     </span>
                     <span className="text-slate-400">×</span>
-                    <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-[#0a0a0a] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/[0.06]">
+                    <span className="px-2 py-0.5 rounded bg-[var(--bg-base)] text-[var(--text-secondary)] border border-[var(--border-default)]">
                       Impact: <strong className="text-emerald-400">{item.impact}x</strong>
                     </span>
                     <span className="text-slate-400">×</span>
-                    <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-[#0a0a0a] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/[0.06]">
+                    <span className="px-2 py-0.5 rounded bg-[var(--bg-base)] text-[var(--text-secondary)] border border-[var(--border-default)]">
                       Confidence: <strong className="text-cyan-400">{Math.round(item.confidence * 100)}%</strong>
                     </span>
                     <span className="text-slate-400">÷</span>
-                    <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-[#0a0a0a] text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/[0.06]">
+                    <span className="px-2 py-0.5 rounded bg-[var(--bg-base)] text-[var(--text-secondary)] border border-[var(--border-default)]">
                       Effort: <strong className="text-rose-400">{item.effort}w</strong>
                     </span>
                   </div>
 
                   {/* Relative Score Bar */}
-                  <div className="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                  <div className="w-full bg-[var(--bg-surface-elevated)] h-1.5 rounded-full overflow-hidden">
                     <div
                       className={`h-full rounded-full transition-all duration-300 ${
                         isTopRank ? 'bg-emerald-500' : 'bg-[#2E7D5B] dark:bg-[#39845A]'

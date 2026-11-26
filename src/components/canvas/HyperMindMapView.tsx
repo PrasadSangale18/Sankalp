@@ -3034,7 +3034,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
     <div className={`flex flex-col h-full w-full bg-[var(--bg-canvas)] text-[var(--text-primary)] select-none overflow-hidden relative ${className}`}>
       
       {/* DOCKED TOP MIND MAP COMMAND BAR (Clean integrated header, never floats over or slices canvas nodes) */}
-      <div className="h-11 border-b border-[var(--border-default)] bg-[var(--bg-surface)]/95 backdrop-blur-md px-3 sm:px-4 flex items-center justify-between shrink-0 z-30 gap-2 overflow-x-auto shadow-2xs">
+      <div className="h-11 border-b border-[var(--border-default)] bg-[var(--bg-surface)]/95 backdrop-blur-md px-3 sm:px-4 flex items-center justify-between shrink-0 z-30 gap-2 overflow-x-auto [scrollbar-width:none] shadow-2xs">
         {/* LEFT: View Mode & Drawer Controls & Shortcut Hint */}
         <div className="flex items-center gap-2 shrink-0">
           {/* Visual / Outline Switcher */}
@@ -3233,7 +3233,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
             title="Anti-Procrastination Science Lab"
           >
             <Flame size={12} className="text-[var(--accent-ink)]" />
-            <span className="hidden xl:inline">Procrastination</span>
+            <span className="hidden 2xl:inline">Procrastination</span>
           </button>
 
           {/* Reasoning Lab Button */}
@@ -3244,7 +3244,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
             title="AI Reasoning Lab (Forward/Backward Chaining)"
           >
             <Brain size={12} className="text-purple-500" />
-            <span className="hidden xl:inline">Reasoning</span>
+            <span className="hidden 2xl:inline">Reasoning</span>
           </button>
 
           {/* Systems Thinking Lab Button */}
@@ -3255,7 +3255,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
             title="Systems Thinking: See the Whole. Solve the Real."
           >
             <Workflow size={12} className="text-cyan-500" />
-            <span className="hidden xl:inline">Systems Thinking</span>
+            <span className="hidden 2xl:inline">Systems</span>
           </button>
 
           {/* Import Markdown / Document */}
@@ -3266,7 +3266,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
             title="Import Markdown Outline or Notes"
           >
             <FileDown size={13} className="text-[var(--accent-ink)]" />
-            <span className="hidden lg:inline">Import</span>
+            <span className="hidden 2xl:inline">Import</span>
           </button>
 
           {/* 1-Click Export Dropdown */}
@@ -3278,7 +3278,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
               title="Export Mind Map to Markdown Outline or JSON"
             >
               <Download size={13} className="text-[var(--accent-ink)]" />
-              <span className="hidden lg:inline">Export</span>
+              <span className="hidden 2xl:inline">Export</span>
             </button>
             {showExportDropdown && (
               <div className="absolute right-0 top-full mt-1.5 w-48 rounded-2xl bg-[var(--popover)] border border-[var(--border-default)] shadow-xl p-1.5 z-50 animate-in fade-in duration-150">
