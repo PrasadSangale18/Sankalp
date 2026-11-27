@@ -633,6 +633,7 @@ export default function App() {
                 >
                   <ListView 
                     onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }}
+                    onBackToMatrix={() => setTaskViewMode('matrix')}
                   />
                 </motion.div>
               )}
@@ -679,6 +680,7 @@ export default function App() {
                         setCaptureTarget('quadrant');
                         setShowTaskModal(true);
                       }}
+                      onBackToMatrix={() => setTaskViewMode('matrix')}
                     />
                   </Suspense>
                 </motion.div>
@@ -906,7 +908,10 @@ export default function App() {
             {/* 1. Dashboard */}
             <button
               type="button"
-              onClick={() => setActiveSection("tasks")}
+              onClick={() => {
+                setActiveSection("tasks");
+                setTaskViewMode("matrix");
+              }}
               className={`flex flex-col items-center gap-1 bg-transparent border-0 cursor-pointer p-1.5 min-w-[52px] transition-all active:scale-95 ${
                 activeSection === "tasks" 
                   ? "text-[var(--accent-primary)] font-bold" 

@@ -429,10 +429,23 @@ export const SankalpVisualArchitecture: React.FC<SankalpVisualArchitectureProps>
           ].map(node => {
             const Icon = node.icon;
             const isSelected = selectedTopologyNode === node.id;
+            const stepMapping: Record<string, string> = {
+              input: 'capture',
+              storage: 'capture',
+              matrix: 'organization',
+              pillars: 'triage',
+              flow: 'execution',
+              gamification: 'tracking'
+            };
             return (
               <div
                 key={node.id}
-                onClick={() => setSelectedTopologyNode(node.id)}
+                onClick={() => {
+                  setSelectedTopologyNode(node.id);
+                  if (stepMapping[node.id]) {
+                    setSelectedStep(stepMapping[node.id]);
+                  }
+                }}
                 className={`p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between ${
                   isSelected
                     ? 'bg-[var(--accent-bg)] border-[var(--accent-primary)] shadow-sm scale-[1.02]'

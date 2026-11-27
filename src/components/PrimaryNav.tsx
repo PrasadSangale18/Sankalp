@@ -98,9 +98,10 @@ export const PrimaryNav: React.FC<PrimaryNavProps> = ({ currentSection, onNaviga
                   onClick={() => onNavigate(item.id)}
                   aria-current={isActive ? 'page' : undefined}
                   className={getBtnClass(isActive)}
+                  title={item.label}
                 >
                   <Icon size={14} className={isActive ? 'text-current' : 'text-[var(--text-tertiary)]'} />
-                  <span>{item.label}</span>
+                  <span className="hidden 2xl:inline">{item.label}</span>
                 </button>
               );
             })}
@@ -115,8 +116,10 @@ export const PrimaryNav: React.FC<PrimaryNavProps> = ({ currentSection, onNaviga
             aria-label="More sections"
             aria-current={isMoreActive ? 'true' : undefined}
             className={`${getBtnClass(isMoreActive)} flex items-center gap-1`}
+            title="More sections"
           >
-            <span>More</span>
+            <Layers size={14} className="2xl:hidden opacity-70" />
+            <span className="hidden 2xl:inline">More</span>
             <ChevronDown size={12} className="opacity-70" />
           </DropdownMenuTrigger>
           <DropdownMenuContent

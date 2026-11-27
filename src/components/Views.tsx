@@ -8,7 +8,7 @@ import type { Item, QuadrantId, ItemType } from '../types';
 import { filterAndSortTasks } from '../utils/filterSort';
 import { selectInboxItems } from '../utils/selectors';
 
-export const ListView = ({ onEditTask }: { onEditTask: (item: Item) => void }) => {
+export const ListView = ({ onEditTask, onBackToMatrix }: { onEditTask: (item: Item) => void; onBackToMatrix?: () => void }) => {
   const items = useStore(state => state.items);
   const toggleTaskStatus = useStore(state => state.toggleTaskStatus);
   const trashItem = useStore(state => state.trashItem);
@@ -44,6 +44,23 @@ export const ListView = ({ onEditTask }: { onEditTask: (item: Item) => void }) =
           background: "var(--bg-surface)"
         }}
       >
+        {/* Navigation breadcrumb back to Matrix */}
+        <div className="flex items-center justify-between pb-2 border-b border-[var(--border-subtle)]">
+          <div className="flex items-center gap-2">
+            {onBackToMatrix && (
+              <button
+                type="button"
+                onClick={onBackToMatrix}
+                className="px-2.5 py-1 rounded-lg bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-xs font-semibold text-[var(--text-primary)] flex items-center gap-1.5 transition-all cursor-pointer active:scale-95"
+              >
+                <span>← Back to Matrix</span>
+              </button>
+            )}
+            <span className="text-xs font-bold text-[var(--text-primary)] font-mono">
+              List View ({displayTasks.length} tasks)
+            </span>
+          </div>
+        </div>
         <div style={{ display: "flex", alignItems: "center", gap: 8, background: "var(--bg-surface-elevated)", padding: "7px 12px", borderRadius: 8, border: "1px solid var(--border-default)" }}>
           <Search size={15} color="var(--text-tertiary)" />
           <input 

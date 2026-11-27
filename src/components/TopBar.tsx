@@ -10,6 +10,10 @@ import {
   Download, 
   Sparkles, 
   ShieldCheck,
+  Grid3X3,
+  ListTodo,
+  FolderKanban,
+  Inbox,
   Zap
 } from 'lucide-react';
 import { useStore } from '../store';
@@ -52,10 +56,10 @@ interface TopBarProps {
 }
 
 export const TopBar: React.FC<TopBarProps> = ({
-  currentView: _currentView,
-  onViewChange: _onViewChange,
-  showViewSwitcher: _showViewSwitcher = false,
-  inboxCount: _inboxCount = 0,
+  currentView = 'matrix',
+  onViewChange,
+  showViewSwitcher = false,
+  inboxCount = 0,
   isDarkMode,
   themeMode,
   onToggleDarkMode,
@@ -157,6 +161,41 @@ export const TopBar: React.FC<TopBarProps> = ({
           <h1 className="text-sm sm:text-base font-bold text-[var(--text-primary)] tracking-tight truncate max-w-[130px] xs:max-w-[170px] sm:max-w-none">
             {pageTitle}
           </h1>
+
+          {/* View mode switcher for Matrix, List, Projects, Inbox */}
+          {showViewSwitcher && onViewChange && (
+            <div className="hidden sm:inline-flex items-center gap-0.5 p-0.5 rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] shrink-0 ml-1">
+              {[
+                { id: 'matrix', label: 'Matrix', icon: Grid3X3 },
+                { id: 'list', label: 'List', icon: ListTodo },
+                { id: 'projects', label: 'Projects', icon: FolderKanban },
+                { id: 'inbox', label: 'Inbox', icon: Inbox, count: inboxCount }
+              ].map(v => {
+                const VIcon = v.icon;
+                const isSel = currentView === v.id;
+                return (
+                  <button
+                    key={v.id}
+                    type="button"
+                    onClick={() => onViewChange(v.id as any)}
+                    className={`flex items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-semibold transition-all cursor-pointer select-none ${
+                      isSel
+                        ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] shadow-2xs font-bold'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]'
+                    }`}
+                  >
+                    <VIcon size={12} />
+                    <span>{v.label}</span>
+                    {v.count !== undefined && v.count > 0 && (
+                      <span className="text-[9px] font-mono font-bold px-1 rounded-full bg-[var(--accent-bg)] text-[var(--accent-ink)]">
+                        {v.count}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
       </div>
 
@@ -193,7 +232,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           <button
             type="button"
             onClick={onOpenPromptWise}
-            className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold sankalp-btn-soft shadow-2xs cursor-pointer active:scale-95"
+            className="hidden 2xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold sankalp-btn-soft shadow-2xs cursor-pointer active:scale-95"
             title="PromptWise AI Studio (236+ prompts, playground & optimizer)"
           >
             <Sparkles size={12} className="text-amber-500" />

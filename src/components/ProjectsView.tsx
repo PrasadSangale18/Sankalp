@@ -28,6 +28,7 @@ interface ProjectsViewProps {
   onNewGoal: () => void;
   onNewProject: (goalId?: string) => void;
   onNewTaskInProject: (projectId: string, pillar?: string) => void;
+  onBackToMatrix?: () => void;
 }
 
 const PILLAR_ICONS: Record<string, any> = {
@@ -42,7 +43,8 @@ export const ProjectsView = ({
   onEditTask, 
   onNewGoal, 
   onNewProject, 
-  onNewTaskInProject 
+  onNewTaskInProject,
+  onBackToMatrix
 }: ProjectsViewProps) => {
   const items = useStore(state => state.items);
   const toggleTaskStatus = useStore(state => state.toggleTaskStatus);
@@ -225,6 +227,15 @@ export const ProjectsView = ({
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          {onBackToMatrix && (
+            <button
+              type="button"
+              onClick={onBackToMatrix}
+              className="px-2.5 py-1 rounded-lg bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-xs font-semibold text-[var(--text-primary)] flex items-center gap-1.5 transition-all cursor-pointer active:scale-95 shrink-0"
+            >
+              <span>← Matrix</span>
+            </button>
+          )}
           <div style={{ width: 28, height: 28, borderRadius: 8, background: "rgba(99,102,241,0.12)", color: "#6366f1", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <FolderKanban size={16} />
           </div>

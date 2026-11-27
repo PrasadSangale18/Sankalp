@@ -256,7 +256,7 @@ export const MobileQuickActionSheet: React.FC<MobileQuickActionSheetProps> = ({
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-cyan-700 dark:text-cyan-300">Mindful Reset (Calm Pause)</span>
-                    <span className="text-[10px] font-mono font-bold text-cyan-600 dark:text-cyan-400">Cortisol Reset</span>
+                    <span className="text-[10px] font-mono font-bold text-cyan-600 dark:text-cyan-400">+10 XP</span>
                   </div>
                   <p className="text-[11px] text-[var(--text-secondary)] mt-0.5 truncate">
                     Feeling overwhelmed? 2-min box breathing to restore focus
