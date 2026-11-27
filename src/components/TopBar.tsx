@@ -123,7 +123,7 @@ export const TopBar: React.FC<TopBarProps> = ({
 
   const initials = getInitials(user?.name);
   return (
-    <header className="relative sticky top-0 z-30 h-16 ui-topbar backdrop-blur-xl border-b px-3 sm:px-4 md:px-6 flex items-center justify-between gap-2 transition-colors shadow-2xs select-none">
+    <header className="relative sticky top-0 z-30 h-16 ui-topbar backdrop-blur-xl border-b px-3 sm:px-4 md:px-6 flex items-center justify-between gap-2 transition-colors shadow-2xs select-none w-full max-w-full overflow-hidden">
       {/* Specular top highlight line */}
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[var(--border-strong)]/40 to-transparent pointer-events-none" />
 

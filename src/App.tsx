@@ -468,7 +468,7 @@ export default function App() {
       >
         {/* Scrollable Viewport with Sticky Liquid Glass TopBar */}
         <div
-          className={`flex-1 flex flex-col min-h-0 relative ${
+          className={`flex-1 flex flex-col min-h-0 min-w-0 max-w-full relative ${
             activeSection === 'mindmap' ? 'overflow-hidden' : 'overflow-y-auto overflow-x-hidden'
           }`}
         >
@@ -528,6 +528,10 @@ export default function App() {
           {/* Content Body */}
           <div style={{ 
             flex: 1, 
+            width: '100%',
+            maxWidth: '100%',
+            minWidth: 0,
+            overflowX: 'hidden',
             padding: isMobile ? 14 : (activeSection === 'mindmap' ? 0 : 24), 
             paddingBottom: isMobile ? (activeSection === 'mindmap' ? 50 : 100) : (activeSection === 'mindmap' ? 0 : 80),
             display: 'flex',
@@ -538,7 +542,7 @@ export default function App() {
           {(activeSection === "tasks" || activeSection === "dashboard" || activeSection === "today") && (
             <>
               {/* Workspace View Switcher (relocated from TopBar for cleaner header hierarchy) */}
-              <div className="flex items-center justify-between gap-2 mb-3 relative z-10">
+              <div className="flex items-center justify-between gap-2 mb-3 relative z-10 max-w-full overflow-x-auto no-scrollbar">
                 <div
                   role="tablist"
                   aria-label="Task workspace views"
@@ -869,7 +873,10 @@ export default function App() {
           )}
           {activeSection === "review" && (
             <Suspense fallback={<SankalpLoadingFallback message="Loading Weekly Review..." />}>
-              <WeeklyReview />
+              <WeeklyReview 
+                onFinish={() => setActiveSection('tasks')} 
+                onNavigate={(sec) => setActiveSection(sec)} 
+              />
             </Suspense>
           )}
           {activeSection === "trash" && <TrashView />}

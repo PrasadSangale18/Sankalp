@@ -313,7 +313,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
       onDragOver={handleDragOver}
       onDragEnd={handleDragEnd}
     >
-      <div className="w-full py-1 flex flex-col gap-4">
+      <div className="w-full max-w-full min-w-0 py-1 flex flex-col gap-4 overflow-x-hidden">
         {/* Executive Header & Quick Controls */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 pb-1">
           <div className="flex items-center gap-3 flex-wrap">

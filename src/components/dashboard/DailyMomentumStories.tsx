@@ -110,7 +110,7 @@ export const DailyMomentumStories: React.FC<DailyMomentumStoriesProps> = ({
   };
 
   return (
-    <div className="relative w-full">
+    <div className="relative w-full max-w-full min-w-0 overflow-hidden">
       {/* Floating XP Gain Badge Celebration */}
       <AnimatePresence>
         {xpFlyer && (
@@ -127,7 +127,7 @@ export const DailyMomentumStories: React.FC<DailyMomentumStoriesProps> = ({
       </AnimatePresence>
 
       {/* Stories / Reels Horizontal Carousel (Instagram / Snapchat Inspired) */}
-      <div className="flex items-center gap-2.5 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory py-1 px-0.5">
+      <div className="flex items-center gap-2.5 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory py-1 px-0.5 w-full max-w-full min-w-0">
         
         {/* STORY 1: KING'S PRIORITY #1 */}
         <motion.div 
