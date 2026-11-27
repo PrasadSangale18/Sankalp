@@ -1,5 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { exportToMarkdown, exportToCSV, generateExternalAIPrompt } from './exportPrompt';
+import { 
+  exportToMarkdown, 
+  exportToCSV, 
+  exportToExcelXML,
+  exportToGoogleSheetsTSV,
+  generateExternalAIPrompt 
+} from './exportPrompt';
 import type { Item } from '../types';
 
 describe('Export and Prompt-Wise AI Logic', () => {
@@ -52,11 +58,26 @@ describe('Export and Prompt-Wise AI Logic', () => {
     expect(md).toContain('First Principles of Autonomous Systems');
   });
 
-  it('exports items to standard CSV correctly with escaped values', () => {
+  it('exports items to standard CSV correctly with UTF-8 BOM and escaped values', () => {
     const csv = exportToCSV(sampleItems);
-    expect(csv).toContain('ID,Type,Title,Pillar,Quadrant,Priority,Status,EstMinutes,Deadline,Tags,CreatedAt');
-    expect(csv).toContain('"task-1","task","Complete HSE Safety Audit Report"');
+    expect(csv.startsWith('\uFEFF')).toBe(true);
+    expect(csv).toContain('ID,Title,Type,Status,Pillar,Quadrant,Priority,Est Minutes,Deadline,Completed At,Habit Streak,Tags,Notes / Description,Created At');
+    expect(csv).toContain('"task-1","Complete HSE Safety Audit Report"');
     expect(csv).toContain('"safety;audit"');
+  });
+
+  it('exports items to native Microsoft Excel SpreadsheetML XML', () => {
+    const xml = exportToExcelXML(sampleItems);
+    expect(xml).toContain('<?xml version="1.0" encoding="UTF-8"?>');
+    expect(xml).toContain('progid="Excel.Sheet"');
+    expect(xml).toContain('<Worksheet ss:Name="Sankalp Workspace">');
+    expect(xml).toContain('Complete HSE Safety Audit Report');
+  });
+
+  it('exports items to Google Sheets TSV format for 1-click clipboard paste', () => {
+    const tsv = exportToGoogleSheetsTSV(sampleItems);
+    expect(tsv).toContain('Title\tType\tStatus\tPillar\tQuadrant\tPriority\tEstMinutes\tDeadline\tTags\tNotes');
+    expect(tsv).toContain('Complete HSE Safety Audit Report\ttask\ttodo\tphysical\tdo\tcritical\t45\t');
   });
 
   it('generates a first-principles breakdown prompt for external AI', () => {

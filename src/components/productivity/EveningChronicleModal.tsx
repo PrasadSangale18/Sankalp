@@ -14,6 +14,7 @@ import {
 import type { PillarId } from '../../types';
 import { useStore } from '../../store';
 import { useToast } from '../common/toastContext';
+import { soundEngine } from '../../utils/soundEngine';
 
 interface EveningChronicleModalProps {
   isOpen: boolean;
@@ -178,6 +179,7 @@ export const EveningChronicleModal: React.FC<EveningChronicleModalProps> = ({
       isPriority: false
     });
     setSavedToJournal(true);
+    soundEngine.playLevelUp();
     addToast('Daily Chronicle Saved! 🌟', '+75 XP • Reflection added to your Life Journal', 'success');
     setTimeout(() => {
       setSavedToJournal(false);

@@ -18,6 +18,7 @@ import {
   Database,
   Heart
 } from 'lucide-react';
+import { ArchitectureFlowGraphs } from './ArchitectureFlowGraphs';
 
 export interface SankalpVisualArchitectureProps {
   onNavigateSection?: (section: string) => void;
@@ -607,7 +608,10 @@ export const SankalpVisualArchitecture: React.FC<SankalpVisualArchitectureProps>
         </div>
       </div>
 
-      {/* 4. BEFORE VS. AFTER COMPARISON (Why Sankalp Over Normal Apps) */}
+      {/* 4. INTERACTIVE ARCHITECTURE FLOW GRAPHS & SPEED BENCHMARKS */}
+      <ArchitectureFlowGraphs />
+
+      {/* 5. BEFORE VS. AFTER COMPARISON (Why Sankalp Over Normal Apps) */}
       <div className="p-6 sm:p-8 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-sm space-y-6">
         <div>
           <h3 className="text-sm font-bold text-[var(--text-primary)] uppercase tracking-wider font-mono flex items-center gap-2">

@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { useStore } from '../../store';
 import { useToast } from '../common/toastContext';
+import { soundEngine } from '../../utils/soundEngine';
 import type { Item, PillarId } from '../../types';
 import { PILLARS } from '../../theme/tokens';
 
@@ -308,6 +309,7 @@ export const HabitsView: React.FC = () => {
     });
 
     if (!currentlyDone) {
+      soundEngine.playStreak();
       addToast('Habit Anchor Locked! 🔥', `+20 XP • "${habit.title}" streak: ${streak} days!`, 'success');
     }
   };
@@ -335,6 +337,7 @@ export const HabitsView: React.FC = () => {
     });
 
     if (!currentlyDone || !elasticMap[date]) {
+      soundEngine.playStreak();
       addToast('Elastic Minimum Preserved! ⚡', `+10 XP • Never zero for "${habit.title}"!`, 'success');
     }
   };

@@ -14,17 +14,20 @@ import {
   ListTodo,
   FolderKanban,
   Inbox,
-  Zap
+  Zap,
+  Volume2,
+  VolumeX
 } from 'lucide-react';
 import { useStore } from '../store';
+import { useSound } from '../hooks/useSound';
 import { SidebarToggleButton } from './SidebarToggleButton';
 import { Button } from './ui/button';
 import { PrimaryNav } from './PrimaryNav';
 import type { ThemeMode } from '../types';
 
 interface TopBarProps {
-  currentView: 'matrix' | 'list' | 'projects' | 'inbox';
-  onViewChange: (view: 'matrix' | 'list' | 'projects' | 'inbox') => void;
+  currentView: 'matrix' | 'list' | 'projects' | 'inbox' | 'sheet';
+  onViewChange: (view: 'matrix' | 'list' | 'projects' | 'inbox' | 'sheet') => void;
   showViewSwitcher?: boolean;
   inboxCount?: number;
   isDarkMode: boolean;
@@ -89,6 +92,7 @@ export const TopBar: React.FC<TopBarProps> = ({
 }) => {
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const profileDropdownRef = useRef<HTMLDivElement>(null);
+  const { soundEnabled, toggleSound } = useSound();
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -332,6 +336,28 @@ export const TopBar: React.FC<TopBarProps> = ({
             </span>
           ) : (
             <Sun className="w-5 h-5 text-amber-500 hover:text-amber-600 transition-colors" strokeWidth={2.2} />
+          )}
+        </button>
+
+        {/* Sound Effects Toggle Button (Web Audio Synthesis) */}
+        <button
+          type="button"
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleSound();
+          }}
+          className="w-9 h-9 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent hover:border-[var(--border-default)] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0 select-none"
+          title={`Audio Sound Effects: ${soundEnabled ? 'Enabled' : 'Muted'} (Click to toggle)`}
+          aria-label={`Toggle sound effects, currently ${soundEnabled ? 'enabled' : 'muted'}`}
+        >
+          {soundEnabled ? (
+            <span className="relative flex items-center justify-center pointer-events-none">
+              <Volume2 className="w-5 h-5 text-emerald-500 transition-colors" strokeWidth={2.2} />
+              <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            </span>
+          ) : (
+            <VolumeX className="w-5 h-5 text-[var(--text-tertiary)] transition-colors" strokeWidth={2.2} />
           )}
         </button>
 

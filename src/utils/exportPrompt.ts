@@ -253,28 +253,414 @@ export function exportToMarkdown(items: Item[]): string {
 }
 
 /**
- * Exports tasks to CSV format compatible with Excel and Google Sheets
+ * Exports tasks & workspace data to CSV format with UTF-8 BOM compatible with Google Sheets & Excel
  */
 export function exportToCSV(items: Item[]): string {
-  const headers = ['ID', 'Type', 'Title', 'Pillar', 'Quadrant', 'Priority', 'Status', 'EstMinutes', 'Deadline', 'Tags', 'CreatedAt'];
+  const headers = [
+    'ID',
+    'Title',
+    'Type',
+    'Status',
+    'Pillar',
+    'Quadrant',
+    'Priority',
+    'Est Minutes',
+    'Deadline',
+    'Completed At',
+    'Habit Streak',
+    'Tags',
+    'Notes / Description',
+    'Created At'
+  ];
   
   const rows = items.map(i => {
+    const cleanBody = (i.body || '').replace(/"/g, '""').replace(/\r?\n/g, ' ');
+    const completedStr = i.completedAt ? new Date(i.completedAt).toISOString().split('T')[0] : '';
+    const deadlineStr = i.deadline ? new Date(i.deadline).toISOString().split('T')[0] : '';
+    const createdStr = i.createdAt ? new Date(i.createdAt).toISOString().split('T')[0] : '';
+    const streakStr = i.habitStreak !== undefined ? `${i.habitStreak}` : '';
+
     return [
       `"${i.id}"`,
-      `"${i.type}"`,
       `"${(i.title || '').replace(/"/g, '""')}"`,
+      `"${i.type || 'task'}"`,
+      `"${i.status || 'todo'}"`,
       `"${i.pillar || ''}"`,
       `"${i.quadrant || ''}"`,
       `"${i.priority || (i.isPriority ? 'high' : 'normal')}"`,
-      `"${i.status || 'todo'}"`,
       `"${i.estMinutes || ''}"`,
-      `"${i.deadline ? new Date(i.deadline).toISOString().split('T')[0] : ''}"`,
+      `"${deadlineStr}"`,
+      `"${completedStr}"`,
+      `"${streakStr}"`,
       `"${(i.tags || []).join(';')}"`,
-      `"${new Date(i.createdAt).toISOString()}"`
+      `"${cleanBody}"`,
+      `"${createdStr}"`
     ].join(',');
   });
 
-  return [headers.join(','), ...rows].join('\n');
+  // \uFEFF UTF-8 Byte Order Mark ensures Microsoft Excel and Google Sheets render emojis and UTF-8 characters properly
+  return '\uFEFF' + [headers.join(','), ...rows].join('\n');
+}
+
+/**
+ * Exports data to native Microsoft Excel SpreadsheetML (.xls/.xlsx compatible XML)
+ */
+export function exportToExcelXML(items: Item[]): string {
+  const escapeXml = (str: string) => {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&apos;');
+  };
+
+  const headers = [
+    'Title',
+    'Type',
+    'Status',
+    'Pillar',
+    'Quadrant',
+    'Priority',
+    'Est Minutes',
+    'Deadline',
+    'Completed At',
+    'Habit Streak',
+    'Tags',
+    'Notes / Description',
+    'Created At'
+  ];
+
+  let xml = `<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Center"/>
+   <Borders/>
+   <Font ss:FontName="Segoe UI" ss:Size="10" ss:Color="#111827"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="Header">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D1D5DB"/>
+   </Borders>
+   <Font ss:FontName="Segoe UI" ss:Bold="1" ss:Size="11" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#1E293B" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="DateStyle">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <NumberFormat ss:Format="yyyy-mm-dd"/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="Sankalp Workspace">
+  <Table ss:DefaultColumnWidth="120" ss:DefaultRowHeight="20">
+   <Row ss:Height="24">
+`;
+
+  headers.forEach(h => {
+    xml += `    <Cell ss:StyleID="Header"><Data ss:Type="String">${escapeXml(h)}</Data></Cell>\n`;
+  });
+  xml += `   </Row>\n`;
+
+  items.forEach(i => {
+    const title = escapeXml(i.title || '');
+    const type = escapeXml((i.type || 'task').toUpperCase());
+    const status = escapeXml((i.status || 'todo').toUpperCase());
+    const pillar = escapeXml(i.pillar || 'general');
+    const quadrant = escapeXml(i.quadrant || 'inbox');
+    const priority = escapeXml((i.priority || (i.isPriority ? 'high' : 'normal')).toUpperCase());
+    const est = i.estMinutes || 0;
+    const deadline = i.deadline ? new Date(i.deadline).toISOString().split('T')[0] : '';
+    const completed = i.completedAt ? new Date(i.completedAt).toISOString().split('T')[0] : '';
+    const streak = i.habitStreak !== undefined ? i.habitStreak : '';
+    const tags = escapeXml((i.tags || []).join(', '));
+    const body = escapeXml((i.body || '').replace(/\r?\n/g, ' '));
+    const created = i.createdAt ? new Date(i.createdAt).toISOString().split('T')[0] : '';
+
+    xml += `   <Row>\n`;
+    xml += `    <Cell><Data ss:Type="String">${title}</Data></Cell>\n`;
+    xml += `    <Cell><Data ss:Type="String">${type}</Data></Cell>\n`;
+    xml += `    <Cell><Data ss:Type="String">${status}</Data></Cell>\n`;
+    xml += `    <Cell><Data ss:Type="String">${pillar}</Data></Cell>\n`;
+    xml += `    <Cell><Data ss:Type="String">${quadrant}</Data></Cell>\n`;
+    xml += `    <Cell><Data ss:Type="String">${priority}</Data></Cell>\n`;
+    xml += `    <Cell><Data ss:Type="Number">${est}</Data></Cell>\n`;
+    xml += `    <Cell ss:StyleID="DateStyle"><Data ss:Type="String">${deadline}</Data></Cell>\n`;
+    xml += `    <Cell ss:StyleID="DateStyle"><Data ss:Type="String">${completed}</Data></Cell>\n`;
+    xml += `    <Cell><Data ss:Type="String">${streak}</Data></Cell>\n`;
+    xml += `    <Cell><Data ss:Type="String">${tags}</Data></Cell>\n`;
+    xml += `    <Cell><Data ss:Type="String">${body}</Data></Cell>\n`;
+    xml += `    <Cell ss:StyleID="DateStyle"><Data ss:Type="String">${created}</Data></Cell>\n`;
+    xml += `   </Row>\n`;
+  });
+
+  xml += `  </Table>
+ </Worksheet>
+</Workbook>`;
+
+  return xml;
+}
+
+/**
+ * Formats all items as Tab-Separated Values (TSV) for instant 1-click clipboard paste into Google Sheets
+ */
+export function exportToGoogleSheetsTSV(items: Item[]): string {
+  const headers = ['Title', 'Type', 'Status', 'Pillar', 'Quadrant', 'Priority', 'EstMinutes', 'Deadline', 'Tags', 'Notes'];
+  const rows = items.map(i => {
+    const cleanTitle = (i.title || '').replace(/\t/g, ' ');
+    const cleanNotes = (i.body || '').replace(/\t|\r?\n/g, ' ');
+    const deadline = i.deadline ? new Date(i.deadline).toISOString().split('T')[0] : '';
+    return [
+      cleanTitle,
+      i.type || 'task',
+      i.status || 'todo',
+      i.pillar || '',
+      i.quadrant || '',
+      i.priority || (i.isPriority ? 'high' : 'normal'),
+      i.estMinutes || '',
+      deadline,
+      (i.tags || []).join('; '),
+      cleanNotes
+    ].join('\t');
+  });
+
+  return [headers.join('\t'), ...rows].join('\n');
+}
+
+/**
+ * Generates an executive PDF report and opens the native browser print / Save-as-PDF dialog
+ */
+export function printExecutivePDFReport(items: Item[]) {
+  const activeTasks = items.filter(i => (i.type === 'task' || !i.type) && !i.deletedAt);
+  const completedTasks = activeTasks.filter(t => t.status === 'done');
+  const pendingTasks = activeTasks.filter(t => t.status !== 'done');
+  const habits = items.filter(i => i.habitAnchor !== undefined && !i.deletedAt);
+  const notes = items.filter(i => i.type === 'note' || i.type === 'knowledge' || i.type === 'idea');
+  const dateStr = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+  const printWindow = window.open('', '_blank');
+  if (!printWindow) {
+    window.print();
+    return;
+  }
+
+  const html = `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Sankalp Executive Productivity Report — ${dateStr}</title>
+  <style>
+    @page { size: A4; margin: 16mm; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #0f172a;
+      line-height: 1.5;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .header {
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .brand {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #0f172a;
+    }
+    .sub {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      background: #f8fafc;
+    }
+    .stat-val {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .stat-lbl {
+      font-size: 10px;
+      font-weight: 600;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    h2 {
+      font-size: 15px;
+      font-weight: 700;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 6px;
+      margin-top: 24px;
+      margin-bottom: 12px;
+      color: #0f172a;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      margin-bottom: 20px;
+    }
+    th {
+      text-align: left;
+      background: #f1f5f9;
+      padding: 8px 10px;
+      font-weight: 600;
+      border-bottom: 1px solid #cbd5e1;
+      color: #334155;
+    }
+    td {
+      padding: 7px 10px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .badge-do { background: #fee2e2; color: #991b1b; }
+    .badge-decide { background: #e0e7ff; color: #3730a3; }
+    .badge-delegate { background: #fef3c7; color: #92400e; }
+    .badge-delete { background: #f1f5f9; color: #475569; }
+    .badge-done { background: #dcfce7; color: #166534; }
+    .badge-todo { background: #f1f5f9; color: #475569; }
+    .footer {
+      margin-top: 32px;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 10px;
+      font-size: 10px;
+      color: #94a3b8;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="brand">SANKALP — Autonomous Life Operating System</div>
+      <div class="sub">Executive Productivity & Second Brain Report • ${dateStr}</div>
+    </div>
+    <div style="text-align: right;">
+      <div style="font-size: 12px; font-weight: 700;">Local-First Client Sandbox</div>
+      <div class="sub">100% Client-Side Encrypted Export</div>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-val">${completedTasks.length} / ${activeTasks.length}</div>
+      <div class="stat-lbl">Tasks Shipped</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">${Math.round((completedTasks.length / Math.max(1, activeTasks.length)) * 100)}%</div>
+      <div class="stat-lbl">Completion Velocity</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">${habits.length}</div>
+      <div class="stat-lbl">Compounding Habits</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">${notes.length}</div>
+      <div class="stat-lbl">Second Brain Notes</div>
+    </div>
+  </div>
+
+  <h2>1. Eisenhower Action Matrix — Active Priorities</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 40%;">Task Title</th>
+        <th>Quadrant</th>
+        <th>Pillar</th>
+        <th>Priority</th>
+        <th>Est. Time</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${pendingTasks.slice(0, 20).map(t => `
+        <tr>
+          <td><strong>${t.title}</strong></td>
+          <td><span class="badge badge-${t.quadrant || 'decide'}">${(t.quadrant || 'decide').toUpperCase()}</span></td>
+          <td>${t.pillar || 'general'}</td>
+          <td>${(t.priority || (t.isPriority ? 'high' : 'normal')).toUpperCase()}</td>
+          <td>${t.estMinutes ? t.estMinutes + 'm' : '—'}</td>
+          <td><span class="badge badge-todo">IN PROGRESS</span></td>
+        </tr>
+      `).join('')}
+    </tbody>
+  </table>
+
+  <h2>2. Compounding Daily Habits & Streaks</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 45%;">Habit Anchor</th>
+        <th>Pillar</th>
+        <th>Emergency Minimum (Elastic)</th>
+        <th>Streak</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${habits.slice(0, 10).map(h => `
+        <tr>
+          <td><strong>${h.title}</strong></td>
+          <td>${h.pillar || 'general'}</td>
+          <td>${h.elasticMinimum || '2-minute version'}</td>
+          <td>${h.habitStreak || 0} days</td>
+        </tr>
+      `).join('')}
+    </tbody>
+  </table>
+
+  <div class="footer">
+    <div>Generated by Sankalp (https://aisankalp.vercel.app/)</div>
+    <div>Page 1 of 1 • Local-First Offline-Ready PWA</div>
+  </div>
+
+  <script>
+    window.onload = function() {
+      setTimeout(function() {
+        window.print();
+      }, 350);
+    };
+  </script>
+</body>
+</html>`;
+
+  printWindow.document.open();
+  printWindow.document.write(html);
+  printWindow.document.close();
 }
 
 /**

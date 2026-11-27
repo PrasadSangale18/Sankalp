@@ -1491,3 +1491,73 @@ button, a {
     scroll-behavior: auto !important;
   }
 }
+
+/* =========================================================================
+   EXECUTIVE PDF & PRINTER OPTIMIZATION (@media print)
+   ========================================================================= */
+@media print {
+  @page {
+    size: auto;
+    margin: 12mm 15mm;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 10.5pt !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Hide interactive navigation chrome, mobile floating docks and buttons */
+  header,
+  nav,
+  aside,
+  .ui-topbar,
+  .mobile-bottom-nav,
+  button,
+  input,
+  select,
+  [role="tablist"],
+  .fixed,
+  .floating-controls {
+    display: none !important;
+  }
+
+  /* Expand content to full paper width without clipping */
+  main, [role="main"], .overflow-hidden, .overflow-y-auto, .overflow-x-auto {
+    overflow: visible !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* High contrast ink-friendly rendering */
+  * {
+    color: #0f172a !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Clean borders for tables and cards */
+  table, tr, td, th, [class*="rounded"] {
+    border-color: #cbd5e1 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  th {
+    background-color: #f1f5f9 !important;
+    font-weight: 700 !important;
+  }
+
+  /* Don't split cards or list items across pages */
+  tr, li, [class*="rounded-2xl"], [class*="rounded-3xl"] {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+

@@ -13,6 +13,7 @@ import {
   Sparkles
 } from 'lucide-react';
 import { useStore } from '../store';
+import { soundEngine } from '../utils/soundEngine';
 import { QUADRANTS, PILLARS } from '../theme/tokens';
 import type { QuadrantId, PillarId } from '../theme/tokens';
 import type { Item } from '../types';
@@ -127,6 +128,7 @@ const SortableTaskItem = ({
             e.stopPropagation();
             if (!isDone) {
               setShowXpFloat(true);
+              soundEngine.playTaskDone();
               setTimeout(() => setShowXpFloat(false), 1200);
             }
             onToggle();

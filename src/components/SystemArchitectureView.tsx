@@ -32,6 +32,7 @@ import {
 } from 'lucide-react';
 import { useStore } from '../store';
 import { SankalpVisualArchitecture } from './architecture/SankalpVisualArchitecture';
+import { ArchitectureFlowGraphs } from './architecture/ArchitectureFlowGraphs';
 
 const ProcrastinationLabModal = lazy(() => import('./canvas/ProcrastinationLabModal').then(m => ({ default: m.ProcrastinationLabModal })));
 const AIReasoningLabModal = lazy(() => import('./canvas/AIReasoningLabModal').then(m => ({ default: m.AIReasoningLabModal })));
@@ -3774,6 +3775,9 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
               </button>
             )}
           </div>
+
+          {/* Interactive Topology & Latency Benchmark Graphs */}
+          <ArchitectureFlowGraphs />
         </div>
       )}
 

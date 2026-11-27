@@ -19,7 +19,8 @@ import {
   Sparkles,
   Flame,
   Trophy,
-  BookOpen
+  BookOpen,
+  Table
 } from 'lucide-react';
 
 interface CommandPaletteProps {
@@ -73,6 +74,7 @@ export const CommandPalette = ({
     { id: 'nav-list', label: 'Task List View', category: 'Task Views', icon: CheckSquare, action: () => onNavigate('list') },
     { id: 'nav-habits', label: 'Habits & Routines (Atomic Streaks)', category: 'Core Workspaces', icon: Flame, action: () => onNavigate('habits') },
     { id: 'nav-inbox', label: 'Inbox Queue', category: 'Task Views', icon: Inbox, action: () => onNavigate('inbox') },
+    { id: 'nav-sheet', label: 'Data Sheet & Universal Spreadsheet (Google Sheets & Excel XLSX)', category: 'Task Views', icon: Table, action: () => onNavigate('sheet') },
     { id: 'nav-notes', label: 'Notes & Knowledge (Second Brain Vault)', category: 'Core Workspaces', icon: BookOpen, action: () => onNavigate('notes') },
     { id: 'nav-mindmap', label: 'Mind Map (Visual Second Brain)', category: 'Core Workspaces', icon: GitBranch, action: () => onNavigate('mindmap') },
     { id: 'nav-cogniguide', label: 'AI Mind Map, Flashcards & Quiz Maker (CogniGuide)', category: 'Core Workspaces', icon: Sparkles, action: () => onNavigate('mindmap') },

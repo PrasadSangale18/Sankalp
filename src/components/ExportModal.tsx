@@ -1,6 +1,13 @@
 import { useState } from 'react';
 import { useStore } from '../store';
-import { exportToMarkdown, exportToCSV, triggerFileDownload } from '../utils/exportPrompt';
+import { 
+  exportToMarkdown, 
+  exportToCSV, 
+  exportToExcelXML,
+  exportToGoogleSheetsTSV,
+  printExecutivePDFReport,
+  triggerFileDownload 
+} from '../utils/exportPrompt';
 import { useToast } from './common/toastContext';
 import { 
   Download, 
@@ -10,7 +17,10 @@ import {
   Table, 
   ShieldCheck, 
   CheckCircle2, 
-  AlertCircle 
+  AlertCircle,
+  Printer,
+  Copy,
+  FileSpreadsheet
 } from 'lucide-react';
 
 interface ExportModalProps {
@@ -26,7 +36,7 @@ export const ExportModal = ({ isOpen, onClose }: ExportModalProps) => {
 
   if (!isOpen) return null;
 
-  const activeTasks = items.filter(i => i.type === 'task' && !i.deletedAt);
+  const activeTasks = items.filter(i => (i.type === 'task' || !i.type) && !i.deletedAt);
   const activeNotes = items.filter(i => i.type !== 'task' && !i.deletedAt);
 
   const handleExportJSON = async () => {
@@ -54,10 +64,36 @@ export const ExportModal = ({ isOpen, onClose }: ExportModalProps) => {
   const handleExportCSV = () => {
     const csv = exportToCSV(items);
     const dateStr = new Date().toISOString().split('T')[0];
-    triggerFileDownload(csv, `life-os-tasks-${dateStr}.csv`, 'text/csv');
-    setDownloadSuccess('CSV Table downloaded successfully!');
-    addToast('CSV Exported', 'Spreadsheet table of active tasks downloaded.', 'success');
+    triggerFileDownload(csv, `sankalp-google-sheets-${dateStr}.csv`, 'text/csv;charset=utf-8');
+    setDownloadSuccess('Google Sheets & Excel CSV downloaded!');
+    addToast('Google Sheets CSV Ready', 'Formatted CSV table ready to upload to Google Drive / Excel.', 'success');
     setTimeout(() => setDownloadSuccess(null), 3500);
+  };
+
+  const handleExportExcelXML = () => {
+    const xml = exportToExcelXML(items);
+    const dateStr = new Date().toISOString().split('T')[0];
+    triggerFileDownload(xml, `sankalp-workspace-${dateStr}.xls`, 'application/vnd.ms-excel');
+    setDownloadSuccess('Excel Spreadsheet (.xls) downloaded!');
+    addToast('Excel Export Ready', 'Native Excel SpreadsheetML XML downloaded.', 'success');
+    setTimeout(() => setDownloadSuccess(null), 3500);
+  };
+
+  const handleCopyTSV = async () => {
+    try {
+      const tsv = exportToGoogleSheetsTSV(items);
+      await navigator.clipboard.writeText(tsv);
+      setDownloadSuccess('Copied to clipboard! Open Google Sheets and press Ctrl+V / Cmd+V');
+      addToast('Copied for Google Sheets', 'All rows & columns copied! Just press Ctrl+V in Google Sheets.', 'success');
+      setTimeout(() => setDownloadSuccess(null), 4500);
+    } catch {
+      addToast('Copy Failed', 'Clipboard access denied.', 'error');
+    }
+  };
+
+  const handlePrintPDF = () => {
+    printExecutivePDFReport(items);
+    addToast('PDF Print Dialog Launched', 'Select "Save as PDF" to save your executive report.', 'info');
   };
 
   return (
@@ -194,7 +230,134 @@ export const ExportModal = ({ isOpen, onClose }: ExportModalProps) => {
           {/* Export Options */}
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             
-            {/* Format 1: Full JSON Backup */}
+            {/* Format 1: Google Sheets & Excel CSV (UTF-8 BOM) */}
+            <div 
+              style={{
+                padding: 14,
+                borderRadius: 10,
+                border: "1px solid var(--border-default)",
+                background: "var(--bg-surface-elevated)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 14
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                <div style={{ width: 36, height: 36, borderRadius: 8, background: "rgba(16, 185, 129, 0.12)", color: "#10b981", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <Table size={18} />
+                </div>
+                <div>
+                  <div style={{ fontSize: 13.5, fontWeight: 600, color: "var(--text-primary)" }}>Google Sheets &amp; Excel CSV (.csv)</div>
+                  <div style={{ fontSize: 12, color: "var(--text-secondary)" }}>Universal UTF-8 CSV with all columns (status, pillars, habits, deadlines, notes).</div>
+                </div>
+              </div>
+              <div style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }}>
+                <button 
+                  onClick={handleCopyTSV}
+                  className="btn-ghost"
+                  style={{ 
+                    fontSize: 12, 
+                    padding: "7px 12px", 
+                    gap: 5, 
+                    border: "1px solid var(--border-default)",
+                    background: "var(--bg-surface)" 
+                  }}
+                  title="Copy formatted rows to clipboard — just press Ctrl+V inside any Google Sheet"
+                >
+                  <Copy size={13} />
+                  <span>Copy for Sheets</span>
+                </button>
+                <button 
+                  onClick={handleExportCSV}
+                  className="btn-primary"
+                  style={{ fontSize: 12, padding: "7px 12px", gap: 5 }}
+                >
+                  <Download size={13} />
+                  <span>Export CSV</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Format 2: Native Microsoft Excel XML (.xls / .xlsx) */}
+            <div 
+              style={{
+                padding: 14,
+                borderRadius: 10,
+                border: "1px solid var(--border-default)",
+                background: "var(--bg-surface-elevated)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 14
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                <div style={{ width: 36, height: 36, borderRadius: 8, background: "rgba(37, 99, 235, 0.12)", color: "#3b82f6", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <FileSpreadsheet size={18} />
+                </div>
+                <div>
+                  <div style={{ fontSize: 13.5, fontWeight: 600, color: "var(--text-primary)" }}>Microsoft Excel Spreadsheet (.xls / .xlsx)</div>
+                  <div style={{ fontSize: 12, color: "var(--text-secondary)" }}>Native SpreadsheetML with formatted headers, dates, and column widths.</div>
+                </div>
+              </div>
+              <button 
+                onClick={handleExportExcelXML}
+                className="btn-ghost"
+                style={{ 
+                  fontSize: 12, 
+                  padding: "7px 14px", 
+                  gap: 6, 
+                  flexShrink: 0,
+                  border: "1px solid var(--border-default)",
+                  background: "var(--bg-surface)" 
+                }}
+              >
+                <Download size={13} />
+                <span>Export Excel</span>
+              </button>
+            </div>
+
+            {/* Format 3: Executive Printable PDF Report */}
+            <div 
+              style={{
+                padding: 14,
+                borderRadius: 10,
+                border: "1px solid var(--border-default)",
+                background: "var(--bg-surface-elevated)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 14
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                <div style={{ width: 36, height: 36, borderRadius: 8, background: "rgba(239, 68, 68, 0.12)", color: "#ef4444", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <Printer size={18} />
+                </div>
+                <div>
+                  <div style={{ fontSize: 13.5, fontWeight: 600, color: "var(--text-primary)" }}>Executive PDF Report (.pdf)</div>
+                  <div style={{ fontSize: 12, color: "var(--text-secondary)" }}>Clean printable report with Eisenhower breakdown, habits, and stats.</div>
+                </div>
+              </div>
+              <button 
+                onClick={handlePrintPDF}
+                className="btn-ghost"
+                style={{ 
+                  fontSize: 12, 
+                  padding: "7px 14px", 
+                  gap: 6, 
+                  flexShrink: 0,
+                  border: "1px solid var(--border-default)",
+                  background: "var(--bg-surface)" 
+                }}
+              >
+                <Printer size={13} />
+                <span>Save as PDF</span>
+              </button>
+            </div>
+
+            {/* Format 4: Full JSON Database Backup */}
             <div 
               style={{
                 padding: 14,
@@ -218,15 +381,22 @@ export const ExportModal = ({ isOpen, onClose }: ExportModalProps) => {
               </div>
               <button 
                 onClick={handleExportJSON}
-                className="btn-primary"
-                style={{ fontSize: 12.5, padding: "7px 14px", gap: 6, flexShrink: 0 }}
+                className="btn-ghost"
+                style={{ 
+                  fontSize: 12, 
+                  padding: "7px 14px", 
+                  gap: 6, 
+                  flexShrink: 0,
+                  border: "1px solid var(--border-default)",
+                  background: "var(--bg-surface)" 
+                }}
               >
                 <Download size={13} />
                 <span>Export JSON</span>
               </button>
             </div>
 
-            {/* Format 2: Markdown Digest */}
+            {/* Format 5: Markdown Digest */}
             <div 
               style={{
                 padding: 14,
@@ -240,19 +410,19 @@ export const ExportModal = ({ isOpen, onClose }: ExportModalProps) => {
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                <div style={{ width: 36, height: 36, borderRadius: 8, background: "rgba(16, 185, 129, 0.1)", color: "#10b981", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <div style={{ width: 36, height: 36, borderRadius: 8, background: "rgba(168, 85, 247, 0.12)", color: "#a855f7", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   <FileText size={18} />
                 </div>
                 <div>
                   <div style={{ fontSize: 13.5, fontWeight: 600, color: "var(--text-primary)" }}>Markdown Digest (.md)</div>
-                  <div style={{ fontSize: 12, color: "var(--text-secondary)" }}>Formatted tasks, checklists & notes ready for Obsidian or Notion.</div>
+                  <div style={{ fontSize: 12, color: "var(--text-secondary)" }}>Formatted tasks, checklists &amp; notes ready for Obsidian or Notion.</div>
                 </div>
               </div>
               <button 
                 onClick={handleExportMarkdown}
                 className="btn-ghost"
                 style={{ 
-                  fontSize: 12.5, 
+                  fontSize: 12, 
                   padding: "7px 14px", 
                   gap: 6, 
                   flexShrink: 0,
@@ -261,46 +431,7 @@ export const ExportModal = ({ isOpen, onClose }: ExportModalProps) => {
                 }}
               >
                 <Download size={13} />
-                <span>Export Markdown</span>
-              </button>
-            </div>
-
-            {/* Format 3: CSV Spreadsheet */}
-            <div 
-              style={{
-                padding: 14,
-                borderRadius: 10,
-                border: "1px solid var(--border-default)",
-                background: "var(--bg-surface-elevated)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: 14
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                <div style={{ width: 36, height: 36, borderRadius: 8, background: "rgba(6, 182, 212, 0.12)", color: "#06b6d4", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <Table size={18} />
-                </div>
-                <div>
-                  <div style={{ fontSize: 13.5, fontWeight: 600, color: "var(--text-primary)" }}>Spreadsheet CSV (.csv)</div>
-                  <div style={{ fontSize: 12, color: "var(--text-secondary)" }}>Tabular dataset with dates, priorities, and pillars for Excel / Sheets.</div>
-                </div>
-              </div>
-              <button 
-                onClick={handleExportCSV}
-                className="btn-ghost"
-                style={{ 
-                  fontSize: 12.5, 
-                  padding: "7px 14px", 
-                  gap: 6, 
-                  flexShrink: 0,
-                  border: "1px solid var(--border-default)",
-                  background: "var(--bg-surface)" 
-                }}
-              >
-                <Download size={13} />
-                <span>Export CSV</span>
+                <span>Export MD</span>
               </button>
             </div>
 

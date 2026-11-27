@@ -43,6 +43,7 @@ const ProductivityUtilsView = safeLazy(() => import('./components/productivity/P
 const SystemArchitectureView = safeLazy(() => import('./components/SystemArchitectureView').then(m => ({ default: m.SystemArchitectureView })));
 const AffordanceButtonShowcase = safeLazy(() => import('./components/ui/AffordanceButtonShowcase').then(m => ({ default: m.AffordanceButtonShowcase })));
 const ProductivityAnalyticsView = safeLazy(() => import('./components/ProductivityAnalyticsView').then(m => ({ default: m.ProductivityAnalyticsView })));
+const DataSheetView = safeLazy(() => import('./components/views/DataSheetView').then(m => ({ default: m.DataSheetView })));
 
 // On-demand Modals & Slide-out Panels (deferred until invoked)
 const CommandPalette = safeLazy(() => import('./components/CommandPalette').then(m => ({ default: m.CommandPalette })));
@@ -75,7 +76,8 @@ import {
   ListTodo,
   FolderKanban,
   Inbox,
-  Flame
+  Flame,
+  Table
 } from 'lucide-react';
 import './App.css';
 
@@ -244,7 +246,7 @@ export default function App() {
       document.title = `${pageTitle} | Sankalp`;
     }
   }, [activeSection]);
-  const [taskViewMode, setTaskViewMode] = useState<'matrix' | 'list' | 'projects' | 'inbox'>('matrix');
+  const [taskViewMode, setTaskViewMode] = useState<'matrix' | 'list' | 'projects' | 'inbox' | 'sheet'>('matrix');
   const [activePillar, setActivePillar] = useState<PillarId | 'all'>("all");
   const [showUtilitiesModal, setShowUtilitiesModal] = useState(false);
   
@@ -557,6 +559,7 @@ export default function App() {
                     { id: 'list', label: 'List', icon: ListTodo },
                     { id: 'projects', label: 'Projects', icon: FolderKanban },
                     { id: 'inbox', label: 'Inbox', icon: Inbox, count: inboxCount },
+                    { id: 'sheet', label: 'Data Sheet (XLSX)', icon: Table },
                   ].map((v) => {
                     const VIcon = v.icon;
                     const isActive = taskViewMode === v.id;
@@ -702,6 +705,22 @@ export default function App() {
                     onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }} 
                     onBackToMatrix={() => setTaskViewMode('matrix')}
                   />
+                </motion.div>
+              )}
+              {taskViewMode === 'sheet' && (
+                <motion.div
+                  key="sheet"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.18, ease: "easeOut" }}
+                >
+                  <Suspense fallback={<SankalpLoadingFallback message="Loading Data Sheet..." />}>
+                    <DataSheetView 
+                      onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }} 
+                      onBackToMatrix={() => setTaskViewMode('matrix')}
+                    />
+                  </Suspense>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -1046,6 +1065,9 @@ export default function App() {
               } else if (sec === 'inbox') {
                 setActiveSection('tasks');
                 setTaskViewMode('inbox');
+              } else if (sec === 'sheet') {
+                setActiveSection('tasks');
+                setTaskViewMode('sheet');
               } else {
                 setActiveSection(sec);
               }
