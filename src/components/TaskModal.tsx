@@ -146,6 +146,9 @@ export const TaskModal = ({
         aria-labelledby="task-modal-title"
         className="w-full max-w-xl bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-t-3xl sm:rounded-2xl shadow-[var(--shadow-modal)] overflow-hidden flex flex-col max-h-[92vh] sm:max-h-[88vh] animate-in fade-in zoom-in-95 duration-150"
       >
+        {/* Mobile Grabber Handle */}
+        <div className="w-12 h-1.5 rounded-full bg-[var(--border-default)] mx-auto mt-2.5 -mb-1 shrink-0 sm:hidden" />
+
         {/* Modal Header */}
         <div className="px-5 sm:px-6 py-4 border-b border-[var(--border-default)] flex items-center justify-between shrink-0 bg-[var(--bg-surface-elevated)]/60">
           <div className="flex items-center gap-2.5">

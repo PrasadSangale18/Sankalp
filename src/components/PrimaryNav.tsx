@@ -70,8 +70,8 @@ export const PrimaryNav: React.FC<PrimaryNavProps> = ({ currentSection, onNaviga
 
   return (
     <nav aria-label="Primary Navigation" className={`relative ${className}`}>
-      {/* Mobile / Compact Hamburger Toggle (< xl) */}
-      <div className="xl:hidden">
+      {/* Tablet / Compact Hamburger Toggle (md to xl) */}
+      <div className="hidden md:flex xl:hidden">
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}

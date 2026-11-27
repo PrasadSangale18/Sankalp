@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { 
   Sun, 
   Moon, 
@@ -9,8 +9,10 @@ import {
   LogOut, 
   Download, 
   Sparkles, 
-  ShieldCheck
+  ShieldCheck,
+  Zap
 } from 'lucide-react';
+import { useStore } from '../store';
 import { SidebarToggleButton } from './SidebarToggleButton';
 import { Button } from './ui/button';
 import { PrimaryNav } from './PrimaryNav';
@@ -110,6 +112,11 @@ export const TopBar: React.FC<TopBarProps> = ({
     return name.slice(0, 2).toUpperCase() || 'PS';
   };
 
+  const items = useStore(s => s.items);
+  const totalCompleted = useMemo(() => items.filter(i => i.status === 'done' && !i.deletedAt).length, [items]);
+  const lifeLevel = useMemo(() => Math.max(1, Math.floor(totalCompleted / 4) + 1), [totalCompleted]);
+  const totalXP = useMemo(() => (totalCompleted * 60) + (items.filter(i => i.type === 'note' && !i.deletedAt).length * 35), [items, totalCompleted]);
+
   const initials = getInitials(user?.name);
   return (
     <header className="relative sticky top-0 z-30 h-16 ui-topbar backdrop-blur-xl border-b px-3 sm:px-4 md:px-6 flex items-center justify-between gap-2 transition-colors shadow-2xs select-none">
@@ -193,6 +200,22 @@ export const TopBar: React.FC<TopBarProps> = ({
             <span>AI Studio</span>
           </button>
         )}
+
+        {/* Real-Time Gamified Sovereign Level & XP Badge */}
+        <div 
+          className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-bold border transition-colors select-none"
+          style={{
+            background: 'var(--bg-surface-elevated)',
+            borderColor: 'var(--border-default)',
+            color: 'var(--accent-ink)'
+          }}
+          title={`Gamified Sovereign Level ${lifeLevel} (${totalXP.toLocaleString()} XP earned)`}
+        >
+          <Zap size={12} className="fill-current text-amber-500 animate-pulse shrink-0" />
+          <span>Lv.{lifeLevel}</span>
+          <span className="text-[var(--text-tertiary)]">·</span>
+          <span className="text-[11px] text-[var(--text-secondary)] font-medium">{totalXP.toLocaleString()} XP</span>
+        </div>
 
         {/* Cirrus Quick Capture Pill Button */}
         {onQuickCapture && (

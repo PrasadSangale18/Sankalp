@@ -10,7 +10,9 @@ import {
   Flame, 
   CheckCircle2,
   Play,
-  RotateCcw
+  RotateCcw,
+  Coins,
+  Check
 } from 'lucide-react';
 import { useStore } from '../../store';
 import { useToast } from '../common/toastContext';
@@ -31,12 +33,29 @@ export const MobileQuickActionSheet: React.FC<MobileQuickActionSheetProps> = ({
   const addItem = useStore(s => s.addItem);
   const { addToast } = useToast();
 
-  const [activeModal, setActiveModal] = useState<'none' | 'workout' | 'mindful'>('none');
+  const [activeModal, setActiveModal] = useState<'none' | 'workout' | 'mindful' | 'finance'>('none');
   const [workoutType, setWorkoutType] = useState('Strength / Gym Session');
   const [workoutMinutes, setWorkoutMinutes] = useState(30);
   const [breathingPhase, setBreathingPhase] = useState<'Inhale' | 'Hold' | 'Exhale' | 'Rest'>('Inhale');
   const [breathingTimer, setBreathingTimer] = useState(120); // 2 minutes
   const [isBreathingActive, setIsBreathingActive] = useState(false);
+
+  // Quick Financial Logging (+15 XP)
+  const handleLogFinance = async (action: string) => {
+    await addItem({
+      type: 'task',
+      title: `Finance: ${action}`,
+      pillar: 'financial',
+      quadrant: 'decide',
+      status: 'done',
+      isPriority: true,
+      estMinutes: 10
+    });
+
+    addToast('Financial Discipline Logged! +15 XP', `Recorded "${action}". Wealth & Security level increased!`, 'success');
+    setActiveModal('none');
+    onClose();
+  };
 
   // Quick Workout Logging (+15 XP)
   const handleLogWorkout = async () => {
@@ -126,7 +145,7 @@ export const MobileQuickActionSheet: React.FC<MobileQuickActionSheetProps> = ({
                 <Sparkles size={14} />
               </div>
               <h3 className="text-sm font-bold text-[var(--text-primary)]">
-                {activeModal === 'workout' ? 'Log Physical Exercise' : activeModal === 'mindful' ? '2-Minute Mindful Reset' : 'Quick Actions'}
+                {activeModal === 'workout' ? 'Log Physical Exercise' : activeModal === 'mindful' ? '2-Minute Mindful Reset' : activeModal === 'finance' ? 'Log Financial Discipline' : 'Quick Actions'}
               </h3>
             </div>
 
@@ -244,6 +263,26 @@ export const MobileQuickActionSheet: React.FC<MobileQuickActionSheetProps> = ({
                   </p>
                 </div>
               </button>
+
+              {/* 6. Financial Discipline Win (+15 XP) */}
+              <button
+                type="button"
+                onClick={() => setActiveModal('finance')}
+                className="w-full flex items-center gap-3.5 p-3.5 rounded-2xl bg-violet-500/[0.04] hover:bg-violet-500/[0.08] border border-violet-500/20 text-left transition-all active:scale-[0.98] cursor-pointer group"
+              >
+                <div className="w-10 h-10 rounded-xl bg-violet-500/15 text-violet-600 dark:text-violet-400 border border-violet-500/30 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                  <Coins size={18} />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-violet-700 dark:text-violet-300">Financial Win &amp; Budget</span>
+                    <span className="text-[10px] font-mono font-bold text-violet-600 dark:text-violet-400">+15 XP</span>
+                  </div>
+                  <p className="text-[11px] text-[var(--text-secondary)] mt-0.5 truncate">
+                    Zero impulse spending, savings milestone, budget check
+                  </p>
+                </div>
+              </button>
             </div>
           )}
 
@@ -358,6 +397,44 @@ export const MobileQuickActionSheet: React.FC<MobileQuickActionSheetProps> = ({
                 >
                   <RotateCcw size={14} />
                 </button>
+              </div>
+            </div>
+          )}
+
+          {/* FINANCIAL DISCIPLINE SUB-VIEW */}
+          {activeModal === 'finance' && (
+            <div className="space-y-4">
+              <div className="space-y-1">
+                <span className="text-xs font-bold text-[var(--text-secondary)] uppercase font-mono block">
+                  Select Financial Milestone
+                </span>
+                <p className="text-xs text-[var(--text-secondary)]">
+                  Log financial discipline to strengthen your Wealth &amp; Security pillar.
+                </p>
+              </div>
+
+              <div className="space-y-2">
+                {[
+                  { title: 'Zero Impulse Spending Today', desc: 'Resisted non-essential purchases & protected capital.' },
+                  { title: 'Reviewed Daily Budget & Expenses', desc: 'Tracked all money outflow & maintained clear books.' },
+                  { title: 'Invested in Assets / SIP', desc: 'Allocated funds into long-term savings or investments.' },
+                  { title: 'Cut Unnecessary Subscriptions', desc: 'Eliminated recurring financial leaks.' }
+                ].map(win => (
+                  <button
+                    key={win.title}
+                    type="button"
+                    onClick={() => handleLogFinance(win.title)}
+                    className="w-full p-3.5 rounded-2xl bg-[var(--bg-base)] hover:bg-[var(--accent-bg)] border border-[var(--border-default)] hover:border-[var(--accent-border)] text-left transition-all cursor-pointer group flex items-start gap-3"
+                  >
+                    <div className="w-6 h-6 rounded-lg bg-violet-500/10 text-violet-600 flex items-center justify-center shrink-0 mt-0.5">
+                      <Check size={12} strokeWidth={2.5} />
+                    </div>
+                    <div>
+                      <span className="text-xs font-bold text-[var(--text-primary)] block group-hover:text-[var(--accent-ink)]">{win.title}</span>
+                      <span className="text-[10.5px] text-[var(--text-secondary)] block mt-0.5">{win.desc}</span>
+                    </div>
+                  </button>
+                ))}
               </div>
             </div>
           )}
