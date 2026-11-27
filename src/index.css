@@ -451,6 +451,11 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
 html, body {
   margin: 0;
   padding: 0;
@@ -462,6 +467,29 @@ html, body {
   text-rendering: optimizeLegibility;
   overflow: hidden;
   height: 100%;
+}
+
+/* UI/UX Pro Max: Touch & Interaction Responsiveness */
+button,
+a,
+input,
+select,
+textarea,
+[role="button"],
+[role="tab"] {
+  touch-action: manipulation;
+}
+
+/* WCAG 2.2 AAA Focus Appearance & Accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Smooth micro-press feedback */
+button:active:not(:disabled),
+[role="button"]:active:not([aria-disabled="true"]) {
+  transform: scale(0.98);
 }
 
 /* =========================================================================

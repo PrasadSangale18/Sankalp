@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useStore } from '../store';
 import { soundEngine } from '../utils/soundEngine';
+import { hapticSuccess } from '../utils/haptics';
 import { QUADRANTS, PILLARS } from '../theme/tokens';
 import type { QuadrantId, PillarId } from '../theme/tokens';
 import type { Item } from '../types';
@@ -129,6 +130,7 @@ const SortableTaskItem = ({
             if (!isDone) {
               setShowXpFloat(true);
               soundEngine.playTaskDone();
+              hapticSuccess();
               setTimeout(() => setShowXpFloat(false), 1200);
             }
             onToggle();

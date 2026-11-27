@@ -26,6 +26,7 @@ import {
 import { useStore } from '../../store';
 import { useToast } from '../common/toastContext';
 import { soundEngine } from '../../utils/soundEngine';
+import { hapticSuccess } from '../../utils/haptics';
 import type { Item, PillarId } from '../../types';
 import { PILLARS } from '../../theme/tokens';
 
@@ -310,6 +311,7 @@ export const HabitsView: React.FC = () => {
 
     if (!currentlyDone) {
       soundEngine.playStreak();
+      hapticSuccess();
       addToast('Habit Anchor Locked! 🔥', `+20 XP • "${habit.title}" streak: ${streak} days!`, 'success');
     }
   };
@@ -338,6 +340,7 @@ export const HabitsView: React.FC = () => {
 
     if (!currentlyDone || !elasticMap[date]) {
       soundEngine.playStreak();
+      hapticSuccess();
       addToast('Elastic Minimum Preserved! ⚡', `+10 XP • Never zero for "${habit.title}"!`, 'success');
     }
   };
