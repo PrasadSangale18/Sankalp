@@ -407,6 +407,13 @@ export const TrashView = () => {
   const trashed = items.filter(t => t.deletedAt);
   const archived = items.filter(t => t.isArchived && !t.deletedAt);
 
+  const handleEmptyTrash = async () => {
+    if (!window.confirm(`Permanently delete all ${trashed.length} items from trash? This action cannot be undone.`)) return;
+    for (const item of trashed) {
+      await hardDeleteItem(item.id);
+    }
+  };
+
   return (
     <div className="w-full px-1" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       {/* Tab Switcher & Banner */}
@@ -439,9 +446,22 @@ export const TrashView = () => {
           </button>
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--text-tertiary)" }}>
-          <AlertCircle size={14} />
-          <span>Trash items older than 30 days are automatically purged on launch.</span>
+        <div className="flex items-center gap-3">
+          {tab === 'trash' && trashed.length > 0 && (
+            <button
+              type="button"
+              onClick={handleEmptyTrash}
+              className="btn-danger flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer shadow-xs active:scale-95"
+            >
+              <Trash2 size={13} />
+              <span>Empty Trash</span>
+            </button>
+          )}
+
+          <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, color: "var(--text-tertiary)" }}>
+            <AlertCircle size={14} />
+            <span>Trash items older than 30 days are automatically purged on launch.</span>
+          </div>
         </div>
       </div>
 

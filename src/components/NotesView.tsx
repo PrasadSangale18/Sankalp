@@ -12,7 +12,8 @@ import {
   Layers,
   BookOpen,
   Smartphone,
-  ExternalLink
+  ExternalLink,
+  Compass
 } from 'lucide-react';
 import { findItemByTitle } from '../utils/wikiLinks';
 import { selectNotes } from '../utils/selectors';
@@ -379,6 +380,18 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
               <span>List</span>
             </button>
           </div>
+
+          {_onNavigateToMindMap && (
+            <button
+              type="button"
+              onClick={_onNavigateToMindMap}
+              className="btn-secondary hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-xl cursor-pointer"
+              title="Open Knowledge Graph & Mind Map"
+            >
+              <Compass size={13} className="text-indigo-500" />
+              <span>Mind Map Graph</span>
+            </button>
+          )}
         </div>
 
         {/* Search & Actions */}

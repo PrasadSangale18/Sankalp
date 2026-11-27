@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import type { PillarId } from '../../types';
 import { useStore } from '../../store';
+import { useToast } from '../common/toastContext';
 
 interface EveningChronicleModalProps {
   isOpen: boolean;
@@ -24,6 +25,7 @@ export const EveningChronicleModal: React.FC<EveningChronicleModalProps> = ({
   onClose
 }) => {
   const { items, addItem } = useStore();
+  const { addToast } = useToast();
   const [today] = useState(() => new Date());
 
   const todayStr = useMemo(() => today.toISOString().split('T')[0], [today]);
@@ -176,6 +178,7 @@ export const EveningChronicleModal: React.FC<EveningChronicleModalProps> = ({
       isPriority: false
     });
     setSavedToJournal(true);
+    addToast('Daily Chronicle Saved! 🌟', '+75 XP • Reflection added to your Life Journal', 'success');
     setTimeout(() => {
       setSavedToJournal(false);
       onClose();
@@ -288,10 +291,10 @@ export const EveningChronicleModal: React.FC<EveningChronicleModalProps> = ({
             <button
               onClick={handleSaveToJournal}
               disabled={savedToJournal}
-              className="px-5 py-2 rounded-xl bg-[var(--accent-primary)] text-[var(--accent-text)] hover:opacity-95 font-semibold text-xs shadow-md transition-all flex items-center gap-2 cursor-pointer"
+              className="px-5 py-2 rounded-xl bg-[var(--accent-primary)] text-[var(--accent-text)] hover:opacity-95 font-semibold text-xs shadow-md transition-all flex items-center gap-2 cursor-pointer active:scale-95"
             >
               {savedToJournal ? <Check className="w-3.5 h-3.5" /> : <Send className="w-3.5 h-3.5" />}
-              <span>{savedToJournal ? 'Saved to Life Journal!' : 'Commit to Life Journal'}</span>
+              <span>{savedToJournal ? 'Saved! +75 XP' : 'Commit to Life Journal (+75 XP)'}</span>
             </button>
           </div>
         </div>

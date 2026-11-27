@@ -18,7 +18,12 @@ import {
   ArrowRight 
 } from 'lucide-react';
 
-export const WeeklyReview = () => {
+export interface WeeklyReviewProps {
+  onFinish?: () => void;
+  onNavigate?: (section: string) => void;
+}
+
+export const WeeklyReview: React.FC<WeeklyReviewProps> = ({ onFinish, onNavigate }) => {
   const items = useStore(s => s.items);
   const updateItem = useStore(s => s.updateItem);
   const trashItem = useStore(s => s.trashItem);
@@ -499,7 +504,20 @@ export const WeeklyReview = () => {
             </div>
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: 10, paddingTop: 6 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, paddingTop: 6, flexWrap: "wrap" }}>
+            {(onFinish || onNavigate) && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (onFinish) onFinish();
+                  else if (onNavigate) onNavigate('tasks');
+                }}
+                className="sankalp-btn-primary px-5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer shadow-sm active:scale-95"
+              >
+                <CheckCircle2 size={15} />
+                <span>Complete Review &amp; Return to Dashboard</span>
+              </button>
+            )}
             <button 
               type="button"
               onClick={() => setStep(1)} 

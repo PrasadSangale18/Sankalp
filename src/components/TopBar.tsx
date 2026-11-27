@@ -118,8 +118,26 @@ export const TopBar: React.FC<TopBarProps> = ({
 
   const items = useStore(s => s.items);
   const totalCompleted = useMemo(() => items.filter(i => i.status === 'done' && !i.deletedAt).length, [items]);
-  const lifeLevel = useMemo(() => Math.max(1, Math.floor(totalCompleted / 4) + 1), [totalCompleted]);
-  const totalXP = useMemo(() => (totalCompleted * 60) + (items.filter(i => i.type === 'note' && !i.deletedAt).length * 35), [items, totalCompleted]);
+  const notesCount = useMemo(() => items.filter(i => (i.type === 'note' || i.type === 'idea' || i.type === 'knowledge') && !i.deletedAt).length, [items]);
+  const journalCount = useMemo(() => items.filter(i => i.type === 'journal' && !i.deletedAt).length, [items]);
+  const habitCompletionsCount = useMemo(() => {
+    let count = 0;
+    items.forEach(i => {
+      if (!i.deletedAt && i.habitHistory) {
+        count += Object.values(i.habitHistory).filter(Boolean).length;
+      }
+    });
+    return count;
+  }, [items]);
+
+  const lifeLevel = useMemo(() => {
+    const totalPoints = totalCompleted * 4 + journalCount * 3 + notesCount * 2 + Math.floor(habitCompletionsCount * 0.8);
+    return Math.max(1, Math.floor(totalPoints / 16) + 1);
+  }, [totalCompleted, journalCount, notesCount, habitCompletionsCount]);
+
+  const totalXP = useMemo(() => {
+    return (totalCompleted * 60) + (notesCount * 35) + (journalCount * 75) + (habitCompletionsCount * 20);
+  }, [totalCompleted, notesCount, journalCount, habitCompletionsCount]);
 
   const initials = getInitials(user?.name);
   return (

@@ -24,6 +24,7 @@ import {
   AlertCircle
 } from 'lucide-react';
 import { useStore } from '../../store';
+import { useToast } from '../common/toastContext';
 import type { Item, PillarId } from '../../types';
 import { PILLARS } from '../../theme/tokens';
 
@@ -151,6 +152,7 @@ export const detectRoutinePhase = (habit: Item): RoutinePhase => {
 
 export const HabitsView: React.FC = () => {
   const { items, addItem, updateItem, trashItem } = useStore();
+  const { addToast } = useToast();
 
   const [filterPillar, setFilterPillar] = useState<string>('all');
   const [orgMode, setOrgMode] = useState<'routine' | 'all'>('routine');
@@ -304,6 +306,10 @@ export const HabitsView: React.FC = () => {
       elasticDays: elasticMap,
       habitStreak: streak
     });
+
+    if (!currentlyDone) {
+      addToast('Habit Anchor Locked! 🔥', `+20 XP • "${habit.title}" streak: ${streak} days!`, 'success');
+    }
   };
 
   // Handle toggling emergency minimum completion for a date
@@ -327,6 +333,10 @@ export const HabitsView: React.FC = () => {
       elasticDays: elasticMap,
       habitStreak: streak
     });
+
+    if (!currentlyDone || !elasticMap[date]) {
+      addToast('Elastic Minimum Preserved! ⚡', `+10 XP • Never zero for "${habit.title}"!`, 'success');
+    }
   };
 
   // 1-Click Shield All Lapsed with 2-Minute Minimum

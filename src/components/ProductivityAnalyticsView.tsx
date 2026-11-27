@@ -84,11 +84,27 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
     return activeItems.filter(i => i.pillar === 'financial');
   }, [activeItems]);
 
-  // Player RPG Level & XP Engine
+  // Holistic Life Journal & Habit Telemetry
+  const journalEntries = useMemo(() => {
+    return items.filter(i => !i.deletedAt && i.type === 'journal');
+  }, [items]);
+
+  const totalHabitCompletions = useMemo(() => {
+    let count = 0;
+    activeItems.forEach(i => {
+      if (i.habitHistory) {
+        count += Object.values(i.habitHistory).filter(Boolean).length;
+      }
+    });
+    return count;
+  }, [activeItems]);
+
+  // Player RPG Level & XP Engine (Unified across all 5 Life Domains)
   const totalCompleted = completedTasks.length;
-  const playerLevel = Math.max(1, Math.floor(totalCompleted / 4) + 1);
-  const playerXP = totalCompleted * 100 + secondBrainNotes.length * 50;
-  const xpCurrentLevel = (totalCompleted % 4) * 100;
+  const totalProgressionPoints = totalCompleted * 4 + journalEntries.length * 3 + secondBrainNotes.length * 2 + Math.floor(totalHabitCompletions * 0.8);
+  const playerLevel = Math.max(1, Math.floor(totalProgressionPoints / 16) + 1);
+  const playerXP = (totalCompleted * 60) + (secondBrainNotes.length * 35) + (journalEntries.length * 75) + (totalHabitCompletions * 20);
+  const xpCurrentLevel = (totalProgressionPoints % 16) * 25;
   const xpRequiredForNext = 400;
   const xpProgressPercent = Math.min(100, Math.round((xpCurrentLevel / xpRequiredForNext) * 100));
 
