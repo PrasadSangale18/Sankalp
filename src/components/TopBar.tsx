@@ -9,7 +9,7 @@ import {
   LogOut, 
   Download, 
   Sparkles, 
-  ShieldCheck 
+  ShieldCheck
 } from 'lucide-react';
 import { SidebarToggleButton } from './SidebarToggleButton';
 import { Button } from './ui/button';

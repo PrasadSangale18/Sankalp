@@ -14,7 +14,9 @@ import {
   Trophy, 
   ChevronRight,
   Target,
-  Compass
+  Compass,
+  Database,
+  Heart
 } from 'lucide-react';
 
 export interface SankalpVisualArchitectureProps {
@@ -136,6 +138,7 @@ export const SankalpVisualArchitecture: React.FC<SankalpVisualArchitectureProps>
   onOpenQuickCapture
 }) => {
   const [selectedStep, setSelectedStep] = useState<string>('capture');
+  const [selectedTopologyNode, setSelectedTopologyNode] = useState<string>('input');
   const [simStep, setSimStep] = useState<number>(0);
   const [simRunning, setSimRunning] = useState<boolean>(false);
 
@@ -347,6 +350,149 @@ export const SankalpVisualArchitecture: React.FC<SankalpVisualArchitectureProps>
             </div>
           </motion.div>
         </AnimatePresence>
+      </div>
+
+      {/* 2B. VISUAL SYSTEM TOPOLOGY DIAGRAM & FLOWCHART (How Everything Connects) */}
+      <div className="p-6 sm:p-8 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-sm space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[var(--border-default)]">
+          <div>
+            <h3 className="text-sm font-bold text-[var(--text-primary)] uppercase tracking-wider font-mono flex items-center gap-2">
+              <Compass size={16} className="text-sky-500" />
+              <span>Interactive Visual System Diagram • Data & Focus Flow</span>
+            </h3>
+            <p className="text-xs text-[var(--text-secondary)] mt-0.5">
+              Clear, simple diagram showing how raw thoughts transform into calm, focused execution without distraction.
+            </p>
+          </div>
+          <span className="text-[11px] font-mono font-bold text-sky-600 dark:text-sky-400 px-2.5 py-1 rounded-lg bg-sky-500/10 border border-sky-500/20 self-start sm:self-center">
+            Tap Any Node to Inspect
+          </span>
+        </div>
+
+        {/* Visual Node Flow Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {[
+            {
+              id: 'input',
+              step: 'Stage 1',
+              title: 'Instant Capture Gate',
+              subtitle: 'Keyboard Q & Mobile FAB',
+              icon: Zap,
+              color: 'text-amber-500 border-amber-500/30 bg-amber-500/10',
+              desc: 'Takes raw voice, notes, or tasks out of working memory in under 2 seconds. Zero cloud delay.'
+            },
+            {
+              id: 'storage',
+              step: 'Stage 2',
+              title: 'Local Dexie Engine',
+              subtitle: 'Client-Side IndexedDB',
+              icon: Database,
+              color: 'text-purple-500 border-purple-500/30 bg-purple-500/10',
+              desc: '100% private and offline-first. Your personal thoughts never leak to ad networks or third-party servers.'
+            },
+            {
+              id: 'matrix',
+              step: 'Stage 3',
+              title: 'Eisenhower Action Matrix',
+              subtitle: 'Do · Decide · Delegate · Delete',
+              icon: Compass,
+              color: 'text-emerald-500 border-emerald-500/30 bg-emerald-500/10',
+              desc: 'Enforces strict 5–7 item cap on Q1 crisis tasks to eliminate overwhelm and list paralysis.'
+            },
+            {
+              id: 'pillars',
+              step: 'Stage 4',
+              title: '5 Life Pillars Engine',
+              subtitle: 'Body · Mind · Wealth · Love · Purpose',
+              icon: Heart,
+              color: 'text-rose-500 border-rose-500/30 bg-rose-500/10',
+              desc: 'Protects life balance: ensures career ambition never destroys physical fitness or personal relationships.'
+            },
+            {
+              id: 'flow',
+              step: 'Stage 5',
+              title: 'Deep Work Flow Cockpit',
+              subtitle: '2-Min Micro-Start & Timer',
+              icon: Flame,
+              color: 'text-orange-500 border-orange-500/30 bg-orange-500/10',
+              desc: 'Overcomes amygdala resistance. Shrinks big intimidating tasks into non-threatening 2-minute starting steps.'
+            },
+            {
+              id: 'gamification',
+              step: 'Stage 6',
+              title: 'Gamified XP & Streaks',
+              subtitle: '+10/+15 XP Progression HUD',
+              icon: Trophy,
+              color: 'text-violet-500 border-violet-500/30 bg-violet-500/10',
+              desc: 'Positive dopamine loops: rewards real workouts, tasks, and consistency instead of endless screen scrolling.'
+            }
+          ].map(node => {
+            const Icon = node.icon;
+            const isSelected = selectedTopologyNode === node.id;
+            return (
+              <div
+                key={node.id}
+                onClick={() => setSelectedTopologyNode(node.id)}
+                className={`p-4 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between ${
+                  isSelected
+                    ? 'bg-[var(--accent-bg)] border-[var(--accent-primary)] shadow-sm scale-[1.02]'
+                    : 'bg-[var(--bg-base)] border-[var(--border-default)] hover:border-[var(--border-hover)]'
+                }`}
+              >
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                    {node.step}
+                  </span>
+                  <div className={`w-8 h-8 rounded-xl flex items-center justify-center border ${node.color}`}>
+                    <Icon size={16} />
+                  </div>
+                </div>
+
+                <div>
+                  <h4 className="text-xs sm:text-sm font-bold text-[var(--text-primary)] leading-snug">
+                    {node.title}
+                  </h4>
+                  <span className="text-[10.5px] font-mono text-[var(--text-secondary)] block mt-0.5">
+                    {node.subtitle}
+                  </span>
+                  <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed mt-2 line-clamp-3">
+                    {node.desc}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* 5 Life Pillars Balance Wheel (Simple Visual Graph) */}
+        <div className="p-5 rounded-2xl bg-[var(--bg-base)] border border-[var(--border-default)] space-y-4">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-bold font-mono uppercase tracking-wider text-[var(--accent-ink)] flex items-center gap-1.5">
+              <ShieldCheck size={14} />
+              <span>5 Pillars Balance Radar • Anti-Burnout Life Wheel</span>
+            </span>
+            <span className="text-[10px] font-mono text-[var(--text-muted)]">Holistic Human Health</span>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+            {[
+              { name: 'Physical (Body)', icon: '🏋️', goal: 'Exercise, sleep, vitality', color: 'from-emerald-500/20 to-teal-500/20 text-emerald-600 dark:text-emerald-400' },
+              { name: 'Mental (Mind)', icon: '🧠', goal: 'Learning, deep work, memory', color: 'from-sky-500/20 to-blue-500/20 text-sky-600 dark:text-sky-400' },
+              { name: 'Financial (Wealth)', icon: '💰', goal: 'Budget, savings, assets', color: 'from-violet-500/20 to-purple-500/20 text-violet-600 dark:text-violet-400' },
+              { name: 'Relational (Love)', icon: '❤️', goal: 'Family, friends, bonds', color: 'from-rose-500/20 to-pink-500/20 text-rose-600 dark:text-rose-400' },
+              { name: 'Spiritual (Peace)', icon: '🕊️', goal: 'Mindfulness, ethics, calm', color: 'from-amber-500/20 to-orange-500/20 text-amber-600 dark:text-amber-400' },
+            ].map(pillar => (
+              <div
+                key={pillar.name}
+                className="p-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] text-center space-y-1"
+              >
+                <span className="text-xl block">{pillar.icon}</span>
+                <span className={`text-[11px] font-bold block ${pillar.color}`}>{pillar.name}</span>
+                <span className="text-[10px] text-[var(--text-secondary)] block leading-snug">{pillar.goal}</span>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* 3. INTERACTIVE SIMULATOR (What Happens When You Add a Task?) */}

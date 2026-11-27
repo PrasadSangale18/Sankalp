@@ -75,6 +75,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
   const [showSystemsThinkingLab, setShowSystemsThinkingLab] = useState(false);
   const [showProcrastinationLab, setShowProcrastinationLab] = useState(false);
   const [showReasoningLab, setShowReasoningLab] = useState(false);
+  const [showTechnicalDeepDive, setShowTechnicalDeepDive] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
 
@@ -645,6 +646,34 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             onNavigateSection={onNavigateSection}
           />
 
+          {/* Collapsible Deep Technical Whitepaper & Benchmarks */}
+          <div className="pt-2">
+            <button
+              type="button"
+              onClick={() => setShowTechnicalDeepDive(prev => !prev)}
+              className="w-full p-4 rounded-2xl bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] flex items-center justify-between text-left cursor-pointer transition-all shadow-xs group"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-xl bg-[var(--accent-bg)] text-[var(--accent-ink)] flex items-center justify-center font-bold">
+                  <Layers size={17} />
+                </div>
+                <div>
+                  <h4 className="text-xs sm:text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-ink)] transition-colors">
+                    {showTechnicalDeepDive ? "Hide Full Technical Whitepaper & Benchmarks" : "Explore Full Technical Whitepaper (9 Engineering Sections)"}
+                  </h4>
+                  <p className="text-[11px] text-[var(--text-secondary)]">
+                    Detailed database schemas, Prahari executive benchmarks, Buffett 5 golden rules, and telemetry.
+                  </p>
+                </div>
+              </div>
+              <span className="text-xs font-mono font-bold text-[var(--accent-ink)] px-3 py-1.5 rounded-lg bg-[var(--accent-bg)] border border-[var(--accent-border)] shrink-0">
+                {showTechnicalDeepDive ? "Collapse ▲" : "Expand 9 Sections ▼"}
+              </span>
+            </button>
+          </div>
+
+          {showTechnicalDeepDive && (
+            <div className="space-y-6 pt-2">
           {/* SECTION 1: CLOSING THE EXISTING SOLUTION GAP (Prahari Executive Benchmark) */}
           <div className="p-6 rounded-3xl bg-amber-500/[0.04] dark:bg-amber-500/[0.02] border border-amber-500/20 shadow-xs">
             <div className="flex items-center gap-2 text-xs font-bold font-mono uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-4">
@@ -1506,6 +1535,8 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
               ))}
             </div>
           </div>
+            </div>
+          )}
         </div>
       )}
 

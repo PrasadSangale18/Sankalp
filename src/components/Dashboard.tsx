@@ -55,6 +55,7 @@ import {
 } from 'lucide-react';
 import { HUB_TOOL_COUNT, PRODUCTIVITY_METHODS, type UtilityId } from './productivity/productivityMethodsData';
 import { Button } from './ui';
+import { DailyMomentumStories } from './dashboard/DailyMomentumStories';
 
 const FlowCockpitModal = React.lazy(() => import('./focus/FlowCockpitModal').then(m => ({ default: m.FlowCockpitModal })));
 const ResistanceBusterModal = React.lazy(() => import('./productivity/ResistanceBusterModal').then(m => ({ default: m.ResistanceBusterModal })));
@@ -402,6 +403,20 @@ export const Dashboard: React.FC<DashboardProps> = ({
             </button>
           </div>
         </div>
+
+        {/* 📱 Mobile & Desktop Daily Momentum Stories (Instagram / Snapchat / TikTok Inspired) */}
+        <DailyMomentumStories
+          theMainThing={theMainThing}
+          habitStreak={lifeProgression.maxHabitStreak}
+          onOpenFlowCockpit={(task) => {
+            if (task) setFlowTask(task);
+            setShowFlowCockpit(true);
+          }}
+          onOpenTaskModal={() => onAddTaskClick('do')}
+          onNavigateSection={(sec) => {
+            if (onNavigateSection) onNavigateSection(sec);
+          }}
+        />
 
         {/* 🎯 Single High-Leverage MIT Priority Card (Level 1 Critical Focus) */}
         {theMainThing && (
