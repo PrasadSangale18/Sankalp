@@ -446,21 +446,21 @@ export const TaskModal = ({
         </div>
         
         {/* Modal Footer */}
-        <div className="px-5 sm:px-6 py-3.5 border-t border-[var(--border-default)] flex items-center justify-between gap-3 bg-[var(--bg-surface-elevated)]/60 shrink-0">
+        <div className="px-5 sm:px-6 py-3.5 border-t border-[var(--border-default)] flex items-center justify-between gap-3 bg-[var(--bg-surface-elevated)]/60 shrink-0 pb-[calc(env(safe-area-inset-bottom,0px)+12px)] sm:pb-3.5">
           <button 
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-xl text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] transition-all cursor-pointer"
+            className="px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] transition-all cursor-pointer flex items-center justify-center"
           >
             Cancel
           </button>
           <button 
             type="button"
             onClick={handleSave} 
-            className="px-5 py-2 rounded-xl sankalp-btn-primary text-xs font-bold flex items-center gap-2 shadow-xs hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+            className="px-5 py-2.5 min-h-[44px] rounded-xl sankalp-btn-primary text-xs font-bold flex items-center justify-center gap-2 shadow-xs hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
           >
             <span>{isEdit ? 'Save Changes' : 'Create Item'}</span>
-            <kbd className="px-1.5 py-0.5 rounded bg-black/20 text-current font-mono text-[10px]">⌘↵</kbd>
+            <kbd className="hidden sm:inline-block px-1.5 py-0.5 rounded bg-black/20 text-current font-mono text-[10px]">⌘↵</kbd>
           </button>
         </div>
       </div>

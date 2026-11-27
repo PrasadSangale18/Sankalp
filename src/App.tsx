@@ -53,6 +53,7 @@ const FlowCockpitModal = safeLazy(() => import('./components/focus/FlowCockpitMo
 const EveningChronicleModal = safeLazy(() => import('./components/productivity/EveningChronicleModal').then(m => ({ default: m.EveningChronicleModal })));
 const ProcrastinationLabModal = safeLazy(() => import('./components/canvas/ProcrastinationLabModal').then(m => ({ default: m.ProcrastinationLabModal })));
 const MobileQuickActionSheet = safeLazy(() => import('./components/mobile/MobileQuickActionSheet').then(m => ({ default: m.MobileQuickActionSheet })));
+const MobileMoreSheet = safeLazy(() => import('./components/mobile/MobileMoreSheet').then(m => ({ default: m.MobileMoreSheet })));
 
 import { FONT_URL } from './theme/tokens';
 import { HUB_TOOL_COUNT } from './components/productivity/productivityMethodsData';
@@ -77,7 +78,8 @@ import {
   FolderKanban,
   Inbox,
   Flame,
-  Table
+  Table,
+  LayoutDashboard
 } from 'lucide-react';
 import './App.css';
 
@@ -270,6 +272,7 @@ export default function App() {
 
   const [showTaskModal, setShowTaskModal] = useState(false);
   const [showMobileActionSheet, setShowMobileActionSheet] = useState(false);
+  const [showMobileMoreSheet, setShowMobileMoreSheet] = useState(false);
   const [showCommandPalette, setShowCommandPalette] = useState(false);
   const [showProcrastinationLab, setShowProcrastinationLab] = useState(false);
   const [editingTask, setEditingTask] = useState<Item | undefined>(undefined);
@@ -928,81 +931,107 @@ export default function App() {
         </div>
         </div>
         
-        {/* Mobile Fixed Bottom Navigation Bar - Exactly 4 Core Workspaces + Central Quick Action FAB */}
+        {/* Mobile Fixed Bottom Navigation Bar - 5 Core Tabs: Home | Tasks | Focus | Second Brain | More */}
         {isMobile && (
           <nav 
             aria-label="Mobile navigation"
-            className="md:hidden fixed bottom-0 left-0 right-0 h-16 ui-topbar backdrop-blur-xl border-t flex items-center justify-around z-35 px-2 pb-[env(safe-area-inset-bottom,0px)] shadow-[0_-4px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.35)]"
+            className="md:hidden fixed bottom-0 left-0 right-0 h-16 ui-topbar backdrop-blur-xl border-t flex items-center justify-around z-35 px-1 pb-[env(safe-area-inset-bottom,0px)] shadow-[0_-4px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.35)]"
           >
-            {/* 1. Dashboard */}
+            {/* 1. Home / Executive Dashboard */}
             <button
               type="button"
               onClick={() => {
                 setActiveSection("tasks");
                 setTaskViewMode("matrix");
               }}
-              className={`flex flex-col items-center gap-1 bg-transparent border-0 cursor-pointer p-1.5 min-w-[52px] transition-all active:scale-95 ${
-                activeSection === "tasks" 
+              className={`flex-1 flex flex-col items-center justify-center gap-1 bg-transparent border-0 cursor-pointer py-1 min-h-[48px] transition-all active:scale-95 ${
+                (activeSection === "tasks" || activeSection === "dashboard") && taskViewMode === "matrix"
                   ? "text-[var(--accent-primary)] font-bold" 
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-medium"
               }`}
             >
-              <CheckSquare size={19} strokeWidth={activeSection === "tasks" ? 2.5 : 1.8} />
-              <span className="text-[10px] tracking-tight">Dashboard</span>
+              <LayoutDashboard size={19} strokeWidth={(activeSection === "tasks" || activeSection === "dashboard") && taskViewMode === "matrix" ? 2.5 : 1.8} />
+              <span className="text-[10.5px] tracking-tight">Home</span>
             </button>
 
-            {/* 2. Focus Cockpit */}
+            {/* 2. Tasks / Matrix Workspace */}
+            <button
+              type="button"
+              onClick={() => {
+                setActiveSection("tasks");
+                setTaskViewMode("list");
+              }}
+              className={`flex-1 flex flex-col items-center justify-center gap-1 bg-transparent border-0 cursor-pointer py-1 min-h-[48px] transition-all active:scale-95 ${
+                activeSection === "tasks" && taskViewMode !== "matrix"
+                  ? "text-[var(--accent-primary)] font-bold" 
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-medium"
+              }`}
+            >
+              <CheckSquare size={19} strokeWidth={activeSection === "tasks" && taskViewMode !== "matrix" ? 2.5 : 1.8} />
+              <span className="text-[10.5px] tracking-tight">Tasks</span>
+            </button>
+
+            {/* 3. Focus Cockpit */}
             <button
               type="button"
               onClick={() => setActiveSection("focus")}
-              className={`flex flex-col items-center gap-1 bg-transparent border-0 cursor-pointer p-1.5 min-w-[52px] transition-all active:scale-95 ${
+              className={`flex-1 flex flex-col items-center justify-center gap-1 bg-transparent border-0 cursor-pointer py-1 min-h-[48px] transition-all active:scale-95 ${
                 activeSection === "focus" 
                   ? "text-[var(--accent-primary)] font-bold" 
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-medium"
               }`}
             >
               <Flame size={19} strokeWidth={activeSection === "focus" ? 2.5 : 1.8} />
-              <span className="text-[10px] tracking-tight">Focus</span>
+              <span className="text-[10.5px] tracking-tight">Focus</span>
             </button>
 
-            {/* 3. Central Elevated Quick Actions FAB (TikTok/Instagram style) */}
-            <button
-              type="button"
-              onClick={() => setShowMobileActionSheet(true)}
-              aria-label="Quick Actions"
-              className="w-12 h-12 rounded-full -translate-y-3 bg-[var(--accent-primary)] text-[var(--accent-text)] flex items-center justify-center shadow-lg hover:scale-105 active:scale-90 transition-all cursor-pointer border-2 border-[var(--bg-surface)] shrink-0"
-            >
-              <Plus size={22} strokeWidth={2.8} />
-            </button>
-
-            {/* 4. Notes / Second Brain */}
+            {/* 4. Second Brain / Notes */}
             <button
               type="button"
               onClick={() => setActiveSection("notes")}
-              className={`flex flex-col items-center gap-1 bg-transparent border-0 cursor-pointer p-1.5 min-w-[52px] transition-all active:scale-95 ${
+              className={`flex-1 flex flex-col items-center justify-center gap-1 bg-transparent border-0 cursor-pointer py-1 min-h-[48px] transition-all active:scale-95 ${
                 activeSection === "notes" 
                   ? "text-[var(--accent-primary)] font-bold" 
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-medium"
               }`}
             >
               <BookOpen size={19} strokeWidth={activeSection === "notes" ? 2.5 : 1.8} />
-              <span className="text-[10px] tracking-tight">Notes</span>
+              <span className="text-[10.5px] tracking-tight">Brain</span>
             </button>
 
-            {/* 5. Productivity Hub */}
+            {/* 5. More Workspaces Drawer */}
             <button
               type="button"
-              onClick={() => setActiveSection("utils")}
-              className={`flex flex-col items-center gap-1 bg-transparent border-0 cursor-pointer p-1.5 min-w-[52px] transition-all active:scale-95 ${
-                activeSection === "utils" 
+              onClick={() => setShowMobileMoreSheet(true)}
+              className={`flex-1 flex flex-col items-center justify-center gap-1 bg-transparent border-0 cursor-pointer py-1 min-h-[48px] transition-all active:scale-95 ${
+                showMobileMoreSheet || (activeSection !== "tasks" && activeSection !== "focus" && activeSection !== "notes")
                   ? "text-[var(--accent-primary)] font-bold" 
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-medium"
               }`}
             >
-              <Grid3X3 size={19} strokeWidth={activeSection === "utils" ? 2.5 : 1.8} />
-              <span className="text-[10px] tracking-tight">Hub</span>
+              <Grid3X3 size={19} strokeWidth={showMobileMoreSheet || (activeSection !== "tasks" && activeSection !== "focus" && activeSection !== "notes") ? 2.5 : 1.8} />
+              <span className="text-[10.5px] tracking-tight">More</span>
             </button>
           </nav>
+        )}
+
+        {/* Mobile Contextual Quick Action Floating Action Button (FAB) */}
+        {isMobile && (
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.92 }}
+            onClick={() => {
+              if (typeof navigator !== 'undefined' && navigator.vibrate) {
+                navigator.vibrate([15]);
+              }
+              setShowMobileActionSheet(true);
+            }}
+            aria-label="Quick Actions"
+            className="md:hidden fixed bottom-20 right-4 z-40 w-13 h-13 rounded-full bg-[var(--accent-primary)] text-[var(--accent-text)] flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all cursor-pointer border-2 border-[var(--bg-surface)]"
+            title="Quick Capture & Real-Life Wins"
+          >
+            <Plus size={24} strokeWidth={2.8} />
+          </motion.button>
         )}
       </main>
 
@@ -1021,6 +1050,35 @@ export default function App() {
             onNavigateSection={(sec) => {
               setActiveSection(sec);
             }}
+          />
+        </Suspense>
+      )}
+
+      {/* Mobile More Workspaces & Secondary Engines Sheet */}
+      {isMobile && (
+        <Suspense fallback={null}>
+          <MobileMoreSheet
+            isOpen={showMobileMoreSheet}
+            onClose={() => setShowMobileMoreSheet(false)}
+            onNavigateSection={(sec) => {
+              setActiveSection(sec);
+            }}
+            activeSection={activeSection}
+            onOpenQuickTask={() => {
+              setEditingTask(undefined);
+              setCaptureTarget('inbox');
+              setNewTaskQuadrant('do');
+              setShowTaskModal(true);
+            }}
+            onOpenQuickNote={() => {
+              setActiveSection('notes');
+            }}
+            onOpenExport={() => setShowExportModal(true)}
+            onOpenPromptWise={() => setShowPromptModal(true)}
+            themeMode={theme}
+            onSetThemeMode={setTheme}
+            user={user}
+            onSignOut={() => setUser(null)}
           />
         </Suspense>
       )}

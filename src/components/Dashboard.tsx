@@ -57,6 +57,7 @@ import {
 import { HUB_TOOL_COUNT, PRODUCTIVITY_METHODS, type UtilityId } from './productivity/productivityMethodsData';
 import { Button } from './ui';
 import { DailyMomentumStories } from './dashboard/DailyMomentumStories';
+import { MobileExecutiveDashboard } from './dashboard/MobileExecutiveDashboard';
 
 const FlowCockpitModal = React.lazy(() => import('./focus/FlowCockpitModal').then(m => ({ default: m.FlowCockpitModal })));
 const ResistanceBusterModal = React.lazy(() => import('./productivity/ResistanceBusterModal').then(m => ({ default: m.ResistanceBusterModal })));
@@ -304,6 +305,202 @@ export const Dashboard: React.FC<DashboardProps> = ({
       updateItem(activeItem.id, { quadrant: targetQuadrant });
     }
   };
+
+  if (isMobile) {
+    return (
+      <DndContext 
+        sensors={sensors} 
+        collisionDetection={closestCorners} 
+        onDragStart={handleDragStart}
+        onDragOver={handleDragOver}
+        onDragEnd={handleDragEnd}
+      >
+        <div className="w-full max-w-full min-w-0 py-1 flex flex-col gap-3 overflow-x-hidden">
+          {/* 📱 Mobile Daily Momentum Stories (Instagram / Snapchat / TikTok Inspired) */}
+          <DailyMomentumStories
+            theMainThing={theMainThing}
+            habitStreak={lifeProgression.maxHabitStreak}
+            onOpenFlowCockpit={(task) => {
+              if (task) setFlowTask(task);
+              setShowFlowCockpit(true);
+            }}
+            onOpenTaskModal={() => onAddTaskClick('do')}
+            onNavigateSection={(sec) => {
+              if (onNavigateSection) onNavigateSection(sec);
+            }}
+          />
+
+          {/* 📱 SANKALP ULTIMATE MOBILE EXECUTIVE DASHBOARD */}
+          <MobileExecutiveDashboard
+            user={user}
+            items={items}
+            activePillar={activePillar}
+            onSelectPillar={onSelectPillar}
+            onAddTaskClick={(qid) => onAddTaskClick(qid || 'do')}
+            onEditTask={onEditTask}
+            onOpenFlowCockpit={(task) => {
+              setFlowTask(task);
+              setShowFlowCockpit(true);
+            }}
+            onNavigateSection={onNavigateSection}
+            onViewChange={onViewChange}
+            onNavigateToUtils={onNavigateToUtils}
+            theMainThing={theMainThing}
+            lifeProgression={lifeProgression}
+            stats={stats}
+            renderMatrixContent={() => (
+              <div className="grid gap-4 w-full grid-cols-1 auto-rows-auto pb-4">
+                {QUADRANTS.map(q => (
+                  <QuadrantCard
+                    key={q.id}
+                    quadrantId={q.id}
+                    activePillar={activePillar}
+                    isMobile={true}
+                    onAddTaskClick={() => onAddTaskClick(q.id)}
+                    onEditTask={onEditTask}
+                    onSelectPillar={onSelectPillar}
+                    onStartFocus={(task) => {
+                      setFlowTask(task);
+                      setShowFlowCockpit(true);
+                    }}
+                    onBustResistance={(task) => {
+                      setResistanceTask(task);
+                      setShowResistanceBuster(true);
+                    }}
+                  />
+                ))}
+              </div>
+            )}
+            renderTelemetryContent={() => (
+              <div className="flex flex-col gap-3 pb-4">
+                <div className="grid gap-2.5 grid-cols-2">
+                  <MetricCard 
+                    title="Active Queue" 
+                    value={stats.totalActive} 
+                    trend={stats.completionRateStr} 
+                    trendLabel="done"
+                    icon={CheckSquare} 
+                    colorScheme="green" 
+                    subtitle="Active queue"
+                    progressPercent={stats.completionRate}
+                    onClick={() => onViewChange ? onViewChange('list') : onAddTaskClick('do')}
+                  />
+                  <MetricCard 
+                    title="Q1 Do First" 
+                    value={stats.q1DoTasks} 
+                    trend={stats.q1DoTasks > 6 ? 'Cap Alert' : stats.q1DoTasks > 0 ? 'Urgent' : 'Clear'} 
+                    icon={Flame} 
+                    colorScheme={stats.q1DoTasks > 6 ? 'red' : stats.q1DoTasks > 0 ? 'amber' : 'green'} 
+                    subtitle="Top urgency"
+                    progressPercent={stats.q1CapPercent}
+                    onClick={() => {
+                      if (morningFrog) {
+                        setFlowTask(morningFrog);
+                        setShowFlowCockpit(true);
+                      } else {
+                        onAddTaskClick('do');
+                      }
+                    }}
+                  />
+                  <MetricCard 
+                    title="7D Velocity" 
+                    value={stats.doneThisWeek} 
+                    trend={stats.doneThisWeek > 0 ? `+${stats.doneThisWeek}` : '0'} 
+                    trendLabel="this wk"
+                    icon={TrendingUp} 
+                    colorScheme="green" 
+                    subtitle="Velocity"
+                    progressPercent={stats.velocityRate}
+                    onClick={() => onNavigateSection?.('analytics')}
+                  />
+                  <MetricCard 
+                    title="Pillar Share" 
+                    value={`${stats.pillarShare}%`} 
+                    trend={`${stats.pillarActive} active`}
+                    icon={Target} 
+                    colorScheme="purple" 
+                    subtitle="Distribution"
+                    progressPercent={stats.pillarShare}
+                    onClick={handleCyclePillar}
+                  />
+                </div>
+
+                {/* 5 Pillars Balance Bars */}
+                <div 
+                  className="p-3.5 rounded-2xl border flex flex-col gap-2.5 shadow-xs"
+                  style={{
+                    background: 'var(--bg-surface)',
+                    borderColor: 'var(--border-default)',
+                  }}
+                >
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--accent-ink)] font-bold flex items-center gap-1.5">
+                    <Sparkles size={12} />
+                    <span>5 Pillars Balance</span>
+                  </span>
+                  <div className="space-y-2">
+                    {[
+                      { label: 'Mind (Mental)', data: lifeProgression.mental, color: '#4d9eff' },
+                      { label: 'Body (Physical)', data: lifeProgression.physical, color: '#00d97e' },
+                      { label: 'Wealth (Financial)', data: lifeProgression.financial, color: '#06b6d4' },
+                      { label: 'People (Relational)', data: lifeProgression.relational, color: '#ff4d7e' },
+                      { label: 'Spirit (Spiritual)', data: lifeProgression.spiritual, color: '#b57bff' },
+                    ].map(p => (
+                      <div key={p.label} className="space-y-1">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="font-medium text-[var(--text-secondary)]">{p.label}</span>
+                          <span className="font-mono text-[11px] text-[var(--text-tertiary)]">{p.data.done}/{p.data.total} ({p.data.pct}%)</span>
+                        </div>
+                        <div className="w-full h-1.5 rounded-full bg-[var(--bg-surface-elevated)] overflow-hidden">
+                          <div className="h-full rounded-full transition-all duration-500" style={{ width: `${p.data.pct}%`, backgroundColor: p.color }} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+          />
+
+          {/* Drag Overlay */}
+          <DragOverlay>
+            {activeTask ? (
+              <div className="p-3.5 rounded-2xl bg-[var(--bg-surface-elevated)] border-2 border-[var(--accent-primary)] shadow-2xl opacity-90 scale-105 pointer-events-none">
+                <span className="font-semibold text-sm text-[var(--text-primary)]">{activeTask.title}</span>
+              </div>
+            ) : null}
+          </DragOverlay>
+
+          {/* Lazy Modals */}
+          <React.Suspense fallback={null}>
+            {showFlowCockpit && flowTask && (
+              <FlowCockpitModal
+                isOpen={showFlowCockpit}
+                task={flowTask}
+                onClose={() => setShowFlowCockpit(false)}
+              />
+            )}
+            {showResistanceBuster && resistanceTask && (
+              <ResistanceBusterModal
+                isOpen={showResistanceBuster}
+                task={resistanceTask}
+                onClose={() => setShowResistanceBuster(false)}
+              />
+            )}
+            {showSectionDirectory && (
+              <SectionDirectoryModal
+                isOpen={showSectionDirectory}
+                onClose={() => setShowSectionDirectory(false)}
+                onNavigateSection={(sec) => {
+                  onNavigateSection?.(sec);
+                  setShowSectionDirectory(false);
+                }}
+              />
+            )}
+          </React.Suspense>
+        </div>
+      </DndContext>
+    );
+  }
 
   return (
     <DndContext 

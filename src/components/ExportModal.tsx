@@ -98,33 +98,16 @@ export const ExportModal = ({ isOpen, onClose }: ExportModalProps) => {
 
   return (
     <div 
-      style={{
-        position: "fixed",
-        inset: 0,
-        background: "rgba(0, 0, 0, 0.72)",
-        backdropFilter: "blur(12px)",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        zIndex: 100,
-        padding: 16
-      }}
+      className="fixed inset-0 bg-black/75 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 z-[100] transition-opacity"
       onClick={onClose}
     >
       <div 
-        style={{
-          width: "100%",
-          maxWidth: 580,
-          background: "var(--bg-surface)",
-          border: "1px solid var(--border-default)",
-          borderRadius: 16,
-          boxShadow: "var(--shadow-modal)",
-          display: "flex",
-          flexDirection: "column",
-          overflow: "hidden"
-        }}
+        className="w-full max-w-xl bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-t-3xl sm:rounded-2xl shadow-[var(--shadow-modal)] flex flex-col overflow-hidden max-h-[92vh] sm:max-h-[85vh] animate-in fade-in zoom-in-95 duration-150"
         onClick={e => e.stopPropagation()}
       >
+        {/* Mobile Tactile Grabber Handle */}
+        <div className="w-12 h-1.5 rounded-full bg-[var(--border-default)] mx-auto mt-2.5 -mb-1 shrink-0 sm:hidden" />
+
         {/* Header */}
         <div 
           style={{

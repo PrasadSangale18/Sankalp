@@ -192,12 +192,15 @@ export const EveningChronicleModal: React.FC<EveningChronicleModalProps> = ({
   return (
     <div 
       onClick={onClose}
-      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-6"
     >
       <div 
         onClick={e => e.stopPropagation()}
-        className="w-full max-w-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-3xl p-5 sm:p-7 shadow-2xl relative overflow-hidden flex flex-col gap-6 max-h-[90vh] overflow-y-auto text-[var(--text-primary)]"
+        className="w-full max-w-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-t-3xl sm:rounded-3xl p-5 sm:p-7 shadow-2xl relative overflow-hidden flex flex-col gap-5 max-h-[92vh] sm:max-h-[90vh] overflow-y-auto text-[var(--text-primary)] animate-in fade-in zoom-in-95 duration-150"
       >
+        {/* Mobile Grabber Handle */}
+        <div className="w-12 h-1.5 rounded-full bg-[var(--border-default)] mx-auto mt-2.5 -mb-2 shrink-0 sm:hidden" />
+
         {/* Subtle Ambient Glow */}
         <div className="absolute top-0 left-1/4 w-80 h-32 bg-[var(--accent-primary)]/10 blur-3xl pointer-events-none rounded-full" />
 

@@ -396,14 +396,16 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
 
   const content = (
     <AnimatePresence>
-      <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-xl">
+      <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-6 bg-black/85 backdrop-blur-xl">
         <motion.div
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.94 }}
+          initial={{ opacity: 0, y: 30, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 30, scale: 0.98 }}
           transition={{ duration: 0.2 }}
-          className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-3xl shadow-[0_24px_64px_rgba(0,0,0,0.85)] flex flex-col text-[var(--text-primary)]"
+          className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-t-3xl sm:rounded-3xl shadow-[0_24px_64px_rgba(0,0,0,0.85)] flex flex-col text-[var(--text-primary)]"
         >
+          {/* Mobile Tactile Grabber Handle */}
+          <div className="w-12 h-1.5 rounded-full bg-[var(--border-default)] mx-auto mt-2.5 -mb-1 shrink-0 sm:hidden" />
           {/* Top Control Bar */}
           <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border-default)] shrink-0 gap-4">
             <div className="flex items-center gap-3 min-w-0 flex-1">

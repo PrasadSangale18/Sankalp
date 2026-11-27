@@ -232,13 +232,15 @@ export const SectionDirectoryModal: React.FC<SectionDirectoryModalProps> = ({
   });
 
   const content = (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/75 backdrop-blur-md animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-5 bg-black/75 backdrop-blur-md animate-in fade-in duration-200">
       <div 
-        className="w-full max-w-5xl max-h-[92vh] flex flex-col rounded-3xl bg-[var(--bg-base)] border border-[var(--border-default)] shadow-2xl overflow-hidden font-sans text-[var(--text-primary)]"
+        className="w-full max-w-5xl max-h-[92vh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-[var(--bg-base)] border border-[var(--border-default)] shadow-2xl overflow-hidden font-sans text-[var(--text-primary)]"
         role="dialog"
         aria-modal="true"
         aria-labelledby="section-directory-title"
       >
+        {/* Mobile Tactile Grabber Handle */}
+        <div className="w-12 h-1.5 rounded-full bg-[var(--border-default)] mx-auto mt-2.5 -mb-1 shrink-0 sm:hidden" />
         {/* Modal Header */}
         <div className="px-5 sm:px-6 py-4 sm:py-5 border-b border-[var(--border-default)] flex items-start justify-between gap-4 bg-[var(--bg-surface)] shrink-0">
           <div>
