@@ -694,7 +694,10 @@ export default function App() {
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.18, ease: "easeOut" }}
                 >
-                  <InboxView onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }} />
+                  <InboxView 
+                    onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }} 
+                    onBackToMatrix={() => setTaskViewMode('matrix')}
+                  />
                 </motion.div>
               )}
             </AnimatePresence>

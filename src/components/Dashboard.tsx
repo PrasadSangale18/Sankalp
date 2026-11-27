@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { 
   DndContext, 
   DragOverlay, 
@@ -341,7 +342,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
           {/* Quick Header Actions: View Switcher (Matrix vs Life Cockpit) + Add Task */}
           <div className="flex items-center gap-2 shrink-0 flex-wrap">
             <div
-              className="flex items-center p-0.5 rounded-xl border"
+              className="flex items-center p-0.5 rounded-xl border relative"
               style={{
                 background: 'var(--bg-surface)',
                 borderColor: 'var(--border-default)',
@@ -350,24 +351,36 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <button
                 type="button"
                 onClick={() => setDashboardTab('matrix')}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-semibold whitespace-nowrap transition-all cursor-pointer"
+                className="relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-semibold whitespace-nowrap transition-all cursor-pointer z-10 select-none"
                 style={{
-                  background: dashboardTab === 'matrix' ? 'var(--accent-bg)' : 'transparent',
                   color: dashboardTab === 'matrix' ? 'var(--accent-ink)' : 'var(--text-secondary)',
                 }}
               >
+                {dashboardTab === 'matrix' && (
+                  <motion.div
+                    layoutId="activeDashboardTabPill"
+                    transition={{ type: "spring", bounce: 0.2, duration: 0.3 }}
+                    className="absolute inset-0 rounded-lg bg-[var(--accent-bg)] border border-[var(--accent-border)] -z-10"
+                  />
+                )}
                 <CheckSquare size={13} />
                 <span>Matrix</span>
               </button>
               <button
                 type="button"
                 onClick={() => setDashboardTab('life-overview')}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-semibold whitespace-nowrap transition-all cursor-pointer"
+                className="relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-semibold whitespace-nowrap transition-all cursor-pointer z-10 select-none"
                 style={{
-                  background: dashboardTab === 'life-overview' ? 'var(--accent-bg)' : 'transparent',
                   color: dashboardTab === 'life-overview' ? 'var(--accent-ink)' : 'var(--text-secondary)',
                 }}
               >
+                {dashboardTab === 'life-overview' && (
+                  <motion.div
+                    layoutId="activeDashboardTabPill"
+                    transition={{ type: "spring", bounce: 0.2, duration: 0.3 }}
+                    className="absolute inset-0 rounded-lg bg-[var(--accent-bg)] border border-[var(--accent-border)] -z-10"
+                  />
+                )}
                 <Sparkles size={13} />
                 <span>Life Cockpit</span>
               </button>
@@ -669,15 +682,21 @@ export const Dashboard: React.FC<DashboardProps> = ({
         </div>
 
         {/* Dynamic Display: Matrix or Life Dimensions Cockpit */}
-        {dashboardTab === 'matrix' ? (
-          /* Symmetrical Eisenhower Matrix Quadrants */
-          <div 
-            className={`grid gap-4 w-full ${
-              isMobile 
-                ? 'grid-cols-1 auto-rows-auto' 
-                : 'grid-cols-1 md:grid-cols-2 min-h-[560px] pb-6'
-            }`}
-          >
+        <AnimatePresence mode="popLayout" initial={false}>
+          {dashboardTab === 'matrix' ? (
+            /* Symmetrical Eisenhower Matrix Quadrants */
+            <motion.div 
+              key="matrix"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.15, ease: "easeOut" }}
+              className={`grid gap-4 w-full ${
+                isMobile 
+                  ? 'grid-cols-1 auto-rows-auto' 
+                  : 'grid-cols-1 md:grid-cols-2 min-h-[560px] pb-6'
+              }`}
+            >
             {QUADRANTS.map(q => (
               <SortableContext key={q.id} items={qTasks.filter(t => t.quadrant === q.id).map(t => t.id)}>
                 <QuadrantCard 
@@ -698,12 +717,19 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 />
               </SortableContext>
             ))}
-          </div>
-        ) : (
-          /* =========================================================================
-             TRUE DASHBOARD OF LIFE COCKPIT (Second Brain, Health, Wealth & Pillars)
-             ========================================================================= */
-          <div className="space-y-5 animate-in fade-in duration-200">
+            </motion.div>
+          ) : (
+            /* =========================================================================
+               TRUE DASHBOARD OF LIFE COCKPIT (Second Brain, Health, Wealth & Pillars)
+               ========================================================================= */
+            <motion.div
+              key="life-overview"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.15, ease: "easeOut" }}
+              className="space-y-5"
+            >
             {/* 3 Core Life Dimensions Row */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {/* 1. Second Brain (Mental Vault) */}
@@ -944,8 +970,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 })}
               </div>
             </div>
-          </div>
+          </motion.div>
         )}
+        </AnimatePresence>
       </div>
 
       <DragOverlay>

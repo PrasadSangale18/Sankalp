@@ -259,7 +259,7 @@ export const ListView = ({ onEditTask, onBackToMatrix }: { onEditTask: (item: It
   );
 };
 
-export const InboxView = ({ onEditTask }: { onEditTask: (item: Item) => void }) => {
+export const InboxView = ({ onEditTask, onBackToMatrix }: { onEditTask: (item: Item) => void; onBackToMatrix?: () => void }) => {
   const items = useStore(state => state.items);
   const updateItem = useStore(state => state.updateItem);
   const trashItem = useStore(state => state.trashItem);
@@ -280,6 +280,15 @@ export const InboxView = ({ onEditTask }: { onEditTask: (item: Item) => void }) 
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          {onBackToMatrix && (
+            <button
+              type="button"
+              onClick={onBackToMatrix}
+              className="px-2.5 py-1 rounded-lg bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-xs font-semibold text-[var(--text-primary)] flex items-center gap-1.5 transition-all cursor-pointer active:scale-95 shrink-0"
+            >
+              <span>← Matrix</span>
+            </button>
+          )}
           <div style={{ width: 28, height: 28, borderRadius: 8, background: "rgba(255,255,255,0.06)", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <Inbox size={15} color="var(--text-secondary)" />
           </div>
