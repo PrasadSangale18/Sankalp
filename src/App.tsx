@@ -95,8 +95,8 @@ const PATH_TO_SECTION: Record<string, string> = {
   '/focus': 'focus',
   '/habits': 'habits',
   '/notes': 'notes',
-  '/projects': 'tasks',
-  '/goals': 'tasks',
+  '/projects': 'projects',
+  '/goals': 'projects',
   '/organizer': 'organizer',
   '/canvas': 'mindmap',
   '/mindmap': 'mindmap',
@@ -123,8 +123,8 @@ const SECTION_TO_PATH: Record<string, string> = {
   focus: '/focus',
   habits: '/habits',
   notes: '/notes',
-  projects: '/',
-  goals: '/',
+  projects: '/projects',
+  goals: '/projects',
   organizer: '/organizer',
   mindmap: '/canvas',
   journal: '/journal',
@@ -161,11 +161,32 @@ const SECTION_TITLES: Record<string, string> = {
   'design-system': 'Design System'
 };
 
+const getNormalizedPath = (rawPath: string): string => {
+  let p = rawPath.replace(/\/+$/, '') || '/';
+  const base = (import.meta.env.BASE_URL || '').replace(/\/+$/, '');
+  if (base && base !== '/' && p.startsWith(base)) {
+    p = p.slice(base.length) || '/';
+  }
+  if (p.startsWith('/Sankalp')) {
+    p = p.slice(8) || '/';
+  }
+  return p;
+};
+
+const getTargetPath = (sec: string): string => {
+  const relPath = SECTION_TO_PATH[sec] || '/';
+  const base = (import.meta.env.BASE_URL || '').replace(/\/+$/, '');
+  if (base && base !== '/') {
+    return relPath === '/' ? `${base}/` : `${base}${relPath}`;
+  }
+  return relPath;
+};
+
 const getInitialSection = (): string => {
   if (typeof window !== 'undefined') {
-    const path = window.location.pathname.replace(/\/+$/, '') || '/';
-    if (PATH_TO_SECTION[path]) {
-      return PATH_TO_SECTION[path];
+    const norm = getNormalizedPath(window.location.pathname);
+    if (PATH_TO_SECTION[norm]) {
+      return PATH_TO_SECTION[norm];
     }
   }
   return 'tasks';
@@ -221,7 +242,7 @@ export default function App() {
   const setActiveSection = useCallback((sec: string) => {
     setActiveSectionState(sec);
     if (typeof window !== 'undefined') {
-      const targetPath = SECTION_TO_PATH[sec] || '/';
+      const targetPath = getTargetPath(sec);
       if (window.location.pathname !== targetPath) {
         window.history.pushState({ section: sec }, '', targetPath);
       }
@@ -230,8 +251,8 @@ export default function App() {
 
   useEffect(() => {
     const handlePopState = (e: PopStateEvent) => {
-      const path = window.location.pathname.replace(/\/+$/, '') || '/';
-      const sec = PATH_TO_SECTION[path] || e.state?.section || 'tasks';
+      const norm = getNormalizedPath(window.location.pathname);
+      const sec = PATH_TO_SECTION[norm] || e.state?.section || 'tasks';
       setActiveSectionState(sec);
     };
 
@@ -441,6 +462,9 @@ export default function App() {
       <Sidebar 
         currentTab={activeSection}
         onTabChange={(tab) => {
+          if (tab === 'tasks') {
+            setTaskViewMode('matrix');
+          }
           setActiveSection(tab);
           if (typeof window !== 'undefined' && window.innerWidth < 1024) {
             setSidebarOpen(false);
@@ -539,7 +563,7 @@ export default function App() {
             minWidth: 0,
             overflowX: 'hidden',
             padding: isMobile ? 14 : (activeSection === 'mindmap' ? 0 : 24), 
-            paddingBottom: isMobile ? (activeSection === 'mindmap' ? 50 : 100) : (activeSection === 'mindmap' ? 0 : 80),
+            paddingBottom: isMobile ? (activeSection === 'mindmap' ? 50 : 120) : (activeSection === 'mindmap' ? 0 : 80),
             display: 'flex',
             flexDirection: 'column',
             minHeight: 0
@@ -854,6 +878,50 @@ export default function App() {
             </Suspense>
           )}
 
+          {/* 9. PROJECTS & GOALS HIERARCHY WORKSPACE */}
+          {(activeSection === "projects" || activeSection === "goals") && (
+            <Suspense fallback={<SankalpLoadingFallback message="Loading Projects & Goals..." />}>
+              <ProjectsView 
+                onEditTask={(task) => { 
+                  setEditingTask(task); 
+                  setTaskModalType(task.type);
+                  setTaskModalProjectId(task.projectId);
+                  setTaskModalGoalId(task.goalId);
+                  setShowTaskModal(true); 
+                }}
+                onNewGoal={() => {
+                  setEditingTask(undefined);
+                  setTaskModalType('goal');
+                  setTaskModalProjectId(undefined);
+                  setTaskModalGoalId(undefined);
+                  setCaptureTarget('quadrant');
+                  setShowTaskModal(true);
+                }}
+                onNewProject={(goalId) => {
+                  setEditingTask(undefined);
+                  setTaskModalType('project');
+                  setTaskModalProjectId(undefined);
+                  setTaskModalGoalId(goalId);
+                  setCaptureTarget('quadrant');
+                  setShowTaskModal(true);
+                }}
+                onNewTaskInProject={(projId, pil) => {
+                  setEditingTask(undefined);
+                  setTaskModalType('task');
+                  setTaskModalProjectId(projId);
+                  setTaskModalGoalId(undefined);
+                  if (pil) setActivePillar(pil as PillarId);
+                  setCaptureTarget('quadrant');
+                  setShowTaskModal(true);
+                }}
+                onBackToMatrix={() => {
+                  setTaskViewMode('matrix');
+                  setActiveSection('tasks');
+                }}
+              />
+            </Suspense>
+          )}
+
           {activeSection === "inbox" && <InboxView onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }} />}
           {activeSection === "import" && (
             <Suspense fallback={<SankalpLoadingFallback message="Loading Data Importer..." />}>
@@ -999,7 +1067,7 @@ export default function App() {
               setShowMobileActionSheet(true);
             }}
             aria-label="Quick Actions"
-            className="md:hidden fixed bottom-20 right-4 z-40 w-13 h-13 rounded-full bg-[var(--accent-primary)] text-[var(--accent-text)] flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all cursor-pointer border-2 border-[var(--bg-surface)]"
+            className="md:hidden fixed bottom-[72px] right-3 sm:right-4 z-40 w-12 h-12 rounded-full bg-[var(--accent-primary)] text-[var(--accent-text)] flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all cursor-pointer border-2 border-[var(--bg-surface)] backdrop-blur-md"
             title="Quick Capture & Real-Life Wins"
           >
             <Plus size={24} strokeWidth={2.8} />

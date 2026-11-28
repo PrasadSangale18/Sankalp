@@ -153,7 +153,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
             className="px-3 py-1.5 rounded-xl bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-xs font-bold text-[var(--text-primary)] flex items-center gap-1.5 transition-all cursor-pointer active:scale-95"
           >
             <Plus size={13} />
-            <span>+ Quick Note</span>
+            <span>Quick Note</span>
           </button>
 
           <button

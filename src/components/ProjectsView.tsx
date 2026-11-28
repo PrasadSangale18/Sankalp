@@ -310,17 +310,19 @@ export const ProjectsView = ({
 
         <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
           <button 
+            type="button"
             onClick={onNewGoal} 
-            className="btn-secondary" 
-            style={{ gap: 6, fontSize: 12, padding: "7px 12px" }}
+            className="btn-secondary inline-flex items-center flex-row gap-1.5 whitespace-nowrap cursor-pointer" 
+            style={{ fontSize: 12, padding: "7px 12px" }}
           >
             <Target size={13} color="#8b5cf6" />
             <span>New Goal</span>
           </button>
           <button 
+            type="button"
             onClick={() => onNewProject()} 
-            className="btn-primary" 
-            style={{ gap: 6, fontSize: 12, padding: "7px 14px" }}
+            className="btn-primary inline-flex items-center flex-row gap-1.5 whitespace-nowrap cursor-pointer" 
+            style={{ fontSize: 12, padding: "7px 14px" }}
           >
             <Plus size={14} strokeWidth={2.5} />
             <span>New Project</span>
@@ -366,10 +368,11 @@ export const ProjectsView = ({
       <div className="flex items-center gap-2 p-1 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] w-fit">
         <button
           type="button"
-          onClick={() => {
+          onClick={(e) => {
+            e.stopPropagation();
+            setViewTab('projects');
             soundEngine.playClick();
             hapticTap();
-            setViewTab('projects');
           }}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
             viewTab === 'projects'
@@ -382,10 +385,11 @@ export const ProjectsView = ({
         </button>
         <button
           type="button"
-          onClick={() => {
+          onClick={(e) => {
+            e.stopPropagation();
+            setViewTab('goals');
             soundEngine.playClick();
             hapticTap();
-            setViewTab('goals');
           }}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
             viewTab === 'goals'
@@ -804,8 +808,9 @@ export const ProjectsView = ({
             <p style={{ maxWidth: 360, margin: "0 auto 14px", lineHeight: 1.5 }}>
               Group related tasks into a Project and align them with your Life Pillars and long-term Goals.
             </p>
-            <button onClick={() => onNewProject()} className="btn-primary" style={{ padding: "8px 16px" }}>
-              Create Your First Project
+            <button onClick={() => onNewProject()} className="btn-primary inline-flex items-center justify-center flex-row gap-2 whitespace-nowrap cursor-pointer" style={{ padding: "8px 16px" }}>
+              <Plus size={14} strokeWidth={2.5} />
+              <span>Create Your First Project</span>
             </button>
           </div>
         )}
@@ -1050,7 +1055,7 @@ export const ProjectsView = ({
               <p style={{ maxWidth: 380, margin: "0 auto 16px", lineHeight: 1.5 }}>
                 Define high-leverage Life Goals. Break them into milestone checkpoints and connect your operational projects.
               </p>
-              <button onClick={onNewGoal} className="btn-primary" style={{ padding: "8px 18px", gap: 6 }}>
+              <button onClick={onNewGoal} className="btn-primary inline-flex items-center justify-center flex-row gap-2 whitespace-nowrap cursor-pointer" style={{ padding: "8px 18px" }}>
                 <Target size={14} />
                 <span>Create Your First Life Goal</span>
               </button>

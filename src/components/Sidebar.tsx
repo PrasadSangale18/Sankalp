@@ -14,7 +14,9 @@ import {
   Download,
   Sliders,
   Wrench,
-  Layers
+  Layers,
+  BookMarked,
+  Target
 } from 'lucide-react';
 import { SidebarToggleButton } from './SidebarToggleButton';
 import { SankalpLogo } from './LifeOSLogo';
@@ -108,6 +110,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       category: 'EXECUTION & FOCUS',
       items: [
         { id: 'tasks', name: 'Dashboard', icon: CheckSquare },
+        { id: 'projects', name: 'Projects & Goals', icon: Target },
         { id: 'focus', name: 'Focus Timer', icon: Clock },
         { id: 'habits', name: 'Habits & Routines', icon: Flame }
       ]
@@ -116,6 +119,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       category: 'SECOND BRAIN & KNOWLEDGE',
       items: [
         { id: 'notes', name: 'Notes & Knowledge', icon: BookOpen },
+        { id: 'journal', name: 'Daily Journal', icon: BookMarked },
         { id: 'mindmap', name: 'Mind Map', icon: Compass },
         { id: 'organizer', name: 'Smart Organizer', icon: Cpu }
       ]

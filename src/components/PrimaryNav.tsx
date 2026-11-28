@@ -11,7 +11,8 @@ import {
   Layers,
   Wrench,
   Trophy,
-  Cpu
+  Cpu,
+  BookMarked
 } from 'lucide-react';
 import {
   DropdownMenu,
@@ -51,6 +52,7 @@ export const PRIMARY_GROUPS: { name: string; items: NavItem[] }[] = [
 ];
 
 export const MORE_ITEMS: NavItem[] = [
+  { id: 'journal', label: 'Daily Journal', icon: BookMarked },
   { id: 'organizer', label: 'Smart Organizer', icon: Cpu },
   { id: 'utils', label: 'Productivity Hub', icon: Wrench },
   { id: 'analytics', label: 'Scoreboard', icon: Trophy },
