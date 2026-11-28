@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { useStore } from '../store';
 import { PILLARS, QUADRANTS } from '../theme/tokens';
 import type { QuadrantId } from '../theme/tokens';
+import { calculateGamificationProfile } from '../utils/gamification';
 import { 
   Trophy,
   Brain,
@@ -84,39 +85,14 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
     return activeItems.filter(i => i.pillar === 'financial');
   }, [activeItems]);
 
-  // Holistic Life Journal & Habit Telemetry
-  const journalEntries = useMemo(() => {
-    return items.filter(i => !i.deletedAt && i.type === 'journal');
-  }, [items]);
-
-  const totalHabitCompletions = useMemo(() => {
-    let count = 0;
-    activeItems.forEach(i => {
-      if (i.habitHistory) {
-        count += Object.values(i.habitHistory).filter(Boolean).length;
-      }
-    });
-    return count;
-  }, [activeItems]);
-
-  // Player RPG Level & XP Engine (Unified across all 5 Life Domains)
-  const totalCompleted = completedTasks.length;
-  const totalProgressionPoints = totalCompleted * 4 + journalEntries.length * 3 + secondBrainNotes.length * 2 + Math.floor(totalHabitCompletions * 0.8);
-  const playerLevel = Math.max(1, Math.floor(totalProgressionPoints / 16) + 1);
-  const playerXP = (totalCompleted * 60) + (secondBrainNotes.length * 35) + (journalEntries.length * 75) + (totalHabitCompletions * 20);
-  const xpCurrentLevel = (totalProgressionPoints % 16) * 25;
-  const xpRequiredForNext = 400;
-  const xpProgressPercent = Math.min(100, Math.round((xpCurrentLevel / xpRequiredForNext) * 100));
-
-  const LEVEL_TITLES = [
-    'Initiate of Intention',
-    'Momentum Apprentice',
-    'Focus Practitioner',
-    'Execution Specialist',
-    'Deep Work Sovereign',
-    'Autonomous Life Master'
-  ];
-  const playerTitle = LEVEL_TITLES[Math.min(playerLevel - 1, LEVEL_TITLES.length - 1)];
+  // Player RPG Level & XP Engine (Unified across all 5 Life Domains & 100% ground in database)
+  const gamification = useMemo(() => calculateGamificationProfile(items), [items]);
+  const playerLevel = gamification.level;
+  const playerTitle = gamification.levelTitle;
+  const playerXP = gamification.totalXP;
+  const xpCurrentLevel = gamification.xpInCurrentLevel;
+  const xpRequiredForNext = 250;
+  const xpProgressPercent = gamification.progressPercent;
 
   // Velocity in selected window
   const windowDays = timeWindow === '7d' ? 7 : timeWindow === '30d' ? 30 : 90;
@@ -474,6 +450,30 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
               <span className="text-[11px] font-mono text-[var(--text-secondary)] font-semibold">
                 {xpCurrentLevel} / {xpRequiredForNext} XP to Level {playerLevel + 1}
               </span>
+            </div>
+
+            {/* XP Breakdown Chips */}
+            <div className="mt-2.5 flex items-center gap-1.5 flex-wrap">
+              <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
+                Tasks: +{gamification.breakdown.tasksXP} XP
+              </span>
+              <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
+                Notes: +{gamification.breakdown.notesXP} XP
+              </span>
+              <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
+                Habits: +{gamification.breakdown.habitsXP} XP
+              </span>
+              <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
+                Focus: +{gamification.breakdown.focusXP} XP
+              </span>
+              <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
+                Reflections: +{gamification.breakdown.journalXP} XP
+              </span>
+              {gamification.breakdown.goalsXP > 0 && (
+                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                  Goals: +{gamification.breakdown.goalsXP} XP
+                </span>
+              )}
             </div>
           </div>
         </div>

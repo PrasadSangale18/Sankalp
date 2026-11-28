@@ -54,6 +54,7 @@ const EveningChronicleModal = safeLazy(() => import('./components/productivity/E
 const ProcrastinationLabModal = safeLazy(() => import('./components/canvas/ProcrastinationLabModal').then(m => ({ default: m.ProcrastinationLabModal })));
 const MobileQuickActionSheet = safeLazy(() => import('./components/mobile/MobileQuickActionSheet').then(m => ({ default: m.MobileQuickActionSheet })));
 const MobileMoreSheet = safeLazy(() => import('./components/mobile/MobileMoreSheet').then(m => ({ default: m.MobileMoreSheet })));
+const JournalView = safeLazy(() => import('./components/views/JournalView').then(m => ({ default: m.JournalView })));
 
 import { FONT_URL } from './theme/tokens';
 import { HUB_TOOL_COUNT } from './components/productivity/productivityMethodsData';
@@ -845,41 +846,12 @@ export default function App() {
 
           {/* 8. DAILY JOURNAL & EVENING CHRONICLE */}
           {activeSection === "journal" && (
-            <div className="max-w-4xl mx-auto w-full py-4 space-y-4">
-              <div className="rounded-2xl p-6 bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[0_4px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.3)] space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-[var(--border-default)]">
-                  <div>
-                    <h2 className="text-xl font-black text-[var(--text-primary)]">Daily Journal & Evening Chronicle</h2>
-                    <p className="text-xs text-[var(--text-secondary)] font-medium">Daily win reflection, energy pulse calibration, and closing ritual</p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setShowJournalModal(true)}
-                    className="sankalp-btn-primary px-4 py-2 rounded-xl text-xs font-bold cursor-pointer shadow-xs active:scale-95 transition-all"
-                  >
-                    Open Evening Chronicle
-                  </button>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="p-4 rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] shadow-2xs">
-                    <span className="text-[10px] font-mono font-bold uppercase text-[var(--text-tertiary)] block">Completed Today</span>
-                    <span className="text-2xl font-black font-mono mt-1 block" style={{ color: 'var(--status-success-ink)' }}>{doneTasks}</span>
-                    <span className="text-[11px] text-[var(--text-secondary)] font-medium">Tasks closed</span>
-                  </div>
-                  <div className="p-4 rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] shadow-2xs">
-                    <span className="text-[10px] font-mono font-bold uppercase text-[var(--text-tertiary)] block">Active Notes</span>
-                    <span className="text-2xl font-black font-mono mt-1 block text-[var(--accent-ink)]">{totalNotesCount}</span>
-                    <span className="text-[11px] text-[var(--text-secondary)] font-medium">Captured insights</span>
-                  </div>
-                  <div className="p-4 rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] shadow-2xs">
-                    <span className="text-[10px] font-mono font-bold uppercase text-[var(--text-tertiary)] block">Focus Momentum</span>
-                    <span className="text-2xl font-black font-mono mt-1 block text-[var(--accent-ink)]">{pt.length ? Math.round((doneTasks / pt.length) * 100) : 0}%</span>
-                    <span className="text-[11px] text-[var(--text-secondary)] font-medium">Tasks closed vs active queue</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <Suspense fallback={<SankalpLoadingFallback message="Loading Daily Journal & Reflections..." />}>
+              <JournalView 
+                onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }}
+                onOpenEveningChronicle={() => setShowJournalModal(true)}
+              />
+            </Suspense>
           )}
 
           {activeSection === "inbox" && <InboxView onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }} />}

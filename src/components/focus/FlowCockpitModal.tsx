@@ -16,6 +16,9 @@ import {
 } from 'lucide-react';
 import type { Item } from '../../types';
 import { useStore } from '../../store';
+import { useToast } from '../common/toastContext';
+import { soundEngine } from '../../utils/soundEngine';
+import { hapticSuccess } from '../../utils/haptics';
 
 interface FlowCockpitModalProps {
   task: Item | null;
@@ -97,6 +100,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
   onCompleteTask
 }) => {
   const { updateItem } = useStore();
+  const { addToast } = useToast();
 
   // Timer Configuration (Default 25 minutes)
   const [totalSeconds, setTotalSeconds] = useState<number>(25 * 60);
@@ -369,10 +373,15 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
 
       updateItem(task.id, { 
         status: 'done',
+        completedAt: Date.now(),
         actualMinutes: elapsedMinutes,
         estimationMultiplier: multiplier
       });
       if (onCompleteTask) onCompleteTask(task.id);
+      
+      soundEngine.playLevelUp();
+      hapticSuccess();
+      addToast('Focus Session Crushed! +150 XP', `Completed "${task.title}" with ${elapsedMinutes}m of deep focus!`, 'success');
     }
     stopAmbientAudio();
     onClose();
@@ -386,6 +395,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
         updateItem(task.id, {
           actualMinutes: (task.actualMinutes || 0) + elapsedMinutes
         });
+        addToast('Focus Time Logged', `Logged ${elapsedMinutes}m of deep focus to "${task.title}".`, 'info');
       }
     }
     stopAmbientAudio();

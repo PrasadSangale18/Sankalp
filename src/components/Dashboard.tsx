@@ -17,6 +17,7 @@ import { QuadrantCard } from './QuadrantCard';
 import { MetricCard } from './common/MetricCard';
 import { useToast } from './common/toastContext';
 import { selectDashboardTasks } from '../utils/selectors';
+import { calculateGamificationProfile } from '../utils/gamification';
 import type { Item } from '../types';
 import { 
   Globe, 
@@ -246,14 +247,14 @@ export const Dashboard: React.FC<DashboardProps> = ({
     const spiritual = calcPillar('spiritual');
     const financial = calcPillar('financial');
 
-    // Gamified Level & Character Progress
-    const lifeLevel = Math.max(1, Math.floor(totalCompleted / 4) + 1);
-    const levelTitle = lifeLevel >= 15 ? 'Grandmaster Sovereign' : lifeLevel >= 10 ? 'Sovereign Architect' : lifeLevel >= 5 ? 'Disciplined Strategist' : 'Initiate of Will';
-    const totalXP = (totalCompleted * 60) + (notes.length * 35) + (maxHabitStreak * 25);
-    const xpBaseForCurrent = (lifeLevel - 1) * 240;
-    const xpInLevel = Math.max(0, totalXP - xpBaseForCurrent);
-    const xpNeededInLevel = 240;
-    const xpProgress = Math.min(100, Math.round((xpInLevel / xpNeededInLevel) * 100));
+    // Gamified Level & Character Progress (Deterministic & 100% ground in database)
+    const gamification = calculateGamificationProfile(items);
+    const lifeLevel = gamification.level;
+    const levelTitle = gamification.levelTitle;
+    const totalXP = gamification.totalXP;
+    const xpInLevel = gamification.xpInCurrentLevel;
+    const xpNeededInLevel = 250;
+    const xpProgress = gamification.progressPercent;
 
     return {
       totalCompleted,
@@ -263,6 +264,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
       xpProgress,
       xpInLevel,
       xpNeededInLevel,
+      gamificationBreakdown: gamification.breakdown,
       notesCount: notes.length,
       recentNotes,
       habitsCount: habits.length,

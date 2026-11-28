@@ -2,6 +2,9 @@ import { useState, useMemo } from 'react';
 import { useStore } from '../store';
 import { PILLARS } from '../theme/tokens';
 import type { Item } from '../types';
+import { useToast } from './common/toastContext';
+import { soundEngine } from '../utils/soundEngine';
+import { hapticSuccess, hapticTap } from '../utils/haptics';
 import { 
   Target, 
   FolderKanban, 
@@ -20,7 +23,10 @@ import {
   Clock,
   Scissors,
   RefreshCw,
-  Calendar
+  Calendar,
+  Circle,
+  Trophy,
+  Layers
 } from 'lucide-react';
 
 interface ProjectsViewProps {
@@ -50,13 +56,58 @@ export const ProjectsView = ({
   const toggleTaskStatus = useStore(state => state.toggleTaskStatus);
   const updateItem = useStore(state => state.updateItem);
   const trashItem = useStore(state => state.trashItem);
+  const { addToast } = useToast();
 
+  const [viewTab, setViewTab] = useState<'projects' | 'goals'>('projects');
   const [filterPillar, setFilterPillar] = useState<string>('all');
   const [filterStatus, setFilterStatus] = useState<'all' | 'active' | 'completed'>('all');
   const [expandedProjects, setExpandedProjects] = useState<Record<string, boolean>>({});
+  const [expandedGoals, setExpandedGoals] = useState<Record<string, boolean>>({});
+  const [newMilestoneTexts, setNewMilestoneTexts] = useState<Record<string, string>>({});
 
   const toggleExpand = (id: string) => {
     setExpandedProjects(prev => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const toggleExpandGoal = (id: string) => {
+    setExpandedGoals(prev => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const handleToggleGoalMilestone = async (goal: Item, milestoneIndex: number) => {
+    const currentList = goal.subtasksList || [];
+    const updated = currentList.map((m, idx) => idx === milestoneIndex ? { ...m, done: !m.done } : m);
+    await updateItem(goal.id, { subtasksList: updated });
+    soundEngine.playTaskDone();
+    hapticSuccess();
+    addToast('Milestone Updated', `Progress updated for "${goal.title}"`, 'success');
+  };
+
+  const handleAddGoalMilestone = async (goal: Item) => {
+    const text = (newMilestoneTexts[goal.id] || '').trim();
+    if (!text) return;
+    const currentList = goal.subtasksList || [];
+    const updated = [...currentList, { id: `m-${Date.now()}`, title: text, done: false }];
+    await updateItem(goal.id, { subtasksList: updated });
+    setNewMilestoneTexts(prev => ({ ...prev, [goal.id]: '' }));
+    soundEngine.playClick();
+    hapticTap();
+    addToast('Milestone Added', `Added milestone to "${goal.title}"`, 'info');
+  };
+
+  const handleToggleGoalStatus = async (goal: Item) => {
+    const nextStatus = goal.status === 'done' ? 'todo' : 'done';
+    await updateItem(goal.id, { 
+      status: nextStatus,
+      completedAt: nextStatus === 'done' ? Date.now() : undefined 
+    });
+    if (nextStatus === 'done') {
+      soundEngine.playLevelUp();
+      hapticSuccess();
+      addToast('Goal Conquered! 🏆 +200 XP', `Achieved major life goal: "${goal.title}"!`, 'success');
+    } else {
+      soundEngine.playClick();
+      addToast('Goal Reactivated', `Goal "${goal.title}" returned to active missions.`, 'info');
+    }
   };
 
   const activeItems = useMemo(() => {
@@ -211,6 +262,16 @@ export const ProjectsView = ({
     });
   }, [projects, filterPillar, filterStatus, tasksByProject]);
 
+  const filteredGoals = useMemo(() => {
+    return goals.filter(g => {
+      if (filterPillar !== 'all' && g.pillar !== filterPillar) return false;
+      const isCompleted = g.status === 'done';
+      if (filterStatus === 'active' && isCompleted) return false;
+      if (filterStatus === 'completed' && !isCompleted) return false;
+      return true;
+    });
+  }, [goals, filterPillar, filterStatus]);
+
   return (
     <div className="w-full px-1 sm:px-2" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       {/* Header bar */}
@@ -301,6 +362,42 @@ export const ProjectsView = ({
         </div>
       </div>
 
+      {/* View Tab Switcher: Projects vs Goals */}
+      <div className="flex items-center gap-2 p-1 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] w-fit">
+        <button
+          type="button"
+          onClick={() => {
+            soundEngine.playClick();
+            hapticTap();
+            setViewTab('projects');
+          }}
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            viewTab === 'projects'
+              ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] shadow-xs'
+              : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+          }`}
+        >
+          <FolderKanban size={14} />
+          <span>Projects ({filteredProjects.length})</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            soundEngine.playClick();
+            hapticTap();
+            setViewTab('goals');
+          }}
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            viewTab === 'goals'
+              ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] shadow-xs'
+              : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+          }`}
+        >
+          <Target size={14} />
+          <span>Goals & Milestones ({filteredGoals.length})</span>
+        </button>
+      </div>
+
       {/* Filter toolbar */}
       <div 
         className="glass-panel" 
@@ -369,7 +466,8 @@ export const ProjectsView = ({
         </div>
       </div>
 
-      {/* Projects List */}
+      {/* Projects List Tab */}
+      {viewTab === 'projects' && (
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         {filteredProjects.map(project => {
           const pTasks = tasksByProject.get(project.id) || [];
@@ -712,6 +810,254 @@ export const ProjectsView = ({
           </div>
         )}
       </div>
+      )}
+
+      {/* Goals & Milestones Tab */}
+      {viewTab === 'goals' && (
+        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          {filteredGoals.map(goal => {
+            const childProjects = projects.filter(p => p.goalId === goal.id || p.goalId === goal.title);
+            const childTasks = childProjects.flatMap(p => tasksByProject.get(p.id) || []);
+            const milestones = goal.subtasksList || [];
+            
+            const doneProjects = childProjects.filter(p => p.status === 'done').length;
+            const doneTasks = childTasks.filter(t => t.status === 'done').length;
+            const doneMilestones = milestones.filter(m => m.done).length;
+
+            const totalCount = childProjects.length + childTasks.length + milestones.length;
+            const totalDone = doneProjects + doneTasks + doneMilestones;
+            const pct = totalCount > 0 ? Math.round((totalDone / totalCount) * 100) : (goal.status === 'done' ? 100 : 0);
+            
+            const isCompleted = goal.status === 'done';
+            const isExpanded = !!expandedGoals[goal.id];
+            const pillarObj = PILLARS.find(p => p.id === goal.pillar);
+            const targetDateStr = goal.targetDate || goal.deadline 
+              ? new Date(goal.targetDate || goal.deadline!).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
+              : 'Continuous Mission';
+
+            return (
+              <div 
+                key={goal.id}
+                className="glass-panel"
+                style={{
+                  padding: "18px 20px",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 14,
+                  borderRadius: 12,
+                  border: `1px solid ${isCompleted ? 'var(--status-success-border)' : (pillarObj ? pillarObj.border : "var(--border-default)")}`,
+                  background: isCompleted ? 'rgba(16, 185, 129, 0.03)' : "var(--bg-surface)"
+                }}
+              >
+                {/* Header */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="flex items-start gap-3 flex-1 min-w-0">
+                    <button
+                      type="button"
+                      onClick={() => handleToggleGoalStatus(goal)}
+                      className={`w-7 h-7 rounded-xl flex items-center justify-center shrink-0 border transition-all cursor-pointer ${
+                        isCompleted 
+                          ? 'bg-emerald-500 border-emerald-500 text-white shadow-xs' 
+                          : 'border-[var(--border-default)] hover:border-emerald-500 text-[var(--text-tertiary)] hover:text-emerald-500'
+                      }`}
+                      title={isCompleted ? "Mark Goal Incomplete" : "Mark Goal Accomplished (+200 XP)"}
+                    >
+                      {isCompleted ? <Check size={16} strokeWidth={3} /> : <Circle size={16} />}
+                    </button>
+
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2 flex-wrap mb-1">
+                        {pillarObj && (
+                          <span 
+                            className="text-[11px] font-semibold px-2 py-0.5 rounded-full flex items-center gap-1"
+                            style={{ background: pillarObj.bg, color: pillarObj.color, border: `1px solid ${pillarObj.border}` }}
+                          >
+                            <span>{pillarObj.name}</span>
+                          </span>
+                        )}
+                        <span className="text-[11px] font-mono text-[var(--text-tertiary)] flex items-center gap-1">
+                          <Calendar size={11} />
+                          <span>Target: {targetDateStr}</span>
+                        </span>
+                        {isCompleted && (
+                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-full flex items-center gap-1">
+                            <Trophy size={11} />
+                            <span>Accomplished (+200 XP)</span>
+                          </span>
+                        )}
+                      </div>
+                      <h3 className={`text-base font-bold text-[var(--text-primary)] leading-snug ${isCompleted ? 'line-through opacity-75' : ''}`}>
+                        {goal.title}
+                      </h3>
+                      {goal.body && (
+                        <p className="text-xs text-[var(--text-secondary)] mt-1 line-clamp-2">
+                          {goal.body}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Actions */}
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => onNewProject(goal.id)}
+                      className="px-2.5 py-1.5 rounded-lg bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-xs font-semibold text-[var(--text-primary)] flex items-center gap-1 transition-all cursor-pointer"
+                      title="Add a linked project to this goal"
+                    >
+                      <Plus size={12} />
+                      <span>Project</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onEditTask(goal)}
+                      className="p-1.5 rounded-lg text-[var(--text-tertiary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] transition-all cursor-pointer"
+                      title="Edit Goal"
+                    >
+                      <Edit3 size={14} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => trashItem(goal.id)}
+                      className="p-1.5 rounded-lg text-[var(--text-tertiary)] hover:text-rose-500 hover:bg-rose-500/10 transition-all cursor-pointer"
+                      title="Delete Goal"
+                    >
+                      <Trash2 size={14} />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Progress Bar & Breakdown */}
+                <div className="space-y-1.5 pt-1">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-semibold text-[var(--text-secondary)] flex items-center gap-1.5">
+                      <Target size={12} className="text-[var(--accent-ink)]" />
+                      <span>Goal Momentum: {pct}%</span>
+                    </span>
+                    <span className="font-mono text-[11px] text-[var(--text-tertiary)]">
+                      {totalDone} of {totalCount} initiatives complete
+                    </span>
+                  </div>
+                  <div className="w-full h-2 rounded-full bg-[var(--bg-surface-elevated)] overflow-hidden">
+                    <div 
+                      className="h-full rounded-full transition-all duration-500" 
+                      style={{ 
+                        width: `${pct}%`, 
+                        backgroundColor: isCompleted ? '#10b981' : (pillarObj?.color || 'var(--accent-primary)') 
+                      }} 
+                    />
+                  </div>
+                </div>
+
+                {/* Connected Projects */}
+                {childProjects.length > 0 && (
+                  <div className="pt-1">
+                    <span className="text-[11px] font-mono text-[var(--text-tertiary)] uppercase font-bold block mb-1.5">
+                      Connected Projects ({childProjects.length})
+                    </span>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      {childProjects.map(cp => {
+                        const cpTasks = tasksByProject.get(cp.id) || [];
+                        const cpDone = cpTasks.filter(t => t.status === 'done').length;
+                        const cpPct = cpTasks.length > 0 ? Math.round((cpDone / cpTasks.length) * 100) : 0;
+                        return (
+                          <div 
+                            key={cp.id}
+                            onClick={() => {
+                              setViewTab('projects');
+                              toggleExpand(cp.id);
+                            }}
+                            className="px-2.5 py-1 rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] flex items-center gap-2 text-xs font-medium cursor-pointer transition-all"
+                          >
+                            <FolderKanban size={12} className="text-indigo-500" />
+                            <span>{cp.title}</span>
+                            <span className="font-mono text-[10px] text-[var(--text-tertiary)]">({cpPct}%)</span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                {/* Milestones Accordion */}
+                <div className="pt-2 border-t border-[var(--border-subtle)]">
+                  <button
+                    type="button"
+                    onClick={() => toggleExpandGoal(goal.id)}
+                    className="flex items-center justify-between w-full text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer py-1"
+                  >
+                    <span className="flex items-center gap-1.5">
+                      <Layers size={13} className="text-purple-500" />
+                      <span>Milestones Checklist ({doneMilestones}/{milestones.length})</span>
+                    </span>
+                    {isExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+                  </button>
+
+                  {isExpanded && (
+                    <div className="pt-2 space-y-2">
+                      {milestones.map((m, idx) => (
+                        <div key={m.id || idx} className="flex items-center gap-2 text-xs group">
+                          <button
+                            type="button"
+                            onClick={() => handleToggleGoalMilestone(goal, idx)}
+                            className={`w-4 h-4 rounded flex items-center justify-center shrink-0 border cursor-pointer ${
+                              m.done 
+                                ? 'bg-emerald-500 border-emerald-500 text-white' 
+                                : 'border-[var(--border-default)] hover:border-emerald-500'
+                            }`}
+                          >
+                            {m.done && <Check size={11} strokeWidth={3} />}
+                          </button>
+                          <span className={`flex-1 min-w-0 ${m.done ? 'line-through text-[var(--text-muted)]' : 'text-[var(--text-primary)]'}`}>
+                            {m.title}
+                          </span>
+                        </div>
+                      ))}
+
+                      {/* Add Milestone Inline */}
+                      <div className="flex items-center gap-2 pt-1">
+                        <input
+                          type="text"
+                          placeholder="Add concrete milestone / checkpoint..."
+                          value={newMilestoneTexts[goal.id] || ''}
+                          onChange={e => setNewMilestoneTexts(prev => ({ ...prev, [goal.id]: e.target.value }))}
+                          onKeyDown={e => e.key === 'Enter' && handleAddGoalMilestone(goal)}
+                          className="flex-1 px-3 py-1.5 rounded-lg bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--border-focus)]"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => handleAddGoalMilestone(goal)}
+                          className="px-3 py-1.5 rounded-lg bg-[var(--accent-primary)] text-[var(--accent-text)] text-xs font-semibold shadow-xs cursor-pointer active:scale-95 transition-all"
+                        >
+                          + Milestone
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+
+          {filteredGoals.length === 0 && (
+            <div className="glass-panel" style={{ textAlign: "center", padding: "48px 24px", color: "var(--text-tertiary)", fontSize: 13 }}>
+              <div style={{ width: 44, height: 44, borderRadius: "50%", background: "rgba(139,92,246,0.12)", color: "#8b5cf6", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 12px" }}>
+                <Target size={22} />
+              </div>
+              <div style={{ color: "var(--text-primary)", fontWeight: 700, fontSize: 16, marginBottom: 4 }}>
+                No Goals Found
+              </div>
+              <p style={{ maxWidth: 380, margin: "0 auto 16px", lineHeight: 1.5 }}>
+                Define high-leverage Life Goals. Break them into milestone checkpoints and connect your operational projects.
+              </p>
+              <button onClick={onNewGoal} className="btn-primary" style={{ padding: "8px 18px", gap: 6 }}>
+                <Target size={14} />
+                <span>Create Your First Life Goal</span>
+              </button>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 };

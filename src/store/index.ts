@@ -325,10 +325,15 @@ export const useStore = create<LifeOSState>((set) => ({
 
   toggleTaskStatus: async (id) => {
     const item = await db.items.get(id);
-    if (item && item.type === 'task') {
+    if (item) {
       const newStatus = item.status === 'done' ? 'todo' : 'done';
       item.status = newStatus;
       item.updatedAt = Date.now();
+      if (newStatus === 'done') {
+        item.completedAt = Date.now();
+      } else {
+        delete item.completedAt;
+      }
       await db.items.put(item);
       await pushToOutbox('put', item);
       set(state => ({
