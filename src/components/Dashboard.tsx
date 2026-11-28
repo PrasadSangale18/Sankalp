@@ -51,13 +51,18 @@ import {
   HeartHandshake,
   FileText,
   Star,
-  ShieldAlert
+  ShieldAlert,
+  Eye,
+  EyeOff
 } from 'lucide-react';
 import { HUB_TOOL_COUNT, PRODUCTIVITY_METHODS, type UtilityId } from './productivity/productivityMethodsData';
 import { Button } from './ui';
 import { DailyMomentumStories } from './dashboard/DailyMomentumStories';
 import { MobileExecutiveDashboard } from './dashboard/MobileExecutiveDashboard';
 import { PrahariVisualAnalytics } from './dashboard/PrahariVisualAnalytics';
+import { NextBestActionCockpit } from './focus/NextBestActionCockpit';
+import { useToast } from './common/toastContext';
+import { soundEngine } from '../utils/soundEngine';
 
 const FlowCockpitModal = React.lazy(() => import('./focus/FlowCockpitModal').then(m => ({ default: m.FlowCockpitModal })));
 const ResistanceBusterModal = React.lazy(() => import('./productivity/ResistanceBusterModal').then(m => ({ default: m.ResistanceBusterModal })));
@@ -97,6 +102,11 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
   const user = useStore(state => state.user);
   const updateItem = useStore(state => state.updateItem);
+  const addItem = useStore(state => state.addItem);
+  const toggleTaskStatus = useStore(state => state.toggleTaskStatus);
+  const { addToast } = useToast();
+  const [overrideFocusTaskId, setOverrideFocusTaskId] = useState<string | null>(null);
+  const [isFocusMode, setIsFocusMode] = useState<boolean>(false);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [flowTask, setFlowTask] = useState<Item | null>(null);
   const [showFlowCockpit, setShowFlowCockpit] = useState(false);
@@ -165,6 +175,142 @@ export const Dashboard: React.FC<DashboardProps> = ({
     if (q2Task) return q2Task;
     return qTasks.find(t => t.status !== 'done' && t.status !== 'dropped') || null;
   }, [morningFrog, qTasks]);
+
+  // Dynamic user-selected focus override or system-promoted top action
+  const currentFocusTask = useMemo(() => {
+    if (overrideFocusTaskId) {
+      const found = items.find(i => i.id === overrideFocusTaskId && i.status !== 'done' && !i.deletedAt && !i.isArchived);
+      if (found) return found;
+    }
+    return theMainThing;
+  }, [overrideFocusTaskId, items, theMainThing]);
+
+  // Today's Top 3 Priorities (The "Rule of 3" - Reduces Decision Fatigue)
+  const top3Tasks = useMemo(() => {
+    const list: Item[] = [];
+    if (currentFocusTask) list.push(currentFocusTask);
+    
+    // Add other high-impact Q1 or Q2 tasks
+    for (const t of qTasks) {
+      if (t.status === 'done' || t.status === 'dropped') continue;
+      if (list.some(x => x.id === t.id)) continue;
+      if (t.quadrant === 'do' || t.quadrant === 'decide') {
+        list.push(t);
+        if (list.length >= 3) break;
+      }
+    }
+
+    if (list.length < 3) {
+      for (const t of qTasks) {
+        if (t.status === 'done' || t.status === 'dropped') continue;
+        if (list.some(x => x.id === t.id)) continue;
+        list.push(t);
+        if (list.length >= 3) break;
+      }
+    }
+
+    return list;
+  }, [currentFocusTask, qTasks]);
+
+  // Active Goals for Goal-to-Action Bridge
+  const goals = useMemo(() => {
+    const list = items.filter(i => i.type === 'goal' && !i.deletedAt && !i.isArchived);
+    if (list.length > 0) return list;
+    return [
+      {
+        id: 'goal-gsoc-career',
+        type: 'goal' as const,
+        title: 'Complete GSoC 2027 Acceptance & Open Source Mastery',
+        pillar: 'financial' as PillarId,
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+      },
+      {
+        id: 'goal-health-vitality',
+        type: 'goal' as const,
+        title: 'Peak Biological Energy & Athletic Vitality',
+        pillar: 'physical' as PillarId,
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+      },
+      {
+        id: 'goal-mind-engineering',
+        type: 'goal' as const,
+        title: 'Master Distributed Systems & High-Velocity AI Architecture',
+        pillar: 'mental' as PillarId,
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+      }
+    ];
+  }, [items]);
+
+  const handleSelectActiveTask = (t: Item) => {
+    setOverrideFocusTaskId(t.id);
+  };
+
+  const handleSkipTask = () => {
+    const currentIndex = top3Tasks.findIndex(t => t.id === currentFocusTask?.id);
+    if (currentIndex >= 0 && currentIndex < top3Tasks.length - 1) {
+      setOverrideFocusTaskId(top3Tasks[currentIndex + 1].id);
+    } else {
+      const remaining = qTasks.find(t => t.id !== currentFocusTask?.id && t.status !== 'done' && t.status !== 'dropped');
+      if (remaining) {
+        setOverrideFocusTaskId(remaining.id);
+      }
+    }
+  };
+
+  const handleCompleteTask = (taskId: string) => {
+    toggleTaskStatus(taskId);
+    if (overrideFocusTaskId === taskId) {
+      setOverrideFocusTaskId(null);
+    }
+  };
+
+  const handleAddParkingLotItem = (text: string) => {
+    addItem({
+      title: text,
+      type: 'task',
+      quadrant: 'delete',
+      status: 'todo',
+      pillar: activePillar === 'all' ? 'mental' : activePillar,
+      tags: ['distraction-parking', 'inbox'],
+    });
+  };
+
+  const handleGenerateActionsForGoal = (goal: Item) => {
+    const p = goal.pillar || 'mental';
+    const goalTitle = goal.title;
+    addItem({
+      title: `Scope deliverables & definition of done for "${goalTitle}"`,
+      type: 'task',
+      quadrant: 'decide',
+      pillar: p,
+      goalId: goal.id,
+      estMinutes: 25,
+      microStarter: 'Open notes & write 3 clear bullet requirements',
+    });
+    addItem({
+      title: `Execute initial sprint / MVP draft for "${goalTitle}"`,
+      type: 'task',
+      quadrant: 'decide',
+      pillar: p,
+      goalId: goal.id,
+      estMinutes: 45,
+      microStarter: 'Start deep work timer and create working artifact',
+    });
+    addItem({
+      title: `Review progress, verify outcomes & close loop on "${goalTitle}"`,
+      type: 'task',
+      quadrant: 'decide',
+      pillar: p,
+      goalId: goal.id,
+      estMinutes: 15,
+      microStarter: 'Check output against acceptance criteria',
+    });
+    soundEngine.playLevelUp();
+    addToast('3 Actions Created', `Generated 3 high-leverage steps for "${goalTitle}" in Q2 Strategic!`, 'success');
+  };
 
   const [currentTimestamp] = useState(() => Date.now());
 
@@ -526,8 +672,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
             <button
               type="button"
               onClick={() => {
-                if (morningFrog) {
-                  setFlowTask(morningFrog);
+                if (currentFocusTask) {
+                  setFlowTask(currentFocusTask);
                   setShowFlowCockpit(true);
                 } else if (items.length > 0) {
                   setFlowTask(items[0]);
@@ -543,6 +689,24 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <span>Launch Deep Flow</span>
             </button>
 
+            {/* Zen Focus Mode Button */}
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.playClick();
+                setIsFocusMode(prev => !prev);
+              }}
+              className={`px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer select-none border ${
+                isFocusMode
+                  ? 'bg-amber-500 text-white border-amber-600 shadow-md shadow-amber-500/20'
+                  : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border-[var(--border-default)] hover:border-[var(--border-strong)]'
+              }`}
+              title="Toggle distraction-free Zen Focus mode"
+            >
+              {isFocusMode ? <EyeOff size={15} /> : <Eye size={15} />}
+              <span>{isFocusMode ? 'Exit Zen' : 'Zen Focus'}</span>
+            </button>
+
             <button
               type="button"
               onClick={() => onAddTaskClick('do')}
@@ -554,54 +718,81 @@ export const Dashboard: React.FC<DashboardProps> = ({
             </button>
 
             {/* View Switcher: Matrix vs Life Cockpit */}
-            <div
-              className="flex items-center p-0.5 rounded-xl border relative"
-              style={{
-                background: 'var(--bg-surface)',
-                borderColor: 'var(--border-default)',
-              }}
-            >
-              <button
-                type="button"
-                onClick={() => setDashboardTab('matrix')}
-                className="relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer z-10 select-none"
+            {!isFocusMode && (
+              <div
+                className="flex items-center p-0.5 rounded-xl border relative"
                 style={{
-                  color: dashboardTab === 'matrix' ? 'var(--accent-ink)' : 'var(--text-secondary)',
+                  background: 'var(--bg-surface)',
+                  borderColor: 'var(--border-default)',
                 }}
               >
-                {dashboardTab === 'matrix' && (
-                  <motion.div
-                    layoutId="activeDashboardTabPill"
-                    transition={{ type: "spring", bounce: 0.2, duration: 0.3 }}
-                    className="absolute inset-0 rounded-lg bg-[var(--accent-bg)] border border-[var(--accent-border)] -z-10"
-                  />
-                )}
-                <CheckSquare size={13} />
-                <span>Matrix</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setDashboardTab('life-overview')}
-                className="relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer z-10 select-none"
-                style={{
-                  color: dashboardTab === 'life-overview' ? 'var(--accent-ink)' : 'var(--text-secondary)',
-                }}
-              >
-                {dashboardTab === 'life-overview' && (
-                  <motion.div
-                    layoutId="activeDashboardTabPill"
-                    transition={{ type: "spring", bounce: 0.2, duration: 0.3 }}
-                    className="absolute inset-0 rounded-lg bg-[var(--accent-bg)] border border-[var(--accent-border)] -z-10"
-                  />
-                )}
-                <Sparkles size={13} />
-                <span>Life Cockpit</span>
-              </button>
-            </div>
+                <button
+                  type="button"
+                  onClick={() => setDashboardTab('matrix')}
+                  className="relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer z-10 select-none"
+                  style={{
+                    color: dashboardTab === 'matrix' ? 'var(--accent-ink)' : 'var(--text-secondary)',
+                  }}
+                >
+                  {dashboardTab === 'matrix' && (
+                    <motion.div
+                      layoutId="activeDashboardTabPill"
+                      transition={{ type: "spring", bounce: 0.2, duration: 0.3 }}
+                      className="absolute inset-0 rounded-lg bg-[var(--accent-bg)] border border-[var(--accent-border)] -z-10"
+                    />
+                  )}
+                  <CheckSquare size={13} />
+                  <span>Matrix</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDashboardTab('life-overview')}
+                  className="relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer z-10 select-none"
+                  style={{
+                    color: dashboardTab === 'life-overview' ? 'var(--accent-ink)' : 'var(--text-secondary)',
+                  }}
+                >
+                  {dashboardTab === 'life-overview' && (
+                    <motion.div
+                      layoutId="activeDashboardTabPill"
+                      transition={{ type: "spring", bounce: 0.2, duration: 0.3 }}
+                      className="absolute inset-0 rounded-lg bg-[var(--accent-bg)] border border-[var(--accent-border)] -z-10"
+                    />
+                  )}
+                  <Sparkles size={13} />
+                  <span>Life Cockpit</span>
+                </button>
+              </div>
+            )}
           </div>
         </div>
 
-        {/* Prahari Spacious 3-Card Operational Metric Grid */}
+        {/* =========================================================================
+            SANKALP INTENTION-TO-ACTION COCKPIT (THE "ONE THING" COMMAND CENTER)
+            Surfaces: Next Best Action, 2-Min Micro-Starter, Today's Top 3, 
+            Stalled Goals Bridge, and Distraction Parking Lot.
+            ========================================================================= */}
+        <NextBestActionCockpit
+          task={currentFocusTask}
+          top3Tasks={top3Tasks}
+          onStartFocus={(t) => {
+            setFlowTask(t);
+            setShowFlowCockpit(true);
+          }}
+          onCompleteTask={handleCompleteTask}
+          onSelectActiveTask={handleSelectActiveTask}
+          onSkipTask={handleSkipTask}
+          onAddParkingLotItem={handleAddParkingLotItem}
+          isFocusMode={isFocusMode}
+          onToggleFocusMode={() => setIsFocusMode(prev => !prev)}
+          goals={goals}
+          onGenerateActionsForGoal={handleGenerateActionsForGoal}
+          onAddTaskClick={onAddTaskClick}
+        />
+
+        {!isFocusMode ? (
+          <>
+            {/* Prahari Spacious 3-Card Operational Metric Grid */}
         <div className="grid gap-3.5 grid-cols-1 md:grid-cols-3">
           {/* Card 1: Q1 CRITICAL (Matching Prahari SIF Potential) */}
           <div 
@@ -1080,6 +1271,22 @@ export const Dashboard: React.FC<DashboardProps> = ({
           </motion.div>
         )}
         </AnimatePresence>
+          </>
+        ) : (
+          <div className="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/25 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs my-2">
+            <div className="flex items-center gap-2 text-amber-700 dark:text-amber-300">
+              <Eye size={16} className="shrink-0" />
+              <span>Zen Focus Mode active. Matrices, charts, and backlogs are collapsed to protect your attention.</span>
+            </div>
+            <button 
+              type="button" 
+              onClick={() => setIsFocusMode(false)} 
+              className="px-3.5 py-1.5 rounded-xl font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 transition-colors cursor-pointer select-none shrink-0"
+            >
+              Exit Zen (Show All)
+            </button>
+          </div>
+        )}
       </div>
 
       <DragOverlay>

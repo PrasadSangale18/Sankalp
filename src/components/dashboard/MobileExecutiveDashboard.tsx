@@ -14,7 +14,8 @@ import {
   Grid3X3, 
   Activity, 
   BookOpen,
-  Check
+  Check,
+  Inbox
 } from 'lucide-react';
 import type { Item, PillarId } from '../../types';
 import { useStore } from '../../store';
@@ -74,7 +75,29 @@ export const MobileExecutiveDashboard: React.FC<MobileExecutiveDashboardProps> =
   const [mobileTab, setMobileTab] = useState<'focus' | 'matrix' | 'telemetry'>('focus');
   const toggleTaskStatus = useStore(s => s.toggleTaskStatus);
   const updateItem = useStore(s => s.updateItem);
+  const addItem = useStore(s => s.addItem);
   const { addToast } = useToast();
+  const [mobileParkingText, setMobileParkingText] = useState('');
+  const [mobileParkSuccess, setMobileParkSuccess] = useState<string | null>(null);
+
+  const handleMobileParkDistraction = (e: React.FormEvent) => {
+    e.preventDefault();
+    const text = mobileParkingText.trim();
+    if (!text) return;
+    addItem({
+      title: text,
+      type: 'task',
+      quadrant: 'delete',
+      status: 'todo',
+      pillar: 'mental',
+      tags: ['distraction-parking', 'inbox'],
+    });
+    setMobileParkingText('');
+    soundEngine.playClick('subtle');
+    hapticTap();
+    setMobileParkSuccess(`Parked: "${text.length > 25 ? text.slice(0, 25) + '...' : text}"`);
+    setTimeout(() => setMobileParkSuccess(null), 3000);
+  };
 
   // 1. Dynamic Greeting & Formatted Date
   const { greeting, formattedDate } = useMemo(() => {
@@ -642,6 +665,42 @@ export const MobileExecutiveDashboard: React.FC<MobileExecutiveDashboardProps> =
                 <span>📓 Notes</span>
               </button>
             </div>
+          </div>
+
+          {/* 📥 Distraction Parking Lot for Mobile */}
+          <div 
+            className="p-3 rounded-2xl border shadow-xs"
+            style={{
+              background: 'var(--bg-surface)',
+              borderColor: 'var(--border-default)',
+            }}
+          >
+            <form onSubmit={handleMobileParkDistraction} className="flex items-center gap-2">
+              <Inbox size={15} className="text-[var(--text-tertiary)] shrink-0 pl-0.5" />
+              <input
+                type="text"
+                value={mobileParkingText}
+                onChange={(e) => setMobileParkingText(e.target.value)}
+                placeholder="Distracting thought? Park here..."
+                className="flex-1 bg-transparent border-0 text-xs text-[var(--text-primary)] placeholder-[var(--text-tertiary)] focus:outline-none px-1"
+              />
+              <button
+                type="submit"
+                disabled={!mobileParkingText.trim()}
+                className="px-2.5 py-1 rounded-lg text-xs font-bold disabled:opacity-40 transition-all cursor-pointer shrink-0"
+                style={{
+                  background: 'var(--accent-primary)',
+                  color: 'var(--accent-text)',
+                }}
+              >
+                Park
+              </button>
+            </form>
+            {mobileParkSuccess && (
+              <p className="text-[10.5px] font-medium text-emerald-500 mt-1 pl-1">
+                ✓ {mobileParkSuccess}
+              </p>
+            )}
           </div>
 
           {/* 🎯 QUESTION 5: What Important Commitments Are Approaching? */}

@@ -40,6 +40,7 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
   const [password, setPassword] = useState('');
   const [fullName, setFullName] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [showCustomProfile, setShowCustomProfile] = useState(false);
   
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');

@@ -3,14 +3,14 @@ import {
   Sun, 
   Moon, 
   Search, 
-  Settings as SettingsIcon, 
-  LogOut, 
-  Download, 
+  Settings as SettingsIcon,
+  LogOut,
+  Download,
   Sparkles, 
   ShieldCheck,
-  Volume2,
-  VolumeX,
-  Bell
+  Volume2, 
+  VolumeX, 
+  Bell 
 } from 'lucide-react';
 import { useSound } from '../hooks/useSound';
 import { soundEngine } from '../utils/soundEngine';
@@ -152,14 +152,19 @@ export const TopBar: React.FC<TopBarProps> = ({
           <h1 className="text-sm sm:text-base font-bold text-[var(--text-primary)] tracking-tight">
             {pageTitle}
           </h1>
+          <div className="sm:hidden px-1.5 py-0.5 border border-red-500 rounded-xs flex items-center justify-center">
+            <span className="font-mono text-[9.5px] font-bold text-red-500 uppercase tracking-wider">SANKALP</span>
+          </div>
         </div>
       </div>
 
-      {/* Center: Website Logo (Exact Match to Prahari Image media_1795851113503_78129576.png) */}
-      <div className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center pointer-events-none z-20">
-        <span className="font-sans text-sm sm:text-base font-extrabold tracking-[0.28em] text-[var(--text-primary)] select-none uppercase">
-          SANKALP
-        </span>
+      {/* Center: Website Logo (Prahari Red Box & Monospace Font Standard matching user specification) */}
+      <div className="hidden sm:flex absolute left-1/2 -translate-x-1/2 items-center justify-center pointer-events-none z-20">
+        <div className="px-3 py-0.5 border border-red-500 rounded-xs flex items-center justify-center select-none bg-transparent">
+          <span className="font-mono text-xs sm:text-sm font-bold tracking-wider text-[var(--text-primary)] uppercase select-none">
+            SANKALP
+          </span>
+        </div>
       </div>
 
       {/* Right Controls: Search, Theme Toggle, Notifications, User Pill (Matching Prahari) */}
@@ -312,13 +317,6 @@ export const TopBar: React.FC<TopBarProps> = ({
               <div className="mb-2 p-1.5 rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)]">
                 <div className="text-[10px] font-bold text-[var(--text-tertiary)] px-1 py-0.5 mb-1 flex items-center justify-between">
                   <span>Visual Theme</span>
-                  <span className="font-mono text-[9px] uppercase tracking-wider ui-icon-accent font-bold">
-                    {(themeMode || (isDarkMode ? 'green-dark' : 'light')) === 'green-dark' 
-                      ? '🌲 Green Dark' 
-                      : (themeMode || (isDarkMode ? 'green-dark' : 'light')) === 'full-dark' 
-                      ? '🖤 Full Dark' 
-                      : '☀️ Full Light'}
-                  </span>
                 </div>
                 <div className="grid grid-cols-3 gap-1">
                   <button
@@ -326,12 +324,12 @@ export const TopBar: React.FC<TopBarProps> = ({
                     onClick={() => onSetThemeMode ? onSetThemeMode('green-dark') : onToggleDarkMode()}
                     className={`px-1 py-1.5 rounded-lg text-[10px] font-semibold flex flex-col items-center gap-0.5 transition-all cursor-pointer ${
                       (themeMode || (isDarkMode ? 'green-dark' : 'light')) === 'green-dark'
-                        ? 'bg-[#2E7D5B] text-white shadow-xs font-bold'
+                        ? 'bg-[#10B981] text-white shadow-xs font-bold'
                         : 'text-[var(--text-secondary)] hover:bg-[var(--bg-surface-hover)]'
                     }`}
-                    title="Green Dark: Signature nature forest slate with calming emerald radiance"
+                    title="Green Dark: Deep emerald terminal contrast"
                   >
-                    <span className="text-xs">🌲</span>
+                    <span className="text-xs">🌿</span>
                     <span className="leading-tight">Green Dark</span>
                   </button>
                   <button

@@ -342,10 +342,10 @@ export default function App() {
 
   useEffect(() => {
     if (activeSection === 'tasks' || activeSection === 'dashboard') {
-      document.title = 'Dashboard | Sankalp';
+      document.title = 'Sankalp';
     } else {
       const pageTitle = SECTION_TITLES[activeSection] || 'Dashboard';
-      document.title = `${pageTitle} | Sankalp`;
+      document.title = `${pageTitle} · Sankalp`;
     }
   }, [activeSection]);
   const [taskViewMode, setTaskViewMode] = useState<'matrix' | 'list' | 'projects' | 'inbox' | 'sheet'>('matrix');
