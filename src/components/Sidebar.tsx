@@ -187,18 +187,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
           </div>
 
-          {/* Navigation Groups - Clean, spacious single-line SaaS standard */}
-          <nav className="px-2 py-3 space-y-2 flex-1" aria-label="Main navigation">
+          {/* Navigation Items - Clean, uncluttered list without noisy category headers */}
+          <nav className="px-2 py-3 space-y-1 flex-1" aria-label="Main navigation">
             {navGroups.map((group, idx) => (
               <div key={group.category || idx} className="space-y-0.5">
-                {group.category ? (
-                  <div className="px-2.5 py-1">
-                    <span className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-tertiary)]">
-                      {group.category}
-                    </span>
-                  </div>
-                ) : null}
-
                 <div className="space-y-0.5">
                   {group.items.map((item) => {
                     const Icon = item.icon;

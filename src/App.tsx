@@ -415,8 +415,11 @@ export default function App() {
 
   return (
     <div 
-      className="flex h-screen bg-[var(--bg-base)] text-[var(--text-primary)] font-sans overflow-hidden relative"
+      className="flex h-screen bg-[var(--bg-base)] text-[var(--text-primary)] font-sans overflow-hidden relative prahari-matrix-grid"
     >
+      {/* Prahari Ambient Signature Warmth */}
+      <div className="prahari-ambient-warmth" />
+
       {/* Dynamic Visual Theme Atmosphere Backdrop */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
         {theme === 'green-dark' && (

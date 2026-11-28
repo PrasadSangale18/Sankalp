@@ -140,29 +140,29 @@ export const DailyMomentumStories: React.FC<DailyMomentumStoriesProps> = ({
               onOpenTaskModal();
             }
           }}
-          className="snap-start shrink-0 w-[142px] sm:w-[155px] h-[108px] rounded-2xl p-2.5 flex flex-col justify-between cursor-pointer border relative overflow-hidden transition-all bg-[var(--bg-surface)] border-amber-500/30 hover:border-amber-500/60 shadow-xs group"
+          className="snap-start shrink-0 w-[145px] sm:w-[160px] h-[112px] rounded-2xl p-3 flex flex-col justify-between cursor-pointer border relative overflow-hidden transition-all bg-[var(--bg-surface)] border-[var(--border-default)] hover:border-[var(--border-strong)] shadow-xs hover:shadow-sm group"
         >
-          <div className="absolute top-0 right-0 w-24 h-24 bg-amber-500/10 rounded-full blur-xl pointer-events-none" />
+          <div className="absolute top-0 right-0 w-24 h-24 bg-amber-500/[0.06] rounded-full blur-xl pointer-events-none" />
           
           <div className="flex items-center justify-between z-10">
-            <div className="w-7 h-7 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold">
+            <div className="w-7 h-7 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold">
               <Crown size={14} />
             </div>
-            <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400">
+            <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400">
               #1 TARGET
             </span>
           </div>
 
           <div className="z-10 min-w-0">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-muted)] block">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-tertiary)] block">
               King's Priority
             </span>
-            <p className="text-[11.5px] font-bold text-[var(--text-primary)] truncate mt-0.5 leading-snug">
-              {theMainThing ? theMainThing.title : "Set Today's King Target"}
+            <p className="text-[12px] font-bold text-[var(--text-primary)] truncate mt-0.5 leading-snug">
+              {theMainThing ? theMainThing.title : "Set Today's Target"}
             </p>
           </div>
 
-          <div className="flex items-center justify-between text-[10px] font-semibold text-amber-600 dark:text-amber-400 z-10 pt-1 border-t border-[var(--border-subtle)]">
+          <div className="flex items-center justify-between text-[10px] font-semibold text-amber-600 dark:text-amber-400 z-10 pt-1.5 border-t border-[var(--border-subtle)]">
             <span className="flex items-center gap-1">
               <Play size={10} className="fill-current" />
               <span>{theMainThing ? "Enter Flow" : "Tap to Set"}</span>
@@ -176,29 +176,29 @@ export const DailyMomentumStories: React.FC<DailyMomentumStoriesProps> = ({
           whileHover={{ y: -2 }}
           whileTap={{ scale: 0.97 }}
           onClick={() => setActiveStoryModal('workout')}
-          className="snap-start shrink-0 w-[142px] sm:w-[155px] h-[108px] rounded-2xl p-2.5 flex flex-col justify-between cursor-pointer border relative overflow-hidden transition-all bg-[var(--bg-surface)] border-emerald-500/30 hover:border-emerald-500/60 shadow-xs group"
+          className="snap-start shrink-0 w-[145px] sm:w-[160px] h-[112px] rounded-2xl p-3 flex flex-col justify-between cursor-pointer border relative overflow-hidden transition-all bg-[var(--bg-surface)] border-[var(--border-default)] hover:border-[var(--border-strong)] shadow-xs hover:shadow-sm group"
         >
-          <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-500/10 rounded-full blur-xl pointer-events-none" />
+          <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-500/[0.06] rounded-full blur-xl pointer-events-none" />
           
           <div className="flex items-center justify-between z-10">
-            <div className="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
+            <div className="w-7 h-7 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
               <Dumbbell size={14} />
             </div>
-            <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+            <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400">
               +15 XP
             </span>
           </div>
 
           <div className="z-10 min-w-0">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-muted)] block">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-tertiary)] block">
               Body & Energy
             </span>
-            <p className="text-[11.5px] font-bold text-[var(--text-primary)] truncate mt-0.5 leading-snug">
+            <p className="text-[12px] font-bold text-[var(--text-primary)] truncate mt-0.5 leading-snug">
               Log Exercise / Gym
             </p>
           </div>
 
-          <div className="flex items-center justify-between text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 z-10 pt-1 border-t border-[var(--border-subtle)]">
+          <div className="flex items-center justify-between text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 z-10 pt-1.5 border-t border-[var(--border-subtle)]">
             <span className="flex items-center gap-1">
               <Plus size={11} strokeWidth={2.5} />
               <span>Record Vitality</span>
@@ -212,29 +212,29 @@ export const DailyMomentumStories: React.FC<DailyMomentumStoriesProps> = ({
           whileHover={{ y: -2 }}
           whileTap={{ scale: 0.97 }}
           onClick={() => setActiveStoryModal('breathing')}
-          className="snap-start shrink-0 w-[142px] sm:w-[155px] h-[108px] rounded-2xl p-2.5 flex flex-col justify-between cursor-pointer border relative overflow-hidden transition-all bg-[var(--bg-surface)] border-cyan-500/30 hover:border-cyan-500/60 shadow-xs group"
+          className="snap-start shrink-0 w-[145px] sm:w-[160px] h-[112px] rounded-2xl p-3 flex flex-col justify-between cursor-pointer border relative overflow-hidden transition-all bg-[var(--bg-surface)] border-[var(--border-default)] hover:border-[var(--border-strong)] shadow-xs hover:shadow-sm group"
         >
-          <div className="absolute top-0 right-0 w-24 h-24 bg-cyan-500/10 rounded-full blur-xl pointer-events-none" />
+          <div className="absolute top-0 right-0 w-24 h-24 bg-cyan-500/[0.06] rounded-full blur-xl pointer-events-none" />
           
           <div className="flex items-center justify-between z-10">
-            <div className="w-7 h-7 rounded-lg bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 flex items-center justify-center font-bold">
+            <div className="w-7 h-7 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-600 dark:text-cyan-400 flex items-center justify-center font-bold">
               <Heart size={14} />
             </div>
-            <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-400">
+            <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-600 dark:text-cyan-400">
               ANTI-ANXIETY
             </span>
           </div>
 
           <div className="z-10 min-w-0">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-muted)] block">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-tertiary)] block">
               Vagus Nerve Reset
             </span>
-            <p className="text-[11.5px] font-bold text-[var(--text-primary)] truncate mt-0.5 leading-snug">
+            <p className="text-[12px] font-bold text-[var(--text-primary)] truncate mt-0.5 leading-snug">
               2-Min Box Breather
             </p>
           </div>
 
-          <div className="flex items-center justify-between text-[10px] font-semibold text-cyan-600 dark:text-cyan-400 z-10 pt-1 border-t border-[var(--border-subtle)]">
+          <div className="flex items-center justify-between text-[10px] font-semibold text-cyan-600 dark:text-cyan-400 z-10 pt-1.5 border-t border-[var(--border-subtle)]">
             <span className="flex items-center gap-1">
               <Sparkles size={11} />
               <span>Calm Mind</span>
@@ -248,29 +248,29 @@ export const DailyMomentumStories: React.FC<DailyMomentumStoriesProps> = ({
           whileHover={{ y: -2 }}
           whileTap={{ scale: 0.97 }}
           onClick={() => setActiveStoryModal('finance')}
-          className="snap-start shrink-0 w-[142px] sm:w-[155px] h-[108px] rounded-2xl p-2.5 flex flex-col justify-between cursor-pointer border relative overflow-hidden transition-all bg-[var(--bg-surface)] border-violet-500/30 hover:border-violet-500/60 shadow-xs group"
+          className="snap-start shrink-0 w-[145px] sm:w-[160px] h-[112px] rounded-2xl p-3 flex flex-col justify-between cursor-pointer border relative overflow-hidden transition-all bg-[var(--bg-surface)] border-[var(--border-default)] hover:border-[var(--border-strong)] shadow-xs hover:shadow-sm group"
         >
-          <div className="absolute top-0 right-0 w-24 h-24 bg-violet-500/10 rounded-full blur-xl pointer-events-none" />
+          <div className="absolute top-0 right-0 w-24 h-24 bg-violet-500/[0.06] rounded-full blur-xl pointer-events-none" />
           
           <div className="flex items-center justify-between z-10">
-            <div className="w-7 h-7 rounded-lg bg-violet-500/15 text-violet-600 dark:text-violet-400 flex items-center justify-center font-bold">
+            <div className="w-7 h-7 rounded-xl bg-violet-500/10 border border-violet-500/20 text-violet-600 dark:text-violet-400 flex items-center justify-center font-bold">
               <Coins size={14} />
             </div>
-            <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-full bg-violet-500/15 text-violet-600 dark:text-violet-400">
+            <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-600 dark:text-violet-400">
               +15 XP
             </span>
           </div>
 
           <div className="z-10 min-w-0">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-muted)] block">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-tertiary)] block">
               Financial Pillar
             </span>
-            <p className="text-[11.5px] font-bold text-[var(--text-primary)] truncate mt-0.5 leading-snug">
+            <p className="text-[12px] font-bold text-[var(--text-primary)] truncate mt-0.5 leading-snug">
               Wealth & Budget Win
             </p>
           </div>
 
-          <div className="flex items-center justify-between text-[10px] font-semibold text-violet-600 dark:text-violet-400 z-10 pt-1 border-t border-[var(--border-subtle)]">
+          <div className="flex items-center justify-between text-[10px] font-semibold text-violet-600 dark:text-violet-400 z-10 pt-1.5 border-t border-[var(--border-subtle)]">
             <span className="flex items-center gap-1">
               <Plus size={11} strokeWidth={2.5} />
               <span>Log Win</span>
@@ -284,29 +284,29 @@ export const DailyMomentumStories: React.FC<DailyMomentumStoriesProps> = ({
           whileHover={{ y: -2 }}
           whileTap={{ scale: 0.97 }}
           onClick={() => onNavigateSection('notes')}
-          className="snap-start shrink-0 w-[142px] sm:w-[155px] h-[108px] rounded-2xl p-2.5 flex flex-col justify-between cursor-pointer border relative overflow-hidden transition-all bg-[var(--bg-surface)] border-sky-500/30 hover:border-sky-500/60 shadow-xs group"
+          className="snap-start shrink-0 w-[145px] sm:w-[160px] h-[112px] rounded-2xl p-3 flex flex-col justify-between cursor-pointer border relative overflow-hidden transition-all bg-[var(--bg-surface)] border-[var(--border-default)] hover:border-[var(--border-strong)] shadow-xs hover:shadow-sm group"
         >
-          <div className="absolute top-0 right-0 w-24 h-24 bg-sky-500/10 rounded-full blur-xl pointer-events-none" />
+          <div className="absolute top-0 right-0 w-24 h-24 bg-sky-500/[0.06] rounded-full blur-xl pointer-events-none" />
           
           <div className="flex items-center justify-between z-10">
-            <div className="w-7 h-7 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center font-bold">
+            <div className="w-7 h-7 rounded-xl bg-sky-500/10 border border-sky-500/20 text-sky-600 dark:text-sky-400 flex items-center justify-center font-bold">
               <Brain size={14} />
             </div>
-            <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-400">
+            <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-600 dark:text-sky-400">
               MEMORY
             </span>
           </div>
 
           <div className="z-10 min-w-0">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-muted)] block">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-tertiary)] block">
               Knowledge Brain
             </span>
-            <p className="text-[11.5px] font-bold text-[var(--text-primary)] truncate mt-0.5 leading-snug">
+            <p className="text-[12px] font-bold text-[var(--text-primary)] truncate mt-0.5 leading-snug">
               Review Notes & Wiki
             </p>
           </div>
 
-          <div className="flex items-center justify-between text-[10px] font-semibold text-sky-600 dark:text-sky-400 z-10 pt-1 border-t border-[var(--border-subtle)]">
+          <div className="flex items-center justify-between text-[10px] font-semibold text-sky-600 dark:text-sky-400 z-10 pt-1.5 border-t border-[var(--border-subtle)]">
             <span className="flex items-center gap-1">
               <ArrowRight size={11} />
               <span>Second Brain</span>
@@ -320,31 +320,32 @@ export const DailyMomentumStories: React.FC<DailyMomentumStoriesProps> = ({
           whileHover={{ y: -2 }}
           whileTap={{ scale: 0.97 }}
           onClick={() => onNavigateSection('habits')}
-          className="snap-start shrink-0 w-[142px] sm:w-[155px] h-[108px] rounded-2xl p-2.5 flex flex-col justify-between cursor-pointer border relative overflow-hidden transition-all bg-[var(--bg-surface)] border-rose-500/30 hover:border-rose-500/60 shadow-xs group"
+          className="snap-start shrink-0 w-[145px] sm:w-[160px] h-[112px] rounded-2xl p-3 flex flex-col justify-between cursor-pointer border relative overflow-hidden transition-all bg-[var(--bg-surface)] border-[var(--border-default)] hover:border-[var(--border-strong)] shadow-xs hover:shadow-sm group"
         >
-          <div className="absolute top-0 right-0 w-24 h-24 bg-rose-500/10 rounded-full blur-xl pointer-events-none" />
+          <div className="absolute top-0 right-0 w-24 h-24 bg-rose-500/[0.06] rounded-full blur-xl pointer-events-none" />
           
           <div className="flex items-center justify-between z-10">
-            <div className="w-7 h-7 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center font-bold">
+            <div className="w-7 h-7 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 flex items-center justify-center font-bold">
               <Flame size={14} className="fill-current animate-pulse" />
             </div>
-            <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400">
+            <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400">
               {habitStreak}D STREAK
             </span>
           </div>
 
           <div className="z-10 min-w-0">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-muted)] block">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-tertiary)] block">
               Atomic Habit Loop
             </span>
-            <p className="text-[11.5px] font-bold text-[var(--text-primary)] truncate mt-0.5 leading-snug">
-              {habitStreak > 0 ? `${habitStreak} Days Strong` : 'Start 1 Habit Today'}
+            <p className="text-[12px] font-bold text-[var(--text-primary)] truncate mt-0.5 leading-snug">
+              {habitStreak > 0 ? `${habitStreak} Days Strong` : "Build Daily Habit"}
             </p>
           </div>
 
-          <div className="flex items-center justify-between text-[10px] font-semibold text-rose-600 dark:text-rose-400 z-10 pt-1 border-t border-[var(--border-subtle)]">
+          <div className="flex items-center justify-between text-[10px] font-semibold text-rose-600 dark:text-rose-400 z-10 pt-1.5 border-t border-[var(--border-subtle)]">
             <span className="flex items-center gap-1">
-              <span>Consistency</span>
+              <Plus size={11} strokeWidth={2.5} />
+              <span>Habits</span>
             </span>
             <span className="font-mono text-[9px] text-[var(--text-tertiary)]">+5 XP/ea</span>
           </div>

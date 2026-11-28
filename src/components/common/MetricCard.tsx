@@ -83,34 +83,47 @@ export const MetricCard: React.FC<MetricCardProps> = ({
       onClick={onClick}
       {...interactiveProps}
       aria-label={onClick ? `${title}: ${value}${unit ? ' ' + unit : ''}` : undefined}
-      className={`group relative flex flex-col justify-between p-5 rounded-[20px] text-left transition-all duration-200 outline-none overflow-hidden bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-sm)] hover:shadow-[var(--shadow-md)] hover:border-[var(--border-strong)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] focus-visible:ring-offset-2 cursor-pointer ${className}`}
+      className={`group relative flex flex-col justify-between p-5 rounded-2xl text-left transition-all duration-200 outline-none overflow-hidden bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-sm)] hover:shadow-[var(--shadow-md)] hover:border-[var(--border-strong)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] focus-visible:ring-offset-2 cursor-pointer ${className}`}
       style={style}
     >
-      {/* Ambient Radial Color Glow */}
-      <div className={`absolute -top-10 -right-10 w-32 h-32 rounded-full pointer-events-none blur-2xl opacity-60 dark:opacity-25 transition-opacity ${colors.glow}`} />
+      {/* Ambient Radial Color Glow (Prahari Subtle Lighting) */}
+      <div className={`absolute -top-12 -right-12 w-32 h-32 rounded-full pointer-events-none blur-2xl opacity-40 dark:opacity-20 transition-opacity ${colors.glow}`} />
 
-      {/* Top Row: Icon + Title on Left, Trend/Status Badge on Right */}
-      <div className="relative z-10 flex items-center justify-between gap-2 mb-1.5 flex-wrap">
-        <div className="flex items-center gap-2 min-w-0">
-          <div 
-            className={`w-7 h-7 rounded-lg flex items-center justify-center border transition-transform duration-200 group-hover:scale-105 shrink-0 ${colors.iconBadge}`}
-          >
-            <Icon size={14} strokeWidth={2.1} />
-          </div>
-          <span className="text-label leading-tight">
-            {title}
+      {/* Top Row: Title in Monospace Small Caps on Left, Soft Colored Icon on Right (Prahari Layout) */}
+      <div className="relative z-10 flex items-center justify-between gap-2 mb-2">
+        <span className="text-[10.5px] uppercase font-mono tracking-wider font-bold text-[var(--text-secondary)] truncate">
+          {title}
+        </span>
+
+        <div 
+          className={`w-7 h-7 rounded-xl flex items-center justify-center border transition-transform duration-200 group-hover:scale-105 shrink-0 ${colors.iconBadge}`}
+        >
+          <Icon size={14} strokeWidth={2.2} />
+        </div>
+      </div>
+
+      {/* Middle Row: Giant Stat Value with Trend Pill (Exact Prahari SIF Metric Alignment) */}
+      <div className="relative z-10 my-1.5 flex items-baseline justify-between gap-2 flex-wrap">
+        <div className="flex items-baseline gap-1.5">
+          <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)] font-sans">
+            {loading ? '...' : value}
           </span>
+          {unit && (
+            <span className="text-xs font-semibold text-[var(--text-tertiary)] font-mono">
+              {unit}
+            </span>
+          )}
         </div>
 
         {trend && (
           <div 
-            className={`inline-flex items-center gap-1 text-[11.5px] font-semibold px-2 py-0.5 rounded-full tabular-nums shrink-0 transition-colors ${badgeStyle}`}
+            className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full tabular-nums shrink-0 transition-colors ${badgeStyle}`}
           >
             {isUp && <TrendingUp size={11} strokeWidth={2.5} />}
             {isDown && <TrendingDown size={11} strokeWidth={2.5} />}
             <span className="truncate">{trend}</span>
             {trendLabel && (
-              <span className="opacity-80 text-[11px] font-normal font-sans ml-0.5 hidden sm:inline">
+              <span className="opacity-75 text-[10px] font-normal font-sans ml-0.5 hidden sm:inline">
                 {trendLabel}
               </span>
             )}
@@ -118,22 +131,10 @@ export const MetricCard: React.FC<MetricCardProps> = ({
         )}
       </div>
 
-      {/* Middle Row: Big Bold Stat Value (Level 1 Critical) */}
-      <div className="relative z-10 my-2 flex items-baseline gap-1.5">
-        <div className="metric-value">
-          {loading ? '...' : value}
-        </div>
-        {unit && (
-          <span className="text-xs font-medium text-[var(--text-tertiary)] font-mono">
-            {unit}
-          </span>
-        )}
-      </div>
-
-      {/* Bottom Row: Contextual Subtitle (Level 3 Supporting) & Micro Progress Track */}
-      <div className="relative z-10 flex flex-col gap-2 mt-auto pt-0.5">
+      {/* Bottom Row: Contextual Subtitle & Micro Progress Track */}
+      <div className="relative z-10 flex flex-col gap-2 mt-auto pt-1">
         {subtitle && (
-          <p className="text-secondary leading-snug line-clamp-2">
+          <p className="text-xs text-[var(--text-tertiary)] leading-snug line-clamp-1">
             {subtitle}
           </p>
         )}

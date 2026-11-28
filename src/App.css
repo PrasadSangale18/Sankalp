@@ -247,3 +247,33 @@ a:focus-visible {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Prahari High-Class Engineering Matrix Grid & Ambient Warmth */
+.prahari-matrix-grid {
+  background-color: var(--bg-canvas);
+  background-image: 
+    linear-gradient(to right, rgba(0, 0, 0, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.045) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+.theme-green-dark .prahari-matrix-grid,
+.theme-full-dark .prahari-matrix-grid,
+.dark .prahari-matrix-grid {
+  background-color: var(--bg-canvas);
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+.prahari-ambient-warmth {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 55vw;
+  height: 45vh;
+  background: radial-gradient(circle at 12% 10%, rgba(249, 115, 22, 0.085) 0%, rgba(251, 146, 60, 0.03) 45%, transparent 75%);
+  pointer-events: none;
+  z-index: 0;
+}

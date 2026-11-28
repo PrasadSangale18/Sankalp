@@ -513,33 +513,30 @@ export const Dashboard: React.FC<DashboardProps> = ({
       onDragEnd={handleDragEnd}
     >
       <div className="w-full max-w-full min-w-0 py-1 flex flex-col gap-4 overflow-x-hidden">
-        {/* Executive Header & Quick Controls */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 pb-1">
-          <div className="flex items-center gap-3 flex-wrap">
-            <h1 className="page-title">
-              {(() => {
-                const hour = new Date().getHours();
-                const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
-                return `${greeting}, ${user?.name ? user.name.split(' ')[0] : 'Prasad'}`;
-              })()}
+        {/* Prahari Executive Hero Banner */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-1 pb-2">
+          <div className="space-y-1">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">
+              Hello, {user?.name ? user.name : 'Prasad Sangale'}.
             </h1>
-            <div
-              className="flex items-center gap-2 px-2.5 py-1 rounded-full border text-xs font-medium tabular-nums"
-              style={{
-                background: 'var(--bg-surface-elevated)',
-                color: 'var(--text-secondary)',
-                borderColor: 'var(--border-default)',
-              }}
-            >
-              <Award size={13} style={{ color: 'var(--accent-ink)' }} className="shrink-0" />
-              <span>Level {lifeProgression.lifeLevel} · {lifeProgression.levelTitle}</span>
-              <span style={{ color: 'var(--text-tertiary)' }}>·</span>
-              <span className="font-mono text-[11.5px] whitespace-nowrap">{lifeProgression.totalXP.toLocaleString()} XP</span>
-            </div>
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed font-normal max-w-2xl">
+              Sankalp AI Intelligence is online. Prioritizing high-leverage execution, cognitive sovereignty, and deep work flows.
+            </p>
           </div>
 
-          {/* Quick Header Actions: View Switcher (Matrix vs Life Cockpit) + Add Task */}
-          <div className="flex items-center gap-2 shrink-0 flex-wrap">
+          {/* Right Hero Action: Primary Vibrant Add Task Button (Matching Prahari) */}
+          <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
+            <button
+              type="button"
+              onClick={() => onAddTaskClick('do')}
+              className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white shadow-lg shadow-orange-500/25 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-700 active:scale-95 transition-all flex items-center gap-2 cursor-pointer border border-amber-400/30 select-none"
+              title="Add a high-leverage task to your priority queue"
+            >
+              <Plus size={16} strokeWidth={2.5} />
+              <span>Add Task</span>
+            </button>
+
+            {/* View Switcher: Matrix vs Life Cockpit */}
             <div
               className="flex items-center p-0.5 rounded-xl border relative"
               style={{
@@ -550,7 +547,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <button
                 type="button"
                 onClick={() => setDashboardTab('matrix')}
-                className="relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-semibold whitespace-nowrap transition-all cursor-pointer z-10 select-none"
+                className="relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer z-10 select-none"
                 style={{
                   color: dashboardTab === 'matrix' ? 'var(--accent-ink)' : 'var(--text-secondary)',
                 }}
@@ -568,7 +565,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <button
                 type="button"
                 onClick={() => setDashboardTab('life-overview')}
-                className="relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-semibold whitespace-nowrap transition-all cursor-pointer z-10 select-none"
+                className="relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer z-10 select-none"
                 style={{
                   color: dashboardTab === 'life-overview' ? 'var(--accent-ink)' : 'var(--text-secondary)',
                 }}
@@ -584,192 +581,13 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 <span>Life Cockpit</span>
               </button>
             </div>
-
-            <button
-              type="button"
-              onClick={() => onAddTaskClick('do')}
-              className="px-3.5 py-1.5 rounded-xl type-button whitespace-nowrap flex items-center gap-1.5 shadow-sm hover:opacity-95 active:scale-95 transition-all cursor-pointer"
-              style={{
-                background: 'var(--accent-primary)',
-                color: 'var(--accent-text)',
-              }}
-              title="Add task directly to Q1 Do First"
-            >
-              <Plus size={14} strokeWidth={2.5} />
-              <span>Add Task</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setShowSectionDirectory(true)}
-              className="px-2.5 py-1.5 rounded-xl type-button flex items-center gap-1.5 border hover:opacity-90 active:scale-95 transition-all cursor-pointer"
-              style={{
-                background: 'var(--bg-surface-elevated)',
-                color: 'var(--text-secondary)',
-                borderColor: 'var(--border-default)',
-              }}
-              title="Section Directory: Master map of all tools & capabilities"
-            >
-              <Compass size={13} style={{ color: 'var(--accent-ink)' }} />
-              <span className="hidden sm:inline">Directory</span>
-            </button>
           </div>
         </div>
 
-        {/* 📱 Mobile & Desktop Daily Momentum Stories (Instagram / Snapchat / TikTok Inspired) */}
-        <DailyMomentumStories
-          theMainThing={theMainThing}
-          habitStreak={lifeProgression.maxHabitStreak}
-          onOpenFlowCockpit={(task) => {
-            if (task) setFlowTask(task);
-            setShowFlowCockpit(true);
-          }}
-          onOpenTaskModal={() => onAddTaskClick('do')}
-          onNavigateSection={(sec) => {
-            if (onNavigateSection) onNavigateSection(sec);
-          }}
-        />
-
-        {/* 🎯 Single High-Leverage MIT Priority Card (Level 1 Critical Focus) */}
-        {theMainThing && (
-          <div
-            className="p-4 rounded-2xl border flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-[var(--shadow-sm)]"
-            style={{
-              background: 'var(--bg-surface)',
-              borderColor: 'var(--accent-border)',
-              borderLeftWidth: 4,
-              borderLeftColor: 'var(--accent-primary)',
-            }}
-          >
-            <div className="flex items-center gap-3 min-w-0 flex-1">
-              <div
-                className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border"
-                style={{
-                  background: 'var(--accent-bg)',
-                  color: 'var(--accent-ink)',
-                  borderColor: 'var(--accent-border)',
-                }}
-              >
-                <Zap size={16} className="fill-current" />
-              </div>
-              <div className="min-w-0 space-y-1">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span
-                    className="text-[11.5px] font-semibold uppercase tracking-wider flex items-center gap-1.5"
-                    style={{ color: 'var(--accent-ink)' }}
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
-                    Priority Focus
-                  </span>
-                  <span
-                    className="text-[11.5px] font-medium px-2 py-0.5 rounded-full capitalize"
-                    style={{
-                      background: 'var(--bg-surface-elevated)',
-                      color: 'var(--text-secondary)',
-                    }}
-                  >
-                    {theMainThing.pillar || 'General'} · {theMainThing.quadrant === 'do' ? 'Q1 Urgent' : 'Q2 Strategic'}
-                  </span>
-                </div>
-                <h2 className="text-base sm:text-[17px] font-semibold text-[var(--text-primary)] leading-snug line-clamp-1 sm:line-clamp-2 break-words">
-                  {theMainThing.title}
-                </h2>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 shrink-0 flex-wrap sm:flex-nowrap">
-              <button
-                type="button"
-                onClick={() => {
-                  setFlowTask(theMainThing);
-                  setShowFlowCockpit(true);
-                }}
-                className="px-3.5 py-1.5 rounded-xl type-button flex items-center gap-1.5 shadow-2xs hover:opacity-95 active:scale-95 transition-all cursor-pointer"
-                style={{
-                  background: 'var(--accent-primary)',
-                  color: 'var(--accent-text)',
-                }}
-                title="Launch focused flow timer"
-              >
-                <Play size={11} className="fill-current" />
-                <span>Deep Flow</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setResistanceTask(theMainThing);
-                  setShowResistanceBuster(true);
-                }}
-                className="px-3 py-1.5 rounded-xl bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] text-[var(--accent-ink)] font-bold text-xs border border-[var(--accent-border)] flex items-center gap-1.5 shadow-2xs hover:scale-105 active:scale-95 transition-all cursor-pointer"
-                title="Lower caloric resistance: Deconstruct into a 2-minute starter"
-              >
-                <Zap size={11} className="ui-icon-accent" />
-                <span>Micro-Start (2m)</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setFiveMinSecs(300);
-                  setIsFiveMinRunning(true);
-                  setShowFiveMinModal(true);
-                }}
-                className="px-2.5 py-1.5 rounded-xl status-badge-info font-bold text-xs flex items-center gap-1.5 hover:scale-105 active:scale-95 transition-all cursor-pointer"
-                title="5-Minute Rule: Commit to 300 seconds; stop if you want"
-              >
-                <Timer size={11} />
-                <span>5m Sprint</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setShowDoNothingModal(true)}
-                className="px-2.5 py-1.5 rounded-xl status-badge-warning font-bold text-xs flex items-center gap-1.5 hover:scale-105 active:scale-95 transition-all cursor-pointer"
-                title="Raymond Chandler method: Work or sit in complete boredom"
-              >
-                <Clock size={11} />
-                <span>Do Nothing</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={async () => {
-                  await toggleTaskStatus(theMainThing.id);
-                  addToast('Focus Mission Crushed! +100 XP', `Completed top priority: "${theMainThing.title}". Momentum score boosted!`, 'success');
-                }}
-                className="p-1.5 rounded-xl status-badge-success hover:scale-105 active:scale-95 transition-all cursor-pointer"
-                title="Mark Complete (+100 XP)"
-                aria-label="Mark top focus task complete"
-              >
-                <CheckCircle2 size={16} />
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* Productivity Telemetry Strip (Wide Executive Glass Cards) */}
-        <div className="grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-          <MetricCard 
-            title="Active Queue" 
-            value={stats.totalActive} 
-            trend={stats.completionRateStr} 
-            trendLabel="done"
-            icon={CheckSquare} 
-            colorScheme="green" 
-            subtitle="Click to switch to active list view"
-            progressPercent={stats.completionRate}
-            onClick={() => onViewChange ? onViewChange('list') : onAddTaskClick('do')}
-          />
-          <MetricCard 
-            title="Q1 Do First" 
-            value={stats.q1DoTasks} 
-            trend={stats.q1DoTasks > 6 ? 'Cap Alert' : stats.q1DoTasks > 0 ? 'Urgent' : 'Clear'} 
-            trendLabel={stats.q1DoTasks > 6 ? '5–7 max' : undefined}
-            icon={Flame} 
-            colorScheme={stats.q1DoTasks > 6 ? 'red' : stats.q1DoTasks > 0 ? 'amber' : 'green'} 
-            subtitle={stats.q1DoTasks > 6 ? 'Over 5–7 cap · Click to start sprint' : 'Click to launch focus on top Q1 task'}
-            progressPercent={stats.q1CapPercent}
+        {/* Prahari Spacious 3-Card Operational Metric Grid */}
+        <div className="grid gap-3.5 grid-cols-1 md:grid-cols-3">
+          {/* Card 1: Q1 CRITICAL (Matching Prahari SIF Potential) */}
+          <div 
             onClick={() => {
               if (morningFrog) {
                 setFlowTask(morningFrog);
@@ -778,32 +596,97 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 onAddTaskClick('do');
               }
             }}
-          />
-          <MetricCard 
-            title="7D Velocity" 
-            value={stats.doneThisWeek} 
-            trend={stats.doneThisWeek > 0 ? `+${stats.doneThisWeek}` : '0'} 
-            trendLabel="this week"
-            icon={TrendingUp} 
-            colorScheme="green" 
-            subtitle="Click to view deep telemetry analytics"
-            progressPercent={stats.velocityRate}
+            className="p-4 rounded-2xl border bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] border-[var(--border-default)] hover:border-red-500/50 transition-all cursor-pointer shadow-2xs group select-none flex flex-col justify-between min-h-[110px]"
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-tertiary)] group-hover:text-red-500 transition-colors">
+                CRITICAL DO FIRST (Q1)
+              </span>
+              <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase flex items-center gap-1 ${
+                stats.q1DoTasks > 0 ? 'bg-red-500/10 text-red-500 border border-red-500/20' : 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20'
+              }`}>
+                <ShieldAlert size={10} />
+                <span>{stats.q1DoTasks > 0 ? 'Urgent Focus' : 'Clear'}</span>
+              </span>
+            </div>
+            <div className="my-1.5 flex items-baseline gap-2">
+              <span className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)] font-mono">
+                {stats.q1DoTasks}
+              </span>
+              <span className="text-xs text-[var(--text-tertiary)]">
+                Precursors with high friction & deadline urgency
+              </span>
+            </div>
+            <div className="w-full bg-[var(--border-subtle)] h-1 rounded-full overflow-hidden">
+              <div 
+                className="bg-red-500 h-full rounded-full transition-all duration-500" 
+                style={{ width: `${Math.min(100, (stats.q1DoTasks / 7) * 100)}%` }} 
+              />
+            </div>
+          </div>
+
+          {/* Card 2: Q2 STRATEGIC FOCUS (Matching Prahari Non-SIF) */}
+          <div 
+            onClick={() => onAddTaskClick('decide')}
+            className="p-4 rounded-2xl border bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] border-[var(--border-default)] hover:border-emerald-500/50 transition-all cursor-pointer shadow-2xs group select-none flex flex-col justify-between min-h-[110px]"
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-tertiary)] group-hover:text-emerald-500 transition-colors">
+                STRATEGIC FOCUS (Q2)
+              </span>
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 flex items-center gap-1">
+                <Target size={10} />
+                <span>High Leverage</span>
+              </span>
+            </div>
+            <div className="my-1.5 flex items-baseline gap-2">
+              <span className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)] font-mono">
+                {items.filter(i => i.quadrant === 'decide' && !i.deletedAt && !i.isArchived).length}
+              </span>
+              <span className="text-xs text-[var(--text-tertiary)]">
+                Compounding growth, deep learning & system investments
+              </span>
+            </div>
+            <div className="w-full bg-[var(--border-subtle)] h-1 rounded-full overflow-hidden">
+              <div 
+                className="bg-emerald-500 h-full rounded-full transition-all duration-500" 
+                style={{ width: `78%` }} 
+              />
+            </div>
+          </div>
+
+          {/* Card 3: COMPLETED VELOCITY (Matching Prahari Total Reports) */}
+          <div 
             onClick={() => onNavigateSection?.('analytics')}
-          />
-          <MetricCard 
-            title={activePillar === 'all' ? 'All Pillars' : `${activePillar.charAt(0).toUpperCase() + activePillar.slice(1)}`} 
-            value={stats.pillarActive} 
-            trend={`${stats.pillarShare}%`}
-            trendLabel="share"
-            icon={Target} 
-            colorScheme="purple" 
-            subtitle={`${stats.pillarActive} active · Click to cycle life pillars`}
-            progressPercent={stats.pillarShare}
-            onClick={handleCyclePillar}
-          />
+            className="p-4 rounded-2xl border bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] border-[var(--border-default)] hover:border-blue-500/50 transition-all cursor-pointer shadow-2xs group select-none flex flex-col justify-between min-h-[110px]"
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-tertiary)] group-hover:text-blue-500 transition-colors">
+                ACTIVE QUEUE & VELOCITY
+              </span>
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-blue-500/10 text-blue-500 border border-blue-500/20 flex items-center gap-1">
+                <TrendingUp size={10} />
+                <span>+{stats.doneThisWeek} this wk</span>
+              </span>
+            </div>
+            <div className="my-1.5 flex items-baseline gap-2">
+              <span className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)] font-mono">
+                {stats.totalActive}
+              </span>
+              <span className="text-xs text-[var(--text-tertiary)]">
+                Processed by Sovereign Eisenhower Engine
+              </span>
+            </div>
+            <div className="w-full bg-[var(--border-subtle)] h-1 rounded-full overflow-hidden">
+              <div 
+                className="bg-blue-500 h-full rounded-full transition-all duration-500" 
+                style={{ width: `${Math.min(100, stats.completionRate)}%` }} 
+              />
+            </div>
+          </div>
         </div>
 
-        {/* Life Pillars Filter & Framework Tools Row */}
+        {/* Life Pillars Filter & Quick Action Row */}
         <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1 pb-1">
           {onSelectPillar && (
             <div

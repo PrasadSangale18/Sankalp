@@ -242,30 +242,154 @@ class SoundEngine {
 
   /**
    * TACTILE MICRO-CLICK
-   * Soft transient wooden click for UI micro-interactions.
+   * Crisp, high-end dual-tone mechanical click (Apple Taptic / Leica shutter aesthetic).
+   * Layer 1: High crisp mechanical snap (2100Hz -> 750Hz in 9ms)
+   * Layer 2: Warm resonant woody/thud body (320Hz -> 80Hz in 28ms)
+   * Organic micro-jitter ensures rapid clicking feels natural and physical.
    */
-  public playClick(): void {
+  public playClick(variant: 'default' | 'subtle' | 'tab' | 'sharp' = 'default'): void {
     if (!this.soundEnabled) return;
     const ctx = this.getContext();
     if (!ctx) return;
 
     const now = ctx.currentTime;
+    // Micro-jitter (+- 3.5%) prevents robotic machine-gun effect
+    const jitter = 0.965 + Math.random() * 0.07;
+
+    // 1. Transient snap (sharp crisp top)
+    const snapOsc = ctx.createOscillator();
+    const snapGain = ctx.createGain();
+    const snapFreq = (variant === 'sharp' ? 2400 : variant === 'tab' ? 1600 : 2100) * jitter;
+    
+    snapOsc.type = 'sine';
+    snapOsc.frequency.setValueAtTime(snapFreq, now);
+    snapOsc.frequency.exponentialRampToValueAtTime(600 * jitter, now + 0.012);
+
+    const snapVolume = variant === 'subtle' ? 0.08 : 0.16;
+    snapGain.gain.setValueAtTime(snapVolume, now);
+    snapGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.014);
+
+    snapOsc.connect(snapGain);
+    snapGain.connect(ctx.destination);
+    snapOsc.start(now);
+    snapOsc.stop(now + 0.015);
+
+    // 2. Resonant body (wood-tick punch)
+    const bodyOsc = ctx.createOscillator();
+    const bodyGain = ctx.createGain();
+    const bodyFreq = (variant === 'tab' ? 360 : 280) * jitter;
+
+    bodyOsc.type = 'triangle';
+    bodyOsc.frequency.setValueAtTime(bodyFreq, now);
+    bodyOsc.frequency.exponentialRampToValueAtTime(70 * jitter, now + 0.028);
+
+    const bodyVolume = variant === 'subtle' ? 0.09 : 0.18;
+    bodyGain.gain.setValueAtTime(bodyVolume, now);
+    bodyGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.032);
+
+    bodyOsc.connect(bodyGain);
+    bodyGain.connect(ctx.destination);
+    bodyOsc.start(now);
+    bodyOsc.stop(now + 0.035);
+  }
+
+  /**
+   * TOGGLE / SWITCH SOUND
+   * Crisp flip sound when toggling switches or filters.
+   */
+  public playToggle(checked: boolean): void {
+    if (!this.soundEnabled) return;
+    const ctx = this.getContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const startFreq = checked ? 480 : 640;
+    const endFreq = checked ? 880 : 380;
+
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
 
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(440, now);
-    osc.frequency.exponentialRampToValueAtTime(120, now + 0.03);
+    osc.frequency.setValueAtTime(startFreq, now);
+    osc.frequency.exponentialRampToValueAtTime(endFreq, now + 0.03);
 
-    gain.gain.setValueAtTime(0.04, now);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
+    gain.gain.setValueAtTime(0.14, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
 
     osc.connect(gain);
     gain.connect(ctx.destination);
-
     osc.start(now);
-    osc.stop(now + 0.04);
+    osc.stop(now + 0.045);
+  }
+
+  /**
+   * GLOBAL INTERACTION AUDIO DELEGATION
+   * Automatically plays satisfying tactile sound effects on any interactive element
+   * without needing manual onClick handlers on thousands of buttons!
+   */
+  private hasAttachedDelegation = false;
+  private lastClickTime = 0;
+
+  public attachGlobalClickDelegation(): void {
+    if (typeof window === 'undefined' || this.hasAttachedDelegation) return;
+    this.hasAttachedDelegation = true;
+
+    const handlePointerDown = (e: MouseEvent | TouchEvent) => {
+      const now = Date.now();
+      // 30ms debounce prevents double fire on pointerdown + click
+      if (now - this.lastClickTime < 30) return;
+      this.lastClickTime = now;
+
+      // Resume context on first interaction
+      if (this.ctx && this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
+
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+
+      // Check if element or parent wants silence
+      const interactiveEl = target.closest(
+        'button, [role="button"], [role="tab"], a, input[type="checkbox"], input[type="radio"], input[type="submit"], select, summary, [data-interactive="true"], .cursor-pointer'
+      ) as HTMLElement | null;
+
+      if (!interactiveEl) return;
+
+      // Skip elements marked with data-no-sound or disabled
+      if (
+        interactiveEl.hasAttribute('data-no-sound') ||
+        interactiveEl.hasAttribute('disabled') ||
+        interactiveEl.classList.contains('disabled')
+      ) {
+        return;
+      }
+
+      // Check if it's a checkbox or done action
+      if (
+        interactiveEl.tagName === 'INPUT' &&
+        (interactiveEl as HTMLInputElement).type === 'checkbox'
+      ) {
+        this.playClick('sharp');
+        return;
+      }
+
+      // Check if it's a tab
+      if (interactiveEl.getAttribute('role') === 'tab') {
+        this.playClick('tab');
+        return;
+      }
+
+      // Standard tactile micro-click
+      this.playClick('default');
+    };
+
+    window.addEventListener('pointerdown', handlePointerDown as EventListener, { capture: true, passive: true });
   }
 }
 
 export const soundEngine = new SoundEngine();
+
+// Auto-attach global tactile click delegation in browser environment
+if (typeof window !== 'undefined') {
+  soundEngine.attachGlobalClickDelegation();
+}

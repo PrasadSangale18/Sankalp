@@ -204,7 +204,7 @@
   /* Surfaces */
   --bg-base: #101510;
   --bg-canvas: #101510;
-  --bg-sidebar: #0C100C;
+  --bg-sidebar: #101510;
   --bg-topbar: rgba(16, 21, 16, 0.92);
   --bg-surface: #171E18;
   --bg-surface-elevated: #1F2920;
@@ -1141,7 +1141,7 @@ button, a {
 }
 
 .theme-green-dark aside {
-  background-color: #0C100C !important;
+  background-color: #101510 !important;
   border-color: #243528 !important;
 }
 

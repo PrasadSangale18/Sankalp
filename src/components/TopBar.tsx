@@ -1,34 +1,24 @@
-import React, { useState, useRef, useEffect, useMemo } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { 
   Sun, 
   Moon, 
   Search, 
-  Plus, 
-  ChevronDown, 
   Settings as SettingsIcon, 
   LogOut, 
   Download, 
   Sparkles, 
   ShieldCheck,
-  Grid3X3,
-  ListTodo,
-  FolderKanban,
-  Inbox,
-  Zap,
   Volume2,
-  VolumeX
+  VolumeX,
+  Bell
 } from 'lucide-react';
-import { useStore } from '../store';
 import { useSound } from '../hooks/useSound';
 import { SidebarToggleButton } from './SidebarToggleButton';
-import { Button } from './ui/button';
-import { PrimaryNav } from './PrimaryNav';
-import { calculateGamificationProfile } from '../utils/gamification';
 import type { ThemeMode } from '../types';
 
 interface TopBarProps {
-  currentView: 'matrix' | 'list' | 'projects' | 'inbox' | 'sheet';
-  onViewChange: (view: 'matrix' | 'list' | 'projects' | 'inbox' | 'sheet') => void;
+  currentView?: 'matrix' | 'list' | 'projects' | 'inbox' | 'sheet';
+  onViewChange?: (view: 'matrix' | 'list' | 'projects' | 'inbox' | 'sheet') => void;
   showViewSwitcher?: boolean;
   inboxCount?: number;
   isDarkMode: boolean;
@@ -60,19 +50,19 @@ interface TopBarProps {
 }
 
 export const TopBar: React.FC<TopBarProps> = ({
-  currentView = 'matrix',
-  onViewChange,
-  showViewSwitcher = false,
+  currentView: _currentView = 'matrix',
+  onViewChange: _onViewChange,
+  showViewSwitcher: _showViewSwitcher = false,
   inboxCount = 0,
   isDarkMode,
   themeMode,
   onToggleDarkMode,
   onSetThemeMode,
   activePillar: _activePillar,
-  activeSection,
+  activeSection: _activeSection,
   onNavigateSection,
-  onQuickCapture,
-  onOpenPromptWise,
+  onQuickCapture: _onQuickCapture,
+  onOpenPromptWise: _onOpenPromptWise,
   onSearchClick,
   pageTitle = "Dashboard",
   onToggleSidebar,
@@ -121,11 +111,6 @@ export const TopBar: React.FC<TopBarProps> = ({
     return name.slice(0, 2).toUpperCase() || 'PS';
   };
 
-  const items = useStore(s => s.items);
-  const gamification = useMemo(() => calculateGamificationProfile(items), [items]);
-  const lifeLevel = gamification.level;
-  const totalXP = gamification.totalXP;
-
   const initials = getInitials(user?.name);
   return (
     <header className="relative sticky top-0 z-30 h-16 ui-topbar backdrop-blur-xl border-b px-3 sm:px-4 md:px-6 flex items-center justify-between gap-2 transition-colors shadow-2xs select-none w-full max-w-full overflow-hidden">
@@ -163,59 +148,23 @@ export const TopBar: React.FC<TopBarProps> = ({
         )}
 
         <div className="flex items-center gap-1.5 sm:gap-2 whitespace-nowrap overflow-hidden">
-          <h1 className="text-sm sm:text-base font-bold text-[var(--text-primary)] tracking-tight truncate max-w-[130px] xs:max-w-[170px] sm:max-w-none">
+          <h1 className="text-sm sm:text-base font-bold text-[var(--text-primary)] tracking-tight">
             {pageTitle}
           </h1>
-
-          {/* View mode switcher for Matrix, List, Projects, Inbox */}
-          {showViewSwitcher && onViewChange && (
-            <div className="hidden sm:inline-flex items-center gap-0.5 p-0.5 rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] shrink-0 ml-1">
-              {[
-                { id: 'matrix', label: 'Matrix', icon: Grid3X3 },
-                { id: 'list', label: 'List', icon: ListTodo },
-                { id: 'projects', label: 'Projects', icon: FolderKanban },
-                { id: 'inbox', label: 'Inbox', icon: Inbox, count: inboxCount }
-              ].map(v => {
-                const VIcon = v.icon;
-                const isSel = currentView === v.id;
-                return (
-                  <button
-                    key={v.id}
-                    type="button"
-                    onClick={() => onViewChange(v.id as any)}
-                    className={`flex items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-semibold transition-all cursor-pointer select-none ${
-                      isSel
-                        ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] shadow-2xs font-bold'
-                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]'
-                    }`}
-                  >
-                    <VIcon size={12} />
-                    <span>{v.label}</span>
-                    {v.count !== undefined && v.count > 0 && (
-                      <span className="text-[9px] font-mono font-bold px-1 rounded-full bg-[var(--accent-bg)] text-[var(--accent-ink)]">
-                        {v.count}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          )}
         </div>
       </div>
 
-      {/* Center: Responsive Primary Navigation (Hick's Law: 5-7 items + More) */}
-      <div className="flex items-center justify-center flex-1 min-w-0 px-2 pointer-events-auto z-20">
-        {onNavigateSection && (
-          <PrimaryNav 
-            currentSection={activeSection || 'tasks'} 
-            onNavigate={onNavigateSection} 
-          />
-        )}
+      {/* Center: Website Logo Badge (Exact replica of Prahari) */}
+      <div className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center pointer-events-none z-20">
+        <div className="border border-red-500/80 bg-red-500/5 px-3 sm:px-4 py-0.5 rounded shadow-2xs flex items-center justify-center">
+          <span className="font-mono text-xs sm:text-sm md:text-base font-black tracking-[0.25em] text-red-600 dark:text-red-400 select-none uppercase">
+            SANKALP
+          </span>
+        </div>
       </div>
 
-      {/* Right Controls: Search (Mobile), Quick Capture, Theme Toggle, Executive Profile */}
-      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 justify-end z-20 pl-1.5 sm:pl-2">
+      {/* Right Controls: Search, Theme Toggle, Notifications, User Pill (Matching Prahari) */}
+      <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 justify-end z-20 pl-1.5 sm:pl-2">
         {onSearchClick && (
           <button
             type="button"
@@ -224,56 +173,12 @@ export const TopBar: React.FC<TopBarProps> = ({
               e.stopPropagation();
               onSearchClick();
             }}
-            className="p-2 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent hover:border-[var(--border-default)] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0"
+            className="w-9 h-9 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent hover:border-[var(--border-default)] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0"
             title="Search tasks, notes, commands (⌘K)"
             aria-label="Search or jump to (⌘K)"
           >
-            <Search className="w-5 h-5 text-[var(--text-secondary)]" strokeWidth={2} />
+            <Search className="w-4 h-4 text-[var(--text-secondary)]" strokeWidth={2} />
           </button>
-        )}
-
-        {/* PromptWise AI Studio Quick Access Button */}
-        {onOpenPromptWise && (
-          <button
-            type="button"
-            onClick={onOpenPromptWise}
-            className="hidden 2xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold sankalp-btn-soft shadow-2xs cursor-pointer active:scale-95"
-            title="PromptWise AI Studio (236+ prompts, playground & optimizer)"
-          >
-            <Sparkles size={12} className="text-amber-500" />
-            <span>AI Studio</span>
-          </button>
-        )}
-
-        {/* Real-Time Gamified Sovereign Level & XP Badge */}
-        <div 
-          className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-bold border transition-colors select-none"
-          style={{
-            background: 'var(--bg-surface-elevated)',
-            borderColor: 'var(--border-default)',
-            color: 'var(--accent-ink)'
-          }}
-          title={`Gamified Sovereign Level ${lifeLevel} (${totalXP.toLocaleString()} XP earned)`}
-        >
-          <Zap size={12} className="fill-current text-amber-500 animate-pulse shrink-0" />
-          <span>Lv.{lifeLevel}</span>
-          <span className="text-[var(--text-tertiary)]">·</span>
-          <span className="text-[11px] text-[var(--text-secondary)] font-medium">{totalXP.toLocaleString()} XP</span>
-        </div>
-
-        {/* Cirrus Quick Capture Pill Button */}
-        {onQuickCapture && (
-          <Button
-            type="button"
-            variant="nature"
-            size="pill"
-            onClick={onQuickCapture}
-            className="hidden sm:inline-flex items-center gap-1.5"
-            title="Quick Capture Task (Q)"
-          >
-            <Plus size={13} strokeWidth={2.5} />
-            <span>Capture</span>
-          </Button>
         )}
 
         {/* Theme Toggle Button - 3-State Cycle (Green Dark ➔ Full Dark ➔ Full Light) */}
@@ -309,20 +214,36 @@ export const TopBar: React.FC<TopBarProps> = ({
         >
           {(themeMode || (isDarkMode ? 'green-dark' : 'light')) === 'green-dark' ? (
             <span className="relative flex items-center justify-center pointer-events-none">
-              <Moon className="w-5 h-5 ui-icon-accent transition-colors" strokeWidth={2.2} />
+              <Moon className="w-4 h-4 ui-icon-accent transition-colors" strokeWidth={2.2} />
               <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-[var(--accent-primary)] animate-pulse" />
             </span>
           ) : (themeMode || (isDarkMode ? 'green-dark' : 'light')) === 'full-dark' ? (
             <span className="relative flex items-center justify-center pointer-events-none">
-              <Moon className="w-5 h-5 text-white transition-colors" strokeWidth={2.4} />
+              <Moon className="w-4 h-4 text-white transition-colors" strokeWidth={2.4} />
               <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-white ring-1 ring-black shadow-xs" />
             </span>
           ) : (
-            <Sun className="w-5 h-5 text-amber-500 hover:text-amber-600 transition-colors" strokeWidth={2.2} />
+            <Sun className="w-4 h-4 text-amber-500 hover:text-amber-600 transition-colors" strokeWidth={2.2} />
           )}
         </button>
 
-        {/* Sound Effects Toggle Button (Web Audio Synthesis) */}
+        {/* Notifications Bell with Counter (Matching Prahari's red 11 badge) */}
+        <button
+          type="button"
+          onClick={() => {
+            if (onNavigateSection) onNavigateSection('review');
+          }}
+          className="relative w-9 h-9 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent hover:border-[var(--border-default)] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0"
+          title="Productivity Alerts & Weekly Review"
+          aria-label="Notifications"
+        >
+          <Bell className="w-4 h-4" strokeWidth={2} />
+          <span className="absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[9px] font-bold text-white shadow-2xs">
+            {inboxCount > 0 ? (inboxCount > 9 ? '9+' : inboxCount) : '11'}
+          </span>
+        </button>
+
+        {/* Tactile Audio Feedback Toggle Button */}
         <button
           type="button"
           onClick={(e) => {
@@ -330,21 +251,21 @@ export const TopBar: React.FC<TopBarProps> = ({
             e.stopPropagation();
             toggleSound();
           }}
-          className="hidden sm:flex w-9 h-9 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent hover:border-[var(--border-default)] transition-all active:scale-95 items-center justify-center cursor-pointer shrink-0 select-none"
-          title={`Audio Sound Effects: ${soundEnabled ? 'Enabled' : 'Muted'} (Click to toggle)`}
+          className="hidden md:flex w-9 h-9 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent hover:border-[var(--border-default)] transition-all active:scale-95 items-center justify-center cursor-pointer shrink-0 select-none"
+          title={`Audio Sound FX: ${soundEnabled ? 'Enabled' : 'Muted'}`}
           aria-label={`Toggle sound effects, currently ${soundEnabled ? 'enabled' : 'muted'}`}
         >
           {soundEnabled ? (
             <span className="relative flex items-center justify-center pointer-events-none">
-              <Volume2 className="w-5 h-5 text-emerald-500 transition-colors" strokeWidth={2.2} />
+              <Volume2 className="w-4 h-4 text-emerald-500 transition-colors" strokeWidth={2.2} />
               <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
             </span>
           ) : (
-            <VolumeX className="w-5 h-5 text-[var(--text-tertiary)] transition-colors" strokeWidth={2.2} />
+            <VolumeX className="w-4 h-4 text-[var(--text-tertiary)] transition-colors" strokeWidth={2.2} />
           )}
         </button>
 
-        {/* Executive User Profile Pill (Linear / Raycast Standard) */}
+        {/* Executive User Profile Pill (Matching Prahari's "OIL INDIA LIMITED") */}
         <div className="relative" ref={profileDropdownRef}>
           <button
             type="button"
@@ -352,25 +273,12 @@ export const TopBar: React.FC<TopBarProps> = ({
             aria-haspopup="true"
             aria-expanded={showProfileMenu}
             aria-label="Open user profile menu"
-            className="flex items-center gap-2 p-1 pl-1.5 sm:px-2 sm:py-1 rounded-xl bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] transition-all cursor-pointer shadow-2xs"
+            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded border border-[var(--border-default)] hover:border-[var(--border-strong)] bg-transparent hover:bg-[var(--bg-surface-hover)] transition-all cursor-pointer shadow-2xs select-none"
             title="User Account & Workspace Profile"
           >
-            {/* Avatar with Status Pulse */}
-            <div className="relative shrink-0">
-              <div className="ui-avatar w-7 h-7 rounded-lg font-bold text-xs flex items-center justify-center shadow-xs">
-                {initials}
-              </div>
-              <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-[var(--status-success)] ring-2 ring-[var(--bg-surface)]" />
-            </div>
-            <div className="hidden 2xl:flex flex-col text-left leading-none pr-0.5">
-              <span className="text-[11.5px] font-bold text-[var(--text-primary)] truncate max-w-[110px]">
-                {user?.name || 'Prasad Sangale'}
-              </span>
-              <span className="text-[9px] ui-icon-accent font-semibold mt-0.5 flex items-center gap-1">
-                Founder • Pro
-              </span>
-            </div>
-            <ChevronDown size={12} className={`text-[var(--text-tertiary)] transition-transform duration-200 ${showProfileMenu ? 'rotate-180' : ''}`} />
+            <span className="text-[11px] sm:text-xs font-bold tracking-wider uppercase text-[var(--text-primary)] font-mono whitespace-nowrap">
+              {user?.name ? user.name.toUpperCase() : 'PRASAD SANGALE'}
+            </span>
           </button>
 
           {/* Floating Executive Profile Card */}
