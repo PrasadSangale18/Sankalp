@@ -1,13 +1,8 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React from 'react';
 import { 
   Sun, 
   Moon, 
   Search, 
-  Settings as SettingsIcon,
-  LogOut,
-  Download,
-  Sparkles, 
-  ShieldCheck,
   Volume2, 
   VolumeX, 
   Bell 
@@ -75,44 +70,14 @@ export const TopBar: React.FC<TopBarProps> = ({
   isPinned,
   isMobile: _isMobile,
   onLogoClick: _onLogoClick,
-  user,
-  onSignOut,
-  onOpenSettings,
-  onOpenExport,
-  onOpenPrompt,
+  user: _user,
+  onSignOut: _onSignOut,
+  onOpenSettings: _onOpenSettings,
+  onOpenExport: _onOpenExport,
+  onOpenPrompt: _onOpenPrompt,
   children
 }) => {
-  const [showProfileMenu, setShowProfileMenu] = useState(false);
-  const profileDropdownRef = useRef<HTMLDivElement>(null);
   const { soundEnabled, toggleSound } = useSound();
-
-  useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (profileDropdownRef.current && !profileDropdownRef.current.contains(e.target as Node)) {
-        setShowProfileMenu(false);
-      }
-    };
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setShowProfileMenu(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    document.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('keydown', handleKeyDown);
-    };
-  }, []);
-
-  const getInitials = (name?: string) => {
-    if (!name) return 'PS';
-    const parts = name.trim().split(/\s+/);
-    if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
-    return name.slice(0, 2).toUpperCase() || 'PS';
-  };
-
-  const initials = getInitials(user?.name);
   return (
     <header className="relative sticky top-0 z-30 h-16 ui-topbar backdrop-blur-xl border-b px-3 sm:px-4 md:px-6 flex items-center justify-between gap-2 transition-colors shadow-2xs select-none w-full max-w-full overflow-hidden">
       {/* Specular top highlight line */}
@@ -271,154 +236,6 @@ export const TopBar: React.FC<TopBarProps> = ({
             <VolumeX className="w-4 h-4 text-[var(--text-tertiary)] transition-colors" strokeWidth={2.2} />
           )}
         </button>
-
-        {/* Executive User Profile Pill (Matching Prahari's "OIL INDIA LIMITED") */}
-        <div className="relative" ref={profileDropdownRef}>
-          <button
-            type="button"
-            onClick={() => setShowProfileMenu(prev => !prev)}
-            aria-haspopup="true"
-            aria-expanded={showProfileMenu}
-            aria-label="Open user profile menu"
-            className="flex items-center gap-1.5 px-2 sm:px-3 py-1 rounded border border-[var(--border-default)] hover:border-[var(--border-strong)] bg-transparent hover:bg-[var(--bg-surface-hover)] transition-all cursor-pointer shadow-2xs select-none"
-            title="User Account & Workspace Profile"
-          >
-            <span className="hidden sm:inline text-xs font-bold tracking-wider uppercase text-[var(--text-primary)] font-mono whitespace-nowrap">
-              {user?.name ? user.name.toUpperCase() : 'PRASAD SANGALE'}
-            </span>
-            <span className="sm:hidden text-xs font-bold tracking-wider uppercase text-[var(--text-primary)] font-mono">
-              {initials}
-            </span>
-          </button>
-
-          {/* Floating Executive Profile Card */}
-          {showProfileMenu && (
-            <div className="absolute right-0 top-full mt-2 w-72 rounded-2xl bg-[var(--popover)] border border-[var(--border-default)] shadow-[var(--shadow-modal)] p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
-              {/* Profile Header */}
-              <div className="p-3 rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] flex items-center gap-3 mb-2">
-                <div className="ui-avatar w-10 h-10 rounded-xl font-bold text-sm flex items-center justify-center shadow-md shrink-0">
-                  {initials}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="text-xs font-bold text-[var(--text-primary)] truncate">
-                    {user?.name || 'Prasad Sangale'}
-                  </div>
-                  <div className="text-[11px] text-[var(--text-secondary)] truncate">
-                    {user?.email || 'prasad@sankalp.internal'}
-                  </div>
-                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 mt-1 rounded text-[9px] font-mono font-bold uppercase ui-badge-accent">
-                    <span className="w-1 h-1 rounded-full bg-current animate-pulse" />
-                    Sovereign Life OS
-                  </span>
-                </div>
-              </div>
-
-              {/* 3-Mode Theme Selector Segment (Green Dark | Full Dark | Full Light) */}
-              <div className="mb-2 p-1.5 rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)]">
-                <div className="text-[10px] font-bold text-[var(--text-tertiary)] px-1 py-0.5 mb-1 flex items-center justify-between">
-                  <span>Visual Theme</span>
-                </div>
-                <div className="grid grid-cols-3 gap-1">
-                  <button
-                    type="button"
-                    onClick={() => onSetThemeMode ? onSetThemeMode('green-dark') : onToggleDarkMode()}
-                    className={`px-1 py-1.5 rounded-lg text-[10px] font-semibold flex flex-col items-center gap-0.5 transition-all cursor-pointer ${
-                      (themeMode || (isDarkMode ? 'green-dark' : 'light')) === 'green-dark'
-                        ? 'bg-[#10B981] text-white shadow-xs font-bold'
-                        : 'text-[var(--text-secondary)] hover:bg-[var(--bg-surface-hover)]'
-                    }`}
-                    title="Green Dark: Deep emerald terminal contrast"
-                  >
-                    <span className="text-xs">🌿</span>
-                    <span className="leading-tight">Green Dark</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onSetThemeMode ? onSetThemeMode('full-dark') : onToggleDarkMode()}
-                    className={`px-1 py-1.5 rounded-lg text-[10px] font-semibold flex flex-col items-center gap-0.5 transition-all cursor-pointer ${
-                      (themeMode || (isDarkMode ? 'green-dark' : 'light')) === 'full-dark'
-                        ? 'bg-[#F5F5F5] text-[#09090B] shadow-xs font-bold'
-                        : 'text-[var(--text-secondary)] hover:bg-[var(--bg-surface-hover)]'
-                    }`}
-                    title="Full Dark: True 0-IRE OLED pure pitch black with neutral monochrome contrast"
-                  >
-                    <span className="text-xs">🖤</span>
-                    <span className="leading-tight">Full Dark</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onSetThemeMode ? onSetThemeMode('light') : onToggleDarkMode()}
-                    className={`px-1 py-1.5 rounded-lg text-[10px] font-semibold flex flex-col items-center gap-0.5 transition-all cursor-pointer ${
-                      (themeMode || (isDarkMode ? 'green-dark' : 'light')) === 'light'
-                        ? 'bg-[#0F172A] text-white shadow-xs font-bold'
-                        : 'text-[var(--text-secondary)] hover:bg-[var(--bg-surface-hover)]'
-                    }`}
-                    title="Full Light: Crisp daylight canvas with neutral monochrome hierarchy"
-                  >
-                    <span className="text-xs">☀️</span>
-                    <span className="leading-tight">Full Light</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Local-First Telemetry Bar */}
-              <div className="px-2.5 py-1.5 mb-2 rounded-lg bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] flex items-center justify-between text-[11px]">
-                <div className="flex items-center gap-1.5 text-[var(--text-secondary)]">
-                  <ShieldCheck size={12} className="ui-icon-accent" />
-                  <span>Storage Engine</span>
-                </div>
-                <span className="font-mono font-bold ui-icon-accent">Local Dexie DB</span>
-              </div>
-
-              {/* Action Menu */}
-              <div className="space-y-0.5 text-xs font-medium">
-                {onOpenSettings && (
-                  <button
-                    type="button"
-                    onClick={() => { setShowProfileMenu(false); onOpenSettings(); }}
-                    className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] transition-colors cursor-pointer"
-                  >
-                    <SettingsIcon size={14} className="text-[var(--text-tertiary)]" />
-                    <span>Account & Preferences</span>
-                  </button>
-                )}
-                {onOpenExport && (
-                  <button
-                    type="button"
-                    onClick={() => { setShowProfileMenu(false); onOpenExport(); }}
-                    className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] transition-colors cursor-pointer"
-                  >
-                    <Download size={14} className="ui-icon-accent" />
-                    <span>Export Workspace Backup</span>
-                  </button>
-                )}
-                {onOpenPrompt && (
-                  <button
-                    type="button"
-                    onClick={() => { setShowProfileMenu(false); onOpenPrompt(); }}
-                    className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] transition-colors cursor-pointer"
-                  >
-                    <Sparkles size={14} className="text-amber-500" />
-                    <span>Prompt-Wise Decomposition</span>
-                  </button>
-                )}
-                
-                <div className="h-px bg-[var(--border-default)] my-1" />
-
-                {onSignOut && (
-                  <button
-                    type="button"
-                    onClick={() => { setShowProfileMenu(false); onSignOut(); }}
-                    className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors cursor-pointer"
-                  >
-                    <LogOut size={14} />
-                    <span>Lock / Sign Out</span>
-                  </button>
-                )}
-              </div>
-            </div>
-          )}
-        </div>
 
         {/* Optional Right Action Slot */}
         {children && (
