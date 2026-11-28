@@ -57,6 +57,7 @@ import { HUB_TOOL_COUNT, PRODUCTIVITY_METHODS, type UtilityId } from './producti
 import { Button } from './ui';
 import { DailyMomentumStories } from './dashboard/DailyMomentumStories';
 import { MobileExecutiveDashboard } from './dashboard/MobileExecutiveDashboard';
+import { PrahariVisualAnalytics } from './dashboard/PrahariVisualAnalytics';
 
 const FlowCockpitModal = React.lazy(() => import('./focus/FlowCockpitModal').then(m => ({ default: m.FlowCockpitModal })));
 const ResistanceBusterModal = React.lazy(() => import('./productivity/ResistanceBusterModal').then(m => ({ default: m.ResistanceBusterModal })));
@@ -520,15 +521,35 @@ export const Dashboard: React.FC<DashboardProps> = ({
             </p>
           </div>
 
-          {/* Right Hero Action: Primary Vibrant Add Task Button (Matching Prahari) */}
+          {/* Right Hero Action: Primary Vibrant Glowing Flow Button (Matching Prahari's "Generate AI Toolbox Talk") */}
           <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
             <button
               type="button"
-              onClick={() => onAddTaskClick('do')}
+              onClick={() => {
+                if (morningFrog) {
+                  setFlowTask(morningFrog);
+                  setShowFlowCockpit(true);
+                } else if (items.length > 0) {
+                  setFlowTask(items[0]);
+                  setShowFlowCockpit(true);
+                } else {
+                  onAddTaskClick('do');
+                }
+              }}
               className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white shadow-lg shadow-orange-500/25 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-700 active:scale-95 transition-all flex items-center gap-2 cursor-pointer border border-amber-400/30 select-none"
+              title="Launch AI Deep Work Flow Session"
+            >
+              <Zap size={16} strokeWidth={2.5} className="text-white fill-white" />
+              <span>Launch Deep Flow</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onAddTaskClick('do')}
+              className="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] hover:border-[var(--border-strong)] active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer select-none bg-[var(--bg-surface)] shadow-2xs"
               title="Add a high-leverage task to your priority queue"
             >
-              <Plus size={16} strokeWidth={2.5} />
+              <Plus size={15} strokeWidth={2.5} />
               <span>Add Task</span>
             </button>
 
@@ -681,6 +702,14 @@ export const Dashboard: React.FC<DashboardProps> = ({
             </div>
           </div>
         </div>
+
+        {/* Prahari Visual Intelligence Charts (Pillar Density + Donut Distribution + Discipline Protocols) */}
+        <PrahariVisualAnalytics
+          items={items}
+          lifeProgression={lifeProgression}
+          stats={stats}
+          onNavigateSection={onNavigateSection}
+        />
 
         {/* Life Pillars Filter & Quick Action Row */}
         <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1 pb-1">

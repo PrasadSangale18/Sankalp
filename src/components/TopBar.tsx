@@ -13,6 +13,7 @@ import {
   Bell
 } from 'lucide-react';
 import { useSound } from '../hooks/useSound';
+import { soundEngine } from '../utils/soundEngine';
 import { SidebarToggleButton } from './SidebarToggleButton';
 import type { ThemeMode } from '../types';
 
@@ -154,13 +155,11 @@ export const TopBar: React.FC<TopBarProps> = ({
         </div>
       </div>
 
-      {/* Center: Website Logo Badge (Exact replica of Prahari) */}
+      {/* Center: Website Logo (Prahari Executive Standard: Clean Tracked Typography) */}
       <div className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center pointer-events-none z-20">
-        <div className="border border-red-500/80 bg-red-500/5 px-3 sm:px-4 py-0.5 rounded shadow-2xs flex items-center justify-center">
-          <span className="font-mono text-xs sm:text-sm md:text-base font-black tracking-[0.25em] text-red-600 dark:text-red-400 select-none uppercase">
-            SANKALP
-          </span>
-        </div>
+        <span className="font-mono text-xs sm:text-sm md:text-base font-extrabold tracking-[0.35em] text-[var(--text-primary)] select-none uppercase opacity-90">
+          S A N K A L P
+        </span>
       </div>
 
       {/* Right Controls: Search, Theme Toggle, Notifications, User Pill (Matching Prahari) */}
@@ -249,10 +248,13 @@ export const TopBar: React.FC<TopBarProps> = ({
           onClick={(e) => {
             e.preventDefault();
             e.stopPropagation();
-            toggleSound();
+            const next = toggleSound();
+            if (next) {
+              soundEngine.playTestSound();
+            }
           }}
-          className="hidden sm:flex w-9 h-9 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent hover:border-[var(--border-default)] transition-all active:scale-95 items-center justify-center cursor-pointer shrink-0 select-none"
-          title={`Audio Sound FX: ${soundEnabled ? 'ACTIVE (Click to Mute)' : 'MUTED (Click to Enable)'}`}
+          className="flex w-9 h-9 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent hover:border-[var(--border-default)] transition-all active:scale-95 items-center justify-center cursor-pointer shrink-0 select-none"
+          title={`Tactile Click Sound Effects: ${soundEnabled ? 'ACTIVE (Click to Mute)' : 'MUTED (Click to Enable)'}`}
           aria-label={`Toggle sound effects, currently ${soundEnabled ? 'enabled' : 'muted'}`}
         >
           {soundEnabled ? (
