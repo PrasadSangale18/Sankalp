@@ -185,6 +185,10 @@ const getTargetPath = (sec: string): string => {
 
 const getInitialSection = (): string => {
   if (typeof window !== 'undefined') {
+    const hash = window.location.hash.replace(/^#\/?/, '');
+    if (hash && (SECTION_TITLES[hash] || PATH_TO_SECTION[hash])) {
+      return hash;
+    }
     const norm = getNormalizedPath(window.location.pathname);
     if (PATH_TO_SECTION[norm]) {
       return PATH_TO_SECTION[norm];
