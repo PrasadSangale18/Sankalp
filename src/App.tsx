@@ -10,6 +10,7 @@ import { TaskModal } from './components/TaskModal';
 import { ListView, TrashView, InboxView } from './components/Views';
 import { TopBar } from './components/TopBar';
 import { Sidebar } from './components/Sidebar';
+import { soundEngine } from './utils/soundEngine';
 
 // Safe lazy loading wrapper that auto-reloads once if a production deployment updated chunk hashes
 function safeLazy<T extends React.ComponentType<any>>(
@@ -199,43 +200,120 @@ export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false); // Mobile drawer state
   const [isPinned, setIsPinned] = useState<boolean>(() => {
     if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('sankalp_sidebar_pinned_v3');
+      const saved = localStorage.getItem('sankalp_sidebar_pinned_v4');
       if (saved !== null) return saved === 'true';
-      return window.innerWidth >= 1024;
+      return false; // Default to Prahari executive standard: expansive full-width with proximity slide-over
     }
-    return true;
+    return false;
   });
 
   const [isHovered, setIsHovered] = useState(false);
   const hoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const handleMouseEnter = () => {
+  const handleMouseEnter = useCallback(() => {
     if (hoverTimeoutRef.current) {
       clearTimeout(hoverTimeoutRef.current);
       hoverTimeoutRef.current = null;
     }
-    setIsHovered(true);
-  };
+    setIsHovered(prev => {
+      if (!prev) {
+        soundEngine.playClick('subtle');
+      }
+      return true;
+    });
+  }, []);
 
-  const handleMouseLeave = () => {
+  const handleMouseLeave = useCallback(() => {
     if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
     hoverTimeoutRef.current = setTimeout(() => {
       setIsHovered(false);
-    }, 280);
-  };
+    }, 300);
+  }, []);
 
-  const togglePin = () => {
+  const togglePin = useCallback(() => {
     setIsPinned(prev => {
       const next = !prev;
       try {
-        localStorage.setItem('sankalp_sidebar_pinned_v3', String(next));
+        localStorage.setItem('sankalp_sidebar_pinned_v4', String(next));
       } catch {}
+      soundEngine.playClick(next ? 'sharp' : 'default');
       return next;
     });
-  };
+  }, []);
 
-  // Desktop visibility shows when pinned OR when hovered over slide button / left edge
+  // Desktop visibility shows when pinned OR when hovered / proximity triggered
   const isDesktopVisible = isPinned || isHovered;
+
+  // Automated Slide-Over on Mouse Proximity (Prahari standard: slides over when cursor gets closer)
+  useEffect(() => {
+    if (isPinned) return;
+
+    let wasNear = false;
+    const handleMouseMove = (e: MouseEvent) => {
+      // Proximity detection zone:
+      // 1. Within 48px of the left edge of the screen
+      // 2. Approaching top-left slide button (x <= 150px and y <= 85px)
+      const isNear = e.clientX <= 48 || (e.clientX <= 150 && e.clientY <= 85);
+
+      if (isNear) {
+        if (!wasNear) {
+          wasNear = true;
+          handleMouseEnter();
+        }
+      } else {
+        // If cursor moves beyond open drawer width (> 230px), slide back out smoothly
+        if (wasNear && e.clientX > 230) {
+          wasNear = false;
+          handleMouseLeave();
+        }
+      }
+    };
+
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+    };
+  }, [isPinned, handleMouseEnter, handleMouseLeave]);
+
+  // Mobile Touch Edge Slide-Over (Swipe from left edge automatically slides drawer over)
+  useEffect(() => {
+    if (!isMobile) return;
+
+    let startX = 0;
+    let startY = 0;
+
+    const handleTouchStart = (e: TouchEvent) => {
+      if (e.touches.length !== 1) return;
+      const touch = e.touches[0];
+      if (touch.clientX <= 35) {
+        startX = touch.clientX;
+        startY = touch.clientY;
+      } else {
+        startX = 0;
+      }
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (startX === 0 || e.touches.length !== 1) return;
+      const touch = e.touches[0];
+      const deltaX = touch.clientX - startX;
+      const deltaY = Math.abs(touch.clientY - startY);
+
+      if (deltaX > 45 && deltaY < 45) {
+        setSidebarOpen(true);
+        soundEngine.playClick('subtle');
+        startX = 0;
+      }
+    };
+
+    window.addEventListener('touchstart', handleTouchStart, { passive: true });
+    window.addEventListener('touchmove', handleTouchMove, { passive: true });
+
+    return () => {
+      window.removeEventListener('touchstart', handleTouchStart);
+      window.removeEventListener('touchmove', handleTouchMove);
+    };
+  }, [isMobile]);
 
   const [activeSection, setActiveSectionState] = useState<string>(getInitialSection);
 
@@ -456,8 +534,8 @@ export default function App() {
         <div 
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
-          className="hidden lg:block fixed left-0 top-0 bottom-0 w-6 z-40 cursor-e-resize"
-          title="Hover to peek sidebar"
+          className="hidden lg:block fixed left-0 top-0 bottom-0 w-8 z-40 cursor-e-resize"
+          title="Hover or approach left edge to slide open navigation"
         />
       )}
 

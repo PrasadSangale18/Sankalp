@@ -148,9 +148,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <aside
         onMouseEnter={onMouseEnter}
         onMouseLeave={onMouseLeave}
-        className={`fixed top-0 bottom-0 left-0 z-50 w-[214px] lg:w-[214px] ui-sidebar backdrop-blur-xl border-r flex flex-col justify-between transition-all duration-300 ease-in-out ${
-          isOpen ? 'translate-x-0' : '-translate-x-full'
-        } ${isDesktopOpen ? 'lg:translate-x-0 shadow-2xl' : 'lg:-translate-x-full'}`}
+        className={`fixed top-0 bottom-0 left-0 z-50 w-[214px] lg:w-[214px] ui-sidebar backdrop-blur-xl border-r flex flex-col justify-between transition-transform duration-250 ease-out ${
+          isOpen ? 'translate-x-0 pointer-events-auto' : '-translate-x-full pointer-events-none'
+        } ${isDesktopOpen ? 'lg:translate-x-0 shadow-2xl lg:pointer-events-auto' : 'lg:-translate-x-full lg:pointer-events-none'}`}
       >
         <div className="flex flex-col flex-1 overflow-y-auto custom-scrollbar">
           {/* Brand Header (h-16 matches TopBar height perfectly) */}

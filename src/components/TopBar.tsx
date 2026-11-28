@@ -155,10 +155,10 @@ export const TopBar: React.FC<TopBarProps> = ({
         </div>
       </div>
 
-      {/* Center: Website Logo (Prahari Executive Standard: Clean Tracked Typography) */}
+      {/* Center: Website Logo (Exact Match to Prahari Image media_1795851113503_78129576.png) */}
       <div className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center pointer-events-none z-20">
-        <span className="font-mono text-xs sm:text-sm md:text-base font-extrabold tracking-[0.35em] text-[var(--text-primary)] select-none uppercase opacity-90">
-          S A N K A L P
+        <span className="font-sans text-sm sm:text-base font-extrabold tracking-[0.26em] text-[var(--text-primary)] select-none uppercase">
+          SANKALP
         </span>
       </div>
 

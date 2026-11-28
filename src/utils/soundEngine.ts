@@ -161,25 +161,25 @@ class SoundEngine {
 
   /**
    * TEST SOUND / AUDIO CONFIRMATION
-   * Clear, bright ascending double-chime confirming audio is active (D5 -> A5)
+   * Clear, warm ascending double-chime confirming audio is active (D5 -> A5)
    */
   public playTestSound(): void {
     this.withAudio((ctx, destination) => {
       const now = ctx.currentTime;
       const notes = [
-        { freq: 587.33, time: 0.0, dur: 0.18, vol: 0.70 }, // D5
-        { freq: 880.00, time: 0.09, dur: 0.32, vol: 0.75 }, // A5
+        { freq: 587.33, time: 0.0, dur: 0.16, vol: 0.22 }, // D5
+        { freq: 880.00, time: 0.08, dur: 0.26, vol: 0.24 }, // A5
       ];
 
       notes.forEach(({ freq, time, dur, vol }) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
 
-        osc.type = 'triangle';
+        osc.type = 'sine';
         osc.frequency.setValueAtTime(freq, now + time);
 
-        gain.gain.setValueAtTime(0.001, now + time);
-        gain.gain.linearRampToValueAtTime(vol, now + time + 0.015);
+        gain.gain.setValueAtTime(0.0001, now + time);
+        gain.gain.linearRampToValueAtTime(vol, now + time + 0.012);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + time + dur);
 
         osc.connect(gain);
@@ -191,72 +191,53 @@ class SoundEngine {
   }
 
   /**
-   * TACTILE MECHANICAL CLICK (Audible, Punchy & Tactile)
-   * High-presence multi-tone acoustic click:
-   * 1. Transient Snap (2100Hz -> 650Hz in 28ms, volume 0.70)
-   * 2. Woody Resonant Body (680Hz -> 240Hz in 55ms, volume 0.65)
-   * 3. Warm Tactile Undertone (440Hz in 75ms, volume 0.40)
-   * Micro-jitter prevents mechanical acoustic fatigue.
+   * COOL SILKY TACTILE SOUND (Whisper-Soft Acoustic Bubble Tap)
+   * Replaces harsh plastic "dat dat" with an elegant, satisfying acoustic pop:
+   * - Smooth sine wave with exponential frequency glide (880Hz -> 420Hz in 24ms)
+   * - Gentle warm resonance at 240Hz for depth
+   * - Soft gain (0.13) prevents ear fatigue
    */
   public playClick(variant: 'default' | 'subtle' | 'tab' | 'sharp' = 'default'): void {
     this.withAudio((ctx, destination) => {
       const now = ctx.currentTime;
-      const jitter = 0.97 + Math.random() * 0.06;
+      const jitter = 0.98 + Math.random() * 0.04;
 
-      // 1. Transient Snap (Crisp Click)
-      const snapOsc = ctx.createOscillator();
-      const snapGain = ctx.createGain();
-      const snapFreq = (variant === 'sharp' ? 2400 : variant === 'tab' ? 1800 : 2100) * jitter;
+      // Primary Cool Acoustic Tap
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
 
-      snapOsc.type = 'triangle';
-      snapOsc.frequency.setValueAtTime(snapFreq, now);
-      snapOsc.frequency.exponentialRampToValueAtTime(550 * jitter, now + 0.025);
+      const startFreq = (variant === 'sharp' ? 1040 : variant === 'tab' ? 760 : 880) * jitter;
+      const endFreq = (variant === 'sharp' ? 520 : variant === 'tab' ? 380 : 420) * jitter;
+      const peakVol = variant === 'subtle' ? 0.08 : variant === 'sharp' ? 0.16 : 0.13;
 
-      const snapVol = variant === 'subtle' ? 0.35 : 0.70;
-      snapGain.gain.setValueAtTime(0.001, now);
-      snapGain.gain.linearRampToValueAtTime(snapVol, now + 0.003);
-      snapGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(startFreq, now);
+      osc.frequency.exponentialRampToValueAtTime(endFreq, now + 0.024);
 
-      snapOsc.connect(snapGain);
-      snapGain.connect(destination);
-      snapOsc.start(now);
-      snapOsc.stop(now + 0.040);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(peakVol, now + 0.003);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.028);
 
-      // 2. Woody Resonant Body (Physical Tick)
+      osc.connect(gain);
+      gain.connect(destination);
+      osc.start(now);
+      osc.stop(now + 0.032);
+
+      // Subtle warm acoustic undertone
       const bodyOsc = ctx.createOscillator();
       const bodyGain = ctx.createGain();
-      const bodyFreq = (variant === 'tab' ? 720 : 640) * jitter;
-
       bodyOsc.type = 'sine';
-      bodyOsc.frequency.setValueAtTime(bodyFreq, now);
-      bodyOsc.frequency.exponentialRampToValueAtTime(220 * jitter, now + 0.055);
+      bodyOsc.frequency.setValueAtTime(240 * jitter, now);
+      bodyOsc.frequency.exponentialRampToValueAtTime(120 * jitter, now + 0.032);
 
-      const bodyVol = variant === 'subtle' ? 0.30 : 0.65;
-      bodyGain.gain.setValueAtTime(0.001, now);
-      bodyGain.gain.linearRampToValueAtTime(bodyVol, now + 0.005);
-      bodyGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+      bodyGain.gain.setValueAtTime(0.0001, now);
+      bodyGain.gain.linearRampToValueAtTime(0.05, now + 0.004);
+      bodyGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.036);
 
       bodyOsc.connect(bodyGain);
       bodyGain.connect(destination);
       bodyOsc.start(now);
-      bodyOsc.stop(now + 0.070);
-
-      // 3. Tactile Warm Undertone (Presence on laptop speakers)
-      const warmOsc = ctx.createOscillator();
-      const warmGain = ctx.createGain();
-      warmOsc.type = 'triangle';
-      warmOsc.frequency.setValueAtTime(440 * jitter, now);
-      warmOsc.frequency.exponentialRampToValueAtTime(160 * jitter, now + 0.070);
-
-      const warmVol = variant === 'subtle' ? 0.18 : 0.40;
-      warmGain.gain.setValueAtTime(0.001, now);
-      warmGain.gain.linearRampToValueAtTime(warmVol, now + 0.008);
-      warmGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.075);
-
-      warmOsc.connect(warmGain);
-      warmGain.connect(destination);
-      warmOsc.start(now);
-      warmOsc.stop(now + 0.080);
+      bodyOsc.stop(now + 0.040);
     });
   }
 
@@ -431,8 +412,8 @@ class SoundEngine {
 
   /**
    * GLOBAL INTERACTION AUDIO DELEGATION
-   * Listens across pointerdown and click with 35ms debounce
-   * to guarantee EVERY interactive element makes sound!
+   * Listens on pointerdown with 100ms debounce to prevent annoying double-clicks ("dat dat")!
+   * Produces an ultra-cool, silky acoustic feedback on buttons, tabs, switches and controls.
    */
   public attachGlobalClickDelegation(): void {
     if (typeof window === 'undefined' || this.hasAttachedDelegation) return;
@@ -440,14 +421,22 @@ class SoundEngine {
 
     const handleInteraction = (e: Event) => {
       const now = Date.now();
-      if (now - this.lastClickTime < 35) return;
+      if (now - this.lastClickTime < 100) return;
 
       const target = e.target as HTMLElement | null;
       if (!target) return;
 
+      // Do not play click when typing in text fields
+      if (target.tagName === 'INPUT' && !['checkbox', 'radio', 'submit', 'button'].includes((target as HTMLInputElement).type)) {
+        return;
+      }
+      if (target.tagName === 'TEXTAREA') {
+        return;
+      }
+
       // Find closest interactive element
       const interactiveEl = target.closest(
-        'button, [role="button"], [role="tab"], a, input, select, summary, label, [data-interactive="true"], .cursor-pointer, [tabindex="0"], .segmented-nav-btn'
+        'button, [role="button"], [role="tab"], a, input[type="checkbox"], input[type="radio"], select, summary, label, [data-interactive="true"], .cursor-pointer, [tabindex="0"], .segmented-nav-btn'
       ) as HTMLElement | null;
 
       if (!interactiveEl) return;
@@ -479,13 +468,12 @@ class SoundEngine {
         return;
       }
 
-      // Standard audible tactile click
+      // Standard cool acoustic bubble-tap
       this.playClick('default');
     };
 
-    // Listen on both pointerdown AND click for 100% device compatibility
+    // Listen on pointerdown only (zero double fire, works on touch & mouse)
     window.addEventListener('pointerdown', handleInteraction, { capture: true, passive: true });
-    window.addEventListener('click', handleInteraction, { capture: true, passive: true });
   }
 }
 

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo, lazy, Suspense } from 'react';
 import { 
   Layers, 
   ShieldCheck, 
@@ -10,11 +10,22 @@ import {
   Lock, 
   CheckCircle2, 
   XCircle, 
+  ArrowRight,
+  BookOpen,
+  Search,
+  Brain,
   Zap,
-  Target
+  Target,
+  ChevronDown
 } from 'lucide-react';
 import type { ThemeMode } from '../types';
+import { SankalpVisualArchitecture } from './architecture/SankalpVisualArchitecture';
+import { ArchitectureFlowGraphs } from './architecture/ArchitectureFlowGraphs';
 import { type ResearchArticle, AVAILABLE_LETTERS, RESEARCH_ARTICLES } from '../data/researchArticlesData';
+
+const ProcrastinationLabModal = lazy(() => import('./canvas/ProcrastinationLabModal').then(m => ({ default: m.ProcrastinationLabModal })));
+const AIReasoningLabModal = lazy(() => import('./canvas/AIReasoningLabModal').then(m => ({ default: m.AIReasoningLabModal })));
+const SystemsThinkingLabModal = lazy(() => import('./canvas/SystemsThinkingLabModal').then(m => ({ default: m.SystemsThinkingLabModal })));
 
 export { type ResearchArticle, AVAILABLE_LETTERS, RESEARCH_ARTICLES };
 
@@ -25,66 +36,125 @@ interface SystemArchitectureViewProps {
 }
 
 export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
-  onNavigateSection: _onNavigateSection,
+  onNavigateSection,
   themeMode: _themeMode,
   onSetThemeMode: _onSetThemeMode,
 }) => {
-  // Prahari Navigation Segmented Tabs: 'pipeline' | 'ai-model' | 'rules'
-  const [activeTab, setActiveTab] = useState<'pipeline' | 'ai-model' | 'rules'>('pipeline');
-  const [selectedPipelineStep, setSelectedPipelineStep] = useState<number>(0);
+  // Navigation Tabs: 'pipeline' | 'ai-model' | 'rules' | 'research'
+  const [activeTab, setActiveTab] = useState<'pipeline' | 'ai-model' | 'rules' | 'research'>('pipeline');
+  const [expandedCrisis, setExpandedCrisis] = useState<string | null>(null);
+  
+  // Interactive Modals
+  const [showProcrastinationLab, setShowProcrastinationLab] = useState(false);
+  const [showAIReasoningLab, setShowAIReasoningLab] = useState(false);
+  const [showSystemsThinkingLab, setShowSystemsThinkingLab] = useState(false);
 
-  const pipelineSteps = [
+  // Search & Filter state for Research Articles
+  const [articleSearch, setArticleSearch] = useState('');
+  const [selectedLetter, setSelectedLetter] = useState<string>('ALL');
+
+  const rootCrises = [
     {
-      id: 'step-1',
-      title: '01. Raw Intent Intake',
-      subtitle: 'Voice, Quick Capture & Scratchpad',
-      badge: 'Input Stage',
-      desc: 'Ingests unorganized user thoughts, audio recordings, or keyboard shortcuts into volatile state without cognitive evaluation delay.',
-      throughput: '0.2ms latency',
-      status: 'Active',
-      color: 'amber'
+      id: 'attention-fragmentation',
+      number: '01',
+      title: 'Attention Fragmentation & Dopamine Traps',
+      crisis: 'Modern software is monetized by capturing attention. Notifications, algorithmic feeds, and infinite scrolls induce chronic cognitive scatter.',
+      consequence: 'Human prefrontal cortex suffers dopamine receptor downregulation, eroding deep work capacity to < 20 minutes.',
+      sankalpSolution: 'Zero-Algorithmic Architecture: 100% deterministic, no recommendation feeds, no unsolicited notification pings, strict local boundary.',
+      scienceCitation: 'Dr. Gloria Mark (UC Irvine Attention Span Studies) & Cal Newport (Deep Work)',
+      accentColor: 'rose'
     },
     {
-      id: 'step-2',
-      title: '02. Cognitive Quad-Triage',
-      subtitle: 'Eisenhower Matrix & Caloric Scorer',
-      badge: 'Decision Core',
-      desc: 'Sorts items into Q1 (Do First), Q2 (Schedule), Q3 (Delegate), Q4 (Eliminate) using deterministic importance vs urgency heuristics.',
-      throughput: '1.2ms cycle',
-      status: 'Active',
-      color: 'rose'
+      id: 'decision-paralysis',
+      number: '02',
+      title: 'Decision Paralysis & Prioritization Collapse',
+      crisis: 'Users create flat 50-item to-do lists where every task screams with equal urgency, triggering decision fatigue before a single task begins.',
+      consequence: 'Passive backlog hoarding where urgent low-value trivia routinely crowds out strategic high-leverage milestones.',
+      sankalpSolution: 'Automated Eisenhower Quad-Triage: Caps urgent Q1 items at 5–7, forces explicit Q2 strategic scheduling, and automates Ivy Lee Top 6 focus.',
+      scienceCitation: 'Dwight D. Eisenhower (Quad Matrix) & Brian Tracy (Eat That Frog Protocol)',
+      accentColor: 'amber'
     },
     {
-      id: 'step-3',
-      title: '03. Resistance Buster Cockpit',
-      subtitle: '2-Minute Rule & Audio Synthesis',
-      badge: 'Execution Engine',
-      desc: 'Lowers activation energy for procrastinated tasks via Web Audio click feedback, 5-minute sprints, and flow entrainment timers.',
-      throughput: 'Instant (Client-Side)',
-      status: 'Active',
-      color: 'emerald'
+      id: 'executive-dysfunction',
+      number: '03',
+      title: 'Executive Dysfunction & Task Initiation Friction',
+      crisis: 'Large, vague, or emotionally daunting tasks trigger limbic threat responses (amygdala hijack), causing avoidance and chronic procrastination.',
+      consequence: 'Caloric activation energy feels insurmountable; high-potential projects stall for months.',
+      sankalpSolution: '2-Minute Micro-Start & Raymond Chandler Boredom Protocol: Deconstructs tasks into sub-caloric entry points with Web Audio acoustic anchoring.',
+      scienceCitation: 'Dr. Timothy Pychyl (Procrastination Research Group) & Raymond Chandler Protocol',
+      accentColor: 'emerald'
     },
     {
-      id: 'step-4',
-      title: '04. Sovereign Cryptographic Storage',
-      subtitle: 'Local-First Dexie / IndexedDB',
-      badge: 'Data Sovereignty',
-      desc: 'Persists workspace state locally in IndexedDB. 100% zero telemetry leakage, zero server surveillance, and offline functional.',
-      throughput: 'IndexedDB (0 network req)',
-      status: 'Encrypted Local',
-      color: 'sky'
+      id: 'horizon-disconnect',
+      number: '04',
+      title: 'The Horizon Disconnect (The Pickle Jar Problem)',
+      crisis: 'Daily tasks exist in a vacuum, disconnected from 1-year and 5-year milestones. Actions resemble filler sand rather than "Big Rocks".',
+      consequence: 'Busy without purpose: Completing 30 trivial tasks while drifting further from core life goals.',
+      sankalpSolution: '5 Life Dimensions (Physical, Mental, Relational, Spiritual, Financial) + Compounding Habits tied to quarterly OKRs.',
+      scienceCitation: 'Jeremy Wright (Pickle Jar Theory) & Dr. Phillippa Lally (66-Day Habit Compounding)',
+      accentColor: 'cyan'
     },
     {
-      id: 'step-5',
-      title: '05. Telemetry & Progression HUD',
-      subtitle: 'XP Engine & 5-Pillar Balance',
-      badge: 'Feedback Loop',
-      desc: 'Calculates gamified sovereign XP, character levels, and Mind-Body-Wealth-People-Spirit equilibrium for holistic life optimization.',
-      throughput: 'Real-time Math',
-      status: 'Balanced',
-      color: 'purple'
+      id: 'cloud-lockin',
+      number: '05',
+      title: 'Cloud Lock-in, Privacy Leakage & Latency',
+      crisis: 'Traditional tools lock thoughts into closed cloud silos, suffer network lag, and stop functioning when internet connectivity drops.',
+      consequence: 'Data vulnerability, privacy exposure, monthly recurring fees, and zero offline capability.',
+      sankalpSolution: '100% Local-First Sandbox: Data lives directly on your hardware in Dexie IndexedDB at 60fps with zero latency and 1-click JSON backup.',
+      scienceCitation: 'Local-First Software Manifesto (Kleppmann et al., Ink & Switch)',
+      accentColor: 'blue'
     }
   ];
+
+  const architectureLayers = [
+    {
+      level: 'Layer 1',
+      name: 'Presentation & Cognitive Ergonomics Layer',
+      tech: 'React 19, TypeScript, Tailwind CSS v4, Framer Motion, PWA Engine',
+      description: 'Ultra-responsive 60fps interface built with Prahari-grade aesthetic standards and distraction-free dark mode (#101510). Eliminates UI latency under 4ms.',
+      components: ['Dynamic View Switcher (Matrix, List, Projects, Inbox)', 'Mobile Executive 5-Question Dashboard', 'Thumb-Friendly Bottom Dock Navigation', 'Sub-second Production Bundle (<1s build)']
+    },
+    {
+      level: 'Layer 2',
+      name: 'Cognitive & Prioritization Engine',
+      tech: 'Eisenhower 4-Quadrant Matrix, Little’s Law Flow Controls, RICE Scoring',
+      description: 'Embeds empirical decision sciences directly into daily workflows to prevent decision fatigue and guarantee strategic focus.',
+      components: ['Eisenhower 4-Quadrant Quad-Triage', 'Deadline Backward Planning & Buffer Time Engine', 'Brian Tracy Eat That Frog (MIT) Automatic Classifier', 'Ivy Lee Top 6 Daily Prioritization Protocol']
+    },
+    {
+      level: 'Layer 3',
+      name: '5 Life Dimensions (Sankalp Life Matrix)',
+      tech: 'Multi-Pillar State Calibrator, OKR Horizon Aggregator',
+      description: 'Normalizes all cognitive activity across the five non-negotiable dimensions of human flourishing: Physical, Mental, Relational, Spiritual, and Financial.',
+      components: ['Pillar-Filtered Matrix Views', 'Quarterly Horizon OKR Tracker', 'Daily Habit Streaks & Milestone Checklists', 'Holistic 5-Pillar Balance Telemetry']
+    },
+    {
+      level: 'Layer 4',
+      name: 'Local-First Storage & Cryptographic Boundary',
+      tech: 'Dexie.js, IndexedDB, Web Workers, Transactional Outbox Queue',
+      description: 'Architected around the Local-First Software Manifesto. All writes are applied optimistically to browser IndexedDB with sub-millisecond persistence.',
+      components: ['Dexie v4 Reactive Schema & Migrations', 'Offline-First Outbox Sync Pattern', 'Zero-Loss JSON / CSV Backup & Restore', 'Zero Third-Party Telemetry Reporting']
+    },
+    {
+      level: 'Layer 5',
+      name: 'Autonomous Intelligence & Acoustic Feedback Layer',
+      tech: 'Web Audio API Acoustic Synthesizer, AST Decomposer, Copilot AI',
+      description: 'Provides ambient intelligence and soothing tactile acoustic feedback without invading privacy or creating distraction.',
+      components: ['Web Audio Silky Acoustic Bubble-Tap Synthesizer', 'Smart AI Bulk Organizer & Pillar Classifier', 'Distraction-Free Flow Cockpit (Audio Entrainment)', 'Resistance Buster 2-Minute Micro-Starter']
+    }
+  ];
+
+  const filteredArticles = useMemo(() => {
+    return RESEARCH_ARTICLES.filter(article => {
+      const matchesSearch = !articleSearch || 
+        article.title.toLowerCase().includes(articleSearch.toLowerCase()) ||
+        article.problemSolved.toLowerCase().includes(articleSearch.toLowerCase()) ||
+        article.authors.toLowerCase().includes(articleSearch.toLowerCase());
+      const matchesLetter = selectedLetter === 'ALL' || 
+        article.indexLetter.toUpperCase() === selectedLetter.toUpperCase();
+      return matchesSearch && matchesLetter;
+    });
+  }, [articleSearch, selectedLetter]);
 
   return (
     <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
@@ -98,12 +168,12 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
         </p>
       </div>
 
-      {/* 2. Navigation Tabs (Matching Prahari's orange outlined pill tabs) */}
+      {/* 2. Navigation Tabs (Prahari Executive Standard) */}
       <div className="flex items-center gap-2 border-b border-[var(--border-subtle)] pb-2 overflow-x-auto scrollbar-none">
         <button
           type="button"
           onClick={() => setActiveTab('pipeline')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold font-mono tracking-wider uppercase transition-all cursor-pointer ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold font-mono tracking-wider uppercase transition-all cursor-pointer select-none ${
             activeTab === 'pipeline'
               ? 'border border-amber-500/80 bg-amber-500/10 text-amber-600 dark:text-amber-400 shadow-xs'
               : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent'
@@ -116,7 +186,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
         <button
           type="button"
           onClick={() => setActiveTab('ai-model')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold font-mono tracking-wider uppercase transition-all cursor-pointer ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold font-mono tracking-wider uppercase transition-all cursor-pointer select-none ${
             activeTab === 'ai-model'
               ? 'border border-amber-500/80 bg-amber-500/10 text-amber-600 dark:text-amber-400 shadow-xs'
               : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent'
@@ -129,7 +199,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
         <button
           type="button"
           onClick={() => setActiveTab('rules')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold font-mono tracking-wider uppercase transition-all cursor-pointer ${
+          className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold font-mono tracking-wider uppercase transition-all cursor-pointer select-none ${
             activeTab === 'rules'
               ? 'border border-amber-500/80 bg-amber-500/10 text-amber-600 dark:text-amber-400 shadow-xs'
               : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent'
@@ -138,17 +208,38 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           <ShieldCheck size={14} className={activeTab === 'rules' ? 'text-amber-500' : 'text-current'} />
           <span>SOVEREIGN RULES</span>
         </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('research')}
+          className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold font-mono tracking-wider uppercase transition-all cursor-pointer select-none ${
+            activeTab === 'research'
+              ? 'border border-amber-500/80 bg-amber-500/10 text-amber-600 dark:text-amber-400 shadow-xs'
+              : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent'
+          }`}
+        >
+          <BookOpen size={14} className={activeTab === 'research' ? 'text-amber-500' : 'text-current'} />
+          <span>RESEARCH & LABS</span>
+        </button>
       </div>
 
-      {/* TAB 1: PIPELINE ARCHITECTURE (Matches Prahari Image 5 exactly) */}
+      {/* =========================================================================
+          TAB 1: PIPELINE ARCHITECTURE (Matches Prahari Blueprint + Full Visual Engine)
+         ========================================================================= */}
       {activeTab === 'pipeline' && (
-        <div className="space-y-4 animate-in fade-in duration-150">
+        <div className="space-y-5 animate-in fade-in duration-150">
           {/* Card 1: CLOSING THE EXISTING SOLUTION GAP */}
           <div className="p-4 sm:p-5 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-2xs space-y-3">
-            <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-mono text-xs font-bold uppercase tracking-wider">
-              <Layers size={14} />
-              <span>CLOSING THE EXISTING SOLUTION GAP</span>
+            <div className="flex items-center justify-between flex-wrap gap-2">
+              <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-mono text-xs font-bold uppercase tracking-wider">
+                <Layers size={14} />
+                <span>CLOSING THE EXISTING SOLUTION GAP</span>
+              </div>
+              <span className="text-[11px] font-mono text-[var(--text-tertiary)]">
+                5 Fundamental Modern Failure Modes Solved
+              </span>
             </div>
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
               <div className="space-y-1">
                 <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
@@ -167,6 +258,33 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   A client-first sovereign Life Operating System that applies Eisenhower Quad-Triage, local cryptographic storage, and real-time resistance-busting workflows. Transforming passive lists into high-leverage execution natively.
                 </p>
               </div>
+            </div>
+
+            {/* Expandable Root Crises Drawer */}
+            <div className="pt-2 border-t border-[var(--border-subtle)]">
+              <button
+                type="button"
+                onClick={() => setExpandedCrisis(expandedCrisis ? null : 'all')}
+                className="text-xs font-bold font-mono text-amber-500 hover:text-amber-600 flex items-center gap-1.5 cursor-pointer"
+              >
+                <ChevronDown size={14} className={`transition-transform duration-200 ${expandedCrisis ? 'rotate-180' : ''}`} />
+                <span>{expandedCrisis ? 'Hide 5 Failure Modes Deep-Dive' : 'Inspect 5 Root Crises & Scientific Mitigations'}</span>
+              </button>
+
+              {expandedCrisis && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3 pt-2">
+                  {rootCrises.map(crisis => (
+                    <div key={crisis.id} className="p-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] space-y-1.5">
+                      <div className="flex items-center justify-between text-[10px] font-mono font-bold text-amber-500 uppercase">
+                        <span>CRISIS {crisis.number}</span>
+                        <span className="text-[var(--text-tertiary)]">{crisis.scienceCitation}</span>
+                      </div>
+                      <h4 className="text-xs font-bold text-[var(--text-primary)]">{crisis.title}</h4>
+                      <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">{crisis.sankalpSolution}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 
@@ -217,7 +335,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             </div>
           </div>
 
-          {/* Card 3: 4 Horizontal Telemetry KPI Pills (Matching Prahari Telemetry Strip) */}
+          {/* Card 3: 4 Horizontal Telemetry KPI Pills */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div className="p-3.5 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-2xs flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
@@ -276,7 +394,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             </div>
           </div>
 
-          {/* Card 4: BEYOND PASSIVE TASK TRACKING: SCOPE CONSTRAINT VALIDATION (Matching Prahari red banner) */}
+          {/* Card 4: BEYOND PASSIVE TASK TRACKING: SCOPE CONSTRAINT VALIDATION */}
           <div className="p-4 sm:p-5 rounded-2xl border border-red-500/25 bg-red-500/5 shadow-2xs space-y-3">
             <div className="flex items-center gap-2 text-red-600 dark:text-red-400 font-mono text-xs font-bold uppercase tracking-wider">
               <ShieldAlert size={15} />
@@ -305,85 +423,64 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             </div>
           </div>
 
-          {/* Card 5: RECOMMENDED PIPELINE ARCHITECTURE (Interactive Flow Nodes matching Prahari) */}
-          <div className="p-5 sm:p-6 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-2xs space-y-4">
-            <div className="flex items-center justify-between flex-wrap gap-2">
-              <div className="flex items-center gap-2 text-cyan-600 dark:text-cyan-400 font-mono text-xs font-bold uppercase tracking-wider">
-                <Workflow size={15} />
-                <span>RECOMMENDED PIPELINE ARCHITECTURE</span>
-              </div>
-              <span className="text-[11px] font-mono text-[var(--text-tertiary)]">
-                Click any pipeline stage to inspect telemetry
-              </span>
-            </div>
-
-            {/* Interactive Nodes Strip */}
-            <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
-              {pipelineSteps.map((step, idx) => {
-                const isSelected = selectedPipelineStep === idx;
-                return (
-                  <button
-                    key={step.id}
-                    type="button"
-                    onClick={() => setSelectedPipelineStep(idx)}
-                    className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between h-32 select-none ${
-                      isSelected
-                        ? 'border-amber-500 bg-amber-500/10 shadow-xs ring-1 ring-amber-500/30'
-                        : 'border-[var(--border-default)] bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)]'
-                    }`}
-                  >
-                    <div>
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--accent-ink)] block">
-                        {step.badge}
-                      </span>
-                      <h4 className="text-xs font-bold text-[var(--text-primary)] mt-1 truncate">
-                        {step.title}
-                      </h4>
-                    </div>
-                    <div className="flex items-center justify-between text-[10px] font-mono text-[var(--text-tertiary)] pt-2 border-t border-[var(--border-subtle)]">
-                      <span>{step.status}</span>
-                      <span className="text-emerald-500 font-bold">{step.throughput}</span>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Selected Node Deep Inspection Drawer */}
-            <div className="p-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          {/* Card 5: RECOMMENDED PIPELINE ARCHITECTURE (Full Interactive Visual Architecture & Flow Graphs) */}
+          <div className="p-5 sm:p-6 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-2xs space-y-6">
+            <div className="flex items-center justify-between flex-wrap gap-2 border-b border-[var(--border-subtle)] pb-4">
               <div className="space-y-1">
-                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-500 flex items-center gap-1.5">
-                  <Sparkles size={12} />
-                  <span>Stage Spec: {pipelineSteps[selectedPipelineStep].title}</span>
-                </span>
+                <div className="flex items-center gap-2 text-cyan-600 dark:text-cyan-400 font-mono text-xs font-bold uppercase tracking-wider">
+                  <Workflow size={15} />
+                  <span>RECOMMENDED PIPELINE ARCHITECTURE (INTERACTIVE ENGINE)</span>
+                </div>
                 <p className="text-xs text-[var(--text-secondary)]">
-                  {pipelineSteps[selectedPipelineStep].desc}
+                  Live simulator and technical topology demonstrating state transitions and cognitive latency.
                 </p>
               </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <span className="px-2.5 py-1 rounded bg-[var(--bg-surface)] border border-[var(--border-default)] font-mono text-xs font-bold text-[var(--text-primary)]">
-                  Latency: {pipelineSteps[selectedPipelineStep].throughput}
-                </span>
-              </div>
+            </div>
+
+            {/* Live Interactive Sankalp Visual Architecture Simulator */}
+            <SankalpVisualArchitecture onNavigateSection={onNavigateSection} />
+
+            {/* Live Architecture Flow Graphs & Topology Nodes */}
+            <div className="pt-4 border-t border-[var(--border-subtle)]">
+              <ArchitectureFlowGraphs />
             </div>
           </div>
         </div>
       )}
 
-      {/* TAB 2: @ AI MODEL */}
+      {/* =========================================================================
+          TAB 2: @ AI MODEL
+         ========================================================================= */}
       {activeTab === 'ai-model' && (
-        <div className="space-y-4 animate-in fade-in duration-150">
-          <div className="p-5 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-2xs space-y-4">
-            <div className="flex items-center gap-2 text-cyan-600 dark:text-cyan-400 font-mono text-xs font-bold uppercase tracking-wider">
-              <Cpu size={15} />
-              <span>COGNITIVE REASONING & TASK DECOMPOSITION ENGINE</span>
+        <div className="space-y-5 animate-in fade-in duration-150">
+          <div className="p-5 sm:p-6 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-2xs space-y-5">
+            <div className="flex items-center justify-between flex-wrap gap-3">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 text-cyan-600 dark:text-cyan-400 font-mono text-xs font-bold uppercase tracking-wider">
+                  <Cpu size={15} />
+                  <span>COGNITIVE REASONING & TASK DECOMPOSITION ENGINE</span>
+                </div>
+                <p className="text-xs text-[var(--text-secondary)]">
+                  Deterministic token analysis parses raw task intent into Eisenhower priorities and caloric friction scores.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowAIReasoningLab(true)}
+                className="px-4 py-2 rounded-xl text-xs font-bold font-mono uppercase bg-amber-500 hover:bg-amber-600 text-white shadow-sm flex items-center gap-2 cursor-pointer active:scale-95 transition-all"
+              >
+                <Sparkles size={14} />
+                <span>Launch AI Reasoning Lab</span>
+              </button>
             </div>
+
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="p-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] space-y-2">
                 <span className="text-xs font-mono font-bold text-amber-500 uppercase block">Model Architecture</span>
                 <h4 className="text-sm font-bold text-[var(--text-primary)]">Heuristic AST + Local Decomposer</h4>
                 <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                  Deterministic token analysis parses raw task intent into Eisenhower priorities, time estimates, and caloric friction scores without mandatory cloud round-trips.
+                  Processes raw natural language into structured item objects with estimated completion time, urgency weight, and recommended quadrant without requiring cloud round-trips.
                 </p>
               </div>
 
@@ -391,7 +488,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 <span className="text-xs font-mono font-bold text-emerald-500 uppercase block">Latency & Throughput</span>
                 <h4 className="text-sm font-bold text-[var(--text-primary)]">&lt; 120ms Local / &lt; 1.2s Cloud</h4>
                 <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                  Local execution is instant and zero-caloric. When paired with optional Gemini API for deep task breakdown, responses stream progressively with zero UI blocking.
+                  Local execution is instantaneous and zero-caloric. When paired with optional cloud models for deep decomposition, streaming is progressive with zero main-thread blocking.
                 </p>
               </div>
 
@@ -399,7 +496,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 <span className="text-xs font-mono font-bold text-sky-500 uppercase block">Privacy Boundary</span>
                 <h4 className="text-sm font-bold text-[var(--text-primary)]">100% Client-Side Sealed</h4>
                 <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                  Zero analytics trackers, zero telemetry collection, zero third-party training data leaks. Your personal notes and daily tasks remain strictly within your device.
+                  Zero analytics tracking, zero third-party telemetry, zero external training sets. Your personal thoughts, journal reflections, and tasks remain strictly within your device.
                 </p>
               </div>
             </div>
@@ -407,10 +504,43 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
         </div>
       )}
 
-      {/* TAB 3: SOVEREIGN RULES (Matching Prahari's IOGP Rules) */}
+      {/* =========================================================================
+          TAB 3: SOVEREIGN RULES (The 5 Layers & 6 Core Principles)
+         ========================================================================= */}
       {activeTab === 'rules' && (
-        <div className="space-y-4 animate-in fade-in duration-150">
-          <div className="p-5 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-2xs space-y-4">
+        <div className="space-y-5 animate-in fade-in duration-150">
+          {/* 5 Technical Architecture Layers */}
+          <div className="p-5 sm:p-6 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-2xs space-y-4">
+            <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-mono text-xs font-bold uppercase tracking-wider">
+              <Layers size={15} />
+              <span>THE 5 TECHNICAL ARCHITECTURE LAYERS</span>
+            </div>
+
+            <div className="space-y-3">
+              {architectureLayers.map(layer => (
+                <div key={layer.level} className="p-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] space-y-2">
+                  <div className="flex items-center justify-between flex-wrap gap-2">
+                    <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-[var(--accent-bg)] text-[var(--accent-ink)] border border-[var(--accent-border)]">
+                      {layer.level}
+                    </span>
+                    <span className="text-[11px] font-mono text-[var(--text-tertiary)]">{layer.tech}</span>
+                  </div>
+                  <h4 className="text-sm font-bold text-[var(--text-primary)]">{layer.name}</h4>
+                  <p className="text-xs text-[var(--text-secondary)] leading-relaxed">{layer.description}</p>
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {layer.components.map(comp => (
+                      <span key={comp} className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-[var(--bg-surface)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
+                        {comp}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 6 Sovereign Cognitive Principles */}
+          <div className="p-5 sm:p-6 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-2xs space-y-4">
             <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-mono text-xs font-bold uppercase tracking-wider">
               <ShieldCheck size={15} />
               <span>THE 6 IRONCLAD SOVEREIGN COGNITIVE PRINCIPLES</span>
@@ -422,43 +552,37 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   rule: 'RULE 01',
                   title: 'Zero Algorithmic Dopamine Traps',
                   desc: 'No infinite feeds, automated recommendation reels, or variable-ratio reward loops. The user directs the machine; the machine never directs the user.',
-                  icon: XCircle,
-                  color: 'rose'
+                  icon: XCircle
                 },
                 {
                   rule: 'RULE 02',
                   title: '100% Client-Side Cryptographic Privacy',
                   desc: 'All databases are stored in local IndexedDB. No background tracking pixels, no telemetry reporting, and zero surveillance.',
-                  icon: Lock,
-                  color: 'emerald'
+                  icon: Lock
                 },
                 {
                   rule: 'RULE 03',
                   title: 'Deterministic Eisenhower Triage',
                   desc: 'Every commitment is categorized by urgency and importance (Q1-Q4). Caps are enforced on urgent tasks to prevent chronic adrenal fatigue.',
-                  icon: Target,
-                  color: 'amber'
+                  icon: Target
                 },
                 {
                   rule: 'RULE 04',
                   title: 'Caloric Friction Minimization',
                   desc: 'Executive dysfunction is resolved by breaking tasks into 2-minute micro-starters and 300-second sprints (The Raymond Chandler boredom protocol).',
-                  icon: Zap,
-                  color: 'cyan'
+                  icon: Zap
                 },
                 {
                   rule: 'RULE 05',
                   title: 'Tactile Audio Feedback & Flow Entrainment',
                   desc: 'Web Audio API synthesizes non-distracting organic clicks and brown noise waveforms to anchor sensory focus during deep work.',
-                  icon: Sparkles,
-                  color: 'purple'
+                  icon: Sparkles
                 },
                 {
                   rule: 'RULE 06',
                   title: 'Holistic 5-Pillar Equilibrium',
                   desc: 'Productivity without physical, mental, relational, spiritual, and financial balance is self-destructive. All five dimensions are tracked concurrently.',
-                  icon: ShieldCheck,
-                  color: 'emerald'
+                  icon: ShieldCheck
                 }
               ].map(r => {
                 const RIcon = r.icon;
@@ -483,6 +607,163 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           </div>
         </div>
       )}
+
+      {/* =========================================================================
+          TAB 4: RESEARCH & LABS (Cognitive Labs + Searchable 29 Research Papers)
+         ========================================================================= */}
+      {activeTab === 'research' && (
+        <div className="space-y-5 animate-in fade-in duration-150">
+          {/* Interactive Lab Launchers */}
+          <div className="p-5 sm:p-6 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-2xs space-y-4">
+            <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-mono text-xs font-bold uppercase tracking-wider">
+              <Brain size={15} />
+              <span>INTERACTIVE COGNITIVE SCIENCE LABS</span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <button
+                type="button"
+                onClick={() => setShowProcrastinationLab(true)}
+                className="p-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] text-left transition-all cursor-pointer space-y-2 group shadow-2xs"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-mono font-bold text-amber-500 uppercase">Interactive Lab</span>
+                  <ArrowRight size={14} className="text-[var(--text-tertiary)] group-hover:translate-x-1 transition-transform" />
+                </div>
+                <h4 className="text-sm font-bold text-[var(--text-primary)]">Procrastination Lab</h4>
+                <p className="text-xs text-[var(--text-secondary)]">
+                  Diagnose root emotional friction: task aversiveness, perfectionism, low self-efficacy, and instant gratification loops.
+                </p>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShowSystemsThinkingLab(true)}
+                className="p-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] text-left transition-all cursor-pointer space-y-2 group shadow-2xs"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-mono font-bold text-cyan-500 uppercase">Interactive Lab</span>
+                  <ArrowRight size={14} className="text-[var(--text-tertiary)] group-hover:translate-x-1 transition-transform" />
+                </div>
+                <h4 className="text-sm font-bold text-[var(--text-primary)]">Systems Thinking Lab</h4>
+                <p className="text-xs text-[var(--text-secondary)]">
+                  Explore causal feedback loops, reinforcing loops, and delayed balance dynamics across personal productivity systems.
+                </p>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setShowAIReasoningLab(true)}
+                className="p-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] text-left transition-all cursor-pointer space-y-2 group shadow-2xs"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-mono font-bold text-emerald-500 uppercase">Interactive Lab</span>
+                  <ArrowRight size={14} className="text-[var(--text-tertiary)] group-hover:translate-x-1 transition-transform" />
+                </div>
+                <h4 className="text-sm font-bold text-[var(--text-primary)]">AI Reasoning Lab</h4>
+                <p className="text-xs text-[var(--text-secondary)]">
+                  Inspect real-time heuristic parsing, RICE scoring, and Little's Law WIP bottlenecks on your active task queue.
+                </p>
+              </button>
+            </div>
+          </div>
+
+          {/* Searchable Research Archive */}
+          <div className="p-5 sm:p-6 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-2xs space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 text-cyan-600 dark:text-cyan-400 font-mono text-xs font-bold uppercase tracking-wider">
+                  <BookOpen size={15} />
+                  <span>A–Z RESEARCH LITERATURE ARCHIVE ({RESEARCH_ARTICLES.length} EMPIRICAL PAPERS)</span>
+                </div>
+                <p className="text-xs text-[var(--text-secondary)]">
+                  Peer-reviewed cognitive science, neuroscience, and behavioral economics foundations of Sankalp.
+                </p>
+              </div>
+
+              {/* Search Bar */}
+              <div className="relative min-w-[220px]">
+                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-tertiary)]" />
+                <input
+                  type="text"
+                  value={articleSearch}
+                  onChange={(e) => setArticleSearch(e.target.value)}
+                  placeholder="Search articles & authors..."
+                  className="w-full pl-9 pr-3 py-1.5 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface-elevated)] text-xs text-[var(--text-primary)] placeholder-[var(--text-tertiary)] focus:outline-none focus:border-amber-500"
+                />
+              </div>
+            </div>
+
+            {/* Alphabet Filter Pills */}
+            <div className="flex flex-wrap gap-1">
+              <button
+                type="button"
+                onClick={() => setSelectedLetter('ALL')}
+                className={`px-2 py-1 rounded text-[11px] font-mono font-bold transition-all cursor-pointer ${
+                  selectedLetter === 'ALL'
+                    ? 'bg-amber-500 text-white shadow-xs'
+                    : 'bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                }`}
+              >
+                ALL ({RESEARCH_ARTICLES.length})
+              </button>
+              {AVAILABLE_LETTERS.map(letter => (
+                <button
+                  key={letter}
+                  type="button"
+                  onClick={() => setSelectedLetter(letter)}
+                  className={`w-7 h-7 rounded text-[11px] font-mono font-bold transition-all cursor-pointer flex items-center justify-center ${
+                    selectedLetter === letter
+                      ? 'bg-amber-500 text-white shadow-xs'
+                      : 'bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  {letter}
+                </button>
+              ))}
+            </div>
+
+            {/* Articles Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
+              {filteredArticles.map(article => (
+                <div key={article.id} className="p-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] space-y-2">
+                  <div className="flex items-center justify-between text-[10px] font-mono font-bold text-amber-500 uppercase">
+                    <span>INDEX {article.indexLetter}</span>
+                    <span className="text-[var(--text-tertiary)]">{article.authors} ({article.date})</span>
+                  </div>
+                  <h4 className="text-xs font-bold text-[var(--text-primary)]">{article.title}</h4>
+                  <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">{article.problemSolved}</p>
+                  <div className="pt-1 text-[10px] font-mono text-emerald-500 font-semibold">
+                    Sankalp Integration: {article.sankalpFeatureMapping}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Lazy Loaded Interactive Lab Modals */}
+      <Suspense fallback={null}>
+        {showProcrastinationLab && (
+          <ProcrastinationLabModal
+            isOpen={showProcrastinationLab}
+            onClose={() => setShowProcrastinationLab(false)}
+          />
+        )}
+        {showAIReasoningLab && (
+          <AIReasoningLabModal
+            isOpen={showAIReasoningLab}
+            onClose={() => setShowAIReasoningLab(false)}
+          />
+        )}
+        {showSystemsThinkingLab && (
+          <SystemsThinkingLabModal
+            isOpen={showSystemsThinkingLab}
+            onClose={() => setShowSystemsThinkingLab(false)}
+          />
+        )}
+      </Suspense>
     </div>
   );
 };
