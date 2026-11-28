@@ -70,9 +70,9 @@ export const TopBar: React.FC<TopBarProps> = ({
   isPinned,
   isMobile: _isMobile,
   onLogoClick,
-  user,
+  user: _user,
   onSignOut: _onSignOut,
-  onOpenSettings,
+  onOpenSettings: _onOpenSettings,
   onOpenExport: _onOpenExport,
   onOpenPrompt: _onOpenPrompt,
   children
