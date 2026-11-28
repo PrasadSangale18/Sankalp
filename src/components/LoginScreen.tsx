@@ -270,14 +270,13 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
         <div className="login-panel-col reveal-2">
           <div className="auth-card">
             
-            {/* Form Header */}
+            {/* Dynamic Auth Header */}
             <div className="auth-header">
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
                 <h2 className="auth-title">
-                  {mode === 'signin' && 'Welcome back.'}
-                  {mode === 'signup' && 'Create workspace.'}
-                  {mode === 'magic' && 'Passwordless Link.'}
-                  {mode === 'forgot' && 'Reset Password.'}
+                  {!hasSupabase 
+                    ? 'Welcome to Sankalp.' 
+                    : mode === 'signin' ? 'Welcome back.' : mode === 'signup' ? 'Create workspace.' : mode === 'magic' ? 'Passwordless Link.' : 'Reset Password.'}
                 </h2>
                 {hasSupabase ? (
                   <span className="ui-pill" style={{ color: '#10B981', borderColor: 'rgba(16,185,129,0.25)', fontSize: 10 }}>
@@ -291,100 +290,10 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
               </div>
               
               <p className="auth-subtitle">
-                {mode === 'signin' && 'Sign in to access your personal command center.'}
-                {mode === 'signup' && 'Begin organizing your life across five core pillars.'}
-                {mode === 'magic' && 'Receive a one-click authentication link in your email.'}
-                {mode === 'forgot' && 'Enter your email to receive recovery instructions.'}
+                {!hasSupabase 
+                  ? 'Your sovereign personal command center. Stored 100% locally on your hardware.'
+                  : mode === 'signin' ? 'Sign in to access your personal command center.' : mode === 'signup' ? 'Begin organizing your life across five core pillars.' : mode === 'magic' ? 'Receive a one-click authentication link in your email.' : 'Enter your email to receive recovery instructions.'}
               </p>
-            </div>
-
-            {/* Segmented Auth Mode Switcher */}
-            {mode !== 'forgot' ? (
-              <div className="auth-segmented-tabs" role="tablist" aria-label="Authentication Options">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={mode === 'signin'}
-                  className={`auth-tab-btn ${mode === 'signin' ? 'active' : ''}`}
-                  onClick={() => { setMode('signin'); setErrorMessage(''); setSuccessMessage(''); }}
-                >
-                  Sign In
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={mode === 'signup'}
-                  className={`auth-tab-btn ${mode === 'signup' ? 'active' : ''}`}
-                  onClick={() => { setMode('signup'); setErrorMessage(''); setSuccessMessage(''); }}
-                >
-                  Create Account
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={mode === 'magic'}
-                  className={`auth-tab-btn ${mode === 'magic' ? 'active' : ''}`}
-                  onClick={() => { setMode('magic'); setErrorMessage(''); setSuccessMessage(''); }}
-                >
-                  Magic Link
-                </button>
-              </div>
-            ) : (
-              <div style={{ marginBottom: 16 }}>
-                <button
-                  type="button"
-                  onClick={() => { setMode('signin'); setErrorMessage(''); setSuccessMessage(''); }}
-                  className="auth-link-btn"
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5 }}
-                >
-                  <ArrowLeft size={13} />
-                  <span>Back to Sign In</span>
-                </button>
-              </div>
-            )}
-
-            {/* 1-Click Instant Local-First Access Hero Button */}
-            <button
-              type="button"
-              onClick={handleGuestEntry}
-              disabled={isLoading}
-              className="btn-instant-guest"
-              title="Enter directly into sovereign local IndexedDB workspace"
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <div style={{
-                  width: 28,
-                  height: 28,
-                  borderRadius: 8,
-                  background: 'var(--login-accent-bg)',
-                  border: '1px solid var(--login-accent-border)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: 'var(--login-accent)',
-                  flexShrink: 0
-                }}>
-                  <Zap size={14} />
-                </div>
-                <div style={{ textAlign: 'left' }}>
-                  <div style={{ fontSize: 13, fontWeight: 650, color: 'var(--login-text-primary)' }}>
-                    Instant Local-First Access
-                  </div>
-                  <div style={{ fontSize: 11, color: 'var(--login-text-secondary)' }}>
-                    Prasad Sangale • Sovereign Founder Profile
-                  </div>
-                </div>
-              </div>
-              <ArrowRight size={14} style={{ color: 'var(--login-accent)', opacity: 0.85, flexShrink: 0 }} />
-            </button>
-
-            {/* Divider */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, margin: '12px 0 16px 0', opacity: 0.7 }}>
-              <div style={{ flex: 1, height: 1, background: 'var(--login-border)' }} />
-              <span style={{ fontSize: 11, color: 'var(--login-text-tertiary)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                or authenticate via credentials
-              </span>
-              <div style={{ flex: 1, height: 1, background: 'var(--login-border)' }} />
             </div>
 
             {/* Notification Banners */}
@@ -402,160 +311,267 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
               </div>
             )}
 
-            {/* Auth Form */}
-            <form onSubmit={handleSubmit} className="auth-form">
-              
-              {/* Full Name (Sign Up only) */}
-              {mode === 'signup' && (
-                <div className="form-group reveal-init reveal-3">
-                  <label className="form-label" htmlFor="fullName">Full Name</label>
-                  <div className="form-input-wrapper">
-                    <UserIcon size={14} className="input-icon-left" />
-                    <input
-                      id="fullName"
-                      type="text"
-                      placeholder="e.g. Alex Hunter"
-                      value={fullName}
-                      onChange={e => setFullName(e.target.value)}
-                      className="form-input"
-                      disabled={isLoading}
-                      required
-                    />
-                  </div>
-                </div>
-              )}
-
-              {/* Email or Identifier Address */}
-              <div className="form-group reveal-init reveal-3">
-                <label className="form-label" htmlFor="email">
-                  {hasSupabase ? 'Email address' : 'Email or Name'}
-                </label>
-                <div className="form-input-wrapper">
-                  <Mail size={14} className="input-icon-left" />
-                  <input
-                    id="email"
-                    type={hasSupabase ? 'email' : 'text'}
-                    placeholder={hasSupabase ? 'name@example.com' : 'Prasad Sangale (or leave empty to enter)'}
-                    value={email}
-                    onChange={e => setEmail(e.target.value)}
-                    className="form-input"
-                    disabled={isLoading}
-                    autoComplete={hasSupabase ? 'email' : 'username'}
-                    required={hasSupabase}
-                  />
-                </div>
-              </div>
-
-              {/* Password (Sign In & Sign Up) */}
-              {(mode === 'signin' || mode === 'signup') && (
-                <div className="form-group reveal-init reveal-4">
-                  <div className="form-label">
-                    <span>Password</span>
-                    {mode === 'signin' && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          if (!hasSupabase) {
-                            setSuccessMessage('Local-First Mode: No password required. Click Sign In to enter instantly!');
-                            setErrorMessage('');
-                          } else {
-                            setMode('forgot');
-                            setErrorMessage('');
-                          }
-                        }}
-                        className="auth-link-btn"
-                        style={{ fontSize: 11.5 }}
-                      >
-                        Forgot password?
-                      </button>
-                    )}
-                  </div>
-                  <div className="form-input-wrapper">
-                    <Lock size={14} className="input-icon-left" />
-                    <input
-                      id="password"
-                      type={showPassword ? 'text' : 'password'}
-                      placeholder={hasSupabase ? "••••••••••••" : "Optional for local mode"}
-                      value={password}
-                      onChange={e => setPassword(e.target.value)}
-                      className="form-input"
-                      disabled={isLoading}
-                      autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
-                      required={hasSupabase}
-                    />
-                    <button
-                      type="button"
-                      aria-label={showPassword ? 'Hide password' : 'Show password'}
-                      onClick={() => setShowPassword(!showPassword)}
-                      className="input-icon-btn"
-                    >
-                      {showPassword ? <EyeOff size={14} /> : <Eye size={14} />}
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              {/* Magic Link helper text */}
-              {mode === 'magic' && (
-                <p style={{ fontSize: 12, color: 'var(--login-text-secondary)', margin: '2px 0 6px 0', lineHeight: 1.4 }}>
-                  We will send a one-time verification link directly to your inbox for passwordless entry.
-                </p>
-              )}
-
-              {/* Primary Submit Button */}
-              <div className="reveal-init reveal-5" style={{ marginTop: 4 }}>
+            {/* 1. Local-First Engine Mode (Fast, Frictionless, Consumer-grade like YouTube/Instagram) */}
+            {!hasSupabase ? (
+              <div style={{ marginTop: 8 }}>
+                {/* 1-Click Instant Entrance Hero Button */}
                 <button
-                  type="submit"
+                  type="button"
+                  onClick={handleGuestEntry}
                   disabled={isLoading}
                   className="btn-submit"
+                  style={{
+                    width: '100%',
+                    padding: '16px 20px',
+                    fontSize: 14.5,
+                    fontWeight: 700,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: 10,
+                    background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
+                    boxShadow: '0 4px 18px rgba(16, 185, 129, 0.35)',
+                    borderRadius: 14,
+                    border: 'none',
+                    color: '#FFFFFF',
+                    cursor: 'pointer',
+                    transition: 'all 0.2s ease'
+                  }}
+                  title="Enter directly into sovereign local IndexedDB workspace"
                 >
-                  {isLoading ? (
-                    <>
-                      <Loader2 size={16} style={{ animation: 'ring-spin 1s linear infinite' }} />
-                      <span>{mode === 'signin' ? 'Signing in…' : mode === 'signup' ? 'Creating workspace…' : mode === 'magic' ? 'Sending link…' : 'Sending reset email…'}</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>
-                        {mode === 'signin' && 'Sign in to Sankalp'}
-                        {mode === 'signup' && 'Create Your Workspace'}
-                        {mode === 'magic' && 'Send Magic Link'}
-                        {mode === 'forgot' && 'Send Reset Email'}
-                      </span>
-                      <ArrowRight size={14} />
-                    </>
-                  )}
+                  <Zap size={18} fill="#F59E0B" color="#F59E0B" />
+                  <span>Enter as Prasad Sangale</span>
+                  <ArrowRight size={16} />
                 </button>
+
+                {/* Switch / Personalize Profile Toggle */}
+                <div style={{ textAlign: 'center', marginTop: 14 }}>
+                  <button
+                    type="button"
+                    onClick={() => setShowCustomProfile(!showCustomProfile)}
+                    className="auth-link-btn"
+                    style={{ fontSize: 12, opacity: 0.85 }}
+                  >
+                    {showCustomProfile ? '← Back to Prasad Sangale' : 'Or enter with a custom name'}
+                  </button>
+                </div>
+
+                {/* Expandable Custom Profile Input */}
+                {showCustomProfile && (
+                  <form onSubmit={handleSubmit} className="auth-form" style={{ marginTop: 14 }}>
+                    <div className="form-group">
+                      <label className="form-label" htmlFor="customName">Your Name</label>
+                      <div className="form-input-wrapper">
+                        <UserIcon size={14} className="input-icon-left" />
+                        <input
+                          id="customName"
+                          type="text"
+                          placeholder="e.g. Alex Hunter"
+                          value={email}
+                          onChange={e => setEmail(e.target.value)}
+                          className="form-input"
+                          disabled={isLoading}
+                          autoFocus
+                        />
+                      </div>
+                    </div>
+                    <button
+                      type="submit"
+                      disabled={isLoading}
+                      className="btn-submit"
+                      style={{ marginTop: 6 }}
+                    >
+                      <span>Enter Workspace</span>
+                      <ArrowRight size={14} />
+                    </button>
+                  </form>
+                )}
               </div>
+            ) : (
+              /* 2. Cloud Supabase Mode */
+              <>
+                {mode !== 'forgot' ? (
+                  <div className="auth-segmented-tabs" role="tablist" aria-label="Authentication Options">
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={mode === 'signin'}
+                      className={`auth-tab-btn ${mode === 'signin' ? 'active' : ''}`}
+                      onClick={() => { setMode('signin'); setErrorMessage(''); setSuccessMessage(''); }}
+                    >
+                      Sign In
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={mode === 'signup'}
+                      className={`auth-tab-btn ${mode === 'signup' ? 'active' : ''}`}
+                      onClick={() => { setMode('signup'); setErrorMessage(''); setSuccessMessage(''); }}
+                    >
+                      Create Account
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={mode === 'magic'}
+                      className={`auth-tab-btn ${mode === 'magic' ? 'active' : ''}`}
+                      onClick={() => { setMode('magic'); setErrorMessage(''); setSuccessMessage(''); }}
+                    >
+                      Magic Link
+                    </button>
+                  </div>
+                ) : (
+                  <div style={{ marginBottom: 16 }}>
+                    <button
+                      type="button"
+                      onClick={() => { setMode('signin'); setErrorMessage(''); setSuccessMessage(''); }}
+                      className="auth-link-btn"
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5 }}
+                    >
+                      <ArrowLeft size={13} />
+                      <span>Back to Sign In</span>
+                    </button>
+                  </div>
+                )}
 
-            </form>
+                {/* Cloud Auth Form */}
+                <form onSubmit={handleSubmit} className="auth-form">
+                  {mode === 'signup' && (
+                    <div className="form-group reveal-init reveal-3">
+                      <label className="form-label" htmlFor="fullName">Full Name</label>
+                      <div className="form-input-wrapper">
+                        <UserIcon size={14} className="input-icon-left" />
+                        <input
+                          id="fullName"
+                          type="text"
+                          placeholder="e.g. Alex Hunter"
+                          value={fullName}
+                          onChange={e => setFullName(e.target.value)}
+                          className="form-input"
+                          disabled={isLoading}
+                          required
+                        />
+                      </div>
+                    </div>
+                  )}
 
-            {/* Mode Navigation & Switchers */}
-            <div className="auth-mode-links">
-              {mode === 'signin' ? (
-                <>
-                  <span>New to Sankalp?</span>
-                  <button
-                    type="button"
-                    onClick={() => { setMode('signup'); setErrorMessage(''); setSuccessMessage(''); }}
-                    className="auth-link-btn"
-                  >
-                    Create workspace
-                  </button>
-                </>
-              ) : mode !== 'forgot' ? (
-                <>
-                  <span>Already have a workspace?</span>
-                  <button
-                    type="button"
-                    onClick={() => { setMode('signin'); setErrorMessage(''); setSuccessMessage(''); }}
-                    className="auth-link-btn"
-                  >
-                    Sign In
-                  </button>
-                </>
-              ) : null}
-            </div>
+                  <div className="form-group reveal-init reveal-3">
+                    <label className="form-label" htmlFor="email">Email address</label>
+                    <div className="form-input-wrapper">
+                      <Mail size={14} className="input-icon-left" />
+                      <input
+                        id="email"
+                        type="email"
+                        placeholder="name@example.com"
+                        value={email}
+                        onChange={e => setEmail(e.target.value)}
+                        className="form-input"
+                        disabled={isLoading}
+                        autoComplete="email"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  {(mode === 'signin' || mode === 'signup') && (
+                    <div className="form-group reveal-init reveal-4">
+                      <div className="form-label">
+                        <span>Password</span>
+                        {mode === 'signin' && (
+                          <button
+                            type="button"
+                            onClick={() => { setMode('forgot'); setErrorMessage(''); }}
+                            className="auth-link-btn"
+                            style={{ fontSize: 11.5 }}
+                          >
+                            Forgot password?
+                          </button>
+                        )}
+                      </div>
+                      <div className="form-input-wrapper">
+                        <Lock size={14} className="input-icon-left" />
+                        <input
+                          id="password"
+                          type={showPassword ? 'text' : 'password'}
+                          placeholder="••••••••••••"
+                          value={password}
+                          onChange={e => setPassword(e.target.value)}
+                          className="form-input"
+                          disabled={isLoading}
+                          autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
+                          required
+                        />
+                        <button
+                          type="button"
+                          aria-label={showPassword ? 'Hide password' : 'Show password'}
+                          onClick={() => setShowPassword(!showPassword)}
+                          className="input-icon-btn"
+                        >
+                          {showPassword ? <EyeOff size={14} /> : <Eye size={14} />}
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  {mode === 'magic' && (
+                    <p style={{ fontSize: 12, color: 'var(--login-text-secondary)', margin: '2px 0 6px 0', lineHeight: 1.4 }}>
+                      We will send a one-time verification link directly to your inbox for passwordless entry.
+                    </p>
+                  )}
+
+                  <div className="reveal-init reveal-5" style={{ marginTop: 4 }}>
+                    <button
+                      type="submit"
+                      disabled={isLoading}
+                      className="btn-submit"
+                    >
+                      {isLoading ? (
+                        <>
+                          <Loader2 size={16} style={{ animation: 'ring-spin 1s linear infinite' }} />
+                          <span>{mode === 'signin' ? 'Signing in…' : mode === 'signup' ? 'Creating workspace…' : mode === 'magic' ? 'Sending link…' : 'Sending reset email…'}</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>
+                            {mode === 'signin' && 'Sign in to Sankalp'}
+                            {mode === 'signup' && 'Create Your Workspace'}
+                            {mode === 'magic' && 'Send Magic Link'}
+                            {mode === 'forgot' && 'Send Reset Email'}
+                          </span>
+                          <ArrowRight size={14} />
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </form>
+
+                <div className="auth-mode-links">
+                  {mode === 'signin' ? (
+                    <>
+                      <span>New to Sankalp?</span>
+                      <button
+                        type="button"
+                        onClick={() => { setMode('signup'); setErrorMessage(''); setSuccessMessage(''); }}
+                        className="auth-link-btn"
+                      >
+                        Create workspace
+                      </button>
+                    </>
+                  ) : mode !== 'forgot' ? (
+                    <>
+                      <span>Already have a workspace?</span>
+                      <button
+                        type="button"
+                        onClick={() => { setMode('signin'); setErrorMessage(''); setSuccessMessage(''); }}
+                        className="auth-link-btn"
+                      >
+                        Sign In
+                      </button>
+                    </>
+                  ) : null}
+                </div>
+              </>
+            )}
 
             {/* Micro Telemetry Footer */}
             <div className="auth-telemetry-strip">
