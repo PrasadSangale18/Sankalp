@@ -242,23 +242,6 @@ export const TopBar: React.FC<TopBarProps> = ({
           )}
         </button>
 
-        {/* Executive User Profile Pill (Matching Prahari's "OIL INDIA LIMITED") */}
-        <button
-          type="button"
-          onClick={() => {
-            if (onOpenSettings) onOpenSettings();
-          }}
-          className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded border border-[var(--border-default)] hover:border-[var(--border-strong)] bg-transparent hover:bg-[var(--bg-surface-hover)] transition-all cursor-pointer shadow-2xs select-none"
-          title="Account & System Profile (Click to open Settings)"
-        >
-          <span className="hidden sm:inline text-xs font-bold tracking-wider uppercase text-[var(--text-primary)] font-mono whitespace-nowrap">
-            {user?.name ? user.name.toUpperCase() : 'PRASAD SANGALE'}
-          </span>
-          <span className="sm:hidden text-xs font-bold tracking-wider uppercase text-[var(--text-primary)] font-mono">
-            PS
-          </span>
-        </button>
-
         {/* Optional Right Action Slot */}
         {children && (
           <div className="hidden md:flex items-center">
