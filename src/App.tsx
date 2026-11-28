@@ -643,15 +643,29 @@ export default function App() {
             maxWidth: '100%',
             minWidth: 0,
             overflowX: 'hidden',
-            padding: isMobile ? 14 : (activeSection === 'mindmap' ? 0 : 24), 
+            padding: isMobile ? 12 : (activeSection === 'mindmap' ? 0 : 20), 
             paddingBottom: isMobile ? (activeSection === 'mindmap' ? 50 : 120) : (activeSection === 'mindmap' ? 0 : 80),
             display: 'flex',
             flexDirection: 'column',
             minHeight: 0
           }}>
+          {activeSection === "mindmap" ? (
+            <Suspense fallback={<SankalpLoadingFallback message="Loading Mind Map & Visual Matrix..." />}>
+              <MindMap 
+                onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }} 
+                onNewItem={(pillar) => {
+                  setEditingTask(undefined);
+                  if (pillar) setActivePillar(pillar);
+                  setCaptureTarget('quadrant');
+                  setShowTaskModal(true); }}
+                onNavigateToNotes={() => setActiveSection('notes')}
+              />
+            </Suspense>
+          ) : (
+            <div className="w-full max-w-full md:max-w-[760px] lg:max-w-[820px] xl:max-w-[880px] 2xl:max-w-[940px] mx-auto flex flex-col flex-1 min-w-0">
           {/* 1. NOTES FOR TASK WORKSPACE */}
           {(activeSection === "tasks" || activeSection === "dashboard" || activeSection === "today") && (
-            <div className="w-full max-w-[960px] xl:max-w-[1020px] mx-auto flex flex-col flex-1 min-w-0">
+            <>
               {/* Workspace View Switcher (relocated from TopBar for cleaner header hierarchy) */}
               <div className="flex items-center justify-between gap-2 mb-3 relative z-10 max-w-full overflow-x-auto no-scrollbar">
                 <div
@@ -833,7 +847,7 @@ export default function App() {
                 </motion.div>
               )}
             </AnimatePresence>
-            </div>
+            </>
           )}
 
           {/* 2. NOTES FOR THOUGHT WORKSPACE */}
@@ -842,21 +856,6 @@ export default function App() {
               <NotesView 
                 onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }} 
                 onNavigateToMindMap={() => setActiveSection("mindmap")}
-              />
-            </Suspense>
-          )}
-
-          {/* 3. MIND MAP & GRAPH WORKSPACE */}
-          {activeSection === "mindmap" && (
-            <Suspense fallback={<SankalpLoadingFallback message="Loading Mind Map & Visual Matrix..." />}>
-              <MindMap 
-                onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }} 
-                onNewItem={(pillar) => {
-                  setEditingTask(undefined);
-                  if (pillar) setActivePillar(pillar);
-                  setCaptureTarget('quadrant');
-                  setShowTaskModal(true); }}
-                onNavigateToNotes={() => setActiveSection('notes')}
               />
             </Suspense>
           )}
@@ -877,7 +876,7 @@ export default function App() {
 
           {/* 6. FOCUS TIMER & CIRCADIAN CALENDAR SCHEDULE (Unified Deep Work Workspace) */}
           {(activeSection === "focus" || activeSection === "calendar") && (
-            <div className="max-w-5xl mx-auto w-full py-6 space-y-6">
+            <div className="w-full py-4 space-y-6">
               {/* Top: Deep Work Flow Cockpit Card */}
               <div className="rounded-3xl p-8 bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[0_4px_24px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.3)] text-center space-y-5">
                 <div className="w-14 h-14 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 flex items-center justify-center mx-auto shadow-inner">
@@ -1048,6 +1047,8 @@ export default function App() {
             <Suspense fallback={<SankalpLoadingFallback message="Loading Life Scoreboard & Momentum HUD..." />}>
               <ProductivityAnalyticsView onNavigate={(sec) => setActiveSection(sec)} />
             </Suspense>
+          )}
+            </div>
           )}
         </div>
         </div>

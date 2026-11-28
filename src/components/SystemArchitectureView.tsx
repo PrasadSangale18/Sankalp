@@ -16,7 +16,15 @@ import {
   Brain,
   Zap,
   Target,
-  ChevronDown
+  ChevronDown,
+  Database,
+  BrainCircuit,
+  Settings2,
+  LayoutDashboard,
+  CheckSquare,
+  Bot,
+  Map,
+  Link2
 } from 'lucide-react';
 import type { ThemeMode } from '../types';
 import { SankalpVisualArchitecture } from './architecture/SankalpVisualArchitecture';
@@ -52,6 +60,72 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
   // Search & Filter state for Research Articles
   const [articleSearch, setArticleSearch] = useState('');
   const [selectedLetter, setSelectedLetter] = useState<string>('ALL');
+  const [showInteractiveSimulator, setShowInteractiveSimulator] = useState(false);
+
+  const pipeline = [
+    {
+      id: 'layer1',
+      title: 'Meter / Sensor / Data Layer',
+      icon: Database,
+      desc: 'Ingests raw tasks, quick captures, notes, and habits into local storage.',
+      tech: 'Modular Data Adapters',
+      color: 'blue'
+    },
+    {
+      id: 'layer2',
+      title: 'Forecasting / Optimization',
+      icon: BrainCircuit,
+      desc: 'Predicts priority urgency, cognitive load, and classifies Eisenhower quadrants.',
+      tech: 'NLP / Language AI',
+      color: 'purple'
+    },
+    {
+      id: 'layer3',
+      title: 'Control Recommendations',
+      icon: Settings2,
+      desc: 'Generates mitigating actions, 2-Minute Micro-Starts, and Ivy Lee sequencing.',
+      tech: 'Robotics / Automation',
+      color: 'orange'
+    },
+    {
+      id: 'layer4',
+      title: 'Dashboard / Alerts',
+      icon: LayoutDashboard,
+      desc: 'Real-time visibility, 5 life-pillar distribution, and cognitive overload warnings.',
+      tech: 'GIS / Web Platform',
+      color: 'teal'
+    },
+    {
+      id: 'layer5',
+      title: 'Performance Verification',
+      icon: CheckSquare,
+      desc: 'Validates safety outcomes, local IndexedDB persistence, and zero telemetry leakage.',
+      tech: 'Audit / Validation',
+      color: 'emerald'
+    }
+  ];
+
+  const getCardColorClass = (color: string) => {
+    switch(color) {
+      case 'blue': return 'bg-blue-500/5 dark:bg-blue-500/10 border-blue-500/30 text-blue-500';
+      case 'purple': return 'bg-purple-500/5 dark:bg-purple-500/10 border-purple-500/30 text-purple-500';
+      case 'orange': return 'bg-orange-500/5 dark:bg-orange-500/10 border-orange-500/30 text-orange-500';
+      case 'teal': return 'bg-teal-500/5 dark:bg-teal-500/10 border-teal-500/30 text-teal-500';
+      case 'emerald': return 'bg-emerald-500/5 dark:bg-emerald-500/10 border-emerald-500/30 text-emerald-500';
+      default: return 'bg-slate-500/5 dark:bg-slate-500/10 border-slate-500/30 text-slate-500';
+    }
+  };
+
+  const getTagColorClass = (color: string) => {
+    switch(color) {
+      case 'blue': return 'bg-blue-500/10 border-blue-500/30 text-blue-500';
+      case 'purple': return 'bg-purple-500/10 border-purple-500/30 text-purple-500';
+      case 'orange': return 'bg-orange-500/10 border-orange-500/30 text-orange-500';
+      case 'teal': return 'bg-teal-500/10 border-teal-500/30 text-teal-500';
+      case 'emerald': return 'bg-emerald-500/10 border-emerald-500/30 text-emerald-500';
+      default: return 'bg-slate-500/10 border-slate-500/30 text-slate-500';
+    }
+  };
 
   const rootCrises = [
     {
@@ -423,27 +497,131 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             </div>
           </div>
 
-          {/* Card 5: RECOMMENDED PIPELINE ARCHITECTURE (Full Interactive Visual Architecture & Flow Graphs) */}
-          <div className="p-5 sm:p-6 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-2xs space-y-6">
-            <div className="flex items-center justify-between flex-wrap gap-2 border-b border-[var(--border-subtle)] pb-4">
-              <div className="space-y-1">
-                <div className="flex items-center gap-2 text-cyan-600 dark:text-cyan-400 font-mono text-xs font-bold uppercase tracking-wider">
-                  <Workflow size={15} />
-                  <span>RECOMMENDED PIPELINE ARCHITECTURE (INTERACTIVE ENGINE)</span>
+          {/* Card 5: RECOMMENDED PIPELINE ARCHITECTURE (Matches Prahari Step Pipeline Standard) */}
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-2xl p-6 sm:p-8 shadow-card space-y-6">
+            <h2 className="text-sm font-bold uppercase tracking-widest text-[var(--text-primary)] mb-4 flex items-center gap-2">
+              <Database className="w-4 h-4 text-emerald-500" /> RECOMMENDED PIPELINE ARCHITECTURE
+            </h2>
+            
+            <div className="w-full overflow-x-auto pb-4 custom-scrollbar">
+              <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 min-w-full lg:min-w-[1100px] px-1 pt-1">
+                {pipeline.map((step, index) => (
+                  <React.Fragment key={step.id}>
+                    {/* Step Card */}
+                    <div className="flex-1 w-full relative group">
+                      <div className={`h-full flex flex-col p-5 rounded-xl border transition-all duration-300 hover:scale-105 hover:shadow-xl ${getCardColorClass(step.color)} backdrop-blur-md`}>
+                        <div className="mb-4">
+                          <step.icon className="w-8 h-8 opacity-80" />
+                        </div>
+                        <h3 className="text-sm font-bold text-[var(--text-primary)] mb-2">{step.title}</h3>
+                        <p className="text-xs text-[var(--text-secondary)] mb-4 leading-relaxed flex-grow">
+                          {step.desc}
+                        </p>
+                        <div className={`mt-auto inline-block px-2 py-1 rounded text-[10px] font-mono font-bold uppercase tracking-wider border self-start ${getTagColorClass(step.color)}`}>
+                          {step.tech}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Arrow connector */}
+                    {index < pipeline.length - 1 && (
+                      <div className="hidden lg:flex flex-col items-center justify-center shrink-0 w-8">
+                        <ArrowRight className="w-6 h-6 text-slate-400 dark:text-slate-600" />
+                      </div>
+                    )}
+                    {/* Vertical arrow for mobile */}
+                    {index < pipeline.length - 1 && (
+                      <div className="flex lg:hidden justify-center shrink-0 h-8">
+                        <ArrowRight className="w-6 h-6 text-slate-400 dark:text-slate-600 rotate-90" />
+                      </div>
+                    )}
+                  </React.Fragment>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Cross-Cutting Concerns Matrix (Exact Prahari Standard) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Core Capabilities */}
+            <div className="bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-2xl p-6 shadow-card">
+              <h3 className="text-sm font-bold uppercase tracking-widest text-[var(--text-primary)] mb-6 border-b border-[var(--border-subtle)] pb-4">
+                Domain Technologies
+              </h3>
+              <div className="space-y-4">
+                <div className="flex gap-4 items-start">
+                  <div className="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center shrink-0 border border-blue-500/20">
+                    <Bot className="w-5 h-5 text-blue-500" />
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-bold text-[var(--text-primary)]">NLP / Language AI</h4>
+                    <p className="text-xs text-[var(--text-secondary)] leading-relaxed mt-1">Extracts context, cognitive friction, and urgency from unstructured task inputs and reflections.</p>
+                  </div>
                 </div>
-                <p className="text-xs text-[var(--text-secondary)]">
-                  Live simulator and technical topology demonstrating state transitions and cognitive latency.
-                </p>
+                <div className="flex gap-4 items-start">
+                  <div className="w-10 h-10 rounded-lg bg-orange-500/10 flex items-center justify-center shrink-0 border border-orange-500/20">
+                    <Map className="w-5 h-5 text-orange-500" />
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-bold text-[var(--text-primary)]">Cognitive Science & Flow Ergonomics</h4>
+                    <p className="text-xs text-[var(--text-secondary)] leading-relaxed mt-1">Maps personal friction curves, dopamine resets, and acoustic entrainment anchors across all 5 life dimensions.</p>
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* Live Interactive Sankalp Visual Architecture Simulator */}
-            <SankalpVisualArchitecture onNavigateSection={onNavigateSection} />
-
-            {/* Live Architecture Flow Graphs & Topology Nodes */}
-            <div className="pt-4 border-t border-[var(--border-subtle)]">
-              <ArchitectureFlowGraphs />
+            {/* Security & Modularity */}
+            <div className="bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-2xl p-6 shadow-card">
+              <h3 className="text-sm font-bold uppercase tracking-widest text-[var(--text-primary)] mb-6 border-b border-[var(--border-subtle)] pb-4">
+                Security & Modularity
+              </h3>
+              <div className="space-y-4">
+                <div className="flex gap-4 items-start">
+                  <div className="w-10 h-10 rounded-lg bg-purple-500/10 flex items-center justify-center shrink-0 border border-purple-500/20">
+                    <ShieldCheck className="w-5 h-5 text-purple-500" />
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-bold text-[var(--text-primary)]">Authentication & Roles</h4>
+                    <p className="text-xs text-[var(--text-secondary)] leading-relaxed mt-1">Role-based access control with detailed audit logging for all critical decisions and settings overrides.</p>
+                  </div>
+                </div>
+                <div className="flex gap-4 items-start">
+                  <div className="w-10 h-10 rounded-lg bg-teal-500/10 flex items-center justify-center shrink-0 border border-teal-500/20">
+                    <Link2 className="w-5 h-5 text-teal-500" />
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-bold text-[var(--text-primary)]">Modular API Interfaces</h4>
+                    <p className="text-xs text-[var(--text-secondary)] leading-relaxed mt-1">Abstracted data layers ensure local-first IndexedDB can be synced or exported with zero cloud lock-in.</p>
+                  </div>
+                </div>
+              </div>
             </div>
+          </div>
+
+          {/* Interactive Topology Simulator Drawer (Optional Deep-Dive) */}
+          <div className="p-4 sm:p-5 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-2xs">
+            <button
+              type="button"
+              onClick={() => setShowInteractiveSimulator(!showInteractiveSimulator)}
+              className="w-full flex items-center justify-between text-left cursor-pointer group"
+            >
+              <div className="flex items-center gap-2">
+                <Workflow className="w-4 h-4 text-cyan-500 group-hover:scale-110 transition-transform" />
+                <span className="text-xs font-bold font-mono uppercase tracking-wider text-[var(--text-primary)]">
+                  {showInteractiveSimulator ? 'Collapse Interactive Architecture Simulator' : 'Inspect Interactive Architecture Simulator & Live State Topology'}
+                </span>
+              </div>
+              <ChevronDown className={`w-4 h-4 text-[var(--text-secondary)] transition-transform duration-200 ${showInteractiveSimulator ? 'rotate-180' : ''}`} />
+            </button>
+
+            {showInteractiveSimulator && (
+              <div className="pt-6 space-y-6 border-t border-[var(--border-subtle)] mt-4 animate-in fade-in duration-200">
+                <SankalpVisualArchitecture onNavigateSection={onNavigateSection} />
+                <div className="pt-4 border-t border-[var(--border-subtle)]">
+                  <ArchitectureFlowGraphs />
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}
@@ -505,10 +683,59 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
       )}
 
       {/* =========================================================================
-          TAB 3: SOVEREIGN RULES (The 5 Layers & 6 Core Principles)
+          TAB 3: SOVEREIGN RULES (The 9 Core Life-Saving Rules & Architectural Layers)
          ========================================================================= */}
       {activeTab === 'rules' && (
-        <div className="space-y-5 animate-in fade-in duration-150">
+        <div className="space-y-6 animate-in fade-in duration-150">
+          {/* 9 Core Sovereign Productivity Rules (Matches Prahari IOGP Life-Saving Rules Layout) */}
+          <div className="bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-2xl p-6 sm:p-8 shadow-card space-y-6">
+            <div className="flex items-center justify-between flex-wrap gap-2 border-b border-[var(--border-subtle)] pb-4">
+              <div className="space-y-1">
+                <h2 className="text-sm font-bold uppercase tracking-widest text-[var(--text-primary)] flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-emerald-500" /> SOVEREIGN LIFE-SAVING PRODUCTIVITY RULES
+                </h2>
+                <p className="text-xs text-[var(--text-secondary)]">
+                  Standardized cognitive safety framework. Tracking violations across the 9 core sovereign rules to enforce high-leverage execution and psychological integrity.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {[
+                { id: '01', name: 'Kill Passive Backlog Hoarding', description: 'Cap Q1 Urgent at 5–7 max. Never allow flat 50-item lists to trigger limbic freeze.', risk: 'CRITICAL', reports: 12 },
+                { id: '02', name: 'Guard 4-Hour Morning Deep Work Block', description: 'Zero notification interruptions, social pings, or email triaging before 12:00 PM.', risk: 'CRITICAL', reports: 24 },
+                { id: '03', name: '2-Minute Micro-Start on Resistance', description: 'When limbic threat fires, commit only to 120 seconds of caloric initiation.', risk: 'HIGH', reports: 18 },
+                { id: '04', name: '5-Pillar Balance Constraint', description: 'Never zero out any pillar: Mind, Body, Wealth, People, and Spirit flourish together.', risk: 'CRITICAL', reports: 31 },
+                { id: '05', name: 'Zero Algorithmic Dopamine Traps', description: 'No variable-reward recommendation feeds, infinite reels, or algorithmic manipulation.', risk: 'CRITICAL', reports: 16 },
+                { id: '06', name: 'Local-First Cryptographic Data Boundary', description: 'Personal thoughts and reflections remain strictly sealed within device IndexedDB.', risk: 'CRITICAL', reports: 8 },
+                { id: '07', name: 'Ivy Lee Top 6 Sequencing', description: 'Rank the top 6 tasks each morning and complete item N before touching item N+1.', risk: 'HIGH', reports: 14 },
+                { id: '08', name: 'Weekly Retrospective & Calibration', description: 'Conduct Sunday system calibration to review velocities and archive stale tasks.', risk: 'MEDIUM', reports: 22 },
+                { id: '09', name: 'Raymond Chandler Boredom Protocol', description: 'During dedicated work sessions: you do not have to write, but you may not do anything else.', risk: 'HIGH', reports: 15 }
+              ].map(r => (
+                <div key={r.id} className="p-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)] hover:border-[var(--border-strong)] transition-all flex flex-col justify-between">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-xs font-bold text-amber-500">RULE {r.id}</span>
+                      <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider border ${
+                        r.risk === 'CRITICAL' ? 'bg-red-500/10 text-red-500 border-red-500/20' :
+                        r.risk === 'HIGH' ? 'bg-orange-500/10 text-orange-500 border-orange-500/20' :
+                        'bg-amber-500/10 text-amber-500 border-amber-500/20'
+                      }`}>
+                        {r.risk}
+                      </span>
+                    </div>
+                    <h4 className="text-sm font-bold text-[var(--text-primary)]">{r.name}</h4>
+                    <p className="text-xs text-[var(--text-secondary)] leading-relaxed">{r.description}</p>
+                  </div>
+                  <div className="pt-3 mt-3 border-t border-[var(--border-subtle)] flex items-center justify-between text-[11px] font-mono text-[var(--text-tertiary)]">
+                    <span>Enforced Protocols</span>
+                    <span className="text-emerald-500 font-bold">{r.reports} Active</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
           {/* 5 Technical Architecture Layers */}
           <div className="p-5 sm:p-6 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-2xs space-y-4">
             <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-mono text-xs font-bold uppercase tracking-wider">

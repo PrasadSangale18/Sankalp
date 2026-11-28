@@ -69,10 +69,10 @@ export const TopBar: React.FC<TopBarProps> = ({
   isDesktopOpen,
   isPinned,
   isMobile: _isMobile,
-  onLogoClick: _onLogoClick,
-  user: _user,
+  onLogoClick,
+  user,
   onSignOut: _onSignOut,
-  onOpenSettings: _onOpenSettings,
+  onOpenSettings,
   onOpenExport: _onOpenExport,
   onOpenPrompt: _onOpenPrompt,
   children
@@ -117,19 +117,24 @@ export const TopBar: React.FC<TopBarProps> = ({
           <h1 className="text-sm sm:text-base font-bold text-[var(--text-primary)] tracking-tight">
             {pageTitle}
           </h1>
-          <div className="sm:hidden px-1.5 py-0.5 border border-red-500 rounded-xs flex items-center justify-center">
-            <span className="font-mono text-[9.5px] font-bold text-red-500 uppercase tracking-wider">SANKALP</span>
+          <div className="sm:hidden px-1.5 py-0.5 flex items-center justify-center">
+            <span className="font-mono text-[11px] font-black tracking-[0.18em] text-[var(--text-primary)] uppercase select-none">
+              SANKALP
+            </span>
           </div>
         </div>
       </div>
 
-      {/* Center: Website Logo (Prahari Red Box & Monospace Font Standard matching user specification) */}
-      <div className="hidden sm:flex absolute left-1/2 -translate-x-1/2 items-center justify-center pointer-events-none z-20">
-        <div className="px-3 py-0.5 border border-red-500 rounded-xs flex items-center justify-center select-none bg-transparent">
-          <span className="font-mono text-xs sm:text-sm font-bold tracking-wider text-[var(--text-primary)] uppercase select-none">
-            SANKALP
-          </span>
-        </div>
+      {/* Center: Big Capital SANKALP Brand Title (Exact Prahari Standard: font-mono, font-black, tracking-[0.22em]) */}
+      <div className="hidden sm:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center justify-center pointer-events-auto z-20">
+        <button
+          type="button"
+          onClick={onLogoClick}
+          className="text-base sm:text-lg md:text-xl font-black tracking-[0.18em] sm:tracking-[0.22em] text-[var(--text-primary)] uppercase font-mono select-none hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors drop-shadow-sm whitespace-nowrap cursor-pointer bg-transparent border-0"
+          title="Sankalp — Return to Life Dashboard"
+        >
+          SANKALP
+        </button>
       </div>
 
       {/* Right Controls: Search, Theme Toggle, Notifications, User Pill (Matching Prahari) */}
@@ -235,6 +240,23 @@ export const TopBar: React.FC<TopBarProps> = ({
           ) : (
             <VolumeX className="w-4 h-4 text-[var(--text-tertiary)] transition-colors" strokeWidth={2.2} />
           )}
+        </button>
+
+        {/* Executive User Profile Pill (Matching Prahari's "OIL INDIA LIMITED") */}
+        <button
+          type="button"
+          onClick={() => {
+            if (onOpenSettings) onOpenSettings();
+          }}
+          className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded border border-[var(--border-default)] hover:border-[var(--border-strong)] bg-transparent hover:bg-[var(--bg-surface-hover)] transition-all cursor-pointer shadow-2xs select-none"
+          title="Account & System Profile (Click to open Settings)"
+        >
+          <span className="hidden sm:inline text-xs font-bold tracking-wider uppercase text-[var(--text-primary)] font-mono whitespace-nowrap">
+            {user?.name ? user.name.toUpperCase() : 'PRASAD SANGALE'}
+          </span>
+          <span className="sm:hidden text-xs font-bold tracking-wider uppercase text-[var(--text-primary)] font-mono">
+            PS
+          </span>
         </button>
 
         {/* Optional Right Action Slot */}
