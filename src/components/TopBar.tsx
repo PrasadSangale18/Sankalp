@@ -118,19 +118,19 @@ export const TopBar: React.FC<TopBarProps> = ({
             {pageTitle}
           </h1>
           <div className="sm:hidden px-1.5 py-0.5 flex items-center justify-center">
-            <span className="font-mono text-[11px] font-black tracking-[0.18em] text-[var(--text-primary)] uppercase select-none">
+            <span className="font-mono text-xs sm:text-sm font-black tracking-[0.18em] text-[var(--text-primary)] uppercase select-none">
               SANKALP
             </span>
           </div>
         </div>
       </div>
 
-      {/* Center: Big Capital SANKALP Brand Title (Exact Prahari Standard: font-mono, font-black, tracking-[0.22em]) */}
+      {/* Center: Big Capital SANKALP Brand Title (Exact Prahari Standard: text-base sm:text-xl md:text-2xl, font-black, tracking-[0.18em] sm:tracking-[0.25em], font-mono uppercase) */}
       <div className="hidden sm:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center justify-center pointer-events-auto z-20">
         <button
           type="button"
           onClick={onLogoClick}
-          className="text-base sm:text-lg md:text-xl font-black tracking-[0.18em] sm:tracking-[0.22em] text-[var(--text-primary)] uppercase font-mono select-none hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors drop-shadow-sm whitespace-nowrap cursor-pointer bg-transparent border-0"
+          className="text-base sm:text-xl md:text-2xl font-black tracking-[0.18em] sm:tracking-[0.25em] text-[var(--text-primary)] uppercase font-mono select-none hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors drop-shadow-sm whitespace-nowrap cursor-pointer bg-transparent border-0 p-0"
           title="Sankalp — Return to Life Dashboard"
         >
           SANKALP
