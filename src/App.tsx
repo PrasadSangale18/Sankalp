@@ -651,7 +651,7 @@ export default function App() {
           }}>
           {/* 1. NOTES FOR TASK WORKSPACE */}
           {(activeSection === "tasks" || activeSection === "dashboard" || activeSection === "today") && (
-            <>
+            <div className="w-full max-w-[960px] xl:max-w-[1020px] mx-auto flex flex-col flex-1 min-w-0">
               {/* Workspace View Switcher (relocated from TopBar for cleaner header hierarchy) */}
               <div className="flex items-center justify-between gap-2 mb-3 relative z-10 max-w-full overflow-x-auto no-scrollbar">
                 <div
@@ -833,7 +833,7 @@ export default function App() {
                 </motion.div>
               )}
             </AnimatePresence>
-            </>
+            </div>
           )}
 
           {/* 2. NOTES FOR THOUGHT WORKSPACE */}

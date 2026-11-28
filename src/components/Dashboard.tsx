@@ -655,7 +655,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
       onDragOver={handleDragOver}
       onDragEnd={handleDragEnd}
     >
-      <div className="w-full max-w-[1100px] mx-auto min-w-0 py-2 sm:py-4 px-3 sm:px-6 flex flex-col gap-4 sm:gap-5">
+      <div className="w-full min-w-0 py-1 sm:py-3 flex flex-col gap-4 sm:gap-5">
         {/* Prahari Executive Hero Banner */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-1 pb-2">
           <div className="space-y-1">
