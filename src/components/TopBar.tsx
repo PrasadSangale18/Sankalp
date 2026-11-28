@@ -251,8 +251,8 @@ export const TopBar: React.FC<TopBarProps> = ({
             e.stopPropagation();
             toggleSound();
           }}
-          className="hidden md:flex w-9 h-9 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent hover:border-[var(--border-default)] transition-all active:scale-95 items-center justify-center cursor-pointer shrink-0 select-none"
-          title={`Audio Sound FX: ${soundEnabled ? 'Enabled' : 'Muted'}`}
+          className="hidden sm:flex w-9 h-9 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent hover:border-[var(--border-default)] transition-all active:scale-95 items-center justify-center cursor-pointer shrink-0 select-none"
+          title={`Audio Sound FX: ${soundEnabled ? 'ACTIVE (Click to Mute)' : 'MUTED (Click to Enable)'}`}
           aria-label={`Toggle sound effects, currently ${soundEnabled ? 'enabled' : 'muted'}`}
         >
           {soundEnabled ? (
@@ -273,11 +273,14 @@ export const TopBar: React.FC<TopBarProps> = ({
             aria-haspopup="true"
             aria-expanded={showProfileMenu}
             aria-label="Open user profile menu"
-            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded border border-[var(--border-default)] hover:border-[var(--border-strong)] bg-transparent hover:bg-[var(--bg-surface-hover)] transition-all cursor-pointer shadow-2xs select-none"
+            className="flex items-center gap-1.5 px-2 sm:px-3 py-1 rounded border border-[var(--border-default)] hover:border-[var(--border-strong)] bg-transparent hover:bg-[var(--bg-surface-hover)] transition-all cursor-pointer shadow-2xs select-none"
             title="User Account & Workspace Profile"
           >
-            <span className="text-[11px] sm:text-xs font-bold tracking-wider uppercase text-[var(--text-primary)] font-mono whitespace-nowrap">
+            <span className="hidden sm:inline text-xs font-bold tracking-wider uppercase text-[var(--text-primary)] font-mono whitespace-nowrap">
               {user?.name ? user.name.toUpperCase() : 'PRASAD SANGALE'}
+            </span>
+            <span className="sm:hidden text-xs font-bold tracking-wider uppercase text-[var(--text-primary)] font-mono">
+              {initials}
             </span>
           </button>
 
