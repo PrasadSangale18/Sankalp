@@ -166,8 +166,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
             >
               <SankalpLogo 
                 variant="full" 
-                showTagline={false}
-                size={30} 
+                showTagline={true}
+                size={32} 
                 className="group-hover:scale-105 transition-transform" 
               />
             </button>

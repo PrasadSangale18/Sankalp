@@ -15,6 +15,7 @@ import {
 import { useSound } from '../hooks/useSound';
 import { soundEngine } from '../utils/soundEngine';
 import { SidebarToggleButton } from './SidebarToggleButton';
+import { SankalpLogo } from './LifeOSLogo';
 import type { ThemeMode } from '../types';
 
 interface TopBarProps {
@@ -155,11 +156,17 @@ export const TopBar: React.FC<TopBarProps> = ({
         </div>
       </div>
 
-      {/* Center: Website Logo (Exact Match to Prahari Image media_1795851113503_78129576.png) */}
+      {/* Center: Website Logo (The Sovereign Human Operating System) */}
       <div className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center pointer-events-none z-20">
-        <span className="font-sans text-sm sm:text-base font-extrabold tracking-[0.26em] text-[var(--text-primary)] select-none uppercase">
-          SANKALP
-        </span>
+        <div className="flex items-center gap-2 select-none">
+          <SankalpLogo variant="icon" size={22} />
+          <span className="font-sans text-xs sm:text-sm md:text-base font-extrabold tracking-[0.24em] text-[var(--text-primary)] select-none uppercase">
+            SANKALP
+          </span>
+          <span className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[8.5px] font-mono font-black uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">
+            HUMAN OS
+          </span>
+        </div>
       </div>
 
       {/* Right Controls: Search, Theme Toggle, Notifications, User Pill (Matching Prahari) */}
