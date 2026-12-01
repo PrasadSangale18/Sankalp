@@ -95,7 +95,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           </div>
         )}
 
-        {(onDesktopMenuToggle || onToggleSidebar) && !isPinned && (
+        {(onDesktopMenuToggle || onToggleSidebar) && !isDesktopOpen && (
           <div 
             className="hidden lg:flex items-center -ml-1 p-1 cursor-pointer"
             onMouseEnter={onDesktopMouseEnter}
@@ -114,23 +114,18 @@ export const TopBar: React.FC<TopBarProps> = ({
         )}
 
         <div className="flex items-center gap-1.5 sm:gap-2 whitespace-nowrap overflow-hidden min-w-0">
-          <h1 className="text-sm sm:text-base font-bold text-[var(--text-primary)] tracking-tight truncate max-w-[125px] min-[400px]:max-w-[155px] sm:max-w-none">
+          <h1 className={`${pageTitle === 'Dashboard' ? 'hidden sm:block' : 'block'} text-sm sm:text-base font-bold text-[var(--text-primary)] tracking-tight truncate max-w-[130px] sm:max-w-none`}>
             {pageTitle}
           </h1>
-          <div className="hidden min-[400px]:flex sm:hidden px-1 py-0.5 items-center justify-center shrink-0">
-            <span className="font-mono text-[11px] font-black tracking-[0.14em] text-[var(--text-primary)] uppercase select-none">
-              SANKALP
-            </span>
-          </div>
         </div>
       </div>
 
-      {/* Center: Big Capital SANKALP Brand Title (Exact Prahari Standard: text-base sm:text-xl md:text-2xl, font-black, tracking-[0.18em] sm:tracking-[0.25em], font-mono uppercase) */}
-      <div className="hidden sm:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center justify-center pointer-events-auto z-20">
+      {/* Center: Big Capital SANKALP Brand Title (Clean symmetric header on both mobile Dashboard and desktop) */}
+      <div className={`${pageTitle === 'Dashboard' ? 'flex' : 'hidden sm:flex'} absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center justify-center pointer-events-auto z-20`}>
         <button
           type="button"
           onClick={onLogoClick}
-          className="text-base sm:text-xl md:text-2xl font-black tracking-[0.18em] sm:tracking-[0.25em] text-[var(--text-primary)] uppercase font-mono select-none hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors drop-shadow-sm whitespace-nowrap cursor-pointer bg-transparent border-0 p-0"
+          className="text-sm sm:text-xl md:text-2xl font-black tracking-[0.2em] sm:tracking-[0.25em] text-[var(--text-primary)] uppercase font-mono select-none hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors drop-shadow-sm whitespace-nowrap cursor-pointer bg-transparent border-0 p-0"
           title="Sankalp — Return to Life Dashboard"
         >
           SANKALP

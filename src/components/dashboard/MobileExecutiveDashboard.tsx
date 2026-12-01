@@ -259,9 +259,9 @@ export const MobileExecutiveDashboard: React.FC<MobileExecutiveDashboardProps> =
   const strokeDashoffset = circumference - (dailyProgress.percentage / 100) * circumference;
 
   return (
-    <div className="w-full max-w-full min-w-0 flex flex-col gap-3 pb-6 overflow-x-hidden">
+    <div className="w-full max-w-full min-w-0 flex flex-col gap-4 pb-6 overflow-x-hidden">
       {/* 📱 1. Mobile Top Context Header */}
-      <div className="flex flex-col gap-1.5 pt-0.5">
+      <div className="flex flex-col gap-1.5 pt-1">
         <div className="flex items-center justify-between">
           <span className="text-[12px] font-medium text-[var(--text-tertiary)] flex items-center gap-1.5">
             <Calendar size={13} className="text-[var(--accent-ink)]" />
@@ -280,24 +280,9 @@ export const MobileExecutiveDashboard: React.FC<MobileExecutiveDashboardProps> =
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-2 min-w-0">
-          <h1 className="text-lg min-[360px]:text-xl sm:text-2xl font-bold tracking-tight text-[var(--text-primary)] truncate min-w-0">
-            {greeting}, {userName}
-          </h1>
-          <button
-            type="button"
-            onClick={() => onAddTaskClick('do')}
-            className="px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 transition-all cursor-pointer shrink-0"
-            style={{
-              background: 'var(--accent-primary)',
-              color: 'var(--accent-text)',
-            }}
-            title="Add task directly to Q1"
-          >
-            <Plus size={14} strokeWidth={2.5} />
-            <span>Add</span>
-          </button>
-        </div>
+        <h1 className="text-2xl font-extrabold tracking-tight text-[var(--text-primary)] truncate">
+          {greeting}, {userName}
+        </h1>
       </div>
 
       {/* 📱 Mobile Segmented Nav Bar (Focus | Matrix | Telemetry) */}

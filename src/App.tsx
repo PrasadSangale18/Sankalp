@@ -677,7 +677,8 @@ export default function App() {
           {/* 1. NOTES FOR TASK WORKSPACE */}
           {(activeSection === "tasks" || activeSection === "dashboard" || activeSection === "today") && (
             <>
-              {/* Workspace View Switcher (relocated from TopBar for cleaner header hierarchy) */}
+              {/* Workspace View Switcher (hidden on mobile Home to avoid double tab bars; visible on Tasks tab & desktop) */}
+              {(!isMobile || taskViewMode !== 'matrix') && (
               <div className="flex items-center justify-between gap-2 mb-3 relative z-10 w-full max-w-full overflow-x-auto no-scrollbar">
                 <div
                   role="tablist"
@@ -734,6 +735,7 @@ export default function App() {
                   })}
                 </div>
               </div>
+              )}
 
               <AnimatePresence mode="popLayout" initial={false}>
               {taskViewMode === 'matrix' && (

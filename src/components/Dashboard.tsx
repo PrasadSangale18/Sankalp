@@ -63,7 +63,6 @@ import {
   REGISTERED_UTILITIES_LABEL,
 } from '../data/stats';
 import { Button } from './ui';
-import { DailyMomentumStories } from './dashboard/DailyMomentumStories';
 import { MobileExecutiveDashboard } from './dashboard/MobileExecutiveDashboard';
 import { PrahariVisualAnalytics } from './dashboard/PrahariVisualAnalytics';
 import { NextBestActionCockpit } from './focus/NextBestActionCockpit';
@@ -466,22 +465,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
         onDragOver={handleDragOver}
         onDragEnd={handleDragEnd}
       >
-        <div className="w-full max-w-full min-w-0 py-1 flex flex-col gap-3 overflow-x-hidden">
-          {/* 📱 Mobile Daily Momentum Stories (Instagram / Snapchat / TikTok Inspired) */}
-          <DailyMomentumStories
-            theMainThing={theMainThing}
-            habitStreak={lifeProgression.maxHabitStreak}
-            onOpenFlowCockpit={(task) => {
-              if (task) setFlowTask(task);
-              setShowFlowCockpit(true);
-            }}
-            onOpenTaskModal={() => onAddTaskClick('do')}
-            onNavigateSection={(sec) => {
-              if (onNavigateSection) onNavigateSection(sec);
-            }}
-          />
-
-          {/* 📱 SANKALP ULTIMATE MOBILE EXECUTIVE DASHBOARD */}
+        <div className="w-full max-w-full min-w-0 py-1 flex flex-col gap-4 overflow-x-hidden">
+          {/* 📱 SANKALP MOBILE EXECUTIVE DASHBOARD (Clean Focus-First Hierarchy) */}
           <MobileExecutiveDashboard
             user={user}
             items={items}
@@ -688,10 +673,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   onAddTaskClick('do');
                 }
               }}
-              className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white shadow-lg shadow-orange-500/25 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-700 active:scale-95 transition-all flex items-center gap-2 cursor-pointer border border-amber-400/30 select-none"
+              className="h-9 px-3.5 rounded-xl text-xs font-bold text-white shadow-md shadow-orange-500/20 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-700 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer border border-amber-400/30 select-none whitespace-nowrap"
               title="Launch AI Deep Work Flow Session"
             >
-              <Zap size={16} strokeWidth={2.5} className="text-white fill-white" />
+              <Zap size={14} strokeWidth={2.5} className="text-white fill-white" />
               <span>Launch Deep Flow</span>
             </button>
 
@@ -702,31 +687,31 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 soundEngine.playClick();
                 setIsFocusMode(prev => !prev);
               }}
-              className={`px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer select-none border ${
+              className={`h-9 px-3.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer select-none border whitespace-nowrap ${
                 isFocusMode
                   ? 'bg-amber-500 text-white border-amber-600 shadow-md shadow-amber-500/20'
                   : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border-[var(--border-default)] hover:border-[var(--border-strong)]'
               }`}
               title="Toggle distraction-free Zen Focus mode"
             >
-              {isFocusMode ? <EyeOff size={15} /> : <Eye size={15} />}
+              {isFocusMode ? <EyeOff size={14} /> : <Eye size={14} />}
               <span>{isFocusMode ? 'Exit Zen' : 'Zen Focus'}</span>
             </button>
 
             <button
               type="button"
               onClick={() => onAddTaskClick('do')}
-              className="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] hover:border-[var(--border-strong)] active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer select-none bg-[var(--bg-surface)] shadow-2xs"
+              className="h-9 px-3.5 rounded-xl text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] hover:border-[var(--border-strong)] active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer select-none bg-[var(--bg-surface)] shadow-2xs whitespace-nowrap"
               title="Add a high-leverage task to your priority queue"
             >
-              <Plus size={15} strokeWidth={2.5} />
+              <Plus size={14} strokeWidth={2.5} />
               <span>Add Task</span>
             </button>
 
             {/* View Switcher: Matrix vs Life Cockpit */}
             {!isFocusMode && (
               <div
-                className="flex items-center p-0.5 rounded-xl border relative"
+                className="h-9 flex items-center p-0.5 rounded-xl border relative"
                 style={{
                   background: 'var(--bg-surface)',
                   borderColor: 'var(--border-default)',
@@ -735,7 +720,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 <button
                   type="button"
                   onClick={() => setDashboardTab('matrix')}
-                  className="relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer z-10 select-none"
+                  className="relative h-full flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer z-10 select-none"
                   style={{
                     color: dashboardTab === 'matrix' ? 'var(--accent-ink)' : 'var(--text-secondary)',
                   }}
@@ -753,7 +738,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 <button
                   type="button"
                   onClick={() => setDashboardTab('life-overview')}
-                  className="relative flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer z-10 select-none"
+                  className="relative h-full flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer z-10 select-none"
                   style={{
                     color: dashboardTab === 'life-overview' ? 'var(--accent-ink)' : 'var(--text-secondary)',
                   }}
