@@ -166,7 +166,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             >
               <SankalpLogo 
                 variant="full" 
-                showTagline={false}
+                showTagline={true}
                 size={30} 
                 className="group-hover:scale-105 transition-transform" 
               />
@@ -329,27 +329,24 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
           )}
 
-          {/* Trigger Profile Card (Executive Founder Pill) */}
+          {/* Trigger Profile Card (Clean Prahari Flat Footer — No Outer Box) */}
           <button
             type="button"
             onClick={() => setShowUserMenu(!showUserMenu)}
-            className={`w-full flex items-center gap-2.5 p-2 rounded-xl text-left transition-all group cursor-pointer border ${
+            className={`w-full flex items-center gap-2.5 px-2 py-2 rounded-xl text-left transition-colors group cursor-pointer border-0 ${
               showUserMenu 
-                ? 'bg-[var(--bg-surface-hover)] border-[var(--border-strong)] shadow-xs' 
-                : 'bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border-[var(--border-default)]'
+                ? 'bg-[var(--bg-surface-hover)]' 
+                : 'bg-transparent hover:bg-[var(--bg-surface-hover)]'
             }`}
           >
-            <div className="relative shrink-0">
-              <div className="ui-avatar w-8 h-8 rounded-lg font-bold text-xs flex items-center justify-center shadow-xs">
-                {getInitials(user?.name)}
-              </div>
-              <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-[var(--status-success)] ring-2 ring-[var(--bg-sidebar)]" />
+            <div className="ui-avatar w-8 h-8 rounded-lg font-bold text-xs flex items-center justify-center shrink-0">
+              {getInitials(user?.name)}
             </div>
             <div className="flex-1 min-w-0">
               <span className="text-[12px] font-bold text-[var(--text-primary)] block leading-tight truncate">
                 {user?.name || 'Prasad Sangale'}
               </span>
-              <span className="text-[9.5px] ui-icon-accent block leading-none truncate mt-1 font-semibold flex items-center gap-1">
+              <span className="text-[10px] text-[var(--text-secondary)] block leading-none truncate mt-1 font-medium">
                 Founder • Life OS
               </span>
             </div>

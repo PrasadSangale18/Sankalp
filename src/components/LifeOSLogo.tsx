@@ -61,29 +61,21 @@ export const SankalpLogo: React.FC<SankalpLogoProps> = ({
         </div>
       )}
 
-      {/* 2. Brand Identity & Human Operating System Descriptor */}
+      {/* 2. Brand Identity (Clean Prahari Standard — No Boxed Pill) */}
       {variant !== 'icon' && (
-        <div className="flex flex-col min-w-0">
-          <div className="flex items-center gap-1.5 flex-wrap">
-            <span 
-              className="font-sans font-extrabold tracking-tight leading-none text-[var(--text-primary)]"
-              style={{ fontSize: size ? Math.max(Math.round(size * 0.65), 15) : 17 }}
-            >
-              Sankalp
-            </span>
-            <span className="px-1.5 py-0.5 rounded text-[8.5px] font-mono font-black uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-              Human OS
-            </span>
-          </div>
+        <div className="flex flex-col min-w-0 justify-center">
+          <span
+            className="font-mono font-black tracking-[0.14em] uppercase leading-none text-[var(--text-primary)] truncate"
+            style={{ fontSize: size ? Math.max(Math.round(size * 0.46), 14) : 15 }}
+          >
+            SANKALP
+          </span>
 
-          {/* Tagline explaining the Core Purpose: Human Operating System & Productivity Maxing */}
           {showTagline && (
-            <span 
-              className="font-mono text-[9px] tracking-wider font-semibold uppercase mt-1 leading-tight text-[var(--text-tertiary)] truncate"
-            >
-              {variant === 'hero' 
-                ? 'The Operating System for Human Cognition & Productivity Maxing'
-                : 'Operating System for Humans • Focus & Pillars'}
+            <span className="font-mono text-[8.5px] tracking-[0.12em] font-bold uppercase mt-1 leading-none text-emerald-600 dark:text-emerald-400 truncate">
+              {variant === 'hero'
+                ? 'OPERATING SYSTEM FOR HUMAN COGNITION'
+                : 'LIFE INTELLIGENCE'}
             </span>
           )}
         </div>
