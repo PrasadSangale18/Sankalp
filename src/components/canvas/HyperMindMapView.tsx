@@ -2151,11 +2151,11 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
   }, [editingNodeId]);
 
   // 1. RECURSIVE NODE MODIFIERS
-  const updateNodeRecursively = useCallback((
+  const updateNodeRecursively = useCallback(function updateNode(
     parent: MindMapNodeData,
     targetId: string,
     updater: (node: MindMapNodeData) => MindMapNodeData
-  ): MindMapNodeData => {
+  ): MindMapNodeData {
     if (parent.id === targetId) {
       return updater(parent);
     }
@@ -2164,7 +2164,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
     }
     return {
       ...parent,
-      children: parent.children.map(child => updateNodeRecursively(child, targetId, updater))
+      children: parent.children.map(child => updateNode(child, targetId, updater))
     };
   }, []);
 

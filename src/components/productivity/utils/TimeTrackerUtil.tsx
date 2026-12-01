@@ -96,10 +96,36 @@ const RUNNING_TIMER_KEY = 'sankalp_util_running_timer';
 
 export const TimeTrackerUtil: React.FC = () => {
 
-  const [projectName, setProjectName] = useState('');
-  const [isRunning, setIsRunning] = useState(false);
-  const [elapsedSeconds, setElapsedSeconds] = useState(0);
-  const [startTime, setStartTime] = useState<number | null>(null);
+  const [restoredRunState] = useState<{
+    isRunning: boolean;
+    elapsedSeconds: number;
+    startTime: number | null;
+    projectName: string;
+  }>(() => {
+    try {
+      const savedRunState = localStorage.getItem(RUNNING_TIMER_KEY);
+      if (savedRunState) {
+        const parsed = JSON.parse(savedRunState);
+        if (parsed.isRunning && parsed.startTime) {
+          const elapsed = Math.floor((Date.now() - parsed.startTime) / 1000);
+          return {
+            isRunning: true,
+            elapsedSeconds: Math.max(0, elapsed),
+            startTime: parsed.startTime,
+            projectName: parsed.projectName || ''
+          };
+        }
+      }
+    } catch (err) {
+      console.error('Failed to restore running timer', err);
+    }
+    return { isRunning: false, elapsedSeconds: 0, startTime: null, projectName: '' };
+  });
+
+  const [projectName, setProjectName] = useState(restoredRunState.projectName);
+  const [isRunning, setIsRunning] = useState(restoredRunState.isRunning);
+  const [elapsedSeconds, setElapsedSeconds] = useState(restoredRunState.elapsedSeconds);
+  const [startTime, setStartTime] = useState<number | null>(restoredRunState.startTime);
 
   const [logs, setLogs] = useState<TimeLog[]>(() => {
     try {
@@ -114,26 +140,6 @@ export const TimeTrackerUtil: React.FC = () => {
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [isStarred, setIsStarred] = useState(false);
   const [showClearConfirm, setShowClearConfirm] = useState(false);
-
-  // Restore running timer state if page was refreshed
-  useEffect(() => {
-    const savedRunState = localStorage.getItem(RUNNING_TIMER_KEY);
-    if (savedRunState) {
-      try {
-        const parsed = JSON.parse(savedRunState);
-        if (parsed.isRunning && parsed.startTime) {
-          const now = Date.now();
-          const elapsed = Math.floor((now - parsed.startTime) / 1000);
-          setElapsedSeconds(elapsed);
-          setStartTime(parsed.startTime);
-          setProjectName(parsed.projectName || '');
-          setIsRunning(true);
-        }
-      } catch (err) {
-        console.error('Failed to restore running timer', err);
-      }
-    }
-  }, []);
 
   // Interval timer tick
   useEffect(() => {

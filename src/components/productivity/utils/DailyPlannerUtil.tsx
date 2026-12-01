@@ -237,7 +237,7 @@ export const DailyPlannerUtil: React.FC = () => {
     return () => clearInterval(timer);
   }, []);
 
-  const currentSlots = scheduleData[selectedDate] || {};
+  const currentSlots = useMemo(() => scheduleData[selectedDate] || {}, [scheduleData, selectedDate]);
 
   const saveSlotActivity = (slotLabel: string, text: string) => {
     const dayObj = { ...(scheduleData[selectedDate] || {}) };

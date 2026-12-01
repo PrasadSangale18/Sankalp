@@ -39,33 +39,34 @@ export const DecisionDuelModal: React.FC<DecisionDuelModalProps> = ({
   const [totalDecisions, setTotalDecisions] = useState(0);
   const [decisionsMade, setDecisionsMade] = useState(0);
 
-  // Initialize or reset tournament bracket
-  useEffect(() => {
-    if (isOpen) {
-      const activePending = tasks.filter(t => t.status !== 'done' && t.status !== 'dropped');
-      // Sort to seed the tournament logically (Q1 first, high priority first)
-      const sorted = [...activePending].sort((a, b) => {
-        if (a.quadrant === 'do' && b.quadrant !== 'do') return -1;
-        if (a.quadrant !== 'do' && b.quadrant === 'do') return 1;
-        if (a.isPriority && !b.isPriority) return -1;
-        return 0;
-      }).slice(0, 8); // max 8 for a clean 3-round bracket
+  // Initialize or reset tournament bracket when modal opens
+  const [prevIsOpen, setPrevIsOpen] = useState(false);
+  if (isOpen && !prevIsOpen) {
+    setPrevIsOpen(true);
+    const activePending = tasks.filter(t => t.status !== 'done' && t.status !== 'dropped');
+    const sorted = [...activePending].sort((a, b) => {
+      if (a.quadrant === 'do' && b.quadrant !== 'do') return -1;
+      if (a.quadrant !== 'do' && b.quadrant === 'do') return 1;
+      if (a.isPriority && !b.isPriority) return -1;
+      return 0;
+    }).slice(0, 8);
 
-      if (sorted.length <= 1) {
-        setChampion(sorted[0] || null);
-        setCandidates(sorted);
-      } else {
-        setCandidates(sorted);
-        setCurrentLeft(sorted[0]);
-        setCurrentRight(sorted[1]);
-        setRemainingInRound(sorted.slice(2));
-        setNextPool([]);
-        setChampion(null);
-        setTotalDecisions(sorted.length - 1);
-        setDecisionsMade(0);
-      }
+    if (sorted.length <= 1) {
+      setChampion(sorted[0] || null);
+      setCandidates(sorted);
+    } else {
+      setCandidates(sorted);
+      setCurrentLeft(sorted[0]);
+      setCurrentRight(sorted[1]);
+      setRemainingInRound(sorted.slice(2));
+      setNextPool([]);
+      setChampion(null);
+      setTotalDecisions(sorted.length - 1);
+      setDecisionsMade(0);
     }
-  }, [isOpen, tasks]);
+  } else if (!isOpen && prevIsOpen) {
+    setPrevIsOpen(false);
+  }
 
   const advanceToNextRound = (pool: Item[]) => {
     if (pool.length === 1) {

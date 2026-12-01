@@ -239,21 +239,19 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
   }, [allNotes, selectedNoteId, filteredNotes]);
 
   // Sync title & body when activeNote changes
-  const lastActiveIdRef = useRef<string | null>(null);
-  useEffect(() => {
+  const [prevActiveId, setPrevActiveId] = useState<string | null>(null);
+  const currentActiveId = activeNote ? activeNote.id : null;
+  if (currentActiveId !== prevActiveId) {
+    setPrevActiveId(currentActiveId);
     if (activeNote) {
-      if (lastActiveIdRef.current !== activeNote.id) {
-        lastActiveIdRef.current = activeNote.id;
-        setTitle(activeNote.title || '');
-        setBodyText(activeNote.body || '');
-        setSaveStatus('saved');
-      }
+      setTitle(activeNote.title || '');
+      setBodyText(activeNote.body || '');
+      setSaveStatus('saved');
     } else {
-      lastActiveIdRef.current = null;
       setTitle('');
       setBodyText('');
     }
-  }, [activeNote]);
+  }
 
   // Debounced Autosave (400ms)
   const triggerAutosave = useCallback((updates: Partial<Item>) => {

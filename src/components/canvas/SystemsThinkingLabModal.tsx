@@ -286,7 +286,7 @@ export const SystemsThinkingLabModal: React.FC<SystemsThinkingLabModalProps> = (
     // Bottleneck detection
     const hasQ1Bottleneck = q1UrgentImportant.length > 7;
     const hasOverdueBottleneck = overdue.length > 0;
-    const neglectedPillars = Object.entries(pillarCounts).filter(([_, count]) => count === 0).map(([p]) => p);
+    const neglectedPillars = Object.entries(pillarCounts).filter(([, count]) => count === 0).map(([p]) => p);
 
     return {
       totalActiveWip: wipCount,

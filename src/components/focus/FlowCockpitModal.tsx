@@ -61,41 +61,32 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
   const gainNodeRef = useRef<GainNode | null>(null);
   const soundNodesRef = useRef<any[]>([]);
 
-  // Initialize task subtasks & timer duration
-  useEffect(() => {
-    if (task) {
-      if (task.subtasksList && task.subtasksList.length > 0) {
-        setSubtasks(task.subtasksList);
-      } else if (task.checklists && task.checklists.length > 0) {
-        setSubtasks(task.checklists.map(c => ({ id: c.id, title: c.text, done: c.done })));
-      } else {
-        // Smart, task-tailored recommended subtasks
-        setSubtasks(generateSmartTaskSubtasks(task));
-      }
-      
-      // Smart focus block duration:
-      // If task has micro-starter (e.g. 2m), use 2m.
-      // If estMinutes is between 5 and 90, use it.
-      // If estMinutes is > 90 (like 400m project estimate), cap the single focus sprint at standard 25m!
-      const getInitialMinutes = (t: Item) => {
-        const titleLower = (t.title || '').toLowerCase();
-        if (titleLower.includes('(2 min') || titleLower.includes('2-min')) {
-          return 2;
-        }
-        if (t.estMinutes && t.estMinutes >= 5 && t.estMinutes <= 90) {
-          return t.estMinutes;
-        }
-        return 25;
-      };
-
-      const initialMins = getInitialMinutes(task);
-      const duration = initialMins * 60;
-      setTotalSeconds(duration);
-      setRemainingSeconds(duration);
-      setIsRunning(false);
-      setIsCompleted(false);
+  // Initialize task subtasks & timer duration when task changes
+  const [prevTaskKey, setPrevTaskKey] = useState<string | undefined>(undefined);
+  const currentTaskKey = task ? `${task.id}:${task.updatedAt}` : undefined;
+  if (task && currentTaskKey !== prevTaskKey) {
+    setPrevTaskKey(currentTaskKey);
+    if (task.subtasksList && task.subtasksList.length > 0) {
+      setSubtasks(task.subtasksList);
+    } else if (task.checklists && task.checklists.length > 0) {
+      setSubtasks(task.checklists.map(c => ({ id: c.id, title: c.text, done: c.done })));
+    } else {
+      setSubtasks(generateSmartTaskSubtasks(task));
     }
-  }, [task]);
+
+    const titleLower = (task.title || '').toLowerCase();
+    const initialMins =
+      titleLower.includes('(2 min') || titleLower.includes('2-min')
+        ? 2
+        : task.estMinutes && task.estMinutes >= 5 && task.estMinutes <= 90
+        ? task.estMinutes
+        : 25;
+    const duration = initialMins * 60;
+    setTotalSeconds(duration);
+    setRemainingSeconds(duration);
+    setIsRunning(false);
+    setIsCompleted(false);
+  }
 
   // Timer Tick Engine
   useEffect(() => {

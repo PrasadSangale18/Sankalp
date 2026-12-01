@@ -220,17 +220,19 @@ export const FiveMinuteBreakersTab: React.FC<FiveMinuteBreakersTabProps> = ({
   const [timerFinished, setTimerFinished] = useState(false);
 
   useEffect(() => {
-    let interval: any = null;
-    if (isTimerRunning && secondsLeft > 0) {
-      interval = setInterval(() => {
-        setSecondsLeft(prev => prev - 1);
-      }, 1000);
-    } else if (secondsLeft === 0 && isTimerRunning) {
-      setIsTimerRunning(false);
-      setTimerFinished(true);
-    }
+    if (!isTimerRunning) return;
+    const interval = setInterval(() => {
+      setSecondsLeft(prev => {
+        if (prev <= 1) {
+          setIsTimerRunning(false);
+          setTimerFinished(true);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
     return () => clearInterval(interval);
-  }, [isTimerRunning, secondsLeft]);
+  }, [isTimerRunning]);
 
   const handleToggleTimer = () => {
     setIsTimerRunning(!isTimerRunning);
@@ -275,16 +277,18 @@ export const FiveMinuteBreakersTab: React.FC<FiveMinuteBreakersTabProps> = ({
   const [fiveMovedOn, setFiveMovedOn] = useState(false);
 
   useEffect(() => {
-    let interval: any = null;
-    if (isFiveCooldownRunning && fiveCooldownSecs > 0) {
-      interval = setInterval(() => {
-        setFiveCooldownSecs(prev => prev - 1);
-      }, 1000);
-    } else if (fiveCooldownSecs === 0 && isFiveCooldownRunning) {
-      setIsFiveCooldownRunning(false);
-    }
+    if (!isFiveCooldownRunning) return;
+    const interval = setInterval(() => {
+      setFiveCooldownSecs(prev => {
+        if (prev <= 1) {
+          setIsFiveCooldownRunning(false);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
     return () => clearInterval(interval);
-  }, [isFiveCooldownRunning, fiveCooldownSecs]);
+  }, [isFiveCooldownRunning]);
 
   // Time Wasters Audit State
   const [activeTraps, setActiveTraps] = useState<number[]>([]);

@@ -153,7 +153,7 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
         {/* Link Previews (Image 2 Google Keep Dark Cards) */}
         {note.body && note.body.includes('http') && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6, paddingTop: 4 }}>
-            {Array.from(note.body.matchAll(/https?:\/\/[^\s\)]+/g)).slice(0, 3).map((match, idx) => {
+            {Array.from(note.body.matchAll(/https?:\/\/[^\s)]+/g)).slice(0, 3).map((match, idx) => {
               const url = match[0];
               let domain = '';
               let previewTitle = '';

@@ -103,13 +103,15 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
     return () => clearInterval(interval);
   }, [isMicroTimerRunning, microSecondsLeft]);
 
-  // Reset micro timer when active task changes
-  useEffect(() => {
+  // Reset micro timer when active task changes (React 19 render-time prop adjustment)
+  const [prevTaskId, setPrevTaskId] = useState<string | undefined>(task?.id);
+  if (task?.id !== prevTaskId) {
+    setPrevTaskId(task?.id);
     setIsMicroTimerRunning(false);
     setMicroSecondsLeft(120);
     setMicroTimerDone(false);
     setCompletedSubtaskIds({});
-  }, [task?.id]);
+  }
 
   const toggleMicroTimer = () => {
     soundEngine.playClick();

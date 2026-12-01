@@ -24,17 +24,19 @@ export const TypingSpeedUtil: React.FC = () => {
 
   // Timer loop
   useEffect(() => {
-    let timer: any = null;
-    if (isActive && timeLeft > 0) {
-      timer = setInterval(() => {
-        setTimeLeft(prev => prev - 1);
-      }, 1000);
-    } else if (isActive && timeLeft === 0) {
-      setIsActive(false);
-      setIsFinished(true);
-    }
+    if (!isActive) return;
+    const timer = setInterval(() => {
+      setTimeLeft(prev => {
+        if (prev <= 1) {
+          setIsActive(false);
+          setIsFinished(true);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
     return () => clearInterval(timer);
-  }, [isActive, timeLeft]);
+  }, [isActive]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value;
@@ -84,12 +86,16 @@ export const TypingSpeedUtil: React.FC = () => {
   const netWpm = Math.max(0, Math.round((correctChars / 5) / (timeElapsed / 60)));
   const accuracy = inputVal.length > 0 ? Math.round((correctChars / inputVal.length) * 100) : 100;
 
+  const effectiveBestWpm = isFinished && netWpm > bestWpm ? netWpm : bestWpm;
+  if (isFinished && netWpm > bestWpm) {
+    setBestWpm(netWpm);
+  }
+
   useEffect(() => {
-    if (isFinished && netWpm > bestWpm) {
-      setBestWpm(netWpm);
-      localStorage.setItem('sankalp_util_best_wpm', netWpm.toString());
+    if (isFinished && effectiveBestWpm > 0) {
+      localStorage.setItem('sankalp_util_best_wpm', effectiveBestWpm.toString());
     }
-  }, [isFinished, netWpm, bestWpm]);
+  }, [isFinished, effectiveBestWpm]);
 
   return (
     <div className="w-full max-w-3xl mx-auto space-y-6">

@@ -47,8 +47,20 @@ function SettingRow({ entry, icon }: SettingRowProps) {
   );
 }
 
-const ESSENTIAL_ICONS = [<Bell size={15} />, <Zap size={15} />, <Clock size={15} />, <Target size={15} />, <ChevronDown size={15} />];
-const ADVANCED_ICONS  = [<Shield size={15} />, <Link2 size={15} />, <Zap size={15} />, <ChevronDown size={15} />, <Shield size={15} />];
+const ESSENTIAL_ICONS = [
+  <Bell key="bell" size={15} />,
+  <Zap key="zap" size={15} />,
+  <Clock key="clock" size={15} />,
+  <Target key="target" size={15} />,
+  <ChevronDown key="chevron" size={15} />,
+];
+const ADVANCED_ICONS = [
+  <Shield key="shield-1" size={15} />,
+  <Link2 key="link" size={15} />,
+  <Zap key="zap-adv" size={15} />,
+  <ChevronDown key="chevron-adv" size={15} />,
+  <Shield key="shield-2" size={15} />,
+];
 
 export function SettingsPanel() {
   return (

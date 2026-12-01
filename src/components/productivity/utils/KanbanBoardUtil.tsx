@@ -111,14 +111,14 @@ export const KanbanBoardUtil: React.FC = () => {
   // MoSCoW Prioritization Capacity Telemetry (≤60% Must-Have Cap Rule)
   const moscowStats = useMemo(() => calculateMoscowCapacity(cards), [cards]);
 
-  const saveCards = (newCards: KanbanCardItem[]) => {
+  const saveCards = useCallback((newCards: KanbanCardItem[]) => {
     setCards(newCards);
     try {
       localStorage.setItem('sankalp_util_kanban_cards', JSON.stringify(newCards));
     } catch (e) {
       console.error(e);
     }
-  };
+  }, []);
 
   // Add Card
   const handleAddCard = useCallback((colId: KanbanColumnId) => {

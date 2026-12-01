@@ -183,6 +183,23 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
     return [];
   });
 
+  const [canvasSize, setCanvasSize] = useState({ width: 800, height: 600 });
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const updateSize = () => {
+      setCanvasSize({
+        width: canvas.clientWidth || 800,
+        height: canvas.clientHeight || 600
+      });
+    };
+    updateSize();
+    const ro = new ResizeObserver(updateSize);
+    ro.observe(canvas);
+    return () => ro.disconnect();
+  }, []);
+
   // History for undo/redo
   const [history, setHistory] = useState<WhiteboardElement[][]>(() => [[]]);
   const [historyIndex, setHistoryIndex] = useState(0);
@@ -1429,8 +1446,8 @@ export const InfiniteWhiteboardUtil: React.FC = () => {
           <div 
             className="absolute z-30 p-2 rounded-lg bg-[#1E2530] border border-[#6965DB] shadow-2xl flex items-center gap-1.5"
             style={{
-              left: Math.max(10, Math.min(canvasRef.current?.clientWidth || 500 - 220, textPrompt.x * zoom + panOffset.x)),
-              top: Math.max(10, Math.min(canvasRef.current?.clientHeight || 400 - 50, textPrompt.y * zoom + panOffset.y))
+              left: Math.max(10, Math.min(Math.max(10, canvasSize.width - 240), textPrompt.x * zoom + panOffset.x)),
+              top: Math.max(10, Math.min(Math.max(10, canvasSize.height - 60), textPrompt.y * zoom + panOffset.y))
             }}
           >
             <input

@@ -255,14 +255,13 @@ export const HabitsView: React.FC = () => {
     return counts;
   }, [items, allHabitsCount]);
 
-  // Adaptive Habit Elasticity Governor: Detect 2 consecutive missed days
+  const lapsedHabits = useMemo(() => {
+    return habits.filter(h => !h.habitHistory?.[yesterdayStr] && !h.habitHistory?.[dayBeforeStr] && (h.habitStreak || 0) > 0);
+  }, [habits, yesterdayStr, dayBeforeStr]);
+
   const isTwoDayLapse = (h: Item) => {
     return !h.habitHistory?.[yesterdayStr] && !h.habitHistory?.[dayBeforeStr] && (h.habitStreak || 0) > 0;
   };
-
-  const lapsedHabits = useMemo(() => {
-    return habits.filter(h => isTwoDayLapse(h));
-  }, [habits, yesterdayStr, dayBeforeStr]);
 
   const lapsedHabitsCount = lapsedHabits.length;
 
@@ -354,22 +353,30 @@ export const HabitsView: React.FC = () => {
   };
 
   // Timer Effect
+  const activeTimerHabitRef = React.useRef(activeTimerHabit);
+  const handleToggleElasticRef = React.useRef(handleToggleElastic);
+
   useEffect(() => {
-    let interval: ReturnType<typeof setInterval> | null = null;
-    if (isTimerRunning && timerSecondsLeft > 0) {
-      interval = setInterval(() => {
-        setTimerSecondsLeft(prev => prev - 1);
-      }, 1000);
-    } else if (timerSecondsLeft === 0 && isTimerRunning) {
-      setIsTimerRunning(false);
-      if (activeTimerHabit) {
-        handleToggleElastic(activeTimerHabit, todayStr);
-      }
-    }
-    return () => {
-      if (interval) clearInterval(interval);
-    };
-  }, [isTimerRunning, timerSecondsLeft, activeTimerHabit, todayStr]);
+    activeTimerHabitRef.current = activeTimerHabit;
+    handleToggleElasticRef.current = handleToggleElastic;
+  });
+
+  useEffect(() => {
+    if (!isTimerRunning) return;
+    const interval = setInterval(() => {
+      setTimerSecondsLeft(prev => {
+        if (prev <= 1) {
+          setIsTimerRunning(false);
+          if (activeTimerHabitRef.current) {
+            void handleToggleElasticRef.current(activeTimerHabitRef.current, todayStr);
+          }
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [isTimerRunning, todayStr]);
 
   const handleOpenTimer = (habit: Item) => {
     setActiveTimerHabit(habit);

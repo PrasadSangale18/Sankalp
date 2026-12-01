@@ -328,11 +328,13 @@ export const ProductivityUtilsView: React.FC<{
   });
 
   // Synchronize when initialActiveUtil changes from parent (e.g. embedded inside System Architecture)
-  useEffect(() => {
+  const [prevInitialActiveUtil, setPrevInitialActiveUtil] = useState<UtilityId | null | undefined>(initialActiveUtil);
+  if (initialActiveUtil !== prevInitialActiveUtil) {
+    setPrevInitialActiveUtil(initialActiveUtil);
     if (initialActiveUtil !== undefined) {
       setActiveUtilId(initialActiveUtil);
     }
-  }, [initialActiveUtil]);
+  }
 
   // Favorites state
   const [favorites, setFavorites] = useState<string[]>(() => {

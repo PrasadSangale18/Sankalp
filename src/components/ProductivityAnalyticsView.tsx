@@ -34,6 +34,8 @@ interface ProductivityAnalyticsViewProps {
   onNavigate?: (section: string) => void;
 }
 
+const ONE_DAY = 24 * 60 * 60 * 1000;
+
 export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps> = ({ onNavigate }) => {
   const items = useStore(state => state.items);
   const updateItem = useStore(state => state.updateItem);
@@ -51,8 +53,7 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
     setTimeout(() => setFeedbackMsg(null), 3000);
   };
 
-  const now = useMemo(() => Date.now(), []);
-  const ONE_DAY = 24 * 60 * 60 * 1000;
+  const [now] = useState(() => Date.now());
 
   // Active non-deleted items
   const activeItems = useMemo(() => {
@@ -185,7 +186,7 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
       }
       return intervals;
     }
-  }, [completedTasks, now, timeWindow, ONE_DAY]);
+  }, [completedTasks, now, timeWindow]);
 
   const maxCadenceCount = useMemo(() => {
     return Math.max(...cadenceData.map(d => d.count), 4);
