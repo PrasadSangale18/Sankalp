@@ -30,10 +30,16 @@
       (function() {
         try {
           var stored = localStorage.getItem('sankalp_theme_mode_v1');
-          if (!stored) {
-            stored = sessionStorage.getItem('lifeos_user_theme') ||
-              localStorage.getItem('lifeos_theme_mode') ||
-              localStorage.getItem('lifeos_theme');
+          if (stored === null) {
+            var legacyKeys = ['lifeos_user_theme', 'lifeos_theme_mode', 'lifeos_theme'];
+            for (var i = 0; i < legacyKeys.length; i++) {
+              var val = sessionStorage.getItem(legacyKeys[i]);
+              if (val === null) val = localStorage.getItem(legacyKeys[i]);
+              if (val !== null) {
+                stored = val;
+                break;
+              }
+            }
           }
           var mode = stored === 'light' ? 'light' :
             (stored === 'full-dark' || stored === 'oled-dark') ? 'full-dark' : 'green-dark';

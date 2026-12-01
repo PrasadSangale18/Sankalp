@@ -8,7 +8,7 @@ import { SocialGridWidget } from './common/SocialGridWidget';
 import { ProfileForm } from './ProfileForm';
 import { SettingsPanel } from './SettingsPanel';
 import { THEME_MODES, type ThemeMode } from '../types/theme';
-import { applyThemeToDocument, getStoredTheme, persistTheme } from '../theme/themePersistence';
+import { getStoredTheme } from '../theme/themePersistence';
 import { useToast } from './common/toastContext';
 
 interface SettingsViewProps {
@@ -33,12 +33,7 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
 
   const handleSelectTheme = (mode: ThemeMode) => {
     setActiveTheme(mode);
-    if (onSetThemeMode) {
-      onSetThemeMode(mode);
-    } else {
-      applyThemeToDocument(mode);
-      persistTheme(mode);
-    }
+    onSetThemeMode?.(mode);
   };
 
   const [snapshots, setSnapshots] = useState<any[]>([]);
