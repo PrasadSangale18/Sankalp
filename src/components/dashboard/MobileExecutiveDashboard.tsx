@@ -280,14 +280,14 @@ export const MobileExecutiveDashboard: React.FC<MobileExecutiveDashboardProps> =
           </div>
         </div>
 
-        <div className="flex items-center justify-between">
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+        <div className="flex items-center justify-between gap-2 min-w-0">
+          <h1 className="text-lg min-[360px]:text-xl sm:text-2xl font-bold tracking-tight text-[var(--text-primary)] truncate min-w-0">
             {greeting}, {userName}
           </h1>
           <button
             type="button"
             onClick={() => onAddTaskClick('do')}
-            className="px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 transition-all cursor-pointer"
+            className="px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 transition-all cursor-pointer shrink-0"
             style={{
               background: 'var(--accent-primary)',
               color: 'var(--accent-text)',
@@ -314,7 +314,7 @@ export const MobileExecutiveDashboard: React.FC<MobileExecutiveDashboardProps> =
             hapticTap();
             setMobileTab('focus');
           }}
-          className="flex-1 py-1.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer select-none"
+          className="flex-1 py-1.5 px-1 rounded-xl text-[11px] min-[360px]:text-xs font-bold flex items-center justify-center gap-1 min-[360px]:gap-1.5 transition-all cursor-pointer select-none whitespace-nowrap"
           style={{
             background: mobileTab === 'focus' ? 'var(--accent-primary)' : 'transparent',
             color: mobileTab === 'focus' ? 'var(--accent-text)' : 'var(--text-secondary)',
@@ -329,7 +329,7 @@ export const MobileExecutiveDashboard: React.FC<MobileExecutiveDashboardProps> =
             hapticTap();
             setMobileTab('matrix');
           }}
-          className="flex-1 py-1.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer select-none"
+          className="flex-1 py-1.5 px-1 rounded-xl text-[11px] min-[360px]:text-xs font-bold flex items-center justify-center gap-1 min-[360px]:gap-1.5 transition-all cursor-pointer select-none whitespace-nowrap"
           style={{
             background: mobileTab === 'matrix' ? 'var(--accent-primary)' : 'transparent',
             color: mobileTab === 'matrix' ? 'var(--accent-text)' : 'var(--text-secondary)',
@@ -344,7 +344,7 @@ export const MobileExecutiveDashboard: React.FC<MobileExecutiveDashboardProps> =
             hapticTap();
             setMobileTab('telemetry');
           }}
-          className="flex-1 py-1.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer select-none"
+          className="flex-1 py-1.5 px-1 rounded-xl text-[11px] min-[360px]:text-xs font-bold flex items-center justify-center gap-1 min-[360px]:gap-1.5 transition-all cursor-pointer select-none whitespace-nowrap"
           style={{
             background: mobileTab === 'telemetry' ? 'var(--accent-primary)' : 'transparent',
             color: mobileTab === 'telemetry' ? 'var(--accent-text)' : 'var(--text-secondary)',
@@ -410,13 +410,13 @@ export const MobileExecutiveDashboard: React.FC<MobileExecutiveDashboardProps> =
                 <p className="text-sm font-semibold text-[var(--text-primary)] leading-tight">
                   {dailyProgress.completedToday} of {dailyProgress.total} tasks crushed
                 </p>
-                <div className="flex items-center gap-2 pt-0.5 text-xs text-[var(--text-secondary)]">
-                  <span className="flex items-center gap-1 font-semibold text-emerald-500">
-                    <Flame size={12} className="fill-current" />
+                <div className="flex items-center flex-wrap gap-x-2 gap-y-0.5 pt-0.5 text-[11px] min-[360px]:text-xs text-[var(--text-secondary)]">
+                  <span className="flex items-center gap-1 font-semibold text-emerald-500 whitespace-nowrap">
+                    <Flame size={12} className="fill-current shrink-0" />
                     <span>{lifeProgression.maxHabitStreak}d streak</span>
                   </span>
                   <span>·</span>
-                  <span className="tabular-nums">+{stats.doneThisWeek} this wk</span>
+                  <span className="tabular-nums whitespace-nowrap">+{stats.doneThisWeek} this wk</span>
                 </div>
               </div>
             </div>

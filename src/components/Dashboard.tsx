@@ -663,8 +663,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
     >
       <div className="w-full min-w-0 py-1 sm:py-3 flex flex-col gap-4 sm:gap-5">
         {/* Prahari Executive Hero Banner */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-1 pb-2">
-          <div className="space-y-1">
+        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pt-1 pb-2">
+          <div className="space-y-1 min-w-0">
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">
               Hello, {user?.name ? user.name : 'Prasad Sangale'}.
             </h1>
@@ -674,7 +674,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
           </div>
 
           {/* Right Hero Action: Primary Vibrant Glowing Flow Button (Matching Prahari's "Generate AI Toolbox Talk") */}
-          <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0 flex-wrap">
             <button
               type="button"
               onClick={() => {

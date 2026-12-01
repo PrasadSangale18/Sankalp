@@ -582,7 +582,7 @@ export default function App() {
         id="main-content"
         tabIndex={-1}
         className={`flex-1 flex flex-col h-screen relative overflow-hidden transition-all duration-300 ease-in-out focus:outline-none ${
-          isPinned ? 'lg:pl-[214px]' : 'lg:pl-0'
+          isDesktopVisible ? 'lg:pl-[228px]' : 'lg:pl-0'
         }`}
       >
         {/* Scrollable Viewport with Sticky Liquid Glass TopBar */}
@@ -655,7 +655,7 @@ export default function App() {
             minWidth: 0,
             overflowX: 'hidden',
             padding: isMobile ? 12 : (activeSection === 'mindmap' ? 0 : 20), 
-            paddingBottom: isMobile ? (activeSection === 'mindmap' ? 50 : 120) : (activeSection === 'mindmap' ? 0 : 80),
+            paddingBottom: isMobile ? (activeSection === 'mindmap' ? 50 : 'calc(140px + env(safe-area-inset-bottom, 0px))') : (activeSection === 'mindmap' ? 0 : 80),
             display: 'flex',
             flexDirection: 'column',
             minHeight: 0
@@ -678,22 +678,22 @@ export default function App() {
           {(activeSection === "tasks" || activeSection === "dashboard" || activeSection === "today") && (
             <>
               {/* Workspace View Switcher (relocated from TopBar for cleaner header hierarchy) */}
-              <div className="flex items-center justify-between gap-2 mb-3 relative z-10 max-w-full overflow-x-auto no-scrollbar">
+              <div className="flex items-center justify-between gap-2 mb-3 relative z-10 w-full max-w-full overflow-x-auto no-scrollbar">
                 <div
                   role="tablist"
                   aria-label="Task workspace views"
-                  className="inline-flex items-center gap-1 p-1 rounded-xl border relative z-10 select-none"
+                  className="inline-flex items-center gap-0.5 sm:gap-1 p-1 rounded-xl border relative z-10 select-none w-max max-w-none"
                   style={{
                     background: 'var(--bg-surface)',
                     borderColor: 'var(--border-subtle)',
                   }}
                 >
                   {[
-                    { id: 'matrix', label: 'Matrix', icon: Grid3X3 },
-                    { id: 'list', label: 'List', icon: ListTodo },
-                    { id: 'projects', label: 'Projects', icon: FolderKanban },
-                    { id: 'inbox', label: 'Inbox', icon: Inbox, count: inboxCount },
-                    { id: 'sheet', label: 'Data Sheet (XLSX)', icon: Table },
+                    { id: 'matrix', label: 'Matrix', mobileLabel: 'Matrix', icon: Grid3X3 },
+                    { id: 'list', label: 'List', mobileLabel: 'List', icon: ListTodo },
+                    { id: 'projects', label: 'Projects', mobileLabel: 'Projects', icon: FolderKanban },
+                    { id: 'inbox', label: 'Inbox', mobileLabel: 'Inbox', icon: Inbox, count: inboxCount },
+                    { id: 'sheet', label: 'Data Sheet (XLSX)', mobileLabel: 'Sheet', icon: Table },
                   ].map((v) => {
                     const VIcon = v.icon;
                     const isActive = taskViewMode === v.id;
@@ -709,14 +709,15 @@ export default function App() {
                           e.stopPropagation();
                           setTaskViewMode(v.id as any);
                         }}
-                        className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer relative z-10"
+                        className="flex items-center gap-1 sm:gap-1.5 px-1.5 min-[360px]:px-2 sm:px-2.5 py-1.5 sm:py-1 rounded-lg text-[10.5px] min-[360px]:text-[11.5px] sm:text-xs font-semibold transition-all cursor-pointer relative z-10 whitespace-nowrap shrink-0"
                         style={{
                           background: isActive ? 'var(--accent-bg)' : 'transparent',
                           color: isActive ? 'var(--accent-primary)' : 'var(--text-secondary)',
                         }}
                       >
-                        <VIcon size={13} />
-                        <span>{v.label}</span>
+                        <VIcon size={13} className="shrink-0" />
+                        <span className="sm:hidden">{v.mobileLabel}</span>
+                        <span className="hidden sm:inline">{v.label}</span>
                         {v.count !== undefined && v.count > 0 && (
                           <span
                             className="text-[10px] font-mono px-1.5 py-0.2 rounded-full font-bold"
@@ -1069,11 +1070,11 @@ export default function App() {
         </div>
         </div>
         
-        {/* Mobile Fixed Bottom Navigation Bar - 5 Core Tabs: Home | Tasks | Focus | Second Brain | More */}
+        {/* Mobile Fixed Bottom Navigation Bar - Integrated Quick Action (+) so no floating button overlaps content */}
         {isMobile && (
           <nav 
             aria-label="Mobile navigation"
-            className="md:hidden fixed bottom-0 left-0 right-0 h-16 ui-topbar backdrop-blur-xl border-t flex items-center justify-around z-35 px-1 pb-[env(safe-area-inset-bottom,0px)] shadow-[0_-4px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.35)]"
+            className="md:hidden fixed bottom-0 left-0 right-0 min-h-[64px] ui-topbar backdrop-blur-xl border-t flex items-center justify-around z-35 px-1 pt-1 pb-[max(4px,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.35)]"
           >
             {/* 1. Home / Executive Dashboard */}
             <button
@@ -1082,14 +1083,14 @@ export default function App() {
                 setActiveSection("tasks");
                 setTaskViewMode("matrix");
               }}
-              className={`flex-1 flex flex-col items-center justify-center gap-1 bg-transparent border-0 cursor-pointer py-1 min-h-[48px] transition-all active:scale-95 ${
+              className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 bg-transparent border-0 cursor-pointer py-1 min-h-[48px] transition-all active:scale-95 ${
                 (activeSection === "tasks" || activeSection === "dashboard") && taskViewMode === "matrix"
                   ? "text-[var(--accent-primary)] font-bold" 
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-medium"
               }`}
             >
-              <LayoutDashboard size={19} strokeWidth={(activeSection === "tasks" || activeSection === "dashboard") && taskViewMode === "matrix" ? 2.5 : 1.8} />
-              <span className="text-[10.5px] tracking-tight">Home</span>
+              <LayoutDashboard size={18} strokeWidth={(activeSection === "tasks" || activeSection === "dashboard") && taskViewMode === "matrix" ? 2.5 : 1.8} />
+              <span className="text-[10px] tracking-tight truncate">Home</span>
             </button>
 
             {/* 2. Tasks / Matrix Workspace */}
@@ -1099,77 +1100,74 @@ export default function App() {
                 setActiveSection("tasks");
                 setTaskViewMode("list");
               }}
-              className={`flex-1 flex flex-col items-center justify-center gap-1 bg-transparent border-0 cursor-pointer py-1 min-h-[48px] transition-all active:scale-95 ${
+              className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 bg-transparent border-0 cursor-pointer py-1 min-h-[48px] transition-all active:scale-95 ${
                 activeSection === "tasks" && taskViewMode !== "matrix"
                   ? "text-[var(--accent-primary)] font-bold" 
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-medium"
               }`}
             >
-              <CheckSquare size={19} strokeWidth={activeSection === "tasks" && taskViewMode !== "matrix" ? 2.5 : 1.8} />
-              <span className="text-[10.5px] tracking-tight">Tasks</span>
+              <CheckSquare size={18} strokeWidth={activeSection === "tasks" && taskViewMode !== "matrix" ? 2.5 : 1.8} />
+              <span className="text-[10px] tracking-tight truncate">Tasks</span>
             </button>
 
-            {/* 3. Focus Cockpit */}
+            {/* 3. Integrated Center Quick Action (+) — zero overlap with list items */}
+            <button
+              type="button"
+              onClick={() => {
+                if (typeof navigator !== 'undefined' && navigator.vibrate) {
+                  navigator.vibrate([15]);
+                }
+                setShowMobileActionSheet(true);
+              }}
+              aria-label="Quick Actions"
+              title="Quick Capture & Real-Life Wins"
+              className="mx-0.5 w-11 h-11 shrink-0 rounded-2xl bg-[var(--accent-primary)] text-[var(--accent-text)] flex items-center justify-center shadow-md active:scale-92 transition-all cursor-pointer"
+            >
+              <Plus size={22} strokeWidth={2.6} />
+            </button>
+
+            {/* 4. Focus Cockpit */}
             <button
               type="button"
               onClick={() => setActiveSection("focus")}
-              className={`flex-1 flex flex-col items-center justify-center gap-1 bg-transparent border-0 cursor-pointer py-1 min-h-[48px] transition-all active:scale-95 ${
+              className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 bg-transparent border-0 cursor-pointer py-1 min-h-[48px] transition-all active:scale-95 ${
                 activeSection === "focus" 
                   ? "text-[var(--accent-primary)] font-bold" 
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-medium"
               }`}
             >
-              <Flame size={19} strokeWidth={activeSection === "focus" ? 2.5 : 1.8} />
-              <span className="text-[10.5px] tracking-tight">Focus</span>
+              <Flame size={18} strokeWidth={activeSection === "focus" ? 2.5 : 1.8} />
+              <span className="text-[10px] tracking-tight truncate">Focus</span>
             </button>
 
-            {/* 4. Second Brain / Notes */}
+            {/* 5. Second Brain / Notes */}
             <button
               type="button"
               onClick={() => setActiveSection("notes")}
-              className={`flex-1 flex flex-col items-center justify-center gap-1 bg-transparent border-0 cursor-pointer py-1 min-h-[48px] transition-all active:scale-95 ${
+              className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 bg-transparent border-0 cursor-pointer py-1 min-h-[48px] transition-all active:scale-95 ${
                 activeSection === "notes" 
                   ? "text-[var(--accent-primary)] font-bold" 
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-medium"
               }`}
             >
-              <BookOpen size={19} strokeWidth={activeSection === "notes" ? 2.5 : 1.8} />
-              <span className="text-[10.5px] tracking-tight">Brain</span>
+              <BookOpen size={18} strokeWidth={activeSection === "notes" ? 2.5 : 1.8} />
+              <span className="text-[10px] tracking-tight truncate">Brain</span>
             </button>
 
-            {/* 5. More Workspaces Drawer */}
+            {/* 6. More Workspaces Drawer */}
             <button
               type="button"
               onClick={() => setShowMobileMoreSheet(true)}
-              className={`flex-1 flex flex-col items-center justify-center gap-1 bg-transparent border-0 cursor-pointer py-1 min-h-[48px] transition-all active:scale-95 ${
+              className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 bg-transparent border-0 cursor-pointer py-1 min-h-[48px] transition-all active:scale-95 ${
                 showMobileMoreSheet || (activeSection !== "tasks" && activeSection !== "focus" && activeSection !== "notes")
                   ? "text-[var(--accent-primary)] font-bold" 
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-medium"
               }`}
             >
-              <Grid3X3 size={19} strokeWidth={showMobileMoreSheet || (activeSection !== "tasks" && activeSection !== "focus" && activeSection !== "notes") ? 2.5 : 1.8} />
-              <span className="text-[10.5px] tracking-tight">More</span>
+              <Grid3X3 size={18} strokeWidth={showMobileMoreSheet || (activeSection !== "tasks" && activeSection !== "focus" && activeSection !== "notes") ? 2.5 : 1.8} />
+              <span className="text-[10px] tracking-tight truncate">More</span>
             </button>
           </nav>
-        )}
-
-        {/* Mobile Contextual Quick Action Floating Action Button (FAB) */}
-        {isMobile && (
-          <motion.button
-            type="button"
-            whileTap={{ scale: 0.92 }}
-            onClick={() => {
-              if (typeof navigator !== 'undefined' && navigator.vibrate) {
-                navigator.vibrate([15]);
-              }
-              setShowMobileActionSheet(true);
-            }}
-            aria-label="Quick Actions"
-            className="md:hidden fixed bottom-[72px] right-3 sm:right-4 z-40 w-12 h-12 rounded-full bg-[var(--accent-primary)] text-[var(--accent-text)] flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all cursor-pointer border-2 border-[var(--bg-surface)] backdrop-blur-md"
-            title="Quick Capture & Real-Life Wins"
-          >
-            <Plus size={24} strokeWidth={2.8} />
-          </motion.button>
         )}
       </main>
 

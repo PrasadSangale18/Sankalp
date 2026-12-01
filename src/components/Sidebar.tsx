@@ -148,26 +148,26 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <aside
         onMouseEnter={onMouseEnter}
         onMouseLeave={onMouseLeave}
-        className={`fixed top-0 bottom-0 left-0 z-50 w-[214px] lg:w-[214px] ui-sidebar backdrop-blur-xl border-r flex flex-col justify-between transition-transform duration-250 ease-out ${
+        className={`fixed top-0 bottom-0 left-0 z-50 w-[228px] lg:w-[228px] ui-sidebar backdrop-blur-xl border-r flex flex-col justify-between transition-transform duration-250 ease-out ${
           isOpen ? 'translate-x-0 pointer-events-auto' : '-translate-x-full pointer-events-none'
         } ${isDesktopOpen ? 'lg:translate-x-0 shadow-2xl lg:pointer-events-auto' : 'lg:-translate-x-full lg:pointer-events-none'}`}
       >
         <div className="flex flex-col flex-1 overflow-y-auto custom-scrollbar">
           {/* Brand Header (h-16 matches TopBar height perfectly) */}
-          <div className="h-16 flex items-center justify-between px-3.5 border-b border-[var(--border-default)] bg-transparent shrink-0">
+          <div className="h-16 flex items-center justify-between gap-2 px-3 border-b border-[var(--border-default)] bg-transparent shrink-0">
             <button 
               type="button"
               onClick={() => {
                 onTabChange('tasks');
                 if (onClose) onClose();
               }}
-              className="flex items-center group text-left cursor-pointer transition-transform"
+              className="flex items-center min-w-0 flex-1 overflow-hidden group text-left cursor-pointer transition-transform"
               title="Sankalp — Return to Life Dashboard"
             >
               <SankalpLogo 
                 variant="full" 
-                showTagline={true}
-                size={32} 
+                showTagline={false}
+                size={30} 
                 className="group-hover:scale-105 transition-transform" 
               />
             </button>
