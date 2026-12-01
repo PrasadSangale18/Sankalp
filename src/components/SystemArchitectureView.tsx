@@ -112,7 +112,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
       case 'orange': return 'bg-orange-500/5 dark:bg-orange-500/10 border-orange-500/30 text-orange-500';
       case 'teal': return 'bg-teal-500/5 dark:bg-teal-500/10 border-teal-500/30 text-teal-500';
       case 'emerald': return 'bg-emerald-500/5 dark:bg-emerald-500/10 border-emerald-500/30 text-emerald-500';
-      default: return 'bg-slate-500/5 dark:bg-slate-500/10 border-slate-500/30 text-slate-500';
+      default: return 'bg-[var(--bg-surface-elevated)] border-[var(--border-default)] text-[var(--text-secondary)]';
     }
   };
 
@@ -123,7 +123,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
       case 'orange': return 'bg-orange-500/10 border-orange-500/30 text-orange-500';
       case 'teal': return 'bg-teal-500/10 border-teal-500/30 text-teal-500';
       case 'emerald': return 'bg-emerald-500/10 border-emerald-500/30 text-emerald-500';
-      default: return 'bg-slate-500/10 border-slate-500/30 text-slate-500';
+      default: return 'bg-[var(--bg-surface-elevated)] border-[var(--border-default)] text-[var(--text-secondary)]';
     }
   };
 
@@ -526,13 +526,13 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                     {/* Arrow connector */}
                     {index < pipeline.length - 1 && (
                       <div className="hidden lg:flex flex-col items-center justify-center shrink-0 w-8">
-                        <ArrowRight className="w-6 h-6 text-slate-400 dark:text-slate-600" />
+                        <ArrowRight className="w-6 h-6 text-[var(--text-tertiary)]" />
                       </div>
                     )}
                     {/* Vertical arrow for mobile */}
                     {index < pipeline.length - 1 && (
                       <div className="flex lg:hidden justify-center shrink-0 h-8">
-                        <ArrowRight className="w-6 h-6 text-slate-400 dark:text-slate-600 rotate-90" />
+                        <ArrowRight className="w-6 h-6 text-[var(--text-tertiary)] rotate-90" />
                       </div>
                     )}
                   </React.Fragment>

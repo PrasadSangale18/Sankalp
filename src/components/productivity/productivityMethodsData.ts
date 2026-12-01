@@ -5,26 +5,29 @@ export type UtilityCategory =
   | 'Notes & Journal' 
   | 'More Tools';
 
-export type UtilityId =
-  | 'daily-journal'
-  | 'daily-planner'
-  | 'deadline-buffer-planner'
-  | 'eisenhower-matrix'
-  | 'focus-timer'
-  | 'goal-tracker'
-  | 'habit-tracker'
-  | 'impact-effort'
-  | 'infinite-whiteboard'
-  | 'kanban-board'
-  | 'note-taking-template'
-  | 'pomodoro'
-  | 'rice-scorer'
-  | 'signature-pad'
-  | 'sticky-notes'
-  | 'time-tracker'
-  | 'todo-list'
-  | 'cogniguide-maker'
-  | 'procrastination-breaker';
+export const REGISTERED_UTILITY_IDS = [
+  'daily-journal',
+  'daily-planner',
+  'deadline-buffer-planner',
+  'eisenhower-matrix',
+  'focus-timer',
+  'goal-tracker',
+  'habit-tracker',
+  'impact-effort',
+  'infinite-whiteboard',
+  'kanban-board',
+  'note-taking-template',
+  'pomodoro',
+  'rice-scorer',
+  'signature-pad',
+  'sticky-notes',
+  'time-tracker',
+  'todo-list',
+  'cogniguide-maker',
+  'procrastination-breaker',
+] as const;
+
+export type UtilityId = (typeof REGISTERED_UTILITY_IDS)[number];
 
 export const CATEGORIES: (UtilityCategory | 'All')[] = [
   'All',
@@ -1541,4 +1544,4 @@ export const PRODUCTIVITY_METHODS: ProductivityMethod[] = [
   }
 ];
 
-export const HUB_TOOL_COUNT = 19;
+export const HUB_TOOL_COUNT = REGISTERED_UTILITY_IDS.length;

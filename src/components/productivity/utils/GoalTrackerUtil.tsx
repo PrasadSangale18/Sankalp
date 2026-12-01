@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
 import { 
   Plus, 
   Check, 
@@ -154,7 +154,7 @@ export const GoalTrackerUtil: React.FC = () => {
   // Status calculation logic according to specification:
   // "Not Started when no milestones are checked, In Progress when some are checked,
   // Completed when all milestones are done, and Overdue when target date has passed and goal isn't complete."
-  const getGoalStatus = (goal: GoalItem): 'Not Started' | 'In Progress' | 'Completed' | 'Overdue' => {
+  const getGoalStatus = useCallback((goal: GoalItem): 'Not Started' | 'In Progress' | 'Completed' | 'Overdue' => {
     const isDatePast = goal.targetDate ? goal.targetDate < todayStr : false;
     const total = goal.milestones.length;
     const done = goal.milestones.filter(m => m.isDone).length;
@@ -169,7 +169,7 @@ export const GoalTrackerUtil: React.FC = () => {
       return 'In Progress';
     }
     return 'Not Started';
-  };
+  }, [todayStr]);
 
   const filteredGoals = useMemo(() => {
     return goals.filter((g, idx) => {
@@ -185,7 +185,7 @@ export const GoalTrackerUtil: React.FC = () => {
       if (filter === 'Overdue') return status === 'Overdue';
       return true;
     });
-  }, [goals, filter]);
+  }, [goals, filter, getGoalStatus]);
 
 
   return (

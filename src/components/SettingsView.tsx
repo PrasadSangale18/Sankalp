@@ -10,6 +10,12 @@ import { SettingsPanel } from './SettingsPanel';
 import { THEME_MODES, type ThemeMode } from '../types/theme';
 import { getStoredTheme } from '../theme/themePersistence';
 import { useToast } from './common/toastContext';
+import {
+  downloadSankalpBackup,
+  parseSankalpBackup,
+  restoreSankalpBackup,
+  type SankalpLocalBackup,
+} from '../utils/backup';
 
 interface SettingsViewProps {
   themeMode?: ThemeMode;
@@ -25,14 +31,11 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
   const setUser = useStore(s => s.setUser);
   const { addToast } = useToast();
 
-  const [activeTheme, setActiveTheme] = useState<ThemeMode>(() => themeMode ?? getStoredTheme());
-
-  useEffect(() => {
-    if (themeMode) setActiveTheme(themeMode);
-  }, [themeMode]);
+  const [localTheme, setLocalTheme] = useState<ThemeMode>(() => getStoredTheme());
+  const activeTheme = themeMode ?? localTheme;
 
   const handleSelectTheme = (mode: ThemeMode) => {
-    setActiveTheme(mode);
+    setLocalTheme(mode);
     onSetThemeMode?.(mode);
   };
 
@@ -122,6 +125,44 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
   };
 
   const [pendingRestore, setPendingRestore] = useState<any>(null);
+  const localBackupFileRef = useRef<HTMLInputElement>(null);
+  const [pendingLocalBackup, setPendingLocalBackup] = useState<{
+    backup: SankalpLocalBackup;
+    keyCount: number;
+  } | null>(null);
+  const [localBackupError, setLocalBackupError] = useState<string | null>(null);
+
+  const handleLocalBackupFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setLocalBackupError(null);
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const content = typeof ev.target?.result === 'string' ? ev.target.result : '';
+      const result = parseSankalpBackup(content);
+      if (!result.ok) {
+        setPendingLocalBackup(null);
+        setLocalBackupError(result.error);
+        addToast('Invalid Backup', result.error, 'error');
+        return;
+      }
+      setPendingLocalBackup({ backup: result.backup, keyCount: result.keyCount });
+    };
+    reader.readAsText(file);
+  };
+
+  const confirmLocalBackupRestore = (mode: 'merge' | 'replace') => {
+    if (!pendingLocalBackup) return;
+    const { restoredCount } = restoreSankalpBackup(pendingLocalBackup.backup, mode);
+    setPendingLocalBackup(null);
+    setLocalBackupError(null);
+    addToast(
+      'Utilities & Settings Restored',
+      `Restored ${restoredCount} sankalp_* keys (${mode}). Reload if needed to refresh open utilities.`,
+      'success',
+    );
+  };
 
   const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -527,6 +568,79 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
                 Wipe and Restore
               </button>
               <button onClick={() => setPendingRestore(null)} className="btn-ghost">
+                Cancel
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Backup: LocalStorage Utilities & Preferences (sankalp_*) */}
+      <div className="glass-panel" style={{ padding: "20px 24px", display: "flex", flexDirection: "column", gap: 14 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <ShieldCheck size={16} color="var(--accent-ink)" />
+          <span className="card-title" style={{ fontSize: 15 }}>Backup: Preferences &amp; Utility Data (sankalp_*)</span>
+        </div>
+
+        <div className="text-secondary" style={{ fontSize: 13 }}>
+          Export or restore all local utility data and preferences (<code>sankalp_*</code> keys) as a portable JSON file.
+        </div>
+
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+          <button
+            type="button"
+            onClick={() => {
+              const exported = downloadSankalpBackup();
+              const count = Object.keys(exported.data).length;
+              addToast('Backup Exported', `Downloaded ${count} sankalp_* keys.`, 'success');
+            }}
+            className="btn-primary"
+            style={{ gap: 6 }}
+          >
+            <Download size={14} />
+            <span>Export Utility Backup</span>
+          </button>
+
+          <input
+            type="file"
+            accept=".json,application/json"
+            style={{ display: "none" }}
+            ref={localBackupFileRef}
+            onChange={handleLocalBackupFile}
+          />
+          <button
+            type="button"
+            onClick={() => localBackupFileRef.current?.click()}
+            className="btn-secondary"
+            style={{ gap: 6 }}
+          >
+            <Upload size={14} />
+            <span>Import Utility Backup</span>
+          </button>
+        </div>
+
+        {localBackupError && (
+          <div style={{ padding: 12, borderRadius: 8, background: "var(--status-danger-bg)", border: "1px solid var(--status-danger-border)", color: "var(--status-danger-ink)", fontSize: 13 }}>
+            {localBackupError}
+          </div>
+        )}
+
+        {pendingLocalBackup && (
+          <div style={{ marginTop: 4, padding: 16, background: "var(--bg-surface-elevated)", border: "1px solid var(--border-default)", borderRadius: 10, display: "flex", flexDirection: "column", gap: 10 }}>
+            <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text-primary)" }}>
+              Preview: {pendingLocalBackup.keyCount} sankalp_* keys ready to restore
+            </div>
+            <div style={{ fontSize: 12, color: "var(--text-secondary)" }}>
+              Exported at: {new Date(pendingLocalBackup.backup.exportedAt).toLocaleString()} (schema v{pendingLocalBackup.backup.version})
+            </div>
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              <button type="button" onClick={() => confirmLocalBackupRestore('merge')} className="btn-primary" style={{ padding: "8px 14px", fontSize: 13 }}>
+                Merge with Existing
+              </button>
+              <button type="button" onClick={() => confirmLocalBackupRestore('replace')} className="btn-danger" style={{ padding: "8px 14px", fontSize: 13 }}>
+                Replace Existing
+              </button>
+              <button type="button" onClick={() => setPendingLocalBackup(null)} className="btn-ghost" style={{ padding: "8px 14px", fontSize: 13 }}>
                 Cancel
               </button>
             </div>

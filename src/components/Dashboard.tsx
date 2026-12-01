@@ -55,7 +55,13 @@ import {
   Eye,
   EyeOff
 } from 'lucide-react';
-import { HUB_TOOL_COUNT, PRODUCTIVITY_METHODS, type UtilityId } from './productivity/productivityMethodsData';
+import { PRODUCTIVITY_METHODS, type UtilityId } from './productivity/productivityMethodsData';
+import {
+  DECISION_FRAMEWORKS_COUNT,
+  DECISION_FRAMEWORKS_LABEL,
+  REGISTERED_UTILITIES_COUNT,
+  REGISTERED_UTILITIES_LABEL,
+} from '../data/stats';
 import { Button } from './ui';
 import { DailyMomentumStories } from './dashboard/DailyMomentumStories';
 import { MobileExecutiveDashboard } from './dashboard/MobileExecutiveDashboard';
@@ -957,10 +963,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
               size="pill"
               onClick={() => setShowPlaybook(true)}
               className="text-xs font-bold flex items-center gap-1.5 shadow-2xs"
-              title={`${PRODUCTIVITY_METHODS.length} Science-Backed Prioritization Frameworks`}
+              title={DECISION_FRAMEWORKS_LABEL}
             >
               <BookOpen size={13} className="ui-icon-accent" />
-              <span>Methods ({PRODUCTIVITY_METHODS.length})</span>
+              <span>Methods ({DECISION_FRAMEWORKS_COUNT})</span>
             </Button>
 
             {onNavigateToUtils && (
@@ -970,10 +976,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 size="pill"
                 onClick={() => onNavigateToUtils()}
                 className="text-xs font-bold flex items-center gap-1.5 shadow-2xs"
-                title={`Open full ${HUB_TOOL_COUNT}-tool offline Productivity Hub`}
+                title={`Open ${REGISTERED_UTILITIES_LABEL}`}
               >
                 <Sparkles size={13} className="ui-icon-accent" />
-                <span>Hub ({HUB_TOOL_COUNT} tools)</span>
+                <span>Hub ({REGISTERED_UTILITIES_COUNT} tools)</span>
               </Button>
             )}
           </div>
@@ -1244,7 +1250,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                     <div 
                       key={p.name}
                       onClick={() => onSelectPillar?.(p.id)}
-                      className="p-3.5 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/60 dark:border-white/[0.05] hover:border-[var(--accent-primary)]/50 transition-all cursor-pointer group space-y-2"
+                      className="p-3.5 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] hover:border-[var(--accent-primary)]/50 transition-all cursor-pointer group space-y-2"
                     >
                       <div className="flex items-center justify-between">
                         <span className="flex items-center gap-1.5 text-[13px] font-semibold text-[var(--text-primary)]">
@@ -1504,7 +1510,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             {/* Footer */}
             <div className="p-4 border-t border-[var(--border-default)] bg-[var(--bg-surface-elevated)]/60 flex items-center justify-between text-xs text-[var(--text-tertiary)]">
               <span className="font-mono">
-                {playbookCategory === "all" ? `${PRODUCTIVITY_METHODS.length} Science-Backed Frameworks` : playbookCategory === "15-mastery" ? "15 Time Mastery Methods" : `${playbookCategory} Frameworks`} • Integrated with {HUB_TOOL_COUNT} Offline Utilities
+                {playbookCategory === "all" ? DECISION_FRAMEWORKS_LABEL : playbookCategory === "15-mastery" ? "15 Time Mastery Methods" : `${playbookCategory} Frameworks`} • {REGISTERED_UTILITIES_LABEL}
               </span>
               <button
                 type="button"

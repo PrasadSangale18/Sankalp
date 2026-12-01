@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { 
   X, 
   Copy, 
@@ -41,13 +41,14 @@ export const NotionSidePeekPanel: React.FC<NotionSidePeekPanelProps> = ({
   const [savedToDb, setSavedToDb] = useState(false);
 
   // Sync internal state when active node changes
-  useEffect(() => {
-    if (node) {
-      setTitle(node.text);
-      setNotes(node.notes || '');
-      setSavedToDb(false);
-    }
-  }, [node?.id, node?.text, node?.notes]);
+  const [prevNodeKey, setPrevNodeKey] = useState<string | undefined>(undefined);
+  const currentNodeKey = node ? `${node.id}:${node.text}:${node.notes || ''}` : undefined;
+  if (node && currentNodeKey !== prevNodeKey) {
+    setPrevNodeKey(currentNodeKey);
+    setTitle(node.text);
+    setNotes(node.notes || '');
+    setSavedToDb(false);
+  }
 
   if (!node) return null;
 

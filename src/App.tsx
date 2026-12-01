@@ -45,6 +45,7 @@ const SystemArchitectureView = safeLazy(() => import('./components/SystemArchite
 const AffordanceButtonShowcase = safeLazy(() => import('./components/ui/AffordanceButtonShowcase').then(m => ({ default: m.AffordanceButtonShowcase })));
 const ProductivityAnalyticsView = safeLazy(() => import('./components/ProductivityAnalyticsView').then(m => ({ default: m.ProductivityAnalyticsView })));
 const DataSheetView = safeLazy(() => import('./components/views/DataSheetView').then(m => ({ default: m.DataSheetView })));
+const HomeView = safeLazy(() => import('./components/HomeView').then(m => ({ default: m.HomeView })));
 
 // On-demand Modals & Slide-out Panels (deferred until invoked)
 const CommandPalette = safeLazy(() => import('./components/CommandPalette').then(m => ({ default: m.CommandPalette })));
@@ -114,9 +115,11 @@ const PATH_TO_SECTION: Record<string, string> = {
   '/system-architecture': 'architecture',
   '/design-system': 'design-system',
   '/affordances': 'design-system',
+  '/home': 'home',
 };
 
 const SECTION_TO_PATH: Record<string, string> = {
+  home: '/home',
   tasks: '/',
   dashboard: '/',
   today: '/',
@@ -140,6 +143,7 @@ const SECTION_TO_PATH: Record<string, string> = {
 };
 
 const SECTION_TITLES: Record<string, string> = {
+  home: 'Home',
   tasks: 'Dashboard',
   dashboard: 'Dashboard',
   today: 'Dashboard',
@@ -453,7 +457,7 @@ export default function App() {
     return () => { 
       window.removeEventListener('keydown', handleGlobalKey);
     };
-  }, []);
+  }, [togglePin]);
 
   const items = useStore(s => s.items);
 
@@ -609,6 +613,8 @@ export default function App() {
             }}
             pageTitle={
               activeSection === "tasks" ? "Dashboard" :
+              activeSection === "projects" ? "Projects & Goals" :
+              activeSection === "goals" ? "Goals" :
               activeSection === "calendar" ? "Calendar & Schedule" :
               activeSection === "focus" ? "Flow Cockpit" :
               activeSection === "habits" ? "Habits & Routines" :
@@ -619,6 +625,7 @@ export default function App() {
               activeSection === "import" ? "CSV Bulk Import" :
               activeSection === "review" ? "Weekly Review" :
               activeSection === "settings" ? "Settings" :
+              activeSection === "trash" ? "Trash & Archive" :
               activeSection === "utils" ? "Productivity Hub" :
               activeSection === "architecture" ? "System Architecture" :
               activeSection === "analytics" ? "Life Scoreboard" :
@@ -1050,6 +1057,11 @@ export default function App() {
           {activeSection === "analytics" && (
             <Suspense fallback={<SankalpLoadingFallback message="Loading Life Scoreboard & Momentum HUD..." />}>
               <ProductivityAnalyticsView onNavigate={(sec) => setActiveSection(sec)} />
+            </Suspense>
+          )}
+          {activeSection === "home" && (
+            <Suspense fallback={<SankalpLoadingFallback message="Loading Home Capture & Top 3..." />}>
+              <HomeView onNavigate={(sec) => setActiveSection(sec)} />
             </Suspense>
           )}
             </div>
