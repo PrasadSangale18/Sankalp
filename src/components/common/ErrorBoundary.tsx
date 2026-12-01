@@ -27,14 +27,20 @@ export class ErrorBoundary extends Component<Props, State> {
     };
   }
 
-  static getDerivedStateFromError(error: Error): Partial<State> {
-    // If the error is a dynamic import failure caused by a deployment chunk update, auto-reload once
+  static isChunkError(error: Error | null): boolean {
     const msg = error?.message || '';
-    if (
+    return (
       msg.includes('Failed to fetch dynamically imported module') ||
       msg.includes('error loading dynamically imported module') ||
+      msg.includes('Importing a module script failed') ||
+      msg.includes('Unable to preload CSS') ||
       msg.includes('Loading chunk')
-    ) {
+    );
+  }
+
+  static getDerivedStateFromError(error: Error): Partial<State> {
+    // If the error is a dynamic import failure caused by a deployment chunk update, auto-reload once
+    if (ErrorBoundary.isChunkError(error)) {
       const reloadKey = 'sankalp_chunk_autoreload';
       if (typeof window !== 'undefined' && !sessionStorage.getItem(reloadKey)) {
         sessionStorage.setItem(reloadKey, 'true');
@@ -49,12 +55,7 @@ export class ErrorBoundary extends Component<Props, State> {
     console.error('Sankalp Uncaught Application Error:', error, errorInfo);
     this.setState({ errorInfo });
 
-    const msg = error?.message || '';
-    if (
-      msg.includes('Failed to fetch dynamically imported module') ||
-      msg.includes('error loading dynamically imported module') ||
-      msg.includes('Loading chunk')
-    ) {
+    if (ErrorBoundary.isChunkError(error)) {
       const reloadKey = 'sankalp_chunk_autoreload';
       if (typeof window !== 'undefined' && !sessionStorage.getItem(reloadKey)) {
         sessionStorage.setItem(reloadKey, 'true');
@@ -64,13 +65,26 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   handleReload = () => {
+    try {
+      sessionStorage.removeItem('sankalp_chunk_autoreload');
+    } catch {
+      // ignore storage errors
+    }
     window.location.reload();
   };
 
-  handleHardReset = () => {
+  handleHardReset = async () => {
     try {
       sessionStorage.clear();
-      window.location.href = window.location.origin;
+      if ('serviceWorker' in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map((r) => r.unregister()));
+      }
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((k) => caches.delete(k)));
+      }
+      window.location.href = `${window.location.origin}${window.location.pathname}`;
     } catch {
       window.location.reload();
     }
