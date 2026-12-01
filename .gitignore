@@ -35,3 +35,7 @@ scripts/test-*.cjs
 scripts/take-screenshot.cjs
 scripts/inspect-dom.cjs
 scripts/debug-*.cjs
+/*.png
+scripts/*.cjs
+!scripts/check-safe.cjs
+!scripts/capture-cockpit.cjs
