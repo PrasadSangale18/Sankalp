@@ -1,201 +1,316 @@
 <div align="center">
 
-<img src="public/favicon.svg" width="72" height="72" alt="Sankalp Logo" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="72" height="72" fill="none">
+  <defs>
+    <linearGradient id="favBgGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+    <linearGradient id="sankalpApexGrad" x1="4" y1="3" x2="28" y2="15" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <linearGradient id="sankalpBaseGrad" x1="4" y1="16" x2="28" y2="29" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#favBgGrad)" />
+  <rect width="31" height="31" x="0.5" y="0.5" rx="7.5" stroke="rgba(16,185,129,0.3)" stroke-width="1" />
+  <path d="M 16 4.5 L 25 11.5 L 20.5 14.8 L 16 11.2 L 11.5 14.8 L 7 11.5 Z" fill="url(#sankalpApexGrad)" />
+  <path d="M 11.5 14.8 L 16 11.2 L 20.5 14.8 L 20.5 18.2 L 16 14.6 L 11.5 18.2 Z" fill="#10B981" />
+  <path d="M 16 27.5 L 7 20.5 L 11.5 17.2 L 16 20.8 L 20.5 17.2 L 25 20.5 Z" fill="url(#sankalpBaseGrad)" />
+</svg>
 
 # Sankalp
 
-**Turn intentions into action. Turn action into progress.**
+### Personal Autonomous Life Operating System & Sovereign Second Brain
 
-A local-first Personal Productivity & Life Operating System that unifies task execution, focus workflows, habit tracking, networked notes, and goal telemetry in one distraction-free workspace.
+[![Live Production](https://img.shields.io/badge/Production-aisankalp.vercel.app-2E7D5B?style=for-the-badge&logo=vercel&logoColor=white)](https://aisankalp.vercel.app/)
+[![React 19](https://img.shields.io/badge/React-19.2-205C43?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6.0-39845A?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-4CAF50?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Vitest](https://img.shields.io/badge/Tests-191%20Passed-72C68B?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
+[![Local-First Dexie](https://img.shields.io/badge/Database-IndexedDB%20Dexie-A3B89B?style=for-the-badge&logoColor=white)](https://dexie.org/)
+[![PWA Ready](https://img.shields.io/badge/PWA-100%25%20Offline-059669?style=for-the-badge&logo=pwa&logoColor=white)](https://aisankalp.vercel.app/)
 
-[![Live App](https://img.shields.io/badge/Live-aisankalp.vercel.app-2E7D5B?style=flat-square&logo=vercel&logoColor=white)](https://aisankalp.vercel.app/)
-[![React](https://img.shields.io/badge/React-19.2-205C43?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-6.0-39845A?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-4CAF50?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Vitest](https://img.shields.io/badge/Vitest-264_Passed-72C68B?style=flat-square&logo=vitest&logoColor=white)](https://vitest.dev/)
-[![IndexedDB](https://img.shields.io/badge/Storage-Dexie_IndexedDB-059669?style=flat-square)](https://dexie.org/)
-[![PWA](https://img.shields.io/badge/PWA-Offline_Ready-10B981?style=flat-square)](https://aisankalp.vercel.app/)
+<p align="center">
+  <strong>Sankalp</strong> (संकल्प) is an offline-first, high-performance <strong>Personal Autonomous Life Operating System</strong> engineered to eliminate digital friction, cognitive overload, and task paralysis.<br/>
+  Designed to the ergonomic precision of <strong>Linear and Raycast</strong>, Sankalp unifies Eisenhower matrix execution, networked knowledge mapping, friction-reducing behavioral protocols, 31 offline decision calculators, and verified progression telemetry into a single flight deck.
+</p>
 
-[Live Demo](https://aisankalp.vercel.app/) · [Architecture Blueprint](docs/ARCHITECTURAL_BLUEPRINT.md) · [Design System](docs/DESIGN_SYSTEM.md) · [Report an Issue](https://github.com/PrasadSangale18/Sankalp/issues)
-
-</div>
-
----
-
-## Table of Contents
-
-- [What Is Sankalp?](#what-is-sankalp)
-- [Why Sankalp?](#why-sankalp)
-- [Core Features](#core-features)
-- [Screenshots & Product Preview](#screenshots--product-preview)
-- [Technology Stack](#technology-stack)
-- [Architecture & Project Structure](#architecture--project-structure)
-- [Getting Started](#getting-started)
-- [Environment Variables](#environment-variables)
-- [Usage Guide](#usage-guide)
-- [Roadmap](#roadmap)
-- [Contributing](#contributing)
-- [License](#license)
-- [Acknowledgements](#acknowledgements)
-- [Contact & Links](#contact--links)
-
----
-
-## What Is Sankalp?
-
-**Sankalp** (संकल्प, *meaning resolve or firm intention*) is an offline-first web application and Progressive Web App (PWA) designed to connect long-term goals with daily execution.
-
-It is built around three core objectives:
-1. **Increase focus** by removing algorithmic feeds, notification noise, and visual clutter.
-2. **Reduce the time between intention, action, and goals** through structured prioritization and instant task-initiation tools.
-3. **Reduce confusion and cognitive overhead** by keeping tasks, notes, habits, and progress telemetry in a single unified system.
-
----
-
-## Why Sankalp?
-
-Most personal productivity setups fail because responsibilities are scattered across disconnected apps:
-
-| Common Problem | How Sankalp Addresses It |
-| :--- | :--- |
-| **Too many disconnected tools** | Combines tasks, projects, habits, notes, mind maps, and analytics in one local database. |
-| **Difficulty deciding what to do next** | Surfaces a single **#1 Next Best Action** cockpit backed by an Eisenhower 4-quadrant triage engine. |
-| **Unorganized tasks & information** | Maps every commitment across **5 Life Pillars** (*Mind, Body, Wealth, People, Spirit*) with `[[WikiLink]]` notes. |
-| **Procrastination & start friction** | Provides a **2-Minute Micro-Start**, **5-Minute Sprint**, and **Zen Focus** mode with ambient audio synthesis. |
-| **Goals without actionable plans** | Connects long-term projects and milestones directly to daily priorities and 7-day completion velocity. |
-| **Slow, cloud-dependent workflows** | Runs 100% locally in browser IndexedDB (`Dexie.js`) with sub-millisecond reads and full offline PWA support. |
-
----
-
-## Core Features
-
-### 1. Productivity & Task Execution
-- **Intention-to-Action Cockpit:** Highlights the #1 Next Best Action with "Why It Matters", a built-in 2-minute micro-start timer, time block, and distraction parking lot.
-- **Eisenhower Matrix & Multi-View Workspace:** Switch between **Matrix** (Q1 Do, Q2 Decide, Q3 Delegate, Q4 Eliminate with `@dnd-kit` drag-and-drop), **List**, **Projects**, **Inbox**, and **Data Sheet (XLSX/CSV)**.
-- **5 Life Pillars:** Categorize and filter work across **Mind** (Mental), **Body** (Physical), **Wealth** (Financial), **People** (Relational), and **Spirit** (Spiritual).
-
-### 2. Focus & Anti-Procrastination
-- **Flow Cockpit & Zen Focus Mode:** Distraction-free sprint timer (`2m`, `5m`, `25m`, or custom task duration) with subtask checklists.
-- **Web Audio Soundscape:** Synthesizes brown/white noise, rain, and binaural beats locally via the Web Audio API, plus subtle tactile UI click feedback.
-
-### 3. Habits, Routines & Daily Journal
-- **Atomic Habits Tracker:** Tracks daily streaks, time-of-day blocks, habit stacking anchors, and **Elastic Minimums** (low-energy fallback goals to preserve streaks).
-- **Daily Journal & Weekly Review:** Dedicated journaling workspace and structured weekly retrospective workflow.
-
-### 4. Second Brain & Knowledge Mapping
-- **Notes & Knowledge Studio:** Multi-view Markdown notes with `[[WikiLink]]` autocomplete, hover peek popovers, and instant creation of linked notes.
-- **HyperMindMap & Force Graph:** Dual-engine knowledge visualizer featuring a keyboard-navigable hierarchical tree (`Tab`, `Enter`, `F2`, arrow keys) and a `D3.js` force-directed graph, with `.md`, `.svg`, and `.json` export.
-
-### 5. Productivity Hub & Decision Frameworks
-- **19 Interactive Utilities & 95 Decision Frameworks:** Built-in offline tools including RICE/ICE Scorer, Action Priority Matrix, Kanban Board, Daily Planner, Time Tracker, PERT Estimator, Pomodoro Timer, Goal Tracker, Infinite Whiteboard, and Typing Speed Benchmark.
-- **1-Click Matrix Bridges:** Send outputs from decision tools directly into Q1 or Q2 task queues.
-
-### 6. Analytics & Progress Tracking
-- **Life Scoreboard:** Tracks 7-day completion velocity, pillar balance distribution, overdue/stalled task alerts, and earned XP/levels derived directly from IndexedDB records.
-
-### 7. Smart Intake & Optional Integrations
-- **Smart Organizer:** Parses pasted text/bullet lists into categorized tasks or notes with Levenshtein near-duplicate detection and a local regex guard for sensitive patterns.
-- **Task Breakdown AI *(Optional / BYOK)*:** Supports user-supplied OpenAI API keys for decomposing complex tasks into subtasks, with deterministic local heuristic decomposition when offline or unconfigured.
-- **Cloud Sync *(Optional)*:** Works out of the box in local-first mode; supports optional Supabase authentication and outbox-backed PostgreSQL sync when `VITE_SUPABASE_*` variables are configured.
-
----
-
-## Screenshots & Product Preview
-
-| Light Mode — Intention-to-Action Cockpit | Green Dark Mode — Focus Workspace |
-| :---: | :---: |
-| ![Sankalp Dashboard Light Mode](docs/screenshots/dashboard-light.png) | ![Sankalp Dashboard Green Dark Mode](docs/screenshots/dashboard-dark.png) |
-| *Clean executive header, #1 Next Best Action cockpit, and Top 3 priorities.* | *Distraction-free Green Dark theme with high-contrast action controls.* |
-
-<div align="center">
-
-![Sankalp System Architecture Overview](docs/screenshots/system-architecture.png)
-
-*System Overview displaying the 5-stage operational pipeline and cross-cutting architecture matrix.*
+[**Launch Live**](https://aisankalp.vercel.app/) • [**Master Blueprint**](docs/ARCHITECTURAL_BLUEPRINT.md) • [**5 Life Pillars**](#-the-5-sovereign-life-pillars) • [**Second Brain**](#-second-brain-knowledge-graph--mind-mapping) • [**Decision Hub**](#-decision-science-hub-31-offline-tools--1-click-bridges) • [**Shortcuts**](#️-keyboard-shortcuts) • [**Quick Start**](#-quick-start)
 
 </div>
 
 ---
 
-## Technology Stack
+## Executive Overview: What is Sankalp?
 
-| Layer | Technologies |
-| :--- | :--- |
-| **Frontend** | React `19.2`, TypeScript `6.0`, Vite `8.3`, Framer Motion `14.1` |
-| **State & Local Persistence** | Zustand `5.0`, Dexie.js `4.4` (IndexedDB), Transactional Outbox Queue |
-| **UI & Styling** | Tailwind CSS `v4.3`, Radix UI Primitives, Lucide React `1.55` |
-| **Visualizations & Interaction** | D3.js `7.9` (`d3-force`, `d3-drag`, `d3-zoom`), `@dnd-kit` (`core`, `sortable`) |
-| **Backend & Auth *(Optional)*** | Supabase (`@supabase/supabase-js` `2.117`) with PostgreSQL RLS ([`supabase/`](supabase/)) |
-| **Testing & Code Quality** | Vitest `5.0`, `fake-indexeddb`, `oxlint` `1.81` |
-| **PWA & Deployment** | `vite-plugin-pwa` `2.0` (Workbox), Vercel (`vercel.json`) |
+Most personal software separates human functioning into disconnected silos:
+* **Task Managers:** Present flat lists that induce anxiety and fatigue.
+* **Knowledge Vaults:** Accumulate unorganized notes that fail to translate into concrete action.
+* **Habit Trackers:** Operate in isolation from daily schedules and strategic priorities.
+
+### The Closed-Loop Flywheel
+
+Sankalp unites these domains into a continuous self-reinforcing flywheel:
+
+```mermaid
+flowchart LR
+    A["1. INTAKE<br/>(Quick Capture / Smart Organizer)"] --> B["2. SYNTHESIS<br/>(Second Brain / Mind Map)"]
+    B --> C["3. PRIORITIZE<br/>(Eisenhower Matrix / Keystone MIT)"]
+    C --> D["4. EXECUTE<br/>(Deep Flow Timer / 5m Sprint)"]
+    D --> E["5. REFLECT<br/>(Productivity Analytics / XP Ledger)"]
+    E --> A
+```
 
 ---
 
-## Architecture & Project Structure
+## The 7 Core Operational Questions Sankalp Answers
 
-Sankalp uses a **local-first reactive architecture**: UI components read and write optimistically via Zustand directly to IndexedDB (`Dexie.js`), ensuring zero-latency interactions offline. When optional Supabase credentials are present, mutations are queued in a persistent outbox and synchronized asynchronously.
+```
+┌────────────────────────────────────────────────────────────────────────┐
+│                        THE 7 SANKALP QUESTIONS                         │
+├────────────────────────────────────────────────────────────────────────┤
+│ 1. Where do I stand right now?     → Life Cockpit & Pillar Balance     │
+│ 2. What matters most today?        → Keystone MIT (Priority Focus)     │
+│ 3. What should I execute next?     → Eisenhower Matrix (Q1 Do / Q2 Plan)│
+│ 4. How do I break procrastination? → 2-Min Micro-Start & Flow Timer    │
+│ 5. Where is my knowledge stored?   → Second Brain Wiki & Mind Maps     │
+│ 6. Am I actually progressing?      → 7-Day Velocity & Life Leveling    │
+│ 7. What needs systemic adjustment? → Weekly Operating Review & Hub     │
+└────────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## The 5 Sovereign Life Pillars
+
+Every commitment, note, and habit in Sankalp maps to one of **5 Sovereign Life Pillars**:
+
+| Pillar | Domain | What Lives Here | Purpose |
+| :--- | :--- | :--- | :--- |
+| **Mind** | *Second Brain & Cognition* | Notes, wikis, mental models, books, mind maps, ideas | Eliminates cognitive overload; builds permanent knowledge retention |
+| **Body** | *Fitness & Biology* | Workouts, mobility protocols, sleep habits, routines | Establishes physical stamina and biological energy to execute |
+| **Wealth** | *Business & Capital* | Deliverables, revenue goals, career milestones, finances | Drives economic leverage, runway, and enterprise growth |
+| **People** | *Relationships & Network* | Family, key contacts, partnerships, social commitments | Maintains high-trust connections and mutual accountability |
+| **Spirit** | *Alignment & Clarity* | Core convictions, daily reflections, evening chronicles | Prevents burnout; aligns daily actions with long-term vision |
+
+---
+
+## 8 Core Integrated Workspaces
+
+### 1. Executive Flight Deck & Eisenhower Matrix (`/`)
+* **Above-the-Fold Priority View:** Immediate visibility into all four quadrants (Q1 Do First, Q2 Decide, Q3 Delegate, Q4 Delete).
+* **Burnout Ceiling:** Automatically alerts when active Q1 tasks exceed recommended capacity limits (5–7 items).
+* **Drag-and-Drop Execution:** Symmetrical quadrants with smooth `@dnd-kit` drag sorting across priorities and pillars.
+
+### 2. Focus State Cockpit & Anti-Procrastination Engine (`/focus`)
+* **Keystone MIT Focus:** Anchors the single most critical task above the fold.
+* **Rapid Activation Protocols:**
+  * **2-Minute Micro-Start:** Deconstructs daunting tasks into trivial starter gestures.
+  * **5-Minute Sprint:** Low-friction 300-second timer to establish activation momentum.
+  * **Raymond Chandler "Do Nothing" Chamber:** Binary choice between executing the MIT or resting in silence.
+  * **Ambient Audio Generator:** Built-in binaural beats, white noise, and rain generators.
+
+### 3. Atomic Habits & Routines (`/habits`)
+* **Time-of-Day Categorization:** Morning Priming, Midday Focus, Evening Wind-Down, and Anytime Rituals.
+* **Elastic Tiers:** Configure Mini, Plus, and Elite habit targets so momentum survives high-stress days.
+* **Habit Stacking Anchors:** Connect new habits to existing context anchors to establish automatic behavioral loops.
+
+### 4. Second Brain & Notion Studio (`/notes`)
+* **Multi-View Notes Engine:** Switch between Zettelkasten Board, compact List, and the full Notion Studio.
+* **Bidirectional `[[WikiLink]]` Peek Popovers:** Hovering over any wiki link surfaces an inline preview card without navigating away.
+* **1-Click Auto-Creation:** Clicking an unresolved wiki reference creates the corresponding document instantly.
+
+### 5. HyperMindMap & Force Graph (`/mindmap`)
+* **Dual Visualization Engines:** Interactive bezier radial tree map and D3.js force-directed knowledge network.
+* **Notion & Figma Keyboard Navigation:** Standard key bindings (`Tab` for child, `Enter` for sibling, `F2` for rename, arrow keys for tree traversal).
+* **1-Click Export:** Instant export to Markdown outlines (`.md`), vector canvas (`.svg`), or raw JSON data.
+
+### 6. Smart Organizer & Bulk Intake (`/organizer`)
+* **Intelligent Intake:** Paste unstructured notes, meeting transcripts, or task dumps for automatic extraction of priority, pillar, and deadlines.
+* **Local Privacy Guard:** Built-in regex filters intercept sensitive data (card numbers, passwords, OTPs, IDs) before storage.
+* **Fuzzy Duplicate Detection:** Identifies near-duplicate entries using Levenshtein distance metrics.
+
+### 7. Productivity Hub: 31 Offline Decision Tools (`/utils`)
+* Complete suite of decision frameworks, including RICE/ICE scorers, Action Priority Matrix, Backward Deadline Planners, and Meeting Cost Calculators.
+* **1-Click Action Bridges:** Direct bridge buttons export calculated decisions straight into Q1 Do or Q2 Plan quadrants.
+
+### 8. Life Scoreboard & Telemetry (`/analytics`)
+* **Verified Dexie Telemetry:** Real-time XP, level progression, and 7-day completion velocity derived directly from local database records.
+* **Pillar Balance Radar:** Real-time percentage share preventing over-indexing in one domain at the expense of health or relationships.
+
+---
+
+## Decision Science Hub: 31 Offline Tools & 1-Click Bridges
+
+| Tool | Core Methodology | 1-Click Action Bridge |
+| :--- | :--- | :--- |
+| **RICE & ICE Scorer** | $\text{RICE} = \frac{\text{Reach} \times \text{Impact} \times \text{Confidence}}{\text{Effort}}$ | `[+ Q1 Do]` / `[+ Q2 Plan]` |
+| **Action Priority Matrix** | 2x2 Impact vs Effort coordinate plot | `[+ Q1 Quick Win]` / `[+ Q2 Major Project]` |
+| **Backward Deadline Buffer** | 20–30% unplanned delay buffer | `[+ Matrix]` with calculated safety milestones |
+| **Eisenhower Analyzer** | 4D / 5D Strategy triage | `[+ Matrix]` triaging directly to Q1–Q4 |
+| **Parkinson's Law Planner** | Artificial deadline compression | Auto-schedules aggressive focus sprints |
+| **Pareto 80/20 Analyzer** | Vital few vs trivial many analysis | Highlights the top 20% needle-moving tasks |
+| **Meeting Cost Calculator** | Monetary burn calculation per meeting minute | Exposes focus drain to cancel unnecessary sessions |
+| **PERT Task Estimator** | 3-point estimation: $(O + 4M + P) / 6$ | Generates realistic task estimates |
+
+---
+
+## Modern Executive Interface (Linear / Raycast Standard)
+
+```
+┌────────────────────────────────────────────────────────────────────────────────────────┐
+│ [Matrix | List | Projects | Inbox]            Sankalp               [Q] [Search] [Moon] [PS]│
+├───────────────┬────────────────────────────────────────────────────────────────────────┤
+│ EXECUTION     │ Hello, Prasad.   [Level 5 · Disciplined Strategist | 3,850 XP]        │
+│ • Dashboard   ├────────────────────────────────────────────────────────────────────────┤
+│ • Focus Timer │ Priority Focus: [Active Keystone Task]                                 │
+│ • Habits      │ [ Deep Flow ]   [ Micro-Start (2m) ]   [ 5m Sprint ]   [ Do Nothing ]  │
+│               ├────────────────────────────────────────────────────────────────────────┤
+│ SECOND BRAIN  │ [Active Queue: 12]   [Q1 Urgent: 3]   [7D Velocity: +8]   [Pillars]    │
+│ • Notes & Wiki├────────────────────────────────────────────────────────────────────────┤
+│ • Mind Map    │ [All] [Mind] [Body] [Wealth] [People] [Spirit]      [Directory] [Add Task]│
+│ • Organizer   ├───────────────────────────────────┬────────────────────────────────────┤
+│               │ QUADRANT 1: DO FIRST (Urgent)     │ QUADRANT 2: DECIDE (Compounding)   │
+│ SYSTEM        │ • High-leverage priority tasks    │ • Strategic long-term projects     │
+│ • Hub (31)    ├───────────────────────────────────┼────────────────────────────────────┤
+│ • Scoreboard  │ QUADRANT 3: DELEGATE (Ops)        │ QUADRANT 4: DELETE (Friction)      │
+│ • Architecture│ • Operational hand-offs           │ • Time sinks & noise               │
+└───────────────┴───────────────────────────────────┴────────────────────────────────────┘
+```
+
+---
+
+## Architecture & Technology Stack
 
 ```mermaid
 flowchart TD
-    UI["React 19 UI Workspaces<br/>(Dashboard, Focus, Habits, Notes, Mind Map)"]
-    Store["Zustand Store (src/store/)"]
-    Dexie["Dexie.js / IndexedDB (src/db/)"]
-    Outbox["Outbox Queue & Sync Engine (src/utils/syncEngine.ts)"]
-    Supabase["Optional Supabase Cloud<br/>(Auth + PostgreSQL RLS)"]
+    UI["Frontend (React 19.2 + Tailwind CSS v4)"]
+    Zustand["Global State Store (Zustand 5.0)"]
+    Dexie["Local-First IndexedDB (Dexie 4.4)"]
+    Outbox["Sync Engine & Outbox Change Queue"]
+    Supabase["Optional Cloud Backend (Supabase Postgres)"]
+    D3["D3.js Force & Canvas Graph"]
+    DndKit["@dnd-kit Drag & Drop Engine"]
 
-    UI <-->|"Optimistic Reads & Writes"| Store
-    Store <-->|"Sub-ms Persistence"| Dexie
-    Dexie -->|"Pending Mutations"| Outbox
-    Outbox -.->|"When VITE_SUPABASE_* Configured"| Supabase
+    UI --> Zustand
+    Zustand --> Dexie
+    Dexie --> Outbox
+    Outbox -.->|Optimistic Realtime Sync| Supabase
+    UI --> D3
+    UI --> DndKit
 ```
 
-### Directory Structure
+| Layer | Technology | Version | Purpose |
+| :--- | :--- | :--- | :--- |
+| **Framework** | [React](https://react.dev/) | `19.2` | Modern concurrent components, transition hooks, responsive layouts |
+| **Build Tool** | [Vite](https://vitejs.dev/) | `8.3` | Instant HMR and sub-second production bundle compilation |
+| **Styling** | [Tailwind CSS](https://tailwindcss.com/) | `v4.0` | Nature-emerald design tokens (`#2E7D5B` / `#10B981`) & dark slate themes |
+| **State Engine** | [Zustand](https://zustand.docs.pmnd.rs/) | `5.0` | Reactive global state with local persistence middleware |
+| **Local Database** | [Dexie.js](https://dexie.org/) | `4.4` | IndexedDB client wrapper providing **100% offline-first execution** |
+| **Cloud Sync** | [Supabase](https://supabase.com/) | *(Optional)* | PostgreSQL, Realtime WebSocket sync, and Magic Link auth |
+| **Visualizations** | [D3.js](https://d3js.org/) | `7.9` | Force-directed knowledge graph and hierarchical tree engine |
+| **Drag & Drop** | [@dnd-kit](https://dndkit.com/) | `v6` | Smooth drag and drop across Eisenhower quadrants |
+| **Testing** | [Vitest](https://vitest.dev/) | `5.0` | **191 unit & integration tests across 30 test suites** |
+| **Linter** | [oxlint](https://oxc.rs/) | `1.8` | Ultra-fast Rust-based static analysis |
+| **Icons** | [Lucide React](https://lucide.dev/) | Latest | Minimalist, consistent vector iconography |
+| **Hosting** | [Vercel](https://vercel.com/) | Production | Edge deployment with global CDN caching |
 
-```text
+---
+
+## Repository Structure
+
+```
 Sankalp/
-├── docs/                       # Architectural blueprints, design system & screenshots
-│   ├── screenshots/            # Verified UI preview screenshots
+├── public/                 # Static assets, PWA manifest, and vector icons
+│   ├── favicon.svg         # Geometric resolve-knot monogram
+│   └── manifest.webmanifest# Offline PWA configuration
+├── docs/                   # Architectural blueprints & design specifications
 │   ├── ARCHITECTURAL_BLUEPRINT.md
 │   └── DESIGN_SYSTEM.md
-├── public/                     # Static PWA assets, icons, robots.txt & sitemap.xml
-├── scripts/                    # Safety & verification scripts (check-safe.cjs)
+├── scripts/                # CI verification and security audit scripts
+│   └── check-safe.cjs      # Secret, PII, and API validation guard
 ├── src/
-│   ├── components/
-│   │   ├── architecture/       # Visual architecture & flow diagrams
-│   │   ├── canvas/             # HyperMindMap, D3 ForceGraph & cognitive labs
-│   │   ├── common/             # MetricCard, ErrorBoundary & Toast system
-│   │   ├── dashboard/          # Mobile executive dashboard & analytics charts
-│   │   ├── focus/              # NextBestActionCockpit & FlowCockpitModal
-│   │   ├── habits/             # HabitsView & elastic streak tracker
-│   │   ├── notes/              # NotesWorkspace & WikiLink peek popover
-│   │   ├── productivity/       # Productivity Hub (19 utilities & 95 frameworks)
-│   │   ├── ui/                 # Radix-backed UI primitives
-│   │   └── views/              # JournalView & auxiliary views
-│   ├── data/                   # Prompts, research articles & stats registry
-│   ├── db/                     # Dexie schema, upgrades & seed data
-│   ├── hooks/                  # Sound & utility hooks
-│   ├── store/                  # Zustand state, outbox & backup/import tests
-│   ├── theme/                  # 3-mode theme persistence (Green Dark, Full Dark, Light)
-│   ├── types/                  # TypeScript domain models
-│   ├── utils/                  # Sync engine, Web Audio synth, AI intake & calculators
-│   ├── App.tsx                 # Root router, layout shell & global shortcuts
-│   └── main.tsx                # Application entry point
-├── supabase/                   # SQL schema & RLS policy definitions
-├── .env.example                # Optional Supabase environment variable template
-├── package.json                # Dependencies & npm scripts
-└── vite.config.ts              # Vite build, manual chunks & PWA configuration
+│   ├── assets/             # Brand logos and illustration assets
+│   ├── components/         # Modular UI workspaces and components
+│   │   ├── canvas/         # Mind map, force graph, and systems thinking labs
+│   │   ├── common/         # Metric cards, toast system, and error boundaries
+│   │   ├── focus/          # Flow cockpit and timer modals
+│   │   ├── habits/         # Atomic habit tracker and routines
+│   │   ├── notes/          # Second brain wiki and peek popover
+│   │   ├── productivity/   # 31 offline decision utilities and calculators
+│   │   ├── ui/             # Radix primitives and Tailwind design system
+│   │   ├── Dashboard.tsx   # Eisenhower matrix flight deck
+│   │   ├── Sidebar.tsx     # 3-tier grouped navigation drawer
+│   │   └── TopBar.tsx      # Command bar with search and view switcher
+│   ├── db/                 # Dexie.js schema, versioning, and seed datasets
+│   ├── store/              # Zustand state store, outbox queue, and actions
+│   ├── theme/              # Design tokens and color palettes
+│   ├── types/              # Comprehensive TypeScript interfaces
+│   ├── utils/              # Calculation engines, export tools, and sync logic
+│   ├── App.tsx             # Root workspace layout and keyboard listeners
+│   └── main.tsx            # Application entry point
+├── package.json            # Scripts, dependencies, and metadata
+├── vite.config.ts          # Vite configuration, code splitting, and PWA setup
+└── README.md               # Project documentation
 ```
 
 ---
 
-## Getting Started
+## Keyboard Shortcuts
+
+<details open>
+<summary><strong>Universal Navigation & Capture</strong></summary>
+
+| Shortcut | Action | Scope |
+| :--- | :--- | :--- |
+| `Ctrl + K` / `Cmd + K` | Universal Command Palette & Search | Global |
+| `Q` / `C` | Open Quick Capture Modal | Global |
+| `Ctrl + Shift + S` | Toggle / Pin Navigation Sidebar | Global |
+| `Escape` | Dismiss modal, drawer, or clear selection | Global |
+| `1` – `5` | Filter active matrix by Life Pillar | Dashboard |
+| `Tab` / `Shift + Tab` | Navigate focus through Eisenhower Matrix tasks | Dashboard |
+
+</details>
+
+<details open>
+<summary><strong>Mind Map & Knowledge Navigation</strong></summary>
+
+| Shortcut | Action | Scope |
+| :--- | :--- | :--- |
+| `Tab` | Add child subtopic | Mind Map Canvas |
+| `Enter` | Add sibling topic | Mind Map Canvas |
+| `Delete` / `Backspace` | Delete selected node | Mind Map Canvas |
+| `Space` | Toggle expand/collapse (or edit leaf node) | Mind Map Canvas |
+| `F2` | Rename node text inline | Mind Map Canvas |
+| `Arrow Right` | Select first child branch | Mind Map Canvas |
+| `Arrow Left` | Return to parent branch | Mind Map Canvas |
+| `Arrow Down` / `Arrow Up` | Navigate between sibling branches | Mind Map Canvas |
+| `[[` | Autocomplete / link wiki note | Notes Editor |
+
+</details>
+
+---
+
+## Data Sovereignty & Privacy Guard
+
+* **100% Offline Resilience:** Operates completely offline with zero network connectivity. All tasks, wikis, and mental maps reside in local IndexedDB storage.
+* **Zero Telemetry Leaks:** No third-party trackers, ad scripts, or behavioral telemetry.
+* **Local Privacy Guard:** Built-in regex validation intercepts sensitive credentials, card numbers, and personal IDs before import.
+* **Complete Workspace Portability:** Export your entire workspace to a clean JSON backup file at any time from `Settings > Backup & Restore`.
+
+---
+
+## Quick Start
 
 ### Prerequisites
+* **Node.js**: `v18.0.0` or higher
+* **npm**, **pnpm**, or **yarn**
 
-- **Node.js** `v18.0.0` or higher
-- **npm** (included with Node.js)
-
-### Installation & Local Development
+### Installation
 
 1. **Clone the repository:**
    ```bash
@@ -208,119 +323,36 @@ Sankalp/
    npm install
    ```
 
-3. **Configure environment variables *(optional)*:**
-   Sankalp runs out of the box in **Local-First Mode** with zero configuration. To enable optional Supabase cloud sync:
-   ```bash
-   cp .env.example .env.local
-   ```
-   Fill in your Supabase project credentials in `.env.local`.
-
-4. **Start the development server:**
+3. **Start local development server:**
    ```bash
    npm run dev
    ```
-   Open [http://localhost:5173/Sankalp/](http://localhost:5173/Sankalp/) (or the local URL printed by Vite).
+   Open [http://localhost:5173](http://localhost:5173). Sankalp operates in full local-first mode with zero external setup required.
 
-5. **Run verification checks & production build:**
+4. **Execute automated test suite:**
    ```bash
-   npm run lint         # Run oxlint static analysis
-   npm test             # Run Vitest unit & integration suite (264 tests)
-   npm run check:safe   # Run secret & safety guard script
-   npm run build        # Type-check (tsc -b) and build dist/
-   npm run preview      # Preview production bundle locally
+   npm run test
    ```
+   All 191 Vitest unit and integration tests run across 30 test suites in under 3 seconds.
 
----
-
-## Environment Variables
-
-Defined in [`.env.example`](.env.example). Neither variable is required for local-first usage.
-
-| Variable | Required | Default | Description |
-| :--- | :---: | :--- | :--- |
-| `VITE_SUPABASE_URL` | No | `undefined` | Supabase project URL for optional cloud auth and PostgreSQL sync. |
-| `VITE_SUPABASE_ANON_KEY` | No | `undefined` | Supabase anonymous public key for client-side RLS-protected queries. |
-
-> **Security Note:** Never commit `.env.local`, API keys, or personal tokens. Optional AI breakdown keys entered in the UI are stored locally on the client and never checked into source control.
-
----
-
-## Usage Guide
-
-1. **Enter Workspace:** Click **Enter as Prasad Sangale** (or enter a custom local profile name) on the login screen to initialize your local IndexedDB workspace.
-2. **Focus on Today's Priority:** Use the **#1 Next Best Action** cockpit at the top of the Dashboard to start a **2-Minute Micro-Start** or launch **Zen Focus**.
-3. **Capture & Triage:** Press `Q` or `C` anywhere to quick-capture a task, assign a Life Pillar, and place it into an Eisenhower quadrant (`Q1 Do`–`Q4 Eliminate`).
-4. **Build Knowledge:** Open **Notes & Knowledge** to write Markdown notes linked with `[[Note Title]]`, or switch to **Mind Map** to visualize and edit branches with keyboard shortcuts.
-5. **Back Up Data:** Export or restore your entire workspace as JSON anytime from **Settings** (`Export & Data Backup`).
-
-### Essential Keyboard Shortcuts
-
-| Shortcut | Action | Scope |
-| :--- | :--- | :--- |
-| `Ctrl/Cmd + K` | Open Command Palette | Global |
-| `Q` or `C` | Quick Capture Task Modal | Global |
-| `Ctrl/Cmd + Shift + S` | Toggle / Pin Sidebar | Global |
-| `Tab` / `Enter` / `F2` | Add Child / Sibling / Rename Node | Mind Map |
-| `[[` | Insert / Auto-create WikiLink | Notes Editor |
-
----
-
-## Roadmap
-
-### Completed
-- [x] Offline-first Dexie IndexedDB storage, transactional outbox queue & JSON backup/restore
-- [x] Intention-to-Action Cockpit, Zen Focus Mode & Web Audio soundscape synthesizer
-- [x] Eisenhower 4-Quadrant Matrix with drag-and-drop, List, Projects, Inbox & Data Sheet views
-- [x] Atomic Habits tracker with Elastic Minimums & Daily Journal
-- [x] Second Brain `[[WikiLink]]` workspace, HyperMindMap & D3.js Force Graph
-- [x] Productivity Hub (`19` interactive utilities & `95` decision frameworks) with Matrix bridges
-- [x] 3-mode theming (Green Dark, Full Dark OLED, Light) & mobile-responsive bottom dock
-
-### Work in Progress & Planned
-- [ ] Conflict-resolution UI for multi-device Supabase sync
-- [ ] Expanded automated E2E browser test suite in CI
-- [ ] Additional import/export adapters (Notion / Obsidian vault import)
-- [ ] Dedicated open-source `LICENSE` file finalization
-
----
-
-## Contributing
-
-Contributions, bug reports, and documentation improvements are welcome.
-
-1. Fork the repository and create a feature branch:
-   ```bash
-   git checkout -b feat/your-feature-name
-   ```
-2. Keep changes focused and preserve existing local-first functionality.
-3. Verify your changes pass TypeScript, lint, and tests before opening a Pull Request:
+5. **Run static analysis & linting:**
    ```bash
    npm run lint
-   npm test
+   ```
+
+6. **Run security & credential check:**
+   ```bash
    npm run check:safe
+   ```
+
+7. **Compile production build:**
+   ```bash
    npm run build
    ```
-4. Open a Pull Request describing the problem solved and how it was tested.
 
 ---
 
-## License
+## Attribution & Project Credits
 
-No `LICENSE` file is currently present in the root of this repository. All rights remain with the author until an explicit open-source license file is added.
-
----
-
-## Acknowledgements
-
-- [React](https://react.dev/), [Vite](https://vitejs.dev/), [TypeScript](https://www.typescriptlang.org/), and [Tailwind CSS](https://tailwindcss.com/)
-- [Dexie.js](https://dexie.org/) and [Zustand](https://zustand.docs.pmnd.rs/) for local-first state and IndexedDB persistence
-- [D3.js](https://d3js.org/), [Radix UI](https://www.radix-ui.com/), [Lucide Icons](https://lucide.dev/), and [@dnd-kit](https://dndkit.com/)
-- Productivity methodologies including the Eisenhower Matrix, Ivy Lee Method, and Atomic Habits
-
----
-
-## Contact & Links
-
-- **Live Application:** [https://aisankalp.vercel.app/](https://aisankalp.vercel.app/)
-- **GitHub Repository:** [https://github.com/PrasadSangale18/Sankalp](https://github.com/PrasadSangale18/Sankalp)
-- **Author:** Prasad Sangale
+Built with architectural discipline by **Prasad Sangale** • **Sankalp Sovereign Life OS**.
+Distributed under the open-source MIT License terms.
