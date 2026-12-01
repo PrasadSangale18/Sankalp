@@ -4293,7 +4293,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
 
         {/* RIGHT A: NOTION DATABASE TABLE SPLIT-VIEW */}
         {showSplitTable && (
-          <div className="w-[360px] md:w-[420px] lg:w-[480px] h-full shrink-0 border-l border-[var(--border-default)] animate-in slide-in-from-right-4 duration-200">
+          <div className="w-full sm:w-[360px] md:w-[420px] lg:w-[480px] h-full shrink-0 border-l border-[var(--border-default)] animate-in slide-in-from-right-4 duration-200">
             <NotionDatabaseTableView
               rootNode={rootData}
               selectedNodeId={selectedNodeId}
