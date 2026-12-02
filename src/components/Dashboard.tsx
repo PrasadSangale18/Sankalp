@@ -85,6 +85,33 @@ interface DashboardProps {
   onViewChange?: (view: any) => void;
 }
 
+const DEFAULT_FALLBACK_GOALS = [
+  {
+    id: 'goal-gsoc-career',
+    type: 'goal' as const,
+    title: 'Complete GSoC 2027 Acceptance & Open Source Mastery',
+    pillar: 'financial' as PillarId,
+    createdAt: 0,
+    updatedAt: 0,
+  },
+  {
+    id: 'goal-health-vitality',
+    type: 'goal' as const,
+    title: 'Peak Biological Energy & Athletic Vitality',
+    pillar: 'physical' as PillarId,
+    createdAt: 0,
+    updatedAt: 0,
+  },
+  {
+    id: 'goal-mind-engineering',
+    type: 'goal' as const,
+    title: 'Master Distributed Systems & High-Velocity AI Architecture',
+    pillar: 'mental' as PillarId,
+    createdAt: 0,
+    updatedAt: 0,
+  }
+];
+
 export const Dashboard: React.FC<DashboardProps> = ({ 
   activePillar, 
   onSelectPillar,
@@ -220,33 +247,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
   // Active Goals for Goal-to-Action Bridge
   const goals = useMemo(() => {
     const list = items.filter(i => i.type === 'goal' && !i.deletedAt && !i.isArchived);
-    if (list.length > 0) return list;
-    return [
-      {
-        id: 'goal-gsoc-career',
-        type: 'goal' as const,
-        title: 'Complete GSoC 2027 Acceptance & Open Source Mastery',
-        pillar: 'financial' as PillarId,
-        createdAt: Date.now(),
-        updatedAt: Date.now(),
-      },
-      {
-        id: 'goal-health-vitality',
-        type: 'goal' as const,
-        title: 'Peak Biological Energy & Athletic Vitality',
-        pillar: 'physical' as PillarId,
-        createdAt: Date.now(),
-        updatedAt: Date.now(),
-      },
-      {
-        id: 'goal-mind-engineering',
-        type: 'goal' as const,
-        title: 'Master Distributed Systems & High-Velocity AI Architecture',
-        pillar: 'mental' as PillarId,
-        createdAt: Date.now(),
-        updatedAt: Date.now(),
-      }
-    ];
+    return list.length > 0 ? list : DEFAULT_FALLBACK_GOALS;
   }, [items]);
 
   const handleSelectActiveTask = (t: Item) => {

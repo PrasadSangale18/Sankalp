@@ -76,7 +76,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
   const [capturePriority, setCapturePriority] = useState<AbcdePriority>('A');
   const storeItems = useStore((s) => s.items);
 
-  const todayKey = new Date().toISOString().slice(0, 10);
+  const [todayKey] = useState(() => new Date().toISOString().slice(0, 10));
   const topThree = useMemo(() => rankTopThreeTodos(todos), [todos]);
   const completedCount = useMemo(() => todos.filter((t) => t.isCompleted).length, [todos]);
   const plannerBlocks = useMemo(() => loadTodayPlannerBlocks(todayKey), [todayKey]);
