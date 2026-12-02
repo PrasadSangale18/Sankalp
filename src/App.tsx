@@ -673,7 +673,13 @@ export default function App() {
               />
             </Suspense>
           ) : (
-            <div className="w-full max-w-[960px] xl:max-w-[1000px] mx-auto flex flex-col flex-1 min-w-0">
+            <div
+              className={`w-full mx-auto flex flex-col flex-1 min-w-0 transition-all duration-300 ease-in-out ${
+                isDesktopVisible
+                  ? 'lg:max-w-full lg:px-4'
+                  : 'max-w-[960px] xl:max-w-[1000px]'
+              }`}
+            >
           {/* 1. NOTES FOR TASK WORKSPACE */}
           {(activeSection === "tasks" || activeSection === "dashboard" || activeSection === "today") && (
             <>
