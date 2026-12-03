@@ -1,27 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none">
-  <defs>
-    <linearGradient id="sankalpBgGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#10B981" />
-      <stop offset="100%" stop-color="#047857" />
-    </linearGradient>
-    <linearGradient id="sankalpGlyphGrad" x1="8" y1="8" x2="28" y2="28" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="100%" stop-color="#F0FDF4" />
-    </linearGradient>
-  </defs>
-
-  <!-- Iconic Squircle App Tile (Like YouTube / Instagram / Snapchat) -->
-  <rect width="36" height="36" rx="10" fill="url(#sankalpBgGrad)" />
-  <rect width="35" height="35" x="0.5" y="0.5" rx="9.5" stroke="rgba(255, 255, 255, 0.3)" stroke-width="1" />
-
-  <!-- Bold, Clean Sovereign 'S' Monogram (Sharp & legible at 16px-512px) -->
+  <style>
+    .tile { fill: #2E7D5B; }
+    .ring { stroke: rgba(255, 255, 255, 0.18); }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #39845A; }
+      .ring { stroke: rgba(255, 255, 255, 0.2); }
+    }
+  </style>
+  <rect class="tile" width="36" height="36" rx="9" />
+  <rect class="ring" x="0.5" y="0.5" width="35" height="35" rx="8.5" stroke-width="1" />
   <path
-    d="M24.5 11H14C11.79 11 10 12.79 10 15C10 17.21 11.79 19 14 19H22C24.21 19 26 20.79 26 23C26 25.21 24.21 27 22 27H11.5"
-    stroke="url(#sankalpGlyphGrad)"
-    stroke-width="3.6"
+    d="M24.5 11H14.5C12.01 11 10 12.79 10 15C10 17.21 12.01 19 14.5 19H21.5C23.99 19 26 20.79 26 23C26 25.21 23.99 27 21.5 27H11.5"
+    stroke="#FFFFFF"
+    stroke-width="3.2"
     stroke-linecap="round"
     stroke-linejoin="round"
   />
-  <!-- Focal Core Spark -->
-  <circle cx="18" cy="19" r="1.6" fill="#F59E0B" />
+  <circle cx="18" cy="19" r="1.5" fill="#A7F3D0" />
 </svg>
