@@ -248,32 +248,48 @@ a:focus-visible {
   scrollbar-width: none;
 }
 
-/* Prahari High-Class Engineering Matrix Grid & Ambient Warmth */
+/* Sankalp Refined Background Grid & 3-Theme Atmospheric Depth */
 .prahari-matrix-grid {
   background-color: var(--bg-canvas);
   background-image: 
-    linear-gradient(to right, rgba(0, 0, 0, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.045) 1px, transparent 1px);
-  background-size: 30px 30px;
+    linear-gradient(to right, rgba(15, 23, 42, 0.024) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.024) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
 .theme-green-dark .prahari-matrix-grid,
-.theme-full-dark .prahari-matrix-grid,
 .dark .prahari-matrix-grid {
   background-color: var(--bg-canvas);
   background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 30px 30px;
+    linear-gradient(to right, rgba(163, 184, 155, 0.022) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(163, 184, 155, 0.022) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.theme-full-dark .prahari-matrix-grid {
+  background-color: var(--bg-canvas);
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
 .prahari-ambient-warmth {
   position: fixed;
   top: 0;
   left: 0;
-  width: 55vw;
-  height: 45vh;
-  background: radial-gradient(circle at 12% 10%, rgba(249, 115, 22, 0.085) 0%, rgba(251, 146, 60, 0.03) 45%, transparent 75%);
+  width: 60vw;
+  height: 50vh;
+  background: radial-gradient(ellipse 65% 50% at 15% 8%, rgba(46, 125, 91, 0.03) 0%, transparent 72%);
   pointer-events: none;
   z-index: 0;
+}
+
+.theme-green-dark .prahari-ambient-warmth,
+.dark .prahari-ambient-warmth {
+  background: radial-gradient(ellipse 65% 50% at 15% 8%, rgba(46, 125, 91, 0.075) 0%, rgba(32, 92, 67, 0.025) 48%, transparent 78%);
+}
+
+.theme-full-dark .prahari-ambient-warmth {
+  background: radial-gradient(ellipse 65% 50% at 15% 8%, rgba(255, 255, 255, 0.02) 0%, transparent 70%);
 }
