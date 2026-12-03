@@ -43,6 +43,7 @@ import {
   Boxes,
   Workflow,
   Hourglass,
+  AlertTriangle,
   Brain,
   Layers,
   Search,
@@ -352,6 +353,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
     const q1CapPercent = Math.min(100, Math.round((q1DoTasks / 7) * 100));
     const velocityRate = Math.min(100, Math.round((doneThisWeek / Math.max(1, totalActive + doneThisWeek)) * 100));
+    const doneTasks = activeTasks.filter(i => i.status === 'done').length;
+    const totalTasks = activeTasks.length;
+    const overdueCount = activeTasks.filter(i => i.status !== 'done' && i.status !== 'dropped' && Boolean(i.deadline) && (i.deadline as number) < currentTimestamp).length;
 
     return {
       totalActive,
@@ -362,7 +366,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
       completionRateStr: `${completionRate}%`,
       pillarShare,
       q1CapPercent,
-      velocityRate
+      velocityRate,
+      doneTasks,
+      totalTasks,
+      overdueCount
     };
   }, [items, activePillar, currentTimestamp]);
 
@@ -755,6 +762,42 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 </button>
               </div>
             )}
+          </div>
+        </div>
+
+        {/* Action Horizon Signal Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs">
+          <div className="flex flex-wrap items-center gap-3">
+            {(() => {
+              const overdueCount = items.filter(
+                i => !i.deletedAt && !i.isArchived && (i.type === 'task' || !i.type) && i.status !== 'done' && !!i.deadline && i.deadline < Date.now()
+              ).length;
+              return overdueCount > 0 ? (
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-400 font-semibold border border-rose-500/25">
+                  <AlertTriangle size={12} />
+                  <span>{overdueCount} Overdue</span>
+                </span>
+              ) : null;
+            })()}
+            <span className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] font-medium">
+              <Zap size={12} className="text-[var(--accent-ink)]" />
+              <span>{stats.q1DoTasks} Urgent (Q1)</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] font-medium">
+              <CheckCircle2 size={12} className="text-emerald-400" />
+              <span>{stats.doneThisWeek} Done This Week • {stats.totalActive} Active</span>
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="w-20 h-1.5 rounded-full bg-[var(--bg-surface-elevated)] overflow-hidden">
+              <div
+                className="h-full bg-[var(--accent-primary)] transition-all duration-300"
+                style={{ width: `${Math.min(100, Math.round(stats.completionRate))}%` }}
+              />
+            </div>
+            <span className="text-[10.5px] font-mono text-[var(--text-tertiary)]">
+              {stats.completionRateStr}
+            </span>
           </div>
         </div>
 

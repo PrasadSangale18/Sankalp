@@ -160,5 +160,23 @@ describe('Export and Prompt-Wise AI Logic', () => {
     expect(decisionPrompt).toContain('HIGH-STAKES DECISION MATRIX & PRE-MORTEM AUDIT PROMPT');
     expect(decisionPrompt).toContain('Complete HSE Safety Audit Report');
   });
+
+  it('escapes formula injection payloads in CSV exports (CWE-1236)', () => {
+    const maliciousItem: Item = {
+      id: 'inj-1',
+      type: 'task',
+      title: '=SUM(A1:A10)',
+      body: '+cmd|" /C calc"!A0',
+      pillar: 'mental',
+      tags: ['@evil'],
+      createdAt: 1700000000000,
+      updatedAt: 1700000000000,
+    };
+    const csv = exportToCSV([maliciousItem]);
+    expect(csv.startsWith('\uFEFF')).toBe(true);
+    expect(csv).toContain(`"'=SUM(A1:A10)"`);
+    expect(csv).toContain(`"'+cmd|`);
+    expect(csv).toContain(`"'@evil"`);
+  });
 });
 

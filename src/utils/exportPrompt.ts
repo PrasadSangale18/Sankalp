@@ -273,28 +273,33 @@ export function exportToCSV(items: Item[]): string {
     'Created At'
   ];
   
+  const sanitizeCsvCell = (raw: unknown): string => {
+    const str = String(raw ?? '').replace(/\r?\n/g, ' ');
+    const safe = /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
+    return `"${safe.replace(/"/g, '""')}"`;
+  };
+
   const rows = items.map(i => {
-    const cleanBody = (i.body || '').replace(/"/g, '""').replace(/\r?\n/g, ' ');
     const completedStr = i.completedAt ? new Date(i.completedAt).toISOString().split('T')[0] : '';
     const deadlineStr = i.deadline ? new Date(i.deadline).toISOString().split('T')[0] : '';
     const createdStr = i.createdAt ? new Date(i.createdAt).toISOString().split('T')[0] : '';
     const streakStr = i.habitStreak !== undefined ? `${i.habitStreak}` : '';
 
     return [
-      `"${i.id}"`,
-      `"${(i.title || '').replace(/"/g, '""')}"`,
-      `"${i.type || 'task'}"`,
-      `"${i.status || 'todo'}"`,
-      `"${i.pillar || ''}"`,
-      `"${i.quadrant || ''}"`,
-      `"${i.priority || (i.isPriority ? 'high' : 'normal')}"`,
-      `"${i.estMinutes || ''}"`,
-      `"${deadlineStr}"`,
-      `"${completedStr}"`,
-      `"${streakStr}"`,
-      `"${(i.tags || []).join(';')}"`,
-      `"${cleanBody}"`,
-      `"${createdStr}"`
+      sanitizeCsvCell(i.id),
+      sanitizeCsvCell(i.title || ''),
+      sanitizeCsvCell(i.type || 'task'),
+      sanitizeCsvCell(i.status || 'todo'),
+      sanitizeCsvCell(i.pillar || ''),
+      sanitizeCsvCell(i.quadrant || ''),
+      sanitizeCsvCell(i.priority || (i.isPriority ? 'high' : 'normal')),
+      sanitizeCsvCell(i.estMinutes || ''),
+      sanitizeCsvCell(deadlineStr),
+      sanitizeCsvCell(completedStr),
+      sanitizeCsvCell(streakStr),
+      sanitizeCsvCell((i.tags || []).join(';')),
+      sanitizeCsvCell(i.body || ''),
+      sanitizeCsvCell(createdStr)
     ].join(',');
   });
 
