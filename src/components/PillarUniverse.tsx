@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Flame, Brain, Heart, Star, TrendingUp } from 'lucide-react';
+import { Flame, Brain, Heart, TrendingUp } from 'lucide-react';
 
 interface PillarNode {
   id: string;
@@ -15,8 +15,8 @@ interface PillarNode {
 const NODES: PillarNode[] = [
   {
     id: 'physical',
-    name: 'Physical',
-    subtitle: 'The Foundation',
+    name: 'Body',
+    subtitle: 'Fitness & Looksmax',
     color: '#10B981',
     x: 240,
     y: 65,
@@ -25,43 +25,33 @@ const NODES: PillarNode[] = [
   },
   {
     id: 'mental',
-    name: 'Mental',
-    subtitle: 'The Operating System',
+    name: 'Mind',
+    subtitle: 'Study & Deep Work',
     color: '#3B82F6',
     x: 380,
-    y: 155,
+    y: 200,
     floatClass: 'node-float-2',
     Icon: Brain
   },
   {
-    id: 'financial',
-    name: 'Financial',
-    subtitle: 'The Amplifier',
-    color: '#F59E0B',
-    x: 330,
-    y: 310,
-    floatClass: 'node-float-3',
-    Icon: TrendingUp
-  },
-  {
-    id: 'spiritual',
-    name: 'Spiritual',
-    subtitle: 'The Compass',
-    color: '#A855F7',
-    x: 150,
-    y: 310,
-    floatClass: 'node-float-4',
-    Icon: Star
-  },
-  {
     id: 'relational',
-    name: 'Relational',
-    subtitle: 'The Support Structure',
+    name: 'Social',
+    subtitle: 'Charisma & Network',
     color: '#F43F5E',
-    x: 100,
-    y: 155,
-    floatClass: 'node-float-5',
+    x: 240,
+    y: 335,
+    floatClass: 'node-float-3',
     Icon: Heart
+  },
+  {
+    id: 'financial',
+    name: 'Money',
+    subtitle: 'Skills & Wealth',
+    color: '#06B6D4',
+    x: 100,
+    y: 200,
+    floatClass: 'node-float-4',
+    Icon: TrendingUp
   }
 ];
 

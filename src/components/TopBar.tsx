@@ -206,8 +206,8 @@ export const TopBar: React.FC<TopBarProps> = ({
           title="Productivity Alerts & Weekly Review"
           aria-label="Notifications"
         >
-          <Bell className="w-4 h-4" strokeWidth={2} />
-          <span className="absolute top-1.5 right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[9px] font-bold text-white shadow-2xs">
+          <Bell className="w-[18px] h-[18px]" strokeWidth={2.1} />
+          <span className="absolute top-0.5 right-0.5 flex h-3.5 min-w-[14px] px-1 items-center justify-center rounded-full bg-red-500 text-[8.5px] font-bold leading-none text-white ring-2 ring-[var(--bg-surface)]">
             {inboxCount > 0 ? (inboxCount > 9 ? '9+' : inboxCount) : '11'}
           </span>
         </button>

@@ -65,7 +65,8 @@ export const NotesAppView: React.FC<NotesAppViewProps> = ({
 
   // Seed showcase notes if user has fewer than 2 notes
   useEffect(() => {
-    if (notes.length === 0) {
+    if (notes.length === 0 && !sessionStorage.getItem('sankalp_showcase_seeded')) {
+      sessionStorage.setItem('sankalp_showcase_seeded', '1');
       // 1. Instagram Album 7 Pillars (Image 4 & Image 5)
       addItem({
         type: 'note',

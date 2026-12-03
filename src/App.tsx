@@ -11,6 +11,8 @@ import { ListView, TrashView, InboxView } from './components/Views';
 import { TopBar } from './components/TopBar';
 import { Sidebar } from './components/Sidebar';
 import { soundEngine } from './utils/soundEngine';
+import { hasSupabase, signOutSession } from './utils/supabaseClient';
+import { logSecurityEvent } from './utils/securityAudit';
 
 // Safe lazy loading wrapper that auto-reloads once if a production deployment updated chunk hashes
 function safeLazy<T extends React.ComponentType<any>>(
@@ -43,6 +45,7 @@ const DayTimeline = safeLazy(() => import('./components/productivity/DayTimeline
 const ProductivityUtilsView = safeLazy(() => import('./components/productivity/ProductivityUtilsView').then(m => ({ default: m.ProductivityUtilsView })));
 const SystemArchitectureView = safeLazy(() => import('./components/SystemArchitectureView').then(m => ({ default: m.SystemArchitectureView })));
 const AffordanceButtonShowcase = safeLazy(() => import('./components/ui/AffordanceButtonShowcase').then(m => ({ default: m.AffordanceButtonShowcase })));
+const GrowthHubView = safeLazy(() => import('./components/growth/GrowthHubView').then(m => ({ default: m.GrowthHubView })));
 const ProductivityAnalyticsView = safeLazy(() => import('./components/ProductivityAnalyticsView').then(m => ({ default: m.ProductivityAnalyticsView })));
 const DataSheetView = safeLazy(() => import('./components/views/DataSheetView').then(m => ({ default: m.DataSheetView })));
 const HomeView = safeLazy(() => import('./components/HomeView').then(m => ({ default: m.HomeView })));
@@ -93,9 +96,12 @@ const PATH_TO_SECTION: Record<string, string> = {
   '/tasks': 'tasks',
   '/matrix': 'tasks',
   '/todo': 'tasks',
-  '/calendar': 'focus',
   '/focus': 'focus',
   '/habits': 'habits',
+  '/calendar': 'calendar',
+  '/study': 'study',
+  '/fitness': 'fitness',
+  '/challenges': 'challenges',
   '/notes': 'notes',
   '/projects': 'projects',
   '/goals': 'projects',
@@ -123,9 +129,12 @@ const SECTION_TO_PATH: Record<string, string> = {
   tasks: '/',
   dashboard: '/',
   today: '/',
-  calendar: '/focus',
+  calendar: '/calendar',
   focus: '/focus',
   habits: '/habits',
+  study: '/study',
+  fitness: '/fitness',
+  challenges: '/challenges',
   notes: '/notes',
   projects: '/projects',
   goals: '/projects',
@@ -147,10 +156,13 @@ const SECTION_TITLES: Record<string, string> = {
   tasks: 'Dashboard',
   dashboard: 'Dashboard',
   today: 'Dashboard',
-  calendar: 'Calendar & Schedule',
-  focus: 'Focus Timer',
-  habits: 'Habits & Routines',
-  notes: 'Notes & Knowledge',
+  calendar: 'Schedule & Routine',
+  focus: 'Deep Work (25m)',
+  habits: 'Habits & Streaks',
+  study: 'Study & Flashcards',
+  fitness: 'Fitness & Looksmax',
+  challenges: '21-Day Discipline',
+  notes: 'Notes & Journal',
   projects: 'Projects',
   goals: 'Goals',
   organizer: 'Smart Organizer',
@@ -490,6 +502,16 @@ export default function App() {
     );
   }
 
+  const handleSignOut = async () => {
+    try {
+      await signOutSession('local');
+    } catch {
+      // Ignore network sign-out errors and clear local session anyway
+    }
+    logSecurityEvent('logout', hasSupabase ? 'cloud_pkce' : 'local_first', user?.email);
+    setUser(null);
+  };
+
   const handleSaveTask = (data: Partial<Item>) => {
     if (editingTask) {
       updateItem(editingTask.id, data);
@@ -571,7 +593,7 @@ export default function App() {
         completedCount={doneTasks}
         totalCount={pt.length}
         user={user}
-        onSignOut={() => setUser(null)}
+        onSignOut={handleSignOut}
         onOpenExport={() => setShowExportModal(true)}
         onOpenPrompt={() => setShowPromptModal(true)}
         onOpenUtilities={() => setShowUtilitiesModal(true)}
@@ -615,10 +637,13 @@ export default function App() {
               activeSection === "tasks" ? "Dashboard" :
               activeSection === "projects" ? "Projects & Goals" :
               activeSection === "goals" ? "Goals" :
-              activeSection === "calendar" ? "Calendar & Schedule" :
-              activeSection === "focus" ? "Flow Cockpit" :
-              activeSection === "habits" ? "Habits & Routines" :
-              activeSection === "notes" ? "Notes & Knowledge" :
+              activeSection === "calendar" ? "Schedule & Routine" :
+              activeSection === "focus" ? "Deep Work (25m)" :
+              activeSection === "habits" ? "Habits & Streaks" :
+              activeSection === "study" ? "Study & Flashcards" :
+              activeSection === "fitness" ? "Fitness & Looksmax" :
+              activeSection === "challenges" ? "21-Day Discipline" :
+              activeSection === "notes" ? "Notes & Journal" :
               activeSection === "organizer" ? "Smart Organizer" :
               activeSection === "mindmap" ? "Mind Map" :
               activeSection === "journal" ? "Daily Journal" :
@@ -641,7 +666,7 @@ export default function App() {
             isMobile={isMobile}
             onLogoClick={() => setActiveSection('tasks')}
             user={user}
-            onSignOut={() => setUser(null)}
+            onSignOut={handleSignOut}
             onOpenSettings={() => setActiveSection('settings')}
             onOpenExport={() => setShowExportModal(true)}
             onOpenPrompt={() => setShowPromptModal(true)}
@@ -885,6 +910,16 @@ export default function App() {
           {activeSection === "habits" && (
             <Suspense fallback={<SankalpLoadingFallback message="Loading Habits & Routines..." />}>
               <HabitsView />
+            </Suspense>
+          )}
+
+          {/* 5B. STUDY, FLASHCARDS, FITNESS, LOOKSMAXXING & 21-DAY CHALLENGES */}
+          {(activeSection === "study" || activeSection === "fitness" || activeSection === "challenges") && (
+            <Suspense fallback={<SankalpLoadingFallback message="Loading Training & Growth Hub..." />}>
+              <GrowthHubView
+                key={activeSection}
+                initialTab={activeSection === 'fitness' ? 'fitness' : activeSection === 'challenges' ? 'challenges' : 'study'}
+              />
             </Suspense>
           )}
 
@@ -1216,7 +1251,7 @@ export default function App() {
             themeMode={theme}
             onSetThemeMode={setTheme}
             user={user}
-            onSignOut={() => setUser(null)}
+            onSignOut={handleSignOut}
           />
         </Suspense>
       )}

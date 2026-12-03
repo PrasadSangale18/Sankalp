@@ -24,6 +24,10 @@ import {
   exportToCSV, 
   exportToExcelXML, 
   exportToGoogleSheetsTSV, 
+  exportToWordDoc,
+  exportToMarkdown,
+  exportToPlainText,
+  exportToJSON,
   printExecutivePDFReport,
   triggerFileDownload 
 } from '../../utils/exportPrompt';
@@ -190,13 +194,50 @@ export const DataSheetView: React.FC<DataSheetViewProps> = ({
     addToast('PDF Print Dialog', 'Select "Save as PDF" to export printable report.', 'info');
   };
 
+  const handleExportWord = () => {
+    const docHtml = exportToWordDoc(filteredItems);
+    const dateStr = new Date().toISOString().split('T')[0];
+    triggerFileDownload(docHtml, `sankalp-report-${dateStr}.doc`, 'application/msword');
+    addToast('Word Document Ready', `Exported ${filteredItems.length} records to Word (.doc).`, 'success');
+  };
+
+  const handleExportText = () => {
+    const txt = exportToPlainText(filteredItems);
+    const dateStr = new Date().toISOString().split('T')[0];
+    triggerFileDownload(txt, `sankalp-data-${dateStr}.txt`, 'text/plain;charset=utf-8');
+    addToast('Text Export Ready', `Exported ${filteredItems.length} records as .txt.`, 'success');
+  };
+
+  const handleExportMarkdown = () => {
+    const md = exportToMarkdown(filteredItems);
+    const dateStr = new Date().toISOString().split('T')[0];
+    triggerFileDownload(md, `sankalp-data-${dateStr}.md`, 'text/markdown;charset=utf-8');
+    addToast('Markdown Export Ready', `Exported ${filteredItems.length} records as .md.`, 'success');
+  };
+
+  const handleExportJSON = () => {
+    const json = exportToJSON(filteredItems);
+    const dateStr = new Date().toISOString().split('T')[0];
+    triggerFileDownload(json, `sankalp-backup-${dateStr}.json`, 'application/json;charset=utf-8');
+    addToast('JSON Backup Ready', `Exported ${filteredItems.length} records as structured JSON.`, 'success');
+  };
+
+  const handleCopyMarkdown = async () => {
+    try {
+      const md = exportToMarkdown(filteredItems);
+      await navigator.clipboard.writeText(md);
+      addToast('Copied as Markdown', 'Ready to paste into AI prompts, Notion, or Docs.', 'success');
+    } catch {
+      addToast('Copy Failed', 'Clipboard access denied.', 'error');
+    }
+  };
+
   const getPillarBadge = (pillar?: string) => {
     switch (pillar) {
-      case 'physical': return <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">Physical</span>;
-      case 'mental': return <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/10 text-blue-500 border border-blue-500/20">Mental</span>;
-      case 'financial': return <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/10 text-amber-500 border border-amber-500/20">Financial</span>;
-      case 'relational': return <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/10 text-purple-500 border border-purple-500/20">Relational</span>;
-      case 'spiritual': return <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/10 text-rose-500 border border-rose-500/20">Spiritual</span>;
+      case 'physical': return <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">Body</span>;
+      case 'mental': return <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/10 text-blue-500 border border-blue-500/20">Mind</span>;
+      case 'relational': return <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/10 text-rose-500 border border-rose-500/20">Social</span>;
+      case 'financial': return <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-500/10 text-cyan-500 border border-cyan-500/20">Money</span>;
       default: return <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-500/10 text-slate-500 border border-slate-500/20">General</span>;
     }
   };
@@ -289,6 +330,56 @@ export const DataSheetView: React.FC<DataSheetViewProps> = ({
 
           <button
             type="button"
+            onClick={handleExportWord}
+            className="px-3 py-1.5 rounded-xl bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-xs font-semibold text-[var(--text-primary)] transition-all cursor-pointer active:scale-95 flex items-center gap-1.5 shadow-2xs"
+            title="Download Microsoft Word Document (.doc)"
+          >
+            <FileText size={13} className="text-sky-500" />
+            <span>Word (.doc)</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleExportText}
+            className="px-3 py-1.5 rounded-xl bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-xs font-semibold text-[var(--text-primary)] transition-all cursor-pointer active:scale-95 flex items-center gap-1.5 shadow-2xs"
+            title="Download Plain Text (.txt)"
+          >
+            <Download size={13} className="text-[var(--text-secondary)]" />
+            <span>Text (.txt)</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleExportMarkdown}
+            className="px-3 py-1.5 rounded-xl bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-xs font-semibold text-[var(--text-primary)] transition-all cursor-pointer active:scale-95 flex items-center gap-1.5 shadow-2xs"
+            title="Download Markdown (.md)"
+          >
+            <FileText size={13} className="text-emerald-500" />
+            <span>Markdown</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleExportJSON}
+            className="px-3 py-1.5 rounded-xl bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-xs font-semibold text-[var(--text-primary)] transition-all cursor-pointer active:scale-95 flex items-center gap-1.5 shadow-2xs"
+            title="Download Structured JSON Backup"
+          >
+            <Download size={13} className="text-purple-400" />
+            <span>JSON</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleCopyMarkdown}
+            className="px-3 py-1.5 rounded-xl bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-xs font-semibold text-[var(--text-primary)] transition-all cursor-pointer active:scale-95 flex items-center gap-1.5 shadow-2xs"
+            title="Copy all filtered records as Markdown prompt text"
+          >
+            <Copy size={13} className="text-emerald-400" />
+            <span>Copy Prompt</span>
+          </button>
+
+          <button
+            type="button"
             onClick={handlePrintPDF}
             className="px-3 py-1.5 rounded-xl sankalp-btn-primary text-xs font-bold transition-all cursor-pointer active:scale-95 flex items-center gap-1.5 shadow-xs"
             title="Open printable executive PDF report"
@@ -355,11 +446,10 @@ export const DataSheetView: React.FC<DataSheetViewProps> = ({
             className="px-2.5 py-1.5 rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] text-xs font-semibold text-[var(--text-primary)] outline-none cursor-pointer"
           >
             <option value="all">All Pillars</option>
-            <option value="physical">Physical Vitality</option>
-            <option value="mental">Mental Mastery</option>
-            <option value="financial">Financial Freedom</option>
-            <option value="relational">Relationships</option>
-            <option value="spiritual">Spiritual Purpose</option>
+            <option value="physical">Body (Fitness & Looksmax)</option>
+            <option value="mental">Mind (Study & Deep Work)</option>
+            <option value="relational">Social (Charisma & Bonds)</option>
+            <option value="financial">Money (Career & Wealth)</option>
           </select>
 
           {/* Status Dropdown */}

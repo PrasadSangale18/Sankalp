@@ -75,7 +75,7 @@ export const SankalpLogo: React.FC<SankalpLogoProps> = ({
             <span className="font-mono text-[8.5px] tracking-[0.12em] font-bold uppercase mt-1 leading-none text-emerald-600 dark:text-emerald-400 truncate">
               {variant === 'hero'
                 ? 'OPERATING SYSTEM FOR HUMAN COGNITION'
-                : 'LIFE INTELLIGENCE'}
+                : 'LIFE OS'}
             </span>
           )}
         </div>

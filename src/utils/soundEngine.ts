@@ -17,6 +17,13 @@ class SoundEngine {
   private hasAttachedDelegation: boolean = false;
   private lastClickTime: number = 0;
   private masterGain: GainNode | null = null;
+  private volume: number = 0.65;
+  private categories: Record<'ui' | 'completion' | 'focus' | 'alerts', boolean> = {
+    ui: true,
+    completion: true,
+    focus: true,
+    alerts: true,
+  };
 
   constructor() {
     // Read persisted preference from localStorage, default to TRUE
@@ -26,6 +33,15 @@ class SoundEngine {
         this.soundEnabled = stored === 'true';
       } else {
         this.soundEnabled = true;
+      }
+      const storedVol = localStorage.getItem('sankalp_sound_volume');
+      if (storedVol !== null) {
+        const parsed = parseFloat(storedVol);
+        if (!Number.isNaN(parsed)) this.volume = Math.min(1, Math.max(0, parsed));
+      }
+      const storedCats = localStorage.getItem('sankalp_sound_categories');
+      if (storedCats) {
+        this.categories = { ...this.categories, ...JSON.parse(storedCats) };
       }
     } catch {
       this.soundEnabled = true;
@@ -50,9 +66,9 @@ class SoundEngine {
       if (AudioCtx) {
         try {
           this.ctx = new AudioCtx();
-          // Create master gain with comfortable volume ceiling
+          // Create master gain with comfortable restrained volume ceiling
           this.masterGain = this.ctx.createGain();
-          this.masterGain.gain.setValueAtTime(0.85, this.ctx.currentTime);
+          this.masterGain.gain.setValueAtTime(this.volume, this.ctx.currentTime);
           this.masterGain.connect(this.ctx.destination);
         } catch {
           this.ctx = null;
@@ -141,6 +157,33 @@ class SoundEngine {
       this.playTestSound();
     }
     return next;
+  }
+
+  public getVolume(): number {
+    return this.volume;
+  }
+
+  public setVolume(v: number): void {
+    this.volume = Math.min(1, Math.max(0, v));
+    try {
+      localStorage.setItem('sankalp_sound_volume', String(this.volume));
+    } catch {}
+    if (this.masterGain && this.ctx) {
+      this.masterGain.gain.setValueAtTime(this.volume, this.ctx.currentTime);
+    }
+    this.notifyListeners();
+  }
+
+  public isCategoryEnabled(category: 'ui' | 'completion' | 'focus' | 'alerts'): boolean {
+    return this.categories[category];
+  }
+
+  public setCategoryEnabled(category: 'ui' | 'completion' | 'focus' | 'alerts', enabled: boolean): void {
+    this.categories[category] = enabled;
+    try {
+      localStorage.setItem('sankalp_sound_categories', JSON.stringify(this.categories));
+    } catch {}
+    this.notifyListeners();
   }
 
   /**

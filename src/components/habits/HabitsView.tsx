@@ -98,7 +98,7 @@ const STARTER_HABITS: Array<{
   },
   {
     title: '3-Minute Mindful Stillness & Breath',
-    pillar: 'spiritual',
+    pillar: 'mental',
     habitAnchor: 'Before opening laptop for work',
     elasticMinimum: 'Take 3 slow conscious deep breaths',
     routine: 'morning'
@@ -757,7 +757,7 @@ export const HabitsView: React.FC = () => {
 
           <div className="max-w-md space-y-2">
             <h3 className="text-xl font-black text-[var(--text-primary)]">
-              Build Your 5-Pillar Daily Routine
+              Build Your 4-Pillar Daily Routine
             </h3>
             <p className="text-xs text-[var(--text-secondary)] leading-relaxed font-medium">
               In <em>Atomic Habits</em>, James Clear emphasizes identity-based micro-actions anchored to existing rituals. 
@@ -804,7 +804,7 @@ export const HabitsView: React.FC = () => {
               className="px-5 py-2.5 rounded-xl sankalp-btn-primary font-bold text-xs flex items-center gap-2 shadow-md transition-all cursor-pointer hover:scale-[1.02]"
             >
               <Sparkles className="w-4 h-4" />
-              Adopt 5-Pillar Routine Stack
+              Adopt 4-Pillar Routine Stack
             </button>
             <button
               type="button"

@@ -53,12 +53,16 @@ export const ProjectsView = ({
   onBackToMatrix
 }: ProjectsViewProps) => {
   const items = useStore(state => state.items);
+  const addItem = useStore(state => state.addItem);
   const toggleTaskStatus = useStore(state => state.toggleTaskStatus);
   const updateItem = useStore(state => state.updateItem);
   const trashItem = useStore(state => state.trashItem);
   const { addToast } = useToast();
 
-  const [viewTab, setViewTab] = useState<'projects' | 'goals'>('projects');
+  const [viewTab, setViewTab] = useState<'projects' | 'goals' | 'principles'>('projects');
+  const [newPrincipleTitle, setNewPrincipleTitle] = useState('');
+  const [newPrincipleBody, setNewPrincipleBody] = useState('');
+  const [newPrinciplePillar, setNewPrinciplePillar] = useState<'physical' | 'mental' | 'relational' | 'financial'>('mental');
   const [filterPillar, setFilterPillar] = useState<string>('all');
   const [filterStatus, setFilterStatus] = useState<'all' | 'active' | 'completed'>('all');
   const [expandedProjects, setExpandedProjects] = useState<Record<string, boolean>>({});
@@ -399,6 +403,23 @@ export const ProjectsView = ({
         >
           <Target size={14} />
           <span>Goals & Milestones ({filteredGoals.length})</span>
+        </button>
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            setViewTab('principles');
+            soundEngine.playClick();
+            hapticTap();
+          }}
+          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            viewTab === 'principles'
+              ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] shadow-xs'
+              : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+          }`}
+        >
+          <Layers size={14} />
+          <span>Principles ({items.filter(i => i.type === 'principle' && !i.deletedAt && !i.isArchived).length})</span>
         </button>
       </div>
 
@@ -1061,6 +1082,98 @@ export const ProjectsView = ({
               </button>
             </div>
           )}
+        </div>
+      )}
+
+      {/* Core Principles Tab */}
+      {viewTab === 'principles' && (
+        <div className="space-y-4">
+          <form
+            onSubmit={async (e) => {
+              e.preventDefault();
+              if (!newPrincipleTitle.trim()) return;
+              await addItem({
+                type: 'principle',
+                title: newPrincipleTitle.trim(),
+                body: newPrincipleBody.trim() || undefined,
+                pillar: newPrinciplePillar,
+                quadrant: 'decide',
+              });
+              setNewPrincipleTitle('');
+              setNewPrincipleBody('');
+              soundEngine.playTaskDone();
+              addToast('Principle Saved', 'Added to your Life Operating Principles', 'success');
+            }}
+            className="glass-panel p-4 space-y-3"
+            style={{ background: 'var(--bg-surface)' }}
+          >
+            <div className="text-xs font-bold uppercase tracking-wider text-[var(--text-tertiary)]">
+              Add Personal Operating Principle
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+              <input
+                value={newPrincipleTitle}
+                onChange={(e) => setNewPrincipleTitle(e.target.value)}
+                placeholder="Principle rule (e.g. Action before overthinking)"
+                className="ui-input sm:col-span-3 h-9 text-xs"
+              />
+              <select
+                value={newPrinciplePillar}
+                onChange={(e) => setNewPrinciplePillar(e.target.value as any)}
+                className="ui-input h-9 text-xs"
+              >
+                <option value="physical">Body</option>
+                <option value="mental">Mind</option>
+                <option value="relational">Social</option>
+                <option value="financial">Money</option>
+              </select>
+            </div>
+            <div className="flex gap-2">
+              <input
+                value={newPrincipleBody}
+                onChange={(e) => setNewPrincipleBody(e.target.value)}
+                placeholder="Why this principle matters & how you apply it daily..."
+                className="ui-input flex-1 h-9 text-xs"
+              />
+              <button
+                type="submit"
+                disabled={!newPrincipleTitle.trim()}
+                className="px-4 h-9 rounded-xl bg-[var(--accent-primary)] hover:bg-[var(--accent-hover)] text-white text-xs font-semibold cursor-pointer"
+              >
+                + Save Principle
+              </button>
+            </div>
+          </form>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {items
+              .filter(i => i.type === 'principle' && !i.deletedAt && !i.isArchived && (filterPillar === 'all' || i.pillar === filterPillar))
+              .map(p => (
+                <div
+                  key={p.id}
+                  className="glass-panel p-4 flex flex-col justify-between gap-2"
+                  style={{ background: 'var(--bg-surface)' }}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[var(--accent-bg)] text-[var(--accent-primary)] font-bold">
+                        {p.pillar === 'physical' ? 'Body' : p.pillar === 'mental' ? 'Mind' : p.pillar === 'relational' ? 'Social' : p.pillar === 'financial' ? 'Money' : p.pillar}
+                      </span>
+                      <h4 className="text-sm font-bold text-[var(--text-primary)] mt-1.5">{p.title}</h4>
+                      {p.body && <p className="text-xs text-[var(--text-secondary)] mt-1 leading-relaxed">{p.body}</p>}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => trashItem(p.id)}
+                      className="p-1 text-[var(--text-tertiary)] hover:text-rose-400 cursor-pointer"
+                      title="Delete principle"
+                    >
+                      <Trash2 size={14} />
+                    </button>
+                  </div>
+                </div>
+              ))}
+          </div>
         </div>
       )}
     </div>

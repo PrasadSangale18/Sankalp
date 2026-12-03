@@ -51,11 +51,10 @@ export const PrahariVisualAnalytics: React.FC<PrahariVisualAnalyticsProps> = ({
 
   // Pillar comparative metrics
   const pillarRows = [
-    { name: 'Mind (Mental)', active: lifeProgression.mental.total - lifeProgression.mental.done, done: lifeProgression.mental.done, total: lifeProgression.mental.total },
-    { name: 'Body (Physical)', active: lifeProgression.physical.total - lifeProgression.physical.done, done: lifeProgression.physical.done, total: lifeProgression.physical.total },
-    { name: 'Wealth (Financial)', active: lifeProgression.financial.total - lifeProgression.financial.done, done: lifeProgression.financial.done, total: lifeProgression.financial.total },
-    { name: 'People (Relational)', active: lifeProgression.relational.total - lifeProgression.relational.done, done: lifeProgression.relational.done, total: lifeProgression.relational.total },
-    { name: 'Spirit (Spiritual)', active: lifeProgression.spiritual.total - lifeProgression.spiritual.done, done: lifeProgression.spiritual.done, total: lifeProgression.spiritual.total },
+    { name: 'Body (Fitness)', active: lifeProgression.physical.total - lifeProgression.physical.done, done: lifeProgression.physical.done, total: lifeProgression.physical.total },
+    { name: 'Mind (Study)', active: lifeProgression.mental.total - lifeProgression.mental.done, done: lifeProgression.mental.done, total: lifeProgression.mental.total },
+    { name: 'Social (Charisma)', active: lifeProgression.relational.total - lifeProgression.relational.done, done: lifeProgression.relational.done, total: lifeProgression.relational.total },
+    { name: 'Money (Wealth)', active: lifeProgression.financial.total - lifeProgression.financial.done, done: lifeProgression.financial.done, total: lifeProgression.financial.total },
   ];
 
   const maxPillarVal = Math.max(10, ...pillarRows.map(p => Math.max(p.active, p.done)));

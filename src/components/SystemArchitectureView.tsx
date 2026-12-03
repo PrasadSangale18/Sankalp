@@ -91,7 +91,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
       id: 'layer4',
       title: 'Dashboard / Alerts',
       icon: LayoutDashboard,
-      desc: 'Real-time visibility, 5 life-pillar distribution, and cognitive overload warnings.',
+      desc: 'Real-time visibility, 4 life-pillar distribution, and cognitive overload warnings.',
       tech: 'GIS / Web Platform',
       color: 'teal'
     },
@@ -164,7 +164,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
       title: 'The Horizon Disconnect (The Pickle Jar Problem)',
       crisis: 'Daily tasks exist in a vacuum, disconnected from 1-year and 5-year milestones. Actions resemble filler sand rather than "Big Rocks".',
       consequence: 'Busy without purpose: Completing 30 trivial tasks while drifting further from core life goals.',
-      sankalpSolution: '5 Life Dimensions (Physical, Mental, Relational, Spiritual, Financial) + Compounding Habits tied to quarterly OKRs.',
+      sankalpSolution: '4 Life Dimensions (Body, Mind, Social, Money) + 21-Day Discipline Habits tied to quarterly Goals & Principles.',
       scienceCitation: 'Jeremy Wright (Pickle Jar Theory) & Dr. Phillippa Lally (66-Day Habit Compounding)',
       accentColor: 'cyan'
     },
@@ -199,8 +199,8 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
       level: 'Layer 3',
       name: '5 Life Dimensions (Sankalp Life Matrix)',
       tech: 'Multi-Pillar State Calibrator, OKR Horizon Aggregator',
-      description: 'Normalizes all cognitive activity across the five non-negotiable dimensions of human flourishing: Physical, Mental, Relational, Spiritual, and Financial.',
-      components: ['Pillar-Filtered Matrix Views', 'Quarterly Horizon OKR Tracker', 'Daily Habit Streaks & Milestone Checklists', 'Holistic 5-Pillar Balance Telemetry']
+      description: 'Normalizes all cognitive activity across the four core dimensions of human flourishing: Body, Mind, Social, and Money.',
+      components: ['Pillar-Filtered Matrix Views', 'Quarterly Horizon OKR Tracker', 'Daily Habit Streaks & Milestone Checklists', 'Holistic 4-Pillar Balance Telemetry']
     },
     {
       level: 'Layer 4',
@@ -243,11 +243,11 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
       </div>
 
       {/* 2. Navigation Tabs (Prahari Executive Standard) */}
-      <div className="flex items-center gap-2 border-b border-[var(--border-subtle)] pb-2 overflow-x-auto scrollbar-none">
+      <div className="flex items-center gap-2 border-b border-[var(--border-subtle)] pb-2 overflow-x-auto no-scrollbar">
         <button
           type="button"
           onClick={() => setActiveTab('pipeline')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold font-mono tracking-wider uppercase transition-all cursor-pointer select-none ${
+          className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-lg text-xs font-bold font-mono tracking-wider uppercase transition-all cursor-pointer select-none shrink-0 whitespace-nowrap ${
             activeTab === 'pipeline'
               ? 'border border-amber-500/80 bg-amber-500/10 text-amber-600 dark:text-amber-400 shadow-xs'
               : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent'
@@ -260,7 +260,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
         <button
           type="button"
           onClick={() => setActiveTab('ai-model')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold font-mono tracking-wider uppercase transition-all cursor-pointer select-none ${
+          className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-lg text-xs font-bold font-mono tracking-wider uppercase transition-all cursor-pointer select-none shrink-0 whitespace-nowrap ${
             activeTab === 'ai-model'
               ? 'border border-amber-500/80 bg-amber-500/10 text-amber-600 dark:text-amber-400 shadow-xs'
               : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent'
@@ -273,7 +273,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
         <button
           type="button"
           onClick={() => setActiveTab('rules')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold font-mono tracking-wider uppercase transition-all cursor-pointer select-none ${
+          className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-lg text-xs font-bold font-mono tracking-wider uppercase transition-all cursor-pointer select-none shrink-0 whitespace-nowrap ${
             activeTab === 'rules'
               ? 'border border-amber-500/80 bg-amber-500/10 text-amber-600 dark:text-amber-400 shadow-xs'
               : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent'
@@ -286,7 +286,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
         <button
           type="button"
           onClick={() => setActiveTab('research')}
-          className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold font-mono tracking-wider uppercase transition-all cursor-pointer select-none ${
+          className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-lg text-xs font-bold font-mono tracking-wider uppercase transition-all cursor-pointer select-none shrink-0 whitespace-nowrap ${
             activeTab === 'research'
               ? 'border border-amber-500/80 bg-amber-500/10 text-amber-600 dark:text-amber-400 shadow-xs'
               : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent'
@@ -705,7 +705,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 { id: '01', name: 'Kill Passive Backlog Hoarding', description: 'Cap Q1 Urgent at 5–7 max. Never allow flat 50-item lists to trigger limbic freeze.', risk: 'CRITICAL', reports: 12 },
                 { id: '02', name: 'Guard 4-Hour Morning Deep Work Block', description: 'Zero notification interruptions, social pings, or email triaging before 12:00 PM.', risk: 'CRITICAL', reports: 24 },
                 { id: '03', name: '2-Minute Micro-Start on Resistance', description: 'When limbic threat fires, commit only to 120 seconds of caloric initiation.', risk: 'HIGH', reports: 18 },
-                { id: '04', name: '5-Pillar Balance Constraint', description: 'Never zero out any pillar: Mind, Body, Wealth, People, and Spirit flourish together.', risk: 'CRITICAL', reports: 31 },
+                { id: '04', name: '4-Pillar Balance Constraint', description: 'Never zero out any pillar: Body, Mind, Social, and Money flourish together.', risk: 'CRITICAL', reports: 31 },
                 { id: '05', name: 'Zero Algorithmic Dopamine Traps', description: 'No variable-reward recommendation feeds, infinite reels, or algorithmic manipulation.', risk: 'CRITICAL', reports: 16 },
                 { id: '06', name: 'Local-First Cryptographic Data Boundary', description: 'Personal thoughts and reflections remain strictly sealed within device IndexedDB.', risk: 'CRITICAL', reports: 8 },
                 { id: '07', name: 'Ivy Lee Top 6 Sequencing', description: 'Rank the top 6 tasks each morning and complete item N before touching item N+1.', risk: 'HIGH', reports: 14 },
@@ -807,8 +807,8 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 },
                 {
                   rule: 'RULE 06',
-                  title: 'Holistic 5-Pillar Equilibrium',
-                  desc: 'Productivity without physical, mental, relational, spiritual, and financial balance is self-destructive. All five dimensions are tracked concurrently.',
+                  title: 'Holistic 4-Pillar Equilibrium',
+                  desc: 'Productivity without Body, Mind, Social, and Money balance is self-destructive. All four dimensions are tracked concurrently.',
                   icon: ShieldCheck
                 }
               ].map(r => {

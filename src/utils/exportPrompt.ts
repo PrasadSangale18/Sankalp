@@ -664,6 +664,97 @@ export function printExecutivePDFReport(items: Item[]) {
 }
 
 /**
+ * Neutralize spreadsheet formula injection (=, +, -, @, tab, CR)
+ */
+export function sanitizeSpreadsheetCell(value: string): string {
+  const s = value || '';
+  return /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
+}
+
+/**
+ * Exports items to a Microsoft Word (.doc) rich HTML document
+ */
+export function exportToWordDoc(items: Item[]): string {
+  const esc = (s: string) =>
+    (s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+  const dateStr = new Date().toISOString().split('T')[0];
+  const rowsHtml = items
+    .map((i) => {
+      const pillarLabel =
+        i.pillar === 'physical' ? 'Body' : i.pillar === 'mental' ? 'Mind' : i.pillar === 'relational' ? 'Social' : i.pillar === 'financial' ? 'Money' : 'General';
+      return `<tr>
+        <td style="padding:6px 8px;border:1px solid #d1d5db;">${esc(i.title)}</td>
+        <td style="padding:6px 8px;border:1px solid #d1d5db;">${esc(i.type || 'task')}</td>
+        <td style="padding:6px 8px;border:1px solid #d1d5db;">${esc(i.status || 'todo')}</td>
+        <td style="padding:6px 8px;border:1px solid #d1d5db;">${esc(pillarLabel)}</td>
+        <td style="padding:6px 8px;border:1px solid #d1d5db;">${esc(i.priority || 'normal')}</td>
+        <td style="padding:6px 8px;border:1px solid #d1d5db;">${esc((i.body || '').slice(0, 300))}</td>
+      </tr>`;
+    })
+    .join('');
+
+  return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head><meta charset="utf-8"><title>Sankalp Data Export</title></head>
+<body style="font-family:Calibri,Arial,sans-serif;color:#111827;">
+  <h1 style="color:#205C43;margin-bottom:4px;">Sankalp Life OS — Executive Data Export</h1>
+  <p style="color:#4b5563;font-size:12px;margin-top:0;">Generated: ${dateStr} • Records: ${items.length}</p>
+  <table style="border-collapse:collapse;width:100%;font-size:12px;">
+    <thead>
+      <tr style="background:#EAF2E8;color:#205C43;">
+        <th style="padding:8px;border:1px solid #d1d5db;text-align:left;">Title</th>
+        <th style="padding:8px;border:1px solid #d1d5db;text-align:left;">Type</th>
+        <th style="padding:8px;border:1px solid #d1d5db;text-align:left;">Status</th>
+        <th style="padding:8px;border:1px solid #d1d5db;text-align:left;">Pillar</th>
+        <th style="padding:8px;border:1px solid #d1d5db;text-align:left;">Priority</th>
+        <th style="padding:8px;border:1px solid #d1d5db;text-align:left;">Notes</th>
+      </tr>
+    </thead>
+    <tbody>${rowsHtml}</tbody>
+  </table>
+</body>
+</html>`;
+}
+
+/**
+ * Exports items to Plain Text (.txt)
+ */
+export function exportToPlainText(items: Item[]): string {
+  const dateStr = new Date().toISOString().split('T')[0];
+  const lines: string[] = [
+    `SANKALP LIFE OS EXPORT (${dateStr})`,
+    `Records: ${items.length}`,
+    '='.repeat(48),
+    '',
+  ];
+  items.forEach((i, idx) => {
+    lines.push(`${idx + 1}. [${(i.status || 'todo').toUpperCase()}] ${i.title} (${i.type || 'task'})`);
+    if (i.body) lines.push(`   ${i.body.replace(/\n/g, ' ')}`);
+  });
+  return lines.join('\n');
+}
+
+/**
+ * Exports items to structured JSON (.json)
+ */
+export function exportToJSON(items: Item[]): string {
+  return JSON.stringify(
+    {
+      schemaVersion: 'sankalp-v1',
+      exportedAt: new Date().toISOString(),
+      count: items.length,
+      items,
+    },
+    null,
+    2
+  );
+}
+
+/**
  * Utility to trigger browser file download
  */
 export function triggerFileDownload(content: string, filename: string, mimeType: string) {

@@ -383,7 +383,7 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
 
         {/* Time Window Switcher */}
         <div
-          className="flex items-center gap-1 p-1 rounded-xl border self-start sm:self-auto"
+          className="inline-flex items-center gap-1 p-1 rounded-xl border self-start sm:self-auto overflow-x-auto max-w-full"
           style={{
             background: 'var(--bg-surface)',
             borderColor: 'var(--border-default)',
@@ -397,10 +397,10 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
                 setTimeWindow(w);
                 setSelectedDayTasks(null);
               }}
-              className="px-3 py-1.5 rounded-lg text-[13px] font-semibold transition-all cursor-pointer"
+              className="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0"
               style={{
-                background: timeWindow === w ? 'var(--accent-bg)' : 'transparent',
-                color: timeWindow === w ? 'var(--accent-ink)' : 'var(--text-secondary)',
+                background: timeWindow === w ? 'var(--accent-primary)' : 'transparent',
+                color: timeWindow === w ? '#FFFFFF' : 'var(--text-secondary)',
               }}
             >
               {w === '7d' ? 'Last 7 Days' : w === '30d' ? 'Last 30 Days' : 'All Time'}
@@ -428,27 +428,27 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
             <span className="text-[10px] uppercase tracking-wider opacity-80 leading-none">LEVEL</span>
             <span className="text-xl leading-none mt-1">{playerLevel}</span>
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-base font-bold text-slate-900 dark:text-white">
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-2 flex-wrap">
+              <h2 className="text-base font-bold text-[var(--text-primary)]">
                 {playerTitle}
               </h2>
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 font-mono font-bold border border-amber-500/20">
+              <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 font-mono font-bold border border-amber-500/25 whitespace-nowrap">
                 {playerXP} Total XP
               </span>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-xs text-[var(--text-secondary)] mt-0.5">
               Every micro-step, focus sprint, and completed high-leverage task levels up your real-world capability.
             </p>
             {/* XP Progress Bar */}
-            <div className="mt-2.5 flex items-center gap-3">
-              <div className="w-48 sm:w-64 h-2.5 rounded-full bg-[var(--bg-surface-elevated)] overflow-hidden">
+            <div className="mt-2.5 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
+              <div className="w-full sm:w-64 h-2.5 rounded-full bg-[var(--bg-surface-elevated)] overflow-hidden">
                 <div 
                   className="h-full rounded-full bg-[var(--accent-primary)] transition-all duration-500"
                   style={{ width: `${xpProgressPercent}%` }}
                 />
               </div>
-              <span className="text-[11px] font-mono text-[var(--text-secondary)] font-semibold">
+              <span className="text-[11px] font-mono text-[var(--text-secondary)] font-semibold whitespace-nowrap">
                 {xpCurrentLevel} / {xpRequiredForNext} XP to Level {playerLevel + 1}
               </span>
             </div>
@@ -480,37 +480,37 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
         </div>
 
         {/* 3 Life Domains Mini-Scorecard (2nd Brain, Fitness, Business) */}
-        <div className="flex items-center gap-3 shrink-0 flex-wrap sm:flex-nowrap">
+        <div className="grid grid-cols-3 gap-2 sm:flex sm:items-center sm:gap-3 shrink-0 w-full md:w-auto">
           {/* Domain 1: 2nd Brain */}
-          <div className="p-3 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] flex items-center gap-2.5 min-w-[125px]">
-            <div className="w-8 h-8 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
-              <Brain size={16} />
+          <div className="p-2.5 sm:p-3 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] flex items-center gap-2 min-w-0 sm:min-w-[125px]">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0">
+              <Brain size={15} />
             </div>
-            <div>
-              <div className="text-[10px] uppercase font-bold text-[var(--text-tertiary)] font-mono">2nd Brain</div>
-              <div className="text-sm font-black text-[var(--text-primary)] font-mono">{secondBrainNotes.length} Notes</div>
+            <div className="min-w-0">
+              <div className="text-[9px] sm:text-[10px] uppercase font-bold text-[var(--text-tertiary)] font-mono truncate">2nd Brain</div>
+              <div className="text-xs sm:text-sm font-black text-[var(--text-primary)] font-mono truncate">{secondBrainNotes.length} Notes</div>
             </div>
           </div>
 
           {/* Domain 2: Fitness */}
-          <div className="p-3 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] flex items-center gap-2.5 min-w-[125px]">
-            <div className="w-8 h-8 rounded-xl status-badge-success flex items-center justify-center shrink-0">
-              <Dumbbell size={16} />
+          <div className="p-2.5 sm:p-3 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] flex items-center gap-2 min-w-0 sm:min-w-[125px]">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl status-badge-success flex items-center justify-center shrink-0">
+              <Dumbbell size={15} />
             </div>
-            <div>
-              <div className="text-[10px] uppercase font-bold text-[var(--text-tertiary)] font-mono">Fitness</div>
-              <div className="text-sm font-black text-[var(--text-primary)] font-mono">{fitnessHabits.length} Habits</div>
+            <div className="min-w-0">
+              <div className="text-[9px] sm:text-[10px] uppercase font-bold text-[var(--text-tertiary)] font-mono truncate">Fitness</div>
+              <div className="text-xs sm:text-sm font-black text-[var(--text-primary)] font-mono truncate">{fitnessHabits.length} Habits</div>
             </div>
           </div>
 
           {/* Domain 3: Business */}
-          <div className="p-3 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] flex items-center gap-2.5 min-w-[125px]">
-            <div className="w-8 h-8 rounded-xl status-badge-warning flex items-center justify-center shrink-0">
-              <Briefcase size={16} />
+          <div className="p-2.5 sm:p-3 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] flex items-center gap-2 min-w-0 sm:min-w-[125px]">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl status-badge-warning flex items-center justify-center shrink-0">
+              <Briefcase size={15} />
             </div>
-            <div>
-              <div className="text-[10px] uppercase font-bold text-[var(--text-tertiary)] font-mono">Business</div>
-              <div className="text-sm font-black text-[var(--text-primary)] font-mono">{businessItems.length} Moves</div>
+            <div className="min-w-0">
+              <div className="text-[9px] sm:text-[10px] uppercase font-bold text-[var(--text-tertiary)] font-mono truncate">Business</div>
+              <div className="text-xs sm:text-sm font-black text-[var(--text-primary)] font-mono truncate">{businessItems.length} Moves</div>
             </div>
           </div>
         </div>
@@ -642,7 +642,7 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
               {balanceScore}%
             </div>
             <div className="text-[11px] text-[var(--text-secondary)] mt-1">
-              Harmonized across 5 Life Pillars
+              Harmonized across 4 Life Pillars
             </div>
           </div>
         </div>
@@ -1007,7 +1007,7 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-bold text-[var(--text-primary)] flex items-center gap-2">
                 <Target size={16} className="ui-icon-accent" />
-                5 Life Pillars Balance Radar
+                4 Life Pillars Balance Radar
               </h3>
               <span className="text-xs font-mono font-bold text-[var(--text-secondary)]">
                 {allTasks.length} total tasks

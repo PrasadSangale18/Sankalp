@@ -19,7 +19,9 @@ import {
   Plus,
   Flame,
   Zap,
-  BookOpen
+  BookOpen,
+  Dumbbell,
+  Sunrise
 } from 'lucide-react';
 import type { ThemeMode } from '../../types/theme';
 
@@ -53,6 +55,36 @@ export const MobileMoreSheet: React.FC<MobileMoreSheetProps> = ({
   onSignOut: _onSignOut,
 }) => {
   const secondaryModules = [
+    {
+      id: 'study',
+      title: 'Study & Flashcards',
+      subtitle: 'Active recall & 25m study',
+      icon: Brain,
+      color: 'text-sky-500',
+      bg: 'bg-sky-500/10',
+      border: 'border-sky-500/25',
+      badge: 'Mind'
+    },
+    {
+      id: 'fitness',
+      title: 'Fitness & Looksmax',
+      subtitle: 'Workout timer & daily protocol',
+      icon: Dumbbell,
+      color: 'text-emerald-500',
+      bg: 'bg-emerald-500/10',
+      border: 'border-emerald-500/25',
+      badge: 'Body'
+    },
+    {
+      id: 'challenges',
+      title: '21-Day Discipline',
+      subtitle: 'Wake-up & personality streaks',
+      icon: Sunrise,
+      color: 'text-amber-500',
+      bg: 'bg-amber-500/10',
+      border: 'border-amber-500/25',
+      badge: '21D'
+    },
     {
       id: 'analytics',
       title: 'Life Analytics',

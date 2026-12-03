@@ -221,7 +221,7 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
         <button
           type="button"
           onClick={() => onAddTaskClick?.('do')}
-          className="mt-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 shadow-md transition-all cursor-pointer flex items-center gap-1.5"
+          className="mt-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 shadow-md transition-all cursor-pointer flex items-center gap-1.5 border border-emerald-400/30"
         >
           <Plus size={14} />
           <span>Add Next Priority Task</span>
@@ -369,7 +369,7 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
                 soundEngine.playClick();
                 onStartFocus(task);
               }}
-              className="px-5 py-3 rounded-xl text-xs sm:text-sm font-extrabold text-white shadow-lg shadow-amber-500/25 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-700 active:scale-95 transition-all flex items-center gap-2 cursor-pointer border border-amber-400/30 select-none"
+              className="px-5 py-3 rounded-xl text-xs sm:text-sm font-extrabold text-white shadow-lg shadow-emerald-950/30 bg-emerald-600 hover:bg-emerald-500 active:scale-95 transition-all flex items-center gap-2 cursor-pointer border border-emerald-400/30 select-none"
               title="Open full distraction-free Pomodoro Flow Cockpit"
             >
               <Zap size={16} strokeWidth={2.5} className="text-white fill-white" />

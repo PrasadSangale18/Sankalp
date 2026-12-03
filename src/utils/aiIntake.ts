@@ -338,6 +338,51 @@ export function processLocalIntake(rawText: string, existingItems: Item[] = []):
 }
 
 /**
+ * Helper to call either Google Gemini (AIza...) or OpenAI-compatible API
+ */
+async function callAIJsonPrompt(prompt: string, userApiKey: string): Promise<any> {
+  const key = userApiKey.trim();
+  if (key.startsWith('AIza')) {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { temperature: 0.2 }
+        })
+      }
+    );
+    if (!res.ok) throw new Error(`Gemini API error: ${res.statusText}`);
+    const data = await res.json();
+    const content = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    const cleaned = content.replace(/```json/g, '').replace(/```/g, '').trim();
+    return JSON.parse(cleaned);
+  }
+
+  const res = await fetch("https://api.openai.com/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${key}`
+    },
+    body: JSON.stringify({
+      model: "gpt-4o-mini",
+      messages: [{ role: "user", content: prompt }],
+      temperature: 0.2
+    })
+  });
+  if (!res.ok) {
+    throw new Error(`AI API error: ${res.statusText}`);
+  }
+  const data = await res.json();
+  const content = data.choices?.[0]?.message?.content || '';
+  const cleaned = content.replace(/```json/g, '').replace(/```/g, '').trim();
+  return JSON.parse(cleaned);
+}
+
+/**
  * Optional AI caller (with user confirmation & stored API key)
  */
 export async function requestAIBreakdown(
@@ -349,10 +394,10 @@ export async function requestAIBreakdown(
     return generateLocalTaskBreakdown(task);
   }
 
-  // If user provides a key, call the OpenAI-compatible or Anthropic endpoint
+  // If user provides a key, call Gemini or OpenAI
   try {
-    const prompt = `You are a first-principles productivity coach.
-Decompose this task: "${task.title}".
+    const prompt = `You are a First-Principles productivity coach focused on reducing time between action & goal and eliminating brain fog.
+Decompose this task using First Principles into the fastest executable micro-steps: "${task.title}".
 Context/Notes: "${task.body || ''}".
 
 Respond ONLY with valid JSON in this exact schema:
@@ -376,27 +421,7 @@ Respond ONLY with valid JSON in this exact schema:
   "fastestResponsiblePath": "string"
 }`;
 
-    const res = await fetch("https://api.openai.com/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${userApiKey}`
-      },
-      body: JSON.stringify({
-        model: "gpt-4o-mini",
-        messages: [{ role: "user", content: prompt }],
-        temperature: 0.2
-      })
-    });
-
-    if (!res.ok) {
-      throw new Error(`AI API error: ${res.statusText}`);
-    }
-
-    const data = await res.json();
-    const content = data.choices?.[0]?.message?.content;
-    const cleaned = content.replace(/```json/g, '').replace(/```/g, '').trim();
-    const parsed = JSON.parse(cleaned);
+    const parsed = await callAIJsonPrompt(prompt, userApiKey);
 
     return {
       taskTitle: task.title,
@@ -424,5 +449,58 @@ Respond ONLY with valid JSON in this exact schema:
   } catch {
     // Graceful offline fallback
     return generateLocalTaskBreakdown(task);
+  }
+}
+
+export interface AIBulkSortedEntry {
+  title: string;
+  body?: string;
+  type: 'task' | 'note' | 'goal' | 'principle' | 'journal';
+  pillar: PillarId;
+  quadrant: QuadrantId;
+  priority: PriorityLevel;
+}
+
+export async function requestBulkAutoSort(
+  rawText: string,
+  userApiKey?: string
+): Promise<AIBulkSortedEntry[] | null> {
+  if (!userApiKey?.trim() || typeof window === 'undefined' || !navigator.onLine) {
+    return null;
+  }
+  try {
+    const today = new Date().toISOString().split('T')[0];
+    const prompt = `You are Sankalp Life OS auto-organizer.
+Split and organize these raw pasted notes into structured items for Body (physical), Mind (mental), Social (relational), or Money (financial).
+Prepend "[${today}] " to any urgent/dated task or improvement prompt if helpful.
+
+Raw text:
+"""
+${rawText.slice(0, 6000)}
+"""
+
+Respond ONLY with valid JSON array:
+[
+  {
+    "title": "concise actionable title",
+    "body": "optional extra context",
+    "type": "task | note | goal | principle | journal",
+    "pillar": "physical | mental | relational | financial",
+    "quadrant": "do | decide | delegate | delete",
+    "priority": "critical | high | normal | low"
+  }
+]`;
+    const parsed = await callAIJsonPrompt(prompt, userApiKey);
+    if (!Array.isArray(parsed)) return null;
+    return parsed.map((x: any) => ({
+      title: String(x.title || '').trim(),
+      body: x.body ? String(x.body).trim() : undefined,
+      type: (['task', 'note', 'goal', 'principle', 'journal'].includes(x.type) ? x.type : 'task') as AIBulkSortedEntry['type'],
+      pillar: (['physical', 'mental', 'relational', 'financial'].includes(x.pillar) ? x.pillar : 'mental') as PillarId,
+      quadrant: (['do', 'decide', 'delegate', 'delete'].includes(x.quadrant) ? x.quadrant : 'decide') as QuadrantId,
+      priority: (['critical', 'high', 'normal', 'low'].includes(x.priority) ? x.priority : 'normal') as PriorityLevel,
+    })).filter((x) => x.title.length > 0);
+  } catch {
+    return null;
   }
 }

@@ -1,13 +1,10 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { 
   Trophy,
-  CheckSquare, 
   BookOpen, 
   Sparkles, 
-  Compass,
   Flame,
   Clock,
-  Cpu,
   ChevronDown,
   Settings as SettingsIcon,
   LogOut,
@@ -15,8 +12,13 @@ import {
   Sliders,
   Wrench,
   Layers,
-  BookMarked,
-  Target
+  Target,
+  Brain,
+  Dumbbell,
+  Sunrise,
+  Calendar,
+  LayoutDashboard,
+  GitBranch
 } from 'lucide-react';
 import { SidebarToggleButton } from './SidebarToggleButton';
 import { SankalpLogo } from './LifeOSLogo';
@@ -107,29 +109,37 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   const navGroups: NavGroup[] = [
     {
-      category: 'EXECUTION & FOCUS',
+      category: 'CORE',
       items: [
-        { id: 'tasks', name: 'Dashboard', icon: CheckSquare },
-        { id: 'projects', name: 'Projects & Goals', icon: Target },
-        { id: 'focus', name: 'Focus Timer', icon: Clock },
-        { id: 'habits', name: 'Habits & Routines', icon: Flame }
+        { id: 'tasks', name: 'Dashboard', icon: LayoutDashboard },
+        { id: 'projects', name: 'Goals & Principles', icon: Target },
+        { id: 'calendar', name: 'Schedule', icon: Calendar },
+        { id: 'focus', name: 'Deep Work', icon: Clock },
+        { id: 'habits', name: 'Habits', icon: Flame }
       ]
     },
     {
-      category: 'SECOND BRAIN & KNOWLEDGE',
+      category: 'GROWTH',
       items: [
-        { id: 'notes', name: 'Notes & Knowledge', icon: BookOpen },
-        { id: 'journal', name: 'Daily Journal', icon: BookMarked },
-        { id: 'mindmap', name: 'Mind Map', icon: Compass },
-        { id: 'organizer', name: 'Smart Organizer', icon: Cpu }
+        { id: 'study', name: 'Study & Cards', icon: Brain },
+        { id: 'fitness', name: 'Fitness & Looks', icon: Dumbbell },
+        { id: 'challenges', name: '21-Day Plan', icon: Sunrise }
       ]
     },
     {
-      category: 'SYSTEM & TOOLBOX',
+      category: 'SECOND BRAIN',
       items: [
-        { id: 'utils', name: 'Productivity Hub', icon: Wrench },
-        { id: 'analytics', name: 'Life Scoreboard', icon: Trophy },
-        { id: 'architecture', name: 'System Architecture', icon: Layers }
+        { id: 'notes', name: 'Notes & Journal', icon: BookOpen },
+        { id: 'mindmap', name: 'Mind Map', icon: GitBranch },
+        { id: 'organizer', name: 'Organizer', icon: Sparkles }
+      ]
+    },
+    {
+      category: 'SYSTEM',
+      items: [
+        { id: 'analytics', name: 'Scoreboard', icon: Trophy },
+        { id: 'utils', name: 'Tools', icon: Wrench },
+        { id: 'architecture', name: 'Architecture', icon: Layers }
       ]
     }
   ];
@@ -186,10 +196,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
           </div>
 
-          {/* Navigation Items - Clean, uncluttered list without noisy category headers */}
-          <nav className="px-2 py-3 space-y-1 flex-1" aria-label="Main navigation">
+          {/* Navigation Items - Cleanly grouped with subtle dividers */}
+          <nav className="px-2 py-2.5 space-y-2 flex-1" aria-label="Main navigation">
             {navGroups.map((group, idx) => (
-              <div key={group.category || idx} className="space-y-0.5">
+              <div
+                key={group.category || idx}
+                className={`space-y-0.5 ${idx > 0 ? 'pt-2 border-t border-[var(--border-subtle)]' : ''}`}
+              >
+                <div className="px-3 pb-1 text-[9.5px] font-bold tracking-[0.08em] uppercase text-[var(--text-muted)]">
+                  {group.category}
+                </div>
                 <div className="space-y-0.5">
                   {group.items.map((item) => {
                     const Icon = item.icon;
@@ -207,7 +223,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         title={item.name}
                         aria-current={isActive ? 'page' : undefined}
                         aria-label={item.name}
-                        className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13.5px] transition-all group cursor-pointer ${
+                        className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-[13px] transition-all group cursor-pointer ${
                           isActive
                             ? 'sankalp-nav-item-active font-semibold'
                             : 'font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent'
@@ -345,9 +361,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <span className="text-[12px] font-bold text-[var(--text-primary)] block leading-tight truncate">
                 {user?.name || 'Prasad Sangale'}
               </span>
-              <span className="text-[10px] text-[var(--text-secondary)] block leading-none truncate mt-1 font-medium">
-                Founder • Life OS
-              </span>
+              {user?.email && (
+                <span className="text-[10px] text-[var(--text-secondary)] block leading-none truncate mt-1 font-medium">
+                  {user.email}
+                </span>
+              )}
             </div>
             <ChevronDown className={`w-3.5 h-3.5 text-[var(--text-tertiary)] group-hover:text-[var(--text-primary)] shrink-0 transition-transform duration-200 ${showUserMenu ? 'rotate-180' : ''}`} />
           </button>

@@ -1258,16 +1258,6 @@ const TEMPLATES: Record<string, { name: string; description: string; data: MindM
             { id: 'rel-2', text: 'Peer Collaborators & Mentors' },
             { id: 'rel-3', text: 'Community Value Contribution' }
           ]
-        },
-        {
-          id: 'pillar-spi',
-          text: '5. Spiritual (Philosophy & Peace)',
-          pillar: 'spiritual',
-          children: [
-            { id: 'spi-1', text: 'Daily Evening Chronicle & Win Logging' },
-            { id: 'spi-2', text: 'Digital Detox & Prefrontal Micro-Resets' },
-            { id: 'spi-3', text: 'The 5x5 Perspective Filter' }
-          ]
         }
       ]
     }

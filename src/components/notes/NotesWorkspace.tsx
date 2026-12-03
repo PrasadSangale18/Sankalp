@@ -28,14 +28,17 @@ import {
   Quote, 
   Code, 
   Minus, 
-  LayoutList, 
-  LayoutGrid, 
   Layers, 
   ArrowUpRight,
   GitBranch,
-  Share2
+  Share2,
+  Calendar,
+  BookMarked,
+  Send,
+  Clock
 } from 'lucide-react';
 import { NOTE_COLOR_PALETTES } from './noteTheme';
+import { JournalCalendarModal } from './JournalCalendarModal';
 import { 
   calculateWordCount, 
   calculateCharacterCount, 
@@ -72,7 +75,7 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
   const [selectedNotebook, setSelectedNotebook] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [sortOption, setSortOption] = useState<SortOption>('updated');
-  const [layoutMode, setLayoutMode] = useState<'list' | 'cards'>('list');
+  const [noteStyle, setNoteStyle] = useState<'xiaomi' | 'keep' | 'notion'>('xiaomi');
   const [selectedNoteId, setSelectedNoteId] = useState<string | null>(null);
 
   // Editor states
@@ -84,6 +87,15 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
   const [showExportMenu, setShowExportMenu] = useState(false);
   const [showMoreMenu, setShowMoreMenu] = useState(false);
   const [copiedFeedback, setCopiedFeedback] = useState(false);
+
+  // Normal Mode vs Journal Mode + Date-Wise Calendar
+  const [noteMode, setNoteMode] = useState<'normal' | 'journal'>('normal');
+  const [journalInput, setJournalInput] = useState('');
+  const [showJournalCalendar, setShowJournalCalendar] = useState(false);
+  const [selectedJournalDate, setSelectedJournalDate] = useState(() => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  });
 
   // Mobile pane drill-down ('sidebar' | 'list' | 'editor')
   const [mobilePane, setMobilePane] = useState<'sidebar' | 'list' | 'editor'>('list');
@@ -538,6 +550,86 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
               <span>New Note</span>
               <span style={{ marginLeft: "auto", fontSize: 10, opacity: 0.7, fontFamily: "var(--font-mono)" }}>⌘N</span>
             </button>
+
+            {/* Normal Mode vs Journal Mode + Calendar Popup */}
+            <div style={{ display: "flex", gap: 6, marginTop: 8 }}>
+              <div
+                style={{
+                  flex: 1,
+                  display: "grid",
+                  gridTemplateColumns: "1fr 1fr",
+                  padding: 3,
+                  borderRadius: 8,
+                  background: "var(--bg-surface-elevated)",
+                  border: "1px solid var(--border-subtle)"
+                }}
+              >
+                <button
+                  type="button"
+                  onClick={() => setNoteMode('normal')}
+                  style={{
+                    padding: "5px 6px",
+                    borderRadius: 6,
+                    border: "none",
+                    cursor: "pointer",
+                    fontSize: 11.5,
+                    fontWeight: 600,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: 4,
+                    background: noteMode === 'normal' ? "var(--accent-primary)" : "transparent",
+                    color: noteMode === 'normal' ? "#fff" : "var(--text-secondary)"
+                  }}
+                >
+                  <FileText size={12} />
+                  <span>Normal</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setNoteMode('journal');
+                    setSelectedNotebook('Journal');
+                  }}
+                  style={{
+                    padding: "5px 6px",
+                    borderRadius: 6,
+                    border: "none",
+                    cursor: "pointer",
+                    fontSize: 11.5,
+                    fontWeight: 600,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: 4,
+                    background: noteMode === 'journal' ? "var(--accent-primary)" : "transparent",
+                    color: noteMode === 'journal' ? "#fff" : "var(--text-secondary)"
+                  }}
+                >
+                  <BookMarked size={12} />
+                  <span>Journal</span>
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowJournalCalendar(true)}
+                title="Open Date-Wise Journal Calendar"
+                style={{
+                  padding: "0 10px",
+                  borderRadius: 8,
+                  border: "1px solid var(--border-default)",
+                  background: "var(--bg-surface-elevated)",
+                  color: "var(--accent-primary)",
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center"
+                }}
+              >
+                <Calendar size={14} />
+              </button>
+            </div>
           </div>
 
           {/* Quick Search */}
@@ -758,19 +850,59 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
                 <option value="title">Title (A-Z)</option>
               </select>
 
-              <button
-                onClick={() => setLayoutMode(layoutMode === 'list' ? 'cards' : 'list')}
-                className="btn-ghost"
-                style={{ padding: 5, borderRadius: 6 }}
-                title={`Switch to ${layoutMode === 'list' ? 'Card' : 'List'} view`}
+              <div
+                style={{
+                  display: "inline-flex",
+                  padding: 2,
+                  borderRadius: 7,
+                  background: "var(--bg-surface-elevated)",
+                  border: "1px solid var(--border-subtle)",
+                  gap: 2
+                }}
+                title="3-in-1 Notes Mode: Xiaomi Notes, Google Keep, or Notion"
               >
-                {layoutMode === 'list' ? <LayoutGrid size={14} /> : <LayoutList size={14} />}
-              </button>
+                {(
+                  [
+                    { id: 'xiaomi', label: 'Xiaomi' },
+                    { id: 'keep', label: 'Keep' },
+                    { id: 'notion', label: 'Notion' }
+                  ] as const
+                ).map(s => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setNoteStyle(s.id)}
+                    style={{
+                      padding: "3px 7px",
+                      borderRadius: 5,
+                      border: "none",
+                      cursor: "pointer",
+                      fontSize: 10.5,
+                      fontWeight: 600,
+                      background: noteStyle === s.id ? "var(--accent-primary)" : "transparent",
+                      color: noteStyle === s.id ? "#fff" : "var(--text-secondary)"
+                    }}
+                  >
+                    {s.label}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
           {/* Note List Scroll Area */}
-          <div style={{ flex: 1, overflowY: "auto", padding: 8, display: "flex", flexDirection: "column", gap: 6 }}>
+          <div
+            style={{
+              flex: 1,
+              overflowY: "auto",
+              padding: 8,
+              display: noteStyle === 'keep' ? "grid" : "flex",
+              gridTemplateColumns: noteStyle === 'keep' ? "repeat(2, minmax(0, 1fr))" : undefined,
+              flexDirection: noteStyle === 'keep' ? undefined : "column",
+              alignContent: noteStyle === 'keep' ? "start" : undefined,
+              gap: noteStyle === 'notion' ? 3 : 6
+            }}
+          >
             {filteredNotes.map(note => {
               const isSelected = activeNote?.id === note.id;
               const palette = NOTE_COLOR_PALETTES[note.color || 'default'] || NOTE_COLOR_PALETTES.default;
@@ -1112,6 +1244,27 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
                     {isFocusMode ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
                   </button>
 
+                  {/* Calendar Date-Wise Journal Popup */}
+                  <button
+                    type="button"
+                    onClick={() => setShowJournalCalendar(true)}
+                    className="btn-ghost"
+                    style={{
+                      padding: "5px 8px",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 5,
+                      color: "var(--accent-primary)",
+                      fontSize: 12,
+                      fontWeight: 600,
+                      borderRadius: 6
+                    }}
+                    title="Open Journal Calendar (view entries by date)"
+                  >
+                    <Calendar size={14} />
+                    <span className="hidden sm:inline">Calendar</span>
+                  </button>
+
                   {/* Mind Map Visual Link */}
                   {onOpenMindMap && (
                     <button
@@ -1427,6 +1580,77 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
                     <span>{copiedFeedback ? 'Copied!' : 'Share'}</span>
                   </button>
                 </div>
+
+                {/* Journal Mode Auto-Timestamp Quick Entry Bar */}
+                {noteMode === 'journal' && (
+                  <form
+                    onSubmit={async (e) => {
+                      e.preventDefault();
+                      const text = journalInput.trim();
+                      if (!text) return;
+                      const now = new Date();
+                      const dateStr = selectedJournalDate || `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+                      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                      const stampedLine = `[${dateStr} · ${timeStr}] ${text}`;
+
+                      const targetTitle = `Journal — ${dateStr}`;
+                      const existingJournal = allNotes.find(n => !n.deletedAt && n.title === targetTitle);
+
+                      if (existingJournal) {
+                        const updatedBody = existingJournal.body ? `${existingJournal.body}\n${stampedLine}` : stampedLine;
+                        await updateItem(existingJournal.id, { body: updatedBody, type: 'journal', category: 'Journal' });
+                        setSelectedNoteId(existingJournal.id);
+                        if (activeNote?.id === existingJournal.id) {
+                          setBodyText(updatedBody);
+                        }
+                      } else {
+                        const createdId = await addItem({
+                          type: 'journal',
+                          title: targetTitle,
+                          body: stampedLine,
+                          category: 'Journal',
+                          pillar: 'mental',
+                          quadrant: 'decide',
+                        });
+                        if (createdId) setSelectedNoteId(createdId);
+                      }
+                      setJournalInput('');
+                    }}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 8,
+                      padding: '8px 10px',
+                      borderRadius: 10,
+                      background: 'var(--bg-surface-elevated)',
+                      border: '1px solid var(--accent-border)'
+                    }}
+                  >
+                    <Clock size={14} color="var(--accent-primary)" />
+                    <input
+                      value={journalInput}
+                      onChange={e => setJournalInput(e.target.value)}
+                      placeholder={`Journal (${selectedJournalDate}) — type thought, auto-timestamps on Enter...`}
+                      style={{
+                        flex: 1,
+                        border: 'none',
+                        outline: 'none',
+                        background: 'transparent',
+                        color: 'var(--text-primary)',
+                        fontSize: 13
+                      }}
+                    />
+                    <button
+                      type="submit"
+                      disabled={!journalInput.trim()}
+                      className="btn-primary"
+                      style={{ padding: '5px 10px', fontSize: 11.5, borderRadius: 7, display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                    >
+                      <Send size={12} />
+                      <span>Log</span>
+                    </button>
+                  </form>
+                )}
 
                 {/* Clean Title Input */}
                 <input
@@ -1803,6 +2027,44 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
           </div>
         </div>
       )}
+
+      <JournalCalendarModal
+        isOpen={showJournalCalendar}
+        onClose={() => setShowJournalCalendar(false)}
+        notes={allNotes}
+        selectedDate={selectedJournalDate}
+        onSelectDate={(dateStr) => {
+          setSelectedJournalDate(dateStr);
+          setNoteMode('journal');
+        }}
+        onSelectNote={(noteId) => {
+          setSelectedNoteId(noteId);
+          setNoteMode('journal');
+          if (isMobile) setMobilePane('editor');
+        }}
+        onCreateJournalForDate={async (dateStr) => {
+          setSelectedJournalDate(dateStr);
+          setNoteMode('journal');
+          setSelectedNotebook('Journal');
+          const targetTitle = `Journal — ${dateStr}`;
+          const existing = allNotes.find(n => !n.deletedAt && n.title === targetTitle);
+          if (existing) {
+            setSelectedNoteId(existing.id);
+          } else {
+            const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const createdId = await addItem({
+              type: 'journal',
+              title: targetTitle,
+              body: `[${dateStr} · ${nowTime}] Started daily journal.`,
+              category: 'Journal',
+              pillar: 'mental',
+              quadrant: 'decide',
+            });
+            if (createdId) setSelectedNoteId(createdId);
+          }
+          if (isMobile) setMobilePane('editor');
+        }}
+      />
     </div>
   );
 };

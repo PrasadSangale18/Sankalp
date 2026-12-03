@@ -176,11 +176,10 @@ export const TodayView = ({
     const maxPillarTotal = Math.max(...Object.values(pCounts).map(p => p.pending + p.done), 1);
 
     return [
-      { id: 'physical', label: 'Physical', desc: 'Health, Vitality & Energy', pending: Math.round((pCounts.physical.pending / maxPillarTotal) * 100), done: Math.round((pCounts.physical.done / maxPillarTotal) * 100) },
-      { id: 'mental', label: 'Mental', desc: 'Deep Work, Focus & Learning', pending: Math.round((pCounts.mental.pending / maxPillarTotal) * 100), done: Math.round((pCounts.mental.done / maxPillarTotal) * 100) },
-      { id: 'financial', label: 'Financial', desc: 'Investments, Wealth & Assets', pending: Math.round((pCounts.financial.pending / maxPillarTotal) * 100), done: Math.round((pCounts.financial.done / maxPillarTotal) * 100) },
-      { id: 'relational', label: 'Relational', desc: 'Family, Network & Community', pending: Math.round((pCounts.relational.pending / maxPillarTotal) * 100), done: Math.round((pCounts.relational.done / maxPillarTotal) * 100) },
-      { id: 'spiritual', label: 'Spiritual', desc: 'Mindfulness, Purpose & Clarity', pending: Math.round((pCounts.spiritual.pending / maxPillarTotal) * 100), done: Math.round((pCounts.spiritual.done / maxPillarTotal) * 100) }
+      { id: 'physical', label: 'Body', desc: 'Fitness, Looksmax & Vitality', pending: Math.round((pCounts.physical.pending / maxPillarTotal) * 100), done: Math.round((pCounts.physical.done / maxPillarTotal) * 100) },
+      { id: 'mental', label: 'Mind', desc: 'Deep Work, Study & Flashcards', pending: Math.round((pCounts.mental.pending / maxPillarTotal) * 100), done: Math.round((pCounts.mental.done / maxPillarTotal) * 100) },
+      { id: 'relational', label: 'Social', desc: 'Family, Network & Confidence', pending: Math.round((pCounts.relational.pending / maxPillarTotal) * 100), done: Math.round((pCounts.relational.done / maxPillarTotal) * 100) },
+      { id: 'financial', label: 'Money', desc: 'Investments, Wealth & Assets', pending: Math.round((pCounts.financial.pending / maxPillarTotal) * 100), done: Math.round((pCounts.financial.done / maxPillarTotal) * 100) }
     ];
   }, [items]);
 
@@ -382,7 +381,7 @@ export const TodayView = ({
             Hello, {user?.name || "Prasad Sangale"}.
           </h1>
           <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed max-w-4xl">
-            Sankalp Autonomous Engine is online. Continuously calibrating your 5 Life Pillars, Eisenhower priority execution, and personal knowledge workspace to maximize cognitive momentum.
+            Sankalp Autonomous Engine is online. Continuously calibrating your 4 Life Pillars, Eisenhower priority execution, and personal knowledge workspace to maximize cognitive momentum.
           </p>
         </div>
 
@@ -477,7 +476,7 @@ export const TodayView = ({
           </div>
 
           <p className="text-xs text-[var(--text-secondary)] mt-2">
-            Synchronized across 5 Life Pillars
+            Synchronized across 4 Life Pillars
           </p>
         </div>
       </div>

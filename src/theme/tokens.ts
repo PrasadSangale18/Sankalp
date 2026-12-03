@@ -15,11 +15,10 @@ export const BLUE_ACCENT = FOREST_GREEN;
 export const BLUE_HOVER = DEEP_FOREST_GREEN;
 
 export const PILLARS = [
-  { id: "physical",   name: "Physical",   subtitle: "The Foundation",       icon: "Flame",      color: "#00d97e", glow: "rgba(0,217,126,0.22)",  bg: "rgba(0,217,126,0.07)",  border: "rgba(0,217,126,0.22)"  },
-  { id: "mental",     name: "Mental",     subtitle: "The Operating System", icon: "Brain",      color: "#4d9eff", glow: "rgba(77,158,255,0.22)",  bg: "rgba(77,158,255,0.07)", border: "rgba(77,158,255,0.22)" },
-  { id: "relational", name: "Relational", subtitle: "The Support Structure", icon: "Heart",      color: "#ff4d7e", glow: "rgba(255,77,126,0.22)",  bg: "rgba(255,77,126,0.07)", border: "rgba(255,77,126,0.22)" },
-  { id: "spiritual",  name: "Spiritual",  subtitle: "The Compass",           icon: "Star",       color: "#b57bff", glow: "rgba(181,123,255,0.22)", bg: "rgba(181,123,255,0.07)", border: "rgba(181,123,255,0.22)" },
-  { id: "financial",  name: "Financial",  subtitle: "The Amplifier",         icon: "TrendingUp", color: "#06b6d4", glow: "rgba(6,182,212,0.22)",   bg: "rgba(6,182,212,0.07)",  border: "rgba(6,182,212,0.22)"  },
+  { id: "physical",   name: "Body",   subtitle: "Fitness, Looksmax & Vitality",   icon: "Flame",      color: "#00d97e", glow: "rgba(0,217,126,0.22)",  bg: "rgba(0,217,126,0.07)",  border: "rgba(0,217,126,0.22)"  },
+  { id: "mental",     name: "Mind",   subtitle: "Deep Work, Study & Flashcards",  icon: "Brain",      color: "#4d9eff", glow: "rgba(77,158,255,0.22)",  bg: "rgba(77,158,255,0.07)", border: "rgba(77,158,255,0.22)" },
+  { id: "relational", name: "Social", subtitle: "Connection, Charisma & Network", icon: "Heart",      color: "#ff4d7e", glow: "rgba(255,77,126,0.22)",  bg: "rgba(255,77,126,0.07)", border: "rgba(255,77,126,0.22)" },
+  { id: "financial",  name: "Money",  subtitle: "Skills, Leverage & Wealth",      icon: "TrendingUp", color: "#06b6d4", glow: "rgba(6,182,212,0.22)",   bg: "rgba(6,182,212,0.07)",  border: "rgba(6,182,212,0.22)"  },
 ] as const;
 
 export const QUADRANTS = [
@@ -114,6 +113,6 @@ export const THEME = {
   }
 } as const;
 
-export type PillarId = typeof PILLARS[number]["id"];
+export type PillarId = typeof PILLARS[number]["id"] | "spiritual";
 export type QuadrantId = typeof QUADRANTS[number]["id"];
 export type NoteColorId = typeof NOTE_COLORS[number]["id"];

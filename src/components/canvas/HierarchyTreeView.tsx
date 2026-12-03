@@ -124,7 +124,7 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
   }, [items, selectedPillarFilter, typeFilter, searchQuery]);
 
   const unassignedItems = useMemo(() => {
-    const pillarSet = new Set(PILLARS.map(p => p.id));
+    const pillarSet = new Set<string>(PILLARS.map(p => p.id));
     return filteredItems.filter(i => !i.pillar || !pillarSet.has(i.pillar));
   }, [filteredItems]);
 

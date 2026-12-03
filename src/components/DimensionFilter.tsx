@@ -1,5 +1,5 @@
 import React from 'react';
-import { Layers, Activity, Brain, HeartHandshake, Sparkles, DollarSign } from 'lucide-react';
+import { Layers, Activity, Brain, HeartHandshake, DollarSign } from 'lucide-react';
 import type { PillarId } from '../theme/tokens';
 
 export type DimensionFilterId = PillarId | 'all';
@@ -15,11 +15,10 @@ export const DimensionFilter: React.FC<DimensionFilterProps> = ({
 }) => {
   const dimensions: { id: DimensionFilterId; label: string; icon: any; color: string; title?: string }[] = [
     { id: 'all', label: 'All in One', icon: Layers, color: 'text-emerald-500', title: 'All tasks from every pillar' },
-    { id: 'physical', label: 'Physical', icon: Activity, color: 'text-emerald-500' },
-    { id: 'mental', label: 'Mental', icon: Brain, color: 'text-sky-500' },
-    { id: 'relational', label: 'Relational', icon: HeartHandshake, color: 'text-rose-500' },
-    { id: 'spiritual', label: 'Spiritual', icon: Sparkles, color: 'text-purple-500' },
-    { id: 'financial', label: 'Financial', icon: DollarSign, color: 'text-cyan-400' },
+    { id: 'physical', label: 'Body', icon: Activity, color: 'text-emerald-500' },
+    { id: 'mental', label: 'Mind', icon: Brain, color: 'text-sky-500' },
+    { id: 'relational', label: 'Social', icon: HeartHandshake, color: 'text-rose-500' },
+    { id: 'financial', label: 'Money', icon: DollarSign, color: 'text-cyan-400' },
   ];
 
   return (

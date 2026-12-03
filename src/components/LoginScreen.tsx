@@ -1,5 +1,11 @@
 import { useState, useEffect } from 'react';
 import { supabase, hasSupabase } from '../utils/supabaseClient';
+import {
+  evaluatePasswordStrength,
+  getSafeAuthRedirectUrl,
+  isValidEmailFormat,
+  logSecurityEvent,
+} from '../utils/securityAudit';
 import type { User } from '../types';
 import { PillarUniverse } from './PillarUniverse';
 import { SankalpLogo } from './LifeOSLogo';
@@ -27,11 +33,10 @@ interface LoginScreenProps {
 type AuthMode = 'signin' | 'signup' | 'forgot' | 'magic';
 
 const PILLAR_DESCRIPTIONS: Record<string, { title: string; subtitle: string; color: string }> = {
-  physical: { title: 'Physical', subtitle: 'The Foundation — vitality, endurance, recovery', color: '#10B981' },
-  mental: { title: 'Mental', subtitle: 'The Operating System — clarity, cognition, focus', color: '#3B82F6' },
-  financial: { title: 'Financial', subtitle: 'The Amplifier — resources, stewardship, autonomy', color: '#F59E0B' },
-  spiritual: { title: 'Spiritual', subtitle: 'The Compass — purpose, presence, principles', color: '#A855F7' },
-  relational: { title: 'Relational', subtitle: 'The Support Structure — connection, community, empathy', color: '#F43F5E' },
+  physical: { title: 'Body', subtitle: 'Fitness, looksmaxxing, vitality & recovery', color: '#10B981' },
+  mental: { title: 'Mind', subtitle: 'Deep work, study sessions, flashcards & clarity', color: '#3B82F6' },
+  relational: { title: 'Social', subtitle: 'Charisma, connection, community & empathy', color: '#F43F5E' },
+  financial: { title: 'Money', subtitle: 'Skills, leverage, stewardship & wealth', color: '#06B6D4' },
 };
 
 export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
@@ -46,6 +51,21 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
   const [errorMessage, setErrorMessage] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
   const [hoveredPillar, setHoveredPillar] = useState<string | null>(null);
+  const [failedAttempts, setFailedAttempts] = useState(0);
+  const [cooldownUntil, setCooldownUntil] = useState<number>(0);
+  const [cooldownLeft, setCooldownLeft] = useState(0);
+
+  useEffect(() => {
+    if (!cooldownUntil) return;
+    const tick = () => {
+      const rem = Math.max(0, Math.ceil((cooldownUntil - Date.now()) / 1000));
+      setCooldownLeft(rem);
+      if (rem === 0) setCooldownUntil(0);
+    };
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
+  }, [cooldownUntil]);
 
   // Check if session already exists in Supabase on load
   useEffect(() => {
@@ -74,24 +94,89 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
     }
   };
 
+  const passwordStrength = evaluatePasswordStrength(password);
+
+  const handleGoogleOAuth = async () => {
+    if (!hasSupabase || isLoading || cooldownLeft > 0) return;
+    setErrorMessage('');
+    setSuccessMessage('');
+    setIsLoading(true);
+    try {
+      logSecurityEvent('oauth_initiated', 'cloud_pkce');
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: getSafeAuthRedirectUrl(),
+          queryParams: { access_type: 'offline', prompt: 'consent' },
+        },
+      });
+      if (error) throw error;
+    } catch {
+      setErrorMessage('Unable to start Google sign-in right now. Please try email sign-in.');
+      setIsLoading(false);
+    }
+  };
+
+  const handleResendVerification = async () => {
+    if (!hasSupabase || isLoading || !isValidEmailFormat(email)) {
+      setErrorMessage('Enter a valid email address first to resend verification.');
+      return;
+    }
+    setIsLoading(true);
+    setErrorMessage('');
+    try {
+      await supabase.auth.resend({
+        type: 'signup',
+        email: email.trim(),
+        options: { emailRedirectTo: getSafeAuthRedirectUrl() },
+      });
+      logSecurityEvent('verification_resent', 'cloud_pkce', email);
+      setSuccessMessage('If an unverified account exists for that email, a new verification link has been sent.');
+    } catch {
+      setSuccessMessage('If an unverified account exists for that email, a new verification link has been sent.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isLoading) return;
+    if (cooldownLeft > 0) {
+      setErrorMessage(`Too many attempts. Please wait ${cooldownLeft}s before trying again.`);
+      return;
+    }
     setErrorMessage('');
     setSuccessMessage('');
 
     try {
       if (mode === 'signin') {
         if (hasSupabase) {
-          if (!email.trim()) {
-            throw new Error('Please enter your email address.');
+          if (!isValidEmailFormat(email)) {
+            throw new Error('Please enter a valid email address.');
+          }
+          if (!password) {
+            throw new Error('Please enter your password.');
           }
           setIsLoading(true);
           const { data, error } = await supabase.auth.signInWithPassword({
             email: email.trim(),
             password
           });
-          if (error) throw error;
+          if (error) {
+            const nextAttempts = failedAttempts + 1;
+            setFailedAttempts(nextAttempts);
+            logSecurityEvent('login_failed', 'cloud_pkce', email);
+            if (nextAttempts >= 5) {
+              const delaySec = Math.min(60, 15 * (nextAttempts - 4));
+              setCooldownUntil(Date.now() + delaySec * 1000);
+              logSecurityEvent('throttle_triggered', 'cloud_pkce', email);
+            }
+            throw new Error('Invalid email or password. Please verify your credentials.');
+          }
           if (data?.user) {
+            setFailedAttempts(0);
+            logSecurityEvent('login_success', 'cloud_pkce', data.user.email || email);
             await handleLoginSuccess({
               name: data.user.user_metadata?.full_name || data.user.email?.split('@')[0] || 'User',
               email: data.user.email || email.trim()
@@ -115,6 +200,7 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
             }
           }
 
+          logSecurityEvent('login_success', 'local_first', finalEmail);
           await handleLoginSuccess({
             name: finalName,
             email: finalEmail
@@ -123,24 +209,32 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
         }
       } else if (mode === 'signup') {
         if (hasSupabase) {
-          if (!email.trim()) throw new Error('Please enter an email address.');
+          if (!isValidEmailFormat(email)) throw new Error('Please enter a valid email address.');
+          if (!passwordStrength.valid) {
+            throw new Error(passwordStrength.reason || 'Please choose a stronger password.');
+          }
           setIsLoading(true);
+          logSecurityEvent('signup_attempt', 'cloud_pkce', email);
           const { data, error } = await supabase.auth.signUp({
             email: email.trim(),
             password,
             options: {
+              emailRedirectTo: getSafeAuthRedirectUrl(),
               data: { full_name: fullName.trim() }
             }
           });
-          if (error) throw error;
+          if (error) {
+            throw new Error('Unable to complete registration. Please check your details or sign in.');
+          }
           if (data?.session?.user) {
+            logSecurityEvent('login_success', 'cloud_pkce', data.session.user.email || email);
             await handleLoginSuccess({
               name: fullName.trim() || data.session.user.email?.split('@')[0] || 'User',
               email: data.session.user.email || email.trim()
             });
             return;
           } else {
-            setSuccessMessage(`Account created! Check ${email} for confirmation link.`);
+            setSuccessMessage('Verification link dispatched if this email is eligible. Please check your inbox.');
             setIsLoading(false);
             return;
           }
@@ -151,6 +245,7 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
             ? (email.includes('@') ? email.trim() : `${email.toLowerCase().replace(/\s+/g, '.')}@sankalp.local`)
             : 'prasad@lifeos.internal';
 
+          logSecurityEvent('login_success', 'local_first', cleanEmail);
           await handleLoginSuccess({
             name: cleanName.charAt(0).toUpperCase() + cleanName.slice(1),
             email: cleanEmail
@@ -159,15 +254,15 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
         }
       } else if (mode === 'magic') {
         if (hasSupabase) {
-          if (!email.trim()) throw new Error('Please enter an email address.');
+          if (!isValidEmailFormat(email)) throw new Error('Please enter a valid email address.');
           setIsLoading(true);
-          const redirectUrl = window.location.origin + import.meta.env.BASE_URL;
-          const { error } = await supabase.auth.signInWithOtp({
+          const redirectUrl = getSafeAuthRedirectUrl();
+          await supabase.auth.signInWithOtp({
             email: email.trim(),
             options: { emailRedirectTo: redirectUrl }
           });
-          if (error) throw error;
-          setSuccessMessage(`Magic link dispatched to ${email}. Check your inbox.`);
+          logSecurityEvent('magic_link_requested', 'cloud_pkce', email);
+          setSuccessMessage('If your email is eligible, a one-time sign-in link has been sent.');
           setIsLoading(false);
           return;
         } else {
@@ -175,14 +270,14 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
         }
       } else if (mode === 'forgot') {
         if (hasSupabase) {
-          if (!email.trim()) throw new Error('Please enter an email address.');
+          if (!isValidEmailFormat(email)) throw new Error('Please enter a valid email address.');
           setIsLoading(true);
-          const redirectUrl = window.location.origin + import.meta.env.BASE_URL;
-          const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+          const redirectUrl = getSafeAuthRedirectUrl();
+          await supabase.auth.resetPasswordForEmail(email.trim(), {
             redirectTo: redirectUrl
           });
-          if (error) throw error;
-          setSuccessMessage(`Password recovery email sent to ${email}.`);
+          logSecurityEvent('password_reset_requested', 'cloud_pkce', email);
+          setSuccessMessage('If an account exists for that email, recovery instructions have been sent.');
           setIsLoading(false);
           return;
         } else {
@@ -292,20 +387,20 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
               <p className="auth-subtitle">
                 {!hasSupabase 
                   ? 'Your sovereign personal command center. Stored 100% locally on your hardware.'
-                  : mode === 'signin' ? 'Sign in to access your personal command center.' : mode === 'signup' ? 'Begin organizing your life across five core pillars.' : mode === 'magic' ? 'Receive a one-click authentication link in your email.' : 'Enter your email to receive recovery instructions.'}
+                  : mode === 'signin' ? 'Sign in to access your personal command center.' : mode === 'signup' ? 'Begin organizing your life across four core pillars: Body, Mind, Social & Money.' : mode === 'magic' ? 'Receive a one-click authentication link in your email.' : 'Enter your email to receive recovery instructions.'}
               </p>
             </div>
 
             {/* Notification Banners */}
             {errorMessage && (
-              <div className="auth-banner-error" style={{ marginBottom: 16 }}>
+              <div className="auth-banner-error" role="alert" aria-live="assertive" style={{ marginBottom: 16 }}>
                 <AlertCircle size={15} style={{ flexShrink: 0, marginTop: 1 }} />
                 <span>{errorMessage}</span>
               </div>
             )}
 
             {successMessage && (
-              <div className="auth-banner-success" style={{ marginBottom: 16 }}>
+              <div className="auth-banner-success" role="status" aria-live="polite" style={{ marginBottom: 16 }}>
                 <CheckCircle2 size={15} style={{ flexShrink: 0, marginTop: 1 }} />
                 <span>{successMessage}</span>
               </div>
@@ -510,6 +605,33 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
                           {showPassword ? <EyeOff size={14} /> : <Eye size={14} />}
                         </button>
                       </div>
+                      {mode === 'signup' && password.length > 0 && (
+                        <div style={{ marginTop: 6, display: 'flex', flexDirection: 'column', gap: 4 }}>
+                          <div style={{ display: 'flex', gap: 4 }}>
+                            {[1, 2, 3, 4].map((lvl) => (
+                              <div
+                                key={lvl}
+                                style={{
+                                  flex: 1,
+                                  height: 4,
+                                  borderRadius: 4,
+                                  background:
+                                    passwordStrength.score >= lvl
+                                      ? passwordStrength.score >= 3
+                                        ? '#10B981'
+                                        : passwordStrength.score === 2
+                                        ? '#F59E0B'
+                                        : '#EF4444'
+                                      : 'rgba(148, 163, 184, 0.25)',
+                                }}
+                              />
+                            ))}
+                          </div>
+                          <span style={{ fontSize: 11, color: passwordStrength.valid ? '#10B981' : 'var(--login-text-secondary)' }}>
+                            Strength: {passwordStrength.label} {passwordStrength.reason ? `— ${passwordStrength.reason}` : ''}
+                          </span>
+                        </div>
+                      )}
                     </div>
                   )}
 
@@ -522,7 +644,7 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
                   <div className="reveal-init reveal-5" style={{ marginTop: 4 }}>
                     <button
                       type="submit"
-                      disabled={isLoading}
+                      disabled={isLoading || cooldownLeft > 0}
                       className="btn-submit"
                     >
                       {isLoading ? (
@@ -530,6 +652,8 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
                           <Loader2 size={16} style={{ animation: 'ring-spin 1s linear infinite' }} />
                           <span>{mode === 'signin' ? 'Signing in…' : mode === 'signup' ? 'Creating workspace…' : mode === 'magic' ? 'Sending link…' : 'Sending reset email…'}</span>
                         </>
+                      ) : cooldownLeft > 0 ? (
+                        <span>Wait {cooldownLeft}s before retrying</span>
                       ) : (
                         <>
                           <span>
@@ -544,6 +668,45 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
                     </button>
                   </div>
                 </form>
+
+                {hasSupabase && (mode === 'signin' || mode === 'signup') && (
+                  <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 8 }}>
+                    <button
+                      type="button"
+                      onClick={handleGoogleOAuth}
+                      disabled={isLoading || cooldownLeft > 0}
+                      className="auth-link-btn"
+                      style={{
+                        width: '100%',
+                        padding: '10px 14px',
+                        borderRadius: 12,
+                        border: '1px solid var(--login-border)',
+                        background: 'var(--login-input-bg)',
+                        color: 'var(--login-text-primary)',
+                        fontSize: 13,
+                        fontWeight: 600,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: 8,
+                        cursor: 'pointer',
+                      }}
+                    >
+                      <span>Continue with Google (PKCE)</span>
+                    </button>
+                    {mode === 'signup' && (
+                      <button
+                        type="button"
+                        onClick={handleResendVerification}
+                        disabled={isLoading}
+                        className="auth-link-btn"
+                        style={{ fontSize: 11.5, textAlign: 'center', opacity: 0.85 }}
+                      >
+                        Resend verification email
+                      </button>
+                    )}
+                  </div>
+                )}
 
                 <div className="auth-mode-links">
                   {mode === 'signin' ? (
@@ -573,21 +736,21 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
               </>
             )}
 
-            {/* Micro Telemetry Footer */}
+            {/* Honest Security Posture Footer */}
             <div className="auth-telemetry-strip">
               <div className="auth-telemetry-item">
                 <Zap size={11} color="var(--login-accent)" />
-                <span>Zero Cloud Lock-in</span>
+                <span>{hasSupabase ? 'PKCE Cloud Auth' : 'Local-First Mode'}</span>
               </div>
               <span>•</span>
               <div className="auth-telemetry-item">
                 <ShieldCheck size={11} color="#10B981" />
-                <span>Encrypted IndexedDB</span>
+                <span>{hasSupabase ? 'Postgres RLS Isolated' : 'Device IndexedDB'}</span>
               </div>
               <span>•</span>
               <div className="auth-telemetry-item">
                 <Compass size={11} color="#3B82F6" />
-                <span>31 Decision Tools</span>
+                <span>4 Life Pillars</span>
               </div>
             </div>
 

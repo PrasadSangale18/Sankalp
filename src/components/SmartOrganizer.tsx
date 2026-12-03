@@ -3,6 +3,7 @@ import { useStore } from '../store';
 import { fuzzyFindDuplicates, cleanupText } from '../utils/smartOrganizerLogic';
 import { parseImport } from '../utils/importLogic';
 import type { ImportItem } from '../utils/importLogic';
+import { requestBulkAutoSort } from '../utils/aiIntake';
 import type { Item, ItemType } from '../types';
 import { v4 as uuidv4 } from 'uuid';
 import { 
@@ -20,7 +21,8 @@ import {
   UploadCloud, 
   FileSpreadsheet, 
   Download, 
-  Loader2 
+  Loader2,
+  Key
 } from 'lucide-react';
 import { MetricCard } from './common/MetricCard';
 import { Badge } from './common/Badge';
@@ -48,6 +50,7 @@ export const SmartOrganizer = () => {
   const [selectedItemIds, setSelectedItemIds] = useState<Set<string>>(new Set());
   const [lastBatchId, setLastBatchId] = useState<string | null>(null);
   const [committedStats, setCommittedStats] = useState<{ tasks: number; notes: number } | null>(null);
+  const [aiKey, setAiKey] = useState(() => (typeof window !== 'undefined' ? localStorage.getItem('lifeos_user_ai_key') || '' : ''));
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Duplicates
@@ -153,17 +156,44 @@ export const SmartOrganizer = () => {
     if (file) processFile(file);
   };
 
-  const handleParseBulk = () => {
+  const handleParseBulk = async () => {
     if (!bulkText.trim()) return;
     
-    // Smooth progress simulation (inspired by Prahari batch NLP engine)
     setBulkStage('processing');
-    setProgress(15);
-    
-    setTimeout(() => {
-      setProgress(60);
-    }, 150);
+    setProgress(25);
 
+    if (aiKey.trim()) {
+      localStorage.setItem('lifeos_user_ai_key', aiKey.trim());
+      const aiSorted = await requestBulkAutoSort(bulkText, aiKey.trim());
+      if (aiSorted && aiSorted.length > 0) {
+        setProgress(100);
+        const mapped: ImportItem[] = aiSorted.map((entry) => ({
+          id: uuidv4(),
+          rawText: entry.title,
+          normalizedHash: entry.title.toLowerCase().replace(/[^a-z0-9]/g, ''),
+          suggestedTitle: entry.title,
+          suggestedBody: entry.body,
+          suggestedType: entry.type,
+          suggestedPillar: entry.pillar,
+          suggestedQuadrant: entry.quadrant,
+          suggestedPriority: entry.priority,
+          suggestedTags: [],
+          suggestedPrivate: false,
+          hasDashChain: entry.title.includes('->') || entry.title.includes('→'),
+          confidence: 0.96,
+          isDuplicate: false,
+          isNearDuplicate: false,
+          status: 'approved',
+        }));
+        setParsedBulkItems(mapped);
+        setSelectedItemIds(new Set(mapped.map(i => i.id)));
+        setBulkStage('preview');
+        addToast('AI Auto-Sort Complete', `${mapped.length} items arranged by pillar & priority.`, 'success');
+        return;
+      }
+    }
+
+    setProgress(70);
     setTimeout(() => {
       setProgress(100);
       const result = parseImport(bulkText, items);
@@ -171,7 +201,7 @@ export const SmartOrganizer = () => {
       setSelectedItemIds(new Set(result.items.map(i => i.id)));
       setBulkStage('preview');
       addToast('Atomization Complete', `${result.items.length} items parsed & categorized.`, 'success');
-    }, 350);
+    }, 200);
   };
 
   const handleToggleSelect = (id: string) => {
@@ -333,13 +363,28 @@ export const SmartOrganizer = () => {
                   </div>
                 </div>
 
+                {/* Optional Gemini / OpenAI API Key for AI Auto-Sort */}
+                <div style={{ display: "flex", alignItems: "center", gap: 6, background: "var(--bg-surface-elevated)", padding: "5px 10px", borderRadius: 10, border: "1px solid var(--border-subtle)" }}>
+                  <Key size={13} color="var(--accent-primary)" />
+                  <input
+                    type="password"
+                    value={aiKey}
+                    onChange={(e) => {
+                      setAiKey(e.target.value);
+                      localStorage.setItem('lifeos_user_ai_key', e.target.value);
+                    }}
+                    placeholder="Optional Gemini (AIza...) or OpenAI key for AI Auto-Sort"
+                    style={{ border: "none", outline: "none", background: "transparent", color: "var(--text-primary)", fontSize: 11.5, width: 250 }}
+                  />
+                </div>
+
                 {/* Template & Preset Actions */}
                 <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                   <button
                     type="button"
                     onClick={handleDownloadTemplate}
                     className="btn-ghost"
-                    style={{ fontSize: 12, padding: "6px 12px", border: "1px solid var(--border-default)", gap: 6 }}
+                    style={{ fontSize: 12, padding: "6px 12px", border: "1px solid var(--border-default)", gap: 6, whiteSpace: "nowrap" }}
                   >
                     <Download size={13} />
                     <span>CSV Template</span>
@@ -477,7 +522,7 @@ export const SmartOrganizer = () => {
                   onClick={handleParseBulk}
                   disabled={!bulkText.trim()}
                   className="btn-primary"
-                  style={{ gap: 8, padding: "10px 22px", fontSize: 13.5, fontWeight: 650, opacity: bulkText.trim() ? 1 : 0.5 }}
+                  style={{ gap: 8, padding: "10px 22px", fontSize: 13.5, fontWeight: 650, whiteSpace: "nowrap", opacity: bulkText.trim() ? 1 : 0.5 }}
                 >
                   <Wand2 size={15} />
                   <span>⚡ Parse & Atomize Bulk Input</span>

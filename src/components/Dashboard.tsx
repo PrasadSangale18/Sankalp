@@ -124,7 +124,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
   onViewChange
 }) => {
   const items = useStore(state => state.items);
-  const PILLAR_CYCLE: (PillarId | 'all')[] = ['all', 'physical', 'mental', 'relational', 'spiritual', 'financial'];
+  const PILLAR_CYCLE: (PillarId | 'all')[] = ['all', 'physical', 'mental', 'relational', 'financial'];
   const handleCyclePillar = () => {
     if (!onSelectPillar) return;
     const currentIndex = PILLAR_CYCLE.indexOf(activePillar);
@@ -572,15 +572,14 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 >
                   <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--accent-ink)] font-bold flex items-center gap-1.5">
                     <Sparkles size={12} />
-                    <span>5 Pillars Balance</span>
+                    <span>4 Pillars Balance</span>
                   </span>
                   <div className="space-y-2">
                     {[
-                      { label: 'Mind (Mental)', data: lifeProgression.mental, color: '#4d9eff' },
                       { label: 'Body (Physical)', data: lifeProgression.physical, color: '#00d97e' },
-                      { label: 'Wealth (Financial)', data: lifeProgression.financial, color: '#06b6d4' },
-                      { label: 'People (Relational)', data: lifeProgression.relational, color: '#ff4d7e' },
-                      { label: 'Spirit (Spiritual)', data: lifeProgression.spiritual, color: '#b57bff' },
+                      { label: 'Mind (Mental)', data: lifeProgression.mental, color: '#4d9eff' },
+                      { label: 'Social (Relational)', data: lifeProgression.relational, color: '#ff4d7e' },
+                      { label: 'Money (Financial)', data: lifeProgression.financial, color: '#06b6d4' },
                     ].map(p => (
                       <div key={p.label} className="space-y-1">
                         <div className="flex items-center justify-between text-xs">
@@ -674,7 +673,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   onAddTaskClick('do');
                 }
               }}
-              className="h-9 px-3.5 rounded-xl text-xs font-bold text-white shadow-md shadow-orange-500/20 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-700 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer border border-amber-400/30 select-none whitespace-nowrap"
+              className="h-9 px-3.5 rounded-xl text-xs font-bold text-white shadow-md shadow-emerald-950/30 bg-emerald-600 hover:bg-emerald-500 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer border border-emerald-400/30 select-none whitespace-nowrap"
               title="Launch AI Deep Work Flow Session"
             >
               <Zap size={14} strokeWidth={2.5} className="text-white fill-white" />
@@ -906,11 +905,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
             >
               {[
                 { id: 'all', label: 'All', icon: Globe, count: items.filter(i => !i.deletedAt && !i.isArchived && (i.type === 'task' || !i.type)).length },
-                { id: 'mental', label: 'Mind', icon: Brain, count: lifeProgression.mental.total },
                 { id: 'physical', label: 'Body', icon: Flame, count: lifeProgression.physical.total },
-                { id: 'financial', label: 'Wealth', icon: Briefcase, count: lifeProgression.financial.total },
-                { id: 'relational', label: 'People', icon: HeartHandshake, count: lifeProgression.relational.total },
-                { id: 'spiritual', label: 'Spirit', icon: Sparkles, count: lifeProgression.spiritual.total }
+                { id: 'mental', label: 'Mind', icon: Brain, count: lifeProgression.mental.total },
+                { id: 'relational', label: 'Social', icon: HeartHandshake, count: lifeProgression.relational.total },
+                { id: 'financial', label: 'Money', icon: Briefcase, count: lifeProgression.financial.total }
               ].map(p => {
                 const PIcon = p.icon;
                 const isActive = activePillar === p.id;
@@ -1210,7 +1208,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 <div>
                   <h4 className="text-sm font-bold text-[var(--text-primary)] flex items-center gap-2">
                     <Layers size={16} className="ui-icon-accent" />
-                    <span>5 Life Pillars Systemic Balance</span>
+                    <span>4 Life Pillars Systemic Balance</span>
                   </h4>
                   <p className="text-xs text-[var(--text-secondary)]">Continuous cognitive calibration across all five vital dimensions</p>
                 </div>
@@ -1223,13 +1221,12 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
                 {[
-                  { name: 'Physical', data: lifeProgression.physical, color: 'from-emerald-500 to-green-600', icon: Activity, id: 'physical' as PillarId },
-                  { name: 'Mental', data: lifeProgression.mental, color: 'from-sky-500 to-blue-600', icon: Brain, id: 'mental' as PillarId },
-                  { name: 'Relational', data: lifeProgression.relational, color: 'from-rose-500 to-pink-600', icon: HeartHandshake, id: 'relational' as PillarId },
-                  { name: 'Spiritual', data: lifeProgression.spiritual, color: 'from-purple-500 to-indigo-600', icon: Sparkles, id: 'spiritual' as PillarId },
-                  { name: 'Financial', data: lifeProgression.financial, color: 'from-cyan-500 to-teal-600', icon: DollarSign, id: 'financial' as PillarId },
+                  { name: 'Body', data: lifeProgression.physical, color: 'from-emerald-500 to-green-600', icon: Activity, id: 'physical' as PillarId },
+                  { name: 'Mind', data: lifeProgression.mental, color: 'from-sky-500 to-blue-600', icon: Brain, id: 'mental' as PillarId },
+                  { name: 'Social', data: lifeProgression.relational, color: 'from-rose-500 to-pink-600', icon: HeartHandshake, id: 'relational' as PillarId },
+                  { name: 'Money', data: lifeProgression.financial, color: 'from-cyan-500 to-teal-600', icon: DollarSign, id: 'financial' as PillarId },
                 ].map(p => {
                   const PIcon = p.icon;
                   return (

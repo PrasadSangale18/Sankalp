@@ -67,7 +67,7 @@ export const SectionDirectoryModal: React.FC<SectionDirectoryModalProps> = ({
         'Eisenhower Action Matrix with drag-and-drop quadrant reordering',
         'Daily Morning Frog auto-selection based on highest cognitive impact',
         'Circadian biological prime time alignment and velocity telemetry',
-        '5-Pillar workload filtering (Physical, Mental, Relational, Spiritual, Financial)'
+        '4-Pillar workload filtering (Body, Mind, Social, Money)'
       ],
       bestUsedFor: 'Starting your morning, triaging new requests, and executing your 3-5 MITs without overwhelm.',
       statusBadge: `${totalActive} Active (${q1Count} Q1 Urgent)`
@@ -174,7 +174,7 @@ export const SectionDirectoryModal: React.FC<SectionDirectoryModalProps> = ({
       accentBorder: 'border-indigo-500/30',
       description: 'Empirical velocity diagnostics that measure real output rather than illusory busywork. Tracks pillar distribution and cognitive exhaustion risks.',
       keyFeatures: [
-        'Pillar Balance Radar (Physical, Mental, Relational, Spiritual, Financial)',
+        'Pillar Balance Radar (Body, Mind, Social, Money)',
         '7-Day rolling completion velocity and throughput tracking',
         'Estimation calibration ratio: Estimated time vs Actual elapsed time',
         'Prefrontal cortex cognitive load and decision fatigue index'

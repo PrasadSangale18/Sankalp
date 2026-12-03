@@ -44,9 +44,12 @@ interface PromptWiseModalProps {
 export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModalProps) => {
   const { addToast } = useToast();
   const items = useStore(s => s.items);
+  const addItem = useStore(s => s.addItem);
 
-  // Tab: 'library' | 'playground' | 'optimizer' | 'generator' | 'learn_faster'
-  const [activeTab, setActiveTab] = useState<'library' | 'playground' | 'optimizer' | 'generator' | 'learn_faster'>('library');
+  // Tab: 'library' | 'playground' | 'optimizer' | 'generator' | 'learn_faster' | 'improve'
+  const [activeTab, setActiveTab] = useState<'library' | 'playground' | 'optimizer' | 'generator' | 'learn_faster' | 'improve'>('library');
+  const [improveInput, setImproveInput] = useState('');
+  const [improveArea, setImproveArea] = useState<'UI/UX' | 'Notes' | 'Tasks' | 'Speed' | 'Mobile'>('UI/UX');
 
   // Generator States
   const [scope, setScope] = useState<'today' | 'open' | 'all' | 'single'>(initialTask ? 'single' : 'today');
@@ -517,6 +520,19 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
             >
               <Sparkles size={13} />
               <span>Learn Faster</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('improve')}
+              className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all shrink-0 ${
+                activeTab === 'improve'
+                  ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] shadow-xs'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              <Wand2 size={13} />
+              <span>Improve Website</span>
             </button>
           </div>
 
@@ -1123,6 +1139,128 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
           {/* TAB 5: USE AI TO LEARN ANYTHING FASTER (MORITZ KREMB) */}
           {activeTab === 'learn_faster' && (
             <LearnAnythingFasterTab />
+          )}
+
+          {/* TAB 6: AUTO-DATED WEBSITE IMPROVEMENT PROMPT & TASK LOG */}
+          {activeTab === 'improve' && (
+            <div className="space-y-4">
+              <div className="p-4 rounded-2xl border border-slate-200/80 dark:border-white/[0.08] bg-slate-50/70 dark:bg-white/[0.02] space-y-3">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <div>
+                    <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                      Website Improvement Prompt (Auto-Dated)
+                    </h4>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      Automatically prepends the current date &amp; time in front of both your saved improvement message and actionable task.
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    {(['UI/UX', 'Notes', 'Tasks', 'Speed', 'Mobile'] as const).map((area) => (
+                      <button
+                        key={area}
+                        type="button"
+                        onClick={() => setImproveArea(area)}
+                        className={`px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer transition-all ${
+                          improveArea === area
+                            ? 'bg-[var(--accent-primary)] text-[var(--accent-text)]'
+                            : 'bg-slate-200/70 dark:bg-white/[0.06] text-slate-600 dark:text-slate-300'
+                        }`}
+                      >
+                        {area}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <textarea
+                  value={improveInput}
+                  onChange={(e) => setImproveInput(e.target.value)}
+                  rows={3}
+                  placeholder="Describe what to improve in Sankalp (e.g., 'Make mobile dashboard cards more compact' or 'Add keyboard shortcut for Mind Map')..."
+                  className="ui-input w-full text-xs p-3 resize-y"
+                />
+
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                    Prefix: [{new Date().toISOString().slice(0, 16).replace('T', ' ')}] [{improveArea}]
+                  </span>
+                  <button
+                    type="button"
+                    disabled={!improveInput.trim()}
+                    onClick={async () => {
+                      const raw = improveInput.trim();
+                      if (!raw) return;
+                      const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ');
+                      const datedText = `[${stamp}] [${improveArea}] ${raw}`;
+                      await addItem({
+                        type: 'note',
+                        title: datedText,
+                        body: `Website Improvement Message:\n${datedText}`,
+                        pillar: 'mental',
+                        tags: ['website-improvement', improveArea.toLowerCase()],
+                      });
+                      await addItem({
+                        type: 'task',
+                        title: datedText,
+                        body: `Actionable improvement logged from PromptWise: ${datedText}`,
+                        pillar: 'mental',
+                        quadrant: 'do',
+                        priority: 'high',
+                        status: 'todo',
+                        tags: ['website-improvement'],
+                      });
+                      setImproveInput('');
+                      addToast('Improvement Logged', `Saved dated message & task: ${stamp}`, 'success');
+                    }}
+                    className="px-4 py-2 rounded-full bg-[var(--accent-primary)] text-[var(--accent-text)] text-xs font-semibold cursor-pointer disabled:opacity-50"
+                  >
+                    Save Dated Message &amp; Task
+                  </button>
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <h5 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Logged Website Improvements ({items.filter((i) => !i.deletedAt && i.tags?.includes('website-improvement')).length})
+                </h5>
+                <div className="space-y-1.5 max-h-60 overflow-y-auto">
+                  {items
+                    .filter((i) => !i.deletedAt && i.tags?.includes('website-improvement'))
+                    .sort((a, b) => b.createdAt - a.createdAt)
+                    .map((entry) => (
+                      <div
+                        key={entry.id}
+                        className="p-2.5 rounded-xl border border-slate-200/80 dark:border-white/[0.08] bg-white/60 dark:bg-white/[0.02] flex items-center justify-between gap-2 text-xs"
+                      >
+                        <div className="min-w-0">
+                          <span className="inline-block px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-500 font-semibold text-[10px] mr-2 uppercase">
+                            {entry.type}
+                          </span>
+                          <span className="text-slate-800 dark:text-slate-200 font-medium break-words">
+                            {entry.title}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            navigator.clipboard?.writeText(entry.title);
+                            addToast('Copied', 'Improvement prompt copied to clipboard.', 'info');
+                          }}
+                          className="p-1.5 rounded-lg hover:bg-slate-200/60 dark:hover:bg-white/[0.08] text-slate-500 cursor-pointer shrink-0"
+                          title="Copy dated improvement prompt"
+                        >
+                          <Copy size={13} />
+                        </button>
+                      </div>
+                    ))}
+                  {items.filter((i) => !i.deletedAt && i.tags?.includes('website-improvement')).length === 0 && (
+                    <div className="text-xs text-slate-500 dark:text-slate-400 py-4 text-center">
+                      No website improvement prompts logged yet. Add one above to auto-stamp the date on both your message and task.
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
           )}
 
         </div>
