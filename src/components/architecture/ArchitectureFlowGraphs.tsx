@@ -423,13 +423,14 @@ export const ArchitectureFlowGraphs: React.FC = () => {
           </div>
         </div>
 
-        {/* Visual Distribution Bars for the 4 Active Pillars */}
+        {/* Visual Distribution Bars for the 5 Pillars */}
         <div className="space-y-3.5">
           {[
-            { id: 'physical', label: 'Body (Fitness & Looksmax)', icon: '⚡', color: 'bg-emerald-500', count: pillarStats.counts.physical, pct: pillarStats.percentages.physical },
-            { id: 'mental', label: 'Mind (Study & Deep Work)', icon: '🧠', color: 'bg-blue-500', count: pillarStats.counts.mental, pct: pillarStats.percentages.mental },
-            { id: 'relational', label: 'Social (Charisma & Bonds)', icon: '❤️', color: 'bg-rose-500', count: pillarStats.counts.relational, pct: pillarStats.percentages.relational },
-            { id: 'financial', label: 'Money (Career & Wealth)', icon: '💼', color: 'bg-cyan-500', count: pillarStats.counts.financial, pct: pillarStats.percentages.financial },
+            { id: 'physical', label: 'Physical Vitality', icon: '⚡', color: 'bg-emerald-500', count: pillarStats.counts.physical, pct: pillarStats.percentages.physical },
+            { id: 'mental', label: 'Mental Mastery', icon: '🧠', color: 'bg-blue-500', count: pillarStats.counts.mental, pct: pillarStats.percentages.mental },
+            { id: 'financial', label: 'Financial Freedom', icon: '💼', color: 'bg-amber-500', count: pillarStats.counts.financial, pct: pillarStats.percentages.financial },
+            { id: 'relational', label: 'Relationships & Family', icon: '❤️', color: 'bg-purple-500', count: pillarStats.counts.relational, pct: pillarStats.percentages.relational },
+            { id: 'spiritual', label: 'Spiritual Purpose & Peace', icon: '🧘', color: 'bg-rose-500', count: pillarStats.counts.spiritual, pct: pillarStats.percentages.spiritual },
           ].map(p => (
             <div key={p.id} className="space-y-1">
               <div className="flex items-center justify-between text-xs">

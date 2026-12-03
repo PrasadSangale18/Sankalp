@@ -61,14 +61,14 @@ const PIPELINE_STEPS: PipelineStep[] = [
     id: 'triage',
     number: '02',
     title: 'Cognitive Triage & Pillars',
-    shortDesc: 'Auto-categorization into the 4 Life Pillars: Body, Mind, Social & Money.',
+    shortDesc: 'Auto-categorization into the 5 Life Pillars: Mind, Body, Wealth, People & Spirit.',
     icon: Brain,
     color: 'from-sky-500 to-blue-600',
     details: {
       whatHappens: 'Tasks are categorized so no single life sector is neglected at the expense of another.',
       userAction: 'Select or let AI suggest the appropriate Life Pillar and urgency tier.',
       systemAction: 'Tags with pillar metadata and calculates balanced workload distribution across your weekly progression.',
-      activeComponents: ['4-Pillar Engine', 'Cognitive Triage', 'Life Scoreboard Rollup'],
+      activeComponents: ['5-Pillar Engine', 'Cognitive Triage', 'Life Scoreboard Rollup'],
       benefit: 'Prevents career burnout by ensuring Physical Vitality and Mental Peace receive equal visibility.'
     }
   },
@@ -483,17 +483,18 @@ export const SankalpVisualArchitecture: React.FC<SankalpVisualArchitectureProps>
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold font-mono uppercase tracking-wider text-[var(--accent-ink)] flex items-center gap-1.5">
               <ShieldCheck size={14} />
-              <span>4 Pillars Balance Radar • Anti-Burnout Life Wheel</span>
+              <span>5 Pillars Balance Radar • Anti-Burnout Life Wheel</span>
             </span>
             <span className="text-[10px] font-mono text-[var(--text-muted)]">Holistic Human Health</span>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
             {[
-              { name: 'Body (Fitness & Looksmax)', icon: '🏋️', goal: 'Workout, skincare, sleep, vitality', color: 'from-emerald-500/20 to-teal-500/20 text-emerald-600 dark:text-emerald-400' },
-              { name: 'Mind (Study & Flashcards)', icon: '🧠', goal: 'Deep work, flashcards, focus', color: 'from-sky-500/20 to-blue-500/20 text-sky-600 dark:text-sky-400' },
-              { name: 'Social (Charisma & Bonds)', icon: '❤️', goal: 'Family, confidence, network', color: 'from-rose-500/20 to-pink-500/20 text-rose-600 dark:text-rose-400' },
-              { name: 'Money (Skills & Wealth)', icon: '💰', goal: 'Career, proof, income, assets', color: 'from-cyan-500/20 to-teal-500/20 text-cyan-600 dark:text-cyan-400' },
+              { name: 'Physical (Body)', icon: '🏋️', goal: 'Exercise, sleep, vitality', color: 'from-emerald-500/20 to-teal-500/20 text-emerald-600 dark:text-emerald-400' },
+              { name: 'Mental (Mind)', icon: '🧠', goal: 'Learning, deep work, memory', color: 'from-sky-500/20 to-blue-500/20 text-sky-600 dark:text-sky-400' },
+              { name: 'Financial (Wealth)', icon: '💰', goal: 'Budget, savings, assets', color: 'from-violet-500/20 to-purple-500/20 text-violet-600 dark:text-violet-400' },
+              { name: 'Relational (Love)', icon: '❤️', goal: 'Family, friends, bonds', color: 'from-rose-500/20 to-pink-500/20 text-rose-600 dark:text-rose-400' },
+              { name: 'Spiritual (Peace)', icon: '🕊️', goal: 'Mindfulness, ethics, calm', color: 'from-amber-500/20 to-orange-500/20 text-amber-600 dark:text-amber-400' },
             ].map(pillar => (
               <div
                 key={pillar.name}
