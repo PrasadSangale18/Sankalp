@@ -1,95 +1,83 @@
 import React from 'react';
 
+export type SankalpLogoSize = 'sm' | 'md' | 'lg' | number;
+
 export interface SankalpLogoProps {
   variant?: 'full' | 'compact' | 'icon' | 'wordmark' | 'hero';
-  size?: 'sm' | 'md' | 'lg' | number;
+  size?: SankalpLogoSize;
   className?: string;
   showTagline?: boolean;
   showAccent?: boolean;
 }
 
-const resolvePixelSize = (size: SankalpLogoProps['size']): number => {
-  if (typeof size === 'number') return size;
-  if (size === 'sm') return 20;
-  if (size === 'lg') return 40;
-  return 28;
+const SIZE_MAP: Record<'sm' | 'md' | 'lg', number> = {
+  sm: 20,
+  md: 28,
+  lg: 40,
 };
 
 export const SankalpLogo: React.FC<SankalpLogoProps> = ({
   variant = 'full',
-  size = 28,
+  size = 'md',
   className = '',
   showTagline = true,
   showAccent = true,
 }) => {
-  const px = resolvePixelSize(size);
+  const pxSize = typeof size === 'number' ? size : SIZE_MAP[size];
 
   return (
     <div
       className={`inline-flex items-center gap-2.5 select-none ${className}`}
       style={{ userSelect: 'none' }}
     >
-      {/* 1. Architectural Chamfered 'S' Prism Monogram */}
+      {/* 1. Interlocking Resolve Chevron-Diamond Mark */}
       {variant !== 'wordmark' && (
         <div
-          className="relative flex items-center justify-center shrink-0"
-          style={{ width: px, height: px }}
+          className="relative flex items-center justify-center shrink-0 transition-transform duration-150 hover:scale-[1.04]"
+          style={{ width: pxSize, height: pxSize }}
         >
           <svg
-            width={px}
-            height={px}
-            viewBox="0 0 36 36"
+            width={pxSize}
+            height={pxSize}
+            viewBox="0 0 32 32"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
             role="img"
             aria-label="Sankalp Logo"
+            className="text-[var(--text-primary)]"
           >
             <title>Sankalp</title>
-            {/* Warm Charcoal Architectural Tile */}
-            <rect width="36" height="36" rx="8.5" fill="#191919" />
-            <rect
-              x="0.5"
-              y="0.5"
-              width="35"
-              height="35"
-              rx="8"
-              stroke="rgba(255, 255, 255, 0.14)"
-              strokeWidth="1"
-            />
-
-            {/* Upper Geometric Hook */}
+            {/* Outer Top Green Chevron (Resolve) */}
             <path
-              d="M26 9H13L9.5 12.5V15.2H14.5V13.2H26V9Z"
-              fill="#ECECEC"
+              d="M16 3.5L27 14.5H21.8L16 8.7L10.2 14.5H5L16 3.5Z"
+              fill={showAccent ? 'var(--accent-primary, #4EAA78)' : 'currentColor'}
             />
-
-            {/* Central Sankalp Sage Green Directional Bridge */}
+            {/* Inner Top Green Chevron */}
             <path
-              d="M9.5 16.2H22.5L26.5 19.8H13.5L9.5 16.2Z"
-              fill={showAccent ? '#4EAA78' : '#ECECEC'}
+              d="M16 10.2L21.3 15.5L19.1 17.7L16 14.6L12.9 17.7L10.7 15.5L16 10.2Z"
+              fill={showAccent ? 'var(--accent-primary, #4EAA78)' : 'currentColor'}
             />
-
-            {/* Lower Geometric Hook */}
+            {/* Bottom Interlocking Chevron (Foundation / Execution) */}
             <path
-              d="M10 27H23L26.5 23.5V20.8H21.5V22.8H10V27Z"
-              fill="#ECECEC"
+              d="M5 17.5H10.2L16 23.3L21.8 17.5H27L16 28.5L5 17.5Z"
+              fill="currentColor"
             />
           </svg>
         </div>
       )}
 
-      {/* 2. Clean Wordmark Lockup */}
+      {/* 2. Wordmark Lockup */}
       {variant !== 'icon' && (
         <div className="flex flex-col min-w-0 justify-center">
           <span
-            className="font-mono font-black tracking-[0.14em] uppercase leading-none text-[var(--text-primary)] truncate"
-            style={{ fontSize: Math.max(Math.round(px * 0.48), 14) }}
+            className="font-mono font-black tracking-[0.16em] uppercase leading-none text-[var(--text-primary)] truncate"
+            style={{ fontSize: Math.max(Math.round(pxSize * 0.46), 14) }}
           >
             SANKALP
           </span>
 
           {showTagline && (
-            <span className="font-mono text-[8.5px] tracking-[0.12em] font-bold uppercase mt-1 leading-none text-emerald-600 dark:text-emerald-400 truncate">
+            <span className="font-mono text-[8.5px] tracking-[0.12em] font-bold uppercase mt-1 leading-none text-[var(--accent-ink)] truncate">
               {variant === 'hero'
                 ? 'OPERATING SYSTEM FOR HUMAN COGNITION'
                 : 'LIFE OS'}
