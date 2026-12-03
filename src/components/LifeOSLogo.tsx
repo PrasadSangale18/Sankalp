@@ -29,7 +29,7 @@ export const SankalpLogo: React.FC<SankalpLogoProps> = ({
       className={`inline-flex items-center gap-2.5 select-none ${className}`}
       style={{ userSelect: 'none' }}
     >
-      {/* 1. Flat 2D Architectural 'S' Monogram (Linear/Notion Executive Standard) */}
+      {/* 1. Architectural Chamfered 'S' Prism Monogram */}
       {variant !== 'wordmark' && (
         <div
           className="relative flex items-center justify-center shrink-0"
@@ -45,36 +45,35 @@ export const SankalpLogo: React.FC<SankalpLogoProps> = ({
             aria-label="Sankalp Logo"
           >
             <title>Sankalp</title>
-            {/* Clean flat squircle tile bound to active theme brand accent */}
-            <rect
-              width="36"
-              height="36"
-              rx="9"
-              fill="var(--accent-primary, #2E7D5B)"
-            />
+            {/* Warm Charcoal Architectural Tile */}
+            <rect width="36" height="36" rx="8.5" fill="#191919" />
             <rect
               x="0.5"
               y="0.5"
               width="35"
               height="35"
-              rx="8.5"
-              stroke="rgba(255, 255, 255, 0.16)"
+              rx="8"
+              stroke="rgba(255, 255, 255, 0.14)"
               strokeWidth="1"
             />
 
-            {/* Balanced Dual-Stroke Architectural 'S' Monogram */}
+            {/* Upper Geometric Hook */}
             <path
-              d="M24.5 11H14.5C12.01 11 10 12.79 10 15C10 17.21 12.01 19 14.5 19H21.5C23.99 19 26 20.79 26 23C26 25.21 23.99 27 21.5 27H11.5"
-              stroke="#FFFFFF"
-              strokeWidth="3.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+              d="M26 9H13L9.5 12.5V15.2H14.5V13.2H26V9Z"
+              fill="#ECECEC"
             />
 
-            {/* Restrained Focal Vertex (Sankalp Alignment Point) */}
-            {showAccent && (
-              <circle cx="18" cy="19" r="1.5" fill="#A7F3D0" />
-            )}
+            {/* Central Sankalp Sage Green Directional Bridge */}
+            <path
+              d="M9.5 16.2H22.5L26.5 19.8H13.5L9.5 16.2Z"
+              fill={showAccent ? '#4EAA78' : '#ECECEC'}
+            />
+
+            {/* Lower Geometric Hook */}
+            <path
+              d="M10 27H23L26.5 23.5V20.8H21.5V22.8H10V27Z"
+              fill="#ECECEC"
+            />
           </svg>
         </div>
       )}

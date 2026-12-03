@@ -1,20 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none">
-  <style>
-    .tile { fill: #2E7D5B; }
-    .ring { stroke: rgba(255, 255, 255, 0.18); }
-    @media (prefers-color-scheme: dark) {
-      .tile { fill: #39845A; }
-      .ring { stroke: rgba(255, 255, 255, 0.2); }
-    }
-  </style>
-  <rect class="tile" width="36" height="36" rx="9" />
-  <rect class="ring" x="0.5" y="0.5" width="35" height="35" rx="8.5" stroke-width="1" />
-  <path
-    d="M24.5 11H14.5C12.01 11 10 12.79 10 15C10 17.21 12.01 19 14.5 19H21.5C23.99 19 26 20.79 26 23C26 25.21 23.99 27 21.5 27H11.5"
-    stroke="#FFFFFF"
-    stroke-width="3.2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
-  <circle cx="18" cy="19" r="1.5" fill="#A7F3D0" />
+  <rect width="36" height="36" rx="8.5" fill="#191919" />
+  <rect x="0.5" y="0.5" width="35" height="35" rx="8" stroke="rgba(255, 255, 255, 0.16)" stroke-width="1" />
+  <path d="M26 9H13L9.5 12.5V15.2H14.5V13.2H26V9Z" fill="#ECECEC" />
+  <path d="M9.5 16.2H22.5L26.5 19.8H13.5L9.5 16.2Z" fill="#4EAA78" />
+  <path d="M10 27H23L26.5 23.5V20.8H21.5V22.8H10V27Z" fill="#ECECEC" />
 </svg>
