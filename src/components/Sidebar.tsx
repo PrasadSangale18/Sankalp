@@ -161,14 +161,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 onTabChange('tasks');
                 if (onClose) onClose();
               }}
-              className="flex items-center min-w-0 flex-1 overflow-hidden group text-left cursor-pointer transition-transform"
-              title="Sankalp — Return to Life Dashboard"
+              className="flex items-center min-w-0 flex-1 group text-left cursor-pointer focus:outline-none"
+              aria-label="Sankalp — Return to Life Dashboard"
             >
               <SankalpLogo 
                 variant="full" 
                 showTagline={true}
                 size={30} 
-                className="group-hover:scale-105 transition-transform" 
               />
             </button>
 

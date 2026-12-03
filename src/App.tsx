@@ -673,7 +673,7 @@ export default function App() {
               />
             </Suspense>
           ) : (
-            <div className="w-full max-w-[1024px] mx-auto flex flex-col flex-1 min-w-0">
+            <div className="w-full max-w-[1540px] mx-auto px-1 sm:px-4 lg:px-6 flex flex-col flex-1 min-w-0">
           {/* 1. NOTES FOR TASK WORKSPACE */}
           {(activeSection === "tasks" || activeSection === "dashboard" || activeSection === "today") && (
             <>

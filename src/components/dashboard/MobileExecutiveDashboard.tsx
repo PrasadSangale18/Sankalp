@@ -587,7 +587,7 @@ export const MobileExecutiveDashboard: React.FC<MobileExecutiveDashboardProps> =
                 }}
               >
                 <Plus size={16} className="text-emerald-500" />
-                <span>+ Task</span>
+                <span className="whitespace-nowrap">Task</span>
               </button>
 
               <button
@@ -608,7 +608,7 @@ export const MobileExecutiveDashboard: React.FC<MobileExecutiveDashboardProps> =
                 }}
               >
                 <Play size={16} className="text-rose-500 fill-current" />
-                <span>⚡ Sprint</span>
+                <span className="whitespace-nowrap">Sprint</span>
               </button>
 
               <button
@@ -626,7 +626,7 @@ export const MobileExecutiveDashboard: React.FC<MobileExecutiveDashboardProps> =
                 }}
               >
                 <Sparkles size={16} className="text-purple-400" />
-                <span>🧘 Mindful</span>
+                <span className="whitespace-nowrap">Mindful</span>
               </button>
 
               <button
@@ -647,7 +647,7 @@ export const MobileExecutiveDashboard: React.FC<MobileExecutiveDashboardProps> =
                 }}
               >
                 <BookOpen size={16} className="text-blue-400" />
-                <span>📓 Notes</span>
+                <span className="whitespace-nowrap">Notes</span>
               </button>
             </div>
           </div>
