@@ -113,16 +113,19 @@ export const PillarUniverse = ({ hoveredPillar, onHoverPillar, onSelectPillar }:
 
         {/* Outer Constellation Polygon Web (Connecting adjacent pillars) */}
         <path
-          d={`M ${NODES[0].x} ${NODES[0].y} L ${NODES[1].x} ${NODES[1].y} L ${NODES[2].x} ${NODES[2].y} L ${NODES[3].x} ${NODES[3].y} L ${NODES[4].x} ${NODES[4].y} Z`}
+          d={`M ${NODES.map(n => `${n.x} ${n.y}`).join(' L ')} Z`}
           fill="rgba(139, 156, 255, 0.015)"
           stroke="rgba(255, 255, 255, 0.08)"
           strokeWidth="1"
         />
 
         {/* Internal Harmonic Chord Bridges */}
-        <line x1={NODES[0].x} y1={NODES[0].y} x2={NODES[3].x} y2={NODES[3].y} stroke="rgba(255, 255, 255, 0.05)" strokeWidth="0.75" strokeDasharray="3 3" />
-        <line x1={NODES[0].x} y1={NODES[0].y} x2={NODES[2].x} y2={NODES[2].y} stroke="rgba(255, 255, 255, 0.05)" strokeWidth="0.75" strokeDasharray="3 3" />
-        <line x1={NODES[1].x} y1={NODES[1].y} x2={NODES[4].x} y2={NODES[4].y} stroke="rgba(255, 255, 255, 0.05)" strokeWidth="0.75" strokeDasharray="3 3" />
+        {NODES.length >= 4 && (
+          <>
+            <line x1={NODES[0].x} y1={NODES[0].y} x2={NODES[2].x} y2={NODES[2].y} stroke="rgba(255, 255, 255, 0.05)" strokeWidth="0.75" strokeDasharray="3 3" />
+            <line x1={NODES[1].x} y1={NODES[1].y} x2={NODES[3].x} y2={NODES[3].y} stroke="rgba(255, 255, 255, 0.05)" strokeWidth="0.75" strokeDasharray="3 3" />
+          </>
+        )}
 
         {/* Spoke Lines connecting Core to each Node */}
         {NODES.map((node) => {
