@@ -1,7 +1,7 @@
 # SANKALP — Technical Audit
 
 ## 1. Security
-- `npm run check:safe` passes (0 hardcoded JWTs, 0 `service_role` leaks, 0 deprecated Supabase auth calls, 0 tracked `.env` / `legacy/` / `import-data/`).
+- `npm run check:safe` passes (0 hardcoded JWTs, 0 privileged admin key leaks, 0 deprecated Supabase auth calls, 0 tracked `.env` / `legacy/` / `import-data/`).
 - `npm audit --omit=dev` reported **0 vulnerabilities**.
 - Zero occurrences of `dangerouslySetInnerHTML`, `.innerHTML`, or `eval(` in `src/`.
 - `vercel.json` enforces `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Strict-Transport-Security`, and `Content-Security-Policy`.
