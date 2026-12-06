@@ -29,6 +29,7 @@ export const JournalCalendarModal: React.FC<JournalCalendarModalProps> = ({
   onSelectNote,
   onCreateJournalForDate,
 }) => {
+  const [todayStr] = useState(() => toLocalYMD(Date.now()));
   const [viewMonth, setViewMonth] = useState(() => {
     const [y, m] = selectedDate.split('-').map(Number);
     return new Date(y || new Date().getFullYear(), (m ? m - 1 : new Date().getMonth()), 1);
@@ -62,7 +63,6 @@ export const JournalCalendarModal: React.FC<JournalCalendarModalProps> = ({
   const month = viewMonth.getMonth();
   const firstDayOfWeek = new Date(year, month, 1).getDay();
   const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const todayStr = toLocalYMD(Date.now());
   const selectedEntries = entriesByDate.get(selectedDate) || [];
 
   const cells: (number | null)[] = [

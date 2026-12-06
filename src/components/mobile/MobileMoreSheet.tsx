@@ -184,6 +184,9 @@ export const MobileMoreSheet: React.FC<MobileMoreSheetProps> = ({
 
           {/* Slide-Up Bottom Drawer */}
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="More workspaces and tools"
             initial={{ y: '100%' }}
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
@@ -296,12 +299,12 @@ export const MobileMoreSheet: React.FC<MobileMoreSheetProps> = ({
                           <ModIcon size={16} strokeWidth={2.2} />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <div className="flex items-center justify-between">
-                            <span className="text-xs font-bold text-[var(--text-primary)] truncate">
+                          <div className="flex items-start justify-between gap-1">
+                            <span className="text-[11.5px] font-bold text-[var(--text-primary)] leading-snug line-clamp-2">
                               {mod.title}
                             </span>
                             {isActive && (
-                              <CheckCircle2 size={12} className="text-[var(--accent-primary)] shrink-0" />
+                              <CheckCircle2 size={12} className="text-[var(--accent-primary)] shrink-0 mt-0.5" />
                             )}
                           </div>
                           <p className="text-[10px] text-[var(--text-secondary)] truncate leading-tight mt-0.5">

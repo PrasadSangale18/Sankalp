@@ -28,24 +28,24 @@
 }
 
 .theme-full-dark {
-  --login-bg: #000000;
-  --login-bg-secondary: #070708;
-  --login-surface: #0E0E10;
-  --login-surface-elevated: #17171A;
-  --login-border: rgba(255, 255, 255, 0.13);
-  --login-border-focus: #FFFFFF;
-  --login-text-primary: #FAFAFA;
-  --login-text-secondary: #D4D4D8;
-  --login-text-tertiary: #A1A1AA;
-  --login-accent: #FAFAFA;
-  --login-accent-solid: #F5F5F5;
-  --login-accent-solid-hover: #FFFFFF;
-  --login-btn-text: #09090B;
-  --login-accent-bg: rgba(255, 255, 255, 0.08);
-  --login-accent-border: rgba(255, 255, 255, 0.22);
-  --login-accent-glow: rgba(255, 255, 255, 0.16);
-  --login-ambient-1: rgba(255, 255, 255, 0.035);
-  --login-ambient-2: rgba(255, 255, 255, 0.025);
+  --login-bg: #202124;
+  --login-bg-secondary: #1B1C1F;
+  --login-surface: #292A2D;
+  --login-surface-elevated: #303134;
+  --login-border: rgba(255, 255, 255, 0.11);
+  --login-border-focus: #52A87E;
+  --login-text-primary: #E8EAED;
+  --login-text-secondary: #BDC1C6;
+  --login-text-tertiary: #9AA0A6;
+  --login-accent: #52A87E;
+  --login-accent-solid: #337A5B;
+  --login-accent-solid-hover: #3D8B68;
+  --login-btn-text: #FFFFFF;
+  --login-accent-bg: rgba(51, 122, 91, 0.14);
+  --login-accent-border: rgba(82, 168, 126, 0.30);
+  --login-accent-glow: rgba(51, 122, 91, 0.22);
+  --login-ambient-1: rgba(255, 255, 255, 0.025);
+  --login-ambient-2: rgba(51, 122, 91, 0.04);
 }
 
 .light,

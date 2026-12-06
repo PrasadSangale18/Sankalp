@@ -1194,7 +1194,7 @@ ${concepts.map(c => `## ${c.id}. ${c.name}
             {/* 5 Life Pillars Balance Radar */}
             <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/[0.06] space-y-4">
               <span className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider">
-                5 Life Pillars Systemic Distribution
+                4 Life Pillars Systemic Distribution
               </span>
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
                 {Object.entries(liveSystemDiagnosis.pillarCounts).map(([pillar, count]) => (

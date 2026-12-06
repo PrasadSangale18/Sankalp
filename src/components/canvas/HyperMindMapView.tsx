@@ -3185,7 +3185,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                   className="w-full flex items-center gap-2 px-2.5 py-2 mb-1.5 rounded-xl sankalp-btn-soft text-xs font-bold transition-colors cursor-pointer"
                 >
                   <Sparkles size={13} />
-                  <span>Sync 5 Life Pillars</span>
+                  <span>Sync 4 Life Pillars</span>
                 </button>
 
                 {/* Templates List */}

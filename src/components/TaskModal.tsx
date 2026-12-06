@@ -326,7 +326,7 @@ export const TaskModal = ({
               <label className="text-[11px] font-mono uppercase tracking-wider font-bold text-[var(--text-tertiary)] block mb-1.5">
                 Eisenhower Quadrant
               </label>
-              <div className="grid grid-cols-4 gap-1">
+              <div className="grid grid-cols-2 gap-1.5">
                 {QUADRANTS.map(q => {
                   const isSelected = quadrant === q.id;
                   return (
@@ -334,7 +334,7 @@ export const TaskModal = ({
                       key={q.id} 
                       type="button"
                       onClick={() => setQuadrant(q.id)} 
-                      className={`py-1.5 px-1 rounded-lg text-[11px] font-bold border transition-all cursor-pointer text-center ${
+                      className={`py-1.5 px-2 rounded-lg text-[10.5px] font-bold border transition-all cursor-pointer text-center whitespace-nowrap ${
                         isSelected
                           ? 'shadow-2xs text-white'
                           : 'border-[var(--border-default)] bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]'

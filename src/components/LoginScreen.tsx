@@ -374,11 +374,11 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
                     : mode === 'signin' ? 'Welcome back.' : mode === 'signup' ? 'Create workspace.' : mode === 'magic' ? 'Passwordless Link.' : 'Reset Password.'}
                 </h2>
                 {hasSupabase ? (
-                  <span className="ui-pill" style={{ color: '#10B981', borderColor: 'rgba(16,185,129,0.25)', fontSize: 10 }}>
+                  <span className="ui-pill whitespace-nowrap shrink-0" style={{ color: '#10B981', borderColor: 'rgba(16,185,129,0.25)', fontSize: 10 }}>
                     Cloud Sync Active
                   </span>
                 ) : (
-                  <span className="ui-pill" style={{ color: 'var(--login-accent)', borderColor: 'var(--login-accent-border)', fontSize: 10 }}>
+                  <span className="ui-pill whitespace-nowrap shrink-0" style={{ color: 'var(--login-accent)', borderColor: 'var(--login-accent-border)', fontSize: 10 }}>
                     Local-First Engine
                   </span>
                 )}
@@ -409,35 +409,36 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
             {/* 1. Local-First Engine Mode (Fast, Frictionless, Consumer-grade like YouTube/Instagram) */}
             {!hasSupabase ? (
               <div style={{ marginTop: 8 }}>
-                {/* 1-Click Instant Entrance Hero Button */}
-                <button
-                  type="button"
-                  onClick={handleGuestEntry}
-                  disabled={isLoading}
-                  className="btn-submit"
-                  style={{
-                    width: '100%',
-                    padding: '16px 20px',
-                    fontSize: 14.5,
-                    fontWeight: 700,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: 10,
-                    background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
-                    boxShadow: '0 4px 18px rgba(16, 185, 129, 0.35)',
-                    borderRadius: 14,
-                    border: 'none',
-                    color: '#FFFFFF',
-                    cursor: 'pointer',
-                    transition: 'all 0.2s ease'
-                  }}
-                  title="Enter directly into sovereign local IndexedDB workspace"
-                >
-                  <Zap size={18} fill="#F59E0B" color="#F59E0B" />
-                  <span>Enter as Prasad Sangale</span>
-                  <ArrowRight size={16} />
-                </button>
+                {!showCustomProfile && (
+                  <button
+                    type="button"
+                    onClick={handleGuestEntry}
+                    disabled={isLoading}
+                    className="btn-submit"
+                    style={{
+                      width: '100%',
+                      padding: '16px 20px',
+                      fontSize: 14.5,
+                      fontWeight: 700,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: 10,
+                      background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
+                      boxShadow: '0 4px 18px rgba(16, 185, 129, 0.35)',
+                      borderRadius: 14,
+                      border: 'none',
+                      color: '#FFFFFF',
+                      cursor: 'pointer',
+                      transition: 'all 0.2s ease'
+                    }}
+                    title="Enter directly into sovereign local IndexedDB workspace"
+                  >
+                    <Zap size={18} fill="#F59E0B" color="#F59E0B" />
+                    <span>Enter as Prasad Sangale</span>
+                    <ArrowRight size={16} />
+                  </button>
+                )}
 
                 {/* Switch / Personalize Profile Toggle */}
                 <div style={{ textAlign: 'center', marginTop: 14 }}>

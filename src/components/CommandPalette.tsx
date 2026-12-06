@@ -214,6 +214,9 @@ export const CommandPalette = ({
       }}
     >
       <div 
+        role="dialog"
+        aria-modal="true"
+        aria-label="Command palette"
         onClick={e => e.stopPropagation()}
         className="glass-panel-elevated"
         style={{ 
@@ -408,7 +411,7 @@ export const CommandPalette = ({
             <span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span>
             <span><kbd>↵</kbd> select</span>
           </div>
-          <span><kbd>⌘K</kbd> to toggle</span>
+          <span><kbd>⌘</kbd> <kbd>K</kbd> to toggle</span>
         </div>
       </div>
     </div>

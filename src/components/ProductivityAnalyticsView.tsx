@@ -347,8 +347,8 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
       )}
 
       {/* Header Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <span
               className="text-label px-2.5 py-0.5 rounded-full border flex items-center gap-1.5"
@@ -383,7 +383,7 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
 
         {/* Time Window Switcher */}
         <div
-          className="inline-flex items-center gap-1 p-1 rounded-xl border self-start sm:self-auto overflow-x-auto max-w-full"
+          className="inline-flex items-center gap-1 p-1 rounded-xl border self-start lg:self-auto shrink-0 max-w-full overflow-x-auto no-scrollbar"
           style={{
             background: 'var(--bg-surface)',
             borderColor: 'var(--border-default)',
@@ -411,7 +411,7 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
 
       {/* GAMIFIED LIFE OS LEVEL & XP PROGRESSION HUD */}
       <div
-        className="p-4 sm:p-5 rounded-3xl border shadow-[var(--shadow-sm)] flex flex-col md:flex-row md:items-center justify-between gap-5"
+        className="p-4 sm:p-5 rounded-3xl border shadow-[var(--shadow-sm)] flex flex-col xl:flex-row xl:items-center justify-between gap-5"
         style={{
           background: 'var(--bg-surface)',
           borderColor: 'var(--border-default)',
@@ -480,7 +480,7 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
         </div>
 
         {/* 3 Life Domains Mini-Scorecard (2nd Brain, Fitness, Business) */}
-        <div className="grid grid-cols-3 gap-2 sm:flex sm:items-center sm:gap-3 shrink-0 w-full md:w-auto">
+        <div className="grid grid-cols-1 min-[420px]:grid-cols-3 gap-2 sm:gap-3 shrink-0 w-full xl:w-auto">
           {/* Domain 1: 2nd Brain */}
           <div className="p-2.5 sm:p-3 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] flex items-center gap-2 min-w-0 sm:min-w-[125px]">
             <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0">
@@ -499,7 +499,7 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
             </div>
             <div className="min-w-0">
               <div className="text-[9px] sm:text-[10px] uppercase font-bold text-[var(--text-tertiary)] font-mono truncate">Fitness</div>
-              <div className="text-xs sm:text-sm font-black text-[var(--text-primary)] font-mono truncate">{fitnessHabits.length} Habits</div>
+              <div className="text-xs sm:text-sm font-black text-[var(--text-primary)] font-mono truncate">{fitnessHabits.length} Items</div>
             </div>
           </div>
 
@@ -1004,12 +1004,12 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
         {/* 5 Life Pillars Allocation & Completion Progress */}
         <div className="p-5 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-sm)] flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm font-bold text-[var(--text-primary)] flex items-center gap-2">
-                <Target size={16} className="ui-icon-accent" />
-                4 Life Pillars Balance Radar
+                <Target size={16} className="ui-icon-accent shrink-0" />
+                <span>4 Life Pillars Balance Radar</span>
               </h3>
-              <span className="text-xs font-mono font-bold text-[var(--text-secondary)]">
+              <span className="text-xs font-mono font-bold text-[var(--text-secondary)] whitespace-nowrap">
                 {allTasks.length} total tasks
               </span>
             </div>
@@ -1042,16 +1042,16 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
             <div className="mt-4 space-y-3.5">
               {pillarStats.map(ps => (
                 <div key={ps.pillar.id} className="space-y-1.5">
-                  <div className="flex items-center justify-between text-xs">
-                    <div className="flex items-center gap-2 font-bold text-[var(--text-primary)]">
-                      <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: ps.pillar.color }} />
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2 text-xs">
+                    <div className="flex items-center gap-2 font-bold text-[var(--text-primary)] min-w-0">
+                      <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: ps.pillar.color }} />
                       <span>{ps.pillar.name}</span>
-                      <span className="text-[10px] font-normal text-[var(--text-tertiary)]">({ps.pillar.subtitle})</span>
+                      <span className="text-[10px] font-normal text-[var(--text-tertiary)] truncate">({ps.pillar.subtitle})</span>
                     </div>
-                    <div className="flex items-center gap-2 font-mono text-[11px]">
-                      <span className="text-[var(--text-secondary)]">{ps.done}/{ps.total} done</span>
-                      <span className="font-bold ui-icon-accent">{ps.completionRate}% complete</span>
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)]">
+                    <div className="flex items-center gap-2 font-mono text-[11px] flex-wrap sm:flex-nowrap shrink-0">
+                      <span className="text-[var(--text-secondary)] whitespace-nowrap">{ps.done}/{ps.total} done</span>
+                      <span className="font-bold ui-icon-accent whitespace-nowrap">{ps.completionRate}% complete</span>
+                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] whitespace-nowrap">
                         {ps.percent}% share
                       </span>
                     </div>

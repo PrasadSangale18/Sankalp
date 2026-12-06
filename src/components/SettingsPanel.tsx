@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ChevronDown, Bell, Clock, Target, Zap, Link2, Shield } from 'lucide-react';
 import { Switch } from './ui/switch';
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from './ui/accordion';
+import { useSound } from '../hooks/useSound';
 
 export interface SettingEntry { id: string; label: string; description: string }
 
@@ -23,7 +24,29 @@ export const ADVANCED_SETTINGS: SettingEntry[] = [
 
 interface SettingRowProps { entry: SettingEntry; icon: React.ReactNode }
 function SettingRow({ entry, icon }: SettingRowProps) {
-  const [on, setOn] = useState(false);
+  const { soundEnabled, toggleSound } = useSound();
+  const storageKey = `sankalp_setting_${entry.id}`;
+  const [on, setOn] = useState(() => {
+    try {
+      return localStorage.getItem(storageKey) === 'true';
+    } catch {
+      return false;
+    }
+  });
+
+  const isFocusTimerSound = entry.id === 'focus-timer';
+  const checked = isFocusTimerSound ? soundEnabled : on;
+  const handleToggle = (next: boolean) => {
+    if (isFocusTimerSound) {
+      if (next !== soundEnabled) toggleSound();
+    } else {
+      setOn(next);
+      try {
+        localStorage.setItem(storageKey, String(next));
+      } catch {}
+    }
+  };
+
   return (
     <div
       style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '10px 0' }}
@@ -38,8 +61,8 @@ function SettingRow({ entry, icon }: SettingRowProps) {
         </div>
       </div>
       <Switch
-        checked={on}
-        onCheckedChange={setOn}
+        checked={checked}
+        onCheckedChange={handleToggle}
         aria-label={entry.label}
         style={{ flexShrink: 0 }}
       />

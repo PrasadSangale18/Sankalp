@@ -691,7 +691,7 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
                   }}
                 >
                   <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                    <Icon size={14} color={v.color || "inherit"} />
+                    <Icon size={14} color={v.color || "currentColor"} className="shrink-0" />
                     <span>{v.label}</span>
                   </div>
                   <span style={{ fontSize: 11, color: "var(--text-tertiary)", fontFamily: "var(--font-mono)" }}>
@@ -715,15 +715,15 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
                   border: "none",
                   cursor: "pointer",
                   background: "var(--accent-bg)",
-                  color: "var(--accent-primary)",
+                  color: "var(--accent-ink, #72C68B)",
                   fontWeight: 600,
                   transition: "all 0.12s ease",
                   marginTop: 4
                 }}
                 title="View notes connected visually in Knowledge Mind Map"
               >
-                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                  <GitBranch size={14} color="var(--accent-primary)" />
+                <div style={{ display: "flex", alignItems: "center", gap: 8, whiteSpace: "nowrap" }}>
+                  <GitBranch size={14} color="var(--accent-ink, #72C68B)" className="shrink-0" />
                   <span>Knowledge Mind Map</span>
                 </div>
                 <span style={{ fontSize: 9.5, padding: "2px 6px", borderRadius: 4, background: "rgba(46, 125, 91, 0.15)", fontFamily: "var(--font-mono)", fontWeight: 700 }}>

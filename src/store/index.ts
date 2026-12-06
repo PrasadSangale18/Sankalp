@@ -350,37 +350,42 @@ export const useStore = create<LifeOSState>((set) => ({
 
   importData: async (jsonData: string) => {
     const data = JSON.parse(jsonData);
-    if (!data.items) throw new Error('Invalid backup file');
-    
-    // Create pre-restore snapshot
+    if (!data || typeof data !== 'object' || !Array.isArray(data.items)) {
+      throw new Error('Invalid backup file: missing items array');
+    }
+    const validItems: Item[] = data.items.filter(
+      (i: unknown): i is Item =>
+        Boolean(i && typeof i === 'object' && typeof (i as Item).id === 'string' && typeof (i as Item).title === 'string')
+    );
+    if (data.items.length > 0 && validItems.length === 0) {
+      throw new Error('Invalid backup file: no valid items found');
+    }
+    const validSnapshots = Array.isArray(data.snapshots)
+      ? data.snapshots.filter((s: unknown) => Boolean(s && typeof s === 'object' && typeof (s as { id?: unknown }).id === 'string'))
+      : [];
+
+    // Create pre-restore snapshot BEFORE clearing
     const currentItems = await db.items.toArray();
-    await db.snapshots.put({
-      id: `pre-restore-${Date.now()}`,
-      timestamp: Date.now(),
-      items: currentItems
-    });
+    const snapshotTs = Date.now();
 
     await db.items.clear();
-    await db.snapshots.where('id').notEqual(`pre-restore-${Date.now()}`).delete(); // Just to wipe others? Actually don't wipe snapshots, just keep them or wipe and push the new one
-    // Wait, the test says `await db.snapshots.clear();` -> let's clear except the one we just made, or just clear first then make it.
     await db.snapshots.clear();
-    
     await db.snapshots.put({
-      id: `pre-restore-${Date.now()}`,
-      timestamp: Date.now(),
+      id: `pre-restore-${snapshotTs}`,
+      timestamp: snapshotTs,
       items: currentItems
     });
 
-    await db.items.bulkAdd(data.items);
-    for (const item of data.items) {
+    await db.items.bulkAdd(validItems);
+    for (const item of validItems) {
       await pushToOutbox('put', item);
     }
-    
-    if (data.snapshots) {
-      await db.snapshots.bulkAdd(data.snapshots);
+
+    if (validSnapshots.length > 0) {
+      await db.snapshots.bulkPut(validSnapshots);
     }
-    
-    set({ items: data.items });
+
+    set({ items: validItems });
   },
 
   archiveItem: async (id) => {

@@ -40,7 +40,8 @@ export const ImportView = () => {
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file) return;
+    e.target.value = '';
+    if (!file || file.size > 5 * 1024 * 1024) return;
     const reader = new FileReader();
     reader.onload = (ev) => {
       if (ev.target?.result) {

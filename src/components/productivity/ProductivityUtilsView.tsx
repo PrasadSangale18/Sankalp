@@ -712,19 +712,19 @@ export const ProductivityUtilsView: React.FC<{
             </div>
 
             {/* Quick Actions Cluster */}
-            <div className="flex flex-wrap items-center gap-2 self-start md:self-auto relative z-10">
+            <div className="flex flex-wrap xl:flex-nowrap items-center gap-1.5 sm:gap-2 self-start md:self-auto relative z-10 shrink-0">
               <button
                 type="button"
                 onClick={() => setIsPlaybookOpen(true)}
-                className="px-3 py-1.5 rounded-xl sankalp-btn-soft font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-2.5 py-1.5 rounded-xl sankalp-btn-soft font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 <BookOpen size={14} />
-                <span>Methods & Rules ({PRODUCTIVITY_METHODS.length})</span>
+                <span>Methods ({PRODUCTIVITY_METHODS.length})</span>
               </button>
               <button
                 type="button"
                 onClick={() => setQuickActionModal({ isOpen: true, type: 'task', title: '' })}
-                className="px-3 py-1.5 rounded-xl sankalp-btn-primary font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-2.5 py-1.5 rounded-xl sankalp-btn-primary font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 <Plus size={14} />
                 <span>New Task</span>
@@ -732,7 +732,7 @@ export const ProductivityUtilsView: React.FC<{
               <button
                 type="button"
                 onClick={() => setQuickActionModal({ isOpen: true, type: 'habit', title: '' })}
-                className="px-3 py-1.5 rounded-xl bg-[var(--bg-surface-elevated)] hover:border-[var(--border-strong)] text-[var(--text-primary)] font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer border border-[var(--border-default)]"
+                className="px-2.5 py-1.5 rounded-xl bg-[var(--bg-surface-elevated)] hover:border-[var(--border-strong)] text-[var(--text-primary)] font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer border border-[var(--border-default)] whitespace-nowrap shrink-0"
               >
                 <Flame size={14} className="text-[var(--accent-ink)]" />
                 <span>New Habit</span>
@@ -740,7 +740,7 @@ export const ProductivityUtilsView: React.FC<{
               <button
                 type="button"
                 onClick={() => setQuickActionModal({ isOpen: true, type: 'goal', title: '' })}
-                className="px-3 py-1.5 rounded-xl bg-[var(--bg-surface-elevated)] hover:border-[var(--border-strong)] text-[var(--text-primary)] font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer border border-[var(--border-default)]"
+                className="px-2.5 py-1.5 rounded-xl bg-[var(--bg-surface-elevated)] hover:border-[var(--border-strong)] text-[var(--text-primary)] font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer border border-[var(--border-default)] whitespace-nowrap shrink-0"
               >
                 <Target size={14} className="text-[var(--accent-ink)]" />
                 <span>New Goal</span>
@@ -817,9 +817,13 @@ export const ProductivityUtilsView: React.FC<{
                 </div>
                 <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)] mt-1.5 font-medium">
                   <span>Consistency Streak</span>
-                  <span className="text-[var(--status-success)] font-bold flex items-center gap-1">
-                    <Zap size={11} className="fill-current" /> Active
-                  </span>
+                  {habitsDoneToday.length > 0 ? (
+                    <span className="text-[var(--status-success)] font-bold flex items-center gap-1">
+                      <Zap size={11} className="fill-current" /> Active
+                    </span>
+                  ) : (
+                    <span className="text-[var(--text-tertiary)] font-semibold">Pending Today</span>
+                  )}
                 </div>
               </div>
             </div>

@@ -345,8 +345,8 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
           background: "var(--bg-surface)"
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <div className="segmented-nav">
+        <div className="flex items-center gap-2.5 max-w-full overflow-x-auto no-scrollbar">
+          <div className="segmented-nav shrink-0">
             <button 
               onClick={() => setViewMode('board')}
               className={`segmented-nav-btn ${viewMode === 'board' ? 'active' : ''}`}
@@ -395,7 +395,7 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
         </div>
 
         {/* Search & Actions */}
-        <div style={{ display: "flex", alignItems: "center", gap: 10, flex: 1, justifyContent: "flex-end", maxWidth: 440 }}>
+        <div className="flex items-center gap-2.5 flex-1 min-w-[240px] justify-end max-w-full sm:max-w-[440px]">
           <div style={{ position: "relative", width: "100%" }}>
             <Search size={14} color="var(--text-tertiary)" style={{ position: "absolute", left: 10, top: "50%", transform: "translateY(-50%)" }} />
             <input 
@@ -617,10 +617,8 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
                   if (onNewNote) onNewNote();
                   else handleAddNote();
                 }}
+                className="fixed bottom-20 md:bottom-6 right-5 md:right-7"
                 style={{
-                  position: 'fixed',
-                  bottom: 24,
-                  right: 28,
                   width: 52,
                   height: 52,
                   borderRadius: '50%',

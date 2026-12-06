@@ -4,6 +4,7 @@ import './index.css'
 import App from './App.tsx'
 import { ToastProvider } from './components/common/Toast'
 import { ErrorBoundary } from './components/common/ErrorBoundary'
+import { FocusTimerProvider } from './contexts/FocusTimerContext'
 
 // Automatic LocalStorage and Service Worker Sanitizer on Boot
 if (typeof window !== 'undefined') {
@@ -57,7 +58,9 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary>
       <ToastProvider>
-        <App />
+        <FocusTimerProvider>
+          <App />
+        </FocusTimerProvider>
       </ToastProvider>
     </ErrorBoundary>
   </StrictMode>,

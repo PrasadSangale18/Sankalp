@@ -232,6 +232,25 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
 
   return (
     <div className="w-full flex flex-col gap-3.5">
+      {isFocusMode && (
+        <div className="px-4 py-2.5 rounded-xl bg-[var(--accent-bg)] border border-[var(--accent-border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="w-2 h-2 rounded-full bg-[var(--accent-primary)] animate-pulse shrink-0" />
+            <span className="font-bold text-[var(--accent-ink)]">1-Task Focus Lock</span>
+            <span className="text-[var(--text-secondary)] truncate">
+              Consumption paused — finish this 1 action before opening anything else.
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={onToggleFocusMode}
+            className="text-[11px] font-semibold text-[var(--accent-ink)] hover:underline cursor-pointer shrink-0"
+          >
+            Exit Lock
+          </button>
+        </div>
+      )}
+
       {/* =========================================================================
           THE "ONE THING" HERO COCKPIT CARD (Prahari Standards)
           Answers: What to do, Why it matters, 2-Min Next Action, Time, Avoid.
@@ -513,7 +532,7 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
       {/* =========================================================================
           TODAY'S TOP 3 PRIORITIES ROW (The "Rule of 3" - Reduces Decision Fatigue)
           ========================================================================= */}
-      {top3Tasks.length > 1 && (
+      {!isFocusMode && top3Tasks.length > 1 && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 w-full">
           {top3Tasks.map((t, index) => {
             const isActive = t.id === task.id;
@@ -566,7 +585,7 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
           STALLED GOAL BRIDGE (Direct Connection: Goal -> Actionable Tasks)
           Section 3: Warn users when goals have no active tasks.
           ========================================================================= */}
-      {stalledGoals.length > 0 && onGenerateActionsForGoal && (
+      {!isFocusMode && stalledGoals.length > 0 && onGenerateActionsForGoal && (
         <div className="p-3.5 rounded-2xl border bg-amber-500/5 border-amber-500/25 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
@@ -615,7 +634,7 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
             type="text"
             value={parkingLotText}
             onChange={(e) => setParkingLotText(e.target.value)}
-            placeholder="Distracting thought or idea? Park it here & press Enter to keep working..."
+            placeholder="Urge to Google, watch YouTube, or random idea? Park it & stay in flow..."
             className="flex-1 bg-transparent border-0 text-xs text-[var(--text-primary)] placeholder-[var(--text-tertiary)] focus:outline-none focus:ring-0 px-1 py-1"
           />
 

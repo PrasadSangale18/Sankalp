@@ -267,7 +267,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
           }`}
         >
           <Cpu size={14} className={activeTab === 'ai-model' ? 'text-amber-500' : 'text-current'} />
-          <span>@ AI MODEL</span>
+          <span>AI MODEL</span>
         </button>
 
         <button
@@ -480,7 +480,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <span className="px-2.5 py-1 rounded-md text-[11px] font-mono font-bold uppercase tracking-wider bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20 flex items-center gap-1.5">
                 <XCircle size={12} />
-                <span>NO ALGORITHMS</span>
+                <span>NO FEED ALGORITHMS</span>
               </span>
               <span className="px-2.5 py-1 rounded-md text-[11px] font-mono font-bold uppercase tracking-wider bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20 flex items-center gap-1.5">
                 <XCircle size={12} />

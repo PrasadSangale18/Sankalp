@@ -234,8 +234,8 @@ export const FitnessLooksmaxTab: React.FC = () => {
             <input
               value={setsReps}
               onChange={(e) => setSetsReps(e.target.value)}
-              placeholder="Sets/Reps (4x15)"
-              className="ui-input w-28 h-9 text-xs"
+              placeholder="Sets / Reps"
+              className="ui-input w-28 sm:w-32 h-9 text-xs"
             />
             <button
               type="submit"

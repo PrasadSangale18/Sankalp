@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { useStore } from '../store';
 import { db } from '../db';
-import { supabase, hasSupabase } from '../utils/supabaseClient';
+import { supabase, hasSupabase, signOutSession } from '../utils/supabaseClient';
 import { syncState, subscribeSync, triggerSync, type SyncStatus, resolveConflict } from '../utils/syncEngine';
 import { Settings, Cloud, Database, History, AlertTriangle, Download, Upload, RotateCw, Wifi, WifiOff, Sparkles, ShieldCheck, Lock, CheckCircle2, ExternalLink, Check, Palette } from 'lucide-react';
 import { SocialGridWidget } from './common/SocialGridWidget';
@@ -136,6 +136,10 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
     const file = e.target.files?.[0];
     e.target.value = '';
     if (!file) return;
+    if (file.size > 10 * 1024 * 1024) {
+      addToast('File Too Large', 'Backup files must be under 10 MB.', 'error');
+      return;
+    }
     setLocalBackupError(null);
     const reader = new FileReader();
     reader.onload = (ev) => {
@@ -167,6 +171,11 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
   const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (file.size > 10 * 1024 * 1024) {
+      addToast('File Too Large', 'Backup files must be under 10 MB.', 'error');
+      e.target.value = '';
+      return;
+    }
     const reader = new FileReader();
     reader.onload = async (ev) => {
       if (ev.target?.result) {
@@ -210,6 +219,10 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!hasSupabase || !supabase) {
+      setAuthStatus('Cloud sync is not configured in Local-First mode.');
+      return;
+    }
     setAuthStatus('Sending link...');
     try {
       const redirectUrl = window.location.origin + import.meta.env.BASE_URL;
@@ -231,7 +244,11 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
       await db.snapshots.clear();
       await db.syncMeta.clear();
       await db.store.clear();
-      await supabase.auth.signOut();
+      try {
+        await signOutSession('local');
+      } catch {
+        // Ignore network errors when clearing local device
+      }
       window.location.reload();
     }
   };
@@ -404,7 +421,7 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
                 fontSize: 11
               }}
             >
-              {status.toUpperCase()}
+              {status === 'offline' ? 'LOCAL-ONLY' : status.toUpperCase()}
             </span>
           </div>
         </div>

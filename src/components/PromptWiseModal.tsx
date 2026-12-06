@@ -422,14 +422,14 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
               <Sparkles size={18} />
             </div>
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <h2 className="text-base sm:text-lg font-bold text-[var(--text-primary)] tracking-tight">
                   PromptWise AI Studio
                 </h2>
-                <span className="px-2 py-0.5 rounded-full bg-[var(--accent-bg)] text-[var(--accent-ink)] border border-[var(--accent-border)] text-[10px] font-mono font-bold uppercase tracking-wider">
+                <span className="px-2 py-0.5 rounded-full bg-[var(--accent-bg)] text-[var(--accent-ink)] border border-[var(--accent-border)] text-[10px] font-mono font-bold uppercase tracking-wider whitespace-nowrap">
                   {PRODUCTIVITY_PROMPTS_DATA.length}+ Curated Prompts
                 </span>
-                <span className="px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/25 text-[10px] font-mono font-bold">
+                <span className="px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/25 text-[10px] font-mono font-bold whitespace-nowrap">
                   ★ {favorites.length} Starred
                 </span>
               </div>
@@ -588,7 +588,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                     type="text"
                     value={librarySearch}
                     onChange={e => setLibrarySearch(e.target.value)}
-                    placeholder={`Search ${PRODUCTIVITY_PROMPTS_DATA.length}+ prompts (e.g., 'Weekly Planning', 'SMART Goal', 'Decision Matrix', 'Time Audit', 'DSA')...`}
+                    placeholder={`Search ${PRODUCTIVITY_PROMPTS_DATA.length}+ prompts (e.g., 'Weekly Planning', 'SMART Goal', 'Decision Matrix', 'Time Audit', 'Deep Work')...`}
                     className="w-full pl-9 pr-4 py-2 rounded-full bg-slate-50 dark:bg-white/[0.04] border border-slate-200/90 dark:border-white/[0.08] text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#2E7D5B] dark:focus:border-[#72C68B] transition-all"
                   />
                   {librarySearch && (
@@ -613,7 +613,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                   title="Filter to favorite starred prompts"
                 >
                   <Star size={13} fill={showOnlyFavorites ? 'currentColor' : 'none'} />
-                  <span>★ Starred ({favorites.length})</span>
+                  <span>Starred ({favorites.length})</span>
                 </button>
               </div>
 
@@ -765,7 +765,7 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
                       )}
 
                       {/* Prompt Text Preview */}
-                      <p className={`text-xs text-slate-600 dark:text-slate-300 font-mono bg-slate-50 dark:bg-white/[0.02] p-3 rounded-xl border border-slate-200/60 dark:border-white/[0.05] leading-relaxed ${
+                      <p className={`text-xs text-slate-600 dark:text-slate-300 font-mono bg-slate-50 dark:bg-white/[0.02] px-3 py-3 pb-3.5 rounded-xl border border-slate-200/60 dark:border-white/[0.05] leading-relaxed ${
                         isExpanded ? 'whitespace-pre-wrap' : 'line-clamp-2'
                       }`}>
                         &ldquo;{p.prompt}&rdquo;
@@ -773,14 +773,14 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
 
                       {/* Meta: Role & Actions */}
                       <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 flex-wrap gap-2 pt-1 border-t border-slate-100 dark:border-white/[0.04]">
-                        <div className="flex items-center gap-2">
-                          <span><strong>Role:</strong> {p.recommendedRole}</span>
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="truncate"><strong>Role:</strong> {p.recommendedRole}</span>
                           <span className="hidden sm:inline">•</span>
                           <span className="hidden sm:inline"><strong>Output:</strong> {p.outputFormat}</span>
                         </div>
 
                         {/* Action Buttons */}
-                        <div className="flex items-center gap-2 shrink-0 flex-wrap">
+                        <div className="flex items-center gap-2 flex-wrap max-w-full">
                           <button
                             type="button"
                             onClick={() => handleOpenInPlayground(p)}

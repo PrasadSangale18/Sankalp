@@ -89,7 +89,7 @@ export const PrahariVisualAnalytics: React.FC<PrahariVisualAnalyticsProps> = ({
                   </h3>
                 </div>
                 <p className="text-xs text-[var(--text-tertiary)] mt-0.5">
-                  Completed vs Active queue load across 5 Life Pillars
+                  Completed vs Active queue load across 4 Life Pillars
                 </p>
               </div>
 
@@ -109,8 +109,8 @@ export const PrahariVisualAnalytics: React.FC<PrahariVisualAnalyticsProps> = ({
             {/* Horizontal Grouped Bar Chart */}
             <div className="space-y-3 pt-1">
               {pillarRows.map((pillar) => {
-                const activeWidth = Math.max(4, Math.round((pillar.active / maxPillarVal) * 100));
-                const doneWidth = Math.max(4, Math.round((pillar.done / maxPillarVal) * 100));
+                const activeWidth = pillar.active > 0 ? Math.max(4, Math.round((pillar.active / maxPillarVal) * 100)) : 0;
+                const doneWidth = pillar.done > 0 ? Math.max(4, Math.round((pillar.done / maxPillarVal) * 100)) : 0;
 
                 return (
                   <div key={pillar.name} className="flex items-center gap-3 text-xs">

@@ -15,19 +15,19 @@ export function classesForTheme(mode: ThemeMode): readonly string[] {
 
 export function prepaintBackgroundForTheme(mode: ThemeMode): string {
   if (mode === 'light') return '#F8FAFC';
-  if (mode === 'full-dark') return '#000000';
+  if (mode === 'full-dark') return '#191919';
   return '#101510';
 }
 
 export function prepaintForegroundForTheme(mode: ThemeMode): string {
   if (mode === 'light') return '#0F172A';
-  if (mode === 'full-dark') return '#FFFFFF';
+  if (mode === 'full-dark') return '#ECECEC';
   return '#F1F5EF';
 }
 
 export function prepaintAccentForTheme(mode: ThemeMode): string {
   if (mode === 'light') return '#0F172A';
-  if (mode === 'full-dark') return '#F5F5F5';
+  if (mode === 'full-dark') return '#4EAA78';
   return '#2E7D5B';
 }
 

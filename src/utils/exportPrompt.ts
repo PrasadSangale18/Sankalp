@@ -420,8 +420,9 @@ export function exportToExcelXML(items: Item[]): string {
 export function exportToGoogleSheetsTSV(items: Item[]): string {
   const headers = ['Title', 'Type', 'Status', 'Pillar', 'Quadrant', 'Priority', 'EstMinutes', 'Deadline', 'Tags', 'Notes'];
   const rows = items.map(i => {
-    const cleanTitle = (i.title || '').replace(/\t/g, ' ');
-    const cleanNotes = (i.body || '').replace(/\t|\r?\n/g, ' ');
+    const cleanTitle = sanitizeSpreadsheetCell((i.title || '').replace(/\t/g, ' '));
+    const cleanNotes = sanitizeSpreadsheetCell((i.body || '').replace(/\t|\r?\n/g, ' '));
+    const cleanTags = sanitizeSpreadsheetCell((i.tags || []).join('; '));
     const deadline = i.deadline ? new Date(i.deadline).toISOString().split('T')[0] : '';
     return [
       cleanTitle,
@@ -432,7 +433,7 @@ export function exportToGoogleSheetsTSV(items: Item[]): string {
       i.priority || (i.isPriority ? 'high' : 'normal'),
       i.estMinutes || '',
       deadline,
-      (i.tags || []).join('; '),
+      cleanTags,
       cleanNotes
     ].join('\t');
   });
@@ -451,6 +452,17 @@ export function printExecutivePDFReport(items: Item[]) {
   const notes = items.filter(i => i.type === 'note' || i.type === 'knowledge' || i.type === 'idea');
   const dateStr = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 
+  const escHtml = (s: string) =>
+    (s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
+  const safeQuadrantClass = (q?: string) =>
+    q === 'do' || q === 'decide' || q === 'delegate' || q === 'delete' ? q : 'decide';
+
   const printWindow = window.open('', '_blank');
   if (!printWindow) {
     window.print();
@@ -461,7 +473,7 @@ export function printExecutivePDFReport(items: Item[]) {
 <html>
 <head>
   <meta charset="utf-8">
-  <title>Sankalp Executive Productivity Report — ${dateStr}</title>
+  <title>Sankalp Executive Productivity Report — ${escHtml(dateStr)}</title>
   <style>
     @page { size: A4; margin: 16mm; }
     body {
@@ -615,11 +627,11 @@ export function printExecutivePDFReport(items: Item[]) {
     <tbody>
       ${pendingTasks.slice(0, 20).map(t => `
         <tr>
-          <td><strong>${t.title}</strong></td>
-          <td><span class="badge badge-${t.quadrant || 'decide'}">${(t.quadrant || 'decide').toUpperCase()}</span></td>
-          <td>${t.pillar || 'general'}</td>
-          <td>${(t.priority || (t.isPriority ? 'high' : 'normal')).toUpperCase()}</td>
-          <td>${t.estMinutes ? t.estMinutes + 'm' : '—'}</td>
+          <td><strong>${escHtml(t.title)}</strong></td>
+          <td><span class="badge badge-${safeQuadrantClass(t.quadrant)}">${escHtml((t.quadrant || 'decide').toUpperCase())}</span></td>
+          <td>${escHtml(t.pillar || 'general')}</td>
+          <td>${escHtml((t.priority || (t.isPriority ? 'high' : 'normal')).toUpperCase())}</td>
+          <td>${t.estMinutes ? Number(t.estMinutes) + 'm' : '—'}</td>
           <td><span class="badge badge-todo">IN PROGRESS</span></td>
         </tr>
       `).join('')}
@@ -639,10 +651,10 @@ export function printExecutivePDFReport(items: Item[]) {
     <tbody>
       ${habits.slice(0, 10).map(h => `
         <tr>
-          <td><strong>${h.title}</strong></td>
-          <td>${h.pillar || 'general'}</td>
-          <td>${h.elasticMinimum || '2-minute version'}</td>
-          <td>${h.habitStreak || 0} days</td>
+          <td><strong>${escHtml(h.title)}</strong></td>
+          <td>${escHtml(h.pillar || 'general')}</td>
+          <td>${escHtml(h.elasticMinimum || '2-minute version')}</td>
+          <td>${Number(h.habitStreak) || 0} days</td>
         </tr>
       `).join('')}
     </tbody>

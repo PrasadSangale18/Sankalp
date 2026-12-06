@@ -139,7 +139,7 @@ describe('theme persistence helpers', () => {
 
   it('uses the correct pre-paint background for each mode', () => {
     expect(prepaintBackgroundForTheme('green-dark')).toBe('#101510');
-    expect(prepaintBackgroundForTheme('full-dark')).toBe('#000000');
+    expect(prepaintBackgroundForTheme('full-dark')).toBe('#191919');
     expect(prepaintBackgroundForTheme('light')).toBe('#F8FAFC');
   });
 

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
     <title>Sankalp | The Human Operating System</title>
     <meta name="description" content="Capture anything. Sankalp turns it into your Top 3 for today. Unifying Eisenhower execution triage, second brain knowledge vault, and the 5 life pillars." />
@@ -48,14 +48,14 @@
             mode === 'light' ? 'light' : 'dark',
             mode === 'green-dark' ? 'theme-green-dark' : mode === 'full-dark' ? 'theme-full-dark' : 'theme-light'
           );
-          var background = mode === 'light' ? '#F8FAFC' : mode === 'full-dark' ? '#000000' : '#101510';
-          var surface = mode === 'light' ? '#FFFFFF' : mode === 'full-dark' ? '#0E0E10' : '#171E18';
-          var border = mode === 'light' ? '#E2E8F0' : mode === 'full-dark' ? 'rgba(255,255,255,0.13)' : '#2F3E30';
-          var shimmer = mode === 'light' ? '#E2E8F0' : mode === 'full-dark' ? '#1F1F24' : '#222E23';
-          var foreground = mode === 'light' ? '#0F172A' : mode === 'full-dark' ? '#FFFFFF' : '#F1F5EF';
-          var muted = mode === 'light' ? '#475569' : mode === 'full-dark' ? '#A1A1AA' : '#A5B0A3';
-          var accent = mode === 'light' ? '#0F172A' : mode === 'full-dark' ? '#F5F5F5' : '#2E7D5B';
-          var accentSoft = mode === 'light' ? 'rgba(15, 23, 42, 0.08)' : mode === 'full-dark' ? 'rgba(255, 255, 255, 0.08)' : 'rgba(46, 125, 91, 0.2)';
+          var background = mode === 'light' ? '#F8FAFC' : mode === 'full-dark' ? '#191919' : '#101510';
+          var surface = mode === 'light' ? '#FFFFFF' : mode === 'full-dark' ? '#252525' : '#171E18';
+          var border = mode === 'light' ? '#E2E8F0' : mode === 'full-dark' ? 'rgba(255,255,255,0.08)' : '#2F3E30';
+          var shimmer = mode === 'light' ? '#E2E8F0' : mode === 'full-dark' ? '#2E2E2E' : '#222E23';
+          var foreground = mode === 'light' ? '#0F172A' : mode === 'full-dark' ? '#ECECEC' : '#F1F5EF';
+          var muted = mode === 'light' ? '#475569' : mode === 'full-dark' ? '#9B9B9B' : '#A5B0A3';
+          var accent = mode === 'light' ? '#0F172A' : mode === 'full-dark' ? '#4EAA78' : '#2E7D5B';
+          var accentSoft = mode === 'light' ? 'rgba(15, 23, 42, 0.08)' : mode === 'full-dark' ? 'rgba(78, 170, 120, 0.14)' : 'rgba(46, 125, 91, 0.2)';
           root.style.backgroundColor = background;
           root.style.setProperty('--sankalp-prepaint-background', background);
           root.style.setProperty('--sankalp-prepaint-surface', surface);

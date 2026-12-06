@@ -1596,7 +1596,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
               <>
                 <div className="p-3 border-b border-slate-200 dark:border-white/[0.06] flex items-center justify-between">
                   <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider font-mono">
-                    5 Life Pillars
+                    4 Life Pillars
                   </span>
                 </div>
 

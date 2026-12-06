@@ -12,13 +12,15 @@ import {
   Circle, 
   Radio, 
   Headphones, 
-  Trash2
+  Trash2,
+  Minimize2
 } from 'lucide-react';
 import type { Item } from '../../types';
 import { useStore } from '../../store';
 import { useToast } from '../common/toastContext';
 import { soundEngine } from '../../utils/soundEngine';
 import { hapticSuccess } from '../../utils/haptics';
+import { useFocusTimerOptional } from '../../contexts/FocusTimerContext';
 
 interface FlowCockpitModalProps {
   task: Item | null;
@@ -38,8 +40,10 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
   onClose,
   onCompleteTask
 }) => {
-  const { updateItem } = useStore();
+  const { updateItem, addItem } = useStore();
   const { addToast } = useToast();
+  const focusTimer = useFocusTimerOptional();
+  const [parkUrgeText, setParkUrgeText] = useState('');
 
   // Timer Configuration (Default 25 minutes)
   const [totalSeconds, setTotalSeconds] = useState<number>(25 * 60);
@@ -81,12 +85,32 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
         : task.estMinutes && task.estMinutes >= 5 && task.estMinutes <= 90
         ? task.estMinutes
         : 25;
-    const duration = initialMins * 60;
-    setTotalSeconds(duration);
-    setRemainingSeconds(duration);
-    setIsRunning(false);
+    const defaultDuration = initialMins * 60;
+    const hasFloaterCountdown =
+      focusTimer &&
+      (focusTimer.isRunning ||
+        focusTimer.remainingSeconds !== focusTimer.totalSeconds ||
+        focusTimer.totalSeconds !== 25 * 60);
+    setTotalSeconds(hasFloaterCountdown ? focusTimer.totalSeconds : defaultDuration);
+    setRemainingSeconds(hasFloaterCountdown ? focusTimer.remainingSeconds : defaultDuration);
+    setIsRunning(hasFloaterCountdown ? focusTimer.isRunning : false);
     setIsCompleted(false);
   }
+
+  // Sync from floating timer when reopening the cockpit for the same task
+  useEffect(() => {
+    if (!isOpen || !focusTimer) return;
+    if (
+      focusTimer.isRunning ||
+      focusTimer.remainingSeconds !== focusTimer.totalSeconds ||
+      focusTimer.totalSeconds !== 25 * 60
+    ) {
+      setTotalSeconds(focusTimer.totalSeconds);
+      setRemainingSeconds(focusTimer.remainingSeconds);
+      setIsRunning(focusTimer.isRunning);
+      setIsCompleted(focusTimer.remainingSeconds <= 0);
+    }
+  }, [isOpen]);
 
   // Timer Tick Engine
   useEffect(() => {
@@ -363,6 +387,28 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
+              {focusTimer && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundEngine.playClick();
+                    focusTimer.syncState({
+                      task,
+                      remainingSeconds,
+                      totalSeconds,
+                      isRunning,
+                    });
+                    focusTimer.openFloater({ task, remainingSeconds, totalSeconds, autoStart: isRunning });
+                    stopAmbientAudio();
+                    onClose();
+                  }}
+                  className="px-2.5 h-9 rounded-xl flex items-center gap-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] transition-all cursor-pointer whitespace-nowrap"
+                  title="Minimize timer to floating mini-widget"
+                >
+                  <Minimize2 className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Float Timer</span>
+                </button>
+              )}
               <button
                 type="button"
                 onClick={handleRequestExit}
@@ -447,7 +493,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsRunning(!isRunning)}
-                  className={`px-5 py-2.5 rounded-xl font-semibold text-sm flex items-center gap-2 shadow-md transition-all cursor-pointer ${
+                  className={`px-4 sm:px-5 py-2.5 rounded-xl font-semibold text-sm flex items-center gap-2 shadow-md transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                     isRunning 
                       ? 'bg-emerald-500/20 text-emerald-500 border border-emerald-500/30 hover:bg-emerald-500/30' 
                       : 'bg-[var(--accent-primary)] text-[var(--accent-text)] hover:opacity-95'
@@ -499,7 +545,9 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                   <button 
                     type="button"
                     onClick={() => setIsMuted(!isMuted)} 
-                    className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                    aria-label={isMuted ? 'Unmute ambient audio' : 'Mute ambient audio'}
+                    title={isMuted ? 'Unmute ambient audio' : 'Mute ambient audio'}
+                    className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer p-1 rounded-lg"
                   >
                     {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
                   </button>
@@ -625,14 +673,50 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                 </form>
               </div>
 
+              {/* Park Info / Distraction Urge without leaving sprint */}
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const txt = parkUrgeText.trim();
+                  if (!txt) return;
+                  void addItem({
+                    title: txt,
+                    type: 'task',
+                    quadrant: 'delete',
+                    status: 'todo',
+                    pillar: task?.pillar || 'mental',
+                    tags: ['distraction-parking', 'info-diet'],
+                  });
+                  setParkUrgeText('');
+                  soundEngine.playClick('subtle');
+                  addToast('Urge Parked to Inbox', 'Stay locked on your current sprint.', 'info');
+                }}
+                className="flex gap-2 pt-2 border-t border-[var(--border-subtle)]"
+              >
+                <input
+                  type="text"
+                  value={parkUrgeText}
+                  onChange={e => setParkUrgeText(e.target.value)}
+                  placeholder="YouTube/Google urge or random thought? Park it..."
+                  className="flex-1 min-w-0 bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-xl px-3 py-2 text-xs text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-primary)]"
+                />
+                <button
+                  type="submit"
+                  disabled={!parkUrgeText.trim()}
+                  className="px-3 py-2 rounded-xl bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-xs font-semibold text-[var(--text-secondary)] disabled:opacity-40 transition-all shrink-0 cursor-pointer"
+                >
+                  Park
+                </button>
+              </form>
+
               {/* Finish & Mark Complete Button */}
-              <div className="pt-4 border-t border-[var(--border-subtle)]">
+              <div className="pt-3 border-t border-[var(--border-subtle)]">
                 <button
                   type="button"
                   onClick={handleCompleteActiveTask}
                   className="w-full py-3.5 rounded-xl bg-[var(--accent-primary)] hover:opacity-95 active:scale-[0.99] text-[var(--accent-text)] font-bold text-sm flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer"
                 >
-                  <CheckCircle2 className="w-5 h-5 fill-current text-[var(--accent-text)]" />
+                  <CheckCircle2 className="w-5 h-5 text-[var(--accent-text)]" />
                   <span>Mark Task Complete</span>
                 </button>
               </div>

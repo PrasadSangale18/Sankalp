@@ -231,7 +231,7 @@ export const WeeklyReview: React.FC<WeeklyReviewProps> = ({ onFinish, onNavigate
             )}
           </div>
 
-          <button onClick={() => setStep(2)} className="btn-primary" style={{ alignSelf: "flex-start", marginTop: 8, gap: 6 }}>
+          <button onClick={() => setStep(2)} className="btn-primary whitespace-nowrap" style={{ alignSelf: "flex-start", marginTop: 8, gap: 6, padding: "8px 16px" }}>
             <span>Continue to Stalled Tasks</span>
             <ArrowRight size={13} />
           </button>

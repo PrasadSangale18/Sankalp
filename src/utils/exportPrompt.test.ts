@@ -178,5 +178,22 @@ describe('Export and Prompt-Wise AI Logic', () => {
     expect(csv).toContain(`"'+cmd|`);
     expect(csv).toContain(`"'@evil"`);
   });
+
+  it('escapes formula injection payloads in Google Sheets TSV exports (CWE-1236)', () => {
+    const maliciousItem: Item = {
+      id: 'inj-tsv-1',
+      type: 'task',
+      title: '=HYPERLINK("http://evil.example","Click")',
+      body: '-1+1',
+      pillar: 'mental',
+      tags: ['@macro'],
+      createdAt: 1700000000000,
+      updatedAt: 1700000000000,
+    };
+    const tsv = exportToGoogleSheetsTSV([maliciousItem]);
+    expect(tsv).toContain(`'=HYPERLINK(`);
+    expect(tsv).toContain(`'-1+1`);
+    expect(tsv).toContain(`'@macro`);
+  });
 });
 

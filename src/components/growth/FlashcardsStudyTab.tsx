@@ -295,25 +295,25 @@ export const FlashcardsStudyTab: React.FC = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <button
                   type="button"
                   onClick={() => handleRateCard('again')}
-                  className="py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 text-xs font-semibold cursor-pointer"
+                  className="px-3 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 text-xs font-semibold cursor-pointer whitespace-nowrap"
                 >
                   Again (Reset)
                 </button>
                 <button
                   type="button"
                   onClick={() => handleRateCard('good')}
-                  className="py-2 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 text-sky-400 border border-sky-500/20 text-xs font-semibold cursor-pointer"
+                  className="px-3 py-2.5 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 text-sky-400 border border-sky-500/20 text-xs font-semibold cursor-pointer whitespace-nowrap"
                 >
                   Good (Learning)
                 </button>
                 <button
                   type="button"
                   onClick={() => handleRateCard('easy')}
-                  className="py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/20 text-xs font-semibold cursor-pointer"
+                  className="px-3 py-2.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/20 text-xs font-semibold cursor-pointer whitespace-nowrap"
                 >
                   Easy (Mastered)
                 </button>
@@ -330,19 +330,19 @@ export const FlashcardsStudyTab: React.FC = () => {
       {/* Right: 25m Deep Study Session */}
       <div className="lg:col-span-5 space-y-4">
         <div className="p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] space-y-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
                 <BookOpen className="w-5 h-5" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h3 className="text-sm font-bold text-[var(--text-primary)]">Study Session</h3>
                 <p className="text-xs text-[var(--text-tertiary)]">
                   Single-target study block • +EXP on finish
                 </p>
               </div>
             </div>
-            <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400">
+            <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 whitespace-nowrap shrink-0">
               {sessionsDone} Done
             </span>
           </div>

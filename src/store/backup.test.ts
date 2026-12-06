@@ -67,4 +67,16 @@ describe('Backup Phase 5 (Condition 0.c)', () => {
     expect(preRestore?.items.length).toBe(1);
     expect(preRestore?.items[0].title).toBe('Old Data');
   });
+
+  it('rejects malformed backup without wiping existing items', async () => {
+    const store = useStore.getState();
+    await store.addItem({ title: 'Safe Item', type: 'task' } as any);
+
+    await expect(
+      store.importData(JSON.stringify({ items: [{ bad: true }] }))
+    ).rejects.toThrow(/Invalid backup file/);
+
+    expect(useStore.getState().items.length).toBe(1);
+    expect(useStore.getState().items[0].title).toBe('Safe Item');
+  });
 });

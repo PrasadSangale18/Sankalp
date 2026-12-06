@@ -237,7 +237,7 @@ export const HabitsView: React.FC = () => {
       i.type === 'habit' && 
       !i.deletedAt && 
       !i.isArchived &&
-      (filterPillar === 'all' || i.pillar === filterPillar)
+      (filterPillar === 'all' || i.pillar === filterPillar || (filterPillar === 'mental' && i.pillar === 'spiritual'))
     );
   }, [items, filterPillar]);
 
@@ -246,11 +246,17 @@ export const HabitsView: React.FC = () => {
     return items.filter(i => i.type === 'habit' && !i.deletedAt && !i.isArchived).length;
   }, [items]);
 
-  // Count habits per pillar
+  // Count habits per pillar (fold legacy 'spiritual' habits into 'mental' Mind pillar)
   const habitCountsByPillar = useMemo(() => {
     const counts: Record<string, number> = { all: allHabitsCount };
     PILLARS.forEach(p => {
-      counts[p.id] = items.filter(i => i.type === 'habit' && !i.deletedAt && !i.isArchived && i.pillar === p.id).length;
+      counts[p.id] = items.filter(
+        i =>
+          i.type === 'habit' &&
+          !i.deletedAt &&
+          !i.isArchived &&
+          (i.pillar === p.id || (p.id === 'mental' && i.pillar === 'spiritual'))
+      ).length;
     });
     return counts;
   }, [items, allHabitsCount]);

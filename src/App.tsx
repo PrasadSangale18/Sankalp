@@ -55,6 +55,8 @@ const CommandPalette = safeLazy(() => import('./components/CommandPalette').then
 const ExportModal = safeLazy(() => import('./components/ExportModal').then(m => ({ default: m.ExportModal })));
 const PromptWiseModal = safeLazy(() => import('./components/PromptWiseModal').then(m => ({ default: m.PromptWiseModal })));
 const FlowCockpitModal = safeLazy(() => import('./components/focus/FlowCockpitModal').then(m => ({ default: m.FlowCockpitModal })));
+const FloatingFocusTimer = safeLazy(() => import('./components/focus/FloatingFocusTimer').then(m => ({ default: m.FloatingFocusTimer })));
+import { useFocusTimerOptional } from './contexts/FocusTimerContext';
 const EveningChronicleModal = safeLazy(() => import('./components/productivity/EveningChronicleModal').then(m => ({ default: m.EveningChronicleModal })));
 const ProcrastinationLabModal = safeLazy(() => import('./components/canvas/ProcrastinationLabModal').then(m => ({ default: m.ProcrastinationLabModal })));
 const MobileQuickActionSheet = safeLazy(() => import('./components/mobile/MobileQuickActionSheet').then(m => ({ default: m.MobileQuickActionSheet })));
@@ -111,6 +113,7 @@ const PATH_TO_SECTION: Record<string, string> = {
   '/journal': 'journal',
   '/analytics': 'analytics',
   '/productivity-analytics': 'analytics',
+  '/scoreboard': 'analytics',
   '/import': 'import',
   '/review': 'review',
   '/settings': 'settings',
@@ -372,8 +375,9 @@ export default function App() {
   const [activePillar, setActivePillar] = useState<PillarId | 'all'>("all");
   const [showUtilitiesModal, setShowUtilitiesModal] = useState(false);
   
-    const [showFlowModal, setShowFlowModal] = useState(false);
+  const [showFlowModal, setShowFlowModal] = useState(false);
   const [flowFocusTask, setFlowFocusTask] = useState<Item | null>(null);
+  const focusTimer = useFocusTimerOptional();
   const [showJournalModal, setShowJournalModal] = useState(false);
   
   const [theme, setTheme] = useState<ThemeMode>(getStoredTheme);
@@ -545,8 +549,8 @@ export default function App() {
         )}
         {theme === 'light' && (
           <>
-            <div className="absolute -top-[15%] left-[10%] w-[55rem] h-[35rem] bg-slate-200/45 rounded-full blur-[140px] pointer-events-none" />
-            <div className="absolute top-[20%] right-[-5%] w-[45rem] h-[45rem] bg-slate-100/70 rounded-full blur-[150px] pointer-events-none" />
+            <div className="absolute -top-[12%] left-[4%] w-[48rem] h-[34rem] bg-orange-200/30 rounded-full blur-[130px] pointer-events-none" />
+            <div className="absolute -bottom-[10%] right-[-4%] w-[44rem] h-[38rem] bg-violet-200/25 rounded-full blur-[140px] pointer-events-none" />
           </>
         )}
       </div>
@@ -719,7 +723,7 @@ export default function App() {
                     { id: 'list', label: 'List', mobileLabel: 'List', icon: ListTodo },
                     { id: 'projects', label: 'Projects', mobileLabel: 'Projects', icon: FolderKanban },
                     { id: 'inbox', label: 'Inbox', mobileLabel: 'Inbox', icon: Inbox, count: inboxCount },
-                    { id: 'sheet', label: 'Data Sheet (XLSX)', mobileLabel: 'Sheet', icon: Table },
+                    { id: 'sheet', label: 'Data Sheet (XLS)', mobileLabel: 'Sheet', icon: Table },
                   ].map((v) => {
                     const VIcon = v.icon;
                     const isActive = taskViewMode === v.id;
@@ -923,43 +927,67 @@ export default function App() {
             </Suspense>
           )}
 
-          {/* 6. FOCUS TIMER & CIRCADIAN CALENDAR SCHEDULE (Unified Deep Work Workspace) */}
+          {/* 6. FOCUS TIMER & CIRCADIAN CALENDAR SCHEDULE */}
           {(activeSection === "focus" || activeSection === "calendar") && (
             <div className="w-full py-4 space-y-6">
-              {/* Top: Deep Work Flow Cockpit Card */}
-              <div className="rounded-3xl p-8 bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[0_4px_24px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.3)] text-center space-y-5">
-                <div className="w-14 h-14 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 flex items-center justify-center mx-auto shadow-inner">
-                  <Clock size={28} />
-                </div>
-                <div>
-                  <h2 className="text-2xl font-black text-[var(--text-primary)]">Deep Work Flow Cockpit</h2>
-                  <p className="text-xs md:text-sm text-[var(--text-secondary)] max-w-md mx-auto mt-1 font-medium">
-                    Binaural audio synthesis (40Hz gamma / 10Hz alpha), 25-minute Pomodoro focus blocks, and distraction parking.
-                  </p>
-                </div>
-
-                <div className="p-4 rounded-2xl bg-[var(--bg-base)] border border-[var(--border-default)] max-w-md mx-auto text-left space-y-2 text-xs">
-                  <div className="flex items-center justify-between text-[var(--text-primary)] font-bold">
-                    <span>Active Focus Candidate:</span>
-                    <span className="font-mono text-indigo-600 dark:text-indigo-400">{pt.find(t => t.quadrant === 'do' && t.status !== 'done')?.title || pt.find(t => t.status !== 'done')?.title || 'Pick a task from the matrix'}</span>
+              {/* Top: Deep Work Flow Cockpit Card (Full hero on Focus; compact launcher on Schedule) */}
+              {activeSection === "focus" ? (
+                <div className="rounded-3xl p-8 bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[0_4px_24px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.3)] text-center space-y-5">
+                  <div className="w-14 h-14 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 flex items-center justify-center mx-auto shadow-inner">
+                    <Clock size={28} />
                   </div>
-                  <div className="flex items-center justify-between text-[var(--text-secondary)] font-medium">
-                    <span>Estimated Duration:</span>
-                    <span className="font-mono">{pt.find(t => t.quadrant === 'do' && t.status !== 'done')?.estMinutes || pt.find(t => t.status !== 'done')?.estMinutes || 25} minutes</span>
+                  <div>
+                    <h2 className="text-2xl font-black text-[var(--text-primary)]">Deep Work Flow Cockpit</h2>
+                    <p className="text-xs md:text-sm text-[var(--text-secondary)] max-w-md mx-auto mt-1 font-medium">
+                      Binaural audio synthesis (40Hz gamma / 10Hz alpha), 25-minute Pomodoro focus blocks, and distraction parking.
+                    </p>
                   </div>
-                </div>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    setFlowFocusTask(pt.find(t => t.quadrant === 'do' && t.status !== 'done') || pt.find(t => t.status !== 'done') || null);
-                    setShowFlowModal(true);
-                  }}
-                  className="px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm shadow-[0_4px_20px_rgba(79,70,229,0.35)] cursor-pointer active:scale-95 transition-all"
-                >
-                  Launch Flow Session Now
-                </button>
-              </div>
+                  <div className="p-4 rounded-2xl bg-[var(--bg-base)] border border-[var(--border-default)] max-w-md mx-auto text-left space-y-2 text-xs">
+                    <div className="flex flex-wrap items-center justify-between text-[var(--text-primary)] font-bold gap-x-3 gap-y-1">
+                      <span className="shrink-0">Active Focus Candidate:</span>
+                      <span className="font-mono text-indigo-600 dark:text-indigo-400 truncate">{pt.find(t => t.quadrant === 'do' && t.status !== 'done')?.title || pt.find(t => t.status !== 'done')?.title || 'Pick a task from the matrix'}</span>
+                    </div>
+                    <div className="flex items-center justify-between text-[var(--text-secondary)] font-medium">
+                      <span>Estimated Duration:</span>
+                      <span className="font-mono">{pt.find(t => t.quadrant === 'do' && t.status !== 'done')?.estMinutes || pt.find(t => t.status !== 'done')?.estMinutes || 25} minutes</span>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFlowFocusTask(pt.find(t => t.quadrant === 'do' && t.status !== 'done') || pt.find(t => t.status !== 'done') || null);
+                      setShowFlowModal(true);
+                    }}
+                    className="px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm shadow-[0_4px_20px_rgba(79,70,229,0.35)] cursor-pointer active:scale-95 transition-all"
+                  >
+                    Launch Flow Session Now
+                  </button>
+                </div>
+              ) : (
+                <div className="rounded-2xl px-4 py-3 bg-[var(--bg-surface)] border border-[var(--border-default)] flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-9 h-9 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 flex items-center justify-center shrink-0">
+                      <Clock size={18} />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-sm font-bold text-[var(--text-primary)]">24-Hour Circadian Schedule</div>
+                      <div className="text-xs text-[var(--text-secondary)] truncate">Time-block your day around peak energy windows</div>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFlowFocusTask(pt.find(t => t.quadrant === 'do' && t.status !== 'done') || pt.find(t => t.status !== 'done') || null);
+                      setShowFlowModal(true);
+                    }}
+                    className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs cursor-pointer active:scale-95 transition-all whitespace-nowrap"
+                  >
+                    Launch 25m Focus
+                  </button>
+                </div>
+              )}
 
               {/* Bottom: Calendar & Circadian Time Blocking (Integrated into Focus Timer) */}
               <div className="space-y-4">
@@ -1539,6 +1567,25 @@ export default function App() {
           />
         </Suspense>
       )}
+
+      {/* Draggable Floating Focus Timer (Available across all views) */}
+      <Suspense fallback={null}>
+        <FloatingFocusTimer
+          onExpandToCockpit={() => {
+            const targetTask =
+              (focusTimer?.taskId ? pt.find(t => t.id === focusTimer.taskId) : null) ||
+              flowFocusTask ||
+              pt.find(t => t.quadrant === 'do' && t.status !== 'done') ||
+              pt.find(t => t.status !== 'done') ||
+              null;
+            if (targetTask) {
+              setFlowFocusTask(targetTask);
+              focusTimer?.closeFloater();
+              setShowFlowModal(true);
+            }
+          }}
+        />
+      </Suspense>
 
       {/* Global Evening Chronicle Modal */}
       {showJournalModal && (

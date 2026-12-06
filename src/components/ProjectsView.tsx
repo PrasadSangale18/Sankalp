@@ -177,8 +177,7 @@ export const ProjectsView = ({
 
     const dailyVelocity: Record<string, number> = {};
     Object.keys(minutesMap).forEach(p => {
-      const daily = Math.round(minutesMap[p] / 14);
-      dailyVelocity[p] = Math.max(daily, 45); // default fallback pace 45 mins/day
+      dailyVelocity[p] = Math.round(minutesMap[p] / 14);
     });
 
     return dailyVelocity;

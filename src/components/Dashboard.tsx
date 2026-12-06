@@ -387,9 +387,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
     const habits = nonDeleted.filter(i => i.type === 'habit' || i.habitStreak !== undefined);
     const maxHabitStreak = habits.reduce((max, h) => Math.max(max, h.habitStreak || 0), 0);
 
-    // 5 Life Pillars Real Workload
+    // 4 Life Pillars Real Workload (roll any legacy 'spiritual' items into 'mental' Mind pillar)
     const calcPillar = (pillarId: PillarId) => {
-      const pTasks = nonDeleted.filter(i => i.pillar === pillarId);
+      const pTasks = nonDeleted.filter(i => i.pillar === pillarId || (pillarId === 'mental' && i.pillar === 'spiritual'));
       const active = pTasks.filter(t => t.status !== 'done' && t.status !== 'dropped').length;
       const done = pTasks.filter(t => t.status === 'done').length;
       const total = active + done;
@@ -1253,7 +1253,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                     <Layers size={16} className="ui-icon-accent" />
                     <span>4 Life Pillars Systemic Balance</span>
                   </h4>
-                  <p className="text-xs text-[var(--text-secondary)]">Continuous cognitive calibration across all five vital dimensions</p>
+                  <p className="text-xs text-[var(--text-secondary)]">Continuous cognitive calibration across all four vital dimensions</p>
                 </div>
                 <button
                   type="button"

@@ -82,20 +82,30 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({ initialData, onSaveSec
           )}
         </div>
 
-        <div className="flex items-center gap-4">
-          <Avatar className="w-12 h-12 ring-2 ring-[var(--border-default)] shrink-0">
-            <AvatarImage src={profile.avatarUrl} alt={profile.name} />
-            <AvatarFallback className="font-bold text-sm bg-[var(--accent-primary)] text-[var(--accent-text)]">
-              {profile.name ? profile.name.slice(0, 2).toUpperCase() : 'PS'}
-            </AvatarFallback>
-          </Avatar>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 flex-1">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+          <div className="flex items-center gap-3 sm:contents">
+            <Avatar className="w-12 h-12 ring-2 ring-[var(--border-default)] shrink-0">
+              <AvatarImage src={profile.avatarUrl} alt={profile.name} />
+              <AvatarFallback className="font-bold text-sm bg-[var(--accent-primary)] text-[var(--accent-text)]">
+                {profile.name
+                  ? profile.name
+                      .trim()
+                      .split(/\s+/)
+                      .map(part => part[0])
+                      .join('')
+                      .toUpperCase()
+                      .slice(0, 2)
+                  : 'PS'}
+              </AvatarFallback>
+            </Avatar>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 flex-1 min-w-0 w-full">
             <Input
               aria-label="Full Name"
               placeholder="Full Name"
               value={profile.name}
               onChange={e => setProfile({ ...profile, name: e.target.value })}
-              className="text-xs h-9 bg-[var(--bg-base)] border-[var(--border-default)] text-[var(--text-primary)]"
+              className="text-xs h-9 bg-[var(--bg-base)] border-[var(--border-default)] text-[var(--text-primary)] w-full min-w-0"
             />
             <Input
               aria-label="Email Address"
@@ -103,13 +113,13 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({ initialData, onSaveSec
               placeholder="Email Address"
               value={profile.email}
               onChange={e => setProfile({ ...profile, email: e.target.value })}
-              className="text-xs h-9 bg-[var(--bg-base)] border-[var(--border-default)] text-[var(--text-primary)]"
+              className="text-xs h-9 bg-[var(--bg-base)] border-[var(--border-default)] text-[var(--text-primary)] w-full min-w-0"
             />
           </div>
           <button
             type="button"
             onClick={() => saveSection('essentials', { name: profile.name, email: profile.email })}
-            className="px-3 py-2 rounded-lg text-xs font-bold sankalp-btn-primary shrink-0"
+            className="px-3 py-2 rounded-lg text-xs font-bold sankalp-btn-primary shrink-0 w-full sm:w-auto cursor-pointer"
           >
             Save
           </button>

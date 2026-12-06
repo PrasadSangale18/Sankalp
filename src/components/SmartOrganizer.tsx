@@ -365,7 +365,7 @@ export const SmartOrganizer = () => {
 
                 {/* Optional Gemini / OpenAI API Key for AI Auto-Sort */}
                 <div style={{ display: "flex", alignItems: "center", gap: 6, background: "var(--bg-surface-elevated)", padding: "5px 10px", borderRadius: 10, border: "1px solid var(--border-subtle)" }}>
-                  <Key size={13} color="var(--accent-primary)" />
+                  <Key size={13} color="var(--accent-primary)" className="shrink-0" />
                   <input
                     type="password"
                     value={aiKey}
@@ -373,8 +373,8 @@ export const SmartOrganizer = () => {
                       setAiKey(e.target.value);
                       localStorage.setItem('lifeos_user_ai_key', e.target.value);
                     }}
-                    placeholder="Optional Gemini (AIza...) or OpenAI key for AI Auto-Sort"
-                    style={{ border: "none", outline: "none", background: "transparent", color: "var(--text-primary)", fontSize: 11.5, width: 250 }}
+                    placeholder="Optional Gemini or OpenAI API key"
+                    style={{ border: "none", outline: "none", background: "transparent", color: "var(--text-primary)", fontSize: 11.5, width: 220 }}
                   />
                 </div>
 
@@ -384,7 +384,7 @@ export const SmartOrganizer = () => {
                     type="button"
                     onClick={handleDownloadTemplate}
                     className="btn-ghost"
-                    style={{ fontSize: 12, padding: "6px 12px", border: "1px solid var(--border-default)", gap: 6, whiteSpace: "nowrap" }}
+                    style={{ fontSize: 12, padding: "5px 11px", height: 32, display: "inline-flex", alignItems: "center", border: "1px solid var(--border-default)", gap: 6, whiteSpace: "nowrap" }}
                   >
                     <Download size={13} />
                     <span>CSV Template</span>
@@ -522,7 +522,16 @@ export const SmartOrganizer = () => {
                   onClick={handleParseBulk}
                   disabled={!bulkText.trim()}
                   className="btn-primary"
-                  style={{ gap: 8, padding: "10px 22px", fontSize: 13.5, fontWeight: 650, whiteSpace: "nowrap", opacity: bulkText.trim() ? 1 : 0.5 }}
+                  style={{
+                    gap: 8,
+                    padding: "10px 22px",
+                    fontSize: 13.5,
+                    fontWeight: 650,
+                    whiteSpace: "nowrap",
+                    color: "#FFFFFF",
+                    opacity: bulkText.trim() ? 1 : 0.72,
+                    cursor: bulkText.trim() ? "pointer" : "not-allowed"
+                  }}
                 >
                   <Wand2 size={15} />
                   <span>⚡ Parse & Atomize Bulk Input</span>
