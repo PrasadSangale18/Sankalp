@@ -1,20 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" role="img" aria-label="Sankalp Favicon">
   <title>Sankalp</title>
-  <style>
-    .bg { fill: #FFFFFF; }
-    .ring { stroke: #E2E8F0; }
-    .top { fill: #2E7D5B; }
-    .bottom { fill: #0F172A; }
-    @media (prefers-color-scheme: dark) {
-      .bg { fill: #191919; }
-      .ring { stroke: rgba(255, 255, 255, 0.1); }
-      .top { fill: #4EAA78; }
-      .bottom { fill: #ECECEC; }
-    }
-  </style>
-  <rect class="bg" width="32" height="32" rx="8" />
-  <rect class="ring" x="0.5" y="0.5" width="31" height="31" rx="7.5" stroke-width="1" />
-  <path class="top" d="M16 5L25.5 14.5H21L16 9.5L11 14.5H6.5L16 5Z" />
-  <path class="top" d="M16 10.8L20.6 15.4L18.7 17.3L16 14.6L13.3 17.3L11.4 15.4L16 10.8Z" />
-  <path class="bottom" d="M6.5 17.5H11L16 22.5L21 17.5H25.5L16 27L6.5 17.5Z" />
+  <rect width="32" height="32" rx="8" fill="#191919" />
+  <rect x="0.5" y="0.5" width="31" height="31" rx="7.5" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+  <path fill="#4EAA78" d="M16 5L25.5 14.5H21L16 9.5L11 14.5H6.5L16 5Z" />
+  <path fill="#4EAA78" d="M16 10.8L20.6 15.4L18.7 17.3L16 14.6L13.3 17.3L11.4 15.4L16 10.8Z" />
+  <path fill="#ECECEC" d="M6.5 17.5H11L16 22.5L21 17.5H25.5L16 27L6.5 17.5Z" />
 </svg>

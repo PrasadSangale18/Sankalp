@@ -44,23 +44,25 @@ export const SankalpLogo: React.FC<SankalpLogoProps> = ({
             xmlns="http://www.w3.org/2000/svg"
             role="img"
             aria-label="Sankalp Logo"
-            className="text-[var(--text-primary)]"
           >
             <title>Sankalp</title>
+            {/* Fixed Brand Badge so logo colors stay identical across Light & Dark themes */}
+            <rect width="32" height="32" rx="8" fill="#191919" />
+            <rect x="0.5" y="0.5" width="31" height="31" rx="7.5" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
             {/* Outer Top Green Chevron (Resolve) */}
             <path
-              d="M16 3.5L27 14.5H21.8L16 8.7L10.2 14.5H5L16 3.5Z"
-              fill={showAccent ? 'var(--accent-primary, #4EAA78)' : 'currentColor'}
+              d="M16 5L25.5 14.5H21L16 9.5L11 14.5H6.5L16 5Z"
+              fill={showAccent ? '#4EAA78' : '#ECECEC'}
             />
             {/* Inner Top Green Chevron */}
             <path
-              d="M16 10.2L21.3 15.5L19.1 17.7L16 14.6L12.9 17.7L10.7 15.5L16 10.2Z"
-              fill={showAccent ? 'var(--accent-primary, #4EAA78)' : 'currentColor'}
+              d="M16 10.8L20.6 15.4L18.7 17.3L16 14.6L13.3 17.3L11.4 15.4L16 10.8Z"
+              fill={showAccent ? '#4EAA78' : '#ECECEC'}
             />
             {/* Bottom Interlocking Chevron (Foundation / Execution) */}
             <path
-              d="M5 17.5H10.2L16 23.3L21.8 17.5H27L16 28.5L5 17.5Z"
-              fill="currentColor"
+              d="M6.5 17.5H11L16 22.5L21 17.5H25.5L16 27L6.5 17.5Z"
+              fill="#ECECEC"
             />
           </svg>
         </div>
