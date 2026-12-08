@@ -91,7 +91,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
       id: 'layer4',
       title: 'Dashboard / Alerts',
       icon: LayoutDashboard,
-      desc: 'Real-time visibility, 5 life-pillar distribution, and cognitive overload warnings.',
+      desc: 'Real-time visibility, 4 life-pillar distribution, and cognitive overload warnings.',
       tech: 'GIS / Web Platform',
       color: 'teal'
     },
@@ -564,7 +564,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-[var(--text-primary)]">Cognitive Science & Flow Ergonomics</h4>
-                    <p className="text-xs text-[var(--text-secondary)] leading-relaxed mt-1">Maps personal friction curves, dopamine resets, and acoustic entrainment anchors across all 5 life dimensions.</p>
+                    <p className="text-xs text-[var(--text-secondary)] leading-relaxed mt-1">Maps personal friction curves, dopamine resets, and acoustic entrainment anchors across all 4 life dimensions.</p>
                   </div>
                 </div>
               </div>
@@ -705,7 +705,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 { id: '01', name: 'Kill Passive Backlog Hoarding', description: 'Cap Q1 Urgent at 5–7 max. Never allow flat 50-item lists to trigger limbic freeze.', risk: 'CRITICAL', reports: 12 },
                 { id: '02', name: 'Guard 4-Hour Morning Deep Work Block', description: 'Zero notification interruptions, social pings, or email triaging before 12:00 PM.', risk: 'CRITICAL', reports: 24 },
                 { id: '03', name: '2-Minute Micro-Start on Resistance', description: 'When limbic threat fires, commit only to 120 seconds of caloric initiation.', risk: 'HIGH', reports: 18 },
-                { id: '04', name: '5-Pillar Balance Constraint', description: 'Never zero out any pillar: Mind, Body, Wealth, People, and Spirit flourish together.', risk: 'CRITICAL', reports: 31 },
+                { id: '04', name: '4-Pillar Balance Constraint', description: 'Never zero out any pillar: Body, Mind, Social, and Money flourish together.', risk: 'CRITICAL', reports: 31 },
                 { id: '05', name: 'Zero Algorithmic Dopamine Traps', description: 'No variable-reward recommendation feeds, infinite reels, or algorithmic manipulation.', risk: 'CRITICAL', reports: 16 },
                 { id: '06', name: 'Local-First Cryptographic Data Boundary', description: 'Personal thoughts and reflections remain strictly sealed within device IndexedDB.', risk: 'CRITICAL', reports: 8 },
                 { id: '07', name: 'Ivy Lee Top 6 Sequencing', description: 'Rank the top 6 tasks each morning and complete item N before touching item N+1.', risk: 'HIGH', reports: 14 },

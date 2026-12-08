@@ -68,7 +68,7 @@ const PIPELINE_STEPS: PipelineStep[] = [
       whatHappens: 'Tasks are categorized so no single life sector is neglected at the expense of another.',
       userAction: 'Select or let AI suggest the appropriate Life Pillar and urgency tier.',
       systemAction: 'Tags with pillar metadata and calculates balanced workload distribution across your weekly progression.',
-      activeComponents: ['5-Pillar Engine', 'Cognitive Triage', 'Life Scoreboard Rollup'],
+      activeComponents: ['4-Pillar Engine', 'Cognitive Triage', 'Life Scoreboard Rollup'],
       benefit: 'Prevents career burnout by ensuring Physical Vitality and Mental Peace receive equal visibility.'
     }
   },
