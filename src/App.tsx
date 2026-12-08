@@ -95,9 +95,9 @@ const PATH_TO_SECTION: Record<string, string> = {
   '/': 'tasks',
   '/dashboard': 'tasks',
   '/today': 'tasks',
-  '/tasks': 'tasks',
-  '/matrix': 'tasks',
-  '/todo': 'tasks',
+  '/tasks': 'matrix',
+  '/matrix': 'matrix',
+  '/todo': 'matrix',
   '/focus': 'focus',
   '/habits': 'habits',
   '/calendar': 'calendar',
@@ -135,6 +135,7 @@ const SECTION_TO_PATH: Record<string, string> = {
   tasks: '/',
   dashboard: '/',
   today: '/',
+  matrix: '/matrix',
   calendar: '/calendar',
   focus: '/focus',
   habits: '/habits',
@@ -164,6 +165,7 @@ const SECTION_TITLES: Record<string, string> = {
   tasks: 'Dashboard',
   dashboard: 'Dashboard',
   today: 'Dashboard',
+  matrix: 'Eisenhower Matrix',
   calendar: 'Schedule & Routine',
   focus: 'Deep Work (25m)',
   habits: 'Habits & Streaks',
@@ -378,7 +380,9 @@ export default function App() {
       document.title = `${pageTitle} · Sankalp`;
     }
   }, [activeSection]);
-  const [taskViewMode, setTaskViewMode] = useState<'matrix' | 'list' | 'projects' | 'sheet'>('matrix');
+  const [taskViewMode, setTaskViewMode] = useState<'dashboard' | 'matrix' | 'list' | 'projects' | 'sheet'>(() =>
+    getInitialSection() === 'matrix' ? 'matrix' : 'dashboard'
+  );
   const [activePillar, setActivePillar] = useState<PillarId | 'all'>("all");
   const [showUtilitiesModal, setShowUtilitiesModal] = useState(false);
   
@@ -585,6 +589,8 @@ export default function App() {
         currentTab={activeSection}
         onTabChange={(tab) => {
           if (tab === 'tasks') {
+            setTaskViewMode('dashboard');
+          } else if (tab === 'matrix') {
             setTaskViewMode('matrix');
           }
           setActiveSection(tab);
@@ -626,9 +632,9 @@ export default function App() {
         >
           {/* Top Command Bar with 3-Mode Theme Integration */}
           <TopBar
-            currentView={taskViewMode}
-            onViewChange={(view) => setTaskViewMode(view)}
-            showViewSwitcher={activeSection === 'tasks'}
+            currentView={taskViewMode === 'dashboard' ? 'matrix' : taskViewMode}
+            onViewChange={(view) => setTaskViewMode(view as any)}
+            showViewSwitcher={activeSection === 'tasks' || activeSection === 'matrix'}
             inboxCount={activeFocusCount}
             isDarkMode={theme !== 'light'}
             themeMode={theme}
@@ -646,6 +652,7 @@ export default function App() {
             }}
             pageTitle={
               activeSection === "tasks" ? "Dashboard" :
+              activeSection === "matrix" ? "Eisenhower Matrix" :
               activeSection === "projects" ? "Projects & Goals" :
               activeSection === "goals" ? "Goals" :
               activeSection === "calendar" ? "Schedule & Routine" :
@@ -712,11 +719,11 @@ export default function App() {
             </Suspense>
           ) : (
             <div className="w-full max-w-[1540px] mx-auto px-1 sm:px-4 lg:px-6 flex flex-col flex-1 min-w-0">
-          {/* 1. NOTES FOR TASK WORKSPACE */}
-          {(activeSection === "tasks" || activeSection === "dashboard" || activeSection === "today") && (
+          {/* 1. DASHBOARD & TASK WORKSPACES */}
+          {(activeSection === "tasks" || activeSection === "dashboard" || activeSection === "today" || activeSection === "matrix") && (
             <>
-              {/* Workspace View Switcher (hidden on mobile Home to avoid double tab bars; visible on Tasks tab & desktop) */}
-              {(!isMobile || taskViewMode !== 'matrix') && (
+              {/* Workspace View Switcher */}
+              {(!isMobile || (taskViewMode !== 'dashboard' && taskViewMode !== 'matrix')) && (
               <div className="flex items-center justify-between gap-2 mb-3 relative z-10 w-full max-w-full overflow-x-auto no-scrollbar">
                 <div
                   role="tablist"
@@ -728,6 +735,7 @@ export default function App() {
                   }}
                 >
                   {[
+                    { id: 'dashboard', label: 'Dashboard', mobileLabel: 'Dash', icon: LayoutDashboard },
                     { id: 'matrix', label: 'Matrix', mobileLabel: 'Matrix', icon: Grid3X3 },
                     { id: 'list', label: 'List', mobileLabel: 'List', icon: ListTodo },
                     { id: 'projects', label: 'Projects', mobileLabel: 'Projects', icon: FolderKanban },
@@ -746,6 +754,8 @@ export default function App() {
                         onClick={(e) => {
                           e.stopPropagation();
                           setTaskViewMode(v.id as any);
+                          if (v.id === 'dashboard') setActiveSection('tasks');
+                          else if (v.id === 'matrix') setActiveSection('matrix');
                         }}
                         className="flex items-center gap-1 sm:gap-1.5 px-1.5 min-[360px]:px-2 sm:px-2.5 py-1.5 sm:py-1 rounded-lg text-[10.5px] min-[360px]:text-[11.5px] sm:text-xs font-semibold transition-all cursor-pointer relative z-10 whitespace-nowrap shrink-0"
                         style={{
@@ -775,9 +785,9 @@ export default function App() {
               )}
 
               <AnimatePresence mode="popLayout" initial={false}>
-              {taskViewMode === 'matrix' && (
+              {(taskViewMode === 'dashboard' || taskViewMode === 'matrix') && (
                 <motion.div 
-                  key="matrix"
+                  key={taskViewMode}
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
@@ -790,8 +800,18 @@ export default function App() {
                     isMobile={isMobile} 
                     onAddTaskClick={(q) => { setEditingTask(undefined); setCaptureTarget('quadrant'); setNewTaskQuadrant(q); setShowTaskModal(true); }}
                     onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }}
-                    onNavigateSection={(sec: string) => setActiveSection(sec)}
-                    onViewChange={(v: any) => setTaskViewMode(v)}
+                    onNavigateSection={(sec: string) => {
+                      if (sec === 'matrix') setTaskViewMode('matrix');
+                      else if (sec === 'tasks') setTaskViewMode('dashboard');
+                      setActiveSection(sec);
+                    }}
+                    onViewChange={(v: any) => {
+                      setTaskViewMode(v);
+                      if (v === 'matrix') setActiveSection('matrix');
+                      else if (v === 'dashboard') setActiveSection('tasks');
+                    }}
+                    initialTab={taskViewMode === 'matrix' ? 'matrix' : 'life-overview'}
+                    standaloneMatrix={taskViewMode === 'matrix'}
                     onNavigateToUtils={(utilId) => {
                       if (utilId && typeof window !== 'undefined') {
                         const url = new URL(window.location.href);

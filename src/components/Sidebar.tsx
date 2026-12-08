@@ -19,7 +19,8 @@ import {
   Calendar,
   LayoutDashboard,
   GitBranch,
-  Users
+  Users,
+  Grid3X3
 } from 'lucide-react';
 import { SidebarToggleButton } from './SidebarToggleButton';
 import { SankalpLogo } from './LifeOSLogo';
@@ -113,6 +114,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       category: 'CORE',
       items: [
         { id: 'tasks', name: 'Dashboard', icon: LayoutDashboard },
+        { id: 'matrix', name: 'Eisenhower Matrix', icon: Grid3X3 },
         { id: 'projects', name: 'Goals & Principles', icon: Target },
         { id: 'calendar', name: 'Schedule', icon: Calendar },
         { id: 'focus', name: 'Deep Work', icon: Clock },

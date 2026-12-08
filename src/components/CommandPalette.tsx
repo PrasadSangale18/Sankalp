@@ -69,7 +69,8 @@ export const CommandPalette = ({
 
   // Static commands
   const commands = useMemo(() => [
-    { id: 'nav-tasks', label: 'Dashboard (Eisenhower Priority)', category: 'Core Workspaces', icon: CheckSquare, action: () => onNavigate('tasks') },
+    { id: 'nav-tasks', label: 'Dashboard (Executive Overview & Focus)', category: 'Core Workspaces', icon: CheckSquare, action: () => onNavigate('tasks') },
+    { id: 'nav-matrix', label: 'Eisenhower Action Matrix (Q1–Q4 Tasks)', category: 'Core Workspaces', icon: CheckSquare, action: () => onNavigate('matrix') },
     { id: 'nav-list', label: 'Task List View', category: 'Task Views', icon: CheckSquare, action: () => onNavigate('list') },
     { id: 'nav-habits', label: 'Habits & Routines (Atomic Streaks)', category: 'Core Workspaces', icon: Flame, action: () => onNavigate('habits') },
     { id: 'nav-sheet', label: 'Data Sheet & Universal Spreadsheet (Google Sheets & Excel XLSX)', category: 'Task Views', icon: Table, action: () => onNavigate('sheet') },

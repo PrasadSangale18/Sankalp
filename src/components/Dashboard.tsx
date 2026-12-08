@@ -84,6 +84,8 @@ interface DashboardProps {
   onOpenDailyBriefing?: () => void;
   onNavigateSection?: (section: string) => void;
   onViewChange?: (view: any) => void;
+  initialTab?: 'matrix' | 'life-overview';
+  standaloneMatrix?: boolean;
 }
 
 const DEFAULT_FALLBACK_GOALS = [
@@ -122,7 +124,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
   onNavigateToUtils,
   onOpenDailyBriefing: _onOpenDailyBriefing,
   onNavigateSection,
-  onViewChange
+  onViewChange,
+  initialTab = 'life-overview',
+  standaloneMatrix = false,
 }) => {
   const items = useStore(state => state.items);
   const PILLAR_CYCLE: (PillarId | 'all')[] = ['all', 'physical', 'mental', 'relational', 'financial'];
@@ -148,7 +152,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
   const [showPlaybook, setShowPlaybook] = useState(false);
   const [playbookCategory, setPlaybookCategory] = useState<string>('all');
   const [playbookSearch, setPlaybookSearch] = useState<string>('');
-  const [dashboardTab, setDashboardTab] = useState<'matrix' | 'life-overview'>('matrix');
+  const dashboardTab: 'matrix' | 'life-overview' = standaloneMatrix ? 'matrix' : initialTab;
   const [showDoNothingModal, setShowDoNothingModal] = useState<boolean>(false);
   const [showFiveMinModal, setShowFiveMinModal] = useState<boolean>(false);
   const [fiveMinSecs, setFiveMinSecs] = useState<number>(300);
@@ -655,6 +659,38 @@ export const Dashboard: React.FC<DashboardProps> = ({
     >
       <div className="w-full min-w-0 py-1 sm:py-3 flex flex-col gap-4 sm:gap-5">
         {/* Prahari Executive Hero Banner */}
+        {standaloneMatrix ? (
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 pb-2 border-b border-[var(--border-subtle)]">
+            <div>
+              <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[var(--text-primary)] flex items-center gap-2">
+                <Grid3X3 size={20} className="text-[var(--accent-ink)]" />
+                <span>Eisenhower Action Matrix</span>
+              </h1>
+              <p className="text-xs text-[var(--text-secondary)] mt-0.5">
+                Drag tasks across Q1 Do, Q2 Decide, Q3 Delegate, and Q4 Delete to prioritize execution.
+              </p>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => onAddTaskClick('do')}
+                className="h-9 px-3.5 rounded-xl text-xs font-bold sankalp-btn-primary active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer select-none whitespace-nowrap"
+              >
+                <Plus size={14} strokeWidth={2.5} />
+                <span>Add Task</span>
+              </button>
+              {onNavigateSection && (
+                <button
+                  type="button"
+                  onClick={() => onNavigateSection('tasks')}
+                  className="h-9 px-3.5 rounded-xl text-xs font-semibold bg-[var(--bg-surface)] border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all cursor-pointer whitespace-nowrap"
+                >
+                  Back to Dashboard
+                </button>
+              )}
+            </div>
+          </div>
+        ) : (
         <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pt-1 pb-2">
           <div className="space-y-1 min-w-0">
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">
@@ -665,7 +701,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             </p>
           </div>
 
-          {/* Right Hero Action: Primary Vibrant Glowing Flow Button (Matching Prahari's "Generate AI Toolbox Talk") */}
+          {/* Right Hero Action */}
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0 flex-wrap">
             <button
               type="button"
@@ -715,57 +751,23 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <span>Add Task</span>
             </button>
 
-            {/* View Switcher: Matrix vs Life Cockpit */}
-            {!isFocusMode && (
-              <div
-                className="h-9 flex items-center p-0.5 rounded-xl border relative"
-                style={{
-                  background: 'var(--bg-surface)',
-                  borderColor: 'var(--border-default)',
-                }}
+            {!isFocusMode && onViewChange && (
+              <button
+                type="button"
+                onClick={() => onViewChange('matrix')}
+                className="h-9 px-3.5 rounded-xl text-xs font-semibold bg-[var(--accent-bg)] text-[var(--accent-ink)] border border-[var(--accent-border)] hover:opacity-90 transition-all flex items-center gap-1.5 cursor-pointer select-none whitespace-nowrap"
+                title="Open dedicated Eisenhower Action Matrix"
               >
-                <button
-                  type="button"
-                  onClick={() => setDashboardTab('matrix')}
-                  className="relative h-full flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer z-10 select-none"
-                  style={{
-                    color: dashboardTab === 'matrix' ? 'var(--accent-ink)' : 'var(--text-secondary)',
-                  }}
-                >
-                  {dashboardTab === 'matrix' && (
-                    <motion.div
-                      layoutId="activeDashboardTabPill"
-                      transition={{ type: "spring", bounce: 0.2, duration: 0.3 }}
-                      className="absolute inset-0 rounded-lg bg-[var(--accent-bg)] border border-[var(--accent-border)] -z-10"
-                    />
-                  )}
-                  <CheckSquare size={13} />
-                  <span>Matrix</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setDashboardTab('life-overview')}
-                  className="relative h-full flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold whitespace-nowrap transition-all cursor-pointer z-10 select-none"
-                  style={{
-                    color: dashboardTab === 'life-overview' ? 'var(--accent-ink)' : 'var(--text-secondary)',
-                  }}
-                >
-                  {dashboardTab === 'life-overview' && (
-                    <motion.div
-                      layoutId="activeDashboardTabPill"
-                      transition={{ type: "spring", bounce: 0.2, duration: 0.3 }}
-                      className="absolute inset-0 rounded-lg bg-[var(--accent-bg)] border border-[var(--accent-border)] -z-10"
-                    />
-                  )}
-                  <Sparkles size={13} />
-                  <span>Life Cockpit</span>
-                </button>
-              </div>
+                <Grid3X3 size={13} />
+                <span>Open Matrix</span>
+              </button>
             )}
           </div>
         </div>
+        )}
 
-        {/* Action Horizon Signal Strip */}
+        {/* Action Horizon Signal Strip (Dashboard only) */}
+        {!standaloneMatrix && (
         <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs">
           <div className="flex flex-wrap items-center gap-3">
             {(() => {
@@ -800,12 +802,14 @@ export const Dashboard: React.FC<DashboardProps> = ({
             </span>
           </div>
         </div>
+        )}
 
         {/* =========================================================================
             SANKALP INTENTION-TO-ACTION COCKPIT (THE "ONE THING" COMMAND CENTER)
             Surfaces: Next Best Action, 2-Min Micro-Starter, Today's Top 3, 
             Stalled Goals Bridge, and Distraction Parking Lot.
             ========================================================================= */}
+        {!standaloneMatrix && (
         <NextBestActionCockpit
           task={currentFocusTask}
           top3Tasks={top3Tasks}
@@ -823,10 +827,12 @@ export const Dashboard: React.FC<DashboardProps> = ({
           onGenerateActionsForGoal={handleGenerateActionsForGoal}
           onAddTaskClick={onAddTaskClick}
         />
+        )}
 
         {!isFocusMode ? (
           <>
-            {/* Prahari Spacious 3-Card Operational Metric Grid */}
+            {/* Prahari Spacious 3-Card Operational Metric Grid (Dashboard only) */}
+        {!standaloneMatrix && (
         <div className="grid gap-3.5 grid-cols-1 md:grid-cols-3">
           {/* Card 1: Q1 CRITICAL (Matching Prahari SIF Potential) */}
           <div 
@@ -927,14 +933,17 @@ export const Dashboard: React.FC<DashboardProps> = ({
             </div>
           </div>
         </div>
+        )}
 
-        {/* Prahari Visual Intelligence Charts (Pillar Density + Donut Distribution + Discipline Protocols) */}
+        {/* Prahari Visual Intelligence Charts (Dashboard only) */}
+        {!standaloneMatrix && (
         <PrahariVisualAnalytics
           items={items}
           lifeProgression={lifeProgression}
           stats={stats}
           onNavigateSection={onNavigateSection}
         />
+        )}
 
         {/* Life Pillars Filter & Quick Action Row */}
         <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1 pb-1">
@@ -1014,7 +1023,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
         {/* Dynamic Display: Matrix or Life Dimensions Cockpit */}
         <AnimatePresence mode="popLayout" initial={false}>
-          {dashboardTab === 'matrix' ? (
+          {(standaloneMatrix || dashboardTab === 'matrix') ? (
             /* Symmetrical Eisenhower Matrix Quadrants */
             <motion.div 
               key="matrix"
