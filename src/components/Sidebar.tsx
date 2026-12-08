@@ -13,12 +13,7 @@ import {
   Wrench,
   Layers,
   Target,
-  Brain,
-  Dumbbell,
-  Sunrise,
-  Calendar,
   LayoutDashboard,
-  GitBranch,
   Users,
   Grid3X3
 } from 'lucide-react';
@@ -110,27 +105,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
       category: 'CORE',
       items: [
         { id: 'tasks', name: 'Dashboard', icon: LayoutDashboard },
-        { id: 'matrix', name: 'Eisenhower Matrix', icon: Grid3X3 },
+        { id: 'matrix', name: 'Tasks & Matrix', icon: Grid3X3 },
+        { id: 'notes', name: 'Notes & Mind Map', icon: BookOpen },
+        { id: 'habits', name: 'Skills & Habits', icon: Flame },
+        { id: 'focus', name: 'Calendar & Deep Work', icon: Clock }
+      ]
+    },
+    {
+      category: 'GROWTH & BRAIN',
+      items: [
         { id: 'projects', name: 'Goals & Principles', icon: Target },
-        { id: 'calendar', name: 'Schedule', icon: Calendar },
-        { id: 'focus', name: 'Deep Work', icon: Clock },
-        { id: 'habits', name: 'Habits', icon: Flame }
-      ]
-    },
-    {
-      category: 'GROWTH',
-      items: [
-        { id: 'study', name: 'Study & Cards', icon: Brain },
-        { id: 'fitness', name: 'Fitness & Looks', icon: Dumbbell },
-        { id: 'challenges', name: '21-Day Plan', icon: Sunrise },
-        { id: 'connect', name: 'Connect & Fit', icon: Users }
-      ]
-    },
-    {
-      category: 'SECOND BRAIN',
-      items: [
-        { id: 'notes', name: 'Notes & Journal', icon: BookOpen },
-        { id: 'mindmap', name: 'Mind Map', icon: GitBranch },
+        { id: 'connect', name: 'Connect & Fit', icon: Users },
         { id: 'organizer', name: 'Organizer', icon: Sparkles }
       ]
     },

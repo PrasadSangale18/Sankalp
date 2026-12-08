@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import { useStore } from '../store';
 import type { Item, NoteColorId } from '../types';
 import ReactMarkdown from 'react-markdown';
@@ -13,7 +13,8 @@ import {
   BookOpen,
   Smartphone,
   ExternalLink,
-  Compass
+  Compass,
+  GitBranch
 } from 'lucide-react';
 import { findItemByTitle } from '../utils/wikiLinks';
 import { selectNotes } from '../utils/selectors';
@@ -21,6 +22,8 @@ import { PILLARS, NOTE_COLORS } from '../theme/tokens';
 import { NotesWorkspace } from './notes/NotesWorkspace';
 import { NotesAppView } from './notes/NotesAppView';
 import { WikiLinkPeekPopover } from './notes/WikiLinkPeekPopover';
+
+const MindMap = lazy(() => import('./MindMap').then(m => ({ default: m.MindMap })));
 
 interface NotesViewProps {
   onEditTask: (item: Item) => void;
@@ -30,7 +33,7 @@ interface NotesViewProps {
 
 const validTypes = ['note', 'idea', 'knowledge', 'reference', 'principle', 'journal'];
 
-type NoteViewMode = 'board' | 'xiaomi' | 'quick' | 'workspace';
+type NoteViewMode = 'board' | 'xiaomi' | 'quick' | 'workspace' | 'mindmap';
 
 export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavigateToMindMap }: NotesViewProps) => {
   const items = useStore(state => state.items);
@@ -379,6 +382,14 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
               <Layers size={13} className="shrink-0 stroke-current" />
               <span>List</span>
             </button>
+            <button 
+              onClick={() => setViewMode('mindmap')}
+              className={`segmented-nav-btn ${viewMode === 'mindmap' ? 'active' : ''}`}
+              title="Visual Mind Map & Knowledge Graph"
+            >
+              <GitBranch size={13} className="shrink-0 stroke-current" />
+              <span>Mind Map</span>
+            </button>
           </div>
 
           {_onNavigateToMindMap && (
@@ -651,7 +662,23 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
 
       {/* MODE 4: Notion-Grade Wiki Workspace (Folder Hierarchy, Slash Commands & Backlinks) */}
       {viewMode === 'workspace' && (
-        <NotesWorkspace onOpenMindMap={_onNavigateToMindMap} />
+        <NotesWorkspace onOpenMindMap={() => setViewMode('mindmap')} />
+      )}
+
+      {/* MODE 5: Integrated Visual Mind Map */}
+      {viewMode === 'mindmap' && (
+        <div className="w-full min-h-[640px] rounded-2xl border border-[var(--border-default)] overflow-hidden bg-[var(--bg-surface)]">
+          <Suspense fallback={<div className="p-8 text-center text-xs text-[var(--text-secondary)]">Loading Mind Map...</div>}>
+            <MindMap
+              onEditTask={onEditTask}
+              onNewItem={() => {
+                if (onNewNote) onNewNote();
+                else handleAddNote();
+              }}
+              onNavigateToNotes={() => setViewMode('board')}
+            />
+          </Suspense>
+        </div>
       )}
     </div>
   );

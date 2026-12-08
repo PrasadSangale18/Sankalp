@@ -35,7 +35,6 @@ function safeLazy<T extends React.ComponentType<any>>(
 // Secondary workspaces & tools loaded on demand via code-splitting
 const NotesView = safeLazy(() => import('./components/NotesView').then(m => ({ default: m.NotesView })));
 const MindMap = safeLazy(() => import('./components/MindMap').then(m => ({ default: m.MindMap })));
-const HabitsView = safeLazy(() => import('./components/habits/HabitsView').then(m => ({ default: m.HabitsView })));
 const ImportView = safeLazy(() => import('./components/ImportView').then(m => ({ default: m.ImportView })));
 const SettingsView = safeLazy(() => import('./components/SettingsView').then(m => ({ default: m.SettingsView })));
 const ProjectsView = safeLazy(() => import('./components/ProjectsView').then(m => ({ default: m.ProjectsView })));
@@ -653,16 +652,16 @@ export default function App() {
             }}
             pageTitle={
               activeSection === "tasks" ? "Dashboard" :
-              activeSection === "matrix" ? "Eisenhower Matrix" :
+              activeSection === "matrix" ? "Tasks & Matrix" :
               activeSection === "projects" ? "Projects & Goals" :
               activeSection === "goals" ? "Goals" :
-              activeSection === "calendar" ? "Schedule & Routine" :
-              activeSection === "focus" ? "Deep Work (25m)" :
-              activeSection === "habits" ? "Habits & Streaks" :
-              activeSection === "study" ? "Study & Flashcards" :
+              activeSection === "calendar" ? "Calendar & Deep Work" :
+              activeSection === "focus" ? "Calendar & Deep Work" :
+              activeSection === "habits" ? "Skills & Habits" :
+              activeSection === "study" ? "Skills & Habits" :
               activeSection === "fitness" ? "Fitness & Looksmax" :
               activeSection === "challenges" ? "21-Day Discipline" :
-              activeSection === "notes" ? "Notes & Journal" :
+              activeSection === "notes" ? "Notes & Mind Map" :
               activeSection === "organizer" ? "Smart Organizer" :
               activeSection === "mindmap" ? "Mind Map" :
               activeSection === "journal" ? "Daily Journal" :
@@ -720,7 +719,7 @@ export default function App() {
               />
             </Suspense>
           ) : (
-            <div className="w-full max-w-[1540px] mx-auto px-1 sm:px-4 lg:px-6 flex flex-col flex-1 min-w-0">
+            <div className="w-full max-w-[1840px] mx-auto px-2 sm:px-5 lg:px-8 2xl:px-10 flex flex-col flex-1 min-w-0">
           {/* 1. DASHBOARD & TASK WORKSPACES */}
           {(activeSection === "tasks" || activeSection === "dashboard" || activeSection === "today" || activeSection === "matrix") && (
             <>
@@ -926,19 +925,17 @@ export default function App() {
             </Suspense>
           )}
 
-          {/* 5. ATOMIC HABITS & ROUTINES WORKSPACE */}
-          {activeSection === "habits" && (
-            <Suspense fallback={<SankalpLoadingFallback message="Loading Habits & Routines..." />}>
-              <HabitsView />
-            </Suspense>
-          )}
-
-          {/* 5B. STUDY, FLASHCARDS, FITNESS, LOOKSMAXXING & 21-DAY CHALLENGES */}
-          {(activeSection === "study" || activeSection === "fitness" || activeSection === "challenges") && (
-            <Suspense fallback={<SankalpLoadingFallback message="Loading Training & Growth Hub..." />}>
+          {/* 5. SKILLS, HABITS, STUDY, FITNESS & 21-DAY CHALLENGES */}
+          {(activeSection === "habits" || activeSection === "study" || activeSection === "fitness" || activeSection === "challenges") && (
+            <Suspense fallback={<SankalpLoadingFallback message="Loading Skills & Habits Hub..." />}>
               <GrowthHubView
                 key={activeSection}
-                initialTab={activeSection === 'fitness' ? 'fitness' : activeSection === 'challenges' ? 'challenges' : 'study'}
+                initialTab={
+                  activeSection === 'habits' ? 'habits' :
+                  activeSection === 'fitness' ? 'fitness' :
+                  activeSection === 'challenges' ? 'challenges' :
+                  'study'
+                }
               />
             </Suspense>
           )}

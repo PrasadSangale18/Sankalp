@@ -1,23 +1,25 @@
 import React, { useState } from 'react';
-import { Brain, Dumbbell, Sunrise, TrendingUp } from 'lucide-react';
+import { Brain, Dumbbell, Flame, Sunrise, TrendingUp } from 'lucide-react';
 import { FlashcardsStudyTab } from './FlashcardsStudyTab';
 import { FitnessLooksmaxTab } from './FitnessLooksmaxTab';
 import { Challenges21DayTab } from './Challenges21DayTab';
 import { CareerWealthTab } from './CareerWealthTab';
+import { HabitsView } from '../habits/HabitsView';
 
-export type GrowthSubTab = 'study' | 'fitness' | 'challenges' | 'career';
+export type GrowthSubTab = 'habits' | 'study' | 'fitness' | 'challenges' | 'career';
 
 interface GrowthHubViewProps {
   initialTab?: GrowthSubTab;
 }
 
-export const GrowthHubView: React.FC<GrowthHubViewProps> = ({ initialTab = 'study' }) => {
+export const GrowthHubView: React.FC<GrowthHubViewProps> = ({ initialTab = 'habits' }) => {
   const [activeTab, setActiveTab] = useState<GrowthSubTab>(initialTab);
 
   const tabs: { id: GrowthSubTab; label: string; icon: any; badge: string }[] = [
-    { id: 'study', label: 'Flashcards & Study', icon: Brain, badge: 'Mind' },
+    { id: 'habits', label: 'Habits & Streaks', icon: Flame, badge: 'Daily' },
+    { id: 'study', label: 'Skills & Study', icon: Brain, badge: 'Mind' },
     { id: 'fitness', label: 'Fitness & Looksmax', icon: Dumbbell, badge: 'Body' },
-    { id: 'challenges', label: '21-Day Discipline', icon: Sunrise, badge: 'Habit' },
+    { id: 'challenges', label: '21-Day Discipline', icon: Sunrise, badge: '21D' },
     { id: 'career', label: 'Career & Money', icon: TrendingUp, badge: 'Wealth' },
   ];
 
@@ -63,6 +65,7 @@ export const GrowthHubView: React.FC<GrowthHubViewProps> = ({ initialTab = 'stud
         </div>
       </div>
 
+      {activeTab === 'habits' && <HabitsView />}
       {activeTab === 'study' && <FlashcardsStudyTab />}
       {activeTab === 'fitness' && <FitnessLooksmaxTab />}
       {activeTab === 'challenges' && <Challenges21DayTab />}
