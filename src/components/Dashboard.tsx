@@ -477,7 +477,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
         onDragOver={handleDragOver}
         onDragEnd={handleDragEnd}
       >
-        <div className="w-full max-w-full min-w-0 py-1 flex flex-col gap-4 overflow-x-hidden">
+        <div className="w-full max-w-full min-w-0 py-2 flex flex-col gap-5 sm:gap-6 overflow-x-hidden">
           {/* 📱 SANKALP MOBILE EXECUTIVE DASHBOARD (Clean Focus-First Hierarchy) */}
           <MobileExecutiveDashboard
             user={user}
@@ -696,7 +696,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">
               Hello, {user?.name ? user.name : 'Prasad Sangale'}.
             </h1>
-            <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed font-normal max-w-2xl">
+            <p className="text-sm text-[var(--text-secondary)] leading-relaxed font-normal max-w-3xl">
               Sankalp AI Intelligence is online. Prioritizing high-leverage execution, cognitive sovereignty, and deep work flows.
             </p>
           </div>
@@ -833,7 +833,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
           <>
             {/* Prahari Spacious 3-Card Operational Metric Grid (Dashboard only) */}
         {!standaloneMatrix && (
-        <div className="grid gap-3.5 grid-cols-1 md:grid-cols-3">
+        <div className="grid gap-4 sm:gap-5 grid-cols-1 md:grid-cols-3">
           {/* Card 1: Q1 CRITICAL (Matching Prahari SIF Potential) */}
           <div 
             onClick={() => {
@@ -844,7 +844,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 onAddTaskClick('do');
               }
             }}
-            className="p-4 rounded-2xl border bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] border-[var(--border-default)] hover:border-red-500/50 transition-all cursor-pointer shadow-2xs group select-none flex flex-col justify-between min-h-[110px]"
+            className="p-5 rounded-2xl border bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] border-[var(--border-default)] hover:border-red-500/50 transition-all cursor-pointer shadow-xs group select-none flex flex-col justify-between min-h-[124px]"
           >
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-tertiary)] group-hover:text-red-500 transition-colors">
@@ -876,7 +876,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
           {/* Card 2: Q2 STRATEGIC FOCUS (Matching Prahari Non-SIF) */}
           <div 
             onClick={() => onAddTaskClick('decide')}
-            className="p-4 rounded-2xl border bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] border-[var(--border-default)] hover:border-emerald-500/50 transition-all cursor-pointer shadow-2xs group select-none flex flex-col justify-between min-h-[110px]"
+            className="p-5 rounded-2xl border bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] border-[var(--border-default)] hover:border-emerald-500/50 transition-all cursor-pointer shadow-xs group select-none flex flex-col justify-between min-h-[124px]"
           >
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-tertiary)] group-hover:text-emerald-500 transition-colors">
@@ -906,7 +906,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
           {/* Card 3: COMPLETED VELOCITY (Matching Prahari Total Reports) */}
           <div 
             onClick={() => onNavigateSection?.('analytics')}
-            className="p-4 rounded-2xl border bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] border-[var(--border-default)] hover:border-blue-500/50 transition-all cursor-pointer shadow-2xs group select-none flex flex-col justify-between min-h-[110px]"
+            className="p-5 rounded-2xl border bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] border-[var(--border-default)] hover:border-blue-500/50 transition-all cursor-pointer shadow-xs group select-none flex flex-col justify-between min-h-[124px]"
           >
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-tertiary)] group-hover:text-blue-500 transition-colors">

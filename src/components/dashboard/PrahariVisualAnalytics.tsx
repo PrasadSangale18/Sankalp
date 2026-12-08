@@ -74,11 +74,11 @@ export const PrahariVisualAnalytics: React.FC<PrahariVisualAnalyticsProps> = ({
   ];
 
   return (
-    <div className="flex flex-col gap-4 w-full">
+    <div className="flex flex-col gap-5 sm:gap-6 w-full">
       {/* Row 1: Dual Visual Analytics Cards (Direct 1:1 Match with Prahari) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 w-full">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 w-full">
         {/* Left Card (7 cols / ~58% width): PILLAR VELOCITY DENSITY */}
-        <div className="lg:col-span-7 p-5 rounded-2xl border bg-[var(--bg-surface)] border-[var(--border-default)] shadow-xs flex flex-col justify-between">
+        <div className="lg:col-span-7 p-5 sm:p-6 rounded-2xl border bg-[var(--bg-surface)] border-[var(--border-default)] shadow-xs flex flex-col justify-between">
           <div>
             <div className="flex flex-wrap items-start justify-between gap-2 mb-4">
               <div>

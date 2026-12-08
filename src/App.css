@@ -248,49 +248,42 @@ a:focus-visible {
   scrollbar-width: none;
 }
 
-/* Sankalp Refined Background Grid & 3-Theme Atmospheric Depth */
+/* Sankalp Unified Background Grid — Identical 48px block size & pattern across all 3 themes (only colors change) */
 .prahari-matrix-grid {
   background-color: var(--bg-canvas);
   background-image: 
-    linear-gradient(to right, rgba(15, 23, 42, 0.024) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.024) 1px, transparent 1px);
-  background-size: 56px 56px;
+    linear-gradient(to right, rgba(15, 23, 42, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.032) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 .theme-green-dark .prahari-matrix-grid,
-.dark .prahari-matrix-grid {
+.dark:not(.theme-full-dark) .prahari-matrix-grid {
   background-color: var(--bg-canvas);
   background-image: 
-    linear-gradient(to right, rgba(163, 184, 155, 0.022) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(163, 184, 155, 0.022) 1px, transparent 1px);
-  background-size: 56px 56px;
+    linear-gradient(to right, rgba(114, 198, 139, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(114, 198, 139, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 .theme-full-dark .prahari-matrix-grid {
   background-color: var(--bg-canvas);
   background-image: 
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 32px 32px;
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 .prahari-ambient-warmth {
   position: fixed;
   inset: 0;
-  background:
-    radial-gradient(ellipse 55% 45% at 8% 12%, rgba(251, 146, 60, 0.10) 0%, rgba(245, 158, 11, 0.04) 45%, transparent 75%),
-    radial-gradient(ellipse 50% 45% at 92% 88%, rgba(139, 92, 246, 0.09) 0%, rgba(99, 102, 241, 0.03) 45%, transparent 75%);
+  background: none;
   pointer-events: none;
   z-index: 0;
 }
 
 .theme-green-dark .prahari-ambient-warmth,
-.dark:not(.theme-full-dark) .prahari-ambient-warmth {
-  background: radial-gradient(ellipse 65% 50% at 15% 8%, rgba(46, 125, 91, 0.075) 0%, rgba(32, 92, 67, 0.025) 48%, transparent 78%);
-}
-
+.dark:not(.theme-full-dark) .prahari-ambient-warmth,
 .theme-full-dark .prahari-ambient-warmth {
-  background:
-    radial-gradient(ellipse 55% 45% at 10% 10%, rgba(251, 146, 60, 0.04) 0%, transparent 70%),
-    radial-gradient(ellipse 50% 45% at 90% 88%, rgba(139, 92, 246, 0.04) 0%, transparent 70%);
+  background: none;
 }

@@ -73,26 +73,26 @@
   --font-mono: 'JetBrains Mono', 'IBM Plex Mono', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Surfaces */
-  --bg-base: #F8FAFC;
-  --bg-canvas: #F8FAFC;
+  --bg-base: #F5F7FA;
+  --bg-canvas: #F5F7FA;
   --bg-sidebar: #FFFFFF;
   --bg-topbar: rgba(255, 255, 255, 0.94);
   --bg-surface: #FFFFFF;
-  --bg-surface-elevated: #F1F5F9;
-  --bg-surface-hover: #E2E8F0;
+  --bg-surface-elevated: #EFF3F8;
+  --bg-surface-hover: #E4EAF2;
   --bg-surface-active: #CBD5E1;
   --bg-overlay: rgba(15, 23, 42, 0.55);
 
   /* Borders */
-  --border-subtle: #F1F5F9;
-  --border-default: #E2E8F0;
-  --border-strong: #CBD5E1;
+  --border-subtle: #E6EBF1;
+  --border-default: #D8E0EA;
+  --border-strong: #C2CDDB;
   --border-focus: #0F172A;
 
   /* Typography */
   --text-primary: #0F172A;
-  --text-secondary: #475569;
-  --text-tertiary: #526071;
+  --text-secondary: #3E4C5E;
+  --text-tertiary: #526174;
   --text-muted: #64748B;
   --text-disabled: #94A3B8;
 

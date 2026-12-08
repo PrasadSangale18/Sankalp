@@ -331,47 +331,47 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
           {/* =========================================================================
               THE 4 EXECUTION CLARITY PILLARS (Answers the 5 core questions)
               ========================================================================= */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-1">
             {/* 1. Why it matters (Goal / Purpose) */}
-            <div className="p-3 rounded-xl bg-[var(--bg-surface-elevated)]/60 border border-[var(--border-subtle)] flex flex-col justify-between">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--text-tertiary)] flex items-center gap-1">
-                <Target size={11} className="text-amber-500" />
+            <div className="p-3.5 sm:p-4 rounded-xl bg-[var(--bg-surface-elevated)]/70 border border-[var(--border-subtle)] flex flex-col justify-between">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--text-tertiary)] flex items-center gap-1.5">
+                <Target size={12} className="text-amber-500" />
                 <span>1. Why It Matters</span>
               </span>
-              <p className="text-xs font-semibold text-[var(--text-primary)] mt-1.5 leading-snug truncate" title={connectedGoal ? connectedGoal.title : `Direct contribution to ${pillarInfo.label} Sovereign Growth`}>
+              <p className="text-xs sm:text-[13px] font-semibold text-[var(--text-primary)] mt-1.5 leading-snug truncate" title={connectedGoal ? connectedGoal.title : `Direct contribution to ${pillarInfo.label} Sovereign Growth`}>
                 {connectedGoal ? connectedGoal.title : `${pillarInfo.label} Growth`}
               </p>
             </div>
 
             {/* 2. Smallest Next Action (2-Min Micro-Starter) */}
-            <div className="p-3 rounded-xl bg-[var(--bg-surface-elevated)]/60 border border-[var(--border-subtle)] flex flex-col justify-between">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--text-tertiary)] flex items-center gap-1">
-                <Zap size={11} className="text-emerald-500" />
+            <div className="p-3.5 sm:p-4 rounded-xl bg-[var(--bg-surface-elevated)]/70 border border-[var(--border-subtle)] flex flex-col justify-between">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--text-tertiary)] flex items-center gap-1.5">
+                <Zap size={12} className="text-emerald-500" />
                 <span>2. 2-Min Micro-Start</span>
               </span>
-              <p className="text-xs font-medium text-[var(--text-primary)] mt-1.5 leading-snug truncate" title={task.microStarter || (smartSubtasks[0] ? smartSubtasks[0].title : "Open files, write first line of output.")}>
+              <p className="text-xs sm:text-[13px] font-medium text-[var(--text-primary)] mt-1.5 leading-snug truncate" title={task.microStarter || (smartSubtasks[0] ? smartSubtasks[0].title : "Open files, write first line of output.")}>
                 {task.microStarter || (smartSubtasks[0] ? smartSubtasks[0].title : "Open files, write first line.")}
               </p>
             </div>
 
             {/* 3. Estimated Block & Energy */}
-            <div className="p-3 rounded-xl bg-[var(--bg-surface-elevated)]/60 border border-[var(--border-subtle)] flex flex-col justify-between">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--text-tertiary)] flex items-center gap-1">
-                <Clock size={11} className="text-blue-500" />
+            <div className="p-3.5 sm:p-4 rounded-xl bg-[var(--bg-surface-elevated)]/70 border border-[var(--border-subtle)] flex flex-col justify-between">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--text-tertiary)] flex items-center gap-1.5">
+                <Clock size={12} className="text-blue-500" />
                 <span>3. Time Block</span>
               </span>
-              <p className="text-xs font-semibold text-[var(--text-primary)] mt-1.5 leading-snug">
+              <p className="text-xs sm:text-[13px] font-semibold text-[var(--text-primary)] mt-1.5 leading-snug">
                 {task.estMinutes ? `${task.estMinutes}m Sprint` : '25m Deep Flow'} · High Focus
               </p>
             </div>
 
             {/* 4. Distraction Shield Rule */}
-            <div className="p-3 rounded-xl bg-[var(--bg-surface-elevated)]/60 border border-[var(--border-subtle)] flex flex-col justify-between">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--text-tertiary)] flex items-center gap-1">
-                <ShieldAlert size={11} className="text-rose-500" />
+            <div className="p-3.5 sm:p-4 rounded-xl bg-[var(--bg-surface-elevated)]/70 border border-[var(--border-subtle)] flex flex-col justify-between">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--text-tertiary)] flex items-center gap-1.5">
+                <ShieldAlert size={12} className="text-rose-500" />
                 <span>4. Distraction Shield</span>
               </span>
-              <p className="text-xs font-medium text-[var(--text-secondary)] mt-1.5 leading-snug truncate">
+              <p className="text-xs sm:text-[13px] font-medium text-[var(--text-secondary)] mt-1.5 leading-snug truncate">
                 Park incoming thoughts below; no browser tab hops.
               </p>
             </div>

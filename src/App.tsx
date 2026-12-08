@@ -540,31 +540,8 @@ export default function App() {
     <div 
       className="flex h-screen bg-[var(--bg-base)] text-[var(--text-primary)] font-sans overflow-hidden relative prahari-matrix-grid"
     >
-      {/* Prahari Ambient Signature Warmth */}
+      {/* Unified Subtle Top Ambient Accent (Identical geometry across all 3 themes) */}
       <div className="prahari-ambient-warmth" />
-
-      {/* Dynamic Visual Theme Atmosphere Backdrop */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        {theme === 'green-dark' && (
-          <>
-            <div className="absolute -top-[15%] left-[10%] w-[55rem] h-[35rem] bg-emerald-900/15 rounded-full blur-[140px] pointer-events-none" />
-            <div className="absolute top-[20%] right-[-5%] w-[45rem] h-[45rem] bg-[var(--accent-soft)] rounded-full blur-[150px] pointer-events-none" />
-            <div className="absolute -bottom-[10%] left-[25%] w-[50rem] h-[30rem] bg-teal-950/20 rounded-full blur-[140px] pointer-events-none" />
-          </>
-        )}
-        {theme === 'full-dark' && (
-          <>
-            <div className="absolute -top-[15%] left-[10%] w-[40rem] h-[30rem] bg-white/[0.02] rounded-full blur-[140px] pointer-events-none" />
-            <div className="absolute top-[20%] right-[-5%] w-[35rem] h-[35rem] bg-white/[0.015] rounded-full blur-[150px] pointer-events-none" />
-          </>
-        )}
-        {theme === 'light' && (
-          <>
-            <div className="absolute -top-[12%] left-[4%] w-[48rem] h-[34rem] bg-orange-200/30 rounded-full blur-[130px] pointer-events-none" />
-            <div className="absolute -bottom-[10%] right-[-4%] w-[44rem] h-[38rem] bg-violet-200/25 rounded-full blur-[140px] pointer-events-none" />
-          </>
-        )}
-      </div>
 
       {/* Skip to main content link for keyboard & screen-reader users (WCAG 2.4.1) */}
       <a
