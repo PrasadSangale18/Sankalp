@@ -7,7 +7,7 @@ import { SankalpLoadingFallback } from './components/common/SankalpLoadingFallba
 // Primary eagerly-loaded modules (critical dashboard path)
 import { Dashboard } from './components/Dashboard';
 import { TaskModal } from './components/TaskModal';
-import { ListView, TrashView, InboxView } from './components/Views';
+import { ListView, TrashView } from './components/Views';
 import { TopBar } from './components/TopBar';
 import { Sidebar } from './components/Sidebar';
 import { soundEngine } from './utils/soundEngine';
@@ -49,6 +49,7 @@ const GrowthHubView = safeLazy(() => import('./components/growth/GrowthHubView')
 const ProductivityAnalyticsView = safeLazy(() => import('./components/ProductivityAnalyticsView').then(m => ({ default: m.ProductivityAnalyticsView })));
 const DataSheetView = safeLazy(() => import('./components/views/DataSheetView').then(m => ({ default: m.DataSheetView })));
 const HomeView = safeLazy(() => import('./components/HomeView').then(m => ({ default: m.HomeView })));
+const SankalpConnectView = safeLazy(() => import('./components/connect/SankalpConnectView').then(m => ({ default: m.SankalpConnectView })));
 
 // On-demand Modals & Slide-out Panels (deferred until invoked)
 const CommandPalette = safeLazy(() => import('./components/CommandPalette').then(m => ({ default: m.CommandPalette })));
@@ -84,7 +85,6 @@ import {
   Grid3X3,
   ListTodo,
   FolderKanban,
-  Inbox,
   Flame,
   Table,
   LayoutDashboard
@@ -125,6 +125,9 @@ const PATH_TO_SECTION: Record<string, string> = {
   '/design-system': 'design-system',
   '/affordances': 'design-system',
   '/home': 'home',
+  '/connect': 'connect',
+  '/linkedin': 'connect',
+  '/fitconnect': 'fitconnect',
 };
 
 const SECTION_TO_PATH: Record<string, string> = {
@@ -152,6 +155,8 @@ const SECTION_TO_PATH: Record<string, string> = {
   utils: '/productivity',
   architecture: '/architecture',
   'design-system': '/design-system',
+  connect: '/connect',
+  fitconnect: '/fitconnect',
 };
 
 const SECTION_TITLES: Record<string, string> = {
@@ -178,7 +183,9 @@ const SECTION_TITLES: Record<string, string> = {
   utils: 'Productivity Hub',
   architecture: 'System Architecture',
   analytics: 'Productivity Analytics',
-  'design-system': 'Design System'
+  'design-system': 'Design System',
+  connect: 'Sankalp Connect',
+  fitconnect: 'FitConnect (Fitness)',
 };
 
 const getNormalizedPath = (rawPath: string): string => {
@@ -371,7 +378,7 @@ export default function App() {
       document.title = `${pageTitle} · Sankalp`;
     }
   }, [activeSection]);
-  const [taskViewMode, setTaskViewMode] = useState<'matrix' | 'list' | 'projects' | 'inbox' | 'sheet'>('matrix');
+  const [taskViewMode, setTaskViewMode] = useState<'matrix' | 'list' | 'projects' | 'sheet'>('matrix');
   const [activePillar, setActivePillar] = useState<PillarId | 'all'>("all");
   const [showUtilitiesModal, setShowUtilitiesModal] = useState(false);
   
@@ -404,7 +411,7 @@ export default function App() {
   const [taskModalProjectId, setTaskModalProjectId] = useState<string | undefined>(undefined);
   const [taskModalGoalId, setTaskModalGoalId] = useState<string | undefined>(undefined);
   const [newTaskQuadrant, setNewTaskQuadrant] = useState<any>("do");
-  const [captureTarget, setCaptureTarget] = useState<'inbox' | 'quadrant'>('inbox');
+  const [_captureTarget, setCaptureTarget] = useState<'quadrant'>('quadrant');
 
   useEffect(() => {
     init();
@@ -463,7 +470,7 @@ export default function App() {
         
         e.preventDefault();
         setEditingTask(undefined);
-        setCaptureTarget('inbox');
+        setCaptureTarget('quadrant');
         setNewTaskQuadrant('do');
         setShowTaskModal(true);
       }
@@ -481,8 +488,8 @@ export default function App() {
   const pt = useMemo(() => items.filter(t => t.type === 'task' && !t.deletedAt), [items]);
   const doneTasks = useMemo(() => pt.filter(t => t.status === 'done').length, [pt]);
   
-  const inboxCount = useMemo(() => {
-    return items.filter(i => (!i.pillar || (i.type === 'task' && !i.quadrant)) && !i.deletedAt && !i.isArchived).length;
+  const activeFocusCount = useMemo(() => {
+    return items.filter(i => i.type === 'task' && i.quadrant === 'do' && i.status !== 'done' && !i.deletedAt && !i.isArchived).length;
   }, [items]);
 
   const totalNotesCount = useMemo(() => {
@@ -622,7 +629,7 @@ export default function App() {
             currentView={taskViewMode}
             onViewChange={(view) => setTaskViewMode(view)}
             showViewSwitcher={activeSection === 'tasks'}
-            inboxCount={inboxCount}
+            inboxCount={activeFocusCount}
             isDarkMode={theme !== 'light'}
             themeMode={theme}
             onToggleDarkMode={toggleTheme}
@@ -633,7 +640,7 @@ export default function App() {
             onOpenPromptWise={() => setShowPromptModal(true)}
             onQuickCapture={() => {
               setEditingTask(undefined);
-              setCaptureTarget('inbox');
+              setCaptureTarget('quadrant');
               setNewTaskQuadrant('do');
               setShowTaskModal(true);
             }}
@@ -658,6 +665,8 @@ export default function App() {
               activeSection === "utils" ? "Productivity Hub" :
               activeSection === "architecture" ? "System Architecture" :
               activeSection === "analytics" ? "Life Scoreboard" :
+              activeSection === "connect" ? "Sankalp Connect" :
+              activeSection === "fitconnect" ? "FitConnect (Fitness)" :
               "Dashboard"
             }
             onSearchClick={() => setShowCommandPalette(true)}
@@ -722,9 +731,8 @@ export default function App() {
                     { id: 'matrix', label: 'Matrix', mobileLabel: 'Matrix', icon: Grid3X3 },
                     { id: 'list', label: 'List', mobileLabel: 'List', icon: ListTodo },
                     { id: 'projects', label: 'Projects', mobileLabel: 'Projects', icon: FolderKanban },
-                    { id: 'inbox', label: 'Inbox', mobileLabel: 'Inbox', icon: Inbox, count: inboxCount },
                     { id: 'sheet', label: 'Data Sheet (XLS)', mobileLabel: 'Sheet', icon: Table },
-                  ].map((v) => {
+                  ].map((v: { id: string; label: string; mobileLabel: string; icon: any; count?: number }) => {
                     const VIcon = v.icon;
                     const isActive = taskViewMode === v.id;
                     return (
@@ -859,20 +867,6 @@ export default function App() {
                 </motion.div>
               )}
 
-              {taskViewMode === 'inbox' && (
-                <motion.div
-                  key="inbox"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.18, ease: "easeOut" }}
-                >
-                  <InboxView 
-                    onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }} 
-                    onBackToMatrix={() => setTaskViewMode('matrix')}
-                  />
-                </motion.div>
-              )}
               {taskViewMode === 'sheet' && (
                 <motion.div
                   key="sheet"
@@ -923,6 +917,16 @@ export default function App() {
               <GrowthHubView
                 key={activeSection}
                 initialTab={activeSection === 'fitness' ? 'fitness' : activeSection === 'challenges' ? 'challenges' : 'study'}
+              />
+            </Suspense>
+          )}
+
+          {/* 5C. SANKALP CONNECT (CAREER LINKEDIN & FITCONNECT FITNESS LINKEDIN) */}
+          {(activeSection === "connect" || activeSection === "fitconnect") && (
+            <Suspense fallback={<SankalpLoadingFallback message="Loading Sankalp Connect..." />}>
+              <SankalpConnectView
+                key={activeSection}
+                initialMode={activeSection === 'fitconnect' ? 'fitness' : 'career'}
               />
             </Suspense>
           )}
@@ -1079,7 +1083,6 @@ export default function App() {
             </Suspense>
           )}
 
-          {activeSection === "inbox" && <InboxView onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }} />}
           {activeSection === "import" && (
             <Suspense fallback={<SankalpLoadingFallback message="Loading Data Importer..." />}>
               <ImportView />
@@ -1244,7 +1247,7 @@ export default function App() {
             onClose={() => setShowMobileActionSheet(false)}
             onOpenTaskModal={() => {
               setEditingTask(undefined);
-              setCaptureTarget('inbox');
+              setCaptureTarget('quadrant');
               setNewTaskQuadrant('do');
               setShowTaskModal(true);
             }}
@@ -1267,7 +1270,7 @@ export default function App() {
             activeSection={activeSection}
             onOpenQuickTask={() => {
               setEditingTask(undefined);
-              setCaptureTarget('inbox');
+              setCaptureTarget('quadrant');
               setNewTaskQuadrant('do');
               setShowTaskModal(true);
             }}
@@ -1293,7 +1296,7 @@ export default function App() {
           initialGoalId={taskModalGoalId}
           defaultPillar={activePillar === 'all' ? 'physical' : activePillar}
           defaultQuadrant={newTaskQuadrant}
-          defaultToInbox={!editingTask && captureTarget === 'inbox'}
+          defaultToInbox={false}
           onSave={handleSaveTask}
           onClose={() => {
             setShowTaskModal(false);
@@ -1321,9 +1324,6 @@ export default function App() {
               } else if (sec === 'projects') {
                 setActiveSection('tasks');
                 setTaskViewMode('projects');
-              } else if (sec === 'inbox') {
-                setActiveSection('tasks');
-                setTaskViewMode('inbox');
               } else if (sec === 'sheet') {
                 setActiveSection('tasks');
                 setTaskViewMode('sheet');
@@ -1335,7 +1335,7 @@ export default function App() {
             onOpenCapture={() => {
               setShowCommandPalette(false);
               setEditingTask(undefined);
-              setCaptureTarget('inbox');
+              setCaptureTarget('quadrant');
               setNewTaskQuadrant('do');
               setShowTaskModal(true);
             }}

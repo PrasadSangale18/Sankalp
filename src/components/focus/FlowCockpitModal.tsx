@@ -689,7 +689,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
                   });
                   setParkUrgeText('');
                   soundEngine.playClick('subtle');
-                  addToast('Urge Parked to Inbox', 'Stay locked on your current sprint.', 'info');
+                  addToast('Urge Parked to Backlog', 'Stay locked on your current sprint.', 'info');
                 }}
                 className="flex gap-2 pt-2 border-t border-[var(--border-subtle)]"
               >

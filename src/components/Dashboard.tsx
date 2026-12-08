@@ -281,7 +281,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
       quadrant: 'delete',
       status: 'todo',
       pillar: activePillar === 'all' ? 'mental' : activePillar,
-      tags: ['distraction-parking', 'inbox'],
+      tags: ['distraction-parking'],
     });
   };
 

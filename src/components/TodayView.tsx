@@ -38,7 +38,7 @@ interface TodayViewProps {
 export const TodayView = ({ 
   onEditTask, 
   onAddTask, 
-  onGoToInbox, 
+  onGoToInbox: _onGoToInbox, 
   onGoToMatrix,
   onNavigateSection: _onNavigateSection}: TodayViewProps) => {
   const items = useStore(state => state.items);
@@ -737,15 +737,6 @@ export const TodayView = ({
                   className="hover:text-[var(--accent-ink)] transition-colors cursor-pointer"
                 >
                   Matrix →
-                </button>
-              )}
-              {onGoToInbox && (
-                <button
-                  type="button"
-                  onClick={onGoToInbox}
-                  className="hover:text-[var(--accent-ink)] transition-colors cursor-pointer"
-                >
-                  Inbox →
                 </button>
               )}
             </div>

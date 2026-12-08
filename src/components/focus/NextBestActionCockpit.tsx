@@ -192,7 +192,7 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
     setParkingLotText('');
     soundEngine.playClick('subtle');
     hapticTap();
-    setParkingLotSuccessMsg(`Parked to Inbox: "${text.length > 32 ? text.slice(0, 32) + '...' : text}"`);
+    setParkingLotSuccessMsg(`Saved to Backlog: "${text.length > 32 ? text.slice(0, 32) + '...' : text}"`);
     setTimeout(() => setParkingLotSuccessMsg(null), 3500);
   };
 

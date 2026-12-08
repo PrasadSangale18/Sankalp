@@ -1,16 +1,13 @@
 import { useState, useMemo } from 'react';
 import { useStore } from '../store';
-import { selectInboxItems, selectStalledTasks } from '../utils/selectors';
-import { PILLARS, QUADRANTS } from '../theme/tokens';
-import type { PillarId, QuadrantId } from '../types';
+import { selectStalledTasks } from '../utils/selectors';
+import { PILLARS } from '../theme/tokens';
 import { 
   CalendarCheck, 
-  Inbox, 
   AlertTriangle, 
   Star, 
   Archive, 
   Check, 
-  Trash2, 
   FastForward, 
   Users, 
   RotateCcw, 
@@ -26,14 +23,11 @@ export interface WeeklyReviewProps {
 export const WeeklyReview: React.FC<WeeklyReviewProps> = ({ onFinish, onNavigate }) => {
   const items = useStore(s => s.items);
   const updateItem = useStore(s => s.updateItem);
-  const trashItem = useStore(s => s.trashItem);
   const archiveItem = useStore(s => s.archiveItem);
 
   const [step, setStep] = useState<number>(1);
   const [now] = useState(() => Date.now());
 
-  const inboxItems = useMemo(() => selectInboxItems(items, true), [items]);
-  
   const stalledTasks = useMemo(() => selectStalledTasks(items, now, true), [items, now]);
 
   const allActiveTasks = useMemo(() => {
@@ -85,11 +79,10 @@ export const WeeklyReview: React.FC<WeeklyReviewProps> = ({ onFinish, onNavigate
   };
 
   const STEPS = [
-    { num: 1, title: 'Inbox Zero', icon: Inbox },
-    { num: 2, title: 'Stalled Tasks', icon: AlertTriangle },
-    { num: 3, title: 'Top Priorities', icon: Star },
-    { num: 4, title: 'Pillars & Archive', icon: Archive },
-    { num: 5, title: 'Summary', icon: CalendarCheck }
+    { num: 1, title: 'Stalled Tasks', icon: AlertTriangle },
+    { num: 2, title: 'Top Priorities', icon: Star },
+    { num: 3, title: 'Pillars & Archive', icon: Archive },
+    { num: 4, title: 'Summary', icon: CalendarCheck }
   ];
 
   return (
@@ -112,7 +105,7 @@ export const WeeklyReview: React.FC<WeeklyReviewProps> = ({ onFinish, onNavigate
             </div>
             <div>
               <div className="card-title" style={{ fontSize: 16 }}>Weekly Operating Review</div>
-              <div className="text-secondary" style={{ fontSize: 12 }}>Close the loop on your week: clear inbox, resolve stalled tasks, calibrate pillar balance.</div>
+              <div className="text-secondary" style={{ fontSize: 12 }}>Close the loop on your week: resolve stalled tasks, review top priorities, and calibrate pillar balance.</div>
             </div>
           </div>
 
@@ -130,7 +123,7 @@ export const WeeklyReview: React.FC<WeeklyReviewProps> = ({ onFinish, onNavigate
         </div>
 
         {/* Step Buttons */}
-        <div className="flex sm:grid sm:grid-cols-5 gap-2 overflow-x-auto no-scrollbar pb-1">
+        <div className="flex sm:grid sm:grid-cols-4 gap-2 overflow-x-auto no-scrollbar pb-1">
           {STEPS.map(s => {
             const isActive = step === s.num;
             const isCompleted = step > s.num;
@@ -162,87 +155,11 @@ export const WeeklyReview: React.FC<WeeklyReviewProps> = ({ onFinish, onNavigate
         </div>
       </div>
 
-      {/* Step 1: Inbox Zero */}
+      {/* Step 1: Overdue & Stalled */}
       {step === 1 && (
         <div className="glass-panel" style={{ padding: "20px 24px", display: "flex", flexDirection: "column", gap: 14 }}>
           <div>
-            <div className="card-title" style={{ fontSize: 15 }}>1. Process Inbox to Zero</div>
-            <div className="text-secondary" style={{ fontSize: 13, marginTop: 2 }}>
-              You have <strong style={{ color: "var(--text-primary)" }}>{inboxItems.length}</strong> unclassified items. Assign a pillar and quadrant to empty the inbox queue.
-            </div>
-          </div>
-          
-          <div className="flex flex-col gap-2.5">
-            {inboxItems.map(i => (
-              <div 
-                key={i.id} 
-                className="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] gap-3"
-              >
-                <div className="flex flex-col gap-1.5 flex-1 min-w-0">
-                  <span className="text-sm font-semibold text-[var(--text-primary)] break-words">{i.title}</span>
-                  <span className="self-start text-[10px] font-bold px-2 py-0.5 rounded-full ui-badge-accent font-mono">Needs Classification</span>
-                </div>
-
-                {/* 1-Click Triage Controls */}
-                <div className="flex items-center gap-2 w-full sm:w-auto">
-                  {/* Pillar Selector */}
-                  <select
-                    value={i.pillar || ''}
-                    onChange={e => updateItem(i.id, { pillar: (e.target.value as PillarId) || undefined })}
-                    className="flex-1 sm:w-36 h-9 px-2.5 py-1 text-xs rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] font-medium cursor-pointer"
-                  >
-                    <option value="">Select Pillar...</option>
-                    {PILLARS.map(p => (
-                      <option key={p.id} value={p.id}>{p.name}</option>
-                    ))}
-                  </select>
-
-                  {/* Quadrant Selector */}
-                  <select
-                    value={i.quadrant || ''}
-                    onChange={e => updateItem(i.id, { quadrant: (e.target.value as QuadrantId) || undefined })}
-                    className="flex-1 sm:w-40 h-9 px-2.5 py-1 text-xs rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] font-medium cursor-pointer"
-                  >
-                    <option value="">Assign Quadrant...</option>
-                    {QUADRANTS.map(q => (
-                      <option key={q.id} value={q.id}>{q.name} ({q.label})</option>
-                    ))}
-                  </select>
-
-                  {/* Trash button */}
-                  <button
-                    type="button"
-                    onClick={() => trashItem(i.id)}
-                    className="w-9 h-9 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface-elevated)] text-[var(--text-tertiary)] hover:text-[var(--status-danger)] hover:border-[var(--status-danger-border)] transition-colors flex items-center justify-center shrink-0 cursor-pointer"
-                    title="Move to Trash"
-                    aria-label={`Move ${i.title} to trash`}
-                  >
-                    <Trash2 size={14} />
-                  </button>
-                </div>
-              </div>
-            ))}
-
-            {inboxItems.length === 0 && (
-              <div style={{ color: "#10b981", fontSize: 13, padding: "20px 0", display: "flex", alignItems: "center", gap: 8 }}>
-                <Check size={16} strokeWidth={2.5} />
-                <span>Inbox is zero! You have processed all unclassified capture items.</span>
-              </div>
-            )}
-          </div>
-
-          <button onClick={() => setStep(2)} className="btn-primary whitespace-nowrap" style={{ alignSelf: "flex-start", marginTop: 8, gap: 6, padding: "8px 16px" }}>
-            <span>Continue to Stalled Tasks</span>
-            <ArrowRight size={13} />
-          </button>
-        </div>
-      )}
-
-      {/* Step 2: Overdue & Stalled */}
-      {step === 2 && (
-        <div className="glass-panel" style={{ padding: "20px 24px", display: "flex", flexDirection: "column", gap: 14 }}>
-          <div>
-            <div className="card-title" style={{ fontSize: 15 }}>2. Review Overdue & Stalled Tasks</div>
+            <div className="card-title" style={{ fontSize: 15 }}>1. Review Overdue &amp; Stalled Tasks</div>
             <div className="text-secondary" style={{ fontSize: 13, marginTop: 2 }}>
               These <strong style={{ color: "var(--text-primary)" }}>{stalledTasks.length}</strong> tasks have seen zero updates in 14+ days. Make a conscious choice: reschedule, delegate, drop, or archive.
             </div>
@@ -319,18 +236,18 @@ export const WeeklyReview: React.FC<WeeklyReviewProps> = ({ onFinish, onNavigate
             )}
           </div>
 
-          <button onClick={() => setStep(3)} className="btn-primary" style={{ alignSelf: "flex-start", marginTop: 8, gap: 6 }}>
+          <button onClick={() => setStep(2)} className="btn-primary" style={{ alignSelf: "flex-start", marginTop: 8, gap: 6 }}>
             <span>Continue to Top Priorities</span>
             <ArrowRight size={13} />
           </button>
         </div>
       )}
 
-      {/* Step 3: Top 3 Priorities */}
-      {step === 3 && (
+      {/* Step 2: Top 3 Priorities */}
+      {step === 2 && (
         <div className="glass-panel" style={{ padding: "20px 24px", display: "flex", flexDirection: "column", gap: 14 }}>
           <div>
-            <div className="card-title" style={{ fontSize: 15 }}>3. Pick Top 3 Weekly Priorities</div>
+            <div className="card-title" style={{ fontSize: 15 }}>2. Pick Top 3 Weekly Priorities</div>
             <div className="text-secondary" style={{ fontSize: 13, marginTop: 2 }}>
               Focus beats volume. Select up to 3 needle-moving objectives ({priorityItems.length}/3 chosen).
             </div>
@@ -359,20 +276,20 @@ export const WeeklyReview: React.FC<WeeklyReviewProps> = ({ onFinish, onNavigate
             ))}
           </div>
 
-          <button type="button" onClick={() => setStep(4)} className="sankalp-btn-primary" style={{ alignSelf: "flex-start", marginTop: 8, gap: 6, padding: "9px 16px", borderRadius: 10, fontSize: 13, fontWeight: 600, display: "inline-flex", alignItems: "center", cursor: "pointer" }}>
+          <button type="button" onClick={() => setStep(3)} className="sankalp-btn-primary" style={{ alignSelf: "flex-start", marginTop: 8, gap: 6, padding: "9px 16px", borderRadius: 10, fontSize: 13, fontWeight: 600, display: "inline-flex", alignItems: "center", cursor: "pointer" }}>
             <span>Continue to Pillar Balance & Archive</span>
             <ArrowRight size={13} />
           </button>
         </div>
       )}
 
-      {/* Step 4: Pillar Balance Reflection & Archive Finished */}
-      {step === 4 && (
+      {/* Step 3: Pillar Balance Reflection & Archive Finished */}
+      {step === 3 && (
         <div className="glass-panel" style={{ padding: "20px 24px", display: "flex", flexDirection: "column", gap: 16 }}>
           <div>
-            <div className="card-title" style={{ fontSize: 15 }}>4. Pillar Balance & Complete Work Archive</div>
+            <div className="card-title" style={{ fontSize: 15 }}>3. Pillar Balance & Complete Work Archive</div>
             <div className="text-secondary" style={{ fontSize: 13, marginTop: 2 }}>
-              Inspect distribution across all 5 life pillars and archive completed tasks ({finishedItems.length} items) for clean weekly momentum.
+              Inspect distribution across all 4 life pillars and archive completed tasks ({finishedItems.length} items) for clean weekly momentum.
             </div>
           </div>
 
@@ -442,15 +359,15 @@ export const WeeklyReview: React.FC<WeeklyReviewProps> = ({ onFinish, onNavigate
             </div>
           )}
 
-          <button type="button" onClick={() => setStep(5)} className="sankalp-btn-primary" style={{ alignSelf: "flex-start", marginTop: 8, gap: 6, padding: "9px 16px", borderRadius: 10, fontSize: 13, fontWeight: 600, display: "inline-flex", alignItems: "center", cursor: "pointer" }}>
+          <button type="button" onClick={() => setStep(4)} className="sankalp-btn-primary" style={{ alignSelf: "flex-start", marginTop: 8, gap: 6, padding: "9px 16px", borderRadius: 10, fontSize: 13, fontWeight: 600, display: "inline-flex", alignItems: "center", cursor: "pointer" }}>
             <span>Complete Review & View Summary</span>
             <ArrowRight size={13} />
           </button>
         </div>
       )}
 
-      {/* Step 5: Grounded Summary */}
-      {step === 5 && (
+      {/* Step 4: Grounded Summary */}
+      {step === 4 && (
         <div className="glass-panel" style={{ padding: "22px 26px", display: "flex", flexDirection: "column", gap: 18 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <div className="status-badge-success" style={{ width: 34, height: 34, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -464,16 +381,6 @@ export const WeeklyReview: React.FC<WeeklyReviewProps> = ({ onFinish, onNavigate
 
           {/* Summary Checklist Cards */}
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 12 }}>
-            <div style={{ padding: "14px 16px", borderRadius: 10, background: "var(--bg-surface-elevated)", border: "1px solid var(--border-default)", display: "flex", flexDirection: "column", gap: 6 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 7, color: inboxItems.length === 0 ? "var(--status-success)" : "var(--status-info)", fontSize: 13, fontWeight: 600 }}>
-                <Inbox size={15} />
-                <span>Inbox Status</span>
-              </div>
-              <div style={{ fontSize: 12, color: "var(--text-secondary)" }}>
-                {inboxItems.length === 0 ? "Inbox is zero. All captured items sorted." : `${inboxItems.length} items remain in inbox.`}
-              </div>
-            </div>
-
             <div style={{ padding: "14px 16px", borderRadius: 10, background: "var(--bg-surface-elevated)", border: "1px solid var(--border-default)", display: "flex", flexDirection: "column", gap: 6 }}>
               <div style={{ display: "flex", alignItems: "center", gap: 7, color: stalledTasks.length === 0 ? "var(--status-success)" : "var(--status-danger)", fontSize: 13, fontWeight: 600 }}>
                 <AlertTriangle size={15} />

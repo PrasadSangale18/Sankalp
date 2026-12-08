@@ -90,7 +90,7 @@ export const MobileExecutiveDashboard: React.FC<MobileExecutiveDashboardProps> =
       quadrant: 'delete',
       status: 'todo',
       pillar: 'mental',
-      tags: ['distraction-parking', 'inbox'],
+      tags: ['distraction-parking'],
     });
     setMobileParkingText('');
     soundEngine.playClick('subtle');

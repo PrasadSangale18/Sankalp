@@ -18,7 +18,8 @@ import {
   Sunrise,
   Calendar,
   LayoutDashboard,
-  GitBranch
+  GitBranch,
+  Users
 } from 'lucide-react';
 import { SidebarToggleButton } from './SidebarToggleButton';
 import { SankalpLogo } from './LifeOSLogo';
@@ -123,7 +124,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
       items: [
         { id: 'study', name: 'Study & Cards', icon: Brain },
         { id: 'fitness', name: 'Fitness & Looks', icon: Dumbbell },
-        { id: 'challenges', name: '21-Day Plan', icon: Sunrise }
+        { id: 'challenges', name: '21-Day Plan', icon: Sunrise },
+        { id: 'connect', name: 'Connect & Fit', icon: Users }
       ]
     },
     {

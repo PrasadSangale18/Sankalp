@@ -333,7 +333,7 @@ export const HierarchyTreeView: React.FC<HierarchyTreeViewProps> = ({
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="text-sm font-bold text-slate-800 dark:text-slate-200">
-                      Inbox &amp; Unassigned Thoughts
+                      Unassigned Thoughts
                     </span>
                     <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-300 font-semibold border border-slate-200 dark:border-white/[0.08]">
                       {unassignedItems.length}

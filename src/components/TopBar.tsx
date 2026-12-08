@@ -6,10 +6,10 @@ import {
   Volume2, 
   VolumeX, 
   Bell,
-  Inbox,
   CheckCircle2,
   ArrowRight,
-  Timer
+  Timer,
+  Zap
 } from 'lucide-react';
 import { useSound } from '../hooks/useSound';
 import { soundEngine } from '../utils/soundEngine';
@@ -18,8 +18,8 @@ import { useFocusTimerOptional } from '../contexts/FocusTimerContext';
 import type { ThemeMode } from '../types';
 
 interface TopBarProps {
-  currentView?: 'matrix' | 'list' | 'projects' | 'inbox' | 'sheet';
-  onViewChange?: (view: 'matrix' | 'list' | 'projects' | 'inbox' | 'sheet') => void;
+  currentView?: 'matrix' | 'list' | 'projects' | 'sheet';
+  onViewChange?: (view: 'matrix' | 'list' | 'projects' | 'sheet') => void;
   showViewSwitcher?: boolean;
   inboxCount?: number;
   isDarkMode: boolean;
@@ -226,7 +226,7 @@ export const TopBar: React.FC<TopBarProps> = ({
             type="button"
             onClick={() => setShowNotifications(prev => !prev)}
             className="relative w-10 h-10 sm:w-9 sm:h-9 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent hover:border-[var(--border-default)] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0"
-            title="Productivity Alerts & Inbox Triage"
+            title="Priority Alerts & Focus Queue"
             aria-label="Notifications"
             aria-expanded={showNotifications}
           >
@@ -242,24 +242,24 @@ export const TopBar: React.FC<TopBarProps> = ({
             <div className="absolute right-0 mt-2 w-72 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-xl p-3 z-50 space-y-2.5 animate-in fade-in slide-in-from-top-1 duration-150">
               <div className="flex items-center justify-between pb-2 border-b border-[var(--border-subtle)]">
                 <span className="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
-                  Inbox & Alerts
+                  Focus &amp; Alerts
                 </span>
                 <span className="text-[11px] font-mono text-[var(--text-secondary)]">
-                  {inboxCount} pending
+                  {inboxCount} active DO
                 </span>
               </div>
 
               {inboxCount > 0 ? (
                 <div className="p-2.5 rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] flex items-start gap-2.5">
-                  <Inbox className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                  <Zap className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                   <div className="text-xs text-[var(--text-secondary)] leading-snug">
-                    You have <strong className="text-[var(--text-primary)]">{inboxCount}</strong> {inboxCount === 1 ? 'item' : 'items'} waiting for triage in your Inbox.
+                    You have <strong className="text-[var(--text-primary)]">{inboxCount}</strong> high-priority {inboxCount === 1 ? 'task' : 'tasks'} in your DO quadrant.
                   </div>
                 </div>
               ) : (
                 <div className="p-2.5 rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                  <span className="text-xs text-[var(--text-secondary)]">All caught up — Inbox is clear.</span>
+                  <span className="text-xs text-[var(--text-secondary)]">All caught up — no urgent DO tasks pending.</span>
                 </div>
               )}
 

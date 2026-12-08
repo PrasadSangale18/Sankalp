@@ -248,7 +248,7 @@ export const DataSheetView: React.FC<DataSheetViewProps> = ({
       case 'decide': return <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">Q2 Decide</span>;
       case 'delegate': return <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20">Q3 Delegate</span>;
       case 'delete': return <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-500/10 text-slate-400 border border-slate-500/20">Q4 Delete</span>;
-      default: return <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-500/10 text-slate-400 border border-slate-500/20">Inbox</span>;
+      default: return <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-500/10 text-slate-400 border border-slate-500/20">Backlog</span>;
     }
   };
 

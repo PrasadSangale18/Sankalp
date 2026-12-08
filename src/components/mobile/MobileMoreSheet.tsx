@@ -86,6 +86,16 @@ export const MobileMoreSheet: React.FC<MobileMoreSheetProps> = ({
       badge: '21D'
     },
     {
+      id: 'connect',
+      title: 'Connect & Fit',
+      subtitle: 'Career & Fitness LinkedIn',
+      icon: Sparkles,
+      color: 'text-emerald-500',
+      bg: 'bg-emerald-500/10',
+      border: 'border-emerald-500/25',
+      badge: 'Social'
+    },
+    {
       id: 'analytics',
       title: 'Life Analytics',
       subtitle: 'Scoreboard & Telemetry',

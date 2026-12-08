@@ -53,7 +53,7 @@ export function generateExternalAIPrompt(
 
   const itemsFormatted = targetItems.map((item, idx) => {
     const pillarName = PILLARS.find(p => p.id === item.pillar)?.name || 'General';
-    const quadrantLabel = QUADRANTS.find(q => q.id === item.quadrant)?.name || 'Inbox';
+    const quadrantLabel = QUADRANTS.find(q => q.id === item.quadrant)?.name || 'Tasks';
     const priority = item.priority || (item.isPriority ? 'high' : 'normal');
     const est = item.estMinutes ? `${item.estMinutes}m` : 'unestimated';
     const due = item.deadline ? `due: ${new Date(item.deadline).toISOString().split('T')[0]}` : 'no deadline';
@@ -380,7 +380,7 @@ export function exportToExcelXML(items: Item[]): string {
     const type = escapeXml((i.type || 'task').toUpperCase());
     const status = escapeXml((i.status || 'todo').toUpperCase());
     const pillar = escapeXml(i.pillar || 'general');
-    const quadrant = escapeXml(i.quadrant || 'inbox');
+    const quadrant = escapeXml(i.quadrant || 'unassigned');
     const priority = escapeXml((i.priority || (i.isPriority ? 'high' : 'normal')).toUpperCase());
     const est = i.estMinutes || 0;
     const deadline = i.deadline ? new Date(i.deadline).toISOString().split('T')[0] : '';
