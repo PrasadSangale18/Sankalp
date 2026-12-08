@@ -3,6 +3,7 @@ import { CheckCircle2, User as UserIcon, Check } from 'lucide-react';
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from './ui/accordion';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { Input } from './ui/input';
+import { getUserInitials } from '../utils/domainHelpers';
 
 export interface ProfileData {
   name: string;
@@ -87,15 +88,7 @@ export const ProfileForm: React.FC<ProfileFormProps> = ({ initialData, onSaveSec
             <Avatar className="w-12 h-12 ring-2 ring-[var(--border-default)] shrink-0">
               <AvatarImage src={profile.avatarUrl} alt={profile.name} />
               <AvatarFallback className="font-bold text-sm bg-[var(--accent-primary)] text-[var(--accent-text)]">
-                {profile.name
-                  ? profile.name
-                      .trim()
-                      .split(/\s+/)
-                      .map(part => part[0])
-                      .join('')
-                      .toUpperCase()
-                      .slice(0, 2)
-                  : 'PS'}
+                {getUserInitials(profile.name, 'PS')}
               </AvatarFallback>
             </Avatar>
           </div>

@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useStore } from './store';
 import { lazy, Suspense } from 'react';
 import { SankalpLoadingFallback } from './components/common/SankalpLoadingFallback';
+import { ErrorBoundary } from './components/common/ErrorBoundary';
 
 // Primary eagerly-loaded modules (critical dashboard path)
 import { Dashboard } from './components/Dashboard';
@@ -705,6 +706,7 @@ export default function App() {
             flexDirection: 'column',
             minHeight: 0
           }}>
+          <ErrorBoundary resetKey={activeSection}>
           {activeSection === "mindmap" ? (
             <Suspense fallback={<SankalpLoadingFallback message="Loading Mind Map & Visual Matrix..." />}>
               <MindMap 
@@ -1155,6 +1157,7 @@ export default function App() {
           )}
             </div>
           )}
+          </ErrorBoundary>
         </div>
         </div>
         

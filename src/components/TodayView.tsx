@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useStore } from '../store';
+import { normalizePillarId } from '../utils/domainHelpers';
 import { PILLARS } from '../theme/tokens';
 import type { Item } from '../types';
 import { 
@@ -154,19 +155,18 @@ export const TodayView = ({
     };
   }, [dueTodayTasks]);
 
-  // Pillar Execution Density across the 5 Life Pillars
+  // Pillar Execution Density across the 4 Life Pillars
   const pillarStats = useMemo(() => {
     const pCounts: Record<string, { pending: number; done: number }> = {
       physical: { pending: 0, done: 0 },
       mental: { pending: 0, done: 0 },
       financial: { pending: 0, done: 0 },
-      relational: { pending: 0, done: 0 },
-      spiritual: { pending: 0, done: 0 }
+      relational: { pending: 0, done: 0 }
     };
 
     items.forEach(i => {
       if (i.deletedAt) return;
-      const pil = i.pillar || 'mental';
+      const pil = normalizePillarId(i.pillar);
       if (pCounts[pil]) {
         if (i.status === 'done') pCounts[pil].done += 1;
         else pCounts[pil].pending += 1;

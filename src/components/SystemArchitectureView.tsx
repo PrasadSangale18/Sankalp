@@ -185,8 +185,8 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
       level: 'Layer 1',
       name: 'Presentation & Cognitive Ergonomics Layer',
       tech: 'React 19, TypeScript, Tailwind CSS v4, Framer Motion, PWA Engine',
-      description: 'Ultra-responsive 60fps interface built with Prahari-grade aesthetic standards and distraction-free dark mode (#101510). Eliminates UI latency under 4ms.',
-      components: ['Dynamic View Switcher (Matrix, List, Projects, Inbox)', 'Mobile Executive 5-Question Dashboard', 'Thumb-Friendly Bottom Dock Navigation', 'Sub-second Production Bundle (<1s build)']
+      description: 'Ultra-responsive 60fps interface built across 3 cohesive themes: Green Dark (#101510), Full Dark Charcoal (#202124), and Full Light (#F8FAFC).',
+      components: ['Dynamic View Switcher (Matrix, List, Projects, Data Sheet)', 'Mobile Executive 5-Question Dashboard', 'Thumb-Friendly Bottom Dock Navigation', 'Route-Level ErrorBoundary & Sub-second Build']
     },
     {
       level: 'Layer 2',
@@ -197,10 +197,10 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
     },
     {
       level: 'Layer 3',
-      name: '5 Life Dimensions (Sankalp Life Matrix)',
-      tech: 'Multi-Pillar State Calibrator, OKR Horizon Aggregator',
-      description: 'Normalizes all cognitive activity across the five non-negotiable dimensions of human flourishing: Physical, Mental, Relational, Spiritual, and Financial.',
-      components: ['Pillar-Filtered Matrix Views', 'Quarterly Horizon OKR Tracker', 'Daily Habit Streaks & Milestone Checklists', 'Holistic 5-Pillar Balance Telemetry']
+      name: '4 Life Pillars (Sankalp Life Matrix)',
+      tech: 'Multi-Pillar State Calibrator, Normalized Domain Helpers',
+      description: 'Normalizes all cognitive activity across the four core dimensions of human flourishing: Body (Physical), Mind (Mental), Social (Relational), and Money (Financial).',
+      components: ['Pillar-Filtered Matrix Views', 'Quarterly Horizon OKR Tracker', 'Daily Habit Streaks & 21-Day Discipline', 'Holistic 4-Pillar Balance Telemetry']
     },
     {
       level: 'Layer 4',
@@ -807,8 +807,8 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                 },
                 {
                   rule: 'RULE 06',
-                  title: 'Holistic 5-Pillar Equilibrium',
-                  desc: 'Productivity without physical, mental, relational, spiritual, and financial balance is self-destructive. All five dimensions are tracked concurrently.',
+                  title: 'Holistic 4-Pillar Equilibrium',
+                  desc: 'Productivity without body, mind, social, and money balance is self-destructive. All four dimensions are tracked concurrently.',
                   icon: ShieldCheck
                 }
               ].map(r => {
@@ -960,8 +960,13 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
                   </div>
                   <h4 className="text-xs font-bold text-[var(--text-primary)]">{article.title}</h4>
                   <p className="text-[11.5px] text-[var(--text-secondary)] leading-relaxed">{article.problemSolved}</p>
-                  <div className="pt-1 text-[10px] font-mono text-emerald-500 font-semibold">
-                    Sankalp Integration: {article.sankalpFeatureMapping}
+                  <div className="pt-2 border-t border-[var(--border-subtle)] flex items-start justify-between gap-2">
+                    <span className="text-[10.5px] text-[var(--text-tertiary)] leading-snug">
+                      {article.sankalpFeatureMapping}
+                    </span>
+                    <span className="px-2 py-0.5 rounded-md bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[10px] font-mono font-semibold text-[var(--text-secondary)] whitespace-nowrap shrink-0">
+                      {article.sankalpToolName}
+                    </span>
                   </div>
                 </div>
               ))}

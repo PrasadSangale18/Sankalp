@@ -23,6 +23,7 @@ import {
   Grid3X3
 } from 'lucide-react';
 import { SidebarToggleButton } from './SidebarToggleButton';
+import { getUserInitials } from '../utils/domainHelpers';
 import { SankalpLogo } from './LifeOSLogo';
 
 interface SidebarProps {
@@ -102,12 +103,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     };
   }, []);
 
-  const getInitials = (name?: string) => {
-    if (!name) return 'PS';
-    const parts = name.trim().split(/\s+/);
-    if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
-    return name.slice(0, 2).toUpperCase() || 'PS';
-  };
+  const getInitials = (name?: string) => getUserInitials(name, 'PS');
 
   const navGroups: NavGroup[] = [
     {

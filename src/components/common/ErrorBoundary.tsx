@@ -5,6 +5,8 @@ import { db } from '../../db';
 
 interface Props {
   children: ReactNode;
+  resetKey?: string;
+  onReset?: () => void;
 }
 
 interface State {
@@ -49,6 +51,12 @@ export class ErrorBoundary extends Component<Props, State> {
       }
     }
     return { hasError: true, error };
+  }
+
+  componentDidUpdate(prevProps: Props) {
+    if (this.state.hasError && prevProps.resetKey !== this.props.resetKey) {
+      this.setState({ hasError: false, error: null, errorInfo: null });
+    }
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
