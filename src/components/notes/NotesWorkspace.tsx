@@ -136,10 +136,10 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
     return () => observer.disconnect();
   }, []);
 
-  // Detect mobile screen width
+  // Detect mobile & tablet screen width (< 1024px uses single-pane drill-down)
   useEffect(() => {
     const handleResize = () => {
-      const mobile = window.innerWidth < 768;
+      const mobile = window.innerWidth < 1024;
       setIsMobile(mobile);
     };
     handleResize();
