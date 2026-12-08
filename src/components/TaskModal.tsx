@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
-import { X, Sparkles, Star, Brain, Download } from 'lucide-react';
+import { X, Sparkles, Star, Brain, Download, Check, AlertCircle } from 'lucide-react';
 import { QUADRANTS, PILLARS } from '../theme/tokens';
 import { useStore } from '../store';
 import type { Item, QuadrantId, PillarId, Difficulty, ItemType, TaskStatus, PriorityLevel } from '../types';
@@ -29,27 +29,41 @@ const STATUS_OPTIONS: { id: TaskStatus; label: string; color: string }[] = [
   { id: 'dropped', label: 'Dropped', color: '#ef4444' },
 ];
 
-const PRIORITY_OPTIONS: { id: PriorityLevel; label: string; color: string }[] = [
-  { id: 'critical', label: 'Critical', color: '#ef4444' },
-  { id: 'high', label: 'High', color: '#818cf8' },
-  { id: 'normal', label: 'Normal', color: 'var(--accent-primary)' },
-  { id: 'low', label: 'Low', color: '#64748b' },
+const PRIORITY_OPTIONS: { id: PriorityLevel; label: string; color: string; hint: string }[] = [
+  { id: 'critical', label: 'Critical', color: '#ef4444', hint: 'Urgent blocker' },
+  { id: 'high', label: 'High', color: '#818cf8', hint: 'High focus' },
+  { id: 'normal', label: 'Normal', color: 'var(--accent-primary)', hint: 'Normal execution' },
+  { id: 'low', label: 'Low', color: '#64748b', hint: 'Low / Backlog' },
 ];
 
-export const TaskModal = ({ 
-  initialTask, 
+function toLocalDateInputValue(d: Date): string {
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}`;
+}
+
+function getLocalOffsetDate(days: number): string {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return toLocalDateInputValue(d);
+}
+
+export const TaskModal = ({
+  initialTask,
   initialType,
   initialProjectId,
   initialGoalId,
-  defaultPillar, 
-  defaultQuadrant, 
-  defaultToInbox: _defaultToInbox = false, 
-  onSave, 
-  onClose, 
-  isMobile: _isMobile 
+  defaultPillar,
+  defaultQuadrant,
+  defaultToInbox: _defaultToInbox = false,
+  onSave,
+  onClose,
+  isMobile: _isMobile
 }: TaskModalProps) => {
   const isEdit = !!initialTask;
   const [title, setTitle] = useState(initialTask?.title || '');
+  const [titleError, setTitleError] = useState<string | null>(null);
   const [type] = useState<ItemType>(initialTask?.type || initialType || 'task');
   const [quadrant, setQuadrant] = useState<QuadrantId>(initialTask?.quadrant || defaultQuadrant);
   const [pillar, setPillar] = useState<PillarId>(initialTask?.pillar || defaultPillar);
@@ -58,19 +72,23 @@ export const TaskModal = ({
   const [isPriority, setIsPriority] = useState<boolean>(initialTask?.isPriority || false);
   const [difficulty, setDifficulty] = useState<Difficulty>(initialTask?.difficulty || 'Medium');
   const [estMinutes, setEstMinutes] = useState<string>(initialTask?.estMinutes?.toString() || '');
-  const [deadline, setDeadline] = useState<string>(initialTask?.deadline ? new Date(initialTask.deadline).toISOString().split('T')[0] : '');
+  const [deadline, setDeadline] = useState<string>(
+    initialTask?.deadline ? toLocalDateInputValue(new Date(initialTask.deadline)) : ''
+  );
   const [projectId] = useState(initialTask?.projectId || initialProjectId || '');
   const [goalId] = useState(initialTask?.goalId || initialGoalId || '');
-  
+
   const [body, setBody] = useState(initialTask?.body || '');
   const [tags] = useState<string[]>(initialTask?.tags || []);
   const [isPrivate] = useState(initialTask?.isPrivate || false);
   const [showBreakdownModal, setShowBreakdownModal] = useState(false);
   const [showTaskPromptModal, setShowTaskPromptModal] = useState(false);
 
+  const titleInputRef = useRef<HTMLInputElement>(null);
+
   const handleExportCurrentTask = () => {
     const mdContent = `# Task: ${title || 'Untitled'}\n- Type: ${type}\n- Pillar: ${pillar}\n- Quadrant: ${quadrant}\n- Priority: ${priority}\n- Estimated: ${estMinutes ? `${estMinutes}m` : 'None'}\n- Due: ${deadline || 'None'}\n\n## Description\n${body || 'No description provided.'}\n`;
-    const dateStr = new Date().toISOString().split('T')[0];
+    const dateStr = toLocalDateInputValue(new Date());
     const slug = (title.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'task').slice(0, 30);
     triggerFileDownload(mdContent, `${slug}-${dateStr}.md`, 'text/markdown');
   };
@@ -85,9 +103,7 @@ export const TaskModal = ({
       setDeadline('');
       return;
     }
-    const d = new Date();
-    d.setDate(d.getDate() + days);
-    setDeadline(d.toISOString().split('T')[0]);
+    setDeadline(getLocalOffsetDate(days));
   };
 
   const stateRef = useRef({ title, type, quadrant, pillar, status, priority, isPriority, difficulty, estMinutes, deadline, projectId, goalId, body, tags, isPrivate });
@@ -97,7 +113,12 @@ export const TaskModal = ({
 
   const handleSave = useCallback(() => {
     const s = stateRef.current;
-    if (!s.title.trim()) return;
+    if (!s.title.trim()) {
+      setTitleError('Please enter a title to capture this item.');
+      titleInputRef.current?.focus();
+      return;
+    }
+    setTitleError(null);
     const computedIsPriority = s.isPriority || s.priority === 'critical' || s.priority === 'high';
     onSave({
       title: s.title.trim(),
@@ -109,7 +130,7 @@ export const TaskModal = ({
       isPriority: computedIsPriority,
       difficulty: s.type === 'task' ? s.difficulty : undefined,
       estMinutes: s.estMinutes && !isNaN(parseInt(s.estMinutes, 10)) ? parseInt(s.estMinutes, 10) : undefined,
-      deadline: s.deadline && !isNaN(new Date(s.deadline).getTime()) ? new Date(s.deadline).getTime() : undefined,
+      deadline: s.deadline && !isNaN(new Date(`${s.deadline}T12:00:00`).getTime()) ? new Date(`${s.deadline}T12:00:00`).getTime() : undefined,
       projectId: s.projectId.trim() || undefined,
       goalId: s.goalId.trim() || undefined,
       body: s.body.trim() || undefined,
@@ -133,149 +154,186 @@ export const TaskModal = ({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [onClose, handleSave]);
 
+  const todayVal = getLocalOffsetDate(0);
+  const tomorrowVal = getLocalOffsetDate(1);
+  const weekVal = getLocalOffsetDate(7);
+  const activePriorityHint = PRIORITY_OPTIONS.find(p => p.id === priority)?.hint || 'Normal execution';
+
   return (
-    <div 
-      onClick={onClose} 
-      className="fixed inset-0 z-50 bg-black/60 dark:bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity"
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-50 bg-black/65 dark:bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-5 transition-opacity"
       aria-label="Modal backdrop — click to close"
     >
-      <div 
-        onClick={e => e.stopPropagation()} 
+      <div
+        onClick={e => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
         aria-labelledby="task-modal-title"
-        className="w-full max-w-xl bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-t-3xl sm:rounded-2xl shadow-[var(--shadow-modal)] overflow-hidden flex flex-col max-h-[92vh] sm:max-h-[88vh] animate-in fade-in zoom-in-95 duration-150"
+        className="w-full max-w-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-t-3xl sm:rounded-2xl shadow-[var(--shadow-modal)] overflow-hidden flex flex-col max-h-[94vh] sm:max-h-[90vh] animate-in fade-in zoom-in-95 duration-150"
       >
         {/* Mobile Grabber Handle */}
-        <div className="w-12 h-1.5 rounded-full bg-[var(--border-default)] mx-auto mt-2.5 -mb-1 shrink-0 sm:hidden" />
+        <div className="w-12 h-1.5 rounded-full bg-[var(--border-strong)] mx-auto mt-2.5 -mb-1 shrink-0 sm:hidden" />
 
         {/* Modal Header */}
-        <div className="px-5 sm:px-6 py-4 border-b border-[var(--border-default)] flex items-center justify-between shrink-0 bg-[var(--bg-surface-elevated)]/60">
-          <div className="flex items-center gap-2.5">
-            <h3 id="task-modal-title" className="text-base font-bold text-[var(--text-primary)]">
+        <div className="px-5 sm:px-6 py-4 border-b border-[var(--border-default)] flex items-center justify-between gap-3 shrink-0 bg-[var(--bg-surface-elevated)]/50">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <h3 id="task-modal-title" className="text-base sm:text-lg font-bold tracking-tight text-[var(--text-primary)]">
               {isEdit ? 'Edit Task' : 'Quick Capture'}
             </h3>
-            <span 
-              className="px-2.5 py-0.5 rounded-full text-xs font-semibold"
-              style={{ 
-                color: activePillarObj.color, 
-                border: `1px solid ${activePillarObj.border}`, 
-                backgroundColor: activePillarObj.bg 
+            <span
+              className="px-2.5 py-0.5 rounded-full text-xs font-semibold shrink-0"
+              style={{
+                color: activePillarObj.color,
+                border: `1px solid ${activePillarObj.border}`,
+                backgroundColor: activePillarObj.bg
               }}
             >
               {activePillarObj.name}
             </span>
           </div>
-          <button 
+          <button
             type="button"
-            aria-label="Close modal" 
-            onClick={onClose} 
-            className="p-1.5 rounded-lg text-[var(--text-tertiary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] transition-colors cursor-pointer"
+            aria-label="Close modal"
+            onClick={onClose}
+            className="w-9 h-9 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent hover:border-[var(--border-default)] transition-colors cursor-pointer flex items-center justify-center shrink-0"
           >
-            <X size={16} />
+            <X size={17} />
           </button>
         </div>
-        
-        {/* Modal Body */}
-        <div className="p-5 sm:p-6 overflow-y-auto space-y-4 flex-1">
-          {/* Title Input */}
-          <label htmlFor="task-title-input" className="sr-only">Task title</label>
-          <input 
-            id="task-title-input"
-            value={title} 
-            onChange={e => setTitle(e.target.value)} 
-            onKeyDown={e => e.key === "Enter" && !e.shiftKey && handleSave()} 
-            placeholder="What's on your mind? (Task, idea, milestone...)" 
-            autoFocus 
-            className="w-full px-4 py-3 bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] rounded-xl text-base font-semibold text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--border-focus)]/25 focus:border-[var(--border-focus)] transition-all"
-          />
 
-          {/* Task Status & Priority Toggle */}
+        {/* Modal Body */}
+        <div className="p-5 sm:p-6 overflow-y-auto space-y-5 flex-1">
+          {/* Primary Title Input */}
           <div className="space-y-1.5">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-[var(--text-secondary)]">
-                Task Status
-              </span>
-              <button
-                type="button"
-                onClick={() => setIsPriority(!isPriority)}
-                className={`flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                  isPriority 
-                    ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 font-bold'
-                    : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-                }`}
-              >
-                <Star size={11} className={isPriority ? 'fill-amber-500 text-amber-500' : ''} />
-                <span>{isPriority ? 'Top Priority' : 'Mark as Priority'}</span>
-              </button>
-            </div>
-            <div className="grid grid-cols-5 gap-1.5 p-1 rounded-xl bg-[var(--bg-base)] border border-[var(--border-default)]">
-              {STATUS_OPTIONS.map(st => {
-                const isSel = status === st.id;
-                return (
-                  <button
-                    key={st.id}
-                    type="button"
-                    onClick={() => setStatus(st.id)}
-                    className={`py-1.5 px-2 rounded-lg text-xs font-bold transition-all text-center cursor-pointer ${
-                      isSel 
-                        ? 'bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] shadow-2xs border border-[var(--border-default)]' 
-                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                    }`}
-                  >
-                    {st.label}
-                  </button>
-                );
-              })}
-            </div>
+            <label htmlFor="task-title-input" className="sr-only">Task title</label>
+            <input
+              ref={titleInputRef}
+              id="task-title-input"
+              value={title}
+              onChange={e => {
+                setTitle(e.target.value);
+                if (titleError && e.target.value.trim()) setTitleError(null);
+              }}
+              onKeyDown={e => e.key === 'Enter' && !e.shiftKey && handleSave()}
+              placeholder="What's on your mind? Add a task, idea, milestone..."
+              autoFocus
+              aria-invalid={Boolean(titleError)}
+              className={`w-full px-4 py-3.5 bg-[var(--bg-surface-elevated)] border rounded-xl text-[15px] sm:text-base font-semibold text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none focus:ring-2 transition-all ${
+                titleError
+                  ? 'border-rose-500 focus:ring-rose-500/25 focus:border-rose-500'
+                  : 'border-[var(--border-default)] focus:ring-[var(--border-focus)]/25 focus:border-[var(--border-focus)]'
+              }`}
+            />
+            {titleError && (
+              <p role="alert" className="text-xs font-medium text-rose-500 flex items-center gap-1.5 pl-1">
+                <AlertCircle size={13} />
+                <span>{titleError}</span>
+              </p>
+            )}
           </div>
 
-          {/* Priority Level Selector */}
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] font-mono uppercase tracking-wider font-bold text-[var(--text-secondary)]">
-                Priority Level
-              </span>
-              <span className="text-[11px] font-mono text-[var(--text-muted)]">
-                {priority === 'critical' ? 'Urgent blocker' : priority === 'high' ? 'High focus' : priority === 'low' ? 'Low / Backlog' : 'Normal execution'}
-              </span>
+          {/* Section 1: Task Status & Priority Level */}
+          <div className="p-4 rounded-2xl bg-[var(--bg-base)]/50 border border-[var(--border-subtle)] space-y-4">
+            {/* Task Status */}
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold tracking-wide text-[var(--text-secondary)]">
+                  Task Status
+                </span>
+                <button
+                  type="button"
+                  aria-pressed={isPriority}
+                  onClick={() => setIsPriority(!isPriority)}
+                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer border ${
+                    isPriority
+                      ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/35 font-bold'
+                      : 'border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)]'
+                  }`}
+                >
+                  <Star size={12} className={isPriority ? 'fill-amber-500 text-amber-500' : ''} />
+                  <span>{isPriority ? 'Top Priority' : 'Mark as Priority'}</span>
+                </button>
+              </div>
+              <div
+                role="group"
+                aria-label="Task status"
+                className="grid grid-cols-3 sm:grid-cols-5 gap-1.5 p-1 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)]"
+              >
+                {STATUS_OPTIONS.map(st => {
+                  const isSel = status === st.id;
+                  return (
+                    <button
+                      key={st.id}
+                      type="button"
+                      aria-pressed={isSel}
+                      onClick={() => setStatus(st.id)}
+                      className={`h-9 px-2 rounded-lg text-xs font-semibold transition-all text-center cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap ${
+                        isSel
+                          ? 'bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] shadow-2xs border border-[var(--border-strong)] font-bold'
+                          : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]/60 border border-transparent'
+                      }`}
+                    >
+                      <span
+                        className="w-1.5 h-1.5 rounded-full shrink-0"
+                        style={{ backgroundColor: st.color }}
+                      />
+                      <span>{st.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-            <div className="grid grid-cols-4 gap-1.5">
-              {PRIORITY_OPTIONS.map(po => {
-                const isSel = priority === po.id;
-                return (
-                  <button
-                    key={po.id}
-                    type="button"
-                    onClick={() => {
-                      setPriority(po.id);
-                      if (po.id === 'critical' || po.id === 'high') {
-                        setIsPriority(true);
-                      }
-                    }}
-                    className={`py-1.5 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer text-center ${
-                      isSel
-                        ? 'border-transparent text-white shadow-xs'
-                        : 'border-[var(--border-default)] bg-[var(--bg-base)] text-[var(--text-secondary)] hover:border-[var(--border-hover)]'
-                    }`}
-                    style={{
-                      backgroundColor: isSel ? po.color : undefined
-                    }}
-                  >
-                    {po.label}
-                  </button>
-                );
-              })}
+
+            {/* Priority Level */}
+            <div className="space-y-2 pt-2 border-t border-[var(--border-subtle)]">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold tracking-wide text-[var(--text-secondary)]">
+                  Priority Level
+                </span>
+                <span className="text-xs text-[var(--text-tertiary)]">
+                  {activePriorityHint}
+                </span>
+              </div>
+              <div role="group" aria-label="Priority level" className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {PRIORITY_OPTIONS.map(po => {
+                  const isSel = priority === po.id;
+                  return (
+                    <button
+                      key={po.id}
+                      type="button"
+                      aria-pressed={isSel}
+                      onClick={() => {
+                        setPriority(po.id);
+                        if (po.id === 'critical' || po.id === 'high') {
+                          setIsPriority(true);
+                        }
+                      }}
+                      className={`h-9 px-3 rounded-xl text-xs font-semibold border transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                        isSel
+                          ? 'border-transparent text-white shadow-xs font-bold'
+                          : 'border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)]'
+                      }`}
+                      style={{
+                        backgroundColor: isSel ? po.color : undefined
+                      }}
+                    >
+                      {isSel && <Check size={12} strokeWidth={2.8} className="shrink-0" />}
+                      <span>{po.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
           {/* 1st-Principles Breakdown & Export Trigger Buttons */}
           {title.trim().length > 0 && (
-            <div className="space-y-2 pt-1">
+            <div className="space-y-2">
               <button
                 type="button"
                 onClick={() => setShowBreakdownModal(true)}
-                className="w-full py-2 px-3 rounded-xl bg-purple-500/10 hover:bg-purple-500/15 border border-purple-500/25 text-purple-700 dark:text-purple-300 text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer"
+                className="w-full h-10 px-3 rounded-xl bg-purple-500/10 hover:bg-purple-500/15 border border-purple-500/25 text-purple-700 dark:text-purple-300 text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer"
               >
                 <Brain size={14} className="text-purple-500" />
                 <span>Break Down Task with 1st-Principles</span>
@@ -286,7 +344,7 @@ export const TaskModal = ({
                 <button
                   type="button"
                   onClick={handleExportCurrentTask}
-                  className="py-1.5 px-3 rounded-xl bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-xs font-semibold text-[var(--text-primary)] flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                  className="h-9 px-3 rounded-xl bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-xs font-semibold text-[var(--text-primary)] flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                   title="Export task to Markdown"
                 >
                   <Download size={13} className="ui-icon-accent" />
@@ -295,7 +353,7 @@ export const TaskModal = ({
                 <button
                   type="button"
                   onClick={() => setShowTaskPromptModal(true)}
-                  className="py-1.5 px-3 rounded-xl status-badge-info text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                  className="h-9 px-3 rounded-xl status-badge-info text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer"
                   title="Export structured prompt for AI"
                 >
                   <Sparkles size={13} />
@@ -305,16 +363,17 @@ export const TaskModal = ({
             </div>
           )}
 
-          {/* Pillar & Eisenhower Quadrant in 2 Columns */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-            <div>
-              <label className="text-[11px] font-mono uppercase tracking-wider font-bold text-[var(--text-tertiary)] block mb-1.5">
-                Pillar
+          {/* Section 2: Pillar & Eisenhower Quadrant */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+            <div className="space-y-2">
+              <label htmlFor="task-pillar-select" className="text-xs font-semibold tracking-wide text-[var(--text-secondary)] block">
+                Life Pillar
               </label>
-              <select 
-                value={pillar} 
-                onChange={e => setPillar(e.target.value as PillarId)} 
-                className="w-full px-3 py-2 bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] rounded-xl text-xs font-semibold text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-focus)]"
+              <select
+                id="task-pillar-select"
+                value={pillar}
+                onChange={e => setPillar(e.target.value as PillarId)}
+                className="w-full h-10 px-3 bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] rounded-xl text-xs font-semibold text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--border-focus)]/25 focus:border-[var(--border-focus)]"
               >
                 {PILLARS.map(p => (
                   <option key={p.id} value={p.id}>{p.name}</option>
@@ -322,29 +381,31 @@ export const TaskModal = ({
               </select>
             </div>
 
-            <div>
-              <label className="text-[11px] font-mono uppercase tracking-wider font-bold text-[var(--text-tertiary)] block mb-1.5">
+            <div className="space-y-2">
+              <span className="text-xs font-semibold tracking-wide text-[var(--text-secondary)] block">
                 Eisenhower Quadrant
-              </label>
-              <div className="grid grid-cols-2 gap-1.5">
+              </span>
+              <div role="group" aria-label="Eisenhower quadrant" className="grid grid-cols-2 gap-2">
                 {QUADRANTS.map(q => {
                   const isSelected = quadrant === q.id;
                   return (
-                    <button 
-                      key={q.id} 
+                    <button
+                      key={q.id}
                       type="button"
-                      onClick={() => setQuadrant(q.id)} 
-                      className={`py-1.5 px-2 rounded-lg text-[10.5px] font-bold border transition-all cursor-pointer text-center whitespace-nowrap ${
+                      aria-pressed={isSelected}
+                      onClick={() => setQuadrant(q.id)}
+                      className={`h-10 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap ${
                         isSelected
                           ? 'shadow-2xs text-white'
-                          : 'border-[var(--border-default)] bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]'
+                          : 'border-[var(--border-default)] bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)]'
                       }`}
                       style={{
                         backgroundColor: isSelected ? q.color : undefined,
                         borderColor: isSelected ? q.color : undefined
                       }}
                     >
-                      {q.name}
+                      {isSelected && <Check size={12} strokeWidth={2.8} className="shrink-0" />}
+                      <span>{q.name}</span>
                     </button>
                   );
                 })}
@@ -352,112 +413,120 @@ export const TaskModal = ({
             </div>
           </div>
 
-          {/* Difficulty, Minutes, Deadline */}
-          <div className="grid grid-cols-3 gap-2.5 pt-1">
-            <div>
-              <label className="text-[11px] font-mono uppercase tracking-wider font-bold text-[var(--text-tertiary)] block mb-1.5">
-                Difficulty
-              </label>
-              <select 
-                value={difficulty} 
-                onChange={e => setDifficulty(e.target.value as Difficulty)} 
-                className="w-full px-2.5 py-1.5 bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] rounded-xl text-xs font-semibold text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-focus)]"
-              >
-                <option value="Easy">Easy</option>
-                <option value="Medium">Medium</option>
-                <option value="Hard">Hard</option>
-              </select>
+          {/* Section 3: Difficulty, Estimated Time & Deadline */}
+          <div className="p-4 rounded-2xl bg-[var(--bg-base)]/50 border border-[var(--border-subtle)] space-y-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="space-y-1.5">
+                <label htmlFor="task-difficulty-select" className="text-xs font-semibold text-[var(--text-secondary)] block">
+                  Difficulty
+                </label>
+                <select
+                  id="task-difficulty-select"
+                  value={difficulty}
+                  onChange={e => setDifficulty(e.target.value as Difficulty)}
+                  className="w-full h-10 px-3 bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-xl text-xs font-semibold text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--border-focus)]/25 focus:border-[var(--border-focus)]"
+                >
+                  <option value="Easy">Easy</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Hard">Hard</option>
+                </select>
+              </div>
+
+              <div className="space-y-1.5">
+                <label htmlFor="task-est-minutes" className="text-xs font-semibold text-[var(--text-secondary)] block">
+                  Est. Minutes
+                </label>
+                <input
+                  id="task-est-minutes"
+                  type="number"
+                  min={1}
+                  placeholder="30"
+                  value={estMinutes}
+                  onChange={e => setEstMinutes(e.target.value)}
+                  className="w-full h-10 px-3 bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-xl text-xs font-semibold text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--border-focus)]/25 focus:border-[var(--border-focus)]"
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label htmlFor="task-deadline-input" className="text-xs font-semibold text-[var(--text-secondary)] block">
+                  Deadline
+                </label>
+                <input
+                  id="task-deadline-input"
+                  type="date"
+                  value={deadline}
+                  onChange={e => setDeadline(e.target.value)}
+                  className="w-full h-10 px-3 bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-xl text-xs font-semibold text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--border-focus)]/25 focus:border-[var(--border-focus)]"
+                />
+              </div>
             </div>
 
-            <div>
-              <label className="text-[11px] font-mono uppercase tracking-wider font-bold text-[var(--text-tertiary)] block mb-1.5">
-                Est. Mins
-              </label>
-              <input 
-                type="number" 
-                placeholder="30" 
-                value={estMinutes} 
-                onChange={e => setEstMinutes(e.target.value)} 
-                className="w-full px-2.5 py-1.5 bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] rounded-xl text-xs font-semibold text-[var(--text-primary)] text-center focus:outline-none focus:border-[var(--border-focus)]"
-              />
-            </div>
-
-            <div>
-              <label className="text-[11px] font-mono uppercase tracking-wider font-bold text-[var(--text-tertiary)] block mb-1.5">
-                Deadline
-              </label>
-              <input 
-                type="date" 
-                value={deadline} 
-                onChange={e => setDeadline(e.target.value)} 
-                className="w-full px-2.5 py-1.5 bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] rounded-xl text-xs font-semibold text-[var(--text-primary)] focus:outline-none focus:border-[var(--border-focus)]"
-              />
+            {/* Quick Scheduling Presets */}
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <span className="text-xs text-[var(--text-tertiary)] font-medium">Quick set:</span>
+              {[
+                { label: 'Today', days: 0, value: todayVal },
+                { label: 'Tomorrow', days: 1, value: tomorrowVal },
+                { label: '+7d / 1Wk', days: 7, value: weekVal },
+              ].map(preset => {
+                const isActive = deadline === preset.value;
+                return (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => setQuickDeadline(preset.days)}
+                    className={`px-2.5 py-1 rounded-lg text-xs font-semibold border cursor-pointer transition-colors ${
+                      isActive
+                        ? 'bg-[var(--accent-bg)] text-[var(--accent-ink)] border-[var(--accent-border)]'
+                        : 'bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] border-[var(--border-default)]'
+                    }`}
+                  >
+                    {preset.label}
+                  </button>
+                );
+              })}
+              {deadline && (
+                <button
+                  type="button"
+                  onClick={() => setQuickDeadline(null)}
+                  className="px-2.5 py-1 rounded-lg text-xs font-semibold text-rose-500 hover:bg-rose-500/10 cursor-pointer transition-colors"
+                >
+                  Clear
+                </button>
+              )}
             </div>
           </div>
 
-          {/* Quick Scheduling Presets */}
-          <div className="flex items-center gap-1.5 pt-0.5">
-            <span className="text-[11px] font-mono text-[var(--text-muted)]">Quick set:</span>
-            <button 
-              type="button" 
-              onClick={() => setQuickDeadline(0)} 
-              className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] border border-[var(--border-subtle)] cursor-pointer transition-colors"
-            >
-              Today
-            </button>
-            <button 
-              type="button" 
-              onClick={() => setQuickDeadline(1)} 
-              className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] border border-[var(--border-subtle)] cursor-pointer transition-colors"
-            >
-              Tomorrow
-            </button>
-            <button 
-              type="button" 
-              onClick={() => setQuickDeadline(7)} 
-              className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] border border-[var(--border-subtle)] cursor-pointer transition-colors"
-            >
-              +7d 1 Wk
-            </button>
-            {deadline && (
-              <button 
-                type="button" 
-                onClick={() => setQuickDeadline(null)} 
-                className="px-2 py-0.5 rounded-md text-[11px] font-semibold text-[var(--status-danger)] hover:bg-[var(--status-danger-bg)] cursor-pointer transition-colors"
-              >
-                Clear
-              </button>
-            )}
-          </div>
-          
           {/* Markdown Details / Body */}
-          <div>
-            <label className="text-[11px] font-mono uppercase tracking-wider font-bold text-[var(--text-tertiary)] block mb-1.5">
-              Notes & Details (Markdown / [[Wiki Link]])
+          <div className="space-y-1.5">
+            <label htmlFor="task-notes-textarea" className="text-xs font-semibold tracking-wide text-[var(--text-secondary)] block">
+              Notes &amp; Details <span className="font-normal text-[var(--text-tertiary)]">(Markdown / [[Wiki Link]])</span>
             </label>
-            <textarea 
+            <textarea
+              id="task-notes-textarea"
               value={body}
               onChange={e => setBody(e.target.value)}
               placeholder="Add context, checklists, or link other notes with [[Note Title]]..."
               rows={3}
-              className="w-full px-3.5 py-2.5 bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] rounded-xl text-xs font-normal text-[var(--text-primary)] placeholder:text-[var(--text-muted)] resize-y focus:outline-none focus:border-[var(--border-focus)] transition-all leading-relaxed"
+              className="w-full px-3.5 py-2.5 bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] rounded-xl text-xs sm:text-sm font-normal text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] resize-y focus:outline-none focus:ring-2 focus:ring-[var(--border-focus)]/25 focus:border-[var(--border-focus)] transition-all leading-relaxed"
             />
           </div>
         </div>
-        
+
         {/* Modal Footer */}
         <div className="px-5 sm:px-6 py-3.5 border-t border-[var(--border-default)] flex items-center justify-between gap-3 bg-[var(--bg-surface-elevated)]/60 shrink-0 pb-[calc(env(safe-area-inset-bottom,0px)+12px)] sm:pb-3.5">
-          <button 
+          <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2.5 min-h-[44px] rounded-xl text-xs font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] transition-all cursor-pointer flex items-center justify-center"
+            className="px-4 py-2.5 min-h-[42px] rounded-xl text-xs font-semibold bg-[var(--bg-surface)] border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] transition-all cursor-pointer flex items-center justify-center"
           >
             Cancel
           </button>
-          <button 
+          <button
             type="button"
-            onClick={handleSave} 
-            className="px-5 py-2.5 min-h-[44px] rounded-xl sankalp-btn-primary text-xs font-bold flex items-center justify-center gap-2 shadow-xs hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+            onClick={handleSave}
+            className="px-5 py-2.5 min-h-[42px] rounded-xl sankalp-btn-primary text-xs font-bold flex items-center justify-center gap-2 shadow-xs hover:opacity-95 active:scale-[0.98] transition-all cursor-pointer"
           >
             <span>{isEdit ? 'Save Changes' : 'Create Item'}</span>
             <kbd className="hidden sm:inline-block px-1.5 py-0.5 rounded bg-black/20 text-current font-mono text-[10px]">⌘↵</kbd>
@@ -467,7 +536,7 @@ export const TaskModal = ({
 
       {showBreakdownModal && (
         <Suspense fallback={null}>
-          <TaskBreakdownModal 
+          <TaskBreakdownModal
             task={{
               id: initialTask?.id,
               type: 'task',
@@ -493,7 +562,7 @@ export const TaskModal = ({
                   isPriority: isPriority || priority === 'critical' || priority === 'high',
                   difficulty,
                   estMinutes: estMinutes ? parseInt(estMinutes, 10) : undefined,
-                  deadline: deadline ? new Date(deadline).getTime() : undefined,
+                  deadline: deadline ? new Date(`${deadline}T12:00:00`).getTime() : undefined,
                   projectId: projectId.trim() || undefined,
                   goalId: goalId.trim() || undefined,
                   body: body.trim() || undefined,
@@ -511,7 +580,7 @@ export const TaskModal = ({
 
       {showTaskPromptModal && (
         <Suspense fallback={null}>
-          <PromptWiseModal 
+          <PromptWiseModal
             isOpen={showTaskPromptModal}
             onClose={() => setShowTaskPromptModal(false)}
             initialTask={{
