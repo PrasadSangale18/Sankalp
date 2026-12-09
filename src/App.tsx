@@ -538,7 +538,7 @@ export default function App() {
 
   return (
     <div 
-      className="flex h-screen bg-[var(--bg-base)] text-[var(--text-primary)] font-sans overflow-hidden relative prahari-matrix-grid"
+      className="flex h-screen supports-[height:100dvh]:h-[100dvh] bg-[var(--bg-base)] text-[var(--text-primary)] font-sans overflow-hidden relative prahari-matrix-grid"
     >
       {/* Unified Subtle Top Ambient Accent (Identical geometry across all 3 themes) */}
       <div className="prahari-ambient-warmth" />
@@ -597,7 +597,7 @@ export default function App() {
       <main 
         id="main-content"
         tabIndex={-1}
-        className={`flex-1 flex flex-col h-screen relative overflow-hidden transition-all duration-300 ease-in-out focus:outline-none ${
+        className={`flex-1 flex flex-col h-screen supports-[height:100dvh]:h-[100dvh] min-w-0 w-full max-w-full relative overflow-hidden transition-all duration-300 ease-in-out focus:outline-none ${
           isDesktopVisible ? 'lg:pl-[228px]' : 'lg:pl-0'
         }`}
       >

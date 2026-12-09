@@ -87,7 +87,7 @@
   --border-subtle: #E6EBF1;
   --border-default: #D8E0EA;
   --border-strong: #C2CDDB;
-  --border-focus: #0F172A;
+  --border-focus: #1F6E4A;
 
   /* Typography */
   --text-primary: #0F172A;
@@ -97,26 +97,26 @@
   --text-disabled: #94A3B8;
 
   /* Data Visualization & Chart Palette */
-  --chart-1: #0F172A;
+  --chart-1: #1F6E4A;
   --chart-2: #2563EB;
   --chart-3: #16A34A;
   --chart-4: #D97706;
   --chart-5: #64748B;
 
-  /* Primary Action & Interactive Accents (Neutral Monochrome) */
-  --accent-primary: #0F172A;
+  /* Primary Action & Interactive Accents (Refined Forest Emerald on Clean Light) */
+  --accent-primary: #1F6E4A;
   --accent-text: #FFFFFF;
-  --accent-hover: #1E293B;
-  --accent-bg: #F1F5F9;
-  --accent-bg-strong: #E2E8F0;
-  --accent-border: #CBD5E1;
-  --accent-ink: #0F172A;
-  --accent-glow: rgba(15, 23, 42, 0.12);
+  --accent-hover: #17593B;
+  --accent-bg: rgba(31, 110, 74, 0.08);
+  --accent-bg-strong: rgba(31, 110, 74, 0.15);
+  --accent-border: rgba(31, 110, 74, 0.24);
+  --accent-ink: #166534;
+  --accent-glow: rgba(31, 110, 74, 0.14);
 
   /* Brand Monogram Stops */
-  --logo-stop-top: #334155;
-  --logo-stop-mid: #0F172A;
-  --logo-stop-bottom: #475569;
+  --logo-stop-top: #4EAA78;
+  --logo-stop-mid: #1F6E4A;
+  --logo-stop-bottom: #191919;
 
   /* Meaningful Semantic Status Tokens */
   --status-success: #16A34A;
@@ -359,14 +359,14 @@
   --chart-4: #F59E0B;
   --chart-5: #9B9B9B;
 
-  /* Primary Action & Identity Accents (Soft Sage Green on Warm Charcoal) */
-  --accent-primary: #4EAA78;
-  --accent-text: #111613;
-  --accent-hover: #58B584;
+  /* Primary Action & Identity Accents (Crisp Sage Emerald on Warm Charcoal) */
+  --accent-primary: #2B8257;
+  --accent-text: #FFFFFF;
+  --accent-hover: #369967;
   --accent-bg: rgba(78, 170, 120, 0.14);
   --accent-bg-strong: rgba(78, 170, 120, 0.24);
   --accent-border: rgba(88, 181, 132, 0.28);
-  --accent-ink: #58B584;
+  --accent-ink: #64C991;
   --accent-glow: rgba(78, 170, 120, 0.22);
 
   /* Brand Monogram Stops */
@@ -1283,7 +1283,7 @@ button, a {
   border-color: #E2E8F0 !important;
 }
 
-/* Neutralize generic emerald interface chrome in Light mode */
+/* Refine dark-mode emerald utility classes into high-contrast Light-mode greens */
 .light [class*="bg-emerald-500/10"]:not([data-keep-color="true"]):not(.pillar-physical):not(.status-done),
 .light [class*="bg-emerald-500/15"]:not([data-keep-color="true"]):not(.pillar-physical):not(.status-done),
 .light [class*="bg-emerald-500/20"]:not([data-keep-color="true"]):not(.pillar-physical):not(.status-done),
@@ -1296,12 +1296,12 @@ button, a {
 .theme-light [class*="bg-emerald-500/5"]:not([data-keep-color="true"]):not(.pillar-physical):not(.status-done),
 .theme-light [class*="bg-emerald-500/[0.04]"]:not([data-keep-color="true"]):not(.pillar-physical):not(.status-done),
 .theme-light [class*="bg-emerald-500/[0.02]"]:not([data-keep-color="true"]):not(.pillar-physical):not(.status-done) {
-  background-color: #F1F5F9 !important;
+  background-color: rgba(31, 110, 74, 0.08) !important;
 }
 
 .light [class*="from-emerald-500/10"],
 .theme-light [class*="from-emerald-500/10"] {
-  background-image: linear-gradient(to right, #F1F5F9, #F8FAFC, transparent) !important;
+  background-image: linear-gradient(to right, rgba(31, 110, 74, 0.08), #F8FAFC, transparent) !important;
 }
 
 .light [class*="text-emerald-600"]:not([data-keep-color="true"]):not(.pillar-physical):not(.status-done),
@@ -1316,14 +1316,14 @@ button, a {
 .theme-light [class*="text-emerald-300"]:not([data-keep-color="true"]):not(.pillar-physical):not(.status-done),
 .theme-light [class*="text-[#2E7D5B]"]:not([data-keep-color="true"]):not(.pillar-physical):not(.status-done),
 .theme-light [class*="text-[#72C68B]"]:not([data-keep-color="true"]):not(.pillar-physical):not(.status-done) {
-  color: #0F172A !important;
+  color: #166534 !important;
 }
 
 .light [class*="border-emerald-500"]:not([data-keep-color="true"]):not(.pillar-physical):not(.status-done),
 .light [class*="border-[#2E7D5B]"]:not([data-keep-color="true"]):not(.pillar-physical):not(.status-done),
 .theme-light [class*="border-emerald-500"]:not([data-keep-color="true"]):not(.pillar-physical):not(.status-done),
 .theme-light [class*="border-[#2E7D5B]"]:not([data-keep-color="true"]):not(.pillar-physical):not(.status-done) {
-  border-color: #E2E8F0 !important;
+  border-color: rgba(31, 110, 74, 0.24) !important;
 }
 
 /* Light mode text protection for legacy dark containers */

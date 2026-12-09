@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Briefcase, TrendingUp, CheckCircle2, Send, Clock, Sparkles, ArrowRight } from 'lucide-react';
+import { Briefcase, TrendingUp, CheckCircle2, Send, Clock, Sparkles, ArrowRight, Wallet } from 'lucide-react';
 import { useStore } from '../../store';
 
 interface CareerStep {
@@ -22,7 +22,11 @@ const DEFAULT_CHAIN: CareerStep[] = [
   { id: 'cs-7', stage: '7. Wealth', title: 'Convert Income into Productive Assets', detail: 'Save, invest, build compounding equity & skills', done: false },
 ];
 
-export const CareerWealthTab: React.FC = () => {
+interface CareerWealthTabProps {
+  onOpenCashFlow?: () => void;
+}
+
+export const CareerWealthTab: React.FC<CareerWealthTabProps> = ({ onOpenCashFlow }) => {
   const addItem = useStore((s) => s.addItem);
 
   const [chain, setChain] = useState<CareerStep[]>(() => {
@@ -133,6 +137,27 @@ export const CareerWealthTab: React.FC = () => {
 
       {/* Right: Auto-Dated Improvement Prompt & Frameworks */}
       <div className="lg:col-span-5 space-y-4">
+        {onOpenCashFlow && (
+          <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-9 h-9 rounded-xl bg-[var(--accent-bg)] text-[var(--accent-ink)] flex items-center justify-center shrink-0">
+                <Wallet className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-xs font-bold text-[var(--text-primary)] truncate">Personal Cash-Flow Engine</div>
+                <div className="text-[11px] text-[var(--text-tertiary)] truncate">Income, Burn, 50/30/20 &amp; Runway</div>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={onOpenCashFlow}
+              className="px-3 py-1.5 rounded-lg bg-[var(--accent-primary)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] text-xs font-bold shrink-0 cursor-pointer transition-colors"
+            >
+              Open Engine
+            </button>
+          </div>
+        )}
+
         <div className="p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] space-y-4">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
@@ -155,7 +180,7 @@ export const CareerWealthTab: React.FC = () => {
                   onClick={() => setPromptKind(k)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
                     promptKind === k
-                      ? 'bg-[var(--accent-primary)] text-white'
+                      ? 'bg-[var(--accent-primary)] text-[var(--accent-text)]'
                       : 'bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)]'
                   }`}
                 >
@@ -175,7 +200,7 @@ export const CareerWealthTab: React.FC = () => {
             <button
               type="submit"
               disabled={!promptInput.trim()}
-              className="w-full py-2.5 rounded-xl bg-[var(--accent-primary)] hover:bg-[var(--accent-hover)] text-white text-xs font-bold flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-2.5 rounded-xl bg-[var(--accent-primary)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] text-xs font-bold flex items-center justify-center gap-2 cursor-pointer"
             >
               <Clock className="w-3.5 h-3.5" />
               <span>Save with Auto Date & Time</span>

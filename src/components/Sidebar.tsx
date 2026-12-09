@@ -106,7 +106,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
       items: [
         { id: 'tasks', name: 'Dashboard', icon: LayoutDashboard },
         { id: 'matrix', name: 'Tasks & Matrix', icon: Grid3X3 },
-        { id: 'notes', name: 'Notes & Mind Map', icon: BookOpen },
+        { id: 'notes', name: 'Notes', icon: BookOpen },
+        { id: 'mindmap', name: 'Mind Map', icon: GitBranch },
         { id: 'habits', name: 'Skills & Habits', icon: Flame },
         { id: 'focus', name: 'Calendar & Deep Work', icon: Clock }
       ]

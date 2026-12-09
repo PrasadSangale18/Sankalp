@@ -99,17 +99,18 @@ export const TopBar: React.FC<TopBarProps> = ({
   }, [showNotifications]);
 
   return (
-    <header className="relative sticky top-0 z-30 h-16 ui-topbar backdrop-blur-xl border-b px-3 sm:px-4 md:px-6 flex items-center justify-between gap-2 transition-colors shadow-2xs select-none w-full max-w-full">
+    <header className="relative sticky top-0 z-30 h-14 sm:h-16 ui-topbar backdrop-blur-xl border-b px-2 min-[380px]:px-3 sm:px-4 md:px-6 flex items-center justify-between gap-1.5 sm:gap-2 transition-colors shadow-2xs select-none w-full max-w-full">
       {/* Specular top highlight line */}
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[var(--border-strong)]/40 to-transparent pointer-events-none" />
 
       {/* Left: Sidebar Toggle + Desktop Section Title */}
-      <div className="flex items-center gap-2 sm:gap-3 shrink-0 min-w-0">
+      <div className="flex items-center gap-1 min-[380px]:gap-2 sm:gap-3 shrink-0 min-w-0">
         {(onMenuToggle || onToggleSidebar) && (
           <div className="lg:hidden shrink-0">
             <SidebarToggleButton 
               onClick={onMenuToggle || onToggleSidebar}
               variant="menu"
+              className="!p-1.5 min-[380px]:!p-2"
               ariaLabel="Toggle navigation drawer"
             />
           </div>
@@ -132,13 +133,13 @@ export const TopBar: React.FC<TopBarProps> = ({
             <button
               type="button"
               onClick={onLogoClick}
-              className="sm:hidden text-sm font-black tracking-[0.18em] text-[var(--text-primary)] uppercase font-mono select-none hover:text-emerald-500 transition-colors whitespace-nowrap cursor-pointer bg-transparent border-0 p-0"
+              className="sm:hidden text-[13px] min-[380px]:text-sm font-black tracking-[0.14em] min-[380px]:tracking-[0.18em] text-[var(--text-primary)] uppercase font-mono select-none hover:text-emerald-500 transition-colors whitespace-nowrap cursor-pointer bg-transparent border-0 p-0"
               title="Sankalp — Return to Life Dashboard"
             >
               SANKALP
             </button>
           )}
-          <h1 className={`${pageTitle === 'Dashboard' ? 'hidden sm:block' : 'block'} text-sm sm:text-base font-bold text-[var(--text-primary)] tracking-tight truncate max-w-[150px] sm:max-w-none`}>
+          <h1 className={`${pageTitle === 'Dashboard' ? 'hidden sm:block' : 'block'} text-xs min-[380px]:text-sm sm:text-base font-bold text-[var(--text-primary)] tracking-tight truncate max-w-[118px] min-[380px]:max-w-[145px] sm:max-w-none`}>
             {pageTitle}
           </h1>
         </div>
@@ -157,7 +158,7 @@ export const TopBar: React.FC<TopBarProps> = ({
       </div>
 
       {/* Right Controls: Search, Theme Toggle, Notifications */}
-      <div className="flex items-center gap-0.5 sm:gap-2 shrink-0 justify-end z-20 pl-1 sm:pl-2">
+      <div className="flex items-center gap-0.5 sm:gap-1.5 shrink-0 justify-end z-20 pl-0.5 sm:pl-2">
         {onSearchClick && (
           <button
             type="button"
@@ -166,7 +167,7 @@ export const TopBar: React.FC<TopBarProps> = ({
               e.stopPropagation();
               onSearchClick();
             }}
-            className="w-10 h-10 sm:w-9 sm:h-9 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent hover:border-[var(--border-default)] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0"
+            className="w-8 h-8 min-[380px]:w-9 min-[380px]:h-9 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent hover:border-[var(--border-default)] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0"
             title="Search tasks, notes, commands (⌘K)"
             aria-label="Search or jump to (⌘K)"
           >
@@ -196,7 +197,7 @@ export const TopBar: React.FC<TopBarProps> = ({
               ? "Current theme: Full Dark OLED — click to switch to Full Light"
               : "Current theme: Full Light — click to switch to Green Dark"
           }
-          className="w-10 h-10 sm:w-9 sm:h-9 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent hover:border-[var(--border-default)] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0 select-none"
+          className="w-8 h-8 min-[380px]:w-9 min-[380px]:h-9 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent hover:border-[var(--border-default)] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0 select-none"
           title={
             (themeMode || (isDarkMode ? 'green-dark' : 'light')) === 'green-dark'
               ? "Theme: Green Dark (Click for Full Dark OLED)"
@@ -225,12 +226,12 @@ export const TopBar: React.FC<TopBarProps> = ({
           <button
             type="button"
             onClick={() => setShowNotifications(prev => !prev)}
-            className="relative w-10 h-10 sm:w-9 sm:h-9 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent hover:border-[var(--border-default)] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0"
+            className="relative w-8 h-8 min-[380px]:w-9 min-[380px]:h-9 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent hover:border-[var(--border-default)] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0"
             title="Priority Alerts & Focus Queue"
             aria-label="Notifications"
             aria-expanded={showNotifications}
           >
-            <Bell className="w-[18px] h-[18px]" strokeWidth={2.1} />
+            <Bell className="w-[17px] h-[17px]" strokeWidth={2.1} />
             {inboxCount > 0 && (
               <span className="absolute top-0.5 right-0.5 flex h-3.5 min-w-[14px] px-1 items-center justify-center rounded-full bg-red-500 text-[8.5px] font-bold leading-none text-white ring-2 ring-[var(--bg-surface)]">
                 {inboxCount > 9 ? '9+' : inboxCount}
@@ -239,7 +240,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           </button>
 
           {showNotifications && (
-            <div className="absolute right-0 mt-2 w-72 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-xl p-3 z-50 space-y-2.5 animate-in fade-in slide-in-from-top-1 duration-150">
+            <div className="absolute -right-12 sm:right-0 mt-2 w-[min(18rem,calc(100vw-1.5rem))] sm:w-72 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-xl p-3 z-50 space-y-2.5 animate-in fade-in slide-in-from-top-1 duration-150">
               <div className="flex items-center justify-between pb-2 border-b border-[var(--border-subtle)]">
                 <span className="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">
                   Focus &amp; Alerts
@@ -300,7 +301,7 @@ export const TopBar: React.FC<TopBarProps> = ({
               soundEngine.playClick();
               focusTimer.toggleFloater();
             }}
-            className={`relative h-8 sm:h-9 px-2 rounded-xl border transition-all active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer shrink-0 select-none ${
+            className={`relative h-8 min-[380px]:h-9 px-1.5 min-[380px]:px-2 rounded-xl border transition-all active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer shrink-0 select-none ${
               focusTimer.isFloaterOpen || focusTimer.isRunning
                 ? 'bg-[var(--accent-bg)] text-[var(--accent-ink)] border-[var(--accent-border)]'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border-transparent hover:border-[var(--border-default)]'
@@ -332,7 +333,7 @@ export const TopBar: React.FC<TopBarProps> = ({
               soundEngine.playTestSound();
             }
           }}
-          className="flex w-10 h-10 sm:w-9 sm:h-9 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent hover:border-[var(--border-default)] transition-all active:scale-95 items-center justify-center cursor-pointer shrink-0 select-none"
+          className="flex w-8 h-8 min-[380px]:w-9 min-[380px]:h-9 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent hover:border-[var(--border-default)] transition-all active:scale-95 items-center justify-center cursor-pointer shrink-0 select-none"
           title={`Tactile Click Sound Effects: ${soundEnabled ? 'ACTIVE (Click to Mute)' : 'MUTED (Click to Enable)'}`}
           aria-label={`Toggle sound effects, currently ${soundEnabled ? 'enabled' : 'muted'}`}
         >

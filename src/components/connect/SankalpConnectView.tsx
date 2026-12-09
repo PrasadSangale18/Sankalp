@@ -22,6 +22,7 @@ import { useStore } from '../../store';
 import { calculateGamificationProfile } from '../../utils/gamification';
 import { useToast } from '../common/toastContext';
 import { SocialMediaFeedTab } from './SocialMediaFeedTab';
+import { PeerStatesBoard } from './PeerStatesBoard';
 
 export type ConnectMode = 'career' | 'fitness' | 'feed';
 
@@ -589,6 +590,18 @@ export const SankalpConnectView: React.FC<SankalpConnectViewProps> = ({ initialM
               </div>
             </div>
 
+            {/* Network State Directory: Measure & Compare People Output */}
+            <PeerStatesBoard
+              mode="career"
+              isPublicPreview={isPublicPreview}
+              myCareerStats={{
+                doneTasksCount: telemetry.doneTasksCount,
+                focusHours: Number(telemetry.focusHours) || 0,
+                totalXP: telemetry.totalXP,
+              }}
+              myFitnessStats={latestStat}
+            />
+
             {/* Post Composer */}
             {!isPublicPreview && (
               <form
@@ -1001,6 +1014,18 @@ export const SankalpConnectView: React.FC<SankalpConnectViewProps> = ({ initialM
                 </div>
               </div>
             </div>
+
+            {/* FitConnect Roster: Measure & Compare Athletes */}
+            <PeerStatesBoard
+              mode="fitness"
+              isPublicPreview={isPublicPreview}
+              myCareerStats={{
+                doneTasksCount: telemetry.doneTasksCount,
+                focusHours: Number(telemetry.focusHours) || 0,
+                totalXP: telemetry.totalXP,
+              }}
+              myFitnessStats={latestStat}
+            />
 
             {/* Fitness Post Composer */}
             {!isPublicPreview && (
