@@ -1,6 +1,6 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { useStore } from '../store';
-import type { Item, NoteColorId } from '../types';
+import type { Item } from '../types';
 import ReactMarkdown from 'react-markdown';
 import { 
   Edit3, 
@@ -11,7 +11,6 @@ import {
   LayoutGrid, 
   Layers,
   BookOpen,
-  Smartphone,
   ExternalLink,
   Compass,
   GitBranch
@@ -19,8 +18,6 @@ import {
 import { findItemByTitle } from '../utils/wikiLinks';
 import { selectNotes } from '../utils/selectors';
 import { PILLARS, NOTE_COLORS } from '../theme/tokens';
-import { NotesWorkspace } from './notes/NotesWorkspace';
-import { NotesAppView } from './notes/NotesAppView';
 import { WikiLinkPeekPopover } from './notes/WikiLinkPeekPopover';
 
 const MindMap = lazy(() => import('./MindMap').then(m => ({ default: m.MindMap })));
@@ -33,7 +30,7 @@ interface NotesViewProps {
 
 const validTypes = ['note', 'idea', 'knowledge', 'reference', 'principle', 'journal'];
 
-type NoteViewMode = 'board' | 'xiaomi' | 'quick' | 'workspace' | 'mindmap';
+type NoteViewMode = 'board' | 'quick' | 'mindmap';
 
 export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavigateToMindMap }: NotesViewProps) => {
   const items = useStore(state => state.items);
@@ -43,14 +40,13 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
 
   const [viewMode, setViewMode] = useState<NoteViewMode>('board');
   const [searchQuery, setSearchQuery] = useState('');
-  const [activePillar, setActivePillar] = useState<string>('all');
 
   const handleAddNote = async (title?: string, body?: string) => {
     const newId = await addItem({
       type: 'note',
       title: title || 'Untitled Note',
       body: body || '',
-      pillar: activePillar === 'all' ? 'mental' : (activePillar as any),
+      pillar: 'mental',
       color: 'default'
     });
     const created = useStore.getState().items.find(i => i.id === newId);
@@ -68,9 +64,6 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
   // Filtered notes
   const filteredNotes = useMemo(() => {
     let result = notes;
-    if (activePillar !== 'all') {
-      result = result.filter(n => n.pillar === activePillar);
-    }
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
       result = result.filter(n => 
@@ -85,17 +78,13 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
       if (!a.pinned && b.pinned) return 1;
       return b.updatedAt - a.updatedAt;
     });
-  }, [notes, activePillar, searchQuery]);
+  }, [notes, searchQuery]);
 
   const pinnedNotes = useMemo(() => filteredNotes.filter(n => n.pinned), [filteredNotes]);
   const otherNotes = useMemo(() => filteredNotes.filter(n => !n.pinned), [filteredNotes]);
 
   const handleTogglePin = (note: Item) => {
     updateItem(note.id, { pinned: !note.pinned });
-  };
-
-  const handleSetColor = (note: Item, colorId: NoteColorId) => {
-    updateItem(note.id, { color: colorId });
   };
 
   const getColorStyles = (colorId?: string) => {
@@ -242,60 +231,6 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
             })}
           </div>
         )}
-
-        {/* Footer Controls: Colors & Actions */}
-        <div 
-          onClick={(e) => e.stopPropagation()}
-          style={{ marginTop: "auto", paddingTop: 10, display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: "1px solid var(--border-subtle)" }}
-        >
-          {/* Note color picker dots */}
-          <div style={{ display: "flex", gap: 5 }}>
-            {NOTE_COLORS.map(c => (
-              <button
-                key={c.id}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleSetColor(note, c.id as NoteColorId);
-                }}
-                style={{
-                  width: 14,
-                  height: 14,
-                  borderRadius: "50%",
-                  background: c.id === 'default' ? 'rgba(255,255,255,0.2)' : c.bg,
-                  border: `1.5px solid ${note.color === c.id ? 'var(--text-primary)' : c.border}`,
-                  cursor: "pointer",
-                  padding: 0
-                }}
-                title={c.label}
-              />
-            ))}
-          </div>
-
-          <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
-            <button 
-              onClick={(e) => {
-                e.stopPropagation();
-                onEditTask(note);
-              }} 
-              className="btn-ghost" 
-              style={{ padding: 4 }} 
-              title="Edit Note"
-            >
-              <Edit3 size={13} />
-            </button>
-            <button 
-              onClick={(e) => {
-                e.stopPropagation();
-                trashItem(note.id);
-              }} 
-              className="btn-ghost" 
-              style={{ padding: 4 }} 
-              title="Move to Trash"
-            >
-              <Trash2 size={13} />
-            </button>
-          </div>
-        </div>
       </div>
     );
   };
@@ -359,22 +294,6 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
               <span>Keep Board</span>
             </button>
             <button 
-              onClick={() => setViewMode('xiaomi')}
-              className={`segmented-nav-btn ${viewMode === 'xiaomi' ? 'active' : ''}`}
-              title="Xiaomi HyperOS OLED Notes (Image 5)"
-            >
-              <Smartphone size={13} className="shrink-0 stroke-current" />
-              <span>Xiaomi Notes</span>
-            </button>
-            <button 
-              onClick={() => setViewMode('workspace')}
-              className={`segmented-nav-btn ${viewMode === 'workspace' ? 'active' : ''}`}
-              title="Notion 7 Pillars Wiki & Studio (Image 4)"
-            >
-              <BookOpen size={13} className="shrink-0 stroke-current" />
-              <span>Notion Studio</span>
-            </button>
-            <button 
               onClick={() => setViewMode('quick')}
               className={`segmented-nav-btn ${viewMode === 'quick' ? 'active' : ''}`}
               title="Compact List View"
@@ -433,39 +352,7 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
         </div>
       </div>
 
-      {/* Filter Pills Bar: Pillars & Tags */}
-      <div style={{ display: "flex", alignItems: "center", gap: 8, overflowX: "auto", paddingBottom: 2 }}>
-            {/* Pillar selector chips */}
-            <button 
-              onClick={() => setActivePillar('all')}
-              className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors border ${
-                activePillar === 'all'
-                  ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] border-transparent shadow-xs'
-                  : 'bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] border-[var(--border-default)] hover:text-[var(--text-primary)]'
-              }`}
-            >
-              All Pillars
-            </button>
-            {PILLARS.map(p => {
-              const isSel = activePillar === p.id;
-              return (
-                <button
-                  key={p.id}
-                  onClick={() => setActivePillar(isSel ? 'all' : p.id)}
-                  className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors border inline-flex items-center gap-1.5 ${
-                    isSel
-                      ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 border-slate-900 dark:border-white shadow-2xs font-bold'
-                      : 'bg-slate-100 dark:bg-white/[0.04] text-slate-600 dark:text-slate-400 border-slate-200 dark:border-white/[0.08] hover:text-slate-900 dark:hover:text-white'
-                  }`}
-                >
-                  <span style={{ width: 6, height: 6, borderRadius: "50%", background: p.color }} />
-                  <span>{p.name}</span>
-                </button>
-              );
-            })}
-      </div>
-
-      {/* MODE 1: Quick Notes (Xiaomi style clean readable mobile-first list) */}
+      {/* MODE 1: Quick Notes (Clean readable mobile-first list) */}
       {viewMode === 'quick' && (
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           {filteredNotes.map(note => {
@@ -583,10 +470,10 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
                 </button>
                 <button
                   type="button"
-                  onClick={() => setViewMode('workspace')}
+                  onClick={() => setViewMode('mindmap')}
                   className="px-3 py-1.5 rounded-xl border border-purple-500/30 bg-purple-500/10 hover:bg-purple-500/20 text-purple-400 text-xs font-semibold transition-all cursor-pointer"
                 >
-                  📖 Open Notion Studio (Wiki)
+                  Open Mind Map
                 </button>
               </div>
             </div>
@@ -653,16 +540,6 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
             </div>
           )}
         </div>
-      )}
-
-      {/* MODE 2: Xiaomi HyperOS Notes App (Image 5 OLED Pure Black Cards & Categories) */}
-      {viewMode === 'xiaomi' && (
-        <NotesAppView searchQuery={searchQuery} onNewNote={onNewNote} />
-      )}
-
-      {/* MODE 4: Notion-Grade Wiki Workspace (Folder Hierarchy, Slash Commands & Backlinks) */}
-      {viewMode === 'workspace' && (
-        <NotesWorkspace onOpenMindMap={() => setViewMode('mindmap')} />
       )}
 
       {/* MODE 5: Integrated Visual Mind Map */}
