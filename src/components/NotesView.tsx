@@ -13,14 +13,17 @@ import {
   BookOpen,
   ExternalLink,
   Compass,
-  GitBranch
+  GitBranch,
+  Wrench
 } from 'lucide-react';
 import { findItemByTitle } from '../utils/wikiLinks';
 import { selectNotes } from '../utils/selectors';
 import { PILLARS, NOTE_COLORS } from '../theme/tokens';
 import { WikiLinkPeekPopover } from './notes/WikiLinkPeekPopover';
+import type { UtilityId } from './productivity/ProductivityUtilsView';
 
 const MindMap = lazy(() => import('./MindMap').then(m => ({ default: m.MindMap })));
+const ProductivityUtilsView = lazy(() => import('./productivity/ProductivityUtilsView').then(m => ({ default: m.ProductivityUtilsView })));
 
 interface NotesViewProps {
   onEditTask: (item: Item) => void;
@@ -30,7 +33,7 @@ interface NotesViewProps {
 
 const validTypes = ['note', 'idea', 'knowledge', 'reference', 'principle', 'journal'];
 
-type NoteViewMode = 'board' | 'quick' | 'mindmap';
+type NoteViewMode = 'board' | 'quick' | 'mindmap' | 'tools';
 
 export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavigateToMindMap }: NotesViewProps) => {
   const items = useStore(state => state.items);
@@ -39,7 +42,34 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
   const addItem = useStore(state => state.addItem);
 
   const [viewMode, setViewMode] = useState<NoteViewMode>('board');
+  const [activeToolId, setActiveToolId] = useState<UtilityId | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
+
+  const handleAddToolToNotes = async (tool: {
+    id: UtilityId;
+    name: string;
+    category: string;
+    description: string;
+    useCase?: string;
+  }) => {
+    const bodyLines = [
+      `**Category:** ${tool.category}`,
+      '',
+      tool.description,
+      tool.useCase ? `\n**When to use:** ${tool.useCase}` : '',
+    ].filter(Boolean);
+
+    await addItem({
+      type: 'note',
+      title: tool.name,
+      body: bodyLines.join('\n'),
+      pillar: 'mental',
+      color: 'default',
+      tags: ['tool', `tool:${tool.id}`],
+    });
+    setActiveToolId(null);
+    setViewMode('board');
+  };
 
   const handleAddNote = async (title?: string, body?: string) => {
     const newId = await addItem({
@@ -139,6 +169,26 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
         {note.body && (
           <div style={{ fontSize: 12.5, lineHeight: 1.55, color: "var(--text-secondary)", maxHeight: 130, overflowY: "auto" }}>
             {renderWikiLinksMarkdown(note.body)}
+          </div>
+        )}
+
+        {/* Linked Productivity Tool Launcher if added from Tools Catalog */}
+        {note.tags?.find((t) => t.startsWith('tool:')) && (
+          <div style={{ paddingTop: 4 }}>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                const tag = note.tags?.find((t) => t.startsWith('tool:'));
+                const id = tag ? (tag.slice(5) as UtilityId) : null;
+                setActiveToolId(id);
+                setViewMode('tools');
+              }}
+              className="px-2.5 py-1 rounded-lg bg-[var(--accent-bg)] hover:bg-[var(--accent-bg-strong)] text-[var(--accent-ink)] border border-[var(--accent-border)] text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+            >
+              <Wrench size={12} />
+              <span>Open Tool</span>
+            </button>
           </div>
         )}
 
@@ -308,6 +358,17 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
             >
               <GitBranch size={13} className="shrink-0 stroke-current" />
               <span>Mind Map</span>
+            </button>
+            <button 
+              onClick={() => {
+                setActiveToolId(null);
+                setViewMode('tools');
+              }}
+              className={`segmented-nav-btn ${viewMode === 'tools' ? 'active' : ''}`}
+              title="Browse & Add from Productivity Tools Catalog (19)"
+            >
+              <Wrench size={13} className="shrink-0 stroke-current" />
+              <span>Tools (19)</span>
             </button>
           </div>
 
@@ -556,6 +617,17 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
             />
           </Suspense>
         </div>
+      )}
+
+      {/* MODE 6: Embedded Productivity Tools Catalog (19) with Add-to-Notes */}
+      {viewMode === 'tools' && (
+        <Suspense fallback={<div className="p-8 text-center text-xs text-[var(--text-secondary)]">Loading Tools Catalog...</div>}>
+          <ProductivityUtilsView
+            embeddedInNotes
+            initialActiveUtil={activeToolId}
+            onAddToolToNotes={handleAddToolToNotes}
+          />
+        </Suspense>
       )}
     </div>
   );

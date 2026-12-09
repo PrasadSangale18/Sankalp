@@ -316,7 +316,15 @@ const RECENT_TOOLS_STORAGE_KEY = 'sankalp_productivity_recent_tools';
 export const ProductivityUtilsView: React.FC<{
   initialActiveUtil?: UtilityId | null;
   onNavigateBack?: () => void;
-}> = ({ initialActiveUtil = null, onNavigateBack }) => {
+  embeddedInNotes?: boolean;
+  onAddToolToNotes?: (tool: {
+    id: UtilityId;
+    name: string;
+    category: string;
+    description: string;
+    useCase?: string;
+  }) => void;
+}> = ({ initialActiveUtil = null, onNavigateBack, embeddedInNotes = false, onAddToolToNotes }) => {
   // Store integration for live productivity metrics and quick-create
   const items = useStore(state => state.items);
   const addItem = useStore(state => state.addItem);
@@ -624,8 +632,19 @@ export const ProductivityUtilsView: React.FC<{
                 className="px-3 py-1.5 rounded-xl bg-[var(--bg-surface-elevated)] hover:border-[var(--border-strong)] border border-[var(--border-default)] text-[var(--text-primary)] text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors shadow-xs"
               >
                 <ArrowLeft size={14} />
-                <span>Productivity Hub</span>
+                <span>{embeddedInNotes ? `Tools Catalog (${UTILITIES_REGISTRY.length})` : 'Tools Catalog'}</span>
               </button>
+
+              {onAddToolToNotes && (
+                <button
+                  type="button"
+                  onClick={() => onAddToolToNotes(activeUtil)}
+                  className="px-3 py-1.5 rounded-xl bg-[var(--accent-primary)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)] text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
+                >
+                  <Plus size={13} />
+                  <span>Add to Notes</span>
+                </button>
+              )}
 
               <div className="h-4 w-px bg-[var(--border-default)] hidden sm:block" />
 
@@ -692,15 +711,14 @@ export const ProductivityUtilsView: React.FC<{
             className="px-4 py-2 rounded-xl sankalp-btn-primary font-bold text-xs cursor-pointer inline-flex items-center gap-1.5"
           >
             <ArrowLeft size={14} />
-            <span>Return to Productivity Hub</span>
+            <span>Return to Tools Catalog</span>
           </button>
         </div>
       ) : (
-        /* =========================================================================
-            PRODUCTIVITY HUB (CATALOG & DISCOVERY VIEW)
-           ========================================================================= */
         <div className="space-y-6">
-          {/* Sankalp Productivity Hub HERO BANNER */}
+          {!embeddedInNotes && (
+          <>
+          {/* Catalog Hero Banner */}
           <div className="p-6 sm:p-8 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
             {/* Subtle Ambient Recessed Light Aura */}
             <div className="absolute top-0 right-0 w-80 h-80 bg-[var(--accent-primary)]/10 rounded-full blur-3xl pointer-events-none -mr-16 -mt-16" />
@@ -899,8 +917,8 @@ export const ProductivityUtilsView: React.FC<{
               </div>
             </div>
           </div>
-
-          
+          </>
+          )}
 
           {/* =========================================================================
               2. SEARCH, CATEGORIES, FAVORITES & SORT CONTROLS
@@ -1126,14 +1144,30 @@ export const ProductivityUtilsView: React.FC<{
                         )}
                       </div>
 
-                      {/* Card Bottom: Status & Launch Action */}
-                      <div className="pt-4 mt-4 border-t border-[var(--border-default)] flex items-center justify-between text-xs font-semibold text-[var(--accent-ink)]">
+                      {/* Card Bottom: Status, Add to Notes & Launch Action */}
+                      <div className="pt-4 mt-4 border-t border-[var(--border-default)] flex items-center justify-between gap-2 text-xs font-semibold text-[var(--accent-ink)]">
                         <span className="flex items-center gap-1.5 text-[var(--status-success)] text-[11px] font-mono font-bold">
                           <CheckCircle2 size={12} /> Functional
                         </span>
-                        <div className="flex items-center gap-1 font-bold">
-                          <span>Open Tool</span>
-                          <ChevronRight size={15} className="group-hover:translate-x-1 transition-transform" />
+                        <div className="flex items-center gap-2">
+                          {onAddToolToNotes && (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onAddToolToNotes(util);
+                              }}
+                              className="px-2.5 py-1 rounded-lg bg-[var(--accent-bg)] hover:bg-[var(--accent-bg-strong)] text-[var(--accent-ink)] border border-[var(--accent-border)] text-[11px] font-bold flex items-center gap-1 cursor-pointer transition-colors"
+                              title={`Add ${util.name} to Notes`}
+                            >
+                              <Plus size={12} />
+                              <span>Add to Notes</span>
+                            </button>
+                          )}
+                          <div className="flex items-center gap-1 font-bold">
+                            <span>Open Tool</span>
+                            <ChevronRight size={15} className="group-hover:translate-x-1 transition-transform" />
+                          </div>
                         </div>
                       </div>
                     </div>

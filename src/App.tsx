@@ -50,7 +50,6 @@ const SmartOrganizer = safeLazy(() => import('./components/SmartOrganizer').then
 const WeeklyReview = safeLazy(() => import('./components/WeeklyReview').then(m => ({ default: m.WeeklyReview })));
 const LoginScreen = safeLazy(() => import('./components/LoginScreen').then(m => ({ default: m.LoginScreen })));
 const DayTimeline = safeLazy(() => import('./components/productivity/DayTimeline').then(m => ({ default: m.DayTimeline })));
-const ProductivityUtilsView = safeLazy(() => import('./components/productivity/ProductivityUtilsView').then(m => ({ default: m.ProductivityUtilsView })));
 const SystemArchitectureView = safeLazy(() => import('./components/SystemArchitectureView').then(m => ({ default: m.SystemArchitectureView })));
 const AffordanceButtonShowcase = safeLazy(() => import('./components/ui/AffordanceButtonShowcase').then(m => ({ default: m.AffordanceButtonShowcase })));
 const GrowthHubView = safeLazy(() => import('./components/growth/GrowthHubView').then(m => ({ default: m.GrowthHubView })));
@@ -121,7 +120,6 @@ const SECTION_TITLES: Record<string, string> = {
   review: 'Weekly Operating Review',
   settings: 'Settings',
   trash: 'Trash & Archive',
-  utils: 'Productivity Hub',
   architecture: 'System Architecture',
   analytics: 'Productivity Analytics',
   'design-system': 'Design System',
@@ -598,7 +596,6 @@ export default function App() {
               activeSection === "review" ? "Weekly Review" :
               activeSection === "settings" ? "Settings" :
               activeSection === "trash" ? "Trash & Archive" :
-              activeSection === "utils" ? "Productivity Hub" :
               activeSection === "architecture" ? "System Architecture" :
               activeSection === "analytics" ? "Life Scoreboard" :
               activeSection === "connect" ? "Sankalp Connect" :
@@ -738,7 +735,7 @@ export default function App() {
                         url.searchParams.set('util', utilId);
                         window.history.pushState({}, '', url.toString());
                       }
-                      setActiveSection('utils');
+                      setActiveSection('notes');
                     }}
                   />
                 </motion.div>
@@ -1037,11 +1034,6 @@ export default function App() {
             </Suspense>
           )}
           {activeSection === "trash" && <TrashView />}
-          {activeSection === "utils" && (
-            <Suspense fallback={<SankalpLoadingFallback message="Loading Productivity Suite..." />}>
-              <ProductivityUtilsView onNavigateBack={() => setActiveSection('tasks')} />
-            </Suspense>
-          )}
           {activeSection === "architecture" && (
             <Suspense fallback={<SankalpLoadingFallback message="Loading System Architecture & Literature Archive..." />}>
               <SystemArchitectureView 
@@ -1476,7 +1468,7 @@ export default function App() {
               </button>
 
               <button
-                onClick={() => { setActiveSection('utils'); setShowUtilitiesModal(false); }}
+                onClick={() => { setActiveSection('notes'); setShowUtilitiesModal(false); }}
                 className="btn-ghost"
                 style={{
                   display: "flex",

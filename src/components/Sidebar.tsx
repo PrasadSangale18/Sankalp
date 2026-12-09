@@ -10,7 +10,6 @@ import {
   LogOut,
   Download,
   Sliders,
-  Wrench,
   Layers,
   Target,
   LayoutDashboard,
@@ -125,7 +124,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
       category: 'SYSTEM',
       items: [
         { id: 'analytics', name: 'Scoreboard', icon: Trophy },
-        { id: 'utils', name: 'Tools', icon: Wrench },
         { id: 'architecture', name: 'Architecture', icon: Layers }
       ]
     }

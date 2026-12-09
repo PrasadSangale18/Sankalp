@@ -244,10 +244,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
           {onNavigate && (
             <button
               type="button"
-              onClick={() => onNavigate('utils')}
+              onClick={() => onNavigate('notes')}
               className="text-xs font-semibold text-[var(--accent-ink)] hover:underline cursor-pointer"
             >
-              Open Planner →
+              Open Notes &amp; Tools →
             </button>
           )}
         </div>

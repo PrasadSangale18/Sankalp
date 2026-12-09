@@ -33,7 +33,7 @@ describe('PrimaryNav Component (Hick\'s Law Responsive Navigation)', () => {
 
     // All additional items are progressively disclosed under More
     expect(MORE_ITEMS.length).toBeGreaterThan(0);
-    expect(MORE_ITEMS.map(i => i.id)).toEqual(['journal', 'organizer', 'utils', 'analytics', 'architecture']);
+    expect(MORE_ITEMS.map(i => i.id)).toEqual(['journal', 'organizer', 'analytics', 'architecture']);
   });
 
   it('groups related items visually into Execution and Knowledge categories', () => {

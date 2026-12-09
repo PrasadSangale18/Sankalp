@@ -5,7 +5,6 @@ import {
   CheckSquare, 
   Cpu, 
   Compass, 
-  Wrench, 
   BookOpen, 
   Clock, 
   Trophy, 
@@ -107,25 +106,6 @@ export const SectionDirectoryModal: React.FC<SectionDirectoryModalProps> = ({
         'Synchronized linking to tasks and markdown knowledge wiki'
       ],
       bestUsedFor: 'Deconstructing complex problems, architecting products, and studying large academic modules.'
-    },
-    {
-      id: 'utils',
-      name: 'Productivity Hub',
-      category: 'Decision Engines',
-      tagline: 'Quantitative decision tools, anti-procrastination breakers, and behavioral models.',
-      icon: Wrench,
-      accentColor: 'text-amber-500',
-      accentBg: 'bg-amber-500/10',
-      accentBorder: 'border-amber-500/30',
-      description: 'Comprehensive laboratory containing 18 standalone micro-tools and 25 scientific productivity methods (Feynman, Elastic Habits, 5x5 Rule, 12 Time Wasters, RICE Scorer).',
-      keyFeatures: [
-        'Procrastination Lab: To-Start List, Temptation Bundling, 5-Min Rule, Chandler "Do Nothing"',
-        'Véronique Barrot 12 Time Wasters Clock with interactive leakage diagnostic',
-        'Quantitative RICE & Action Priority ($10K Leverage) scoring engines',
-        'Dr. Huberman Brain Energy & Guise Elastic Habit Tier (Mini/Plus/Elite) systems'
-      ],
-      bestUsedFor: 'Breaking severe procrastination, evaluating high-stakes decisions, and diagnosing time wasters.',
-      statusBadge: '19 Interactive Tools · 17 Frameworks'
     },
     {
       id: 'notes',

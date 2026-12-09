@@ -8,7 +8,6 @@ import {
   Calendar, 
   Brain, 
   RefreshCw, 
-  Grid3X3, 
   Sparkles, 
   Cpu, 
   Settings, 
@@ -154,16 +153,6 @@ export const MobileMoreSheet: React.FC<MobileMoreSheetProps> = ({
       bg: 'bg-teal-500/10',
       border: 'border-teal-500/25',
       badge: 'Sunday'
-    },
-    {
-      id: 'utils',
-      title: 'Productivity Hub',
-      subtitle: '10+ mental models & tools',
-      icon: Grid3X3,
-      color: 'text-orange-500',
-      bg: 'bg-orange-500/10',
-      border: 'border-orange-500/25',
-      badge: '10 Tools'
     },
     {
       id: 'architecture',
