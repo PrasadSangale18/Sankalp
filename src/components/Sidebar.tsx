@@ -241,14 +241,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="text-xs font-bold text-[var(--text-primary)] truncate">
-                    {user?.name || 'Prasad Sangale'}
+                    {user?.name || 'Local Workspace'}
                   </div>
                   <div className="text-[10px] text-[var(--text-secondary)] truncate">
-                    {user?.email || 'prasad@sankalp.internal'}
+                    {user?.email || 'local@sankalp.internal'}
                   </div>
                   <span className="inline-flex items-center gap-1 px-1.5 py-0.2 mt-0.5 rounded text-[8.5px] font-mono font-bold uppercase ui-badge-accent">
                     <span className="w-1 h-1 rounded-full bg-current" />
-                    Life OS Founder
+                    Local Workspace
                   </span>
                 </div>
               </div>
@@ -346,7 +346,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
             <div className="flex-1 min-w-0">
               <span className="text-[12px] font-bold text-[var(--text-primary)] block leading-tight truncate">
-                {user?.name || 'Prasad Sangale'}
+                {user?.name || 'Local Workspace'}
               </span>
               {user?.email && (
                 <span className="text-[10px] text-[var(--text-secondary)] block leading-none truncate mt-1 font-medium">

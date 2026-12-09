@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseImport, splitDashChain } from './importLogic';
+import { parseImport, splitDashChain, screenSensitiveLines } from './importLogic';
 import type { Item } from '../types';
 
 describe('Import Logic Phase 4', () => {
@@ -134,5 +134,13 @@ describe('Import Logic Phase 4', () => {
     const text = `Random vague string`;
     const res = parseImport(text, []);
     expect(res.items[0].confidence).toBe(0.5); // <= 0.5 is needs review
+  });
+
+  it('screens sensitive lines before external AI transmission', () => {
+    const raw = 'Buy groceries\npassword: superSecret123\nYour OTP is 492011\nWrite report';
+    const screened = screenSensitiveLines(raw);
+    expect(screened.blockedCount).toBe(2);
+    expect(screened.safeText).toBe('Buy groceries\nWrite report');
+    expect(screened.blockedItems.map((b) => b.line)).toEqual([2, 3]);
   });
 });

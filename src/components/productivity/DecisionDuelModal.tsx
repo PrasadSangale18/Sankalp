@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { 
   Swords, 
   X, 
@@ -68,7 +68,7 @@ export const DecisionDuelModal: React.FC<DecisionDuelModalProps> = ({
     setPrevIsOpen(false);
   }
 
-  const advanceToNextRound = (pool: Item[]) => {
+  const advanceToNextRound = useCallback((pool: Item[]) => {
     if (pool.length === 1) {
       // Tournament Winner Found!
       setChampion(pool[0]);
@@ -80,9 +80,9 @@ export const DecisionDuelModal: React.FC<DecisionDuelModalProps> = ({
       setRemainingInRound(pool.slice(2));
       setNextPool([]);
     }
-  };
+  }, [updateItem]);
 
-  const handleChoose = (winner: Item) => {
+  const handleChoose = useCallback((winner: Item) => {
     const updatedNextPool = [...nextPool, winner];
     setDecisionsMade(prev => prev + 1);
 
@@ -100,7 +100,7 @@ export const DecisionDuelModal: React.FC<DecisionDuelModalProps> = ({
       // Round completed
       advanceToNextRound(updatedNextPool);
     }
-  };
+  }, [nextPool, remainingInRound, advanceToNextRound]);
 
   // Keyboard navigation for lightning-fast keyboard warriors
   useEffect(() => {
@@ -120,7 +120,7 @@ export const DecisionDuelModal: React.FC<DecisionDuelModalProps> = ({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, champion, currentLeft, currentRight, onClose]);
+  }, [isOpen, champion, currentLeft, currentRight, onClose, handleChoose]);
 
   const handleRestart = () => {
     if (candidates.length > 1) {

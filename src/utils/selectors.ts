@@ -1,11 +1,12 @@
 import type { Item, PillarId } from '../types';
+import { normalizePillarId } from './domainHelpers';
 
 export const selectDashboardTasks = (items: Item[], activePillar: PillarId | 'all', showPrivate: boolean): Item[] => {
   return items.filter(t => 
     t.type === 'task' && 
     !t.deletedAt && 
     !t.isArchived &&
-    (activePillar === 'all' || t.pillar === activePillar) && 
+    (activePillar === 'all' || (t.pillar && normalizePillarId(t.pillar) === normalizePillarId(activePillar))) && 
     (showPrivate || !t.isPrivate)
   );
 };

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Item, QuadrantId, PriorityLevel } from '../types';
 import { generateLocalTaskBreakdown, requestAIBreakdown } from '../utils/aiIntake';
 import type { TaskBreakdownResult, BreakdownSubtask } from '../utils/aiIntake';
+import { getSessionAiKey, setSessionAiKey } from '../utils/aiKeyStorage';
 import { v4 as uuidv4 } from 'uuid';
 import { 
   Sparkles, 
@@ -37,9 +38,7 @@ export const TaskBreakdownModal = ({
   const [subtasks, setSubtasks] = useState<BreakdownSubtask[]>(() => generateLocalTaskBreakdown(task).subtasks);
   const [lastBatchId, setLastBatchId] = useState<string | null>(task.breakdownBatchId || null);
   const [showKeyInput, setShowKeyInput] = useState(false);
-  const [apiKey, setApiKey] = useState(() => {
-    return (typeof window !== 'undefined' ? localStorage.getItem('lifeos_user_ai_key') : null) || '';
-  });
+  const [apiKey, setApiKey] = useState(() => getSessionAiKey());
 
   if (!isOpen) return null;
 
@@ -60,13 +59,7 @@ export const TaskBreakdownModal = ({
 
   const handleSaveApiKey = (key: string) => {
     setApiKey(key);
-    if (typeof window !== 'undefined') {
-      if (key.trim()) {
-        localStorage.setItem('lifeos_user_ai_key', key.trim());
-      } else {
-        localStorage.removeItem('lifeos_user_ai_key');
-      }
-    }
+    setSessionAiKey(key);
     setShowKeyInput(false);
   };
 

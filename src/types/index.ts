@@ -133,49 +133,6 @@ export interface User {
   role?: string;
 }
 
-export type ThemeMode = 'green-dark' | 'full-dark' | 'light';
-
-export interface ThemeConfig {
-  id: ThemeMode;
-  name: string;
-  shortName: string;
-  icon: string;
-  description: string;
-  accentColor: string;
-  canvasBg: string;
-  cardBg: string;
-}
-
-export const THEME_MODES: ThemeConfig[] = [
-  {
-    id: 'green-dark',
-    name: 'Green Dark (Forest)',
-    shortName: 'Green Dark',
-    icon: '🌲',
-    description: 'Sankalp signature executive nature forest slate with calming emerald radiance',
-    accentColor: '#2E7D5B',
-    canvasBg: '#101510',
-    cardBg: '#181F19',
-  },
-  {
-    id: 'full-dark',
-    name: 'Full Dark (Charcoal)',
-    shortName: 'Full Dark',
-    icon: '🌑',
-    description: 'Notion & Google Keep inspired neutral charcoal and graphite surfaces for comfortable focus',
-    accentColor: '#337A5B',
-    canvasBg: '#202124',
-    cardBg: '#292A2D',
-  },
-  {
-    id: 'light',
-    name: 'Full Light (Daylight)',
-    shortName: 'Full Light',
-    icon: '☀️',
-    description: 'Crisp porcelain daylight canvas with high-contrast executive typography',
-    accentColor: '#0F172A',
-    canvasBg: '#F8FAFC',
-    cardBg: '#FFFFFF',
-  },
-];
+export type { ThemeMode, ThemeConfig } from './theme';
+export { THEME_MODES } from './theme';
 

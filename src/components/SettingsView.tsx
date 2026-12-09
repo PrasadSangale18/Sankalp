@@ -16,6 +16,7 @@ import {
   restoreSankalpBackup,
   type SankalpLocalBackup,
 } from '../utils/backup';
+import { clearSessionAiKey } from '../utils/aiKeyStorage';
 
 interface SettingsViewProps {
   themeMode?: ThemeMode;
@@ -181,13 +182,23 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
       if (ev.target?.result) {
         try {
           const data = JSON.parse(ev.target.result as string);
-          if (!data.items) throw new Error();
+          const rawItems = Array.isArray(data?.items)
+            ? data.items
+            : Array.isArray(data?.data?.items)
+            ? data.data.items
+            : null;
+          if (!rawItems) throw new Error();
+          const rawSnaps = Array.isArray(data?.snapshots)
+            ? data.snapshots
+            : Array.isArray(data?.data?.snapshots)
+            ? data.data.snapshots
+            : [];
           setPendingRestore({
             jsonData: ev.target.result as string,
-            fileItems: data.items.length,
-            fileTasks: data.items.filter((i: any) => i.type === 'task').length,
-            fileNotes: data.items.filter((i: any) => i.type === 'note').length,
-            fileBatches: data.snapshots?.length || 0
+            fileItems: rawItems.length,
+            fileTasks: rawItems.filter((i: any) => i?.type === 'task').length,
+            fileNotes: rawItems.filter((i: any) => i?.type === 'note').length,
+            fileBatches: rawSnaps.length
           });
         } catch {
           addToast('Invalid Format', 'Failed to read backup: Invalid file format.', 'error');
@@ -198,15 +209,33 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
     e.target.value = '';
   };
 
-  const confirmRestore = async () => {
+  const confirmRestore = async (mode: 'replace' | 'merge' = 'replace') => {
     if (!pendingRestore) return;
     try {
-      await importData(pendingRestore.jsonData);
-      addToast('Backup Restored', 'Backup restored successfully!', 'success');
+      if (mode === 'replace') {
+        try {
+          const currentBackup = await exportData();
+          const blob = new Blob([currentBackup], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `sankalp-pre-restore-${Date.now()}.json`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        } catch {
+          // Local IndexedDB snapshot still protects restore atomically
+        }
+      }
+      await importData(pendingRestore.jsonData, mode);
+      addToast(
+        'Backup Restored',
+        mode === 'merge' ? 'Backup merged cleanly into your workspace!' : 'Workspace replaced after saving safety snapshot.',
+        'success'
+      );
       setPendingRestore(null);
       db.snapshots.toArray().then(setSnapshots);
     } catch {
-      addToast('Restore Failed', 'Failed to restore backup: Invalid data.', 'error');
+      addToast('Restore Failed', 'Failed to restore backup: Invalid data. Existing items preserved.', 'error');
     }
   };
 
@@ -244,6 +273,7 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
       await db.snapshots.clear();
       await db.syncMeta.clear();
       await db.store.clear();
+      clearSessionAiKey();
       try {
         await signOutSession('local');
       } catch {
@@ -284,9 +314,9 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
         }}
         onSaveSection={async (_section, updates) => {
           await setUser({
-            name: updates.name ?? user?.name ?? 'Prasad Sangale',
-            email: updates.email ?? user?.email ?? 'prasad@sankalp.internal',
-            role: updates.role ?? user?.role ?? 'Engineering Founder • Sovereign Life OS'
+            name: updates.name ?? user?.name ?? 'Workspace Owner',
+            email: updates.email ?? user?.email ?? 'local@sankalp.internal',
+            role: updates.role ?? user?.role ?? 'Sovereign Life OS'
           });
         }}
       />
@@ -313,12 +343,12 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
               letterSpacing: '0.04em'
             }}
           >
-            {activeTheme === 'green-dark' ? '🌲 Green Dark Active' : activeTheme === 'full-dark' ? '🖤 Full Dark OLED Active' : '☀️ Full Light Active'}
+            {activeTheme === 'green-dark' ? '🌲 Green Dark Active' : activeTheme === 'full-dark' ? '🖤 Full Dark (Charcoal) Active' : '☀️ Full Light Active'}
           </span>
         </div>
 
         <p style={{ fontSize: 12.5, color: "var(--text-secondary)", margin: 0, lineHeight: 1.45 }}>
-          Personalize your Life OS command center. Choose between authentic Sankalp Zen forest slate, pitch-black 0-IRE OLED dark mode, or crisp porcelain daylight.
+          Personalize your Life OS command center. Choose between authentic Sankalp Zen forest slate, calm Notion/Keep-inspired charcoal dark mode, or crisp porcelain daylight.
         </p>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 12 }}>
@@ -358,7 +388,7 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
                         height: 18, 
                         borderRadius: "50%", 
                         background: t.accentColor, 
-                        color: t.id === 'full-dark' ? '#09090B' : '#FFFFFF', 
+                        color: '#FFFFFF', 
                         display: "flex", 
                         alignItems: "center", 
                         justifyContent: "center" 
@@ -477,13 +507,25 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
                     <RotateCw size={13} />
                     <span>Sync Now</span>
                   </button>
-                  <button onClick={() => supabase.auth.signOut()} className="btn-ghost" style={{ fontSize: 12 }}>
+                  <button onClick={() => { clearSessionAiKey(); supabase.auth.signOut(); }} className="btn-ghost" style={{ fontSize: 12 }}>
                     Sign Out
                   </button>
                   <button onClick={handleSignOutAndClear} className="btn-danger" style={{ fontSize: 12 }}>
                     Sign Out & Clear Device
                   </button>
                 </div>
+
+                {syncState.schemaMismatch && (
+                  <div style={{ marginTop: 8, padding: 14, background: "rgba(245,158,11,0.1)", border: "1px solid rgba(245,158,11,0.35)", borderRadius: 8 }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8, color: "#f59e0b", fontWeight: 600, fontSize: 13.5 }}>
+                      <AlertTriangle size={15} />
+                      <span>Cloud Schema Parity Migration Required</span>
+                    </div>
+                    <p style={{ color: "var(--text-secondary)", fontSize: 12.5, margin: "6px 0 0 0", lineHeight: 1.5 }}>
+                      Your Supabase <code>items</code> table is missing extended columns (<code>priority</code>, <code>completed_at</code>, habit &amp; focus telemetry). Run <code>supabase/migrations/002_item_parity.sql</code> in Supabase SQL Editor. Your items remain safely queued locally in the Outbox.
+                    </p>
+                  </div>
+                )}
 
                 {syncState.pendingConflictResolution && (
                   <div style={{ marginTop: 12, padding: 16, background: "rgba(139,92,246,0.08)", border: "1px solid rgba(139,92,246,0.3)", borderRadius: 8 }}>
@@ -544,16 +586,15 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
 
           <button 
             onClick={async () => {
-              if (window.confirm("Seed default Sankalp dataset (Prasad's authentic tasks & notes)? This will merge with your current items.")) {
+              if (window.confirm("Seed starter Sankalp dataset (sample tasks & notes)? This will merge with your current items.")) {
                 await seedDefaultData();
-                addToast('Data Seeded', "Seeded default Sankalp dataset successfully!", 'success');
               }
             }} 
             className="btn-secondary sankalp-btn-soft" 
             style={{ gap: 6 }}
           >
             <Sparkles size={14} color="var(--accent-ink)" />
-            <span>Load Prasad's Sankalp Data</span>
+            <span>Load Starter Dataset</span>
           </button>
         </div>
 
@@ -561,12 +602,12 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
           <div style={{ marginTop: 12, padding: 16, background: "rgba(244,63,94,0.08)", border: "1px solid rgba(244,63,94,0.3)", borderRadius: 8 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, color: "#f43f5e", fontWeight: 600, fontSize: 14 }}>
               <AlertTriangle size={16} />
-              <span>Confirm Database Overwrite</span>
+              <span>Restore Workspace Preview</span>
             </div>
             <p style={{ color: "var(--text-secondary)", fontSize: 13, margin: "8px 0 12px 0" }}>
-              Restoring will replace current items. A safety snapshot will be created automatically prior to wiping.
+              Choose whether to merge this backup into your workspace or replace existing data (replacing automatically downloads a current safety backup first).
             </p>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8, marginBottom: 14 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(110px, 1fr))", gap: 8, marginBottom: 14 }}>
               <div style={{ background: "var(--bg-surface-elevated)", border: "1px solid var(--border-subtle)", padding: "6px 10px", borderRadius: 6, fontSize: 12 }}>
                 <span className="text-tertiary">Total Items:</span> <strong style={{ color: "var(--text-primary)" }}>{pendingRestore.fileItems}</strong>
               </div>
@@ -580,9 +621,12 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
                 <span className="text-tertiary">Batches:</span> <strong style={{ color: "var(--text-primary)" }}>{pendingRestore.fileBatches}</strong>
               </div>
             </div>
-            <div style={{ display: "flex", gap: 8 }}>
-              <button onClick={confirmRestore} className="btn-danger" style={{ padding: "8px 16px", fontWeight: 600 }}>
-                Wipe and Restore
+            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+              <button onClick={() => confirmRestore('merge')} className="btn-primary" style={{ padding: "8px 16px", fontWeight: 600 }}>
+                Merge with Existing
+              </button>
+              <button onClick={() => confirmRestore('replace')} className="btn-danger" style={{ padding: "8px 16px", fontWeight: 600 }}>
+                Replace All (Auto-Backup Current)
               </button>
               <button onClick={() => setPendingRestore(null)} className="btn-ghost">
                 Cancel
@@ -783,13 +827,10 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
             </div>
             <div>
               <div className="card-title" style={{ fontSize: 16, display: "flex", alignItems: "center", gap: 8 }}>
-                <span>Creator & Community Ecosystem</span>
-                <span className="ui-pill" style={{ fontSize: 10, color: "#6366f1", borderColor: "rgba(99, 102, 241, 0.3)" }}>
-                  Prasad Sangale • Verified Creator
-                </span>
+                <span>Community &amp; Open-Source Channels</span>
               </div>
               <div className="text-secondary" style={{ fontSize: 13, marginTop: 2 }}>
-                Crafted & architected by <strong>Prasad Sangale</strong>. Connect across official channels and social platforms.
+                Connect across official project channels and community repositories.
               </div>
             </div>
           </div>
@@ -835,7 +876,7 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
               Interactive 2x2 Social Matrix
             </div>
             <p style={{ margin: 0, fontSize: 12.5, color: "var(--text-secondary)", lineHeight: 1.6 }}>
-              Crafted by Prasad Sangale. Hover over the card cluster to expand the smooth 3D platform tiles. Each card connects directly to official community and social channels.
+              Hover over the card cluster to expand the 3D platform tiles. Each tile connects directly to official community and repository channels.
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 4 }}>
               <span style={{ fontSize: 11, padding: "3px 8px", borderRadius: 6, background: "rgba(204, 57, 164, 0.12)", color: "#cc39a4", fontWeight: 600 }}>Instagram</span>

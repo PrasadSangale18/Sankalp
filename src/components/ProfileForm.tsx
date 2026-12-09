@@ -25,8 +25,8 @@ export interface ProfileFormProps {
 
 export const ProfileForm: React.FC<ProfileFormProps> = ({ initialData, onSaveSection, className = '' }) => {
   const [profile, setProfile] = useState<ProfileData>({
-    name: initialData?.name || 'Prasad Sangale',
-    email: initialData?.email || 'prasad@sankalp.internal',
+    name: initialData?.name || 'Local User',
+    email: initialData?.email || 'local@sankalp.internal',
     avatarUrl: initialData?.avatarUrl || '',
     role: initialData?.role || '',
     bio: initialData?.bio || '',

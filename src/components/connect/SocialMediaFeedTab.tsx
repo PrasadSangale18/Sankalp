@@ -19,6 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import { useToast } from '../common/toastContext';
+import { sanitizeHttpUrl } from '../../utils/urlSafety';
 
 export type MediaFormat = 'post' | 'youtube' | 'reel' | 'pin';
 export type FeedLayout = 'stream' | 'masonry';
@@ -75,8 +76,8 @@ const DEFAULT_FEED_ITEMS: SocialMediaItem[] = [
   {
     id: 'sm-reel-1',
     format: 'reel',
-    author: 'Prasad Sangale',
-    handle: '@prasadofc',
+    author: 'Workspace Owner',
+    handle: '@sankalp',
     title: '60s Morning Execution Protocol',
     caption: 'No doomscrolling before your #1 DO block. Hydrate, sunlight, 25m sprint, then review.',
     externalUrl: 'https://www.instagram.com/prasadofc',
@@ -89,8 +90,8 @@ const DEFAULT_FEED_ITEMS: SocialMediaItem[] = [
   {
     id: 'sm-x-1',
     format: 'post',
-    author: 'Prasad Sangale',
-    handle: '@prasadofc',
+    author: 'Workspace Owner',
+    handle: '@sankalp',
     caption: 'Your productivity system should feel like a calm cockpit, not a second job. Capture straight to the right pillar, execute one block at a time, and protect your attention.',
     tags: ['LifeOS', 'Focus', 'BuildInPublic'],
     createdAt: Date.now() - 1000 * 60 * 60 * 14,
@@ -184,6 +185,13 @@ export const SocialMediaFeedTab: React.FC<SocialMediaFeedTabProps> = ({
       .map((t) => t.trim().replace(/^#/, ''))
       .filter(Boolean);
 
+    const safeExternalUrl = sanitizeHttpUrl(externalUrl);
+    const safeMediaUrl = sanitizeHttpUrl(mediaUrl);
+    if ((externalUrl.trim() && !safeExternalUrl) || (mediaUrl.trim() && !safeMediaUrl)) {
+      addToast('Invalid URL', 'Only valid http(s) links are permitted in the Social Hub.', 'warning');
+      return;
+    }
+
     const newItem: SocialMediaItem = {
       id: `sm-${Date.now()}`,
       format,
@@ -191,8 +199,8 @@ export const SocialMediaFeedTab: React.FC<SocialMediaFeedTabProps> = ({
       handle: `@${handleSlug}`,
       title: title.trim() || undefined,
       caption: caption.trim() || title.trim() || 'Shared media link',
-      externalUrl: externalUrl.trim() || undefined,
-      mediaUrl: mediaUrl.trim() || undefined,
+      externalUrl: safeExternalUrl,
+      mediaUrl: safeMediaUrl,
       tags: parsedTags.length > 0 ? parsedTags : [format === 'youtube' ? 'YouTube' : format === 'reel' ? 'Reels' : format === 'pin' ? 'Pin' : 'Post'],
       createdAt: Date.now(),
       likes: 1,
@@ -296,7 +304,7 @@ export const SocialMediaFeedTab: React.FC<SocialMediaFeedTabProps> = ({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search videos, reels, posts, #tags..."
               aria-label="Search social feed"
-              className="ui-input w-full pl-8 pr-3 h-8 text-xs"
+              className="ui-input w-full pl-9 pr-3 h-8 text-xs"
             />
           </div>
 
@@ -443,10 +451,12 @@ export const SocialMediaFeedTab: React.FC<SocialMediaFeedTabProps> = ({
         {filteredItems.map((item) => {
           const badge = formatBadge(item.format);
           const BadgeIcon = badge.Icon;
-          const ytId = item.format === 'youtube' ? extractYouTubeId(item.externalUrl) : null;
+          const safeExternalUrl = sanitizeHttpUrl(item.externalUrl);
+          const safeMediaUrl = sanitizeHttpUrl(item.mediaUrl);
+          const ytId = item.format === 'youtube' ? extractYouTubeId(safeExternalUrl) : null;
           const isPlaying = playingVideoId === item.id;
           const thumbSrc =
-            item.mediaUrl || (ytId ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : undefined);
+            safeMediaUrl || (ytId ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : undefined);
 
           return (
             <article
@@ -543,9 +553,9 @@ export const SocialMediaFeedTab: React.FC<SocialMediaFeedTabProps> = ({
                       <div className="text-[10.5px] text-[var(--text-secondary)]">Short-form vertical clip</div>
                     </div>
                   </div>
-                  {item.externalUrl && (
+                  {safeExternalUrl && (
                     <a
-                      href={item.externalUrl}
+                      href={safeExternalUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="px-2.5 py-1.5 rounded-lg bg-pink-500 text-white text-[11px] font-bold flex items-center gap-1 shrink-0 hover:opacity-90"
@@ -634,9 +644,9 @@ export const SocialMediaFeedTab: React.FC<SocialMediaFeedTabProps> = ({
                 </div>
 
                 <div className="flex items-center gap-2">
-                  {item.externalUrl && (
+                  {safeExternalUrl && (
                     <a
-                      href={item.externalUrl}
+                      href={safeExternalUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-[11px] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center gap-1"

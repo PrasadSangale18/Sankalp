@@ -99,49 +99,51 @@
 }
 
 /* Input Fields */
-.ui-input {
-  background: var(--bg-surface-elevated);
-  border: 1px solid var(--border-default);
-  border-radius: 8px;
-  padding: 8px 12px;
-  font-size: 13px;
-  color: var(--text-primary);
-  outline: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
+@layer components {
+  .ui-input {
+    background: var(--bg-surface-elevated);
+    border: 1px solid var(--border-default);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13px;
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
 
-.ui-input:focus {
-  border-color: var(--accent-primary);
-  box-shadow: 0 0 0 2px var(--border-focus);
-}
+  .ui-input:focus {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 2px var(--border-focus);
+  }
 
-.theme-green-dark .ui-input:focus {
-  box-shadow: 0 0 0 2px rgba(46, 125, 91, 0.3);
-}
+  .theme-green-dark .ui-input:focus {
+    box-shadow: 0 0 0 2px rgba(46, 125, 91, 0.3);
+  }
 
-.theme-full-dark .ui-input:focus {
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
-}
+  .theme-full-dark .ui-input:focus {
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+  }
 
-.theme-light .ui-input:focus,
-.light .ui-input:focus {
-  box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.15);
-}
+  .theme-light .ui-input:focus,
+  .light .ui-input:focus {
+    box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.15);
+  }
 
-.ui-select {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-default);
-  border-radius: 8px;
-  padding: 8px 12px;
-  font-size: 13.5px;
-  color: var(--text-primary);
-  outline: none;
-  cursor: pointer;
-  min-height: 36px;
-}
+  .ui-select {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-default);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13.5px;
+    color: var(--text-primary);
+    outline: none;
+    cursor: pointer;
+    min-height: 36px;
+  }
 
-.ui-select:focus {
-  border-color: var(--accent-primary);
+  .ui-select:focus {
+    border-color: var(--accent-primary);
+  }
 }
 
 /* Badge / Pill */

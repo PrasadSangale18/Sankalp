@@ -1,10 +1,13 @@
 import { useState, useRef } from 'react';
 import { useStore } from '../store';
-import { parseImport, splitDashChain } from '../utils/importLogic';
+import { parseImport, splitDashChain, screenSensitiveLines, hashContent } from '../utils/importLogic';
 import type { ImportItem, BlockedItem } from '../utils/importLogic';
+import { requestBulkAutoSort } from '../utils/aiIntake';
+import { getSessionAiKey, setSessionAiKey } from '../utils/aiKeyStorage';
 import { PILLARS, QUADRANTS } from '../theme/tokens';
 import { v4 as uuidv4 } from 'uuid';
 import type { Item, ItemType, PillarId, QuadrantId, PriorityLevel } from '../types';
+import { useToast } from './common/toastContext';
 import { 
   Download, 
   Upload, 
@@ -23,25 +26,29 @@ export const ImportView = () => {
   const [stage, setStage] = useState<'input' | 'preview' | 'review' | 'summary'>('input');
   const [intakeMode, setIntakeMode] = useState<'local' | 'ai'>('local');
   const [showAiKeyModal, setShowAiKeyModal] = useState(false);
-  const [userAiKey, setUserAiKey] = useState(() => {
-    return (typeof window !== 'undefined' ? localStorage.getItem('lifeos_user_ai_key') : null) || '';
-  });
+  const [userAiKey, setUserAiKey] = useState(() => getSessionAiKey());
   
   const [parsedItems, setParsedItems] = useState<ImportItem[]>([]);
   const [blockedCount, setBlockedCount] = useState(0);
   const [batchId, setBatchId] = useState('');
   const [blockedItems, setBlockedItems] = useState<BlockedItem[]>([]);
-  
+  const [isParsing, setIsParsing] = useState(false);
+
   const items = useStore(state => state.items);
   const commitImport = useStore(state => state.commitImport);
   const undoImport = useStore(state => state.undoImport);
+  const { addToast } = useToast();
   
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = '';
-    if (!file || file.size > 5 * 1024 * 1024) return;
+    if (!file) return;
+    if (file.size > 10 * 1024 * 1024) {
+      addToast('File Too Large', 'Import files must be under 10 MB.', 'error');
+      return;
+    }
     const reader = new FileReader();
     reader.onload = (ev) => {
       if (ev.target?.result) {
@@ -51,25 +58,61 @@ export const ImportView = () => {
     reader.readAsText(file);
   };
 
-  const handleParse = () => {
-    if (!text.trim()) return;
-    const result = parseImport(text, items);
-    setParsedItems(result.items);
-    setBlockedCount(result.blockedCount);
-    setBlockedItems(result.blockedItems || []);
-    setText('');
-    setStage('preview');
+  const handleParse = async () => {
+    if (!text.trim() || isParsing) return;
+    setIsParsing(true);
+    try {
+      const screened = screenSensitiveLines(text);
+      if (intakeMode === 'ai' && userAiKey.trim() && screened.safeText.trim()) {
+        const aiEntries = await requestBulkAutoSort(screened.safeText, userAiKey.trim());
+        if (aiEntries && aiEntries.length > 0) {
+          const existingTitles = new Set(items.filter(i => !i.deletedAt).map(i => i.title.trim().toLowerCase()));
+          const mapped: ImportItem[] = aiEntries.map(entry => {
+            const isDup = existingTitles.has(entry.title.trim().toLowerCase());
+            return {
+              id: uuidv4(),
+              rawText: entry.body ? `${entry.title}\n${entry.body}` : entry.title,
+              normalizedHash: hashContent(entry.title),
+              suggestedTitle: entry.title,
+              suggestedBody: entry.body,
+              suggestedType: entry.type,
+              suggestedPillar: entry.pillar,
+              suggestedQuadrant: entry.quadrant,
+              suggestedStatus: entry.type === 'task' ? 'todo' : undefined,
+              suggestedPriority: entry.priority,
+              suggestedPrivate: false,
+              confidence: 0.94,
+              hasDashChain: entry.title.includes(' - '),
+              isDuplicate: isDup,
+              isNearDuplicate: false,
+              status: isDup ? 'skipped' : 'pending',
+            };
+          });
+          setParsedItems(mapped);
+          setBlockedCount(screened.blockedCount);
+          setBlockedItems(screened.blockedItems);
+          setText('');
+          setStage('preview');
+          addToast('AI Intake Ready', `Parsed ${mapped.length} structured items (${screened.blockedCount} redacted locally).`, 'success');
+          return;
+        }
+        addToast('AI Fallback', 'AI endpoint unavailable or returned empty; parsed with local engine.', 'info');
+      }
+
+      const result = parseImport(text, items);
+      setParsedItems(result.items);
+      setBlockedCount(result.blockedCount);
+      setBlockedItems(result.blockedItems || []);
+      setText('');
+      setStage('preview');
+    } finally {
+      setIsParsing(false);
+    }
   };
 
   const handleSaveKey = (key: string) => {
     setUserAiKey(key);
-    if (typeof window !== 'undefined') {
-      if (key.trim()) {
-        localStorage.setItem('lifeos_user_ai_key', key.trim());
-      } else {
-        localStorage.removeItem('lifeos_user_ai_key');
-      }
-    }
+    setSessionAiKey(key);
     setShowAiKeyModal(false);
   };
 
@@ -189,8 +232,8 @@ Examples:
             )}
           </div>
 
-          <button onClick={handleParse} className="btn-primary" style={{ gap: 6, padding: "8px 18px" }}>
-            <span>{intakeMode === 'ai' ? 'Screen & Run AI Intake' : 'Screen & Parse Locally'}</span>
+          <button onClick={handleParse} disabled={isParsing || !text.trim()} className="btn-primary" style={{ gap: 6, padding: "8px 18px" }}>
+            <span>{isParsing ? 'Analyzing...' : intakeMode === 'ai' ? 'Screen & Run AI Intake' : 'Screen & Parse Locally'}</span>
             <ArrowRight size={14} />
           </button>
         </div>

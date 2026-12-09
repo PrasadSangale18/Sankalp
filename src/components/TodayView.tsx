@@ -46,7 +46,6 @@ export const TodayView = ({
   const addItem = useStore(state => state.addItem);
   const updateItem = useStore(state => state.updateItem);
   const toggleTaskStatus = useStore(state => state.toggleTaskStatus);
-  const user = useStore(state => state.user);
 
   const [hoveredTaskId, setHoveredTaskId] = useState<string | null>(null);
   const [showTodayPromptModal, setShowTodayPromptModal] = useState(false);
@@ -374,14 +373,14 @@ export const TodayView = ({
   return (
     <div className="flex flex-col gap-6 w-full pb-12 font-sans select-none">
       
-      {/* 1. HERO GREETING */}
+      {/* 1. DAILY FOCUS HEADER */}
       <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 pt-1">
         <div>
           <h1 className="text-2xl sm:text-3xl font-black text-[var(--text-primary)] tracking-tight">
-            Hello, {user?.name || "Prasad Sangale"}.
+            Today&apos;s Execution Focus
           </h1>
           <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed max-w-4xl">
-            Sankalp Autonomous Engine is online. Continuously calibrating your 4 Life Pillars, Eisenhower priority execution, and personal knowledge workspace to maximize cognitive momentum.
+            Calibrate your 4 Life Pillars, Eisenhower priority execution, and personal knowledge workspace.
           </p>
         </div>
 

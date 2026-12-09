@@ -596,4 +596,137 @@ describe('Phase 6: Sync Engine', () => {
 
     vi.restoreAllMocks();
   });
+
+  it('EXTENDED V2 PARITY: pushes and pulls all extended productivity, habit, note, and goal fields intact', async () => {
+    const richItem = {
+      id: 'rich-v2-uuid-1',
+      type: 'habit' as const,
+      title: 'Deep Work Morning Protocol',
+      body: 'Focused 90m sprint',
+      pillar: 'mental' as const,
+      quadrant: 'do' as const,
+      status: 'done' as const,
+      priority: 'critical' as const,
+      completedAt: 1700001000000,
+      parentId: 'parent-goal-1',
+      isFavorite: true,
+      notebookId: 'nb-focus',
+      rawBody: 'raw body copy',
+      checklists: [{ id: 'c1', text: 'Phone in drawer', done: true }],
+      scheduledStart: '07:00',
+      resistanceReason: 'ambiguity' as const,
+      microStarter: 'Open editor for 2 minutes',
+      subtasksList: [{ id: 's1', title: 'Read spec', done: true, estMinutes: 10 }],
+      habitAnchor: 'After morning coffee',
+      habitHistory: { '2026-12-08': true, '2026-12-09': true },
+      habitStreak: 14,
+      elasticMinimum: '5 minutes outline',
+      elasticDays: { '2026-12-07': true },
+      targetDate: 1800005000000,
+      energyRating: 5,
+      moodSentiment: 'great' as const,
+      postponedCount: 1,
+      actualMinutes: 85,
+      estimationMultiplier: 0.94,
+      breakdownBatchId: 'bd-1',
+      aiReviewed: true,
+      tags: ['protocol'],
+      links: [],
+      isPrivate: false,
+      createdAt: 1700000000000,
+      updatedAt: 1700000500000,
+    };
+
+    await pushToOutbox('put', richItem);
+    await waitForSync();
+
+    await db.items.clear();
+    await db.syncMeta.clear();
+    await triggerSync();
+    await waitForSync();
+
+    const pulled = await db.items.get('rich-v2-uuid-1');
+    expect(pulled).toBeDefined();
+    expect(pulled?.priority).toBe('critical');
+    expect(pulled?.completedAt).toBe(1700001000000);
+    expect(pulled?.habitAnchor).toBe('After morning coffee');
+    expect(pulled?.habitHistory).toEqual({ '2026-12-08': true, '2026-12-09': true });
+    expect(pulled?.habitStreak).toBe(14);
+    expect(pulled?.elasticMinimum).toBe('5 minutes outline');
+    expect(pulled?.elasticDays).toEqual({ '2026-12-07': true });
+    expect(pulled?.subtasksList).toEqual([{ id: 's1', title: 'Read spec', done: true, estMinutes: 10 }]);
+    expect(pulled?.checklists).toEqual([{ id: 'c1', text: 'Phone in drawer', done: true }]);
+    expect(pulled?.actualMinutes).toBe(85);
+    expect(pulled?.microStarter).toBe('Open editor for 2 minutes');
+    expect(pulled?.targetDate).toBe(1800005000000);
+    expect(pulled?.isFavorite).toBe(true);
+    expect(pulled?.aiReviewed).toBe(true);
+  });
+
+  it('V1 COMPATIBILITY: remote v1 row lacking extended columns preserves local priority, habit, and subtask fields on pull', async () => {
+    await db.items.add({
+      id: 'v1-safe-1',
+      type: 'task',
+      title: 'Local Rich Task',
+      priority: 'high',
+      completedAt: 1700000002000,
+      habitStreak: 9,
+      subtasksList: [{ id: 'st-1', title: 'Keep me', done: false }],
+      microStarter: 'Start small',
+      isPrivate: false,
+      createdAt: 1000,
+      updatedAt: 1000,
+    });
+    await db.syncMeta.put({ key: 'lastSyncTime', value: 500 });
+
+    // Legacy v1 server row updated later without any v2 column keys present
+    _setFakeRemoteItems([{
+      id: 'v1-safe-1',
+      type: 'task',
+      title: 'Renamed on v1 Web',
+      is_private: false,
+      created_at: 1000,
+      updated_at: 2000,
+    }]);
+
+    await triggerSync();
+    await waitForSync();
+
+    const merged = await db.items.get('v1-safe-1');
+    expect(merged?.title).toBe('Renamed on v1 Web');
+    expect(merged?.priority).toBe('high');
+    expect(merged?.completedAt).toBe(1700000002000);
+    expect(merged?.habitStreak).toBe(9);
+    expect(merged?.subtasksList).toEqual([{ id: 'st-1', title: 'Keep me', done: false }]);
+    expect(merged?.microStarter).toBe('Start small');
+  });
+
+  it('COALESCE & SCHEMA MISMATCH: deduplicates duplicate outbox puts and keeps outbox intact on PGRST204', async () => {
+    await db.outbox.add({ action: 'put', payload: { id: 'dup-op-1', title: 'Draft 1', isPrivate: false, createdAt: 1000, updatedAt: 1000 }, createdAt: 100 });
+    await db.outbox.add({ action: 'put', payload: { id: 'dup-op-1', title: 'Draft 2 (Final)', isPrivate: false, createdAt: 1000, updatedAt: 1050 }, createdAt: 200 });
+
+    // Simulate v1 Supabase rejecting unknown v2 column
+    supabase.from.mockImplementationOnce(() => ({
+      upsert: vi.fn().mockResolvedValue({
+        error: { code: 'PGRST204', message: "Could not find the 'priority' column of 'items' in the schema cache" }
+      })
+    }));
+
+    await triggerSync();
+    await waitForSync();
+
+    expect(syncState.schemaMismatch).toBe(true);
+    expect(syncState.status).toBe('error');
+    // Outbox must NOT be cleared or silently stripped
+    expect(await db.outbox.count()).toBe(2);
+
+    // Retry once remote schema has parity: coalesced single final Draft 2 wins
+    await triggerSync();
+    await waitForSync();
+    expect(syncState.schemaMismatch).toBe(false);
+    expect(await db.outbox.count()).toBe(0);
+    const remote = _getFakeRemoteItems();
+    expect(remote.filter((r: any) => r.id === 'dup-op-1')).toHaveLength(1);
+    expect(remote.find((r: any) => r.id === 'dup-op-1')?.title).toBe('Draft 2 (Final)');
+  });
 });

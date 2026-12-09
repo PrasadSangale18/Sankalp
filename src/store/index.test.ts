@@ -143,4 +143,23 @@ describe('LifeOS Store Persistence & Logic', () => {
     const deletedRecord = await db.store.get('user');
     expect(deletedRecord).toBeUndefined();
   });
+
+  it('preserves active user workout/fitness tasks mentioning keywords like pushup across init', async () => {
+    const store = useStore.getState();
+    const id = await store.addItem({
+      title: '100 pushups & shampoo restock',
+      body: 'Post-workout protocol',
+      type: 'task',
+      pillar: 'physical',
+      quadrant: 'do',
+      status: 'todo',
+    });
+
+    useStore.setState({ items: [], isLoaded: false });
+    await useStore.getState().init();
+
+    const reloaded = useStore.getState().items.find(i => i.id === id);
+    expect(reloaded).toBeDefined();
+    expect(reloaded?.title).toBe('100 pushups & shampoo restock');
+  });
 });

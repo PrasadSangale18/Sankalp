@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useCallback } from 'react';
+import React, { useState, useMemo, useEffect, useCallback, Suspense, lazy } from 'react';
 import { 
   Wrench, 
   Search, 
@@ -40,27 +40,34 @@ import {
   Brain
 } from 'lucide-react';
 import { useStore } from '../../store';
+import { SankalpLoadingFallback } from '../common/SankalpLoadingFallback';
 
-// Import all 17 core utilities
-import { DailyJournalUtil } from './utils/DailyJournalUtil';
-import { DailyPlannerUtil } from './utils/DailyPlannerUtil';
-import { DeadlineBufferPlannerUtil } from './utils/DeadlineBufferPlannerUtil';
-import { EisenhowerUtil } from './utils/EisenhowerUtil';
-import { FocusTimerUtil } from './utils/FocusTimerUtil';
-import { GoalTrackerUtil } from './utils/GoalTrackerUtil';
-import { HabitTrackerUtil } from './utils/HabitTrackerUtil';
-import { ImpactEffortUtil } from './utils/ImpactEffortUtil';
-import { InfiniteWhiteboardUtil } from './utils/InfiniteWhiteboardUtil';
-import { KanbanBoardUtil } from './utils/KanbanBoardUtil';
-import { NoteTakingTemplateUtil } from './utils/NoteTakingTemplateUtil';
-import { PomodoroUtil } from './utils/PomodoroUtil';
-import { RiceScorerUtil } from './utils/RiceScorerUtil';
-import { SignaturePadUtil } from './utils/SignaturePadUtil';
-import { StickyNotesUtil } from './utils/StickyNotesUtil';
-import { TimeTrackerUtil } from './utils/TimeTrackerUtil';
-import { TodoListUtil } from './utils/TodoListUtil';
-import { CogniGuideUtil } from './utils/CogniGuideUtil';
-import { ProcrastinationBreakerUtil } from './utils/ProcrastinationBreakerUtil';
+function lazyUtility(loader: () => Promise<{ default: React.ComponentType }>) {
+  return {
+    component: lazy(loader),
+    loadComponent: async () => (await loader()).default,
+  };
+}
+
+const DailyJournalUtil = lazyUtility(() => import('./utils/DailyJournalUtil').then(m => ({ default: m.DailyJournalUtil })));
+const DailyPlannerUtil = lazyUtility(() => import('./utils/DailyPlannerUtil').then(m => ({ default: m.DailyPlannerUtil })));
+const DeadlineBufferPlannerUtil = lazyUtility(() => import('./utils/DeadlineBufferPlannerUtil').then(m => ({ default: m.DeadlineBufferPlannerUtil })));
+const EisenhowerUtil = lazyUtility(() => import('./utils/EisenhowerUtil').then(m => ({ default: m.EisenhowerUtil })));
+const FocusTimerUtil = lazyUtility(() => import('./utils/FocusTimerUtil').then(m => ({ default: m.FocusTimerUtil })));
+const GoalTrackerUtil = lazyUtility(() => import('./utils/GoalTrackerUtil').then(m => ({ default: m.GoalTrackerUtil })));
+const HabitTrackerUtil = lazyUtility(() => import('./utils/HabitTrackerUtil').then(m => ({ default: m.HabitTrackerUtil })));
+const ImpactEffortUtil = lazyUtility(() => import('./utils/ImpactEffortUtil').then(m => ({ default: m.ImpactEffortUtil })));
+const InfiniteWhiteboardUtil = lazyUtility(() => import('./utils/InfiniteWhiteboardUtil').then(m => ({ default: m.InfiniteWhiteboardUtil })));
+const KanbanBoardUtil = lazyUtility(() => import('./utils/KanbanBoardUtil').then(m => ({ default: m.KanbanBoardUtil })));
+const NoteTakingTemplateUtil = lazyUtility(() => import('./utils/NoteTakingTemplateUtil').then(m => ({ default: m.NoteTakingTemplateUtil })));
+const PomodoroUtil = lazyUtility(() => import('./utils/PomodoroUtil').then(m => ({ default: m.PomodoroUtil })));
+const RiceScorerUtil = lazyUtility(() => import('./utils/RiceScorerUtil').then(m => ({ default: m.RiceScorerUtil })));
+const SignaturePadUtil = lazyUtility(() => import('./utils/SignaturePadUtil').then(m => ({ default: m.SignaturePadUtil })));
+const StickyNotesUtil = lazyUtility(() => import('./utils/StickyNotesUtil').then(m => ({ default: m.StickyNotesUtil })));
+const TimeTrackerUtil = lazyUtility(() => import('./utils/TimeTrackerUtil').then(m => ({ default: m.TimeTrackerUtil })));
+const TodoListUtil = lazyUtility(() => import('./utils/TodoListUtil').then(m => ({ default: m.TodoListUtil })));
+const CogniGuideUtil = lazyUtility(() => import('./utils/CogniGuideUtil').then(m => ({ default: m.CogniGuideUtil })));
+const ProcrastinationBreakerUtil = lazyUtility(() => import('./utils/ProcrastinationBreakerUtil').then(m => ({ default: m.ProcrastinationBreakerUtil })));
 
 export type { UtilityCategory, UtilityId, ProductivityMethod } from './productivityMethodsData';
 import { CATEGORIES, PRODUCTIVITY_METHODS } from './productivityMethodsData';
@@ -76,6 +83,7 @@ export interface UtilityMeta {
   problemTag?: 'procrastination' | 'prioritize' | 'time' | 'brainfog' | 'habits' | 'general';
   icon: React.ComponentType<{ size?: number; className?: string }>;
   component: React.ComponentType;
+  loadComponent: () => Promise<React.ComponentType>;
   keywords: string[];
 }
 
@@ -89,7 +97,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     useCase: "When overwhelmed by a chaotic day and you need strict 1-3-5 sequencing, ABCDE consequences, and blocker clarity.",
     problemTag: 'prioritize',
     icon: ListTodo,
-    component: TodoListUtil,
+    ...TodoListUtil,
     keywords: ['todo', 'checklist', 'tasks', 'priorities', 'reorder', 'complete', '1-3-5', 'ivy lee', 'abcde', 'blockers', 'dependencies']
   },
   {
@@ -100,7 +108,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     useCase: "When you have 10+ competing initiatives and need to immediately isolate low-hanging Quick Wins from time sinks.",
     problemTag: 'prioritize',
     icon: Grid,
-    component: ImpactEffortUtil,
+    ...ImpactEffortUtil,
     keywords: ['impact', 'effort', 'action priority', 'matrix', 'quick wins', 'major projects', 'fill ins', 'time wasters', 'proofhub', 'roi', 'leverage']
   },
   {
@@ -111,7 +119,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     useCase: "When deciding objectively which major project or product feature to build next without emotional or recency bias.",
     problemTag: 'prioritize',
     icon: Calculator,
-    component: RiceScorerUtil,
+    ...RiceScorerUtil,
     keywords: ['rice', 'score', 'prioritize', 'reach', 'impact', 'confidence', 'effort', 'roi', 'leaderboard', 'franchesca tan']
   },
   {
@@ -122,7 +130,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     useCase: "When your day keeps slipping away to distractions and you need hourly time-block boundaries (6 AM – 10 PM).",
     problemTag: 'time',
     icon: Calendar,
-    component: DailyPlannerUtil,
+    ...DailyPlannerUtil,
     keywords: ['hourly', 'time blocking', 'agenda', 'slots', 'schedule', 'routine', 'timeboxing']
   },
   {
@@ -133,7 +141,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     useCase: "When managing a multi-stage project workflow with WIP limits across Backlog, In Progress, and Done.",
     problemTag: 'time',
     icon: FolderKanban,
-    component: KanbanBoardUtil,
+    ...KanbanBoardUtil,
     keywords: ['kanban', 'columns', 'cards', 'workflow', 'pipeline', 'scrum', 'wip', 'moscow']
   },
   {
@@ -144,7 +152,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     useCase: "When everything feels urgent and you need to separate real importance from noise with strict Q1 caps.",
     problemTag: 'prioritize',
     icon: Grid,
-    component: EisenhowerUtil,
+    ...EisenhowerUtil,
     keywords: ['eisenhower', 'urgent', 'important', 'quadrants', 'priority', 'decision', 'covey', 'brain dump', 'pareto', 'proofhub']
   },
   {
@@ -155,7 +163,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     useCase: "When Parkinson's Law is inflating your timelines and you need mandatory 20–30% safety buffers.",
     problemTag: 'time',
     icon: Calendar,
-    component: DeadlineBufferPlannerUtil,
+    ...DeadlineBufferPlannerUtil,
     keywords: ['deadline', 'buffer', 'backward planning', 'top 3', 'parkinson', 'abdul majid', 'critical path', 'contingency']
   },
 
@@ -168,7 +176,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     useCase: "When converting high-level life aspirations into measurable quarterly OKR milestones.",
     problemTag: 'habits',
     icon: Target,
-    component: GoalTrackerUtil,
+    ...GoalTrackerUtil,
     keywords: ['goals', 'milestones', 'progress', 'okrs', 'horizons', 'objectives', 'rpm', 'pickle jar']
   },
   {
@@ -179,7 +187,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     useCase: "When wiring sustainable automatic habits using Elastic Tiers (Mini/Plus/Elite) and never taking 2 days off.",
     problemTag: 'habits',
     icon: Flame,
-    component: HabitTrackerUtil,
+    ...HabitTrackerUtil,
     keywords: ['habits', 'streaks', 'grid', 'consistency', 'routines', 'momentum', 'stacking']
   },
 
@@ -192,7 +200,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     useCase: "When stuck in limbic paralysis or procrastination loop; breaks cognitive resistance in under 5 minutes with smarter neural design.",
     problemTag: 'procrastination',
     icon: Zap,
-    component: ProcrastinationBreakerUtil,
+    ...ProcrastinationBreakerUtil,
     keywords: ['procrastination', 'elevated path', 'to-start', 'temptation bundling', '5-minute rule', 'do nothing', 'chandler', 'accountability', 'neural design', 'limbic friction', 'sluggish']
   },
   {
@@ -203,7 +211,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     useCase: "When procrastinating on starting tough work; breaks resistance into a 25-minute sprint with 5-minute screen-free rests.",
     problemTag: 'procrastination',
     icon: Timer,
-    component: PomodoroUtil,
+    ...PomodoroUtil,
     keywords: ['pomodoro', '25/5', 'intervals', 'cycles', 'deep work', 'chime']
   },
   {
@@ -214,7 +222,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     useCase: "When doing 90-minute ultradian deep work blocks or scheduling screen-free digital detox resets.",
     problemTag: 'procrastination',
     icon: Clock,
-    component: FocusTimerUtil,
+    ...FocusTimerUtil,
     keywords: ['timer', 'focus', 'break', 'ambient', 'sessions', 'deep work', '52/17', 'eat the frog']
   },
   {
@@ -225,7 +233,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     useCase: "When doing a reality audit to discover where your daily 8 hours are actually leaking away.",
     problemTag: 'time',
     icon: Clock,
-    component: TimeTrackerUtil,
+    ...TimeTrackerUtil,
     keywords: ['stopwatch', 'projects', 'logs', 'csv export', 'billable', 'timesheet', 'flowtime', 'pareto']
   },
 
@@ -238,7 +246,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     useCase: "When suffering from mental fatigue, evening brain fog, or conducting morning gratitude alignment.",
     problemTag: 'brainfog',
     icon: FileText,
-    component: DailyJournalUtil,
+    ...DailyJournalUtil,
     keywords: ['journal', 'markdown', 'search', 'backup', 'reflections', 'diary', 'double-loop']
   },
   {
@@ -249,7 +257,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     useCase: "When brainstorming or capturing fleeting thoughts during calls without rigid database friction.",
     problemTag: 'brainfog',
     icon: StickyNote,
-    component: StickyNotesUtil,
+    ...StickyNotesUtil,
     keywords: ['postit', 'board', 'cards', 'colored', 'freeform', 'canvas', 'ohio', '2-minute']
   },
   {
@@ -260,7 +268,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     useCase: "When structuring meeting briefs, book summaries, or technical specs with clean standardized templates.",
     problemTag: 'brainfog',
     icon: BookOpen,
-    component: NoteTakingTemplateUtil,
+    ...NoteTakingTemplateUtil,
     keywords: ['notes', 'cornell', 'outline', 'mind map', 'charting', 'class', 'markdown']
   },
 
@@ -273,7 +281,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     useCase: "When mapping complex visual architectures, user flows, and spatial ideas freehand.",
     problemTag: 'brainfog',
     icon: Sparkles,
-    component: InfiniteWhiteboardUtil,
+    ...InfiniteWhiteboardUtil,
     keywords: ['whiteboard', 'sketch', 'diagrams', 'shapes', 'arrows', 'excalidraw', 'mindmap']
   },
   {
@@ -284,7 +292,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     useCase: "When signing agreements or drawing quick vector signatures directly in the browser with zero external apps.",
     problemTag: 'general',
     icon: PenTool,
-    component: SignaturePadUtil,
+    ...SignaturePadUtil,
     keywords: ['signature', 'drawing', 'canvas', 'png', 'contracts', 'transparent']
   },
   {
@@ -295,7 +303,7 @@ export const UTILITIES_REGISTRY: UtilityMeta[] = [
     useCase: "When turning raw thoughts or domain concepts into step-by-step interactive learning guides.",
     problemTag: 'brainfog',
     icon: Sparkles,
-    component: CogniGuideUtil,
+    ...CogniGuideUtil,
     keywords: ['cogniguide', 'mindmap', 'flashcards', 'quiz', 'active recall', 'spaced repetition', 'anki', 'study', 'concept map', 'ai']
   }
 ];
@@ -665,7 +673,9 @@ export const ProductivityUtilsView: React.FC<{
 
           {/* Render Active Tool Component */}
           <div className="pt-2">
-            <activeUtil.component />
+            <Suspense fallback={<SankalpLoadingFallback message={`Loading ${activeUtil.name}...`} />}>
+              <activeUtil.component />
+            </Suspense>
           </div>
         </div>
       ) : activeUtilId ? (

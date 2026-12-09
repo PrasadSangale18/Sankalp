@@ -6,7 +6,7 @@
     <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
     <title>Sankalp | The Human Operating System</title>
-    <meta name="description" content="Capture anything. Sankalp turns it into your Top 3 for today. Unifying Eisenhower execution triage, second brain knowledge vault, and the 5 life pillars." />
+    <meta name="description" content="Capture anything. Sankalp turns it into your Top 3 for today. Unifying Eisenhower execution triage, second brain knowledge vault, and the 4 life pillars." />
     <meta name="application-name" content="Sankalp Human OS" />
     <meta name="apple-mobile-web-app-title" content="Sankalp OS" />
     <meta name="theme-color" content="#101510" />
@@ -15,12 +15,12 @@
     <!-- Open Graph / Social Preview -->
     <meta property="og:title" content="Sankalp | The Human Operating System" />
     <meta property="og:site_name" content="Sankalp Human OS" />
-    <meta property="og:description" content="The sovereign Human Operating System for productivity maxing, deep focus, and self-mastery. Unifying Eisenhower execution triage, second brain knowledge vault, and the 5 life pillars." />
+    <meta property="og:description" content="The sovereign Human Operating System for productivity maxing, deep focus, and self-mastery. Unifying Eisenhower execution triage, second brain knowledge vault, and the 4 life pillars." />
     <meta property="og:url" content="https://aisankalp.vercel.app/" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Sankalp | The Human Operating System" />
-    <meta name="twitter:description" content="The sovereign Human Operating System for productivity maxing, deep focus, and self-mastery. Unifying Eisenhower execution triage, second brain knowledge vault, and the 5 life pillars." />
+    <meta name="twitter:description" content="The sovereign Human Operating System for productivity maxing, deep focus, and self-mastery. Unifying Eisenhower execution triage, second brain knowledge vault, and the 4 life pillars." />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -70,20 +70,6 @@
         } catch (e) {
           document.documentElement.classList.add('dark', 'theme-green-dark');
           document.documentElement.style.backgroundColor = '#101510';
-        }
-
-        // Unregister any stale legacy Service Workers & wipe outdated CacheStorage
-        if ('serviceWorker' in navigator) {
-          navigator.serviceWorker.getRegistrations().then(function(regs) {
-            for (var i = 0; i < regs.length; i++) {
-              regs[i].unregister();
-            }
-          });
-        }
-        if ('caches' in window) {
-          caches.keys().then(function(keys) {
-            keys.forEach(function(k) { caches.delete(k); });
-          });
         }
       })();
     </script>

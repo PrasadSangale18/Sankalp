@@ -79,4 +79,27 @@ describe('Backup Phase 5 (Condition 0.c)', () => {
     expect(useStore.getState().items.length).toBe(1);
     expect(useStore.getState().items[0].title).toBe('Safe Item');
   });
+
+  it('deduplicates duplicate IDs cleanly and supports merge mode on nested backup format', async () => {
+    const store = useStore.getState();
+    await store.addItem({ title: 'Existing Workspace Item', type: 'task' } as any);
+
+    const nestedBackup = JSON.stringify({
+      schema_version: 1,
+      app: 'Sankalp Life OS',
+      data: {
+        items: [
+          { id: 'dup-backup-1', title: 'First Copy', type: 'note', createdAt: 1000, updatedAt: 1000 },
+          { id: 'dup-backup-1', title: 'Latest Copy', type: 'note', createdAt: 1000, updatedAt: 2000 },
+        ]
+      }
+    });
+
+    await store.importData(nestedBackup, 'merge');
+
+    const finalItems = useStore.getState().items;
+    expect(finalItems).toHaveLength(2);
+    expect(finalItems.some(i => i.title === 'Existing Workspace Item')).toBe(true);
+    expect(finalItems.find(i => i.id === 'dup-backup-1')?.title).toBe('Latest Copy');
+  });
 });

@@ -17,6 +17,8 @@ import { QuadrantCard } from './QuadrantCard';
 import { MetricCard } from './common/MetricCard';
 import { selectDashboardTasks } from '../utils/selectors';
 import { calculateGamificationProfile } from '../utils/gamification';
+import { rankActiveTasks } from '../utils/prioritization';
+import { normalizePillarId } from '../utils/domainHelpers';
 import type { Item } from '../types';
 import { 
   Globe, 
@@ -196,58 +198,44 @@ export const Dashboard: React.FC<DashboardProps> = ({
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
   );
 
+  const [currentTimestamp] = useState(() => Date.now());
   const qTasks = selectDashboardTasks(items, activePillar, true);
   const activeTask = useMemo(() => items.find(i => i.id === activeId), [activeId, items]);
 
-  // Brian Tracy's "Eat That Frog" - Most Important Task (MIT) from Suhail & Upwork
+  const rankedActiveTasks = useMemo(() => {
+    return rankActiveTasks(qTasks, currentTimestamp);
+  }, [qTasks, currentTimestamp]);
+
+  // Deterministic Action Horizon: Overdue earliest -> Upcoming 48h -> Q1/Q2 -> Priority -> Oldest
   const q1Tasks = useMemo(() => {
-    return qTasks.filter(t => t.quadrant === 'do' && t.status !== 'done' && t.status !== 'dropped');
-  }, [qTasks]);
+    return rankedActiveTasks.filter(t => t.quadrant === 'do');
+  }, [rankedActiveTasks]);
   const morningFrog = q1Tasks[0] || null;
 
-  // First Principles: The Single Most Important Action RIGHT NOW
-  const theMainThing = useMemo(() => {
-    if (morningFrog) return morningFrog;
-    const q2Task = qTasks.find(t => t.quadrant === 'decide' && t.status !== 'done' && t.status !== 'dropped');
-    if (q2Task) return q2Task;
-    return qTasks.find(t => t.status !== 'done' && t.status !== 'dropped') || null;
-  }, [morningFrog, qTasks]);
+  const theMainThing = rankedActiveTasks[0] || null;
 
-  // Dynamic user-selected focus override or system-promoted top action
+  // Dynamic user-selected focus override or deterministically ranked #1 Next Best Action
   const currentFocusTask = useMemo(() => {
     if (overrideFocusTaskId) {
-      const found = items.find(i => i.id === overrideFocusTaskId && i.status !== 'done' && !i.deletedAt && !i.isArchived);
+      const found = items.find(i => i.id === overrideFocusTaskId && i.status !== 'done' && i.status !== 'dropped' && !i.deletedAt && !i.isArchived);
       if (found) return found;
     }
     return theMainThing;
   }, [overrideFocusTaskId, items, theMainThing]);
 
-  // Today's Top 3 Priorities (The "Rule of 3" - Reduces Decision Fatigue)
+  // Today's Top 3 Priorities (Deterministic ranking from Action Horizon)
   const top3Tasks = useMemo(() => {
     const list: Item[] = [];
     if (currentFocusTask) list.push(currentFocusTask);
-    
-    // Add other high-impact Q1 or Q2 tasks
-    for (const t of qTasks) {
-      if (t.status === 'done' || t.status === 'dropped') continue;
-      if (list.some(x => x.id === t.id)) continue;
-      if (t.quadrant === 'do' || t.quadrant === 'decide') {
-        list.push(t);
-        if (list.length >= 3) break;
-      }
-    }
 
-    if (list.length < 3) {
-      for (const t of qTasks) {
-        if (t.status === 'done' || t.status === 'dropped') continue;
-        if (list.some(x => x.id === t.id)) continue;
-        list.push(t);
-        if (list.length >= 3) break;
-      }
+    for (const t of rankedActiveTasks) {
+      if (list.some(x => x.id === t.id)) continue;
+      list.push(t);
+      if (list.length >= 3) break;
     }
 
     return list;
-  }, [currentFocusTask, qTasks]);
+  }, [currentFocusTask, rankedActiveTasks]);
 
   // Active Goals for Goal-to-Action Bridge
   const goals = useMemo(() => {
@@ -323,8 +311,6 @@ export const Dashboard: React.FC<DashboardProps> = ({
     addToast('3 Actions Created', `Generated 3 high-leverage steps for "${goalTitle}" in Q2 Strategic!`, 'success');
   };
 
-  const [currentTimestamp] = useState(() => Date.now());
-
   // Real-time productivity telemetry
   const stats = useMemo(() => {
     const activeTasks = items.filter(i => (i.type === 'task' || !i.type) && !i.deletedAt && !i.isArchived);
@@ -337,12 +323,12 @@ export const Dashboard: React.FC<DashboardProps> = ({
       (i.type === 'task' || !i.type) && 
       !i.deletedAt && 
       i.status === 'done' && 
-      (i.updatedAt || 0) >= weekAgo
+      ((i.completedAt || i.updatedAt || 0) >= weekAgo)
     ).length;
     
-    // Pillar tasks count
+    // Pillar tasks count (fold legacy 'spiritual' into 'mental')
     const pillarActive = activeTasks.filter(i => 
-      (activePillar === 'all' || i.pillar === activePillar) && 
+      (activePillar === 'all' || (i.pillar && normalizePillarId(i.pillar) === normalizePillarId(activePillar))) && 
       i.status !== 'done' && 
       i.status !== 'dropped'
     ).length;
@@ -493,6 +479,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             onNavigateSection={onNavigateSection}
             onViewChange={onViewChange}
             onNavigateToUtils={onNavigateToUtils}
+            initialTab={standaloneMatrix || initialTab === 'matrix' ? 'matrix' : 'focus'}
             theMainThing={theMainThing}
             lifeProgression={lifeProgression}
             stats={stats}
@@ -694,10 +681,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
         <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pt-1 pb-2">
           <div className="space-y-1 min-w-0">
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">
-              Hello, {user?.name ? user.name : 'Prasad Sangale'}.
+              Execution Command Center
             </h1>
             <p className="text-sm text-[var(--text-secondary)] leading-relaxed font-normal max-w-3xl">
-              Sankalp AI Intelligence is online. Prioritizing high-leverage execution, cognitive sovereignty, and deep work flows.
+              Prioritizing high-leverage execution, cognitive clarity, and deep work flows.
             </p>
           </div>
 
@@ -770,17 +757,12 @@ export const Dashboard: React.FC<DashboardProps> = ({
         {!standaloneMatrix && (
         <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs">
           <div className="flex flex-wrap items-center gap-3">
-            {(() => {
-              const overdueCount = items.filter(
-                i => !i.deletedAt && !i.isArchived && (i.type === 'task' || !i.type) && i.status !== 'done' && !!i.deadline && i.deadline < Date.now()
-              ).length;
-              return overdueCount > 0 ? (
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-400 font-semibold border border-rose-500/25">
-                  <AlertTriangle size={12} />
-                  <span>{overdueCount} Overdue</span>
-                </span>
-              ) : null;
-            })()}
+            {stats.overdueCount > 0 && (
+              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-500 dark:text-rose-400 font-semibold border border-rose-500/25">
+                <AlertTriangle size={12} />
+                <span>{stats.overdueCount} Overdue</span>
+              </span>
+            )}
             <span className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] font-medium">
               <Zap size={12} className="text-[var(--accent-ink)]" />
               <span>{stats.q1DoTasks} Urgent (Q1)</span>
@@ -824,6 +806,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
           isFocusMode={isFocusMode}
           onToggleFocusMode={() => setIsFocusMode(prev => !prev)}
           goals={goals}
+          allItems={items}
           onGenerateActionsForGoal={handleGenerateActionsForGoal}
           onAddTaskClick={onAddTaskClick}
         />
@@ -1254,7 +1237,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               </div>
             </div>
 
-            {/* 5 Life Pillars Balance Radar & Comprehensive Health */}
+            {/* 4 Life Pillars Balance Radar & Comprehensive Health */}
             <div className="p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-sm)] space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>

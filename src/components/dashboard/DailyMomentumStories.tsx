@@ -15,7 +15,6 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { useStore } from '../../store';
-import { useToast } from '../common/toastContext';
 import type { Item } from '../../types';
 
 interface DailyMomentumStoriesProps {
@@ -34,21 +33,13 @@ export const DailyMomentumStories: React.FC<DailyMomentumStoriesProps> = ({
   habitStreak,
 }) => {
   const addItem = useStore(s => s.addItem);
-  const { addToast } = useToast();
 
   const [activeStoryModal, setActiveStoryModal] = useState<'none' | 'workout' | 'breathing' | 'finance'>('none');
-  const [xpFlyer, setXpFlyer] = useState<string | null>(null);
 
   // Breathing state
   const [breathingPhase, setBreathingPhase] = useState<'Inhale' | 'Hold' | 'Exhale' | 'Rest'>('Inhale');
   const [isBreathing, setIsBreathing] = useState(false);
   const [breathingCountdown, setBreathingCountdown] = useState(120);
-
-  // Trigger floating XP notification
-  const triggerXpAward = (amount: number, label: string) => {
-    setXpFlyer(`+${amount} XP ${label}`);
-    setTimeout(() => setXpFlyer(null), 2500);
-  };
 
   // Quick workout logger
   const handleQuickWorkout = async (type: string, minutes: number) => {
@@ -62,8 +53,6 @@ export const DailyMomentumStories: React.FC<DailyMomentumStoriesProps> = ({
       estMinutes: minutes
     });
 
-    triggerXpAward(15, 'Vitality Level Up!');
-    addToast('Workout Logged! +15 XP', `Recorded ${minutes}m ${type}. Physical Vitality level increased!`, 'success');
     setActiveStoryModal('none');
   };
 
@@ -79,8 +68,6 @@ export const DailyMomentumStories: React.FC<DailyMomentumStoriesProps> = ({
       estMinutes: 10
     });
 
-    triggerXpAward(15, 'Wealth Discipline!');
-    addToast('Financial Discipline! +15 XP', `Logged: ${action}. Financial security score increased!`, 'success');
     setActiveStoryModal('none');
   };
 
@@ -97,8 +84,6 @@ export const DailyMomentumStories: React.FC<DailyMomentumStoriesProps> = ({
           if (prev <= 4) {
             clearInterval(interval);
             setIsBreathing(false);
-            triggerXpAward(10, 'Anxiety Shield!');
-            addToast('Mindful Reset Complete! +10 XP', 'Cortisol dropped & cognitive clarity restored.', 'success');
             return 120;
           }
           return prev - 4;
@@ -111,22 +96,7 @@ export const DailyMomentumStories: React.FC<DailyMomentumStoriesProps> = ({
 
   return (
     <div className="relative w-full max-w-full min-w-0 overflow-hidden">
-      {/* Floating XP Gain Badge Celebration */}
-      <AnimatePresence>
-        {xpFlyer && (
-          <motion.div
-            initial={{ opacity: 0, y: 15, scale: 0.8 }}
-            animate={{ opacity: 1, y: -10, scale: 1.05 }}
-            exit={{ opacity: 0, y: -25, scale: 0.9 }}
-            className="fixed top-20 right-6 z-50 pointer-events-none px-4 py-2 rounded-2xl bg-gradient-to-r from-amber-500 to-emerald-500 text-white font-mono font-bold text-xs shadow-2xl flex items-center gap-2 border border-white/20"
-          >
-            <Sparkles size={14} className="animate-spin text-amber-200" />
-            <span>{xpFlyer}</span>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Stories / Reels Horizontal Carousel (Instagram / Snapchat Inspired) */}
+      {/* Stories / Reels Horizontal Carousel */}
       <div className="flex items-center gap-2.5 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory py-1 px-0.5 w-full max-w-full min-w-0">
         
         {/* STORY 1: KING'S PRIORITY #1 */}

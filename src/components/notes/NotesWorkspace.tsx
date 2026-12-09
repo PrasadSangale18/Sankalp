@@ -324,7 +324,7 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
   };
 
   // Create new note
-  const handleCreateNewNote = async () => {
+  const handleCreateNewNote = useCallback(async () => {
     const newCategory = selectedNotebook || (selectedView === 'archived' || selectedView === 'trash' ? 'Personal' : 'Personal');
     const newId = await addItem({
       type: 'note',
@@ -344,7 +344,7 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
       titleInputRef.current?.focus();
       titleInputRef.current?.select();
     }, 50);
-  };
+  }, [selectedNotebook, selectedView, addItem, isMobile]);
 
   // Keyboard Shortcuts (Cmd+N, Cmd+S, Cmd+Shift+F)
   useEffect(() => {
@@ -385,7 +385,7 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [activeNote, title, bodyText, isFocusMode, showSlashMenu, showWikiMenu, showExportMenu, showColorPicker, updateItem]);
+  }, [activeNote, title, bodyText, isFocusMode, showSlashMenu, showWikiMenu, showExportMenu, showColorPicker, updateItem, handleCreateNewNote]);
 
   // Format Bar injection helper
   const insertFormatting = (prefix: string, suffix: string = '', defaultText: string = '') => {

@@ -85,4 +85,14 @@ describe('Data Selectors Phase 5 (Condition 0.a)', () => {
     expect(inbox.length).toBe(1);
     expect(inbox[0].id).toBe('4');
   });
+
+  it('folds legacy spiritual tasks into mental pillar without matching untriaged tasks', () => {
+    const list: Partial<Item>[] = [
+      { id: '1', type: 'task', pillar: 'spiritual', quadrant: 'do', isPrivate: false },
+      { id: '2', type: 'task', pillar: 'mental', quadrant: 'do', isPrivate: false },
+      { id: '3', type: 'task', quadrant: 'do', isPrivate: false },
+    ];
+    const mental = selectDashboardTasks(list as Item[], 'mental', true);
+    expect(mental.map((i) => i.id)).toEqual(['1', '2']);
+  });
 });

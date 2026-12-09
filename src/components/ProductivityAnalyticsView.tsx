@@ -3,6 +3,7 @@ import { useStore } from '../store';
 import { PILLARS, QUADRANTS } from '../theme/tokens';
 import type { QuadrantId } from '../theme/tokens';
 import { calculateGamificationProfile } from '../utils/gamification';
+import { normalizePillarId } from '../utils/domainHelpers';
 import { 
   Trophy,
   Brain,
@@ -247,10 +248,10 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
     });
   }, [allTasks]);
 
-  // 5 Life Pillars Balance Distribution
+  // 4 Life Pillars Balance Distribution (rolling legacy 'spiritual' into 'mental')
   const pillarStats = useMemo(() => {
     return PILLARS.map(p => {
-      const pTasks = allTasks.filter(t => t.pillar === p.id);
+      const pTasks = allTasks.filter(t => t.pillar && normalizePillarId(t.pillar) === p.id);
       const pDone = pTasks.filter(t => t.status === 'done');
       const pActive = pTasks.filter(t => t.status !== 'done' && t.status !== 'dropped');
       const percent = allTasks.length > 0 ? Math.round((pTasks.length / allTasks.length) * 100) : 0;
@@ -272,10 +273,10 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
     return pillarStats.find(ps => ps.percent < 8 || ps.active === 0) || null;
   }, [allTasks.length, pillarStats]);
 
-  // Pillar Balance Score (Variance index: 100% when evenly distributed across all 5)
+  // Pillar Balance Score (Variance index: 100% when evenly distributed across all 4)
   const balanceScore = useMemo(() => {
     if (allTasks.length === 0) return 100;
-    const target = 100 / PILLARS.length; // 20%
+    const target = 100 / PILLARS.length; // 25% per pillar
     const deviations = pillarStats.map(ps => Math.abs(ps.percent - target));
     const avgDeviation = deviations.reduce((a, b) => a + b, 0) / deviations.length;
     return Math.max(10, Math.round(100 - avgDeviation * 2.5));
@@ -283,7 +284,7 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
 
   // Habit metrics
   const habits = useMemo(() => {
-    return activeItems.filter(i => i.type === 'habit');
+    return activeItems.filter(i => i.type === 'habit' || i.habitAnchor !== undefined);
   }, [activeItems]);
 
   const activeHabitsCount = habits.length;
@@ -627,7 +628,7 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
           </div>
         </div>
 
-        {/* Card 3: 5-Pillar Balance */}
+        {/* Card 3: 4-Pillar Balance */}
         <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-sm)] flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono font-bold text-[var(--text-tertiary)] uppercase">
@@ -999,9 +1000,9 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
         </div>
       </div>
 
-      {/* Bottom Grid: 5 Life Pillars Balance Radar & Eisenhower Matrix Breakdown */}
+      {/* Bottom Grid: 4 Life Pillars Balance Radar & Eisenhower Matrix Breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* 5 Life Pillars Allocation & Completion Progress */}
+        {/* 4 Life Pillars Allocation & Completion Progress */}
         <div className="p-5 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-sm)] flex flex-col justify-between">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">

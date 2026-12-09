@@ -18,6 +18,7 @@ import { hapticSuccess } from '../utils/haptics';
 import { QUADRANTS, PILLARS } from '../theme/tokens';
 import type { QuadrantId, PillarId } from '../theme/tokens';
 import type { Item } from '../types';
+import { normalizePillarId } from '../utils/domainHelpers';
 import { useSortable } from '@dnd-kit/sortable';
 import { useDroppable } from '@dnd-kit/core';
 import { CSS } from '@dnd-kit/utilities';
@@ -312,7 +313,7 @@ export const QuadrantCard = ({
     t.type === 'task' && 
     !t.deletedAt && 
     !t.isArchived && 
-    (activePillar === 'all' || t.pillar === activePillar) && 
+    (activePillar === 'all' || (t.pillar && normalizePillarId(t.pillar) === normalizePillarId(activePillar))) && 
     t.quadrant === quadrantId
   );
   

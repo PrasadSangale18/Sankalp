@@ -201,7 +201,8 @@ export const PomodoroUtil: React.FC = () => {
         setTimeLeft(prev => prev - 1);
       }, 1000);
     } else if (isRunning && timeLeft === 0) {
-      playChime();
+      timer = setTimeout(() => {
+        playChime();
 
       // Session finished
       const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -270,8 +271,14 @@ export const PomodoroUtil: React.FC = () => {
 
         switchMode('focus', settings.autoStartFocus);
       }
+      }, 0);
     }
-    return () => clearInterval(timer);
+    return () => {
+      if (timer) {
+        clearInterval(timer);
+        clearTimeout(timer);
+      }
+    };
   }, [isRunning, timeLeft, mode, currentCycleIndex, settings, stats, logs, todayStr, activeProtocol]);
 
   // Handle Skip

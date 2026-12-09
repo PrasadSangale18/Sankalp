@@ -57,8 +57,8 @@ describe('UTILITIES_REGISTRY (all 19 registered utilities)', () => {
   });
 
   for (const util of UTILITIES_REGISTRY) {
-    it(`renders ${util.id} cleanly on empty and corrupted localStorage with interactive controls`, () => {
-      const Component = util.component;
+    it(`renders ${util.id} cleanly on empty and corrupted localStorage with interactive controls`, async () => {
+      const Component = await util.loadComponent();
 
       // Empty storage render
       const htmlEmpty = renderToStaticMarkup(React.createElement(Component));

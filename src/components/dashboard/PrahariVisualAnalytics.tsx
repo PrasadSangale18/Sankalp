@@ -59,19 +59,21 @@ export const PrahariVisualAnalytics: React.FC<PrahariVisualAnalyticsProps> = ({
 
   const maxPillarVal = Math.max(10, ...pillarRows.map(p => Math.max(p.active, p.done)));
 
-  // Habit Discipline Protocols
-  const habits = items.filter(i => i.type === 'habit' && !i.deletedAt);
-  const topProtocols = habits.length > 0 ? habits.slice(0, 4).map(h => ({
-    name: h.title,
-    streak: (h as any).streak || 1,
-    pct: Math.min(100, Math.max(25, (((h as any).streak || 1) / 14) * 100)),
-    color: '#f43f5e'
-  })) : [
-    { name: '90-Min Deep Focus Block', streak: '94% Flow', pct: 94, color: '#ef4444' },
-    { name: 'Morning Box Breathing (Vagus Reset)', streak: '88% Calm', pct: 88, color: '#f59e0b' },
-    { name: 'Physical Vitality & Strength Drill', streak: '76% Power', pct: 76, color: '#8b5cf6' },
-    { name: 'Evening Cognitive Chronicle & Review', streak: '65% Closure', pct: 65, color: '#10b981' }
-  ];
+  // Habit Discipline Protocols (Real habits using habitStreak; honest zero state if none added)
+  const habits = items.filter(i => (i.type === 'habit' || i.habitAnchor !== undefined) && !i.deletedAt && !i.isArchived);
+  const topProtocols = [...habits]
+    .sort((a, b) => (b.habitStreak ?? 0) - (a.habitStreak ?? 0))
+    .slice(0, 4)
+    .map(h => {
+      const streakDays = h.habitStreak ?? 0;
+      const pct = streakDays > 0 ? Math.min(100, Math.max(10, Math.round((streakDays / 21) * 100))) : 0;
+      return {
+        id: h.id,
+        name: h.title,
+        streak: `${streakDays}d streak`,
+        pct,
+      };
+    });
 
   return (
     <div className="flex flex-col gap-5 sm:gap-6 w-full">
@@ -293,29 +295,49 @@ export const PrahariVisualAnalytics: React.FC<PrahariVisualAnalyticsProps> = ({
         </p>
 
         {/* Horizontal Protocol Bars */}
-        <div className="space-y-3">
-          {topProtocols.map((protocol, idx) => {
-            const barColors = ['#ef4444', '#f59e0b', '#8b5cf6', '#10b981'];
-            const barColor = barColors[idx % barColors.length];
+        {topProtocols.length > 0 ? (
+          <div className="space-y-3">
+            {topProtocols.map((protocol, idx) => {
+              const barColors = ['#ef4444', '#f59e0b', '#8b5cf6', '#10b981'];
+              const barColor = barColors[idx % barColors.length];
 
-            return (
-              <div key={protocol.name} className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 text-xs">
-                <span className="w-full sm:w-64 truncate font-medium text-[var(--text-secondary)] shrink-0">
-                  {protocol.name}
-                </span>
-                <div className="flex-1 bg-[var(--border-subtle)]/50 h-3 rounded-full overflow-hidden flex items-center">
-                  <div
-                    className="h-full rounded-full transition-all duration-700"
-                    style={{ width: `${protocol.pct}%`, backgroundColor: barColor }}
-                  />
+              return (
+                <div key={protocol.id} className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 text-xs">
+                  <span className="w-full sm:w-64 truncate font-medium text-[var(--text-secondary)] shrink-0">
+                    {protocol.name}
+                  </span>
+                  <div className="flex-1 bg-[var(--border-subtle)]/50 h-3 rounded-full overflow-hidden flex items-center">
+                    <div
+                      className="h-full rounded-full transition-all duration-700"
+                      style={{ width: `${protocol.pct}%`, backgroundColor: barColor }}
+                    />
+                  </div>
+                  <span className="font-mono text-[11px] font-bold text-[var(--text-tertiary)] w-20 text-right shrink-0">
+                    {protocol.streak}
+                  </span>
                 </div>
-                <span className="font-mono text-[11px] font-bold text-[var(--text-tertiary)] w-20 text-right shrink-0">
-                  {protocol.streak}
-                </span>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="p-4 rounded-xl bg-[var(--bg-surface-elevated)] border border-dashed border-[var(--border-default)] flex flex-wrap items-center justify-between gap-3 text-xs">
+            <span className="text-[var(--text-secondary)]">
+              No daily habit protocols tracked yet. Add atomic habits to measure real 21-day streak consistency.
+            </span>
+            {onNavigateSection && (
+              <button
+                type="button"
+                onClick={() => {
+                  soundEngine.playClick();
+                  onNavigateSection('habits');
+                }}
+                className="px-3 py-1.5 rounded-lg bg-[var(--accent-primary)] text-[var(--accent-text)] font-semibold cursor-pointer"
+              >
+                Create Habits
+              </button>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

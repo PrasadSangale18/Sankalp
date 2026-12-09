@@ -1,4 +1,5 @@
 import type { Item } from '../types';
+import { normalizePillarId } from './domainHelpers';
 
 export const filterAndSortTasks = (
   tasks: Item[],
@@ -22,8 +23,8 @@ export const filterAndSortTasks = (
       const q = filters.search.toLowerCase();
       if (!t.title.toLowerCase().includes(q) && !(t.body && t.body.toLowerCase().includes(q))) return false;
     }
-    // Pillar
-    if (filters.pillar !== 'all' && t.pillar !== filters.pillar) return false;
+    // Pillar (fold legacy spiritual into mental)
+    if (filters.pillar !== 'all' && (!t.pillar || normalizePillarId(t.pillar) !== normalizePillarId(filters.pillar))) return false;
     // Status
     if (filters.status === 'todo' && t.status === 'done') return false;
     if (filters.status === 'done' && t.status !== 'done') return false;

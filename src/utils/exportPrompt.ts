@@ -275,7 +275,7 @@ export function exportToCSV(items: Item[]): string {
   
   const sanitizeCsvCell = (raw: unknown): string => {
     const str = String(raw ?? '').replace(/\r?\n/g, ' ');
-    const safe = /^[=+\-@\t\r]/.test(str) ? `'${str}` : str;
+    const safe = sanitizeSpreadsheetCell(str);
     return `"${safe.replace(/"/g, '""')}"`;
   };
 
@@ -376,18 +376,18 @@ export function exportToExcelXML(items: Item[]): string {
   xml += `   </Row>\n`;
 
   items.forEach(i => {
-    const title = escapeXml(i.title || '');
-    const type = escapeXml((i.type || 'task').toUpperCase());
-    const status = escapeXml((i.status || 'todo').toUpperCase());
-    const pillar = escapeXml(i.pillar || 'general');
-    const quadrant = escapeXml(i.quadrant || 'unassigned');
-    const priority = escapeXml((i.priority || (i.isPriority ? 'high' : 'normal')).toUpperCase());
+    const title = escapeXml(sanitizeSpreadsheetCell(i.title || ''));
+    const type = escapeXml(sanitizeSpreadsheetCell((i.type || 'task').toUpperCase()));
+    const status = escapeXml(sanitizeSpreadsheetCell((i.status || 'todo').toUpperCase()));
+    const pillar = escapeXml(sanitizeSpreadsheetCell(i.pillar || 'general'));
+    const quadrant = escapeXml(sanitizeSpreadsheetCell(i.quadrant || 'unassigned'));
+    const priority = escapeXml(sanitizeSpreadsheetCell((i.priority || (i.isPriority ? 'high' : 'normal')).toUpperCase()));
     const est = i.estMinutes || 0;
     const deadline = i.deadline ? new Date(i.deadline).toISOString().split('T')[0] : '';
     const completed = i.completedAt ? new Date(i.completedAt).toISOString().split('T')[0] : '';
     const streak = i.habitStreak !== undefined ? i.habitStreak : '';
-    const tags = escapeXml((i.tags || []).join(', '));
-    const body = escapeXml((i.body || '').replace(/\r?\n/g, ' '));
+    const tags = escapeXml(sanitizeSpreadsheetCell((i.tags || []).join(', ')));
+    const body = escapeXml(sanitizeSpreadsheetCell((i.body || '').replace(/\r?\n/g, ' ')));
     const created = i.createdAt ? new Date(i.createdAt).toISOString().split('T')[0] : '';
 
     xml += `   <Row>\n`;

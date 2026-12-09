@@ -13,7 +13,15 @@ import { TopBar } from './components/TopBar';
 import { Sidebar } from './components/Sidebar';
 import { soundEngine } from './utils/soundEngine';
 import { hasSupabase, signOutSession } from './utils/supabaseClient';
+import { clearSessionAiKey } from './utils/aiKeyStorage';
 import { logSecurityEvent } from './utils/securityAudit';
+import {
+  PATH_TO_SECTION,
+  SECTION_TO_PATH,
+  resolveSectionAndTaskView,
+  getMobileBottomNavActiveTab,
+  type TaskViewMode,
+} from './utils/navigationState';
 
 // Safe lazy loading wrapper that auto-reloads once if a production deployment updated chunk hashes
 function safeLazy<T extends React.ComponentType<any>>(
@@ -91,75 +99,6 @@ import {
 } from 'lucide-react';
 import './App.css';
 
-const PATH_TO_SECTION: Record<string, string> = {
-  '/': 'tasks',
-  '/dashboard': 'tasks',
-  '/today': 'tasks',
-  '/tasks': 'matrix',
-  '/matrix': 'matrix',
-  '/todo': 'matrix',
-  '/focus': 'focus',
-  '/habits': 'habits',
-  '/calendar': 'calendar',
-  '/study': 'study',
-  '/fitness': 'fitness',
-  '/challenges': 'challenges',
-  '/notes': 'notes',
-  '/projects': 'projects',
-  '/goals': 'projects',
-  '/organizer': 'organizer',
-  '/canvas': 'mindmap',
-  '/mindmap': 'mindmap',
-  '/journal': 'journal',
-  '/analytics': 'analytics',
-  '/productivity-analytics': 'analytics',
-  '/scoreboard': 'analytics',
-  '/import': 'import',
-  '/review': 'review',
-  '/settings': 'settings',
-  '/trash': 'trash',
-  '/utils': 'utils',
-  '/productivity': 'utils',
-  '/architecture': 'architecture',
-  '/system-architecture': 'architecture',
-  '/design-system': 'design-system',
-  '/affordances': 'design-system',
-  '/home': 'home',
-  '/connect': 'connect',
-  '/linkedin': 'connect',
-  '/fitconnect': 'fitconnect',
-};
-
-const SECTION_TO_PATH: Record<string, string> = {
-  home: '/home',
-  tasks: '/',
-  dashboard: '/',
-  today: '/',
-  matrix: '/matrix',
-  calendar: '/calendar',
-  focus: '/focus',
-  habits: '/habits',
-  study: '/study',
-  fitness: '/fitness',
-  challenges: '/challenges',
-  notes: '/notes',
-  projects: '/projects',
-  goals: '/projects',
-  organizer: '/organizer',
-  mindmap: '/canvas',
-  journal: '/journal',
-  analytics: '/analytics',
-  import: '/import',
-  review: '/review',
-  settings: '/settings',
-  trash: '/trash',
-  utils: '/productivity',
-  architecture: '/architecture',
-  'design-system': '/design-system',
-  connect: '/connect',
-  fitconnect: '/fitconnect',
-};
-
 const SECTION_TITLES: Record<string, string> = {
   home: 'Home',
   tasks: 'Dashboard',
@@ -226,7 +165,7 @@ const getInitialSection = (): string => {
 };
 
 export default function App() {
-  const { isLoaded, init, user, setUser, addItem, updateItem } = useStore();
+  const { isLoaded, init, reloadFromDb, user, setUser, addItem, updateItem } = useStore();
 
   const [isMobile, setIsMobile] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false); // Mobile drawer state
@@ -348,22 +287,34 @@ export default function App() {
   }, [isMobile]);
 
   const [activeSection, setActiveSectionState] = useState<string>(getInitialSection);
+  const [taskViewMode, setTaskViewMode] = useState<TaskViewMode>(() =>
+    getInitialSection() === 'matrix' ? 'matrix' : 'dashboard'
+  );
 
-  const setActiveSection = useCallback((sec: string) => {
-    setActiveSectionState(sec);
+  const navigateTo = useCallback((sec: string, explicitMode?: TaskViewMode) => {
+    const resolved = resolveSectionAndTaskView(sec, taskViewMode, explicitMode);
+    setActiveSectionState(resolved.activeSection);
+    setTaskViewMode(resolved.taskViewMode);
     if (typeof window !== 'undefined') {
-      const targetPath = getTargetPath(sec);
+      const targetPath = getTargetPath(resolved.activeSection);
       if (window.location.pathname !== targetPath) {
-        window.history.pushState({ section: sec }, '', targetPath);
+        window.history.pushState({ section: resolved.activeSection, taskViewMode: resolved.taskViewMode }, '', targetPath);
       }
     }
-  }, []);
+  }, [taskViewMode]);
+
+  const setActiveSection = useCallback((sec: string) => {
+    navigateTo(sec);
+  }, [navigateTo]);
 
   useEffect(() => {
     const handlePopState = (e: PopStateEvent) => {
       const norm = getNormalizedPath(window.location.pathname);
       const sec = PATH_TO_SECTION[norm] || e.state?.section || 'tasks';
-      setActiveSectionState(sec);
+      const restoredMode = e.state?.taskViewMode as TaskViewMode | undefined;
+      const resolved = resolveSectionAndTaskView(sec, 'dashboard', restoredMode);
+      setActiveSectionState(resolved.activeSection);
+      setTaskViewMode(resolved.taskViewMode);
     };
 
     window.addEventListener('popstate', handlePopState);
@@ -380,9 +331,6 @@ export default function App() {
       document.title = `${pageTitle} · Sankalp`;
     }
   }, [activeSection]);
-  const [taskViewMode, setTaskViewMode] = useState<'dashboard' | 'matrix' | 'list' | 'projects' | 'sheet'>(() =>
-    getInitialSection() === 'matrix' ? 'matrix' : 'dashboard'
-  );
   const [activePillar, setActivePillar] = useState<PillarId | 'all'>("all");
   const [showUtilitiesModal, setShowUtilitiesModal] = useState(false);
   
@@ -428,7 +376,7 @@ export default function App() {
     }, 1500);
 
     const handleSyncPull = () => {
-      init();
+      reloadFromDb();
     };
     window.addEventListener('lifeos-sync-pull', handleSyncPull);
 
@@ -451,7 +399,7 @@ export default function App() {
       window.removeEventListener("resize", check);
       window.removeEventListener('lifeos-sync-pull', handleSyncPull);
     };
-  }, [init]);
+  }, [init, reloadFromDb]);
 
   useEffect(() => {
     const handleGlobalKey = (e: KeyboardEvent) => {
@@ -523,6 +471,7 @@ export default function App() {
     } catch {
       // Ignore network sign-out errors and clear local session anyway
     }
+    clearSessionAiKey();
     logSecurityEvent('logout', hasSupabase ? 'cloud_pkce' : 'local_first', user?.email);
     setUser(null);
   };
@@ -565,12 +514,7 @@ export default function App() {
       <Sidebar 
         currentTab={activeSection}
         onTabChange={(tab) => {
-          if (tab === 'tasks') {
-            setTaskViewMode('dashboard');
-          } else if (tab === 'matrix') {
-            setTaskViewMode('matrix');
-          }
-          setActiveSection(tab);
+          navigateTo(tab);
           if (typeof window !== 'undefined' && window.innerWidth < 1024) {
             setSidebarOpen(false);
           }
@@ -610,7 +554,7 @@ export default function App() {
           {/* Top Command Bar with 3-Mode Theme Integration */}
           <TopBar
             currentView={taskViewMode === 'dashboard' ? 'matrix' : taskViewMode}
-            onViewChange={(view) => setTaskViewMode(view as any)}
+            onViewChange={(view) => navigateTo(view === 'matrix' ? 'matrix' : 'tasks', view as TaskViewMode)}
             showViewSwitcher={activeSection === 'tasks' || activeSection === 'matrix'}
             inboxCount={activeFocusCount}
             isDarkMode={theme !== 'light'}
@@ -628,7 +572,15 @@ export default function App() {
               setShowTaskModal(true);
             }}
             pageTitle={
-              activeSection === "tasks" ? "Dashboard" :
+              activeSection === "tasks"
+                ? taskViewMode === "list"
+                  ? "Tasks & List"
+                  : taskViewMode === "projects"
+                  ? "Projects"
+                  : taskViewMode === "sheet"
+                  ? "Data Sheet"
+                  : "Dashboard"
+                :
               activeSection === "matrix" ? "Tasks & Matrix" :
               activeSection === "projects" ? "Projects & Goals" :
               activeSection === "goals" ? "Goals" :
@@ -638,7 +590,7 @@ export default function App() {
               activeSection === "study" ? "Skills & Habits" :
               activeSection === "fitness" ? "Fitness & Looksmax" :
               activeSection === "challenges" ? "21-Day Discipline" :
-              activeSection === "notes" ? "Notes & Mind Map" :
+              activeSection === "notes" ? "Notes" :
               activeSection === "organizer" ? "Smart Organizer" :
               activeSection === "mindmap" ? "Mind Map" :
               activeSection === "journal" ? "Daily Journal" :
@@ -701,7 +653,7 @@ export default function App() {
           {(activeSection === "tasks" || activeSection === "dashboard" || activeSection === "today" || activeSection === "matrix") && (
             <>
               {/* Workspace View Switcher */}
-              {(!isMobile || (taskViewMode !== 'dashboard' && taskViewMode !== 'matrix')) && (
+              {(!isMobile || taskViewMode !== 'dashboard') && (
               <div className="flex items-center justify-between gap-2 mb-3 relative z-10 w-full max-w-full overflow-x-auto no-scrollbar">
                 <div
                   role="tablist"
@@ -731,9 +683,7 @@ export default function App() {
                         data-testid={`workspace-tab-${v.id}`}
                         onClick={(e) => {
                           e.stopPropagation();
-                          setTaskViewMode(v.id as any);
-                          if (v.id === 'dashboard') setActiveSection('tasks');
-                          else if (v.id === 'matrix') setActiveSection('matrix');
+                          navigateTo(v.id === 'matrix' ? 'matrix' : 'tasks', v.id as TaskViewMode);
                         }}
                         className="flex items-center gap-1 sm:gap-1.5 px-1.5 min-[360px]:px-2 sm:px-2.5 py-1.5 sm:py-1 rounded-lg text-[10.5px] min-[360px]:text-[11.5px] sm:text-xs font-semibold transition-all cursor-pointer relative z-10 whitespace-nowrap shrink-0"
                         style={{
@@ -778,16 +728,8 @@ export default function App() {
                     isMobile={isMobile} 
                     onAddTaskClick={(q) => { setEditingTask(undefined); setCaptureTarget('quadrant'); setNewTaskQuadrant(q); setShowTaskModal(true); }}
                     onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }}
-                    onNavigateSection={(sec: string) => {
-                      if (sec === 'matrix') setTaskViewMode('matrix');
-                      else if (sec === 'tasks') setTaskViewMode('dashboard');
-                      setActiveSection(sec);
-                    }}
-                    onViewChange={(v: any) => {
-                      setTaskViewMode(v);
-                      if (v === 'matrix') setActiveSection('matrix');
-                      else if (v === 'dashboard') setActiveSection('tasks');
-                    }}
+                    onNavigateSection={(sec: string) => navigateTo(sec)}
+                    onViewChange={(v: any) => navigateTo(v === 'matrix' ? 'matrix' : 'tasks', v as TaskViewMode)}
                     initialTab={taskViewMode === 'matrix' ? 'matrix' : 'life-overview'}
                     standaloneMatrix={taskViewMode === 'matrix'}
                     onNavigateToUtils={(utilId) => {
@@ -812,7 +754,7 @@ export default function App() {
                 >
                   <ListView 
                     onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }}
-                    onBackToMatrix={() => setTaskViewMode('matrix')}
+                    onBackToMatrix={() => navigateTo('matrix', 'matrix')}
                   />
                 </motion.div>
               )}
@@ -859,7 +801,7 @@ export default function App() {
                         setCaptureTarget('quadrant');
                         setShowTaskModal(true);
                       }}
-                      onBackToMatrix={() => setTaskViewMode('matrix')}
+                      onBackToMatrix={() => navigateTo('matrix', 'matrix')}
                     />
                   </Suspense>
                 </motion.div>
@@ -876,7 +818,7 @@ export default function App() {
                   <Suspense fallback={<SankalpLoadingFallback message="Loading Data Sheet..." />}>
                     <DataSheetView 
                       onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }} 
-                      onBackToMatrix={() => setTaskViewMode('matrix')}
+                      onBackToMatrix={() => navigateTo('matrix', 'matrix')}
                     />
                   </Suspense>
                 </motion.div>
@@ -993,8 +935,8 @@ export default function App() {
               <div className="space-y-4">
                 <div className="flex items-center justify-between px-1">
                   <div>
-                    <h2 className="text-xl font-black text-slate-900 dark:text-white">Calendar & Circadian Time Blocking</h2>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">Interactive 24h schedule calibrated to human energy rhythms</p>
+                    <h2 className="text-xl font-black text-[var(--text-primary)]">Calendar & Circadian Time Blocking</h2>
+                    <p className="text-xs text-[var(--text-secondary)]">Interactive 24h schedule calibrated to human energy rhythms</p>
                   </div>
                   <button
                     type="button"
@@ -1071,10 +1013,7 @@ export default function App() {
                   setCaptureTarget('quadrant');
                   setShowTaskModal(true);
                 }}
-                onBackToMatrix={() => {
-                  setTaskViewMode('matrix');
-                  setActiveSection('tasks');
-                }}
+                onBackToMatrix={() => navigateTo('matrix', 'matrix')}
               />
             </Suspense>
           )}
@@ -1136,7 +1075,9 @@ export default function App() {
         </div>
         
         {/* Mobile Fixed Bottom Navigation Bar - Integrated Quick Action (+) so no floating button overlaps content */}
-        {isMobile && (
+        {isMobile && (() => {
+          const activeMobileTab = getMobileBottomNavActiveTab(activeSection, taskViewMode, showMobileMoreSheet);
+          return (
           <nav 
             aria-label="Mobile navigation"
             className="md:hidden fixed bottom-0 left-0 right-0 min-h-[64px] ui-topbar backdrop-blur-xl border-t flex items-center justify-around z-35 px-1 pt-1 pb-[max(4px,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.35)]"
@@ -1144,34 +1085,36 @@ export default function App() {
             {/* 1. Home / Executive Dashboard */}
             <button
               type="button"
+              aria-current={activeMobileTab === 'home' ? 'page' : undefined}
               onClick={() => {
-                setActiveSection("tasks");
-                setTaskViewMode("matrix");
+                setShowMobileMoreSheet(false);
+                navigateTo('tasks', 'dashboard');
               }}
               className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 bg-transparent border-0 cursor-pointer py-1 min-h-[48px] transition-all active:scale-95 ${
-                (activeSection === "tasks" || activeSection === "dashboard") && taskViewMode === "matrix"
+                activeMobileTab === 'home'
                   ? "text-[var(--accent-primary)] font-bold" 
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-medium"
               }`}
             >
-              <LayoutDashboard size={18} strokeWidth={(activeSection === "tasks" || activeSection === "dashboard") && taskViewMode === "matrix" ? 2.5 : 1.8} />
+              <LayoutDashboard size={18} strokeWidth={activeMobileTab === 'home' ? 2.5 : 1.8} />
               <span className="text-[10px] tracking-tight truncate">Home</span>
             </button>
 
             {/* 2. Tasks / Matrix Workspace */}
             <button
               type="button"
+              aria-current={activeMobileTab === 'tasks' ? 'page' : undefined}
               onClick={() => {
-                setActiveSection("tasks");
-                setTaskViewMode("list");
+                setShowMobileMoreSheet(false);
+                navigateTo('matrix', 'matrix');
               }}
               className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 bg-transparent border-0 cursor-pointer py-1 min-h-[48px] transition-all active:scale-95 ${
-                activeSection === "tasks" && taskViewMode !== "matrix"
+                activeMobileTab === 'tasks'
                   ? "text-[var(--accent-primary)] font-bold" 
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-medium"
               }`}
             >
-              <CheckSquare size={18} strokeWidth={activeSection === "tasks" && taskViewMode !== "matrix" ? 2.5 : 1.8} />
+              <CheckSquare size={18} strokeWidth={activeMobileTab === 'tasks' ? 2.5 : 1.8} />
               <span className="text-[10px] tracking-tight truncate">Tasks</span>
             </button>
 
@@ -1194,46 +1137,56 @@ export default function App() {
             {/* 4. Focus Cockpit */}
             <button
               type="button"
-              onClick={() => setActiveSection("focus")}
+              aria-current={activeMobileTab === 'focus' ? 'page' : undefined}
+              onClick={() => {
+                setShowMobileMoreSheet(false);
+                navigateTo('focus');
+              }}
               className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 bg-transparent border-0 cursor-pointer py-1 min-h-[48px] transition-all active:scale-95 ${
-                activeSection === "focus" 
+                activeMobileTab === 'focus'
                   ? "text-[var(--accent-primary)] font-bold" 
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-medium"
               }`}
             >
-              <Flame size={18} strokeWidth={activeSection === "focus" ? 2.5 : 1.8} />
+              <Flame size={18} strokeWidth={activeMobileTab === 'focus' ? 2.5 : 1.8} />
               <span className="text-[10px] tracking-tight truncate">Focus</span>
             </button>
 
             {/* 5. Second Brain / Notes */}
             <button
               type="button"
-              onClick={() => setActiveSection("notes")}
+              aria-current={activeMobileTab === 'notes' ? 'page' : undefined}
+              onClick={() => {
+                setShowMobileMoreSheet(false);
+                navigateTo('notes');
+              }}
               className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 bg-transparent border-0 cursor-pointer py-1 min-h-[48px] transition-all active:scale-95 ${
-                activeSection === "notes" 
+                activeMobileTab === 'notes'
                   ? "text-[var(--accent-primary)] font-bold" 
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-medium"
               }`}
             >
-              <BookOpen size={18} strokeWidth={activeSection === "notes" ? 2.5 : 1.8} />
+              <BookOpen size={18} strokeWidth={activeMobileTab === 'notes' ? 2.5 : 1.8} />
               <span className="text-[10px] tracking-tight truncate">Brain</span>
             </button>
 
             {/* 6. More Workspaces Drawer */}
             <button
               type="button"
+              aria-current={activeMobileTab === 'more' ? 'page' : undefined}
               onClick={() => setShowMobileMoreSheet(true)}
               className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 bg-transparent border-0 cursor-pointer py-1 min-h-[48px] transition-all active:scale-95 ${
-                showMobileMoreSheet || (activeSection !== "tasks" && activeSection !== "focus" && activeSection !== "notes")
+                activeMobileTab === 'more'
                   ? "text-[var(--accent-primary)] font-bold" 
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-medium"
               }`}
             >
-              <Grid3X3 size={18} strokeWidth={showMobileMoreSheet || (activeSection !== "tasks" && activeSection !== "focus" && activeSection !== "notes") ? 2.5 : 1.8} />
+              <Grid3X3 size={18} strokeWidth={activeMobileTab === 'more' ? 2.5 : 1.8} />
               <span className="text-[10px] tracking-tight truncate">More</span>
             </button>
           </nav>
-        )}
+          );
+        })()}
       </main>
 
       {/* Mobile Quick Action Sheet */}
@@ -1313,19 +1266,15 @@ export default function App() {
             onClose={() => setShowCommandPalette(false)}
             onNavigate={(sec) => { 
               if (sec === 'tasks') {
-                setActiveSection('tasks');
-                setTaskViewMode('matrix');
+                navigateTo('tasks', 'dashboard');
               } else if (sec === 'list') {
-                setActiveSection('tasks');
-                setTaskViewMode('list');
+                navigateTo('tasks', 'list');
               } else if (sec === 'projects') {
-                setActiveSection('tasks');
-                setTaskViewMode('projects');
+                navigateTo('tasks', 'projects');
               } else if (sec === 'sheet') {
-                setActiveSection('tasks');
-                setTaskViewMode('sheet');
+                navigateTo('tasks', 'sheet');
               } else {
-                setActiveSection(sec);
+                navigateTo(sec);
               }
               setShowCommandPalette(false); 
             }}

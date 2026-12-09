@@ -77,10 +77,10 @@ export const UserProfileMenu = ({
         {/* Name & Subtitle - Desktop Only */}
         <div className="hidden xl:flex flex-col text-left leading-tight pr-1">
           <span className="text-xs font-bold text-[var(--text-primary)] whitespace-nowrap">
-            {user.name || "Prasad Sangale"}
+            {user.name || "Local Account"}
           </span>
           <span className="text-[10px] text-[var(--text-secondary)] font-medium whitespace-nowrap">
-            Executive & Knowledge Lead
+            Workspace Account
           </span>
         </div>
 

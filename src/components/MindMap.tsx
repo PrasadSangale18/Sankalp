@@ -1,8 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import type { Item, PillarId } from '../types';
-import { CanvasWorkspace } from './canvas/CanvasWorkspace';
-import { HyperMindMapView } from './canvas/HyperMindMapView';
+import { SankalpLoadingFallback } from './common/SankalpLoadingFallback';
 import { Share2, Layers, GitBranch } from 'lucide-react';
+
+const CanvasWorkspace = lazy(() => import('./canvas/CanvasWorkspace').then(m => ({ default: m.CanvasWorkspace })));
+const HyperMindMapView = lazy(() => import('./canvas/HyperMindMapView').then(m => ({ default: m.HyperMindMapView })));
 
 export interface MindMapProps {
   onEditTask: (item: Item) => void;
@@ -83,7 +85,8 @@ export const MindMap: React.FC<MindMapProps> = ({
 
       {/* Main Workspace Body */}
       <div className="flex-1 relative overflow-hidden">
-        {activeEngine === 'mindmap' && (
+        <Suspense fallback={<SankalpLoadingFallback message="Loading visual brain engine..." />}>
+          {activeEngine === 'mindmap' && (
           <HyperMindMapView 
             onEditTask={onEditTask}
           />
@@ -109,6 +112,7 @@ export const MindMap: React.FC<MindMapProps> = ({
             hideViewSwitcher={true}
           />
         )}
+        </Suspense>
       </div>
     </div>
   );

@@ -21,6 +21,7 @@ export const syncState = {
   syncPrivate: getInitialSyncPrivate(),
   errorMsg: '',
   pendingConflictResolution: false,
+  schemaMismatch: false,
   conflictCounts: { local: 0, remote: 0 }
 };
 
@@ -109,6 +110,202 @@ export async function resolveConflict(decision: 'merge' | 'upload' | 'use_cloud'
   triggerSync();
 }
 
+function hasOwn(obj: Record<string, any>, key: string): boolean {
+  return Object.prototype.hasOwnProperty.call(obj, key);
+}
+
+function pickRemoteOrLocal<K extends keyof Item>(
+  remote: Record<string, any>,
+  remoteKey: string,
+  local: Item | undefined,
+  localKey: K
+): Item[K] {
+  if (hasOwn(remote, remoteKey)) {
+    return (remote[remoteKey] ?? undefined) as Item[K];
+  }
+  return (local ? local[localKey] : undefined) as Item[K];
+}
+
+export function serializeItemForRemote(p: Item, userId: string): Record<string, any> {
+  return {
+    id: p.id,
+    user_id: userId,
+    type: p.type,
+    title: p.title,
+    body: p.body,
+    raw_text: p.rawText,
+    raw_body: p.rawBody ?? null,
+    cleaned_title: p.cleanedTitle,
+    cleaned_body: p.cleanedBody,
+    pillar: p.pillar,
+    domain_id: p.domainId,
+    quadrant: p.quadrant,
+    difficulty: p.difficulty,
+    est_minutes: p.estMinutes,
+    deadline: p.deadline,
+    status: p.status,
+    priority: p.priority ?? null,
+    completed_at: p.completedAt ?? null,
+    project_id: p.projectId,
+    goal_id: p.goalId,
+    parent_id: p.parentId ?? null,
+    delegated_to: p.delegatedTo,
+    category: p.category,
+    color: p.color,
+    pinned: p.pinned ?? false,
+    is_favorite: p.isFavorite ?? null,
+    notebook_id: p.notebookId ?? null,
+    thumbnail_url: p.thumbnailUrl ?? null,
+    has_audio: p.hasAudio ?? null,
+    audio_duration: p.audioDuration ?? null,
+    is_locked: p.isLocked ?? null,
+    drawing_data: p.drawingData ?? null,
+    author_name: p.authorName ?? null,
+    author_avatar: p.authorAvatar ?? null,
+    checklists: p.checklists ?? null,
+    quote_author: p.quoteAuthor ?? null,
+    quote_doodle: p.quoteDoodle ?? null,
+    scheduled_start: p.scheduledStart ?? null,
+    resistance_reason: p.resistanceReason ?? null,
+    micro_starter: p.microStarter ?? null,
+    subtasks_list: p.subtasksList ?? null,
+    habit_anchor: p.habitAnchor ?? null,
+    habit_history: p.habitHistory ?? null,
+    habit_streak: p.habitStreak ?? null,
+    elastic_minimum: p.elasticMinimum ?? null,
+    elastic_days: p.elasticDays ?? null,
+    target_date: p.targetDate ?? null,
+    is_mvp_pruned: p.isMvpPruned ?? null,
+    energy_rating: p.energyRating ?? null,
+    mood_sentiment: p.moodSentiment ?? null,
+    postponed_count: p.postponedCount ?? null,
+    actual_minutes: p.actualMinutes ?? null,
+    estimation_multiplier: p.estimationMultiplier ?? null,
+    tags: p.tags ?? [],
+    links: p.links ?? [],
+    is_private: p.isPrivate ?? false,
+    split_from_id: p.splitFromId,
+    is_archived: p.isArchived ?? false,
+    is_priority: p.isPriority ?? false,
+    import_batch_id: p.importBatchId,
+    breakdown_batch_id: p.breakdownBatchId ?? null,
+    ai_reviewed: p.aiReviewed ?? null,
+    import_source: p.importSource,
+    created_at: p.createdAt,
+    updated_at: p.updatedAt,
+    deleted_at: p.deletedAt,
+  };
+}
+
+export function deserializeRemoteItem(remote: Record<string, any>, local?: Item): Item {
+  return {
+    id: remote.id,
+    type: remote.type as Item['type'],
+    title: remote.title,
+    body: remote.body || undefined,
+    rawText: remote.raw_text || undefined,
+    rawBody: pickRemoteOrLocal(remote, 'raw_body', local, 'rawBody'),
+    cleanedTitle: remote.cleaned_title || undefined,
+    cleanedBody: remote.cleaned_body || undefined,
+    pillar: remote.pillar || undefined,
+    domainId: remote.domain_id || undefined,
+    quadrant: remote.quadrant || undefined,
+    difficulty: remote.difficulty || undefined,
+    estMinutes: remote.est_minutes ?? undefined,
+    deadline: remote.deadline ?? undefined,
+    status: remote.status || undefined,
+    priority: pickRemoteOrLocal(remote, 'priority', local, 'priority'),
+    completedAt: pickRemoteOrLocal(remote, 'completed_at', local, 'completedAt'),
+    projectId: remote.project_id || undefined,
+    goalId: remote.goal_id || undefined,
+    parentId: pickRemoteOrLocal(remote, 'parent_id', local, 'parentId'),
+    delegatedTo: remote.delegated_to || undefined,
+    category: remote.category || undefined,
+    color: remote.color || undefined,
+    pinned: remote.pinned ?? false,
+    isFavorite: pickRemoteOrLocal(remote, 'is_favorite', local, 'isFavorite'),
+    notebookId: pickRemoteOrLocal(remote, 'notebook_id', local, 'notebookId'),
+    thumbnailUrl: pickRemoteOrLocal(remote, 'thumbnail_url', local, 'thumbnailUrl'),
+    hasAudio: pickRemoteOrLocal(remote, 'has_audio', local, 'hasAudio'),
+    audioDuration: pickRemoteOrLocal(remote, 'audio_duration', local, 'audioDuration'),
+    isLocked: pickRemoteOrLocal(remote, 'is_locked', local, 'isLocked'),
+    drawingData: pickRemoteOrLocal(remote, 'drawing_data', local, 'drawingData'),
+    authorName: pickRemoteOrLocal(remote, 'author_name', local, 'authorName'),
+    authorAvatar: pickRemoteOrLocal(remote, 'author_avatar', local, 'authorAvatar'),
+    checklists: pickRemoteOrLocal(remote, 'checklists', local, 'checklists'),
+    quoteAuthor: pickRemoteOrLocal(remote, 'quote_author', local, 'quoteAuthor'),
+    quoteDoodle: pickRemoteOrLocal(remote, 'quote_doodle', local, 'quoteDoodle'),
+    scheduledStart: pickRemoteOrLocal(remote, 'scheduled_start', local, 'scheduledStart'),
+    resistanceReason: pickRemoteOrLocal(remote, 'resistance_reason', local, 'resistanceReason'),
+    microStarter: pickRemoteOrLocal(remote, 'micro_starter', local, 'microStarter'),
+    subtasksList: pickRemoteOrLocal(remote, 'subtasks_list', local, 'subtasksList'),
+    habitAnchor: pickRemoteOrLocal(remote, 'habit_anchor', local, 'habitAnchor'),
+    habitHistory: pickRemoteOrLocal(remote, 'habit_history', local, 'habitHistory'),
+    habitStreak: pickRemoteOrLocal(remote, 'habit_streak', local, 'habitStreak'),
+    elasticMinimum: pickRemoteOrLocal(remote, 'elastic_minimum', local, 'elasticMinimum'),
+    elasticDays: pickRemoteOrLocal(remote, 'elastic_days', local, 'elasticDays'),
+    targetDate: pickRemoteOrLocal(remote, 'target_date', local, 'targetDate'),
+    isMvpPruned: pickRemoteOrLocal(remote, 'is_mvp_pruned', local, 'isMvpPruned'),
+    energyRating: pickRemoteOrLocal(remote, 'energy_rating', local, 'energyRating'),
+    moodSentiment: pickRemoteOrLocal(remote, 'mood_sentiment', local, 'moodSentiment'),
+    postponedCount: pickRemoteOrLocal(remote, 'postponed_count', local, 'postponedCount'),
+    actualMinutes: pickRemoteOrLocal(remote, 'actual_minutes', local, 'actualMinutes'),
+    estimationMultiplier: pickRemoteOrLocal(remote, 'estimation_multiplier', local, 'estimationMultiplier'),
+    tags: remote.tags ?? [],
+    links: remote.links ?? [],
+    isPrivate: remote.is_private ?? false,
+    splitFromId: remote.split_from_id || undefined,
+    isArchived: remote.is_archived ?? false,
+    isPriority: remote.is_priority ?? false,
+    importBatchId: remote.import_batch_id || undefined,
+    breakdownBatchId: pickRemoteOrLocal(remote, 'breakdown_batch_id', local, 'breakdownBatchId'),
+    aiReviewed: pickRemoteOrLocal(remote, 'ai_reviewed', local, 'aiReviewed'),
+    importSource: remote.import_source || undefined,
+    createdAt: remote.created_at,
+    updatedAt: remote.updated_at,
+    deletedAt: remote.deleted_at || undefined,
+  };
+}
+
+export function coalesceOutbox<T extends { id?: number; action: 'put' | 'delete'; payload: any }>(entries: T[]): {
+  puts: Item[];
+  deletes: string[];
+  processedIds: number[];
+} {
+  const latestByItemId = new Map<string, { action: 'put' | 'delete'; payload: any }>();
+  const processedIds: number[] = [];
+
+  for (const entry of entries) {
+    if (entry.id !== undefined) processedIds.push(entry.id);
+    const itemId = entry.payload?.id;
+    if (typeof itemId === 'string' && itemId) {
+      latestByItemId.set(itemId, { action: entry.action, payload: entry.payload });
+    }
+  }
+
+  const puts: Item[] = [];
+  const deletes: string[] = [];
+  for (const [itemId, op] of latestByItemId.entries()) {
+    if (op.action === 'put') {
+      puts.push(op.payload as Item);
+    } else {
+      deletes.push(itemId);
+    }
+  }
+  return { puts, deletes, processedIds };
+}
+
+function isSchemaParityError(err: any): boolean {
+  const code = String(err?.code || '');
+  const msg = String(err?.message || err?.details || err?.hint || '');
+  return (
+    code === 'PGRST204' ||
+    code === '42703' ||
+    /Could not find the ['"]?.+['"]? column of ['"]?items['"]?/i.test(msg) ||
+    /column .+ of relation ['"]?items['"]? does not exist/i.test(msg)
+  );
+}
+
 export async function triggerSync() {
   if (!hasSupabase || syncInProgress || syncState.pendingConflictResolution) return;
   const isOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
@@ -129,7 +326,6 @@ export async function triggerSync() {
       return;
     }
 
-    // 0. First Sign-In Conflict Check
     // 0. First Sign-In Conflict Check
     const metaTime = await db.syncMeta.get('lastSyncTime');
     const lastSyncTime = metaTime ? Number(metaTime.value) : 0;
@@ -153,60 +349,37 @@ export async function triggerSync() {
       }
     }
 
-    // 1. Push Outbox
+    // 1. Push Outbox (coalesced per item id to avoid duplicate PK conflict inside a batch)
     const outboxItems = await db.outbox.orderBy('createdAt').toArray();
     if (outboxItems.length > 0) {
-      const puts = outboxItems.filter(i => i.action === 'put').map(i => i.payload);
-      
+      const { puts, deletes, processedIds } = coalesceOutbox(outboxItems);
+
       if (puts.length > 0) {
-        // Upsert to Supabase
         const { error } = await supabase.from('items').upsert(
-          puts.map(p => ({
-            id: p.id,
-            user_id: session.user.id,
-            type: p.type,
-            title: p.title,
-            body: p.body,
-            raw_text: p.rawText,
-            cleaned_title: p.cleanedTitle,
-            cleaned_body: p.cleanedBody,
-            pillar: p.pillar,
-            domain_id: p.domainId,
-            quadrant: p.quadrant,
-            difficulty: p.difficulty,
-            est_minutes: p.estMinutes,
-            deadline: p.deadline,
-            status: p.status,
-            project_id: p.projectId,
-            goal_id: p.goalId,
-            delegated_to: p.delegatedTo,
-            category: p.category,
-            color: p.color,
-            pinned: p.pinned ?? false,
-            tags: p.tags ?? [],
-            links: p.links ?? [],
-            is_private: p.isPrivate ?? false,
-            split_from_id: p.splitFromId,
-            is_archived: p.isArchived ?? false,
-            is_priority: p.isPriority ?? false,
-            import_batch_id: p.importBatchId,
-            import_source: p.importSource,
-            created_at: p.createdAt,
-            updated_at: p.updatedAt,
-            deleted_at: p.deletedAt
-          }))
+          puts.map(p => serializeItemForRemote(p, session.user.id))
         );
-        if (error) throw error;
+        if (error) {
+          if (isSchemaParityError(error)) {
+            syncState.schemaMismatch = true;
+            throw new Error(
+              'Cloud database schema needs migration 002_item_parity.sql before extended task/habit/goal fields can sync. Local data remains safely queued.'
+            );
+          }
+          throw error;
+        }
       }
 
-      const deletes = outboxItems.filter(i => i.action === 'delete').map(i => i.payload.id);
       if (deletes.length > 0) {
         const { error: delError } = await supabase.from('items').delete().in('id', deletes);
         if (delError) throw delError;
       }
 
-      // Cleanup outbox
-      await db.outbox.bulkDelete(outboxItems.map(i => i.id!));
+      syncState.schemaMismatch = false;
+      if (processedIds.length > 0) {
+        await db.outbox.bulkDelete(processedIds);
+      }
+    } else {
+      syncState.schemaMismatch = false;
     }
 
     // 2. Pull Changes in Pages with Composite Cursor (updated_at, id)
@@ -257,41 +430,7 @@ export async function triggerSync() {
           continue; // local is newer or same
         }
 
-        const parsed: Item = {
-          id: remote.id,
-          type: remote.type as any,
-          title: remote.title,
-          body: remote.body || undefined,
-          rawText: remote.raw_text || undefined,
-          cleanedTitle: remote.cleaned_title || undefined,
-          cleanedBody: remote.cleaned_body || undefined,
-          pillar: remote.pillar || undefined,
-          domainId: remote.domain_id || undefined,
-          quadrant: remote.quadrant || undefined,
-          difficulty: remote.difficulty || undefined,
-          estMinutes: remote.est_minutes ?? undefined,
-          deadline: remote.deadline ?? undefined,
-          status: remote.status || undefined,
-          projectId: remote.project_id || undefined,
-          goalId: remote.goal_id || undefined,
-          delegatedTo: remote.delegated_to || undefined,
-          category: remote.category || undefined,
-          color: remote.color || undefined,
-          pinned: remote.pinned ?? false,
-          tags: remote.tags ?? [],
-          links: remote.links ?? [],
-          isPrivate: remote.is_private ?? false,
-          splitFromId: remote.split_from_id || undefined,
-          isArchived: remote.is_archived ?? false,
-          isPriority: remote.is_priority ?? false,
-          importBatchId: remote.import_batch_id || undefined,
-          importSource: remote.import_source || undefined,
-          createdAt: remote.created_at,
-          updatedAt: remote.updated_at,
-          deletedAt: remote.deleted_at || undefined
-        };
-
-        toPut.push(parsed);
+        toPut.push(deserializeRemoteItem(remote, local));
       }
 
       if (toPut.length > 0) {

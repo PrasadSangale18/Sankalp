@@ -11,6 +11,10 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, []);
 
   const addToast = useCallback((title: string, message?: string, type: ToastType = 'info') => {
+    // Only surface critical warnings and errors so routine actions never spam the workspace
+    if (type !== 'error' && type !== 'warning') {
+      return;
+    }
     const id = Math.random().toString(36).substring(2, 9);
     const newToast: ToastItem = { id, title, message, type };
 
@@ -19,12 +23,12 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (prev.some((t) => t.title === title && t.message === message)) {
         return prev;
       }
-      return [...prev.slice(-2), newToast]; // Max 3 visible
+      return [...prev.slice(-1), newToast]; // Max 2 visible critical alerts
     });
 
     window.setTimeout(() => {
       removeToast(id);
-    }, 2500);
+    }, 3500);
   }, [removeToast]);
 
   return (

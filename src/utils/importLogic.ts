@@ -46,6 +46,42 @@ export function checkSensitiveData(text: string): boolean {
   return SENSITIVE_REGEXES.some(r => r.rx.test(text));
 }
 
+export function findSensitiveReason(text: string): string | null {
+  for (const rule of SENSITIVE_REGEXES) {
+    if (rule.rx.test(text)) return rule.reason;
+  }
+  return null;
+}
+
+/**
+ * Screens raw text line-by-line before any AI transmission or import storage,
+ * stripping credential/ID/card/OTP lines and returning the safe text + redacted metadata.
+ */
+export function screenSensitiveLines(text: string): {
+  safeText: string;
+  blockedCount: number;
+  blockedItems: BlockedItem[];
+} {
+  const lines = text.split('\n');
+  const safeLines: string[] = [];
+  const blockedItems: BlockedItem[] = [];
+
+  lines.forEach((line, idx) => {
+    const reason = findSensitiveReason(line);
+    if (reason) {
+      blockedItems.push({ line: idx + 1, reason, masked: '****' });
+    } else {
+      safeLines.push(line);
+    }
+  });
+
+  return {
+    safeText: safeLines.join('\n'),
+    blockedCount: blockedItems.length,
+    blockedItems,
+  };
+}
+
 export function splitDashChain(item: ImportItem, newIdGenerator: () => string): ImportItem[] {
   const parts = item.suggestedTitle.split(' - ').map(p => p.trim()).filter(Boolean);
   if (parts.length < 2) return [item];
@@ -88,15 +124,7 @@ export function parseImport(text: string, existingItems: Item[]): ImportResult {
     if (!raw.trim()) return;
 
     // Sensitive Guard
-    const sensitiveRegexes: { rx: RegExp, reason: string }[] = [
-      { rx: /\b\d{4}[\s-]?\d{4}[\s-]?\d{4}\b/, reason: '12-digit ID' },
-      { rx: /\b[A-Z]{5}\d{4}[A-Z]\b/i, reason: 'PAN-like' },
-      { rx: /(?:(?:password|passwd|pwd)\s*[:=]\s*\S+)|(?:\b(?:otp|one-time\s+password)\b(?:\s*[:=]|\s+is)?\s*\d{4,8})/i, reason: 'Password/OTP' },
-      { rx: /\b(?:\d[ -]*?){13,16}\b/, reason: '13-16 digit Card' },
-      { rx: /\b\d{10,}\b/, reason: 'Long numeric ID' }
-    ];
-
-    for (const rule of sensitiveRegexes) {
+    for (const rule of SENSITIVE_REGEXES) {
       if (rule.rx.test(raw)) {
         result.blockedCount++;
         result.blockedItems.push({

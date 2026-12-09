@@ -35,10 +35,47 @@ CREATE TABLE items (
     is_priority boolean DEFAULT false,
     import_batch_id text,
     import_source text,
+    priority text,
+    completed_at bigint,
+    parent_id text,
+    is_favorite boolean DEFAULT false,
+    notebook_id text,
+    raw_body text,
+    thumbnail_url text,
+    has_audio boolean,
+    audio_duration text,
+    is_locked boolean,
+    drawing_data text,
+    author_name text,
+    author_avatar text,
+    checklists jsonb,
+    quote_author text,
+    quote_doodle boolean,
+    scheduled_start text,
+    resistance_reason text,
+    micro_starter text,
+    subtasks_list jsonb,
+    habit_anchor text,
+    habit_history jsonb,
+    habit_streak integer,
+    elastic_minimum text,
+    elastic_days jsonb,
+    target_date bigint,
+    is_mvp_pruned boolean,
+    energy_rating integer,
+    mood_sentiment text,
+    postponed_count integer,
+    actual_minutes integer,
+    estimation_multiplier double precision,
+    breakdown_batch_id text,
+    ai_reviewed boolean,
     created_at bigint NOT NULL,
     updated_at bigint NOT NULL,
     deleted_at bigint
 );
+
+CREATE INDEX IF NOT EXISTS idx_items_user_updated_cursor
+    ON items (user_id, updated_at, id);
 
 ALTER TABLE items ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "Items owner isolation" ON items 

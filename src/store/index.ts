@@ -13,6 +13,7 @@ interface LifeOSState {
   // Actions
   setShowPrivate: (val: boolean) => void;
   init: () => Promise<void>;
+  reloadFromDb: () => Promise<void>;
   setUser: (user: User | null) => Promise<void>;
   
   // Generic Item CRUD
@@ -28,7 +29,7 @@ interface LifeOSState {
 
   // Backup & Restore
   exportData: () => Promise<string>;
-  importData: (jsonData: string) => Promise<void>;
+  importData: (jsonData: string, mode?: 'replace' | 'merge') => Promise<void>;
   
   // Convenience for tasks
   toggleTaskStatus: (id: string) => Promise<void>;
@@ -115,29 +116,15 @@ export const useStore = create<LifeOSState>((set) => ({
         }
       }
 
-      // Auto-sanitize and purge any sensitive, medical, or disrespectful phrases from Dexie database automatically
+      // Ensure legacy notes have a valid pillar assigned without modifying active user items destructively
       if (!isTest && items.length > 0) {
         try {
-          const sensitivePurgeRegex = /varicocele|urologist|ketoconazole|dandruff|weak eyesight|red veins|pushup|shampoo|haircut after body|overthinking body issues|calling yourself dumb|wine shop|petrol pump|buying 10 courses|ask family/i;
-
           let modified = false;
           for (const item of items) {
-            const hasSensitiveData = Boolean(
-              (item.title && sensitivePurgeRegex.test(item.title)) ||
-              (item.body && sensitivePurgeRegex.test(item.body)) ||
-              (item.tags && item.tags.some(t => sensitivePurgeRegex.test(t)))
-            );
-
-            if (hasSensitiveData) {
-              await db.items.delete(item.id);
-              modified = true;
-              continue;
-            }
-
-            // Ensure legacy notes have a valid pillar assigned so they never vanish under pillar filters
             if (item.type === 'note' && !item.pillar) {
-              item.pillar = 'mental';
-              await db.items.put(item);
+              const updatedItem = { ...item, pillar: 'mental' as const, updatedAt: Date.now() };
+              await db.items.put(updatedItem);
+              await pushToOutbox('put', updatedItem);
               modified = true;
             }
           }
@@ -145,14 +132,14 @@ export const useStore = create<LifeOSState>((set) => ({
           if (modified) {
             items = await db.items.toArray();
           }
-        } catch (sanitizeErr) {
-          console.warn('Silent database sanitization notice:', sanitizeErr);
+        } catch (normalizeErr) {
+          console.warn('Database pillar normalization notice:', normalizeErr);
         }
       }
 
       const defaultUser = isTest 
         ? null 
-        : { name: 'Prasad Sangale', email: 'prasad@sankalp.internal' };
+        : { name: 'Workspace Owner', email: 'local@sankalp.internal' };
 
       set({
         items,
@@ -164,9 +151,14 @@ export const useStore = create<LifeOSState>((set) => ({
       const isTest = typeof import.meta !== 'undefined' && import.meta.env?.MODE === 'test';
       set({
         isLoaded: true,
-        user: isTest ? null : { name: 'Prasad Sangale', email: 'prasad@sankalp.internal' }
+        user: isTest ? null : { name: 'Workspace Owner', email: 'local@sankalp.internal' }
       });
     }
+  },
+
+  reloadFromDb: async () => {
+    const all = await db.items.toArray();
+    set({ items: all });
   },
 
   seedDefaultData: async () => {
@@ -345,47 +337,96 @@ export const useStore = create<LifeOSState>((set) => ({
   exportData: async () => {
     const items = await db.items.toArray();
     const snapshots = await db.snapshots.toArray();
-    return JSON.stringify({ items, snapshots }, null, 2);
+    return JSON.stringify(
+      {
+        schema_version: 1,
+        exported_at: new Date().toISOString(),
+        app: 'Sankalp Life OS',
+        items,
+        snapshots,
+      },
+      null,
+      2
+    );
   },
 
-  importData: async (jsonData: string) => {
+  importData: async (jsonData: string, mode: 'replace' | 'merge' = 'replace') => {
     const data = JSON.parse(jsonData);
-    if (!data || typeof data !== 'object' || !Array.isArray(data.items)) {
+    const rawItems = Array.isArray(data?.items)
+      ? data.items
+      : Array.isArray(data?.data?.items)
+      ? data.data.items
+      : null;
+
+    if (!data || typeof data !== 'object' || !Array.isArray(rawItems)) {
       throw new Error('Invalid backup file: missing items array');
     }
-    const validItems: Item[] = data.items.filter(
-      (i: unknown): i is Item =>
-        Boolean(i && typeof i === 'object' && typeof (i as Item).id === 'string' && typeof (i as Item).title === 'string')
-    );
-    if (data.items.length > 0 && validItems.length === 0) {
+
+    const nowTs = Date.now();
+    const dedupMap = new Map<string, Item>();
+    for (const candidate of rawItems) {
+      if (
+        candidate &&
+        typeof candidate === 'object' &&
+        typeof (candidate as Item).id === 'string' &&
+        (candidate as Item).id.trim().length > 0 &&
+        typeof (candidate as Item).title === 'string'
+      ) {
+        const item = candidate as Item;
+        dedupMap.set(item.id, {
+          ...item,
+          type: item.type || 'task',
+          createdAt: typeof item.createdAt === 'number' ? item.createdAt : nowTs,
+          updatedAt: typeof item.updatedAt === 'number' ? item.updatedAt : nowTs,
+        });
+      }
+    }
+    const dedupedItems = Array.from(dedupMap.values());
+    if (rawItems.length > 0 && dedupedItems.length === 0) {
       throw new Error('Invalid backup file: no valid items found');
     }
-    const validSnapshots = Array.isArray(data.snapshots)
-      ? data.snapshots.filter((s: unknown) => Boolean(s && typeof s === 'object' && typeof (s as { id?: unknown }).id === 'string'))
+
+    const rawSnapshots = Array.isArray(data.snapshots)
+      ? data.snapshots
+      : Array.isArray(data?.data?.snapshots)
+      ? data.data.snapshots
       : [];
+    const validSnapshots = rawSnapshots.filter((s: unknown) =>
+      Boolean(s && typeof s === 'object' && typeof (s as { id?: unknown }).id === 'string')
+    );
 
-    // Create pre-restore snapshot BEFORE clearing
-    const currentItems = await db.items.toArray();
     const snapshotTs = Date.now();
+    let removedIds: string[] = [];
 
-    await db.items.clear();
-    await db.snapshots.clear();
-    await db.snapshots.put({
-      id: `pre-restore-${snapshotTs}`,
-      timestamp: snapshotTs,
-      items: currentItems
+    await db.transaction('rw', [db.items, db.snapshots], async () => {
+      const currentItems = await db.items.toArray();
+      if (mode === 'replace') {
+        const restoredIds = new Set(dedupedItems.map((i) => i.id));
+        removedIds = currentItems.filter((old) => !restoredIds.has(old.id)).map((old) => old.id);
+        await db.items.clear();
+      }
+      if (validSnapshots.length > 0) {
+        await db.snapshots.bulkPut(validSnapshots);
+      }
+      await db.snapshots.put({
+        id: `pre-restore-${snapshotTs}`,
+        timestamp: snapshotTs,
+        items: currentItems
+      });
+      if (dedupedItems.length > 0) {
+        await db.items.bulkPut(dedupedItems);
+      }
     });
 
-    await db.items.bulkAdd(validItems);
-    for (const item of validItems) {
+    for (const removedId of removedIds) {
+      await pushToOutbox('delete', { id: removedId });
+    }
+    for (const item of dedupedItems) {
       await pushToOutbox('put', item);
     }
 
-    if (validSnapshots.length > 0) {
-      await db.snapshots.bulkPut(validSnapshots);
-    }
-
-    set({ items: validItems });
+    const finalItems = await db.items.toArray();
+    set({ items: finalItems });
   },
 
   archiveItem: async (id) => {

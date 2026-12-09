@@ -14,8 +14,7 @@ import {
   Grid3X3, 
   Activity, 
   BookOpen,
-  Check,
-  Inbox
+  Check
 } from 'lucide-react';
 import type { Item, PillarId } from '../../types';
 import { useStore } from '../../store';
@@ -53,6 +52,7 @@ export interface MobileExecutiveDashboardProps {
   };
   renderMatrixContent: () => React.ReactNode;
   renderTelemetryContent?: () => React.ReactNode;
+  initialTab?: 'focus' | 'matrix' | 'telemetry';
 }
 
 export const MobileExecutiveDashboard: React.FC<MobileExecutiveDashboardProps> = ({
@@ -71,8 +71,14 @@ export const MobileExecutiveDashboard: React.FC<MobileExecutiveDashboardProps> =
   stats,
   renderMatrixContent,
   renderTelemetryContent,
+  initialTab = 'focus',
 }) => {
-  const [mobileTab, setMobileTab] = useState<'focus' | 'matrix' | 'telemetry'>('focus');
+  const [mobileTab, setMobileTab] = useState<'focus' | 'matrix' | 'telemetry'>(initialTab);
+  const [prevInitialTab, setPrevInitialTab] = useState<'focus' | 'matrix' | 'telemetry'>(initialTab);
+  if (initialTab !== prevInitialTab) {
+    setPrevInitialTab(initialTab);
+    setMobileTab(initialTab);
+  }
   const toggleTaskStatus = useStore(s => s.toggleTaskStatus);
   const updateItem = useStore(s => s.updateItem);
   const addItem = useStore(s => s.addItem);
@@ -298,6 +304,7 @@ export const MobileExecutiveDashboard: React.FC<MobileExecutiveDashboardProps> =
           onClick={() => {
             hapticTap();
             setMobileTab('focus');
+            onViewChange?.('dashboard');
           }}
           className="flex-1 py-1.5 px-1 rounded-xl text-[11px] min-[360px]:text-xs font-bold flex items-center justify-center gap-1 min-[360px]:gap-1.5 transition-all cursor-pointer select-none whitespace-nowrap"
           style={{
@@ -313,6 +320,7 @@ export const MobileExecutiveDashboard: React.FC<MobileExecutiveDashboardProps> =
           onClick={() => {
             hapticTap();
             setMobileTab('matrix');
+            onViewChange?.('matrix');
           }}
           className="flex-1 py-1.5 px-1 rounded-xl text-[11px] min-[360px]:text-xs font-bold flex items-center justify-center gap-1 min-[360px]:gap-1.5 transition-all cursor-pointer select-none whitespace-nowrap"
           style={{
@@ -661,7 +669,7 @@ export const MobileExecutiveDashboard: React.FC<MobileExecutiveDashboardProps> =
             }}
           >
             <form onSubmit={handleMobileParkDistraction} className="flex items-center gap-2">
-              <Inbox size={15} className="text-[var(--text-tertiary)] shrink-0 pl-0.5" />
+              <Sparkles size={15} className="text-[var(--text-tertiary)] shrink-0 pl-0.5" />
               <input
                 type="text"
                 value={mobileParkingText}

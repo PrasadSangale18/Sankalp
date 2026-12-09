@@ -195,5 +195,22 @@ describe('Export and Prompt-Wise AI Logic', () => {
     expect(tsv).toContain(`'-1+1`);
     expect(tsv).toContain(`'@macro`);
   });
+
+  it('escapes formula injection payloads in Excel XML exports (CWE-1236)', () => {
+    const maliciousItem: Item = {
+      id: 'inj-xml-1',
+      type: 'task',
+      title: '=cmd|" /C calc"!A0',
+      body: '+1+1',
+      pillar: 'mental',
+      tags: ['@formula'],
+      createdAt: 1700000000000,
+      updatedAt: 1700000000000,
+    };
+    const xml = exportToExcelXML([maliciousItem]);
+    expect(xml).toContain(`<Data ss:Type="String">&apos;=cmd|`);
+    expect(xml).toContain(`<Data ss:Type="String">&apos;+1+1</Data>`);
+    expect(xml).toContain(`<Data ss:Type="String">&apos;@formula</Data>`);
+  });
 });
 

@@ -22,12 +22,13 @@ import {
   EyeOff, 
   Plus, 
   Compass, 
-  Inbox
+  Sparkles
 } from 'lucide-react';
 import type { Item } from '../../types';
 import { soundEngine } from '../../utils/soundEngine';
 import { hapticSuccess, hapticTap } from '../../utils/haptics';
 import { generateSmartTaskSubtasks } from '../../utils/taskSubtasks';
+import { selectPrioritizedGoals } from '../../utils/prioritization';
 
 interface NextBestActionCockpitProps {
   task: Item | null;
@@ -40,6 +41,7 @@ interface NextBestActionCockpitProps {
   isFocusMode: boolean;
   onToggleFocusMode: () => void;
   goals: Item[];
+  allItems?: Item[];
   onGenerateActionsForGoal?: (goal: Item) => void;
   onAddTaskClick?: (quadrantId: string) => void;
 }
@@ -63,6 +65,7 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
   isFocusMode,
   onToggleFocusMode,
   goals,
+  allItems,
   onGenerateActionsForGoal,
   onAddTaskClick,
 }) => {
@@ -174,14 +177,12 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
     return null;
   }, [task, goals]);
 
-  // Detect Stalled Goals (Active goals with 0 pending tasks)
-  const stalledGoals = useMemo(() => {
-    return goals.filter(g => {
-      if (g.status === 'done') return false;
-      // In a real database, check if any task links to this goal
-      return true; // flagged for proactive execution
-    }).slice(0, 1);
-  }, [goals]);
+  // Detect Stalled Goals first (Active goals with 0 pending linked tasks), fallback to top active goal
+  const { stalledGoals: trulyStalledGoals, allActiveGoals } = useMemo(() => {
+    return selectPrioritizedGoals(goals, allItems ?? (task ? [task] : []));
+  }, [goals, allItems, task]);
+  const stalledGoals = useMemo(() => allActiveGoals.slice(0, 1), [allActiveGoals]);
+  const isGoalStalled = trulyStalledGoals.length > 0 && stalledGoals[0]?.id === trulyStalledGoals[0]?.id;
 
   // Parking Lot submission handler
   const handleParkDistraction = (e: React.FormEvent) => {
@@ -594,7 +595,7 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
             <div>
               <div className="flex items-center gap-1.5">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
-                  Goal-to-Action Bridge
+                  {isGoalStalled ? 'Stalled Goal · Needs Next Steps' : 'Goal-to-Action Bridge'}
                 </span>
               </div>
               <p className="text-xs font-medium text-[var(--text-primary)]">
@@ -624,7 +625,7 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
       <div className="p-3 rounded-2xl border bg-[var(--bg-surface)] border-[var(--border-default)] shadow-xs">
         <form onSubmit={handleParkDistraction} className="flex items-center gap-2">
           <div className="flex items-center gap-1.5 text-[var(--text-tertiary)] pl-1 shrink-0">
-            <Inbox size={15} />
+            <Sparkles size={15} />
             <span className="text-xs font-mono font-bold uppercase tracking-wider hidden sm:inline">
               Distraction Parking:
             </span>

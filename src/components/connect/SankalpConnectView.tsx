@@ -101,7 +101,7 @@ const DEFAULT_CAREER_PROFILE: CareerProfile = {
 const DEFAULT_CAREER_POSTS: CareerPost[] = [
   {
     id: 'cp-1',
-    author: 'Prasad Sangale',
+    author: 'Workspace Owner',
     headline: 'Builder & Systems Thinker',
     content:
       'Replaced scattered to-do lists with a single 1-Task Focus Lock and Eisenhower execution system. Output beats passive consumption every time.',
@@ -251,7 +251,7 @@ export const SankalpConnectView: React.FC<SankalpConnectViewProps> = ({ initialM
     };
   }, [items]);
 
-  const displayName = user?.name || 'Prasad Sangale';
+  const displayName = user?.name || 'Workspace Owner';
   const initials = displayName
     .split(/\s+/)
     .map((p) => p[0])
@@ -335,13 +335,19 @@ export const SankalpConnectView: React.FC<SankalpConnectViewProps> = ({ initialM
             `Proof of Work: Lv.${telemetry.level} (${telemetry.levelTitle}) · ${telemetry.doneTasksCount} Tasks Shipped · ${telemetry.notesCount} Notes · ${telemetry.focusHours}h Deep Work`,
             `Skills: ${careerProfile.skills.join(' · ')}`,
           ].join('\n')
-        : [
-            `${displayName} — Sankalp FitConnect Athlete Card (${fitnessProfile.goalPhase})`,
-            `${fitnessProfile.headline}`,
-            `Body: ${latestStat.weightKg} kg | ${latestStat.bodyFatPct}% BF | RHR ${latestStat.restingHr} bpm | Sleep ${latestStat.sleepHrs}h`,
-            `Fuel & Output: ${latestStat.proteinG}g Protein | ${latestStat.steps.toLocaleString()} Steps | ${telemetry.physicalDoneCount} Physical Sessions Logged`,
-            `Strength & Speed: Bench ${latestStat.benchKg} kg | Squat ${latestStat.squatKg} kg | Deadlift ${latestStat.deadliftKg} kg | 5K ${latestStat.run5kMin}m`,
-          ].join('\n');
+        : mode === 'feed'
+          ? [
+              `${displayName} — Sankalp Social & Media Hub`,
+              `Curated YouTube videos, Instagram Reels & photo carousels, X posts, and Pinterest visual pins.`,
+              `Proof of Work: Lv.${telemetry.level} (${telemetry.levelTitle}) · ${telemetry.doneTasksCount} Tasks Shipped · ${telemetry.focusHours}h Deep Work`,
+            ].join('\n')
+          : [
+              `${displayName} — Sankalp FitConnect Athlete Card (${fitnessProfile.goalPhase})`,
+              `${fitnessProfile.headline}`,
+              `Body: ${latestStat.weightKg} kg | ${latestStat.bodyFatPct}% BF | RHR ${latestStat.restingHr} bpm | Sleep ${latestStat.sleepHrs}h`,
+              `Fuel & Output: ${latestStat.proteinG}g Protein | ${latestStat.steps.toLocaleString()} Steps | ${telemetry.physicalDoneCount} Physical Sessions Logged`,
+              `Strength & Speed: Bench ${latestStat.benchKg} kg | Squat ${latestStat.squatKg} kg | Deadlift ${latestStat.deadliftKg} kg | 5K ${latestStat.run5kMin}m`,
+            ].join('\n');
 
     try {
       await navigator.clipboard.writeText(text);
@@ -374,25 +380,31 @@ export const SankalpConnectView: React.FC<SankalpConnectViewProps> = ({ initialM
 
   return (
     <div className="space-y-5 pb-12 animate-fade-in">
-      {/* Top Switcher Bar: Career LinkedIn vs Fitness LinkedIn + Public Preview */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      {/* Top Switcher Bar: Career LinkedIn vs Fitness LinkedIn vs Media Feed + Public Preview */}
+      <div className="p-4 sm:p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] flex flex-col xl:flex-row xl:items-center justify-between gap-4">
         <div className="flex items-center gap-3 min-w-0">
           <div className="w-10 h-10 rounded-xl bg-[var(--accent-bg)] border border-[var(--accent-border)] text-[var(--accent-ink)] flex items-center justify-center shrink-0">
-            {mode === 'career' ? <Briefcase size={18} /> : <Dumbbell size={18} />}
+            {mode === 'career' ? <Briefcase size={18} /> : mode === 'feed' ? <Film size={18} /> : <Dumbbell size={18} />}
           </div>
           <div className="min-w-0">
             <h2 className="text-base sm:text-lg font-bold text-[var(--text-primary)] tracking-tight">
-              {mode === 'career' ? 'Sankalp Connect (Professional)' : 'Sankalp FitConnect (Fitness Stats)'}
+              {mode === 'career'
+                ? 'Sankalp Connect (Professional)'
+                : mode === 'feed'
+                  ? 'Sankalp Social Feed (Media & Posts)'
+                  : 'Sankalp FitConnect (Fitness Stats)'}
             </h2>
             <p className="text-xs text-[var(--text-secondary)]">
               {mode === 'career'
                 ? 'LinkedIn-style profile, verified Sankalp proof-of-work metrics, and milestone feed.'
-                : 'Fitness LinkedIn — measure body, strength & vitality states in a public-ready athlete profile.'}
+                : mode === 'feed'
+                  ? 'YouTube videos, Instagram Reels & photo carousels, X posts, and Pinterest visual pins in one hub.'
+                  : 'Fitness LinkedIn — measure body, strength & vitality states in a public-ready athlete profile.'}
             </p>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 shrink-0">
           {/* App Mode Switcher */}
           <div
             role="tablist"
@@ -443,28 +455,30 @@ export const SankalpConnectView: React.FC<SankalpConnectViewProps> = ({ initialM
             </button>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setIsPublicPreview((p) => !p)}
-            className={`px-3 py-1.5 rounded-xl text-xs font-semibold border flex items-center gap-1.5 cursor-pointer transition-all ${
-              isPublicPreview
-                ? 'bg-[var(--accent-bg)] text-[var(--accent-ink)] border-[var(--accent-border)]'
-                : 'bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] border-[var(--border-default)] hover:text-[var(--text-primary)]'
-            }`}
-            title="Preview how other people see your profile & measured stats"
-          >
-            <Eye size={13} />
-            <span>{isPublicPreview ? 'Public View ON' : 'Public View'}</span>
-          </button>
+          <div className="inline-flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setIsPublicPreview((p) => !p)}
+              className={`px-3 py-1.5 rounded-xl text-xs font-semibold border flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-all ${
+                isPublicPreview
+                  ? 'bg-[var(--accent-bg)] text-[var(--accent-ink)] border-[var(--accent-border)]'
+                  : 'bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] border-[var(--border-default)] hover:text-[var(--text-primary)]'
+              }`}
+              title="Preview how other people see your profile & measured stats"
+            >
+              <Eye size={13} />
+              <span>{isPublicPreview ? 'Public View ON' : 'Public View'}</span>
+            </button>
 
-          <button
-            type="button"
-            onClick={handleCopyShareCard}
-            className="px-3 py-1.5 rounded-xl text-xs font-bold sankalp-btn-primary flex items-center gap-1.5 cursor-pointer"
-          >
-            {copiedCard ? <Check size={13} /> : <Share2 size={13} />}
-            <span>{copiedCard ? 'Copied Card' : 'Share Card'}</span>
-          </button>
+            <button
+              type="button"
+              onClick={handleCopyShareCard}
+              className="px-3 py-1.5 rounded-xl text-xs font-bold sankalp-btn-primary flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+            >
+              {copiedCard ? <Check size={13} /> : <Share2 size={13} />}
+              <span>{copiedCard ? 'Copied Card' : 'Share Card'}</span>
+            </button>
+          </div>
         </div>
       </div>
 

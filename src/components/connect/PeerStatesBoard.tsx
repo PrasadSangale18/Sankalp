@@ -200,12 +200,14 @@ export const PeerStatesBoard: React.FC<PeerStatesBoardProps> = ({
     } catch {}
   }, [fitnessPeers]);
 
-  useEffect(() => {
+  const [prevMode, setPrevMode] = useState(mode);
+  if (mode !== prevMode) {
+    setPrevMode(mode);
     setShowForm(false);
     setEditingId(null);
     setSearchQuery('');
     setSelectedId(mode === 'career' ? careerPeers[0]?.id ?? null : fitnessPeers[0]?.id ?? null);
-  }, [mode]);
+  }
 
   const filteredCareerPeers = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -396,7 +398,7 @@ export const PeerStatesBoard: React.FC<PeerStatesBoardProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={mode === 'career' ? 'Filter people...' : 'Filter athletes...'}
-              className="ui-input pl-8 pr-2.5 py-1.5 text-xs w-36 sm:w-44"
+              className="ui-input pl-9 pr-2.5 py-1.5 text-xs w-36 sm:w-44"
             />
           </div>
           {!isPublicPreview && (

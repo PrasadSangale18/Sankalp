@@ -186,8 +186,8 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
         } else {
           // Local-First offline mode: zero friction entry
           const cleanInput = email.trim();
-          let finalName = 'Prasad Sangale';
-          let finalEmail = 'prasad@lifeos.internal';
+          let finalName = 'Workspace Owner';
+          let finalEmail = 'local@sankalp.internal';
 
           if (cleanInput) {
             if (cleanInput.includes('@')) {
@@ -240,10 +240,10 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
           }
         } else {
           // Local-first workspace personalization
-          const cleanName = fullName.trim() || (email.trim() ? (email.includes('@') ? email.split('@')[0] : email.trim()) : 'Prasad Sangale');
+          const cleanName = fullName.trim() || (email.trim() ? (email.includes('@') ? email.split('@')[0] : email.trim()) : 'Workspace Owner');
           const cleanEmail = email.trim() 
             ? (email.includes('@') ? email.trim() : `${email.toLowerCase().replace(/\s+/g, '.')}@sankalp.local`)
-            : 'prasad@lifeos.internal';
+            : 'local@sankalp.internal';
 
           logSecurityEvent('login_success', 'local_first', cleanEmail);
           await handleLoginSuccess({
@@ -294,8 +294,8 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
 
   const handleGuestEntry = async () => {
     await handleLoginSuccess({
-      name: 'Prasad Sangale',
-      email: 'prasad@lifeos.internal'
+      name: 'Workspace Owner',
+      email: 'local@sankalp.internal'
     });
   };
 
@@ -435,7 +435,7 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
                     title="Enter directly into sovereign local IndexedDB workspace"
                   >
                     <Zap size={18} fill="#F59E0B" color="#F59E0B" />
-                    <span>Enter as Prasad Sangale</span>
+                    <span>Enter Local Workspace</span>
                     <ArrowRight size={16} />
                   </button>
                 )}
@@ -448,7 +448,7 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
                     className="auth-link-btn"
                     style={{ fontSize: 12, opacity: 0.85 }}
                   >
-                    {showCustomProfile ? '← Back to Prasad Sangale' : 'Or enter with a custom name'}
+                    {showCustomProfile ? '← Back to Quick Entry' : 'Or enter with a custom name'}
                   </button>
                 </div>
 

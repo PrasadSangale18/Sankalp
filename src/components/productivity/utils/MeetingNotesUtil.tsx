@@ -12,7 +12,7 @@ interface ActionItem {
 export const MeetingNotesUtil: React.FC = () => {
   const [title, setTitle] = useState('Weekly Architectural Sync & Delivery Horizon');
   const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
-  const [attendees, setAttendees] = useState('Prasad (Engineering Lead), System Architect, Frontend Core');
+  const [attendees, setAttendees] = useState('Engineering Lead, System Architect, Frontend Core');
   const [objectives, setObjectives] = useState('Finalize v2.5 production release criteria and verify zero-friction local-first sync.');
   const [agenda, setAgenda] = useState(`1. Review Dexie schema migration stability
 2. Verify Nature-Inspired Green Productivity Theme
@@ -21,7 +21,7 @@ export const MeetingNotesUtil: React.FC = () => {
 - Preserved 100% offline-first Dexie local storage architecture`);
 
   const [actions, setActions] = useState<ActionItem[]>([
-    { id: '1', assignee: 'Prasad', task: 'Deploy verified production build to Vercel edge', dueDate: 'Today', isDone: true },
+    { id: '1', assignee: 'Lead', task: 'Deploy verified production build to Vercel edge', dueDate: 'Today', isDone: true },
     { id: '2', assignee: 'Core Team', task: 'Run integration test suite with 100% pass guarantee', dueDate: 'Tomorrow', isDone: true }
   ]);
 

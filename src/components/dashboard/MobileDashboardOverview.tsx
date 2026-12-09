@@ -47,7 +47,7 @@ interface MobileDashboardOverviewProps {
 }
 
 export const MobileDashboardOverview: React.FC<MobileDashboardOverviewProps> = ({
-  user,
+  user: _user,
   topThreePriorities,
   dailyProgress,
   todayHabits,
@@ -106,7 +106,7 @@ export const MobileDashboardOverview: React.FC<MobileDashboardOverviewProps> = (
 
         <div className="flex items-center justify-between gap-2">
           <h1 className="text-xl font-bold tracking-tight text-[var(--text-primary)]">
-            {greeting}, {user?.name ? user.name.split(' ')[0] : 'Prasad'}
+            {greeting}
           </h1>
 
           <div 

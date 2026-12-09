@@ -1,9 +1,10 @@
 import { useState, useMemo, useRef, useCallback } from 'react';
 import { useStore } from '../store';
 import { fuzzyFindDuplicates, cleanupText } from '../utils/smartOrganizerLogic';
-import { parseImport } from '../utils/importLogic';
+import { parseImport, screenSensitiveLines } from '../utils/importLogic';
 import type { ImportItem } from '../utils/importLogic';
 import { requestBulkAutoSort } from '../utils/aiIntake';
+import { getSessionAiKey, setSessionAiKey } from '../utils/aiKeyStorage';
 import type { Item, ItemType } from '../types';
 import { v4 as uuidv4 } from 'uuid';
 import { 
@@ -50,7 +51,7 @@ export const SmartOrganizer = () => {
   const [selectedItemIds, setSelectedItemIds] = useState<Set<string>>(new Set());
   const [lastBatchId, setLastBatchId] = useState<string | null>(null);
   const [committedStats, setCommittedStats] = useState<{ tasks: number; notes: number } | null>(null);
-  const [aiKey, setAiKey] = useState(() => (typeof window !== 'undefined' ? localStorage.getItem('lifeos_user_ai_key') || '' : ''));
+  const [aiKey, setAiKey] = useState(() => getSessionAiKey());
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Duplicates
@@ -163,33 +164,39 @@ export const SmartOrganizer = () => {
     setProgress(25);
 
     if (aiKey.trim()) {
-      localStorage.setItem('lifeos_user_ai_key', aiKey.trim());
-      const aiSorted = await requestBulkAutoSort(bulkText, aiKey.trim());
-      if (aiSorted && aiSorted.length > 0) {
-        setProgress(100);
-        const mapped: ImportItem[] = aiSorted.map((entry) => ({
-          id: uuidv4(),
-          rawText: entry.title,
-          normalizedHash: entry.title.toLowerCase().replace(/[^a-z0-9]/g, ''),
-          suggestedTitle: entry.title,
-          suggestedBody: entry.body,
-          suggestedType: entry.type,
-          suggestedPillar: entry.pillar,
-          suggestedQuadrant: entry.quadrant,
-          suggestedPriority: entry.priority,
-          suggestedTags: [],
-          suggestedPrivate: false,
-          hasDashChain: entry.title.includes('->') || entry.title.includes('→'),
-          confidence: 0.96,
-          isDuplicate: false,
-          isNearDuplicate: false,
-          status: 'approved',
-        }));
-        setParsedBulkItems(mapped);
-        setSelectedItemIds(new Set(mapped.map(i => i.id)));
-        setBulkStage('preview');
-        addToast('AI Auto-Sort Complete', `${mapped.length} items arranged by pillar & priority.`, 'success');
-        return;
+      setSessionAiKey(aiKey);
+      const screened = screenSensitiveLines(bulkText);
+      if (screened.blockedCount > 0) {
+        addToast('Sensitive Data Redacted', `Blocked ${screened.blockedCount} credential/ID line(s) locally before AI screening.`, 'warning');
+      }
+      if (screened.safeText.trim()) {
+        const aiSorted = await requestBulkAutoSort(screened.safeText, aiKey.trim());
+        if (aiSorted && aiSorted.length > 0) {
+          setProgress(100);
+          const mapped: ImportItem[] = aiSorted.map((entry) => ({
+            id: uuidv4(),
+            rawText: entry.body ? `${entry.title}\n${entry.body}` : entry.title,
+            normalizedHash: entry.title.toLowerCase().replace(/[^a-z0-9]/g, ''),
+            suggestedTitle: entry.title,
+            suggestedBody: entry.body,
+            suggestedType: entry.type,
+            suggestedPillar: entry.pillar,
+            suggestedQuadrant: entry.quadrant,
+            suggestedPriority: entry.priority,
+            suggestedTags: [],
+            suggestedPrivate: false,
+            hasDashChain: entry.title.includes('->') || entry.title.includes('→'),
+            confidence: 0.96,
+            isDuplicate: false,
+            isNearDuplicate: false,
+            status: 'approved',
+          }));
+          setParsedBulkItems(mapped);
+          setSelectedItemIds(new Set(mapped.map(i => i.id)));
+          setBulkStage('preview');
+          addToast('AI Auto-Sort Complete', `${mapped.length} items arranged by pillar & priority.`, 'success');
+          return;
+        }
       }
     }
 
@@ -371,7 +378,7 @@ export const SmartOrganizer = () => {
                     value={aiKey}
                     onChange={(e) => {
                       setAiKey(e.target.value);
-                      localStorage.setItem('lifeos_user_ai_key', e.target.value);
+                      setSessionAiKey(e.target.value);
                     }}
                     placeholder="Optional Gemini or OpenAI API key"
                     style={{ border: "none", outline: "none", background: "transparent", color: "var(--text-primary)", fontSize: 11.5, width: 220 }}
