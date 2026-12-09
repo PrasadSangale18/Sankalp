@@ -2,7 +2,6 @@ import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   X, 
-  BarChart3, 
   Repeat, 
   FolderKanban, 
   Calendar, 
@@ -93,16 +92,6 @@ export const MobileMoreSheet: React.FC<MobileMoreSheetProps> = ({
       bg: 'bg-emerald-500/10',
       border: 'border-emerald-500/25',
       badge: 'Social'
-    },
-    {
-      id: 'analytics',
-      title: 'Life Analytics',
-      subtitle: 'Scoreboard & Telemetry',
-      icon: BarChart3,
-      color: 'text-emerald-500',
-      bg: 'bg-emerald-500/10',
-      border: 'border-emerald-500/25',
-      badge: 'Stats'
     },
     {
       id: 'habits',

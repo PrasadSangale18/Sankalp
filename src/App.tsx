@@ -53,7 +53,6 @@ const DayTimeline = safeLazy(() => import('./components/productivity/DayTimeline
 const SystemArchitectureView = safeLazy(() => import('./components/SystemArchitectureView').then(m => ({ default: m.SystemArchitectureView })));
 const AffordanceButtonShowcase = safeLazy(() => import('./components/ui/AffordanceButtonShowcase').then(m => ({ default: m.AffordanceButtonShowcase })));
 const GrowthHubView = safeLazy(() => import('./components/growth/GrowthHubView').then(m => ({ default: m.GrowthHubView })));
-const ProductivityAnalyticsView = safeLazy(() => import('./components/ProductivityAnalyticsView').then(m => ({ default: m.ProductivityAnalyticsView })));
 const DataSheetView = safeLazy(() => import('./components/views/DataSheetView').then(m => ({ default: m.DataSheetView })));
 const HomeView = safeLazy(() => import('./components/HomeView').then(m => ({ default: m.HomeView })));
 const SankalpConnectView = safeLazy(() => import('./components/connect/SankalpConnectView').then(m => ({ default: m.SankalpConnectView })));
@@ -121,7 +120,6 @@ const SECTION_TITLES: Record<string, string> = {
   settings: 'Settings',
   trash: 'Trash & Archive',
   architecture: 'System Architecture',
-  analytics: 'Productivity Analytics',
   'design-system': 'Design System',
   connect: 'Sankalp Connect',
   fitconnect: 'FitConnect (Fitness)',
@@ -597,7 +595,6 @@ export default function App() {
               activeSection === "settings" ? "Settings" :
               activeSection === "trash" ? "Trash & Archive" :
               activeSection === "architecture" ? "System Architecture" :
-              activeSection === "analytics" ? "Life Scoreboard" :
               activeSection === "connect" ? "Sankalp Connect" :
               activeSection === "fitconnect" ? "FitConnect (Fitness)" :
               "Dashboard"
@@ -1048,11 +1045,6 @@ export default function App() {
               <div className="min-h-screen bg-[var(--bg-base)]">
                 <AffordanceButtonShowcase />
               </div>
-            </Suspense>
-          )}
-          {activeSection === "analytics" && (
-            <Suspense fallback={<SankalpLoadingFallback message="Loading Life Scoreboard & Momentum HUD..." />}>
-              <ProductivityAnalyticsView onNavigate={(sec) => setActiveSection(sec)} />
             </Suspense>
           )}
           {activeSection === "home" && (

@@ -1,6 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { 
-  Trophy,
   BookOpen, 
   Sparkles, 
   Flame,
@@ -123,7 +122,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
     {
       category: 'SYSTEM',
       items: [
-        { id: 'analytics', name: 'Scoreboard', icon: Trophy },
         { id: 'architecture', name: 'Architecture', icon: Layers }
       ]
     }

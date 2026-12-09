@@ -7,7 +7,6 @@ import {
   Compass, 
   BookOpen, 
   Clock, 
-  Trophy, 
   Flame, 
   Layers, 
   ArrowRight, 
@@ -142,24 +141,6 @@ export const SectionDirectoryModal: React.FC<SectionDirectoryModalProps> = ({
         'Circadian biological prime time recommendation curve'
       ],
       bestUsedFor: 'Powering through your hardest Q1 task without phone checks or browser tab jumping.'
-    },
-    {
-      id: 'analytics',
-      name: 'Productivity Analytics',
-      category: 'Diagnostics',
-      tagline: 'RPG level & XP progression, 2nd Brain, Fitness & Business scorecards, and action latency reduction.',
-      icon: Trophy,
-      accentColor: 'text-indigo-500',
-      accentBg: 'bg-indigo-500/10',
-      accentBorder: 'border-indigo-500/30',
-      description: 'Empirical velocity diagnostics that measure real output rather than illusory busywork. Tracks pillar distribution and cognitive exhaustion risks.',
-      keyFeatures: [
-        'Pillar Balance Radar (Body, Mind, Social, Money)',
-        '7-Day rolling completion velocity and throughput tracking',
-        'Estimation calibration ratio: Estimated time vs Actual elapsed time',
-        'Prefrontal cortex cognitive load and decision fatigue index'
-      ],
-      bestUsedFor: 'Weekly shutdowns, monthly self-reviews, and keeping life pillars in equilibrium.'
     },
     {
       id: 'habits',

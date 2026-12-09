@@ -75,6 +75,7 @@ import { soundEngine } from '../utils/soundEngine';
 const FlowCockpitModal = React.lazy(() => import('./focus/FlowCockpitModal').then(m => ({ default: m.FlowCockpitModal })));
 const ResistanceBusterModal = React.lazy(() => import('./productivity/ResistanceBusterModal').then(m => ({ default: m.ResistanceBusterModal })));
 const SectionDirectoryModal = React.lazy(() => import('./common/SectionDirectoryModal').then(m => ({ default: m.SectionDirectoryModal })));
+const ProductivityAnalyticsView = React.lazy(() => import('./ProductivityAnalyticsView').then(m => ({ default: m.ProductivityAnalyticsView })));
 
 interface DashboardProps {
   activePillar: PillarId | 'all';
@@ -546,7 +547,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                     colorScheme="green" 
                     subtitle="Velocity"
                     progressPercent={stats.velocityRate}
-                    onClick={() => onNavigateSection?.('analytics')}
+                    onClick={() => document.getElementById('action-scoreboard')?.scrollIntoView({ behavior: 'smooth' })}
                   />
                   <MetricCard 
                     title="Pillar Share" 
@@ -888,7 +889,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
           {/* Card 3: COMPLETED VELOCITY (Matching Prahari Total Reports) */}
           <div 
-            onClick={() => onNavigateSection?.('analytics')}
+            onClick={() => document.getElementById('action-scoreboard')?.scrollIntoView({ behavior: 'smooth' })}
             className="p-5 rounded-2xl border bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] border-[var(--border-default)] hover:border-blue-500/50 transition-all cursor-pointer shadow-xs group select-none flex flex-col justify-between min-h-[124px]"
           >
             <div className="flex items-center justify-between">
@@ -926,6 +927,15 @@ export const Dashboard: React.FC<DashboardProps> = ({
           stats={stats}
           onNavigateSection={onNavigateSection}
         />
+        )}
+
+        {/* Combined Dashboard of Life: Action Scoreboard (Dashboard only) */}
+        {!standaloneMatrix && (
+        <div id="action-scoreboard" className="pt-2">
+          <React.Suspense fallback={<div className="p-6 text-center text-xs text-[var(--text-tertiary)]">Loading Action Scoreboard...</div>}>
+            <ProductivityAnalyticsView onNavigate={onNavigateSection} />
+          </React.Suspense>
+        </div>
         )}
 
         {/* Life Pillars Filter & Quick Action Row */}
