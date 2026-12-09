@@ -14,6 +14,7 @@ import {
   Layers,
   Target,
   LayoutDashboard,
+  GitBranch,
   Users,
   Grid3X3
 } from 'lucide-react';
