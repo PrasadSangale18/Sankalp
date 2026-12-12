@@ -89,10 +89,7 @@ import {
   Clock,
   Wrench,
   Grid3X3,
-  ListTodo,
-  FolderKanban,
   Flame,
-  Table,
   LayoutDashboard
 } from 'lucide-react';
 import './App.css';
@@ -647,65 +644,6 @@ export default function App() {
           {(activeSection === "tasks" || activeSection === "dashboard" || activeSection === "today" || activeSection === "matrix") && (
             <>
               {/* Workspace View Switcher */}
-              {(!isMobile || taskViewMode !== 'dashboard') && (
-              <div className="flex items-center justify-between gap-2 mb-3 relative z-10 w-full max-w-full overflow-x-auto no-scrollbar">
-                <div
-                  role="tablist"
-                  aria-label="Task workspace views"
-                  className="inline-flex items-center gap-0.5 sm:gap-1 p-1 rounded-xl border relative z-10 select-none w-max max-w-none"
-                  style={{
-                    background: 'var(--bg-surface)',
-                    borderColor: 'var(--border-subtle)',
-                  }}
-                >
-                  {[
-                    { id: 'dashboard', label: 'Dashboard', mobileLabel: 'Dash', icon: LayoutDashboard },
-                    { id: 'matrix', label: 'Matrix', mobileLabel: 'Matrix', icon: Grid3X3 },
-                    { id: 'list', label: 'List', mobileLabel: 'List', icon: ListTodo },
-                    { id: 'projects', label: 'Projects', mobileLabel: 'Projects', icon: FolderKanban },
-                    { id: 'sheet', label: 'Data Sheet (XLS)', mobileLabel: 'Sheet', icon: Table },
-                  ].map((v: { id: string; label: string; mobileLabel: string; icon: any; count?: number }) => {
-                    const VIcon = v.icon;
-                    const isActive = taskViewMode === v.id;
-                    return (
-                      <button
-                        key={v.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={isActive}
-                        aria-label={v.label}
-                        data-testid={`workspace-tab-${v.id}`}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          navigateTo(v.id === 'matrix' ? 'matrix' : 'tasks', v.id as TaskViewMode);
-                        }}
-                        className="flex items-center gap-1 sm:gap-1.5 px-1.5 min-[360px]:px-2 sm:px-2.5 py-1.5 sm:py-1 rounded-lg text-[10.5px] min-[360px]:text-[11.5px] sm:text-xs font-semibold transition-all cursor-pointer relative z-10 whitespace-nowrap shrink-0"
-                        style={{
-                          background: isActive ? 'var(--accent-bg)' : 'transparent',
-                          color: isActive ? 'var(--accent-primary)' : 'var(--text-secondary)',
-                        }}
-                      >
-                        <VIcon size={13} className="shrink-0" />
-                        <span className="sm:hidden">{v.mobileLabel}</span>
-                        <span className="hidden sm:inline">{v.label}</span>
-                        {v.count !== undefined && v.count > 0 && (
-                          <span
-                            className="text-[10px] font-mono px-1.5 py-0.2 rounded-full font-bold"
-                            style={{
-                              background: isActive ? 'var(--accent-primary)' : 'var(--bg-surface-elevated)',
-                              color: isActive ? '#ffffff' : 'var(--text-secondary)',
-                            }}
-                          >
-                            {v.count}
-                          </span>
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-              )}
-
               <AnimatePresence mode="popLayout" initial={false}>
               {(taskViewMode === 'dashboard' || taskViewMode === 'matrix') && (
                 <motion.div 
