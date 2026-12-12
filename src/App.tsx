@@ -89,6 +89,7 @@ import {
   Clock,
   Wrench,
   Grid3X3,
+  ListTodo,
   Flame,
   LayoutDashboard
 } from 'lucide-react';
@@ -643,7 +644,47 @@ export default function App() {
           {/* 1. DASHBOARD & TASK WORKSPACES */}
           {(activeSection === "tasks" || activeSection === "dashboard" || activeSection === "today" || activeSection === "matrix") && (
             <>
-              {/* Workspace View Switcher */}
+              {/* Minimal Matrix / List switcher shown only inside Tasks & Matrix (Dashboard stays sub-bar-free) */}
+              {(taskViewMode === 'matrix' || taskViewMode === 'list') && (
+              <div className="flex items-center gap-2 mb-3 relative z-10 w-full max-w-full">
+                <div
+                  role="tablist"
+                  aria-label="Tasks & Matrix views"
+                  className="inline-flex items-center gap-1 p-1 rounded-xl border select-none"
+                  style={{
+                    background: 'var(--bg-surface)',
+                    borderColor: 'var(--border-subtle)',
+                  }}
+                >
+                  {[
+                    { id: 'matrix', label: 'Matrix', icon: Grid3X3 },
+                    { id: 'list', label: 'List', icon: ListTodo },
+                  ].map((v) => {
+                    const VIcon = v.icon;
+                    const isActive = taskViewMode === v.id;
+                    return (
+                      <button
+                        key={v.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        data-testid={`workspace-tab-${v.id}`}
+                        onClick={() => navigateTo(v.id === 'matrix' ? 'matrix' : 'tasks', v.id as TaskViewMode)}
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap"
+                        style={{
+                          background: isActive ? 'var(--accent-bg)' : 'transparent',
+                          color: isActive ? 'var(--accent-ink)' : 'var(--text-secondary)',
+                        }}
+                      >
+                        <VIcon size={13} className="shrink-0" />
+                        <span>{v.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+              )}
+
               <AnimatePresence mode="popLayout" initial={false}>
               {(taskViewMode === 'dashboard' || taskViewMode === 'matrix') && (
                 <motion.div 

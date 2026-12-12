@@ -76,6 +76,7 @@ const FlowCockpitModal = React.lazy(() => import('./focus/FlowCockpitModal').the
 const ResistanceBusterModal = React.lazy(() => import('./productivity/ResistanceBusterModal').then(m => ({ default: m.ResistanceBusterModal })));
 const SectionDirectoryModal = React.lazy(() => import('./common/SectionDirectoryModal').then(m => ({ default: m.SectionDirectoryModal })));
 const ProductivityAnalyticsView = React.lazy(() => import('./ProductivityAnalyticsView').then(m => ({ default: m.ProductivityAnalyticsView })));
+const DataSheetView = React.lazy(() => import('./views/DataSheetView').then(m => ({ default: m.DataSheetView })));
 
 interface DashboardProps {
   activePillar: PillarId | 'all';
@@ -934,6 +935,15 @@ export const Dashboard: React.FC<DashboardProps> = ({
         <div id="action-scoreboard" className="pt-2">
           <React.Suspense fallback={<div className="p-6 text-center text-xs text-[var(--text-tertiary)]">Loading Action Scoreboard...</div>}>
             <ProductivityAnalyticsView onNavigate={onNavigateSection} />
+          </React.Suspense>
+        </div>
+        )}
+
+        {/* Integrated Data Sheet (XLSX / CSV / Export) (Dashboard only) */}
+        {!standaloneMatrix && (
+        <div id="dashboard-datasheet" className="pt-2">
+          <React.Suspense fallback={<div className="p-6 text-center text-xs text-[var(--text-tertiary)]">Loading Data Sheet...</div>}>
+            <DataSheetView onEditTask={onEditTask} />
           </React.Suspense>
         </div>
         )}
