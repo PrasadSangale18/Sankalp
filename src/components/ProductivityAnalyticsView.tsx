@@ -1022,7 +1022,11 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
             <div className="mt-4 p-2.5 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)]">
               <div className="flex items-center justify-between text-[11px] font-mono text-[var(--text-secondary)] mb-1.5">
                 <span>Holistic Life Allocation:</span>
-                <span>100% Backlog</span>
+                <span>
+                  {allTasks.length > 0
+                    ? `${Math.round((allTasks.filter(t => t.status === 'done').length / allTasks.length) * 100)}% Complete · ${allTasks.filter(t => t.status !== 'done').length} Active`
+                    : '0 Tasks'}
+                </span>
               </div>
               <div className="h-2.5 w-full bg-[var(--bg-surface)] rounded-full overflow-hidden flex gap-0.5">
                 {pillarStats.map(ps => (

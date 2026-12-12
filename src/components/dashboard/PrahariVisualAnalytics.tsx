@@ -146,8 +146,8 @@ export const PrahariVisualAnalytics: React.FC<PrahariVisualAnalyticsProps> = ({
             </div>
           </div>
 
-          {/* X-Axis Scale Markers */}
-          <div className="flex justify-between items-center pl-35 pr-14 pt-3 mt-2 border-t border-[var(--border-subtle)] text-[10px] font-mono text-[var(--text-tertiary)]">
+          {/* X-Axis Scale Markers (aligned exactly with w-32 + gap-3 left and gap-3 + w-14 right) */}
+          <div className="flex justify-between items-center pl-[140px] pr-[68px] pt-3 mt-2 border-t border-[var(--border-subtle)] text-[10px] font-mono text-[var(--text-tertiary)]">
             <span>0</span>
             <span>25%</span>
             <span>50%</span>

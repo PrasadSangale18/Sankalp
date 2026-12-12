@@ -60,6 +60,7 @@ export const ProjectsView = ({
   const { addToast } = useToast();
 
   const [viewTab, setViewTab] = useState<'projects' | 'goals' | 'principles'>('projects');
+  const [goalFocusFilter, setGoalFocusFilter] = useState<'all' | 'top5' | 'avoid'>('all');
   const [newPrincipleTitle, setNewPrincipleTitle] = useState('');
   const [newPrincipleBody, setNewPrincipleBody] = useState('');
   const [newPrinciplePillar, setNewPrinciplePillar] = useState<'physical' | 'mental' | 'relational' | 'financial'>('mental');
@@ -265,15 +266,49 @@ export const ProjectsView = ({
     });
   }, [projects, filterPillar, filterStatus, tasksByProject]);
 
+  const top5Stats = useMemo(() => {
+    const activeGoals = goals.filter(g => g.status !== 'done');
+    const pinnedCount = activeGoals.filter(g => g.isPriority).length;
+    const avoidCount = activeGoals.length - pinnedCount;
+    return { activeTotal: activeGoals.length, pinnedCount, avoidCount };
+  }, [goals]);
+
+  const handleToggleGoalTop5 = async (goal: Item) => {
+    if (goal.status === 'done') return;
+    if (!goal.isPriority && top5Stats.pinnedCount >= 5) {
+      hapticTap();
+      addToast(
+        'Top 5 Focus Locked',
+        'Unpin one goal before adding another (Warren Buffett 25/5 Rule).',
+        'warning'
+      );
+      return;
+    }
+    const nextPinned = !goal.isPriority;
+    await updateItem(goal.id, { isPriority: nextPinned });
+    hapticTap();
+    if (nextPinned) {
+      soundEngine.playClick('sharp');
+      addToast('Added to Top 5', `"${goal.title}" is now locked in your Top 5 Focus.`, 'success');
+    } else {
+      soundEngine.playClick('subtle');
+      addToast('Moved to Avoid List', `"${goal.title}" removed from Top 5 Focus.`, 'info');
+    }
+  };
+
   const filteredGoals = useMemo(() => {
-    return goals.filter(g => {
-      if (filterPillar !== 'all' && g.pillar !== filterPillar) return false;
-      const isCompleted = g.status === 'done';
-      if (filterStatus === 'active' && isCompleted) return false;
-      if (filterStatus === 'completed' && !isCompleted) return false;
-      return true;
-    });
-  }, [goals, filterPillar, filterStatus]);
+    return goals
+      .filter(g => {
+        if (filterPillar !== 'all' && g.pillar !== filterPillar) return false;
+        const isCompleted = g.status === 'done';
+        if (filterStatus === 'active' && isCompleted) return false;
+        if (filterStatus === 'completed' && !isCompleted) return false;
+        if (goalFocusFilter === 'top5' && (!g.isPriority || isCompleted)) return false;
+        if (goalFocusFilter === 'avoid' && (g.isPriority || isCompleted)) return false;
+        return true;
+      })
+      .sort((a, b) => Number(Boolean(b.isPriority)) - Number(Boolean(a.isPriority)));
+  }, [goals, filterPillar, filterStatus, goalFocusFilter]);
 
   return (
     <div className="w-full px-1 sm:px-2" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
@@ -840,6 +875,59 @@ export const ProjectsView = ({
       {/* Goals & Milestones Tab */}
       {viewTab === 'goals' && (
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          {/* Warren Buffett 25/5 Interactive Focus Filter */}
+          <div
+            className="glass-panel flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            style={{
+              padding: "12px 16px",
+              borderRadius: 12,
+              background: "var(--bg-surface)",
+              border: "1px solid var(--border-default)",
+            }}
+          >
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 text-xs font-bold text-[var(--text-primary)]">
+                <Target size={14} className="text-[var(--accent-ink)] shrink-0" />
+                <span>25/5 Focus Filter</span>
+                <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--accent-bg)] text-[var(--accent-ink)] border border-[var(--accent-border)]">
+                  {top5Stats.pinnedCount}/5 Locked
+                </span>
+              </div>
+              <p className="text-[11px] text-[var(--text-secondary)] mt-0.5">
+                Lock up to 5 active goals. Everything else stays on the Avoid-At-All-Cost list until one is done.
+              </p>
+            </div>
+
+            <div className="flex items-center gap-1.5 flex-wrap shrink-0" role="tablist" aria-label="25/5 goal focus filter">
+              {([
+                { id: 'all', label: `All (${top5Stats.activeTotal})` },
+                { id: 'top5', label: `Top 5 Focus (${top5Stats.pinnedCount}/5)` },
+                { id: 'avoid', label: `Avoid List (${top5Stats.avoidCount})` },
+              ] as const).map(opt => {
+                const active = goalFocusFilter === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => {
+                      hapticTap();
+                      setGoalFocusFilter(opt.id);
+                    }}
+                    className={`px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-all cursor-pointer border whitespace-nowrap ${
+                      active
+                        ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] border-[var(--accent-primary)]'
+                        : 'bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] border-[var(--border-default)] hover:text-[var(--text-primary)]'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           {filteredGoals.map(goal => {
             const childProjects = projects.filter(p => p.goalId === goal.id || p.goalId === goal.title);
             const childTasks = childProjects.flatMap(p => tasksByProject.get(p.id) || []);
@@ -910,6 +998,17 @@ export const ProjectsView = ({
                             <span>Accomplished (+200 XP)</span>
                           </span>
                         )}
+                        {!isCompleted && goal.isPriority && (
+                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full flex items-center gap-1 bg-[var(--accent-bg)] text-[var(--accent-ink)] border border-[var(--accent-border)]">
+                            <Star size={10} fill="currentColor" />
+                            <span>Top 5 Focus</span>
+                          </span>
+                        )}
+                        {!isCompleted && !goal.isPriority && top5Stats.pinnedCount > 0 && (
+                          <span className="text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[var(--bg-surface-elevated)] text-[var(--text-tertiary)] border border-[var(--border-subtle)]">
+                            Avoid List
+                          </span>
+                        )}
                       </div>
                       <h3 className={`text-base font-bold text-[var(--text-primary)] leading-snug ${isCompleted ? 'line-through opacity-75' : ''}`}>
                         {goal.title}
@@ -924,6 +1023,21 @@ export const ProjectsView = ({
 
                   {/* Actions */}
                   <div className="flex items-center gap-2 shrink-0">
+                    {!isCompleted && (
+                      <button
+                        type="button"
+                        onClick={() => handleToggleGoalTop5(goal)}
+                        className={`px-2.5 py-1.5 rounded-lg border text-xs font-semibold flex items-center gap-1 transition-all cursor-pointer ${
+                          goal.isPriority
+                            ? 'bg-[var(--accent-bg)] border-[var(--accent-border)] text-[var(--accent-ink)] hover:opacity-90'
+                            : 'bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                        }`}
+                        title={goal.isPriority ? 'Remove from Top 5 Focus' : 'Lock into Top 5 Focus (25/5 Rule)'}
+                      >
+                        <Star size={13} fill={goal.isPriority ? 'currentColor' : 'none'} />
+                        <span>{goal.isPriority ? 'Top 5' : 'Pin Top 5'}</span>
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() => onNewProject(goal.id)}

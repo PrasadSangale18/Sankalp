@@ -339,7 +339,7 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
                 <Target size={12} className="text-amber-500" />
                 <span>1. Why It Matters</span>
               </span>
-              <p className="text-xs sm:text-[13px] font-semibold text-[var(--text-primary)] mt-1.5 leading-snug truncate" title={connectedGoal ? connectedGoal.title : `Direct contribution to ${pillarInfo.label} Sovereign Growth`}>
+              <p className="text-xs sm:text-[13px] font-semibold text-[var(--text-primary)] mt-1.5 leading-snug line-clamp-2 break-words" title={connectedGoal ? connectedGoal.title : `Direct contribution to ${pillarInfo.label} Sovereign Growth`}>
                 {connectedGoal ? connectedGoal.title : `${pillarInfo.label} Growth`}
               </p>
             </div>
@@ -350,7 +350,7 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
                 <Zap size={12} className="text-emerald-500" />
                 <span>2. 2-Min Micro-Start</span>
               </span>
-              <p className="text-xs sm:text-[13px] font-medium text-[var(--text-primary)] mt-1.5 leading-snug truncate" title={task.microStarter || (smartSubtasks[0] ? smartSubtasks[0].title : "Open files, write first line of output.")}>
+              <p className="text-xs sm:text-[13px] font-medium text-[var(--text-primary)] mt-1.5 leading-snug line-clamp-2 break-words" title={task.microStarter || (smartSubtasks[0] ? smartSubtasks[0].title : "Open files, write first line of output.")}>
                 {task.microStarter || (smartSubtasks[0] ? smartSubtasks[0].title : "Open files, write first line.")}
               </p>
             </div>
@@ -372,7 +372,7 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
                 <ShieldAlert size={12} className="text-rose-500" />
                 <span>4. Distraction Shield</span>
               </span>
-              <p className="text-xs sm:text-[13px] font-medium text-[var(--text-secondary)] mt-1.5 leading-snug truncate">
+              <p className="text-xs sm:text-[13px] font-medium text-[var(--text-secondary)] mt-1.5 leading-snug line-clamp-2 break-words">
                 Park incoming thoughts below; no browser tab hops.
               </p>
             </div>
@@ -444,7 +444,7 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
               title="Mark this action completed (+25 XP) and auto-promote next priority"
             >
               <CheckCircle2 size={15} />
-              <span>Mark Done (+25 XP)</span>
+              <span>Mark Done (+{task.quadrant === 'do' ? 100 : 60} XP)</span>
             </button>
 
             {/* Toggle 3 Micro-Steps Checklist */}

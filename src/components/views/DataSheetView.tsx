@@ -279,14 +279,14 @@ export const DataSheetView: React.FC<DataSheetViewProps> = ({
           )}
 
           <div>
-            <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center font-bold">
+            <div className="flex items-center flex-wrap gap-2">
+              <div className="w-7 h-7 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center font-bold shrink-0">
                 <Table size={16} />
               </div>
-              <h1 className="text-base sm:text-lg font-bold text-[var(--text-primary)]">
+              <h1 className="text-base sm:text-lg font-bold text-[var(--text-primary)] whitespace-nowrap">
                 Data Sheet &amp; Universal Spreadsheet
               </h1>
-              <span className="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+              <span className="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 whitespace-nowrap shrink-0">
                 ⚡ Instant &lt;1ms
               </span>
             </div>
@@ -574,7 +574,7 @@ export const DataSheetView: React.FC<DataSheetViewProps> = ({
                             type="button"
                             onClick={() => handleToggleTask(item)}
                             className="cursor-pointer transition-transform active:scale-90"
-                            title={isDone ? 'Mark as pending' : 'Mark as complete (+60 XP)'}
+                            title={isDone ? 'Mark as pending' : `Mark as complete (+${item.quadrant === 'do' ? 100 : 60} XP)`}
                           >
                             {isDone ? (
                               <CheckCircle2 size={16} className="text-emerald-500" />
