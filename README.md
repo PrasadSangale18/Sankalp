@@ -126,9 +126,10 @@ flowchart TD
 | **Cloud Database** | [PostgreSQL via Supabase](https://supabase.com/) | *(Optional)* | **#1 Database** (`58%` all / `55%` 16+ yrs) — RLS isolation, PKCE auth, and `002_item_parity.sql` parity |
 | **Graph & Motion** | [D3.js](https://d3js.org/) / [Framer Motion](https://www.framer.com/motion/) | `7.9` / `14.1` | Interactive force-directed Mind Maps and restrained UI transitions |
 | **Testing** | [Vitest](https://vitest.dev/) | `^5.0.3` | **308 automated unit & integration tests across 56 test suites** |
-| **Linter** | [oxlint](https://oxc.rs/) (Rust) | `^1.81.0` | Ultra-fast Rust-powered static linting (`257 files`, `0 errors`) |
+| **AI / LLM Providers** | **Anthropic · OpenAI · Google AI** | BYOK | Top 3 in SO 2026 (`75%` / `61%` admired Anthropic · `74%` / `42%` OpenAI · `55%` / `45%` Google AI) |
+| **Linter** | [oxlint](https://oxc.rs/) (Rust) | `^1.81.0` | Ultra-fast Rust-powered static linting (`257 files`, `0 errors` · Rust `67%` admired) |
 
-> **Stack Discipline (Stack Overflow 2026 Aligned):** Sankalp locks its core to **TypeScript/JavaScript + HTML/CSS + SQL + Bash**, **Node.js + React**, and **PostgreSQL (Supabase) + IndexedDB (Dexie)**. **Python / FastAPI** (`39%` #1 for AI) is reserved strictly for any future server-side AI microservice.
+> **Stack Discipline (Stack Overflow 2026 Locked Blueprint):** Sankalp locks its core to **TypeScript / JS / HTML / CSS / SQL / Bash**, **Node.js + React 19**, **PostgreSQL (Supabase) + IndexedDB (Dexie)**, and **Rust-powered tooling (`oxlint`, Vite/Rolldown)**. AI features prioritize **Anthropic → OpenAI → Google AI**. **Python / FastAPI** (`39%` #1 AI language, `61%` admired framework) is reserved strictly for any future server-side AI microservice.
 
 ---
 
