@@ -18,7 +18,8 @@
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Supabase%20Cloud%20Sync-191919?style=for-the-badge&logo=postgresql&logoColor=4EAA78)](https://supabase.com/)
 [![Offline First](https://img.shields.io/badge/Storage-100%25%20Local%20Dexie-2E7D5B?style=for-the-badge&logo=databricks&logoColor=white)](https://dexie.org/)
 [![Tests](https://img.shields.io/badge/Vitest-308%20Passed%20(56%20Suites)-4EAA78?style=for-the-badge&logo=vitest&logoColor=111613)](./src)
-[![License: MIT](https://img.shields.io/badge/License-MIT-191919?style=for-the-badge)](https://opensource.org/licenses/MIT)
+[![Contributing](https://img.shields.io/badge/Contributing-Guide-191919?style=for-the-badge&logo=github&logoColor=4EAA78)](CONTRIBUTING.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-4EAA78?style=for-the-badge)](LICENSE)
 
 <br />
 
@@ -190,17 +191,18 @@ npm run build        # Type-check with tsc -b and build production bundle
 
 ---
 
-## Contributing & Support
+## Contributing, Security & License
 
 Issues, UI/UX refinements, and pull requests are welcome!
 
-1. Fork the repo and create a focused feature branch.
-2. Ensure `npm run check:safe && npm run lint && npm test && npm run build` passes cleanly.
-3. Open a pull request describing what changed and how it was verified.
+* **Contributing:** Read our [Contributing Guide](CONTRIBUTING.md) for setup, workflow, and PR verification checks.
+* **Code of Conduct:** Please follow our [Code of Conduct](CODE_OF_CONDUCT.md).
+* **Security:** See our [Security Policy](SECURITY.md) for responsible disclosure and privacy guarantees.
+* **License:** Released under the [MIT License](LICENSE).
 
 <div align="center">
 
-Built with discipline by **[Prasad Sangale](https://github.com/PrasadSangale18)** · Released under the **MIT License**
+Built with discipline by **[Prasad Sangale](https://github.com/PrasadSangale18)** · Released under the **[MIT License](LICENSE)**
 
 **Found Sankalp useful? Tap ⭐ Star at the top right to bookmark and support the project!**
 
