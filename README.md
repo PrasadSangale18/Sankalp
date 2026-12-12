@@ -13,10 +13,11 @@
 </p>
 
 [![React](https://img.shields.io/badge/React-19.2-191919?style=for-the-badge&logo=react&logoColor=4EAA78)](https://react.dev/)
+[![Node.js](https://img.shields.io/badge/Node.js-Runtime%20%26%20Tooling-191919?style=for-the-badge&logo=nodedotjs&logoColor=4EAA78)](https://nodejs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-191919?style=for-the-badge&logo=typescript&logoColor=4EAA78)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-8.3-191919?style=for-the-badge&logo=vite&logoColor=4EAA78)](https://vitejs.dev/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Supabase%20Cloud%20Sync-191919?style=for-the-badge&logo=postgresql&logoColor=4EAA78)](https://supabase.com/)
 [![Offline First](https://img.shields.io/badge/Storage-100%25%20Local%20Dexie-2E7D5B?style=for-the-badge&logo=databricks&logoColor=white)](https://dexie.org/)
-[![Tests](https://img.shields.io/badge/Vitest-287%20Passed%20(52%20Suites)-4EAA78?style=for-the-badge&logo=vitest&logoColor=111613)](./src)
+[![Tests](https://img.shields.io/badge/Vitest-308%20Passed%20(56%20Suites)-4EAA78?style=for-the-badge&logo=vitest&logoColor=111613)](./src)
 [![License: MIT](https://img.shields.io/badge/License-MIT-191919?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
 <br />
@@ -48,9 +49,9 @@ Sankalp organizes daily life into a clean, progressive **5-step core cadence**:
 
 | Step | Workspace | What It Solves |
 | :---: | :--- | :--- |
-| **1** | **Executive Dashboard** (`/`) | Daily scorecard, **1-Task Focus Lock**, life pillar momentum, and today's highest-leverage needle mover. |
-| **2** | **Tasks & Eisenhower Matrix** (`/matrix`) | Drag-and-drop **Do / Decide / Delegate / Delete** prioritization across Mind, Body, Career, Money, and Craft pillars. |
-| **3** | **Notes, Wiki & Mind Map** (`/notes`, `/mindmap`) | Markdown second brain with `[[Wiki Links]]`, hover peek previews, and interactive D3 force-directed Mind Maps. |
+| **1** | **Executive Dashboard** (`/`) | Clean command center combining **1-Task Focus Lock**, **Dashboard of Life: Action Scoreboard**, and embedded **Data Sheet (XLS / CSV)**. |
+| **2** | **Tasks & Eisenhower Matrix** (`/matrix`) | Drag-and-drop **Do / Decide / Delegate / Delete** prioritization with a clean **Matrix \| List** switcher across Mind, Body, Social, and Money pillars. |
+| **3** | **Notes, Mind Map & Tools (19)** (`/notes`, `/mindmap`) | Distraction-free Keep board, `[[Wiki Links]]`, interactive **Mind Map**, and embedded **Productivity Tools Catalog (19)** with **+ Add to Notes** & **Open Tool**. |
 | **4** | **Skills, Habits & Cash-Flow** (`/habits`) | Atomic streak tracking, flashcard spaced study, **Fitness & Looksmax protocols**, 21-day challenges, and the **Personal Cash-Flow Engine**. |
 | **5** | **Calendar & Deep Work Cockpit** (`/calendar`) | Circadian time blocking, Pomodoro flow sprints, distraction urge parking, and tactile audio feedback. |
 
@@ -115,16 +116,19 @@ flowchart TD
 
 | Layer | Technology | Version | Role |
 | :--- | :--- | :--- | :--- |
-| **UI Runtime** | [React](https://react.dev/) | `^19.2.8` | Concurrent rendering, accessible Radix primitives, mobile `100dvh` shell |
-| **Language** | [TypeScript](https://www.typescriptlang.org/) | `~6.0.2` | Strict compile-time safety across components, stores, and engines |
+| **Web Runtime** | [Node.js](https://nodejs.org/) | `v18+` | **#1 Web Technology** (`46%` all / `44%` 16+ yrs) — build, scripts, and dev toolchain |
+| **UI Framework** | [React](https://react.dev/) | `^19.2.8` | **#2 Web Framework** (`42%` all / `36%` 16+ yrs) — concurrent UI, Radix primitives, mobile `100dvh` shell |
+| **Languages** | [TypeScript](https://www.typescriptlang.org/) / JS / HTML / CSS / SQL / Bash | `~6.0.2` | Top-ranked consensus languages (`62%` JS, `58%` SQL, `58%` HTML/CSS, `51%` Shell, `44%` TS) |
 | **Bundler & PWA** | [Vite](https://vitejs.dev/) | `^8.3.0` | Fast HMR, chunk splitting, and offline PWA precaching (`vite-plugin-pwa`) |
 | **Styling** | [Tailwind CSS](https://tailwindcss.com/) | `^4.3.3` | Semantic tokens across Green Dark, Full Dark OLED, and Light themes |
 | **State Engine** | [Zustand](https://zustand.docs.pmnd.rs/) | `^5.0.15` | Instant reactive state updates across workspace modules |
-| **Local Database** | [Dexie.js](https://dexie.org/) | `^4.4.6` | IndexedDB persistence for 100% offline resilience |
-| **Cloud Sync** | [Supabase](https://supabase.com/) | *(Optional)* | Optional PKCE auth, Postgres persistence, and outbox conflict resolution |
+| **Local Database** | [Dexie.js](https://dexie.org/) (IndexedDB) | `^4.4.6` | Browser-native offline transactional DB (native PWA counterpart to SQLite `42%`) |
+| **Cloud Database** | [PostgreSQL via Supabase](https://supabase.com/) | *(Optional)* | **#1 Database** (`58%` all / `55%` 16+ yrs) — RLS isolation, PKCE auth, and `002_item_parity.sql` parity |
 | **Graph & Motion** | [D3.js](https://d3js.org/) / [Framer Motion](https://www.framer.com/motion/) | `7.9` / `14.1` | Interactive force-directed Mind Maps and restrained UI transitions |
-| **Testing** | [Vitest](https://vitest.dev/) | `^5.0.3` | **287 automated unit & integration tests across 52 test suites** |
-| **Linter** | [oxlint](https://oxc.rs/) | `^1.81.0` | Ultra-fast Rust static linting (`0 errors`) |
+| **Testing** | [Vitest](https://vitest.dev/) | `^5.0.3` | **308 automated unit & integration tests across 56 test suites** |
+| **Linter** | [oxlint](https://oxc.rs/) (Rust) | `^1.81.0` | Ultra-fast Rust-powered static linting (`257 files`, `0 errors`) |
+
+> **Stack Discipline (Stack Overflow 2026 Aligned):** Sankalp locks its core to **TypeScript/JavaScript + HTML/CSS + SQL + Bash**, **Node.js + React**, and **PostgreSQL (Supabase) + IndexedDB (Dexie)**. **Python / FastAPI** (`39%` #1 for AI) is reserved strictly for any future server-side AI microservice.
 
 ---
 
@@ -178,8 +182,8 @@ npm run dev
 
 ```bash
 npm run check:safe   # Verify repo credential & secret safety guards
-npm run lint         # Run oxlint static analysis (247 files, 0 errors)
-npm test             # Run all 52 Vitest suites (287 unit & integration tests)
+npm run lint         # Run oxlint static analysis (257 files, 0 errors)
+npm test             # Run all 56 Vitest suites (308 unit & integration tests)
 npm run build        # Type-check with tsc -b and build production bundle
 ```
 
