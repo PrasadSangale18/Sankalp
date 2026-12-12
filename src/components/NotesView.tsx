@@ -333,33 +333,45 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
           background: "var(--bg-surface)"
         }}
       >
-        <div className="flex items-center gap-2.5 max-w-full overflow-x-auto no-scrollbar">
-          <div className="segmented-nav shrink-0">
+        <div className="flex items-center gap-2 max-w-full overflow-x-auto no-scrollbar">
+          <div className="segmented-nav shrink-0" role="tablist" aria-label="Notes view mode">
             <button 
+              type="button"
+              role="tab"
+              aria-selected={viewMode === 'board'}
               onClick={() => setViewMode('board')}
               className={`segmented-nav-btn ${viewMode === 'board' ? 'active' : ''}`}
-              title="Google Keep Style Note Board (Image 2)"
+              title="Keep Board"
             >
-              <LayoutGrid size={13} className="shrink-0 stroke-current" />
+              <LayoutGrid size={14} className="shrink-0" />
               <span>Keep Board</span>
             </button>
             <button 
+              type="button"
+              role="tab"
+              aria-selected={viewMode === 'quick'}
               onClick={() => setViewMode('quick')}
               className={`segmented-nav-btn ${viewMode === 'quick' ? 'active' : ''}`}
               title="Compact List View"
             >
-              <Layers size={13} className="shrink-0 stroke-current" />
+              <Layers size={14} className="shrink-0" />
               <span>List</span>
             </button>
             <button 
+              type="button"
+              role="tab"
+              aria-selected={viewMode === 'mindmap'}
               onClick={() => setViewMode('mindmap')}
               className={`segmented-nav-btn ${viewMode === 'mindmap' ? 'active' : ''}`}
-              title="Visual Mind Map & Knowledge Graph"
+              title="Visual Mind Map"
             >
-              <GitBranch size={13} className="shrink-0 stroke-current" />
+              <GitBranch size={14} className="shrink-0" />
               <span>Mind Map</span>
             </button>
             <button 
+              type="button"
+              role="tab"
+              aria-selected={viewMode === 'tools'}
               onClick={() => {
                 setActiveToolId(null);
                 setViewMode('tools');
@@ -367,7 +379,7 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
               className={`segmented-nav-btn ${viewMode === 'tools' ? 'active' : ''}`}
               title="Browse & Add from Productivity Tools Catalog (19)"
             >
-              <Wrench size={13} className="shrink-0 stroke-current" />
+              <Wrench size={14} className="shrink-0" />
               <span>Tools (19)</span>
             </button>
           </div>
@@ -376,11 +388,11 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
             <button
               type="button"
               onClick={_onNavigateToMindMap}
-              className="btn-secondary hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-xl cursor-pointer"
-              title="Open Knowledge Graph & Mind Map"
+              className="hidden sm:inline-flex items-center gap-1.5 h-[38px] px-3 rounded-xl text-xs font-semibold border border-[var(--border-default)] bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              title="Open Knowledge Graph"
             >
-              <Compass size={13} className="text-indigo-500" />
-              <span>Mind Map Graph</span>
+              <Compass size={14} className="shrink-0 text-[var(--accent-ink)]" />
+              <span>Graph</span>
             </button>
           )}
         </div>
@@ -388,13 +400,13 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
         {/* Search & Actions */}
         <div className="flex items-center gap-2.5 flex-1 min-w-[240px] justify-end max-w-full sm:max-w-[440px]">
           <div style={{ position: "relative", width: "100%" }}>
-            <Search size={14} color="var(--text-tertiary)" style={{ position: "absolute", left: 10, top: "50%", transform: "translateY(-50%)" }} />
+            <Search size={14} color="var(--text-tertiary)" style={{ position: "absolute", left: 11, top: "50%", transform: "translateY(-50%)" }} />
             <input 
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder="Search notes, tags, wiki links..."
               className="ui-input"
-              style={{ width: "100%", paddingLeft: 32, paddingRight: 10, height: 32, fontSize: 12.5 }}
+              style={{ width: "100%", paddingLeft: 32, paddingRight: 10, height: 38, fontSize: 12.5, borderRadius: 12 }}
             />
           </div>
 
@@ -404,10 +416,10 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
               if (onNewNote) onNewNote();
               else handleAddNote();
             }}
-            className="sankalp-btn-primary shrink-0 inline-flex items-center justify-center whitespace-nowrap h-8 px-3 rounded-lg text-xs font-semibold"
+            className="sankalp-btn-primary shrink-0 inline-flex items-center justify-center gap-1.5 whitespace-nowrap h-[38px] px-3.5 rounded-xl text-xs font-semibold"
             title="Create a new note"
           >
-            <Plus size={13} strokeWidth={2.5} className="shrink-0" />
+            <Plus size={14} strokeWidth={2.5} className="shrink-0" />
             <span className="whitespace-nowrap">New Note</span>
           </button>
         </div>
