@@ -190,15 +190,9 @@ export const TopBar: React.FC<TopBarProps> = ({
           }
         >
           {(themeMode || (isDarkMode ? 'green-dark' : 'light')) === 'green-dark' ? (
-            <span className="relative flex items-center justify-center pointer-events-none">
-              <Moon className="w-4 h-4 ui-icon-accent transition-colors" strokeWidth={2.2} />
-              <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-[var(--accent-primary)] animate-pulse" />
-            </span>
+            <Moon className="w-4 h-4 ui-icon-accent transition-colors pointer-events-none" strokeWidth={2.2} />
           ) : (themeMode || (isDarkMode ? 'green-dark' : 'light')) === 'full-dark' ? (
-            <span className="relative flex items-center justify-center pointer-events-none">
-              <Moon className="w-4 h-4 text-white transition-colors" strokeWidth={2.4} />
-              <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-white ring-1 ring-black shadow-xs" />
-            </span>
+            <Moon className="w-4 h-4 text-white transition-colors pointer-events-none" strokeWidth={2.4} />
           ) : (
             <Sun className="w-4 h-4 text-amber-500 hover:text-amber-600 transition-colors" strokeWidth={2.2} />
           )}
@@ -251,10 +245,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           aria-label={`Toggle sound effects, currently ${soundEnabled ? 'enabled' : 'muted'}`}
         >
           {soundEnabled ? (
-            <span className="relative flex items-center justify-center pointer-events-none">
-              <Volume2 className="w-4 h-4 text-emerald-500 transition-colors" strokeWidth={2.2} />
-              <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            </span>
+            <Volume2 className="w-4 h-4 text-emerald-500 transition-colors pointer-events-none" strokeWidth={2.2} />
           ) : (
             <VolumeX className="w-4 h-4 text-[var(--text-tertiary)] transition-colors" strokeWidth={2.2} />
           )}
