@@ -237,6 +237,7 @@ export const DataSheetView: React.FC<DataSheetViewProps> = ({
       case 'physical': return <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">Body</span>;
       case 'mental': return <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/10 text-blue-500 border border-blue-500/20">Mind</span>;
       case 'relational': return <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/10 text-rose-500 border border-rose-500/20">Social</span>;
+      case 'spiritual': return <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/10 text-purple-500 border border-purple-500/20">Spirit</span>;
       case 'financial': return <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-500/10 text-cyan-500 border border-cyan-500/20">Money</span>;
       default: return <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-500/10 text-slate-500 border border-slate-500/20">General</span>;
     }
@@ -449,6 +450,7 @@ export const DataSheetView: React.FC<DataSheetViewProps> = ({
             <option value="physical">Body (Fitness & Looksmax)</option>
             <option value="mental">Mind (Study & Deep Work)</option>
             <option value="relational">Social (Charisma & Bonds)</option>
+            <option value="spiritual">Spirit (Purpose & Stillness)</option>
             <option value="financial">Money (Career & Wealth)</option>
           </select>
 

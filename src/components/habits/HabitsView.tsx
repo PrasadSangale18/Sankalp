@@ -98,7 +98,7 @@ const STARTER_HABITS: Array<{
   },
   {
     title: '3-Minute Mindful Stillness & Breath',
-    pillar: 'mental',
+    pillar: 'spiritual',
     habitAnchor: 'Before opening laptop for work',
     elasticMinimum: 'Take 3 slow conscious deep breaths',
     routine: 'morning'

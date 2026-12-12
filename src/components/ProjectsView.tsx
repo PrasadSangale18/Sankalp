@@ -63,7 +63,7 @@ export const ProjectsView = ({
   const [goalFocusFilter, setGoalFocusFilter] = useState<'all' | 'top5' | 'avoid'>('all');
   const [newPrincipleTitle, setNewPrincipleTitle] = useState('');
   const [newPrincipleBody, setNewPrincipleBody] = useState('');
-  const [newPrinciplePillar, setNewPrinciplePillar] = useState<'physical' | 'mental' | 'relational' | 'financial'>('mental');
+  const [newPrinciplePillar, setNewPrinciplePillar] = useState<'physical' | 'mental' | 'relational' | 'spiritual' | 'financial'>('mental');
   const [filterPillar, setFilterPillar] = useState<string>('all');
   const [filterStatus, setFilterStatus] = useState<'all' | 'active' | 'completed'>('all');
   const [expandedProjects, setExpandedProjects] = useState<Record<string, boolean>>({});
@@ -1238,6 +1238,7 @@ export const ProjectsView = ({
                 <option value="physical">Body</option>
                 <option value="mental">Mind</option>
                 <option value="relational">Social</option>
+                <option value="spiritual">Spirit</option>
                 <option value="financial">Money</option>
               </select>
             </div>
@@ -1270,7 +1271,7 @@ export const ProjectsView = ({
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[var(--accent-bg)] text-[var(--accent-primary)] font-bold">
-                        {p.pillar === 'physical' ? 'Body' : p.pillar === 'mental' ? 'Mind' : p.pillar === 'relational' ? 'Social' : p.pillar === 'financial' ? 'Money' : p.pillar}
+                        {p.pillar === 'physical' ? 'Body' : p.pillar === 'mental' ? 'Mind' : p.pillar === 'relational' ? 'Social' : p.pillar === 'spiritual' ? 'Spirit' : p.pillar === 'financial' ? 'Money' : p.pillar}
                       </span>
                       <h4 className="text-sm font-bold text-[var(--text-primary)] mt-1.5">{p.title}</h4>
                       {p.body && <p className="text-xs text-[var(--text-secondary)] mt-1 leading-relaxed">{p.body}</p>}

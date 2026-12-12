@@ -23,7 +23,7 @@ export const filterAndSortTasks = (
       const q = filters.search.toLowerCase();
       if (!t.title.toLowerCase().includes(q) && !(t.body && t.body.toLowerCase().includes(q))) return false;
     }
-    // Pillar (fold legacy spiritual into mental)
+    // Pillar
     if (filters.pillar !== 'all' && (!t.pillar || normalizePillarId(t.pillar) !== normalizePillarId(filters.pillar))) return false;
     // Status
     if (filters.status === 'todo' && t.status === 'done') return false;

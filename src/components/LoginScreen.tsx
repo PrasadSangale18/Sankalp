@@ -36,6 +36,7 @@ const PILLAR_DESCRIPTIONS: Record<string, { title: string; subtitle: string; col
   physical: { title: 'Body', subtitle: 'Fitness, looksmaxxing, vitality & recovery', color: '#10B981' },
   mental: { title: 'Mind', subtitle: 'Deep work, study sessions, flashcards & clarity', color: '#3B82F6' },
   relational: { title: 'Social', subtitle: 'Charisma, connection, community & empathy', color: '#F43F5E' },
+  spiritual: { title: 'Spirit', subtitle: 'Purpose, stillness, presence & principles', color: '#A855F7' },
   financial: { title: 'Money', subtitle: 'Skills, leverage, stewardship & wealth', color: '#06B6D4' },
 };
 

@@ -23,7 +23,7 @@ async function captureCockpit() {
         }).on('error', reject);
       });
       if (versionData) break;
-    } catch (_e) {}
+    } catch {}
   }
 
   const targets = await new Promise(res => {

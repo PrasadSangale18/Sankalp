@@ -133,7 +133,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
   standaloneMatrix = false,
 }) => {
   const items = useStore(state => state.items);
-  const PILLAR_CYCLE: (PillarId | 'all')[] = ['all', 'physical', 'mental', 'relational', 'financial'];
+  const PILLAR_CYCLE: (PillarId | 'all')[] = ['all', 'physical', 'mental', 'relational', 'spiritual', 'financial'];
   const handleCyclePillar = () => {
     if (!onSelectPillar) return;
     const currentIndex = PILLAR_CYCLE.indexOf(activePillar);
@@ -328,7 +328,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
       ((i.completedAt || i.updatedAt || 0) >= weekAgo)
     ).length;
     
-    // Pillar tasks count (fold legacy 'spiritual' into 'mental')
+    // Pillar tasks count
     const pillarActive = activeTasks.filter(i => 
       (activePillar === 'all' || (i.pillar && normalizePillarId(i.pillar) === normalizePillarId(activePillar))) && 
       i.status !== 'done' && 
@@ -379,9 +379,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
     const habits = nonDeleted.filter(i => i.type === 'habit' || i.habitStreak !== undefined);
     const maxHabitStreak = habits.reduce((max, h) => Math.max(max, h.habitStreak || 0), 0);
 
-    // 4 Life Pillars Real Workload (roll any legacy 'spiritual' items into 'mental' Mind pillar)
+    // 5 Life Pillars Real Workload
     const calcPillar = (pillarId: PillarId) => {
-      const pTasks = nonDeleted.filter(i => i.pillar === pillarId || (pillarId === 'mental' && i.pillar === 'spiritual'));
+      const pTasks = nonDeleted.filter(i => i.pillar === pillarId);
       const active = pTasks.filter(t => t.status !== 'done' && t.status !== 'dropped').length;
       const done = pTasks.filter(t => t.status === 'done').length;
       const total = active + done;
@@ -572,13 +572,14 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 >
                   <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--accent-ink)] font-bold flex items-center gap-1.5">
                     <Sparkles size={12} />
-                    <span>4 Pillars Balance</span>
+                    <span>5 Pillars Balance</span>
                   </span>
                   <div className="space-y-2">
                     {[
                       { label: 'Body (Physical)', data: lifeProgression.physical, color: '#00d97e' },
                       { label: 'Mind (Mental)', data: lifeProgression.mental, color: '#4d9eff' },
                       { label: 'Social (Relational)', data: lifeProgression.relational, color: '#ff4d7e' },
+                      { label: 'Spirit (Spiritual)', data: lifeProgression.spiritual, color: '#b57bff' },
                       { label: 'Money (Financial)', data: lifeProgression.financial, color: '#06b6d4' },
                     ].map(p => (
                       <div key={p.label} className="space-y-1">
@@ -967,11 +968,13 @@ export const Dashboard: React.FC<DashboardProps> = ({
                     lifeProgression.physical.total +
                     lifeProgression.mental.total +
                     lifeProgression.relational.total +
+                    lifeProgression.spiritual.total +
                     lifeProgression.financial.total,
                 },
                 { id: 'physical', label: 'Body', icon: Flame, count: lifeProgression.physical.total },
                 { id: 'mental', label: 'Mind', icon: Brain, count: lifeProgression.mental.total },
                 { id: 'relational', label: 'Social', icon: HeartHandshake, count: lifeProgression.relational.total },
+                { id: 'spiritual', label: 'Spirit', icon: Sparkles, count: lifeProgression.spiritual.total },
                 { id: 'financial', label: 'Money', icon: Briefcase, count: lifeProgression.financial.total }
               ].map(p => {
                 const PIcon = p.icon;
@@ -1266,15 +1269,15 @@ export const Dashboard: React.FC<DashboardProps> = ({
               </div>
             </div>
 
-            {/* 4 Life Pillars Balance Radar & Comprehensive Health */}
+            {/* 5 Life Pillars Balance Radar & Comprehensive Health */}
             <div className="p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-sm)] space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <h4 className="text-sm font-bold text-[var(--text-primary)] flex items-center gap-2">
                     <Layers size={16} className="ui-icon-accent" />
-                    <span>4 Life Pillars Systemic Balance</span>
+                    <span>5 Life Pillars Systemic Balance</span>
                   </h4>
-                  <p className="text-xs text-[var(--text-secondary)]">Continuous cognitive calibration across all four vital dimensions</p>
+                  <p className="text-xs text-[var(--text-secondary)]">Continuous cognitive calibration across all five vital dimensions</p>
                 </div>
                 <button
                   type="button"
@@ -1285,11 +1288,12 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-2">
                 {[
                   { name: 'Body', data: lifeProgression.physical, color: 'from-emerald-500 to-green-600', icon: Activity, id: 'physical' as PillarId },
                   { name: 'Mind', data: lifeProgression.mental, color: 'from-sky-500 to-blue-600', icon: Brain, id: 'mental' as PillarId },
                   { name: 'Social', data: lifeProgression.relational, color: 'from-rose-500 to-pink-600', icon: HeartHandshake, id: 'relational' as PillarId },
+                  { name: 'Spirit', data: lifeProgression.spiritual, color: 'from-purple-500 to-indigo-600', icon: Sparkles, id: 'spiritual' as PillarId },
                   { name: 'Money', data: lifeProgression.financial, color: 'from-cyan-500 to-teal-600', icon: DollarSign, id: 'financial' as PillarId },
                 ].map(p => {
                   const PIcon = p.icon;

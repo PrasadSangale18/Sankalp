@@ -54,6 +54,7 @@ export const PrahariVisualAnalytics: React.FC<PrahariVisualAnalyticsProps> = ({
     { name: 'Body (Fitness)', active: lifeProgression.physical.total - lifeProgression.physical.done, done: lifeProgression.physical.done, total: lifeProgression.physical.total },
     { name: 'Mind (Study)', active: lifeProgression.mental.total - lifeProgression.mental.done, done: lifeProgression.mental.done, total: lifeProgression.mental.total },
     { name: 'Social (Charisma)', active: lifeProgression.relational.total - lifeProgression.relational.done, done: lifeProgression.relational.done, total: lifeProgression.relational.total },
+    { name: 'Spirit (Purpose)', active: lifeProgression.spiritual.total - lifeProgression.spiritual.done, done: lifeProgression.spiritual.done, total: lifeProgression.spiritual.total },
     { name: 'Money (Wealth)', active: lifeProgression.financial.total - lifeProgression.financial.done, done: lifeProgression.financial.done, total: lifeProgression.financial.total },
   ];
 
@@ -91,7 +92,7 @@ export const PrahariVisualAnalytics: React.FC<PrahariVisualAnalyticsProps> = ({
                   </h3>
                 </div>
                 <p className="text-xs text-[var(--text-tertiary)] mt-0.5">
-                  Completed vs Active queue load across 4 Life Pillars
+                  Completed vs Active queue load across 5 Life Pillars
                 </p>
               </div>
 

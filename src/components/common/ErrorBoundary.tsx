@@ -15,6 +15,7 @@ interface State {
   errorInfo: ErrorInfo | null;
   isExporting: boolean;
   exportSuccess: boolean;
+  prevResetKey?: string;
 }
 
 export class ErrorBoundary extends Component<Props, State> {
@@ -25,8 +26,18 @@ export class ErrorBoundary extends Component<Props, State> {
       error: null,
       errorInfo: null,
       isExporting: false,
-      exportSuccess: false
+      exportSuccess: false,
+      prevResetKey: props.resetKey
     };
+  }
+
+  static getDerivedStateFromProps(props: Props, state: State): Partial<State> | null {
+    if (props.resetKey !== state.prevResetKey) {
+      return state.hasError
+        ? { hasError: false, error: null, errorInfo: null, prevResetKey: props.resetKey }
+        : { prevResetKey: props.resetKey };
+    }
+    return null;
   }
 
   static isChunkError(error: Error | null): boolean {
@@ -51,12 +62,6 @@ export class ErrorBoundary extends Component<Props, State> {
       }
     }
     return { hasError: true, error };
-  }
-
-  componentDidUpdate(prevProps: Props) {
-    if (this.state.hasError && prevProps.resetKey !== this.props.resetKey) {
-      this.setState({ hasError: false, error: null, errorInfo: null });
-    }
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {

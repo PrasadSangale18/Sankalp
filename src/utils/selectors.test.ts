@@ -86,13 +86,15 @@ describe('Data Selectors Phase 5 (Condition 0.a)', () => {
     expect(inbox[0].id).toBe('4');
   });
 
-  it('folds legacy spiritual tasks into mental pillar without matching untriaged tasks', () => {
+  it('keeps spiritual tasks in the spiritual pillar without matching mental or untriaged tasks', () => {
     const list: Partial<Item>[] = [
       { id: '1', type: 'task', pillar: 'spiritual', quadrant: 'do', isPrivate: false },
       { id: '2', type: 'task', pillar: 'mental', quadrant: 'do', isPrivate: false },
       { id: '3', type: 'task', quadrant: 'do', isPrivate: false },
     ];
     const mental = selectDashboardTasks(list as Item[], 'mental', true);
-    expect(mental.map((i) => i.id)).toEqual(['1', '2']);
+    expect(mental.map((i) => i.id)).toEqual(['2']);
+    const spiritual = selectDashboardTasks(list as Item[], 'spiritual', true);
+    expect(spiritual.map((i) => i.id)).toEqual(['1']);
   });
 });

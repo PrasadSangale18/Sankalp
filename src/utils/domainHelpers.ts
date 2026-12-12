@@ -1,13 +1,19 @@
 import type { PillarId } from '../types';
 
-export type ActivePillarId = 'physical' | 'mental' | 'relational' | 'financial';
+export type ActivePillarId = 'physical' | 'mental' | 'relational' | 'spiritual' | 'financial';
 
 /**
- * Normalizes any persisted PillarId (including legacy `'spiritual'`) into one
- * of the 4 active Sankalp Life Pillars: Body, Mind, Social, or Money.
+ * Normalizes any persisted PillarId into one of the 5 active Sankalp Life Pillars:
+ * Body, Mind, Social, Spirit, or Money.
  */
 export function normalizePillarId(pillar?: PillarId | string | null): ActivePillarId {
-  if (pillar === 'physical' || pillar === 'mental' || pillar === 'relational' || pillar === 'financial') {
+  if (
+    pillar === 'physical' ||
+    pillar === 'mental' ||
+    pillar === 'relational' ||
+    pillar === 'spiritual' ||
+    pillar === 'financial'
+  ) {
     return pillar;
   }
   return 'mental';

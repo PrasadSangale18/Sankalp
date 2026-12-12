@@ -248,7 +248,7 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
     });
   }, [allTasks]);
 
-  // 4 Life Pillars Balance Distribution (rolling legacy 'spiritual' into 'mental')
+  // 5 Life Pillars Balance Distribution
   const pillarStats = useMemo(() => {
     return PILLARS.map(p => {
       const pTasks = allTasks.filter(t => t.pillar && normalizePillarId(t.pillar) === p.id);
@@ -273,10 +273,10 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
     return pillarStats.find(ps => ps.percent < 8 || ps.active === 0) || null;
   }, [allTasks.length, pillarStats]);
 
-  // Pillar Balance Score (Variance index: 100% when evenly distributed across all 4)
+  // Pillar Balance Score (Variance index: 100% when evenly distributed across all 5)
   const balanceScore = useMemo(() => {
     if (allTasks.length === 0) return 100;
-    const target = 100 / PILLARS.length; // 25% per pillar
+    const target = 100 / PILLARS.length; // 20% per pillar
     const deviations = pillarStats.map(ps => Math.abs(ps.percent - target));
     const avgDeviation = deviations.reduce((a, b) => a + b, 0) / deviations.length;
     return Math.max(10, Math.round(100 - avgDeviation * 2.5));

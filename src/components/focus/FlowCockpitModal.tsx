@@ -98,19 +98,22 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
   }
 
   // Sync from floating timer when reopening the cockpit for the same task
-  useEffect(() => {
-    if (!isOpen || !focusTimer) return;
+  const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
+  if (isOpen !== prevIsOpen) {
+    setPrevIsOpen(isOpen);
     if (
-      focusTimer.isRunning ||
-      focusTimer.remainingSeconds !== focusTimer.totalSeconds ||
-      focusTimer.totalSeconds !== 25 * 60
+      isOpen &&
+      focusTimer &&
+      (focusTimer.isRunning ||
+        focusTimer.remainingSeconds !== focusTimer.totalSeconds ||
+        focusTimer.totalSeconds !== 25 * 60)
     ) {
       setTotalSeconds(focusTimer.totalSeconds);
       setRemainingSeconds(focusTimer.remainingSeconds);
       setIsRunning(focusTimer.isRunning);
       setIsCompleted(focusTimer.remainingSeconds <= 0);
     }
-  }, [isOpen]);
+  }
 
   // Timer Tick Engine
   useEffect(() => {

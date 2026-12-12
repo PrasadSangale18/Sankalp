@@ -1,5 +1,5 @@
 import React from 'react';
-import { Layers, Activity, Brain, HeartHandshake, DollarSign } from 'lucide-react';
+import { Layers, Activity, Brain, HeartHandshake, Sparkles, DollarSign } from 'lucide-react';
 import type { PillarId } from '../theme/tokens';
 
 export type DimensionFilterId = PillarId | 'all';
@@ -18,6 +18,7 @@ export const DimensionFilter: React.FC<DimensionFilterProps> = ({
     { id: 'physical', label: 'Body', icon: Activity, color: 'text-emerald-500' },
     { id: 'mental', label: 'Mind', icon: Brain, color: 'text-sky-500' },
     { id: 'relational', label: 'Social', icon: HeartHandshake, color: 'text-rose-500' },
+    { id: 'spiritual', label: 'Spirit', icon: Sparkles, color: 'text-purple-500' },
     { id: 'financial', label: 'Money', icon: DollarSign, color: 'text-cyan-400' },
   ];
 
