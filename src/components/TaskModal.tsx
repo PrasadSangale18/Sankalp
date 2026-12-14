@@ -363,29 +363,55 @@ export const TaskModal = ({
             </div>
           )}
 
-          {/* Section 2: Pillar & Eisenhower Quadrant */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+          {/* Section 2: Life Pillar & Eisenhower Quadrant */}
+          <div className="p-3.5 rounded-2xl bg-[var(--bg-surface-elevated)]/65 border border-[var(--border-subtle)] space-y-3.5">
             <div className="space-y-2">
-              <label htmlFor="task-pillar-select" className="text-xs font-semibold tracking-wide text-[var(--text-secondary)] block">
-                Life Pillar
-              </label>
-              <select
-                id="task-pillar-select"
-                value={pillar}
-                onChange={e => setPillar(e.target.value as PillarId)}
-                className="w-full h-10 px-3 bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] rounded-xl text-xs font-semibold text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--border-focus)]/25 focus:border-[var(--border-focus)]"
-              >
-                {PILLARS.map(p => (
-                  <option key={p.id} value={p.id}>{p.name}</option>
-                ))}
-              </select>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold tracking-wide text-[var(--text-secondary)]">
+                  Life Pillar
+                </span>
+                <span className="text-xs text-[var(--text-tertiary)]">
+                  {PILLARS.find(p => p.id === pillar)?.subtitle || 'Select domain'}
+                </span>
+              </div>
+              <div role="group" aria-label="Life pillar" className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                {PILLARS.map(p => {
+                  const isSel = pillar === p.id;
+                  return (
+                    <button
+                      key={p.id}
+                      type="button"
+                      aria-pressed={isSel}
+                      onClick={() => setPillar(p.id)}
+                      className={`h-9 px-3 rounded-xl text-xs font-semibold border transition-all cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap ${
+                        isSel
+                          ? 'border-transparent text-white shadow-xs font-bold'
+                          : 'border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)]'
+                      }`}
+                      style={{
+                        backgroundColor: isSel ? p.color : undefined
+                      }}
+                    >
+                      {isSel ? (
+                        <Check size={12} strokeWidth={2.8} className="shrink-0" />
+                      ) : (
+                        <span
+                          className="w-1.5 h-1.5 rounded-full shrink-0"
+                          style={{ backgroundColor: p.color }}
+                        />
+                      )}
+                      <span>{p.name}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-2 pt-2 border-t border-[var(--border-subtle)]">
               <span className="text-xs font-semibold tracking-wide text-[var(--text-secondary)] block">
                 Eisenhower Quadrant
               </span>
-              <div role="group" aria-label="Eisenhower quadrant" className="grid grid-cols-2 gap-2">
+              <div role="group" aria-label="Eisenhower quadrant" className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {QUADRANTS.map(q => {
                   const isSelected = quadrant === q.id;
                   return (
@@ -394,10 +420,10 @@ export const TaskModal = ({
                       type="button"
                       aria-pressed={isSelected}
                       onClick={() => setQuadrant(q.id)}
-                      className={`h-10 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap ${
+                      className={`h-9 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap ${
                         isSelected
                           ? 'shadow-2xs text-white'
-                          : 'border-[var(--border-default)] bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)]'
+                          : 'border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)]'
                       }`}
                       style={{
                         backgroundColor: isSelected ? q.color : undefined,
