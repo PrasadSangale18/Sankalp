@@ -33,6 +33,7 @@ import {
   Plus,
   CheckCircle2,
   ChevronRight,
+  ChevronDown,
   X,
   Timer,
   Grid3X3,
@@ -49,6 +50,8 @@ import {
   Brain,
   Layers,
   RotateCcw,
+  BarChart2,
+  Table2,
   Search,
   Activity,
   DollarSign,
@@ -187,6 +190,26 @@ export const Dashboard: React.FC<DashboardProps> = ({
   }, [showFiveMinModal, isFiveMinRunning, fiveMinSecs]);
 
   const [showSectionDirectory, setShowSectionDirectory] = useState(false);
+  const [showAnalyticsPanel, setShowAnalyticsPanel] = useState<boolean>(() => {
+    try { return localStorage.getItem('sankalp_dash_analytics_open') === 'true'; } catch { return false; }
+  });
+  const [showDataSheetPanel, setShowDataSheetPanel] = useState<boolean>(() => {
+    try { return localStorage.getItem('sankalp_dash_sheet_open') === 'true'; } catch { return false; }
+  });
+  const toggleAnalyticsPanel = () => {
+    setShowAnalyticsPanel(prev => {
+      const next = !prev;
+      try { localStorage.setItem('sankalp_dash_analytics_open', String(next)); } catch {}
+      return next;
+    });
+  };
+  const toggleDataSheetPanel = () => {
+    setShowDataSheetPanel(prev => {
+      const next = !prev;
+      try { localStorage.setItem('sankalp_dash_sheet_open', String(next)); } catch {}
+      return next;
+    });
+  };
 
   const renderMethodIcon = (iconName: string) => {
     switch (iconName) {
@@ -839,7 +862,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs">
           <div className="flex flex-wrap items-center gap-3">
             {stats.overdueCount > 0 && (
-              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-500 dark:text-rose-400 font-semibold border border-rose-500/25">
+              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-700 dark:text-rose-300 font-bold border border-rose-500/30">
                 <AlertTriangle size={12} />
                 <span>{stats.overdueCount} Overdue</span>
               </span>
@@ -848,19 +871,19 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigateSection?.('calendar')}
-                className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-amber-500/12 text-amber-600 dark:text-amber-400 font-semibold border border-amber-500/25 hover:opacity-90 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-amber-500/12 text-amber-800 dark:text-amber-300 font-bold border border-amber-500/30 hover:opacity-90 cursor-pointer"
                 title="View upcoming 7-day deadlines in Calendar"
               >
                 <Clock size={12} />
                 <span>{stats.approachingCount} Due 7d</span>
               </button>
             )}
-            <span className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] font-medium">
+            <span className="inline-flex items-center gap-1.5 text-[var(--text-primary)] font-semibold">
               <Zap size={12} className="text-[var(--accent-ink)]" />
               <span>{stats.q1DoTasks} Urgent (Q1)</span>
             </span>
             <span className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] font-medium">
-              <CheckCircle2 size={12} className="text-emerald-400" />
+              <CheckCircle2 size={12} className="text-emerald-600 dark:text-emerald-300" />
               <span>{stats.doneThisWeek} Done This Week • {stats.totalActive} Active</span>
             </span>
           </div>
@@ -871,7 +894,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 style={{ width: `${Math.min(100, Math.round(stats.completionRate))}%` }}
               />
             </div>
-            <span className="text-[10.5px] font-mono text-[var(--text-tertiary)]">
+            <span className="text-[11px] font-mono font-semibold text-[var(--text-secondary)]">
               {stats.completionRateStr}
             </span>
           </div>
@@ -957,11 +980,11 @@ export const Dashboard: React.FC<DashboardProps> = ({
             className="text-left p-5 rounded-2xl border bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] border-[var(--border-default)] hover:border-red-500/50 transition-all cursor-pointer shadow-xs group select-none flex flex-col justify-between min-h-[124px]"
           >
             <div className="flex items-center justify-between w-full">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-tertiary)] group-hover:text-red-500 transition-colors">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)] group-hover:text-red-700 dark:group-hover:text-red-300 transition-colors">
                 CRITICAL DO FIRST (Q1)
               </span>
-              <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase flex items-center gap-1 ${
-                stats.q1DoTasks > 0 ? 'bg-red-500/10 text-red-500 border border-red-500/20' : 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20'
+              <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase flex items-center gap-1 ${
+                stats.q1DoTasks > 0 ? 'bg-red-500/15 text-red-700 dark:text-red-300 border border-red-500/30' : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30'
               }`}>
                 <ShieldAlert size={10} />
                 <span>{stats.q1DoTasks > 0 ? 'Urgent Focus' : 'Clear'}</span>
@@ -971,7 +994,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <span className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)] font-mono">
                 {stats.q1DoTasks}
               </span>
-              <span className="text-xs text-[var(--text-tertiary)]">
+              <span className="text-xs text-[var(--text-secondary)]">
                 Precursors with high friction & deadline urgency
               </span>
             </div>
@@ -990,10 +1013,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
             className="text-left p-5 rounded-2xl border bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] border-[var(--border-default)] hover:border-emerald-500/50 transition-all cursor-pointer shadow-xs group select-none flex flex-col justify-between min-h-[124px]"
           >
             <div className="flex items-center justify-between w-full">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-tertiary)] group-hover:text-emerald-500 transition-colors">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)] group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition-colors">
                 STRATEGIC FOCUS (Q2)
               </span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 flex items-center gap-1">
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
                 <Target size={10} />
                 <span>High Leverage</span>
               </span>
@@ -1002,7 +1025,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <span className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)] font-mono">
                 {items.filter(i => i.quadrant === 'decide' && !i.deletedAt && !i.isArchived).length}
               </span>
-              <span className="text-xs text-[var(--text-tertiary)]">
+              <span className="text-xs text-[var(--text-secondary)]">
                 Compounding growth, deep learning & system investments
               </span>
             </div>
@@ -1017,14 +1040,19 @@ export const Dashboard: React.FC<DashboardProps> = ({
           {/* Card 3: COMPLETED VELOCITY (Matching Prahari Total Reports) */}
           <button
             type="button"
-            onClick={() => document.getElementById('action-scoreboard')?.scrollIntoView({ behavior: 'smooth' })}
+            onClick={() => {
+              if (!showAnalyticsPanel) toggleAnalyticsPanel();
+              window.setTimeout(() => {
+                document.getElementById('action-scoreboard')?.scrollIntoView({ behavior: 'smooth' });
+              }, 80);
+            }}
             className="text-left p-5 rounded-2xl border bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] border-[var(--border-default)] hover:border-blue-500/50 transition-all cursor-pointer shadow-xs group select-none flex flex-col justify-between min-h-[124px]"
           >
             <div className="flex items-center justify-between w-full">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-tertiary)] group-hover:text-blue-500 transition-colors">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)] group-hover:text-blue-700 dark:group-hover:text-blue-300 transition-colors">
                 ACTIVE QUEUE & VELOCITY
               </span>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-blue-500/10 text-blue-500 border border-blue-500/20 flex items-center gap-1">
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/30 flex items-center gap-1">
                 <TrendingUp size={10} />
                 <span>+{stats.doneThisWeek} this wk</span>
               </span>
@@ -1033,7 +1061,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <span className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)] font-mono">
                 {stats.totalActive}
               </span>
-              <span className="text-xs text-[var(--text-tertiary)]">
+              <span className="text-xs text-[var(--text-secondary)]">
                 Processed by Sovereign Eisenhower Engine
               </span>
             </div>
@@ -1047,32 +1075,86 @@ export const Dashboard: React.FC<DashboardProps> = ({
         </div>
         )}
 
-        {/* Prahari Visual Intelligence Charts (Dashboard only) */}
+        {/* Progressive Disclosure 1: Analytics & Action Scoreboard */}
         {!standaloneMatrix && (
-        <PrahariVisualAnalytics
-          items={items}
-          lifeProgression={lifeProgression}
-          stats={stats}
-          onNavigateSection={onNavigateSection}
-        />
+        <section id="action-scoreboard" aria-labelledby="analytics-disclosure-heading" className="rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-xs overflow-hidden">
+          <button
+            type="button"
+            onClick={toggleAnalyticsPanel}
+            aria-expanded={showAnalyticsPanel}
+            className="w-full px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-left hover:bg-[var(--bg-surface-hover)] transition-colors cursor-pointer"
+          >
+            <div className="flex items-center gap-2.5 min-w-0">
+              <BarChart2 size={17} className="text-[var(--accent-ink)] shrink-0" aria-hidden="true" />
+              <h2 id="analytics-disclosure-heading" className="text-sm font-bold text-[var(--text-primary)]">
+                Visual Analytics &amp; Action Scoreboard
+              </h2>
+              <span className="hidden sm:inline-flex text-xs font-mono text-[var(--text-secondary)]">
+                · {stats.doneThisWeek} done this wk · {stats.completionRateStr} completion
+              </span>
+            </div>
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-ink)] shrink-0">
+              <span>{showAnalyticsPanel ? 'Collapse' : 'Expand Charts'}</span>
+              <ChevronDown
+                size={15}
+                className={`transition-transform duration-200 ${showAnalyticsPanel ? 'rotate-180' : ''}`}
+                aria-hidden="true"
+              />
+            </span>
+          </button>
+
+          {showAnalyticsPanel && (
+            <div className="px-4 sm:px-5 pb-5 pt-2 border-t border-[var(--border-subtle)] space-y-5">
+              <PrahariVisualAnalytics
+                items={items}
+                lifeProgression={lifeProgression}
+                stats={stats}
+                onNavigateSection={onNavigateSection}
+              />
+              <React.Suspense fallback={<div className="p-6 text-center text-xs text-[var(--text-secondary)]">Loading Action Scoreboard...</div>}>
+                <ProductivityAnalyticsView onNavigate={onNavigateSection} headingLevel="h3" />
+              </React.Suspense>
+            </div>
+          )}
+        </section>
         )}
 
-        {/* Combined Dashboard of Life: Action Scoreboard (Dashboard only) */}
+        {/* Progressive Disclosure 2: Integrated Data Sheet (XLSX / CSV / Export) */}
         {!standaloneMatrix && (
-        <div id="action-scoreboard" className="pt-2">
-          <React.Suspense fallback={<div className="p-6 text-center text-xs text-[var(--text-tertiary)]">Loading Action Scoreboard...</div>}>
-            <ProductivityAnalyticsView onNavigate={onNavigateSection} headingLevel="h2" />
-          </React.Suspense>
-        </div>
-        )}
+        <section id="dashboard-datasheet" aria-labelledby="datasheet-disclosure-heading" className="rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] shadow-xs overflow-hidden">
+          <button
+            type="button"
+            onClick={toggleDataSheetPanel}
+            aria-expanded={showDataSheetPanel}
+            className="w-full px-4 sm:px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-left hover:bg-[var(--bg-surface-hover)] transition-colors cursor-pointer"
+          >
+            <div className="flex items-center gap-2.5 min-w-0">
+              <Table2 size={17} className="text-[var(--accent-ink)] shrink-0" aria-hidden="true" />
+              <h2 id="datasheet-disclosure-heading" className="text-sm font-bold text-[var(--text-primary)]">
+                Integrated Data Sheet &amp; CSV Ledger
+              </h2>
+              <span className="hidden sm:inline-flex text-xs font-mono text-[var(--text-secondary)]">
+                · {items.filter(i => !i.deletedAt).length} workspace records
+              </span>
+            </div>
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-ink)] shrink-0">
+              <span>{showDataSheetPanel ? 'Collapse' : 'Open Table'}</span>
+              <ChevronDown
+                size={15}
+                className={`transition-transform duration-200 ${showDataSheetPanel ? 'rotate-180' : ''}`}
+                aria-hidden="true"
+              />
+            </span>
+          </button>
 
-        {/* Integrated Data Sheet (XLSX / CSV / Export) (Dashboard only) */}
-        {!standaloneMatrix && (
-        <div id="dashboard-datasheet" className="pt-2">
-          <React.Suspense fallback={<div className="p-6 text-center text-xs text-[var(--text-tertiary)]">Loading Data Sheet...</div>}>
-            <DataSheetView onEditTask={onEditTask} />
-          </React.Suspense>
-        </div>
+          {showDataSheetPanel && (
+            <div className="px-4 sm:px-5 pb-5 pt-2 border-t border-[var(--border-subtle)]">
+              <React.Suspense fallback={<div className="p-6 text-center text-xs text-[var(--text-secondary)]">Loading Data Sheet...</div>}>
+                <DataSheetView onEditTask={onEditTask} />
+              </React.Suspense>
+            </div>
+          )}
+        </section>
         )}
 
         {/* Life Pillars Filter & Quick Action Row */}

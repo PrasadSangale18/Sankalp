@@ -140,11 +140,17 @@ export const TopBar: React.FC<TopBarProps> = ({
               e.stopPropagation();
               onSearchClick();
             }}
-            className="w-10 h-10 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0"
+            className="group relative w-10 h-10 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0"
             title="Search tasks, notes, commands (⌘K)"
             aria-label="Search or jump to (⌘K)"
           >
             <Search className="w-4 h-4 text-[var(--text-secondary)]" strokeWidth={2} />
+            <span
+              role="tooltip"
+              className="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150 absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] border border-[var(--border-strong)] shadow-md z-50"
+            >
+              Search (⌘K)
+            </span>
           </button>
         )}
 
@@ -170,7 +176,7 @@ export const TopBar: React.FC<TopBarProps> = ({
               ? "Current theme: Full Dark Charcoal — click to switch to Full Light"
               : "Current theme: Full Light — click to switch to Green Dark"
           }
-          className="w-10 h-10 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0 select-none"
+          className="group relative w-10 h-10 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0 select-none"
           title={
             (themeMode || (isDarkMode ? 'green-dark' : 'light')) === 'green-dark'
               ? "Theme: Green Dark (Click for Full Dark Charcoal)"
@@ -186,6 +192,12 @@ export const TopBar: React.FC<TopBarProps> = ({
           ) : (
             <Sun className="w-4 h-4 text-amber-500 hover:text-amber-600 transition-colors" strokeWidth={2.2} />
           )}
+          <span
+            role="tooltip"
+            className="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150 absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] border border-[var(--border-strong)] shadow-md z-50"
+          >
+            Theme: {(themeMode || (isDarkMode ? 'green-dark' : 'light')) === 'green-dark' ? 'Green Dark' : (themeMode || (isDarkMode ? 'green-dark' : 'light')) === 'full-dark' ? 'Charcoal' : 'Light'}
+          </span>
         </button>
 
         {/* Floating Focus Timer Toggle (Desktop/PC only) */}
@@ -198,7 +210,7 @@ export const TopBar: React.FC<TopBarProps> = ({
               soundEngine.playClick();
               focusTimer.toggleFloater();
             }}
-            className={`hidden sm:flex relative min-w-[40px] h-10 px-2.5 rounded-xl transition-all active:scale-95 items-center justify-center gap-1.5 cursor-pointer shrink-0 select-none ${
+            className={`group hidden sm:flex relative min-w-[40px] h-10 px-2.5 rounded-xl transition-all active:scale-95 items-center justify-center gap-1.5 cursor-pointer shrink-0 select-none ${
               focusTimer.isFloaterOpen || focusTimer.isRunning
                 ? 'bg-[var(--accent-bg)] text-[var(--accent-ink)] border border-[var(--accent-border)]'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]'
@@ -216,6 +228,12 @@ export const TopBar: React.FC<TopBarProps> = ({
             {focusTimer.isRunning && (
               <span className="sm:hidden absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
             )}
+            <span
+              role="tooltip"
+              className="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150 absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] border border-[var(--border-strong)] shadow-md z-50"
+            >
+              Focus Timer
+            </span>
           </button>
         )}
 
@@ -230,7 +248,7 @@ export const TopBar: React.FC<TopBarProps> = ({
               soundEngine.playTestSound();
             }
           }}
-          className="flex w-10 h-10 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] transition-all active:scale-95 items-center justify-center cursor-pointer shrink-0 select-none"
+          className="group relative flex w-10 h-10 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] transition-all active:scale-95 items-center justify-center cursor-pointer shrink-0 select-none"
           title={`Tactile Click Sound Effects: ${soundEnabled ? 'ACTIVE (Click to Mute)' : 'MUTED (Click to Enable)'}`}
           aria-label={`Toggle sound effects, currently ${soundEnabled ? 'enabled' : 'muted'}`}
         >
@@ -239,6 +257,12 @@ export const TopBar: React.FC<TopBarProps> = ({
           ) : (
             <VolumeX className="w-4 h-4 text-[var(--text-tertiary)] transition-colors" strokeWidth={2.2} />
           )}
+          <span
+            role="tooltip"
+            className="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150 absolute top-full right-0 mt-2 px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] border border-[var(--border-strong)] shadow-md z-50"
+          >
+            Sound: {soundEnabled ? 'On' : 'Muted'}
+          </span>
         </button>
 
         {/* Optional Right Action Slot */}

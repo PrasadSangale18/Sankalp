@@ -88,7 +88,7 @@
   --border-subtle: #E8EDF4;
   --border-default: #DCE3EC;
   --border-strong: #C5D0DF;
-  --border-focus: #1F6E4A;
+  --border-focus: #15803D;
 
   /* Typography */
   --text-primary: #0F172A;
@@ -220,7 +220,7 @@
   --border-subtle: rgba(163, 184, 155, 0.10);
   --border-default: rgba(163, 184, 155, 0.18);
   --border-strong: rgba(114, 198, 139, 0.30);
-  --border-focus: #72C68B;
+  --border-focus: #86EFAC;
 
   /* Typography (WCAG AA 4.5:1+ verified on #18221B & #202C23) */
   --text-primary: #F1F5EF;
@@ -349,7 +349,7 @@
   --border-subtle: rgba(255, 255, 255, 0.07);
   --border-default: rgba(255, 255, 255, 0.11);
   --border-strong: rgba(255, 255, 255, 0.19);
-  --border-focus: #4EAA78;
+  --border-focus: #86EFAC;
 
   /* Typography (WCAG AA 4.5:1+ verified on #252525 & #2D2D2D) */
   --text-primary: #ECECEC;

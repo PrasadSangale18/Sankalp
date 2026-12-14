@@ -265,18 +265,18 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
         {/* Top Status Bar: Priority Badge + Life Pillar + Focus Mode Toggle */}
         <div className="px-5 pt-4 pb-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)]">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold tracking-wide uppercase bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/25 shadow-2xs">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold tracking-wide uppercase bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 shadow-2xs">
               <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
               <span>#1 Next Best Action</span>
             </span>
 
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium text-[var(--text-secondary)] bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)]">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold text-[var(--text-primary)] bg-[var(--bg-surface-elevated)] border border-[var(--border-default)]">
               <PillarIcon size={12} style={{ color: pillarInfo.color }} />
               <span>{pillarInfo.label} Pillar</span>
             </span>
 
             {task.quadrant && (
-              <span className="text-[11px] font-mono font-bold uppercase text-[var(--text-tertiary)]">
+              <span className="text-[11px] font-mono font-bold uppercase text-[var(--text-secondary)]">
                 {task.quadrant === 'do' ? 'Q1 · Do Immediately' : task.quadrant === 'decide' ? 'Q2 · Strategic Leverage' : 'Action Queue'}
               </span>
             )}
@@ -334,10 +334,10 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
               ========================================================================= */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-1">
             {/* 1. Why it matters (Goal / Purpose) */}
-            <div className="relative overflow-hidden p-3.5 sm:p-4 rounded-xl bg-[var(--bg-surface-elevated)]/85 border border-amber-500/20 shadow-[var(--shadow-sm)] flex flex-col justify-between">
+            <div className="relative overflow-hidden p-3.5 sm:p-4 rounded-xl bg-[var(--bg-surface-elevated)]/85 border border-amber-500/25 shadow-[var(--shadow-sm)] flex flex-col justify-between">
               <div className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-amber-500/50 via-amber-400/20 to-transparent" />
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
-                <Target size={12} className="text-amber-500" />
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
+                <Target size={12} className="text-amber-600 dark:text-amber-300" />
                 <span>1. Why It Matters</span>
               </span>
               <p className="text-xs sm:text-[13px] font-semibold text-[var(--text-primary)] mt-1.5 leading-snug line-clamp-2 break-words" title={connectedGoal ? connectedGoal.title : `Direct contribution to ${pillarInfo.label} Sovereign Growth`}>
@@ -346,10 +346,10 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
             </div>
 
             {/* 2. Smallest Next Action (2-Min Micro-Starter) */}
-            <div className="relative overflow-hidden p-3.5 sm:p-4 rounded-xl bg-[var(--bg-surface-elevated)]/85 border border-emerald-500/20 shadow-[var(--shadow-sm)] flex flex-col justify-between">
+            <div className="relative overflow-hidden p-3.5 sm:p-4 rounded-xl bg-[var(--bg-surface-elevated)]/85 border border-emerald-500/25 shadow-[var(--shadow-sm)] flex flex-col justify-between">
               <div className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-emerald-500/50 via-emerald-400/20 to-transparent" />
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
-                <Zap size={12} className="text-emerald-500" />
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5">
+                <Zap size={12} className="text-emerald-600 dark:text-emerald-300" />
                 <span>2. 2-Min Micro-Start</span>
               </span>
               <p className="text-xs sm:text-[13px] font-medium text-[var(--text-primary)] mt-1.5 leading-snug line-clamp-2 break-words" title={task.microStarter || (smartSubtasks[0] ? smartSubtasks[0].title : "Open files, write first line of output.")}>
@@ -358,10 +358,10 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
             </div>
 
             {/* 3. Estimated Block & Energy */}
-            <div className="relative overflow-hidden p-3.5 sm:p-4 rounded-xl bg-[var(--bg-surface-elevated)]/85 border border-blue-500/20 shadow-[var(--shadow-sm)] flex flex-col justify-between">
+            <div className="relative overflow-hidden p-3.5 sm:p-4 rounded-xl bg-[var(--bg-surface-elevated)]/85 border border-blue-500/25 shadow-[var(--shadow-sm)] flex flex-col justify-between">
               <div className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-blue-500/50 via-blue-400/20 to-transparent" />
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 flex items-center gap-1.5">
-                <Clock size={12} className="text-blue-500" />
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300 flex items-center gap-1.5">
+                <Clock size={12} className="text-blue-600 dark:text-blue-300" />
                 <span>3. Time Block</span>
               </span>
               <p className="text-xs sm:text-[13px] font-semibold text-[var(--text-primary)] mt-1.5 leading-snug">
@@ -370,10 +370,10 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
             </div>
 
             {/* 4. Distraction Shield Rule */}
-            <div className="relative overflow-hidden p-3.5 sm:p-4 rounded-xl bg-[var(--bg-surface-elevated)]/85 border border-rose-500/20 shadow-[var(--shadow-sm)] flex flex-col justify-between">
+            <div className="relative overflow-hidden p-3.5 sm:p-4 rounded-xl bg-[var(--bg-surface-elevated)]/85 border border-rose-500/25 shadow-[var(--shadow-sm)] flex flex-col justify-between">
               <div className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-rose-500/50 via-rose-400/20 to-transparent" />
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 flex items-center gap-1.5">
-                <ShieldAlert size={12} className="text-rose-500" />
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-rose-700 dark:text-rose-300 flex items-center gap-1.5">
+                <ShieldAlert size={12} className="text-rose-600 dark:text-rose-300" />
                 <span>4. Distraction Shield</span>
               </span>
               <p className="text-xs sm:text-[13px] font-medium text-[var(--text-secondary)] mt-1.5 leading-snug line-clamp-2 break-words">
@@ -600,7 +600,8 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
             const PIcon = pMeta.icon;
 
             return (
-              <div
+              <button
+                type="button"
                 key={t.id}
                 onClick={() => {
                   if (!isActive) {
@@ -609,33 +610,34 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
                     onSelectActiveTask(t);
                   }
                 }}
-                className={`p-3.5 rounded-2xl border transition-all cursor-pointer select-none flex flex-col justify-between ${
+                aria-pressed={isActive}
+                className={`text-left w-full p-3.5 rounded-2xl border transition-all cursor-pointer select-none flex flex-col justify-between ${
                   isActive
-                    ? 'bg-amber-500/5 border-amber-500/40 shadow-xs'
+                    ? 'bg-amber-500/8 border-amber-500/45 shadow-xs'
                     : 'bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] border-[var(--border-default)]'
                 }`}
               >
-                <div className="flex items-center justify-between mb-1.5">
-                  <span className={`text-[10px] font-mono font-bold uppercase tracking-wider ${
-                    isActive ? 'text-amber-500' : 'text-[var(--text-tertiary)]'
+                <div className="flex items-center justify-between w-full mb-1.5">
+                  <span className={`text-[11px] font-mono font-bold uppercase tracking-wider ${
+                    isActive ? 'text-amber-800 dark:text-amber-300' : 'text-[var(--text-secondary)]'
                   }`}>
                     Priority #0{index + 1} {isActive && '· Active Target'}
                   </span>
-                  <span className="flex items-center gap-1 text-[10px] font-medium text-[var(--text-secondary)]">
+                  <span className="flex items-center gap-1 text-[11px] font-semibold text-[var(--text-secondary)]">
                     <PIcon size={10} style={{ color: pMeta.color }} />
                     <span>{pMeta.label}</span>
                   </span>
                 </div>
-                <p className={`text-xs font-semibold leading-snug truncate ${
-                  isActive ? 'text-[var(--text-primary)] font-bold' : 'text-[var(--text-secondary)]'
+                <p className={`text-xs font-semibold leading-snug truncate w-full ${
+                  isActive ? 'text-[var(--text-primary)] font-bold' : 'text-[var(--text-primary)]'
                 }`}>
                   {t.title}
                 </p>
-                <div className="mt-2 flex items-center justify-between text-[10px] font-mono text-[var(--text-tertiary)]">
+                <div className="mt-2 flex items-center justify-between w-full text-[11px] font-mono text-[var(--text-secondary)]">
                   <span>{t.estMinutes ? `${t.estMinutes}m` : '25m'}</span>
                   <span className="capitalize">{t.quadrant === 'do' ? 'Q1 Do' : 'Q2 Strategic'}</span>
                 </div>
-              </div>
+              </button>
             );
           })}
         </div>
@@ -698,6 +700,7 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
             type="text"
             value={parkingLotText}
             onChange={(e) => setParkingLotText(e.target.value)}
+            aria-describedby="distraction-parking-help"
             placeholder="Urge to Google, watch YouTube, or random idea? Type to park & stay in flow..."
             className="flex-1 min-w-[200px] min-h-[40px] rounded-xl px-3.5 py-2 text-xs sm:text-sm bg-[var(--bg-base)] border border-[var(--border-strong)] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/75 shadow-inner focus:outline-none focus:border-[var(--border-focus)] focus:ring-2 focus:ring-[var(--accent-primary)]/25 transition-all"
           />
@@ -705,15 +708,22 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
           <button
             type="submit"
             disabled={!parkingLotText.trim()}
-            className="min-h-[40px] px-4 rounded-xl text-xs font-bold text-[var(--accent-ink)] bg-[var(--accent-bg)] border border-[var(--accent-border)] hover:brightness-110 disabled:opacity-45 disabled:cursor-not-allowed transition-all cursor-pointer flex items-center gap-1.5 shrink-0"
+            title={!parkingLotText.trim() ? 'Type a thought above to enable Park' : 'Save thought to Distraction Parking (Enter)'}
+            className="min-h-[40px] px-4 rounded-xl text-xs font-bold text-[var(--accent-ink)] bg-[var(--accent-bg)] border border-[var(--accent-border)] hover:brightness-110 disabled:opacity-55 disabled:cursor-not-allowed transition-all cursor-pointer flex items-center gap-1.5 shrink-0"
           >
             <span>Park</span>
             <CornerDownLeft size={12} aria-hidden="true" />
           </button>
         </form>
 
+        <p id="distraction-parking-help" className="text-[11px] font-medium text-[var(--text-secondary)] mt-1.5 pl-1">
+          {!parkingLotText.trim()
+            ? 'Type a thought to enable Park — saves straight to your backlog without breaking flow.'
+            : 'Ready — press Enter or click Park to capture without leaving flow.'}
+        </p>
+
         {parkingLotSuccessMsg && (
-          <p className="text-[11px] font-medium text-emerald-500 mt-1 pl-1 animate-fade-in">
+          <p className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 mt-1 pl-1 animate-fade-in">
             ✓ {parkingLotSuccessMsg}
           </p>
         )}

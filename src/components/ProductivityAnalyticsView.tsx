@@ -35,7 +35,7 @@ import type { Item } from '../types';
 
 interface ProductivityAnalyticsViewProps {
   onNavigate?: (section: string) => void;
-  headingLevel?: 'h1' | 'h2';
+  headingLevel?: 'h1' | 'h2' | 'h3';
 }
 
 const ONE_DAY = 24 * 60 * 60 * 1000;
@@ -464,17 +464,15 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
               Lv. {playerLevel} {playerTitle}
             </span>
           </div>
-          {headingLevel === 'h2' ? (
-            <h2 className="page-title mt-2 flex items-center gap-2">
-              <Trophy className="w-6 h-6" style={{ color: 'var(--accent-ink)' }} />
-              Dashboard of Life: Action Scoreboard
-            </h2>
-          ) : (
-            <h1 className="page-title mt-2 flex items-center gap-2">
-              <Trophy className="w-6 h-6" style={{ color: 'var(--accent-ink)' }} />
-              Dashboard of Life: Action Scoreboard
-            </h1>
-          )}
+          {(() => {
+            const HeadingTag = headingLevel;
+            return (
+              <HeadingTag className="page-title mt-2 flex items-center gap-2">
+                <Trophy className="w-6 h-6" style={{ color: 'var(--accent-ink)' }} />
+                Dashboard of Life: Action Scoreboard
+              </HeadingTag>
+            );
+          })()}
           <p className="text-secondary mt-1">
             First Principles of Action: Minimizing latency from intention to execution across 2nd Brain, Fitness &amp; Business.
           </p>

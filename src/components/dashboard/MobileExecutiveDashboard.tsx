@@ -480,11 +480,11 @@ export const MobileExecutiveDashboard: React.FC<MobileExecutiveDashboardProps> =
                     <div className="min-w-0 flex-1 cursor-pointer" onClick={() => onEditTask(task)}>
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <span 
-                          className="text-[10px] font-mono px-1.5 py-0.2 rounded-full uppercase font-bold"
-                          style={{
-                            background: task.quadrant === 'do' ? 'rgba(239,68,68,0.12)' : 'rgba(59,130,246,0.12)',
-                            color: task.quadrant === 'do' ? '#ef4444' : '#3b82f6',
-                          }}
+                          className={`text-[11px] font-mono px-2 py-0.5 rounded-full uppercase font-bold border ${
+                            task.quadrant === 'do'
+                              ? 'bg-red-500/15 text-red-700 dark:text-red-300 border-red-500/30'
+                              : 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-500/30'
+                          }`}
                         >
                           {task.quadrant === 'do' ? 'Q1 Urgent' : 'Q2 Strategic'}
                         </span>
