@@ -33,8 +33,8 @@ const DEFAULT_LOOKSMAX: LooksmaxItem[] = [
   { id: 'lm-1', label: '3L Hydration + Electrolytes', category: 'Glow & Energy', doneDate: null },
   { id: 'lm-2', label: 'AM Skincare (Cleanser + Moisturizer + SPF)', category: 'Skin', doneDate: null },
   { id: 'lm-3', label: 'PM Skincare (Cleanser + Retinoid/Repair)', category: 'Skin', doneDate: null },
-  { id: 'lm-4', label: 'Posture, Neck Alignment & Mewing Check', category: 'Structure', doneDate: null },
-  { id: 'lm-5', label: 'Grooming, Hair, Brows & Clean Fit', category: 'Presence', doneDate: null },
+  { id: 'lm-4', label: 'Posture, Mobility & Alignment Check', category: 'Posture', doneDate: null },
+  { id: 'lm-5', label: 'Grooming, Haircare & Clean Presentation', category: 'Presentation', doneDate: null },
   { id: 'lm-6', label: 'High-Protein Whole Food / Zero Junk Sugar', category: 'Body Comp', doneDate: null },
   { id: 'lm-7', label: '20m Morning Sunlight + Zone-2 Cardio', category: 'Vitality', doneDate: null },
   { id: 'lm-8', label: '7.5–8h Sleep Cutoff (No Screens 30m Before)', category: 'Recovery', doneDate: null },
@@ -278,9 +278,9 @@ export const FitnessLooksmaxTab: React.FC = () => {
                 <Sparkles className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-[var(--text-primary)]">Sankalp Looksmaxxing Protocol</h3>
+                <h3 className="text-sm font-bold text-[var(--text-primary)]">Body Vitality &amp; Presentation Protocol</h3>
                 <p className="text-xs text-[var(--text-tertiary)]">
-                  Daily aesthetics, posture, skincare & vitality
+                  Daily sleep, skincare, posture, grooming &amp; nutrition discipline
                 </p>
               </div>
             </div>

@@ -17,7 +17,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-191919?style=for-the-badge&logo=typescript&logoColor=4EAA78)](https://www.typescriptlang.org/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Supabase%20Cloud%20Sync-191919?style=for-the-badge&logo=postgresql&logoColor=4EAA78)](https://supabase.com/)
 [![Offline First](https://img.shields.io/badge/Storage-100%25%20Local%20Dexie-2E7D5B?style=for-the-badge&logo=databricks&logoColor=white)](https://dexie.org/)
-[![Tests](https://img.shields.io/badge/Vitest-316%20Passed%20(60%20Suites)-4EAA78?style=for-the-badge&logo=vitest&logoColor=111613)](./src)
+[![Tests](https://img.shields.io/badge/Vitest-320%20Passed%20(62%20Suites)-4EAA78?style=for-the-badge&logo=vitest&logoColor=111613)](./src)
 [![Contributing](https://img.shields.io/badge/Contributing-Guide-191919?style=for-the-badge&logo=github&logoColor=4EAA78)](CONTRIBUTING.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4EAA78?style=for-the-badge)](LICENSE)
 
@@ -51,10 +51,10 @@ Sankalp organizes daily life into a clean, progressive **5-step core cadence**:
 | Step | Workspace | What It Solves |
 | :---: | :--- | :--- |
 | **1** | **Executive Dashboard** (`/`) | Clean command center combining **1-Task Focus Lock**, **Dashboard of Life: Action Scoreboard**, and embedded **Data Sheet (XLS / CSV)**. |
-| **2** | **Tasks & Eisenhower Matrix** (`/matrix`) | Drag-and-drop **Do / Decide / Delegate / Delete** prioritization with a clean **Matrix \| List** switcher across Mind, Body, Social, and Money pillars. |
-| **3** | **Notes, Mind Map & Tools (19)** (`/notes`, `/mindmap`) | Distraction-free Keep board, `[[Wiki Links]]`, interactive **Mind Map**, and embedded **Productivity Tools Catalog (19)** with **+ Add to Notes** & **Open Tool**. |
-| **4** | **Skills, Habits & Cash-Flow** (`/habits`) | Atomic streak tracking, flashcard spaced study, **Fitness & Looksmax protocols**, 21-day challenges, and the **Personal Cash-Flow Engine**. |
-| **5** | **Calendar & Deep Work Cockpit** (`/calendar`) | Circadian time blocking, Pomodoro flow sprints, distraction urge parking, and tactile audio feedback. |
+| **2** | **Tasks, Subtasks & Matrix** (`/matrix`) | Drag-and-drop **Do / Decide / Delegate / Delete** prioritization, parent -> child -> nested subtask trees, and **Matrix \| List** filters (incl. 2-Min & Eat That Frog). |
+| **3** | **Standalone Notes, Mind Maps & Tools** (`/notes`, `/mindmap`, `/journal`) | Independent long-form Keep/Markdown notes + `[[Wiki Links]]`, separate **Note-Linked Mind Maps** with 4-tier visual depth, dedicated **Daily Journal**, and **Productivity Tools (19)**. |
+| **4** | **Human, Skills, Study & Career OS** (`/habits`) | Atomic streaks, **Skills Practice Arena** (LeetCode-style drills), **SM-2 Spaced Repetition Study**, **Body Vitality**, **Career Pipeline**, and **Personal Cash-Flow Engine**. |
+| **5** | **Calendar & Deep Work Cockpit** (`/calendar`) | **Day (24h) / Week / Month** circadian scheduling, Pomodoro flow sprints, distraction urge parking, and tactile audio feedback. |
 
 ```text
 +--------------------+      +---------------------------------------------+
@@ -126,9 +126,9 @@ flowchart TD
 | **Local Database** | [Dexie.js](https://dexie.org/) (IndexedDB) | `^4.4.6` | Browser-native offline transactional DB (native PWA counterpart to SQLite `42%`) |
 | **Cloud Database** | [PostgreSQL via Supabase](https://supabase.com/) | *(Optional)* | **#1 Database** (`58%` all / `55%` 16+ yrs) — RLS isolation, PKCE auth, and `002_item_parity.sql` parity |
 | **Graph & Motion** | [D3.js](https://d3js.org/) / [Framer Motion](https://www.framer.com/motion/) | `7.9` / `14.1` | Interactive force-directed Mind Maps and restrained UI transitions |
-| **Testing** | [Vitest](https://vitest.dev/) | `^5.0.3` | **316 automated unit & integration tests across 60 test suites** |
+| **Testing** | [Vitest](https://vitest.dev/) | `^5.0.3` | **320 automated unit & integration tests across 62 test suites** |
 | **AI / LLM Providers** | **Anthropic · OpenAI · Google AI** | BYOK | Top 3 in SO 2026 (`75%` / `61%` admired Anthropic · `74%` / `42%` OpenAI · `55%` / `45%` Google AI) |
-| **Linter** | [oxlint](https://oxc.rs/) (Rust) | `^1.81.0` | Ultra-fast Rust-powered static linting (`257 files`, `0 errors` · Rust `67%` admired) |
+| **Linter** | [oxlint](https://oxc.rs/) (Rust) | `^1.81.0` | Ultra-fast Rust-powered static linting (`271 files`, `0 errors` · Rust `67%` admired) |
 
 > **Stack Discipline (Stack Overflow 2026 Locked Blueprint):** Sankalp locks its core to **TypeScript / JS / HTML / CSS / SQL / Bash**, **Node.js + React 19**, **PostgreSQL (Supabase) + IndexedDB (Dexie)**, and **Rust-powered tooling (`oxlint`, Vite/Rolldown)**. AI features prioritize **Anthropic → OpenAI → Google AI**. **Python / FastAPI** (`39%` #1 AI language, `61%` admired framework) is reserved strictly for any future server-side AI microservice.
 
@@ -184,8 +184,8 @@ npm run dev
 
 ```bash
 npm run check:safe   # Verify repo credential & secret safety guards
-npm run lint         # Run oxlint static analysis (267 files, 0 errors)
-npm test             # Run all 60 Vitest suites (316 unit & integration tests)
+npm run lint         # Run oxlint static analysis (271 files, 0 errors)
+npm test             # Run all 62 Vitest suites (320 unit & integration tests)
 npm run build        # Type-check with tsc -b and build production bundle
 ```
 

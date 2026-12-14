@@ -14,6 +14,7 @@ import {
 import type { Item } from '../../types';
 import { useStore } from '../../store';
 import { PILLARS } from '../../theme/tokens';
+import { computeReplanSuggestions, type ReplanSuggestion } from '../../utils/planningReplan';
 
 interface DayTimelineProps {
   tasks: Item[];
@@ -49,10 +50,12 @@ export const DayTimeline: React.FC<DayTimelineProps> = ({
   const { updateItem } = useStore();
 
   // Current real-world time tracker
+  const [nowTimestamp, setNowTimestamp] = useState<number>(() => Date.now());
   const [currentMinutesFromMidnight, setCurrentMinutesFromMidnight] = useState<number>(() => {
     const now = new Date();
     return now.getHours() * 60 + now.getMinutes();
   });
+  const [dismissedReplanIds, setDismissedReplanIds] = useState<string[]>([]);
 
   const [selectedHourForSlotting, setSelectedHourForSlotting] = useState<number | null>(null);
   const [calendarMode, setCalendarMode] = useState<'day' | 'week' | 'month'>('day');
@@ -68,6 +71,7 @@ export const DayTimeline: React.FC<DayTimelineProps> = ({
   useEffect(() => {
     const timer = setInterval(() => {
       const now = new Date();
+      setNowTimestamp(now.getTime());
       setCurrentMinutesFromMidnight(now.getHours() * 60 + now.getMinutes());
     }, 30000); // Check every 30s
     return () => clearInterval(timer);
@@ -210,6 +214,24 @@ export const DayTimeline: React.FC<DayTimelineProps> = ({
     const todayStartMs = startOfToday.getTime();
     return activeTasks.filter((t) => t.deadline && t.deadline < todayStartMs);
   }, [activeTasks]);
+
+  const replanSuggestions = useMemo(
+    () =>
+      computeReplanSuggestions(tasks, nowTimestamp).filter(
+        (s) => !dismissedReplanIds.includes(s.taskId)
+      ),
+    [tasks, nowTimestamp, dismissedReplanIds]
+  );
+
+  const handleApplyReplan = async (suggestion: ReplanSuggestion) => {
+    await updateItem(suggestion.taskId, { scheduledStart: suggestion.suggestedSlot });
+  };
+
+  const handleApplyAllReplans = async () => {
+    for (const s of replanSuggestions) {
+      await updateItem(s.taskId, { scheduledStart: s.suggestedSlot });
+    }
+  };
 
   const monthCells = useMemo(() => {
     const year = monthCursor.getFullYear();
@@ -566,6 +588,87 @@ export const DayTimeline: React.FC<DayTimelineProps> = ({
                 ))}
               </div>
             )}
+          </div>
+        </div>
+      )}
+
+      {/* Smart Replan Suggestions (Day Mode — Non-destructive user-approved) */}
+      {calendarMode === 'day' && replanSuggestions.length > 0 && (
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 8,
+            padding: "12px 14px",
+            borderRadius: 12,
+            background: "rgba(245, 158, 11, 0.06)",
+            border: "1px solid rgba(245, 158, 11, 0.28)",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12.5, fontWeight: 700, color: "#f59e0b" }}>
+              <Sparkles size={14} />
+              <span>Replan Suggestions ({replanSuggestions.length})</span>
+            </div>
+            {replanSuggestions.length > 1 && (
+              <button
+                type="button"
+                onClick={handleApplyAllReplans}
+                className="btn-ghost"
+                style={{ fontSize: 11.5, fontWeight: 700, color: "#10b981", padding: "3px 10px", cursor: "pointer" }}
+              >
+                Apply All Replans →
+              </button>
+            )}
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+            {replanSuggestions.slice(0, 4).map((s) => (
+              <div
+                key={`${s.reason}-${s.taskId}`}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  gap: 10,
+                  flexWrap: "wrap",
+                  padding: "7px 10px",
+                  borderRadius: 8,
+                  background: "var(--bg-surface)",
+                  border: "1px solid var(--border-subtle)",
+                }}
+              >
+                <div style={{ minWidth: 0, flex: 1 }}>
+                  <div style={{ fontSize: 12, fontWeight: 600, color: "var(--text-primary)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                    {s.taskTitle}
+                  </div>
+                  <div style={{ fontSize: 11, color: "var(--text-secondary)" }}>
+                    {s.explanation}
+                  </div>
+                </div>
+                <div style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }}>
+                  <span style={{ fontSize: 10.5, fontWeight: 700, fontFamily: "monospace", padding: "2px 7px", borderRadius: 6, background: "rgba(16, 185, 129, 0.12)", color: "#10b981" }}>
+                    {s.suggestedSlot}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleApplyReplan(s)}
+                    className="sankalp-btn-primary"
+                    style={{ fontSize: 11, fontWeight: 650, padding: "4px 10px", borderRadius: 7, cursor: "pointer" }}
+                  >
+                    Apply Replan
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setDismissedReplanIds((prev) => [...prev, s.taskId])}
+                    className="btn-ghost"
+                    title="Dismiss suggestion"
+                    style={{ padding: 4, cursor: "pointer", color: "var(--text-tertiary)" }}
+                  >
+                    <X size={12} />
+                  </button>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       )}

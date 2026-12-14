@@ -5,6 +5,13 @@ import { parseImport, screenSensitiveLines } from '../utils/importLogic';
 import type { ImportItem } from '../utils/importLogic';
 import { requestBulkAutoSort } from '../utils/aiIntake';
 import { getSessionAiKey, setSessionAiKey } from '../utils/aiKeyStorage';
+import {
+  loadAutomationRules,
+  saveAutomationRuleState,
+  evaluateAutomationRules,
+  type AutomationRule,
+  type AutomationActionProposal,
+} from '../utils/automationEngine';
 import type { Item, ItemType } from '../types';
 import { v4 as uuidv4 } from 'uuid';
 import { 
@@ -23,7 +30,9 @@ import {
   FileSpreadsheet, 
   Download, 
   Loader2,
-  Key
+  Key,
+  Zap,
+  ShieldCheck
 } from 'lucide-react';
 import { MetricCard } from './common/MetricCard';
 import { Badge } from './common/Badge';
@@ -38,8 +47,61 @@ export const SmartOrganizer = () => {
   const splitStoreItem = useStore(s => s.splitItem);
   const commitImport = useStore(s => s.commitImport);
   const undoImport = useStore(s => s.undoImport);
+  const updateStoreItem = useStore(s => s.updateItem);
   
-  const [activeTab, setActiveTab] = useState<'bulk' | 'duplicates' | 'cleanup' | 'split'>('bulk');
+  const [activeTab, setActiveTab] = useState<'bulk' | 'duplicates' | 'cleanup' | 'split' | 'automation'>('bulk');
+
+  // Personal Automation Engine State (Trigger -> Condition -> Action with Dry-Run preview)
+  const [automationRules, setAutomationRules] = useState<AutomationRule[]>(() => loadAutomationRules());
+  const [automationNow, setAutomationNow] = useState<number>(() => Date.now());
+  const [deselectedProposalKeys, setDeselectedProposalKeys] = useState<Set<string>>(new Set());
+  const [confirmApplyAutomation, setConfirmApplyAutomation] = useState(false);
+
+  const automationProposals = useMemo<AutomationActionProposal[]>(
+    () => evaluateAutomationRules(items, automationRules, automationNow),
+    [items, automationRules, automationNow]
+  );
+
+  const selectedAutomationProposals = useMemo(
+    () =>
+      automationProposals.filter(
+        p => !deselectedProposalKeys.has(`${p.ruleId}:${p.targetId}`)
+      ),
+    [automationProposals, deselectedProposalKeys]
+  );
+
+  const handleToggleAutomationRule = (ruleId: AutomationRule['id']) => {
+    setAutomationRules(prev => {
+      const next = prev.map(r => (r.id === ruleId ? { ...r, enabled: !r.enabled } : r));
+      saveAutomationRuleState(next);
+      return next;
+    });
+    setConfirmApplyAutomation(false);
+  };
+
+  const handleToggleProposalKey = (key: string) => {
+    setDeselectedProposalKeys(prev => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+  };
+
+  const handleApplyAutomationProposals = async () => {
+    let appliedCount = 0;
+    for (const p of selectedAutomationProposals) {
+      await updateStoreItem(p.targetId, p.updates);
+      appliedCount++;
+    }
+    setConfirmApplyAutomation(false);
+    setDeselectedProposalKeys(new Set());
+    setAutomationNow(Date.now());
+    addToast(
+      `Applied ${appliedCount} automation update${appliedCount === 1 ? '' : 's'}.`,
+      'success'
+    );
+  };
 
   // Bulk Intake State (Enhanced with Prahari Bulk Intake Patterns)
   const [bulkText, setBulkText] = useState('');
@@ -349,6 +411,18 @@ export const SmartOrganizer = () => {
           >
             <Scissors size={13} />
             <span>Split Tool</span>
+          </button>
+          <button
+            onClick={() => setActiveTab('automation')}
+            className={`segmented-nav-btn ${activeTab === 'automation' ? 'active' : ''}`}
+          >
+            <Zap size={13} />
+            <span>Automation</span>
+            {automationProposals.length > 0 && (
+              <span className="tabular-nums" style={{ fontSize: 10, opacity: 0.8 }}>
+                ({automationProposals.length})
+              </span>
+            )}
           </button>
         </div>
       </div>
@@ -1018,6 +1092,186 @@ export const SmartOrganizer = () => {
               </button>
             </div>
           )}
+        </div>
+      )}
+
+      {/* Tab: Personal Automation Engine */}
+      {activeTab === 'automation' && (
+        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+          <div className="glass-panel" style={{ padding: "20px 24px", display: "flex", flexDirection: "column", gap: 14 }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 10 }}>
+              <div>
+                <div className="card-title" style={{ fontSize: 15, display: "flex", alignItems: "center", gap: 8 }}>
+                  <Zap size={16} color="var(--accent-primary)" />
+                  <span>Personal Automation Engine</span>
+                </div>
+                <div className="text-secondary" style={{ fontSize: 12, marginTop: 2 }}>
+                  Trigger → Condition → Action rules with mandatory Dry-Run review. Zero silent mutations.
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setAutomationNow(Date.now());
+                  setConfirmApplyAutomation(false);
+                }}
+                className="btn-ghost"
+                style={{ fontSize: 12, padding: "6px 12px", gap: 6 }}
+              >
+                <RotateCcw size={13} />
+                <span>Re-scan Workspace</span>
+              </button>
+            </div>
+
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 12 }}>
+              {automationRules.map(rule => (
+                <div
+                  key={rule.id}
+                  style={{
+                    padding: "14px 16px",
+                    borderRadius: 12,
+                    background: "var(--bg-surface-elevated)",
+                    border: `1px solid ${rule.enabled ? "var(--accent-border)" : "var(--border-default)"}`,
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 8,
+                  }}
+                >
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+                    <span style={{ fontSize: 13, fontWeight: 700, color: "var(--text-primary)" }}>
+                      {rule.name}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleToggleAutomationRule(rule.id)}
+                      className="btn-ghost"
+                      style={{
+                        fontSize: 11,
+                        fontWeight: 700,
+                        padding: "3px 10px",
+                        borderRadius: 999,
+                        background: rule.enabled ? "rgba(16, 185, 129, 0.14)" : "var(--bg-surface)",
+                        color: rule.enabled ? "#10b981" : "var(--text-tertiary)",
+                        border: "1px solid var(--border-subtle)",
+                        cursor: "pointer",
+                      }}
+                    >
+                      {rule.enabled ? "Enabled" : "Paused"}
+                    </button>
+                  </div>
+                  <div style={{ fontSize: 11.5, color: "var(--text-secondary)", lineHeight: 1.45 }}>
+                    <div><strong>Trigger:</strong> {rule.trigger}</div>
+                    <div><strong>Condition:</strong> {rule.condition}</div>
+                    <div><strong>Action:</strong> {rule.action}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="glass-panel" style={{ padding: "20px 24px", display: "flex", flexDirection: "column", gap: 14 }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 10 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <ShieldCheck size={16} color="#10b981" />
+                <span className="card-title" style={{ fontSize: 14.5 }}>
+                  Dry-Run Preview ({selectedAutomationProposals.length} selected of {automationProposals.length})
+                </span>
+              </div>
+              {selectedAutomationProposals.length > 0 && !confirmApplyAutomation && (
+                <button
+                  type="button"
+                  onClick={() => setConfirmApplyAutomation(true)}
+                  className="btn-primary"
+                  style={{ padding: "7px 16px", fontSize: 12.5, gap: 6 }}
+                >
+                  <Check size={14} />
+                  <span>Review &amp; Apply ({selectedAutomationProposals.length})</span>
+                </button>
+              )}
+            </div>
+
+            {confirmApplyAutomation && selectedAutomationProposals.length > 0 && (
+              <div
+                style={{
+                  padding: "12px 14px",
+                  borderRadius: 10,
+                  background: "rgba(245, 158, 11, 0.08)",
+                  border: "1px solid rgba(245, 158, 11, 0.3)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  flexWrap: "wrap",
+                  gap: 10,
+                }}
+              >
+                <span style={{ fontSize: 12.5, fontWeight: 600, color: "var(--text-primary)" }}>
+                  Confirm applying {selectedAutomationProposals.length} approved rule update{selectedAutomationProposals.length === 1 ? '' : 's'}?
+                </span>
+                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmApplyAutomation(false)}
+                    className="btn-ghost"
+                    style={{ fontSize: 12, padding: "5px 12px" }}
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleApplyAutomationProposals}
+                    className="btn-primary"
+                    style={{ fontSize: 12, padding: "6px 14px", gap: 6 }}
+                  >
+                    <Check size={13} />
+                    <span>Confirm Apply</span>
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {automationProposals.length === 0 ? (
+              <div style={{ padding: "24px 16px", textAlign: "center", color: "var(--text-tertiary)", fontSize: 13 }}>
+                No pending automation proposals right now. Your active rules found nothing needing adjustment.
+              </div>
+            ) : (
+              <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                {automationProposals.map(proposal => {
+                  const key = `${proposal.ruleId}:${proposal.targetId}`;
+                  const isChecked = !deselectedProposalKeys.has(key);
+                  return (
+                    <div
+                      key={key}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 10,
+                        padding: "10px 12px",
+                        borderRadius: 10,
+                        background: "var(--bg-surface-elevated)",
+                        border: "1px solid var(--border-subtle)",
+                      }}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={isChecked}
+                        onChange={() => handleToggleProposalKey(key)}
+                        style={{ accentColor: "var(--accent-primary)", cursor: "pointer" }}
+                      />
+                      <div style={{ minWidth: 0, flex: 1 }}>
+                        <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text-primary)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                          {proposal.targetTitle}
+                        </div>
+                        <div style={{ fontSize: 11.5, color: "var(--text-secondary)" }}>
+                          {proposal.summary}
+                        </div>
+                      </div>
+                      <Badge type="neutral" value={proposal.ruleName} size="sm" />
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
         </div>
       )}
     </div>

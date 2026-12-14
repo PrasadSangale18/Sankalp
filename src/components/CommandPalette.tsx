@@ -1,6 +1,15 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { useStore } from '../store';
 import type { Item } from '../types';
+import {
+  SKILLS_STORAGE_KEY,
+  DEFAULT_SKILL_DRILLS,
+  type SkillDrill,
+} from '../utils/skillsPractice';
+import {
+  listAllNoteMindMapSummaries,
+  setActiveMindMapNoteId,
+} from '../utils/noteMindMapStore';
 import { 
   Search, 
   CheckSquare,
@@ -19,7 +28,9 @@ import {
   Flame,
   Trophy,
   BookOpen,
-  Table
+  Table,
+  Code2,
+  Check
 } from 'lucide-react';
 
 interface CommandPaletteProps {
@@ -31,6 +42,18 @@ interface CommandPaletteProps {
   onOpenProcrastinationLab?: () => void;
 }
 
+type SearchTypeFilter = 'all' | 'task' | 'note' | 'goal' | 'project' | 'journal' | 'skill';
+
+const SEARCH_FILTERS: Array<{ id: SearchTypeFilter; label: string }> = [
+  { id: 'all', label: 'All' },
+  { id: 'task', label: 'Tasks' },
+  { id: 'note', label: 'Notes' },
+  { id: 'goal', label: 'Goals' },
+  { id: 'project', label: 'Projects' },
+  { id: 'journal', label: 'Journal' },
+  { id: 'skill', label: 'Skills' },
+];
+
 export const CommandPalette = ({
   isOpen,
   onClose,
@@ -40,8 +63,10 @@ export const CommandPalette = ({
   onOpenProcrastinationLab
 }: CommandPaletteProps) => {
   const items = useStore(state => state.items);
+  const toggleTaskStatus = useStore(state => state.toggleTaskStatus);
 
   const [query, setQuery] = useState('');
+  const [typeFilter, setTypeFilter] = useState<SearchTypeFilter>('all');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
   const [prevQuery, setPrevQuery] = useState(query);
@@ -51,6 +76,7 @@ export const CommandPalette = ({
     setPrevIsOpen(isOpen);
     if (isOpen) {
       setQuery('');
+      setTypeFilter('all');
       setSelectedIndex(0);
     }
   }
@@ -104,27 +130,93 @@ export const CommandPalette = ({
     }
   ], [onNavigate, onOpenCapture, onOpenProcrastinationLab]);
 
+  const itemTitleById = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const item of items) {
+      if (!item.deletedAt && !item.isArchived) {
+        map.set(item.id, item.title);
+      }
+    }
+    return map;
+  }, [items]);
+
+  const mindMapByNoteId = useMemo(() => {
+    if (!isOpen) return new Map<string, ReturnType<typeof listAllNoteMindMapSummaries>[number]>();
+    const map = new Map<string, ReturnType<typeof listAllNoteMindMapSummaries>[number]>();
+    for (const summary of listAllNoteMindMapSummaries()) {
+      map.set(summary.noteId, summary);
+    }
+    return map;
+  }, [isOpen]);
+
   // Search results
   const filteredCommands = useMemo(() => {
+    if (typeFilter !== 'all') return [];
     if (!query.trim()) return commands;
     const q = query.toLowerCase();
     return commands.filter(c => c.label.toLowerCase().includes(q) || c.category.toLowerCase().includes(q));
-  }, [commands, query]);
+  }, [commands, query, typeFilter]);
 
   const searchedItems = useMemo(() => {
-    if (!query.trim()) return [];
-    const q = query.toLowerCase();
+    if (typeFilter === 'skill') return [];
+    const trimmed = query.trim();
+    if (!trimmed && typeFilter === 'all') return [];
+    const q = trimmed.toLowerCase();
     return items
       .filter(i => !i.deletedAt && !i.isArchived)
-      .filter(i => 
-        i.title.toLowerCase().includes(q) || 
-        (i.body && i.body.toLowerCase().includes(q)) ||
-        (i.tags && i.tags.some(t => t.toLowerCase().includes(q))) ||
-        i.type.toLowerCase().includes(q) ||
-        (i.category && i.category.toLowerCase().includes(q))
-      )
+      .filter(i => typeFilter === 'all' || i.type === typeFilter)
+      .filter(i => {
+        if (!q) return true;
+        const mm = i.type === 'note' ? mindMapByNoteId.get(i.id) : undefined;
+        const mmMatch = mm
+          ? mm.rootText.toLowerCase().includes(q) ||
+            mm.previewBranches.some(b => b.toLowerCase().includes(q))
+          : false;
+        return (
+          i.title.toLowerCase().includes(q) ||
+          (i.body && i.body.toLowerCase().includes(q)) ||
+          (i.tags && i.tags.some(t => t.toLowerCase().includes(q))) ||
+          i.type.toLowerCase().includes(q) ||
+          (i.category && i.category.toLowerCase().includes(q)) ||
+          mmMatch
+        );
+      })
       .slice(0, 8);
-  }, [items, query]);
+  }, [items, query, typeFilter, mindMapByNoteId]);
+
+  const searchedSkills = useMemo<SkillDrill[]>(() => {
+    if (!isOpen) return [];
+    const trimmed = query.trim();
+    if (typeFilter !== 'all' && typeFilter !== 'skill') return [];
+    if (!trimmed && typeFilter !== 'skill') return [];
+    let drills: SkillDrill[] = DEFAULT_SKILL_DRILLS;
+    if (typeof localStorage !== 'undefined') {
+      try {
+        const raw = localStorage.getItem(SKILLS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            drills = parsed as SkillDrill[];
+          }
+        }
+      } catch {
+        drills = DEFAULT_SKILL_DRILLS;
+      }
+    }
+    const q = trimmed.toLowerCase();
+    return drills
+      .filter(d => {
+        if (!q) return true;
+        return (
+          d.title.toLowerCase().includes(q) ||
+          d.track.toLowerCase().includes(q) ||
+          d.pattern.toLowerCase().includes(q) ||
+          d.difficulty.toLowerCase().includes(q) ||
+          (d.notes && d.notes.toLowerCase().includes(q))
+        );
+      })
+      .slice(0, 6);
+  }, [query, typeFilter, isOpen]);
 
   // Conversational Personal RAG synthesis
   const aiSynthesis = useMemo(() => {
@@ -160,7 +252,7 @@ export const CommandPalette = ({
     };
   }, [items, query]);
 
-  const totalResults = filteredCommands.length + searchedItems.length;
+  const totalResults = filteredCommands.length + searchedItems.length + searchedSkills.length;
 
 
   useEffect(() => {
@@ -181,10 +273,16 @@ export const CommandPalette = ({
         if (selectedIndex < filteredCommands.length) {
           filteredCommands[selectedIndex].action();
           onClose();
-        } else {
+        } else if (selectedIndex < filteredCommands.length + searchedItems.length) {
           const itemIdx = selectedIndex - filteredCommands.length;
           if (searchedItems[itemIdx]) {
             onEditItem(searchedItems[itemIdx]);
+            onClose();
+          }
+        } else {
+          const skillIdx = selectedIndex - filteredCommands.length - searchedItems.length;
+          if (searchedSkills[skillIdx]) {
+            onNavigate('skills');
             onClose();
           }
         }
@@ -193,7 +291,7 @@ export const CommandPalette = ({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, selectedIndex, totalResults, filteredCommands, searchedItems, onClose, onEditItem]);
+  }, [isOpen, selectedIndex, totalResults, filteredCommands, searchedItems, searchedSkills, onClose, onEditItem, onNavigate]);
 
   if (!isOpen) return null;
 
@@ -256,6 +354,46 @@ export const CommandPalette = ({
             </button>
           )}
           <kbd style={{ fontSize: 10 }}>ESC</kbd>
+        </div>
+
+        {/* Module / Type Filter Pills */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 6,
+            padding: "8px 14px",
+            borderBottom: "1px solid var(--border-subtle)",
+            overflowX: "auto",
+            background: "var(--bg-surface-elevated)",
+          }}
+        >
+          {SEARCH_FILTERS.map(f => {
+            const active = typeFilter === f.id;
+            return (
+              <button
+                key={f.id}
+                type="button"
+                onClick={() => {
+                  setTypeFilter(f.id);
+                  setSelectedIndex(0);
+                }}
+                style={{
+                  padding: "4px 10px",
+                  borderRadius: 999,
+                  fontSize: 11.5,
+                  fontWeight: active ? 700 : 500,
+                  cursor: "pointer",
+                  border: active ? "1px solid var(--accent-primary)" : "1px solid var(--border-subtle)",
+                  background: active ? "rgba(46, 125, 91, 0.16)" : "var(--bg-surface)",
+                  color: active ? "var(--accent-hover)" : "var(--text-secondary)",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {f.label}
+              </button>
+            );
+          })}
         </div>
 
         {/* Results List */}
@@ -351,13 +489,15 @@ export const CommandPalette = ({
 
           {/* Items */}
           {searchedItems.length > 0 && (
-            <div>
+            <div style={{ marginBottom: searchedSkills.length > 0 ? 8 : 0 }}>
               <div className="text-label" style={{ fontSize: 10, padding: "6px 12px", color: "var(--text-tertiary)" }}>
                 Matching Items ({searchedItems.length})
               </div>
               {searchedItems.map((item, idx) => {
                 const actualIndex = filteredCommands.length + idx;
                 const isSelected = selectedIndex === actualIndex;
+                const parentTitle = item.parentId ? itemTitleById.get(item.parentId) : undefined;
+                const noteMapSummary = item.type === 'note' ? mindMapByNoteId.get(item.id) : undefined;
                 return (
                   <div 
                     key={item.id}
@@ -366,6 +506,7 @@ export const CommandPalette = ({
                       display: "flex", 
                       alignItems: "center", 
                       justifyContent: "space-between",
+                      gap: 8,
                       padding: "9px 12px", 
                       borderRadius: 8, 
                       background: isSelected ? "var(--bg-surface-elevated)" : "transparent",
@@ -377,19 +518,145 @@ export const CommandPalette = ({
                   >
                     <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0, flex: 1 }}>
                       {item.type === 'task' ? (
-                        <CheckCircle2 size={14} color="var(--accent-primary)" />
+                        <CheckCircle2 size={14} color={item.status === 'done' ? "#10b981" : "var(--accent-primary)"} />
                       ) : (item.type === 'project' || item.type === 'goal') ? (
                         <Target size={14} color="#8b5cf6" />
                       ) : (
                         <FileText size={14} color="#10b981" />
                       )}
-                      <span style={{ fontSize: 13.5, fontWeight: isSelected ? 600 : 450, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                        {item.title}
+                      <div style={{ minWidth: 0, flex: 1, display: "flex", flexDirection: "column", gap: 2 }}>
+                        <span
+                          style={{
+                            fontSize: 13.5,
+                            fontWeight: isSelected ? 600 : 450,
+                            overflow: "hidden",
+                            textOverflow: "ellipsis",
+                            whiteSpace: "nowrap",
+                            textDecoration: item.status === 'done' ? "line-through" : "none",
+                          }}
+                        >
+                          {item.title}
+                        </span>
+                        {(parentTitle || noteMapSummary) && (
+                          <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+                            {parentTitle && (
+                              <span style={{ fontSize: 10.5, color: "var(--text-tertiary)" }}>
+                                ↗ {parentTitle}
+                              </span>
+                            )}
+                            {noteMapSummary && (
+                              <button
+                                type="button"
+                                onClick={e => {
+                                  e.stopPropagation();
+                                  setActiveMindMapNoteId(item.id);
+                                  onNavigate('mindmap');
+                                  onClose();
+                                }}
+                                style={{
+                                  display: "inline-flex",
+                                  alignItems: "center",
+                                  gap: 4,
+                                  padding: "1px 6px",
+                                  borderRadius: 6,
+                                  fontSize: 10,
+                                  fontWeight: 600,
+                                  border: "1px solid rgba(16, 185, 129, 0.3)",
+                                  background: "rgba(16, 185, 129, 0.1)",
+                                  color: "#10b981",
+                                  cursor: "pointer",
+                                }}
+                              >
+                                <GitBranch size={10} />
+                                <span>Mind Map ({noteMapSummary.nodeCount})</span>
+                              </button>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                    <div style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }}>
+                      {item.type === 'task' && (
+                        <button
+                          type="button"
+                          onClick={e => {
+                            e.stopPropagation();
+                            void toggleTaskStatus(item.id);
+                          }}
+                          title={item.status === 'done' ? 'Reopen task' : 'Mark task done'}
+                          style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: 4,
+                            padding: "2px 7px",
+                            borderRadius: 6,
+                            fontSize: 10.5,
+                            fontWeight: 650,
+                            border: "1px solid var(--border-subtle)",
+                            background: item.status === 'done' ? "rgba(16, 185, 129, 0.14)" : "var(--bg-surface)",
+                            color: item.status === 'done' ? "#10b981" : "var(--text-secondary)",
+                            cursor: "pointer",
+                          }}
+                        >
+                          <Check size={11} />
+                          <span>{item.status === 'done' ? 'Done' : 'Complete'}</span>
+                        </button>
+                      )}
+                      <span className="ui-pill" style={{ fontSize: 9.5, textTransform: "capitalize" }}>
+                        {item.type}
                       </span>
+                      <ArrowRight size={12} color="var(--text-tertiary)" />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {/* Skills Drills */}
+          {searchedSkills.length > 0 && (
+            <div>
+              <div className="text-label" style={{ fontSize: 10, padding: "6px 12px", color: "var(--text-tertiary)" }}>
+                Skills OS Drills ({searchedSkills.length})
+              </div>
+              {searchedSkills.map((drill, idx) => {
+                const actualIndex = filteredCommands.length + searchedItems.length + idx;
+                const isSelected = selectedIndex === actualIndex;
+                return (
+                  <div
+                    key={drill.id}
+                    onClick={() => {
+                      onNavigate('skills');
+                      onClose();
+                    }}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      gap: 8,
+                      padding: "9px 12px",
+                      borderRadius: 8,
+                      background: isSelected ? "var(--bg-surface-elevated)" : "transparent",
+                      color: isSelected ? "var(--text-primary)" : "var(--text-secondary)",
+                      cursor: "pointer",
+                      transition: "all 0.12s ease",
+                    }}
+                    onMouseEnter={() => setSelectedIndex(actualIndex)}
+                  >
+                    <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0, flex: 1 }}>
+                      <Code2 size={14} color="#0ea5e9" />
+                      <div style={{ minWidth: 0, flex: 1 }}>
+                        <div style={{ fontSize: 13.5, fontWeight: isSelected ? 600 : 450, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                          {drill.title}
+                        </div>
+                        <div style={{ fontSize: 10.5, color: "var(--text-tertiary)" }}>
+                          {drill.track} · {drill.pattern} · {drill.difficulty}
+                        </div>
+                      </div>
                     </div>
                     <div style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }}>
                       <span className="ui-pill" style={{ fontSize: 9.5, textTransform: "capitalize" }}>
-                        {item.type}
+                        {drill.status}
                       </span>
                       <ArrowRight size={12} color="var(--text-tertiary)" />
                     </div>

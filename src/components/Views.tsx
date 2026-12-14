@@ -1,16 +1,16 @@
 import { useState, useMemo } from 'react';
 import { useStore } from '../store';
-import { PILLARS, QUADRANTS } from '../theme/tokens';
-import type { PillarId } from '../theme/tokens';
-import { Check, Edit3, Trash2, ArrowUpCircle, Search, Clock, Calendar, Hash, Inbox, AlertCircle, X, CheckSquare } from 'lucide-react';
-import type { Item, QuadrantId, ItemType } from '../types';
+import { PILLARS } from '../theme/tokens';
+import { Check, Edit3, Trash2, ArrowUpCircle, Search, Clock, Calendar, Hash, AlertCircle, X, CheckSquare, ChevronDown, ChevronRight, GitBranch, Zap, Flame } from 'lucide-react';
+import type { Item } from '../types';
 
 import { filterAndSortTasks } from '../utils/filterSort';
-import { selectInboxItems } from '../utils/selectors';
+import { buildQuadrantTaskTree, getHierarchyProgress } from '../utils/matrixHierarchy';
 
 export const ListView = ({ onEditTask, onBackToMatrix }: { onEditTask: (item: Item) => void; onBackToMatrix?: () => void }) => {
   const items = useStore(state => state.items);
   const toggleTaskStatus = useStore(state => state.toggleTaskStatus);
+  const updateItem = useStore(state => state.updateItem);
   const trashItem = useStore(state => state.trashItem);
   
   const [search, setSearch] = useState('');
@@ -18,18 +18,36 @@ export const ListView = ({ onEditTask, onBackToMatrix }: { onEditTask: (item: It
   const [filterStatus, setFilterStatus] = useState<string>('all');
   const [filterDifficulty, setFilterDifficulty] = useState<string>('all');
   const [filterDeadline, setFilterDeadline] = useState<string>('all');
+  const [frameworkFilter, setFrameworkFilter] = useState<'all' | 'two-min' | 'frog'>('all');
   const [sortOption, setSortOption] = useState<'easy-short' | 'hard-long' | 'deadline' | 'newest'>('newest');
+  const [collapsedParents, setCollapsedParents] = useState<Record<string, boolean>>({});
   const [now] = useState(() => Date.now());
 
   const tasks = useMemo(() => items.filter(t => t.type === 'task' && !t.deletedAt && !t.isArchived && t.pillar && t.quadrant), [items]);
 
   const displayTasks = useMemo(() => {
-    return filterAndSortTasks(
+    const filtered = filterAndSortTasks(
       tasks, 
       { search, pillar: filterPillar, status: filterStatus, difficulty: filterDifficulty, deadline: filterDeadline, showPrivate: true },
       sortOption
     );
-  }, [tasks, search, filterPillar, filterStatus, filterDifficulty, filterDeadline, sortOption]);
+    if (frameworkFilter === 'two-min') {
+      return filtered.filter(t => typeof t.estMinutes === 'number' && t.estMinutes <= 5);
+    }
+    if (frameworkFilter === 'frog') {
+      return filtered.filter(t => t.status !== 'done' && (t.difficulty === 'Hard' || t.priority === 'critical' || t.quadrant === 'do'));
+    }
+    return filtered;
+  }, [tasks, search, filterPillar, filterStatus, filterDifficulty, filterDeadline, frameworkFilter, sortOption]);
+
+  const taskTree = useMemo(() => buildQuadrantTaskTree(displayTasks), [displayTasks]);
+
+  const toggleSubtaskDone = (parentTask: Item, subId: string) => {
+    const nextSubs = (parentTask.subtasksList || []).map(s =>
+      s.id === subId ? { ...s, done: !s.done } : s
+    );
+    void updateItem(parentTask.id, { subtasksList: nextSubs, updatedAt: Date.now() });
+  };
 
   return (
     <div className="w-full px-1" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
@@ -109,26 +127,71 @@ export const ListView = ({ onEditTask, onBackToMatrix }: { onEditTask: (item: It
             <option value="deadline">Sort: Deadline</option>
           </select>
         </div>
+
+        {/* Interactive Framework Filters */}
+        <div className="flex items-center gap-1.5 flex-wrap pt-1 border-t border-[var(--border-subtle)]">
+          <span className="text-[11px] font-mono text-[var(--text-muted)] mr-1">Frameworks:</span>
+          <button
+            type="button"
+            onClick={() => setFrameworkFilter('all')}
+            className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer border transition-colors ${
+              frameworkFilter === 'all'
+                ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] border-transparent'
+                : 'bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:text-[var(--text-primary)]'
+            }`}
+          >
+            All Active
+          </button>
+          <button
+            type="button"
+            onClick={() => setFrameworkFilter(prev => prev === 'two-min' ? 'all' : 'two-min')}
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer border transition-colors ${
+              frameworkFilter === 'two-min'
+                ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/35'
+                : 'bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:text-[var(--text-primary)]'
+            }`}
+          >
+            <Zap size={11} />
+            <span>2-Min Rule (≤ 5m)</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setFrameworkFilter(prev => prev === 'frog' ? 'all' : 'frog')}
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer border transition-colors ${
+              frameworkFilter === 'frog'
+                ? 'bg-amber-500/15 text-amber-400 border-amber-500/35'
+                : 'bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:text-[var(--text-primary)]'
+            }`}
+          >
+            <Flame size={11} />
+            <span>Eat That Frog (High Impact)</span>
+          </button>
+        </div>
       </div>
 
-      {/* Task List */}
-      <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-        {displayTasks.map(task => {
+      {/* Hierarchical Task List */}
+      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+        {taskTree.map(node => {
+          const task = node.task;
           const pObj = PILLARS.find(p => p.id === task.pillar);
           const pillarColor = pObj?.color || "var(--accent-primary)";
           const isDone = task.status === 'done';
           const isOverdue = task.deadline && task.deadline < now && !isDone;
+          const subtasks = task.subtasksList || [];
+          const hasChildren = node.children.length > 0 || subtasks.length > 0;
+          const isExpanded = !collapsedParents[task.id];
+          const hierarchyProgress = getHierarchyProgress(node);
 
           return (
+            <div key={task.id} className="flex flex-col gap-1">
             <div 
-              key={task.id} 
               className="glass-panel" 
               style={{ 
                 display: "flex", 
                 alignItems: "center", 
                 gap: 12, 
                 padding: "10px 14px", 
-                borderRadius: 9, 
+                borderRadius: 10, 
                 background: isDone ? "var(--bg-surface-elevated)" : "var(--bg-surface)" 
               }}
             >
@@ -169,6 +232,17 @@ export const ListView = ({ onEditTask, onBackToMatrix }: { onEditTask: (item: It
                   {task.title}
                 </div>
                 <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap", marginTop: 6 }}>
+                  {hasChildren && (
+                    <button
+                      type="button"
+                      onClick={() => setCollapsedParents(prev => ({ ...prev, [task.id]: !prev[task.id] }))}
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-mono font-bold bg-[var(--accent-bg)] text-[var(--accent-ink)] border border-[var(--accent-border)] cursor-pointer"
+                    >
+                      {isExpanded ? <ChevronDown size={11} /> : <ChevronRight size={11} />}
+                      <GitBranch size={10} />
+                      <span>{hierarchyProgress.done}/{hierarchyProgress.total}</span>
+                    </button>
+                  )}
                   {task.pillar && (
                     <span className="ui-pill" style={{ color: pillarColor, borderColor: `${pillarColor}33`, fontSize: 11, fontWeight: 600 }}>
                       {task.pillar.toUpperCase()}
@@ -240,6 +314,77 @@ export const ListView = ({ onEditTask, onBackToMatrix }: { onEditTask: (item: It
                 </button>
               </div>
             </div>
+
+            {hasChildren && isExpanded && (
+              <div className="ml-6 pl-3 border-l-2 border-[var(--border-strong)] space-y-1.5 py-1">
+                {node.children.map(child => {
+                  const childDone = child.status === 'done';
+                  return (
+                    <div
+                      key={child.id}
+                      onClick={() => onEditTask(child)}
+                      className="relative flex items-center justify-between gap-2 px-3 py-2 rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface-elevated)]/75 hover:bg-[var(--bg-surface-hover)] text-xs cursor-pointer"
+                    >
+                      <span aria-hidden="true" className="absolute -left-[13px] top-1/2 -translate-y-1/2 w-3 h-[2px] bg-[var(--border-strong)]" />
+                      <div className="flex items-center gap-2 min-w-0 flex-1">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleTaskStatus(child.id);
+                          }}
+                          className={`w-4 h-4 rounded flex items-center justify-center shrink-0 border cursor-pointer ${
+                            childDone ? 'bg-[var(--accent-primary)] border-transparent text-white' : 'border-[var(--border-strong)] bg-[var(--bg-surface)]'
+                          }`}
+                          aria-label={`Toggle child task ${child.title}`}
+                        >
+                          {childDone && <Check size={10} strokeWidth={3} />}
+                        </button>
+                        <span className={`truncate ${childDone ? 'line-through text-[var(--text-muted)]' : 'text-[var(--text-primary)] font-medium'}`}>
+                          {child.title}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          trashItem(child.id);
+                        }}
+                        className="p-1 text-[var(--text-muted)] hover:text-rose-500 cursor-pointer"
+                        aria-label={`Trash child task ${child.title}`}
+                      >
+                        <Trash2 size={12} />
+                      </button>
+                    </div>
+                  );
+                })}
+                {subtasks.map(sub => (
+                  <div
+                    key={sub.id}
+                    className="relative flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/55 text-xs"
+                  >
+                    <span aria-hidden="true" className="absolute -left-[13px] top-1/2 -translate-y-1/2 w-3 h-[2px] bg-[var(--border-strong)]" />
+                    <button
+                      type="button"
+                      onClick={() => toggleSubtaskDone(task, sub.id)}
+                      className="flex items-center gap-2 min-w-0 flex-1 text-left cursor-pointer"
+                    >
+                      <span
+                        className={`w-3.5 h-3.5 rounded flex items-center justify-center shrink-0 border ${
+                          sub.done ? 'bg-[var(--accent-primary)] border-transparent text-white' : 'border-[var(--border-strong)] bg-[var(--bg-surface)]'
+                        }`}
+                      >
+                        {sub.done && <Check size={9} strokeWidth={3} />}
+                      </span>
+                      <span className={`truncate ${sub.done ? 'line-through text-[var(--text-muted)]' : 'text-[var(--text-secondary)] font-medium'}`}>
+                        {sub.title}
+                      </span>
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+            </div>
           );
         })}
 
@@ -251,143 +396,6 @@ export const ListView = ({ onEditTask, onBackToMatrix }: { onEditTask: (item: It
             <h4 className="text-sm font-bold text-slate-900 dark:text-white">No tasks match criteria</h4>
             <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm">
               Adjust your search keywords, pillar filters, or status toggles to surface your tasks.
-            </p>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-};
-
-export const InboxView = ({ onEditTask, onBackToMatrix }: { onEditTask: (item: Item) => void; onBackToMatrix?: () => void }) => {
-  const items = useStore(state => state.items);
-  const updateItem = useStore(state => state.updateItem);
-  const trashItem = useStore(state => state.trashItem);
-
-  const inboxItems = selectInboxItems(items, true);
-
-  return (
-    <div className="w-full px-1" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-      {/* Header bar */}
-      <div 
-        className="glass-panel" 
-        style={{ 
-          padding: "16px 20px", 
-          display: "flex", 
-          alignItems: "center", 
-          justifyContent: "space-between",
-          background: "var(--bg-surface)"
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          {onBackToMatrix && (
-            <button
-              type="button"
-              onClick={onBackToMatrix}
-              className="px-2.5 py-1 rounded-lg bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-xs font-semibold text-[var(--text-primary)] flex items-center gap-1.5 transition-all cursor-pointer active:scale-95 shrink-0"
-            >
-              <span>← Matrix</span>
-            </button>
-          )}
-          <div style={{ width: 28, height: 28, borderRadius: 8, background: "rgba(255,255,255,0.06)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <Inbox size={15} color="var(--text-secondary)" />
-          </div>
-          <div>
-            <div className="card-title" style={{ fontSize: 16 }}>Inbox ({inboxItems.length})</div>
-            <div className="text-secondary" style={{ fontSize: 12 }}>Items awaiting triage and assignment to your operating system.</div>
-          </div>
-        </div>
-      </div>
-
-      {/* Items list */}
-      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-        {inboxItems.map(item => (
-          <div 
-            key={item.id} 
-            className="glass-panel" 
-            style={{ 
-              display: "flex", 
-              flexDirection: "column", 
-              gap: 10, 
-              padding: "14px 16px", 
-              background: "var(--bg-surface)" 
-            }}
-          >
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}>
-              <div style={{ fontSize: 14.5, color: "var(--text-primary)", fontWeight: 500, lineHeight: 1.4 }}>
-                {item.title}
-              </div>
-              <div style={{ display: "flex", gap: 4, flexShrink: 0 }}>
-                <button 
-                  type="button"
-                  onClick={() => onEditTask(item)} 
-                  className="btn-ghost min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg" 
-                  style={{ padding: 8, color: "var(--accent-hover)" }}
-                  title="Edit item"
-                  aria-label={`Edit ${item.title}`}
-                >
-                  <Edit3 size={14} aria-hidden="true" />
-                </button>
-                <button 
-                  type="button"
-                  onClick={() => trashItem(item.id)} 
-                  className="btn-ghost min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg" 
-                  style={{ padding: 8, color: "#f43f5e" }}
-                  title="Delete item"
-                  aria-label={`Delete ${item.title}`}
-                >
-                  <X size={14} aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-            
-            {/* Quick assignment controls */}
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", borderTop: "1px solid var(--border-subtle)", paddingTop: 10 }}>
-              <span className="text-label" style={{ fontSize: 10, marginRight: 2 }}>Quick Set:</span>
-              
-              <select 
-                value={item.type} 
-                onChange={e => updateItem(item.id, { type: e.target.value as ItemType, quadrant: undefined })} 
-                className="ui-select"
-              >
-                <option value="task">Task</option>
-                <option value="project">Project</option>
-                <option value="goal">Goal</option>
-                <option value="idea">Idea</option>
-                <option value="knowledge">Knowledge</option>
-              </select>
-              
-              <select 
-                value={item.pillar || ''} 
-                onChange={e => updateItem(item.id, { pillar: e.target.value as PillarId })} 
-                className="ui-select"
-              >
-                <option value="" disabled>Select Pillar</option>
-                {PILLARS.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
-              </select>
-
-              {item.type === 'task' && (
-                <select 
-                  value={item.quadrant || ''} 
-                  onChange={e => updateItem(item.id, { quadrant: e.target.value as QuadrantId })} 
-                  className="ui-select"
-                >
-                  <option value="" disabled>Select Quadrant</option>
-                  {QUADRANTS.map(q => <option key={q.id} value={q.id}>{q.name} ({q.label})</option>)}
-                </select>
-              )}
-            </div>
-          </div>
-        ))}
-
-        {inboxItems.length === 0 && (
-          <div className="p-10 sm:p-12 text-center rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] flex flex-col items-center justify-center gap-2">
-            <div className="w-10 h-10 rounded-2xl status-badge-success flex items-center justify-center mb-1">
-              <Check size={20} strokeWidth={2.5} />
-            </div>
-            <h4 className="text-sm font-bold text-[var(--text-primary)]">Inbox Zero Achieved</h4>
-            <p className="text-xs text-[var(--text-secondary)] max-w-sm">
-              All captured thoughts have been routed to specific life pillars and execution quadrants. Press <kbd className="kbd">Q</kbd> to quick-capture anytime.
             </p>
           </div>
         )}

@@ -2,6 +2,11 @@ import { useState, useMemo } from 'react';
 import { useStore } from '../store';
 import { selectStalledTasks } from '../utils/selectors';
 import { PILLARS } from '../theme/tokens';
+import {
+  SKILLS_STORAGE_KEY,
+  DEFAULT_SKILL_DRILLS,
+  type SkillDrill,
+} from '../utils/skillsPractice';
 import { 
   CalendarCheck, 
   AlertTriangle, 
@@ -12,7 +17,11 @@ import {
   Users, 
   RotateCcw, 
   CheckCircle2, 
-  ArrowRight 
+  ArrowRight,
+  Target,
+  BookOpen,
+  Code2,
+  Sparkles
 } from 'lucide-react';
 
 export interface WeeklyReviewProps {
@@ -20,13 +29,69 @@ export interface WeeklyReviewProps {
   onNavigate?: (section: string) => void;
 }
 
+type ReviewHorizon = 'daily' | 'weekly' | 'monthly' | 'yearly';
+
+const HORIZON_META: Record<
+  ReviewHorizon,
+  {
+    title: string;
+    subtitle: string;
+    windowMs: number;
+    prompts: string[];
+  }
+> = {
+  daily: {
+    title: 'Daily Operating Review',
+    subtitle: 'Check off what finished today, spot unfinished commitments, capture lessons, and lock tomorrow’s #1 focus.',
+    windowMs: 24 * 60 * 60 * 1000,
+    prompts: [
+      'What did I accomplish today?',
+      'What remains unfinished and needs rescheduling?',
+      'What did I learn today?',
+      'What is the #1 priority tomorrow?',
+    ],
+  },
+  weekly: {
+    title: 'Weekly Operating Review',
+    subtitle: 'Close the loop on your week: resolve stalled tasks, review top priorities, and calibrate pillar balance.',
+    windowMs: 7 * 24 * 60 * 60 * 1000,
+    prompts: [],
+  },
+  monthly: {
+    title: 'Monthly Strategic Review',
+    subtitle: 'Evaluate 30-day execution momentum, reassess life goals, spot friction patterns, and realign direction.',
+    windowMs: 30 * 24 * 60 * 60 * 1000,
+    prompts: [
+      'Major achievements over the past 30 days',
+      'Goals or pillars needing realignment',
+      'Weak areas & repeated friction patterns',
+      'Top 3 strategic focus areas next month',
+    ],
+  },
+  yearly: {
+    title: 'Yearly Life Operating Review',
+    subtitle: 'Step back across 365 days: review milestones, projects completed, skills acquired, and next-year direction.',
+    windowMs: 365 * 24 * 60 * 60 * 1000,
+    prompts: [
+      'Major milestones & projects completed this year',
+      'Valuable skills acquired & demonstrated',
+      'Biggest lessons learned across Body, Mind, Social & Money',
+      'Core North Star direction for the year ahead',
+    ],
+  },
+};
+
 export const WeeklyReview: React.FC<WeeklyReviewProps> = ({ onFinish, onNavigate }) => {
   const items = useStore(s => s.items);
   const updateItem = useStore(s => s.updateItem);
   const archiveItem = useStore(s => s.archiveItem);
+  const addItem = useStore(s => s.addItem);
 
+  const [horizon, setHorizon] = useState<ReviewHorizon>('weekly');
   const [step, setStep] = useState<number>(1);
   const [now] = useState(() => Date.now());
+  const [reflectionDrafts, setReflectionDrafts] = useState<Record<string, string>>({});
+  const [reflectionSavedBanner, setReflectionSavedBanner] = useState<string | null>(null);
 
   const stalledTasks = useMemo(() => selectStalledTasks(items, now, true), [items, now]);
 
@@ -78,6 +143,103 @@ export const WeeklyReview: React.FC<WeeklyReviewProps> = ({ onFinish, onNavigate
     }
   };
 
+  const horizonMetrics = useMemo(() => {
+    const windowStart =
+      horizon === 'daily'
+        ? (() => {
+            const d = new Date(now);
+            d.setHours(0, 0, 0, 0);
+            return d.getTime();
+          })()
+        : now - HORIZON_META[horizon].windowMs;
+
+    const live = items.filter(i => !i.deletedAt);
+    const completedTasks = live.filter(
+      i =>
+        i.type === 'task' &&
+        i.status === 'done' &&
+        (i.completedAt || i.updatedAt) >= windowStart
+    );
+    const unfinishedTasks = live.filter(
+      i =>
+        i.type === 'task' &&
+        !i.isArchived &&
+        i.status !== 'done' &&
+        i.status !== 'dropped'
+    );
+    const overdueTasks = unfinishedTasks.filter(t => t.deadline && t.deadline < now);
+    const completedProjects = live.filter(
+      i =>
+        i.type === 'project' &&
+        i.status === 'done' &&
+        (i.completedAt || i.updatedAt) >= windowStart
+    );
+    const activeGoals = live.filter(
+      i => i.type === 'goal' && !i.isArchived && i.status !== 'done' && i.status !== 'dropped'
+    );
+    const journalEntries = live.filter(
+      i => i.type === 'journal' && i.createdAt >= windowStart
+    );
+    const notesCaptured = live.filter(
+      i => i.type === 'note' && i.createdAt >= windowStart
+    );
+
+    let drills: SkillDrill[] = DEFAULT_SKILL_DRILLS;
+    if (typeof localStorage !== 'undefined') {
+      try {
+        const raw = localStorage.getItem(SKILLS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) drills = parsed as SkillDrill[];
+        }
+      } catch {
+        drills = DEFAULT_SKILL_DRILLS;
+      }
+    }
+    const solvedSkills = drills.filter(
+      d => d.status === 'solved' && (!d.solvedAt || d.solvedAt >= windowStart)
+    );
+    const focusMinutes = completedTasks.reduce(
+      (sum, t) => sum + (t.actualMinutes || t.estMinutes || 0),
+      0
+    );
+
+    return {
+      completedTasks,
+      unfinishedTasks,
+      overdueTasks,
+      completedProjects,
+      activeGoals,
+      journalEntries,
+      notesCaptured,
+      solvedSkills,
+      focusMinutes,
+    };
+  }, [items, horizon, now]);
+
+  const handleSaveHorizonReflection = async () => {
+    const meta = HORIZON_META[horizon];
+    const sections = meta.prompts
+      .map((prompt, idx) => {
+        const val = (reflectionDrafts[`${horizon}-${idx}`] || '').trim();
+        return val ? `### ${prompt}\n${val}` : '';
+      })
+      .filter(Boolean);
+    if (sections.length === 0) return;
+
+    const dateLabel = new Date(now).toISOString().slice(0, 10);
+    await addItem({
+      type: 'journal',
+      title: `${meta.title} (${dateLabel})`,
+      body: sections.join('\n\n'),
+      tags: ['review', horizon],
+      status: 'done',
+      priority: 'normal',
+      isPriority: false,
+    });
+    setReflectionSavedBanner(`Saved ${meta.title} to Daily Journal.`);
+  };
+
   const STEPS = [
     { num: 1, title: 'Stalled Tasks', icon: AlertTriangle },
     { num: 2, title: 'Top Priorities', icon: Star },
@@ -104,59 +266,227 @@ export const WeeklyReview: React.FC<WeeklyReviewProps> = ({ onFinish, onNavigate
               <CalendarCheck size={16} />
             </div>
             <div>
-              <div className="card-title" style={{ fontSize: 16 }}>Weekly Operating Review</div>
-              <div className="text-secondary" style={{ fontSize: 12 }}>Close the loop on your week: resolve stalled tasks, review top priorities, and calibrate pillar balance.</div>
+              <div className="card-title" style={{ fontSize: 16 }}>{HORIZON_META[horizon].title}</div>
+              <div className="text-secondary" style={{ fontSize: 12 }}>{HORIZON_META[horizon].subtitle}</div>
             </div>
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <button 
-              onClick={() => setStep(1)} 
-              className="btn-ghost" 
-              style={{ fontSize: 12, padding: "5px 10px", gap: 4 }}
-              title="Restart Review Process"
-            >
-              <RotateCcw size={12} />
-              <span>Reset</span>
-            </button>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+            <div className="segmented-nav" role="tablist" aria-label="Review horizon">
+              {(['daily', 'weekly', 'monthly', 'yearly'] as const).map(h => (
+                <button
+                  key={h}
+                  type="button"
+                  role="tab"
+                  aria-selected={horizon === h}
+                  onClick={() => {
+                    setHorizon(h);
+                    setReflectionSavedBanner(null);
+                  }}
+                  className={`segmented-nav-btn ${horizon === h ? 'active' : ''}`}
+                  style={{ textTransform: 'capitalize' }}
+                >
+                  {h}
+                </button>
+              ))}
+            </div>
+            {horizon === 'weekly' && (
+              <button 
+                onClick={() => setStep(1)} 
+                className="btn-ghost" 
+                style={{ fontSize: 12, padding: "5px 10px", gap: 4 }}
+                title="Restart Review Process"
+              >
+                <RotateCcw size={12} />
+                <span>Reset</span>
+              </button>
+            )}
           </div>
         </div>
 
-        {/* Step Buttons */}
-        <div className="flex sm:grid sm:grid-cols-4 gap-2 overflow-x-auto no-scrollbar pb-1">
-          {STEPS.map(s => {
-            const isActive = step === s.num;
-            const isCompleted = step > s.num;
-            return (
-              <button 
-                key={s.num} 
-                onClick={() => setStep(s.num)}
-                className={`flex items-center gap-2 px-3 py-2.5 rounded-xl border transition-all cursor-pointer text-left shrink-0 min-w-[130px] sm:min-w-0 ${
-                  isActive
-                    ? 'bg-[var(--bg-surface-elevated)] border-[var(--accent-border)] text-[var(--text-primary)] shadow-xs'
-                    : 'bg-[var(--bg-surface)] border-[var(--border-default)] text-[var(--text-tertiary)] hover:text-[var(--text-primary)]'
-                }`}
-              >
-                <div 
-                  className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 font-mono ${
-                    isActive 
-                      ? 'sankalp-btn-primary' 
-                      : (isCompleted ? 'bg-[var(--status-success)] text-white' : 'bg-[var(--bg-surface-elevated)] text-[var(--text-tertiary)]')
+        {/* Step Buttons (Weekly Wizard) */}
+        {horizon === 'weekly' && (
+          <div className="flex sm:grid sm:grid-cols-4 gap-2 overflow-x-auto no-scrollbar pb-1">
+            {STEPS.map(s => {
+              const isActive = step === s.num;
+              const isCompleted = step > s.num;
+              return (
+                <button 
+                  key={s.num} 
+                  onClick={() => setStep(s.num)}
+                  className={`flex items-center gap-2 px-3 py-2.5 rounded-xl border transition-all cursor-pointer text-left shrink-0 min-w-[130px] sm:min-w-0 ${
+                    isActive
+                      ? 'bg-[var(--bg-surface-elevated)] border-[var(--accent-border)] text-[var(--text-primary)] shadow-xs'
+                      : 'bg-[var(--bg-surface)] border-[var(--border-default)] text-[var(--text-tertiary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
-                  {isCompleted ? <Check size={11} strokeWidth={3} /> : s.num}
-                </div>
-                <div className="min-w-0 overflow-hidden text-ellipsis whitespace-nowrap">
-                  <div className={`text-xs ${isActive ? 'font-bold' : 'font-medium'}`}>{s.title}</div>
-                </div>
-              </button>
-            );
-          })}
-        </div>
+                  <div 
+                    className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold shrink-0 font-mono ${
+                      isActive 
+                        ? 'sankalp-btn-primary' 
+                        : (isCompleted ? 'bg-[var(--status-success)] text-white' : 'bg-[var(--bg-surface-elevated)] text-[var(--text-tertiary)]')
+                    }`}
+                  >
+                    {isCompleted ? <Check size={11} strokeWidth={3} /> : s.num}
+                  </div>
+                  <div className="min-w-0 overflow-hidden text-ellipsis whitespace-nowrap">
+                    <div className={`text-xs ${isActive ? 'font-bold' : 'font-medium'}`}>{s.title}</div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
+      {/* Daily / Monthly / Yearly Horizon Review Views */}
+      {horizon !== 'weekly' && (
+        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: 12 }}>
+            <div className="glass-panel" style={{ padding: "14px 16px" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, fontWeight: 600, color: "#10b981" }}>
+                <CheckCircle2 size={14} />
+                <span>Tasks Completed</span>
+              </div>
+              <div style={{ fontSize: 22, fontWeight: 800, color: "var(--text-primary)", marginTop: 4 }}>
+                {horizonMetrics.completedTasks.length}
+              </div>
+              <div style={{ fontSize: 11.5, color: "var(--text-tertiary)" }}>
+                {horizonMetrics.focusMinutes}m tracked execution
+              </div>
+            </div>
+
+            <div className="glass-panel" style={{ padding: "14px 16px" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, fontWeight: 600, color: "#f59e0b" }}>
+                <AlertTriangle size={14} />
+                <span>Unfinished / Overdue</span>
+              </div>
+              <div style={{ fontSize: 22, fontWeight: 800, color: "var(--text-primary)", marginTop: 4 }}>
+                {horizonMetrics.unfinishedTasks.length}
+              </div>
+              <div style={{ fontSize: 11.5, color: "var(--text-tertiary)" }}>
+                {horizonMetrics.overdueTasks.length} past deadline
+              </div>
+            </div>
+
+            <div className="glass-panel" style={{ padding: "14px 16px" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, fontWeight: 600, color: "#8b5cf6" }}>
+                <Target size={14} />
+                <span>Projects &amp; Goals</span>
+              </div>
+              <div style={{ fontSize: 22, fontWeight: 800, color: "var(--text-primary)", marginTop: 4 }}>
+                {horizonMetrics.completedProjects.length} done / {horizonMetrics.activeGoals.length} active
+              </div>
+              <div style={{ fontSize: 11.5, color: "var(--text-tertiary)" }}>
+                {horizonMetrics.notesCaptured.length} notes captured
+              </div>
+            </div>
+
+            <div className="glass-panel" style={{ padding: "14px 16px" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, fontWeight: 600, color: "#0ea5e9" }}>
+                <Code2 size={14} />
+                <span>Journal &amp; Skills</span>
+              </div>
+              <div style={{ fontSize: 22, fontWeight: 800, color: "var(--text-primary)", marginTop: 4 }}>
+                {horizonMetrics.journalEntries.length} logs · {horizonMetrics.solvedSkills.length} solved
+              </div>
+              <div style={{ fontSize: 11.5, color: "var(--text-tertiary)" }}>
+                Recorded in Sankalp Journal &amp; Skills OS
+              </div>
+            </div>
+          </div>
+
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 14 }}>
+            <div className="glass-panel" style={{ padding: "18px 20px", display: "flex", flexDirection: "column", gap: 10 }}>
+              <div style={{ fontSize: 13.5, fontWeight: 700, color: "var(--text-primary)", display: "flex", alignItems: "center", gap: 6 }}>
+                <CheckCircle2 size={15} color="#10b981" />
+                <span>Completed in Window ({horizonMetrics.completedTasks.length})</span>
+              </div>
+              {horizonMetrics.completedTasks.length === 0 ? (
+                <div style={{ fontSize: 12, color: "var(--text-tertiary)" }}>No tasks marked done in this window yet.</div>
+              ) : (
+                <div style={{ display: "flex", flexDirection: "column", gap: 6, maxHeight: 200, overflowY: "auto" }}>
+                  {horizonMetrics.completedTasks.slice(0, 8).map(t => (
+                    <div key={t.id} style={{ fontSize: 12.5, color: "var(--text-secondary)", display: "flex", alignItems: "center", gap: 6 }}>
+                      <Check size={12} color="#10b981" />
+                      <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{t.title}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="glass-panel" style={{ padding: "18px 20px", display: "flex", flexDirection: "column", gap: 10 }}>
+              <div style={{ fontSize: 13.5, fontWeight: 700, color: "var(--text-primary)", display: "flex", alignItems: "center", gap: 6 }}>
+                <BookOpen size={15} color="#a855f7" />
+                <span>Next Commitments &amp; Reflections</span>
+              </div>
+              {horizonMetrics.unfinishedTasks.slice(0, 5).map(t => (
+                <div key={t.id} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+                  <span style={{ fontSize: 12.5, color: "var(--text-secondary)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                    {t.title}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => updateItem(t.id, { isPriority: true })}
+                    className="btn-ghost"
+                    style={{ fontSize: 10.5, padding: "2px 8px", color: t.isPriority ? "#f59e0b" : "var(--text-tertiary)" }}
+                  >
+                    {t.isPriority ? 'Priority' : 'Make Priority'}
+                  </button>
+                </div>
+              ))}
+              {horizonMetrics.unfinishedTasks.length === 0 && (
+                <div style={{ fontSize: 12, color: "var(--text-tertiary)" }}>Zero unfinished commitments remaining.</div>
+              )}
+            </div>
+          </div>
+
+          <div className="glass-panel" style={{ padding: "18px 22px", display: "flex", flexDirection: "column", gap: 12 }}>
+            <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text-primary)", display: "flex", alignItems: "center", gap: 6 }}>
+              <Sparkles size={15} color="var(--accent-primary)" />
+              <span>{HORIZON_META[horizon].title} Prompts</span>
+            </div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 12 }}>
+              {HORIZON_META[horizon].prompts.map((prompt, idx) => {
+                const draftKey = `${horizon}-${idx}`;
+                return (
+                  <div key={draftKey} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                    <label style={{ fontSize: 12, fontWeight: 600, color: "var(--text-secondary)" }}>
+                      {prompt}
+                    </label>
+                    <textarea
+                      value={reflectionDrafts[draftKey] || ''}
+                      onChange={e =>
+                        setReflectionDrafts(prev => ({ ...prev, [draftKey]: e.target.value }))
+                      }
+                      placeholder="Write concise reflection..."
+                      className="ui-input"
+                      style={{ minHeight: 74, padding: "8px 10px", fontSize: 12.5, resize: "vertical" }}
+                    />
+                  </div>
+                );
+              })}
+            </div>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 10 }}>
+              <div style={{ fontSize: 12, color: "#10b981", fontWeight: 600 }}>
+                {reflectionSavedBanner || ''}
+              </div>
+              <button
+                type="button"
+                onClick={handleSaveHorizonReflection}
+                className="sankalp-btn-primary px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer"
+              >
+                <CheckCircle2 size={14} />
+                <span>Save Reflection to Journal</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Step 1: Overdue & Stalled */}
-      {step === 1 && (
+      {horizon === 'weekly' && step === 1 && (
         <div className="glass-panel" style={{ padding: "20px 24px", display: "flex", flexDirection: "column", gap: 14 }}>
           <div>
             <div className="card-title" style={{ fontSize: 15 }}>1. Review Overdue &amp; Stalled Tasks</div>
@@ -244,7 +574,7 @@ export const WeeklyReview: React.FC<WeeklyReviewProps> = ({ onFinish, onNavigate
       )}
 
       {/* Step 2: Top 3 Priorities */}
-      {step === 2 && (
+      {horizon === 'weekly' && step === 2 && (
         <div className="glass-panel" style={{ padding: "20px 24px", display: "flex", flexDirection: "column", gap: 14 }}>
           <div>
             <div className="card-title" style={{ fontSize: 15 }}>2. Pick Top 3 Weekly Priorities</div>
@@ -284,7 +614,7 @@ export const WeeklyReview: React.FC<WeeklyReviewProps> = ({ onFinish, onNavigate
       )}
 
       {/* Step 3: Pillar Balance Reflection & Archive Finished */}
-      {step === 3 && (
+      {horizon === 'weekly' && step === 3 && (
         <div className="glass-panel" style={{ padding: "20px 24px", display: "flex", flexDirection: "column", gap: 16 }}>
           <div>
             <div className="card-title" style={{ fontSize: 15 }}>3. Pillar Balance & Complete Work Archive</div>
@@ -367,7 +697,7 @@ export const WeeklyReview: React.FC<WeeklyReviewProps> = ({ onFinish, onNavigate
       )}
 
       {/* Step 4: Grounded Summary */}
-      {step === 4 && (
+      {horizon === 'weekly' && step === 4 && (
         <div className="glass-panel" style={{ padding: "22px 26px", display: "flex", flexDirection: "column", gap: 18 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <div className="status-badge-success" style={{ width: 34, height: 34, borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center" }}>
