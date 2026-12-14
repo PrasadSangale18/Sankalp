@@ -332,18 +332,18 @@
   --font-serif: 'DM Serif Display', Georgia, serif;
   --font-mono: 'JetBrains Mono', 'IBM Plex Mono', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* 5-Layer Refined Charcoal-Obsidian Surfaces (Prahari Depth — Canvas -> Sidebar -> Well -> Card -> Elevated) */
-  --bg-base: #0D1015;
-  --bg-canvas: #0D1015;
-  --bg-sidebar: rgba(16, 20, 27, 0.92);
-  --bg-topbar: rgba(16, 20, 27, 0.82);
-  --bg-well: #12161E;
-  --bg-surface: #181D26;
-  --bg-surface-elevated: #212732;
-  --bg-surface-hover: #29303D;
-  --bg-surface-active: #323B4B;
-  --bg-overlay: rgba(10, 12, 16, 0.84);
-  --surface-specular: rgba(255, 255, 255, 0.075);
+  /* 5-Layer Google Keep / Notion Neutral Charcoal Surfaces (Zero Blue Tint) */
+  --bg-base: #191919;
+  --bg-canvas: #191919;
+  --bg-sidebar: rgba(32, 32, 32, 0.94);
+  --bg-topbar: rgba(32, 32, 32, 0.88);
+  --bg-well: #1E1E1E;
+  --bg-surface: #252525;
+  --bg-surface-elevated: #2D2D2D;
+  --bg-surface-hover: #353535;
+  --bg-surface-active: #3E3E3E;
+  --bg-overlay: rgba(18, 18, 18, 0.84);
+  --surface-specular: rgba(255, 255, 255, 0.065);
 
   /* Borders */
   --border-subtle: rgba(255, 255, 255, 0.07);
