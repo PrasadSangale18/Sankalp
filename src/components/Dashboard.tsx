@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   DndContext, 
@@ -48,6 +48,7 @@ import {
   AlertTriangle,
   Brain,
   Layers,
+  RotateCcw,
   Search,
   Activity,
   DollarSign,
@@ -148,6 +149,19 @@ export const Dashboard: React.FC<DashboardProps> = ({
   const toggleTaskStatus = useStore(state => state.toggleTaskStatus);
   const { addToast } = useToast();
   const [overrideFocusTaskId, setOverrideFocusTaskId] = useState<string | null>(null);
+  const [lastCompletedTask, setLastCompletedTask] = useState<{
+    id: string;
+    title: string;
+    previousStatus: Item['status'];
+  } | null>(null);
+  const undoTimerRef = useRef<number | null>(null);
+  useEffect(() => {
+    return () => {
+      if (undoTimerRef.current !== null) {
+        window.clearTimeout(undoTimerRef.current);
+      }
+    };
+  }, []);
   const [isFocusMode, setIsFocusMode] = useState<boolean>(false);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [flowTask, setFlowTask] = useState<Item | null>(null);
@@ -263,10 +277,40 @@ export const Dashboard: React.FC<DashboardProps> = ({
   };
 
   const handleCompleteTask = (taskId: string) => {
+    const completedTarget = items.find(i => i.id === taskId);
     toggleTaskStatus(taskId);
     if (overrideFocusTaskId === taskId) {
       setOverrideFocusTaskId(null);
     }
+    if (completedTarget && completedTarget.status !== 'done') {
+      setLastCompletedTask({
+        id: completedTarget.id,
+        title: completedTarget.title,
+        previousStatus: completedTarget.status || 'todo',
+      });
+      if (undoTimerRef.current !== null) {
+        window.clearTimeout(undoTimerRef.current);
+      }
+      undoTimerRef.current = window.setTimeout(() => {
+        setLastCompletedTask(null);
+      }, 10000);
+    }
+  };
+
+  const handleUndoCompleteTask = async () => {
+    if (!lastCompletedTask) return;
+    const { id, previousStatus } = lastCompletedTask;
+    if (undoTimerRef.current !== null) {
+      window.clearTimeout(undoTimerRef.current);
+      undoTimerRef.current = null;
+    }
+    setLastCompletedTask(null);
+    await updateItem(id, {
+      status: previousStatus === 'done' ? 'todo' : previousStatus,
+      completedAt: undefined,
+    });
+    setOverrideFocusTaskId(id);
+    soundEngine.playClick();
   };
 
   const handleAddParkingLotItem = (text: string) => {
@@ -740,11 +784,11 @@ export const Dashboard: React.FC<DashboardProps> = ({
                   onAddTaskClick('do');
                 }
               }}
-              className="h-9 px-3.5 rounded-xl text-xs font-bold text-white shadow-md shadow-emerald-950/30 bg-emerald-600 hover:bg-emerald-500 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer border border-emerald-400/30 select-none whitespace-nowrap"
-              title="Launch AI Deep Work Flow Session"
+              className="h-10 px-3.5 rounded-xl text-xs font-bold text-[var(--text-primary)] bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] hover:border-[var(--border-strong)] active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs select-none whitespace-nowrap"
+              title="Open full Deep Work Flow Studio & Pomodoro timer"
             >
-              <Zap size={14} strokeWidth={2.5} className="text-white fill-white" />
-              <span>Launch Deep Flow</span>
+              <Timer size={14} strokeWidth={2.2} className="text-[var(--accent-ink)]" />
+              <span>Flow Studio</span>
             </button>
 
             {/* Zen Focus Mode Button */}
@@ -754,7 +798,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 soundEngine.playClick();
                 setIsFocusMode(prev => !prev);
               }}
-              className={`h-9 px-3.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer select-none border whitespace-nowrap ${
+              className={`h-10 px-3.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer select-none border whitespace-nowrap ${
                 isFocusMode
                   ? 'bg-amber-500 text-white border-amber-600 shadow-md shadow-amber-500/20'
                   : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border-[var(--border-default)] hover:border-[var(--border-strong)]'
@@ -768,7 +812,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
             <button
               type="button"
               onClick={() => onAddTaskClick('do')}
-              className="h-9 px-3.5 rounded-xl text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] hover:border-[var(--border-strong)] active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer select-none bg-[var(--bg-surface)] shadow-2xs whitespace-nowrap"
+              className="h-10 px-3.5 rounded-xl text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] hover:border-[var(--border-strong)] active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer select-none bg-[var(--bg-surface)] shadow-2xs whitespace-nowrap"
               title="Add a high-leverage task to your priority queue"
             >
               <Plus size={14} strokeWidth={2.5} />
@@ -832,6 +876,40 @@ export const Dashboard: React.FC<DashboardProps> = ({
             </span>
           </div>
         </div>
+        )}
+
+        {/* Immediate Undo Bar after Task Completion (User Control & Freedom) */}
+        {!standaloneMatrix && lastCompletedTask && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="mb-4 px-4 py-2.5 rounded-2xl border border-emerald-500/35 bg-emerald-500/10 flex flex-wrap items-center justify-between gap-3 shadow-xs"
+          >
+            <div className="flex items-center gap-2 min-w-0">
+              <CheckCircle2 size={16} className="text-emerald-500 shrink-0" aria-hidden="true" />
+              <span className="text-xs sm:text-sm font-medium text-[var(--text-primary)] truncate">
+                Completed &ldquo;{lastCompletedTask.title}&rdquo;
+              </span>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={handleUndoCompleteTask}
+                className="min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-emerald-500/40 transition-all cursor-pointer inline-flex items-center gap-1.5 shadow-2xs"
+              >
+                <RotateCcw size={13} aria-hidden="true" />
+                <span>Undo</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setLastCompletedTask(null)}
+                className="w-8 h-8 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface)] flex items-center justify-center cursor-pointer transition-colors"
+                aria-label="Dismiss completion notice"
+              >
+                <X size={14} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
         )}
 
         {/* =========================================================================

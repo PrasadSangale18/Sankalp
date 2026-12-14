@@ -476,9 +476,9 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
           )}
 
           {/* Quick Execution Unblocker ("Why am I stuck?") */}
-          <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-[var(--border-subtle)]/70">
-            <span className="text-[11px] font-mono font-semibold text-[var(--text-tertiary)] mr-1">
-              Stuck?
+          <div className="flex flex-wrap items-center gap-2 pt-2.5 border-t border-[var(--border-subtle)]/70">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--text-secondary)] mr-1">
+              Stuck? Try:
             </span>
             <button
               type="button"
@@ -486,10 +486,12 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
                 soundEngine.playClick('subtle');
                 setShowSubtasks(true);
               }}
-              className="px-2 py-1 rounded-md text-[11px] font-medium bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-subtle)] transition-colors cursor-pointer"
+              aria-pressed={showSubtasks}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full text-xs font-semibold bg-[var(--bg-surface)] hover:bg-[var(--accent-bg)] text-[var(--text-primary)] hover:text-[var(--accent-ink)] border border-[var(--border-strong)] hover:border-[var(--accent-border)] shadow-2xs active:scale-[0.98] transition-all cursor-pointer"
               title="Break big task into 3 concrete micro-steps"
             >
-              Too Big → Micro-Steps
+              <Sparkles size={12} className="text-[var(--accent-ink)] shrink-0" aria-hidden="true" />
+              <span>Too Big → Micro-Steps</span>
             </button>
             <button
               type="button"
@@ -500,26 +502,31 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
                   setIsMicroTimerRunning(true);
                 }
               }}
-              className="px-2 py-1 rounded-md text-[11px] font-medium bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-subtle)] transition-colors cursor-pointer"
+              aria-pressed={isMicroTimerRunning}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full text-xs font-semibold bg-[var(--bg-surface)] hover:bg-[var(--accent-bg)] text-[var(--text-primary)] hover:text-[var(--accent-ink)] border border-[var(--border-strong)] hover:border-[var(--accent-border)] shadow-2xs active:scale-[0.98] transition-all cursor-pointer"
               title="Overcome low motivation with a 2-minute start"
             >
-              Low Energy → 2-Min Start
+              <Play size={12} className="text-emerald-500 shrink-0" aria-hidden="true" />
+              <span>Low Energy → 2-Min Start</span>
             </button>
             <button
               type="button"
               onClick={() => onToggleFocusMode?.()}
-              className="px-2 py-1 rounded-md text-[11px] font-medium bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-subtle)] transition-colors cursor-pointer"
+              aria-pressed={isFocusMode}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full text-xs font-semibold bg-[var(--bg-surface)] hover:bg-[var(--accent-bg)] text-[var(--text-primary)] hover:text-[var(--accent-ink)] border border-[var(--border-strong)] hover:border-[var(--accent-border)] shadow-2xs active:scale-[0.98] transition-all cursor-pointer"
               title="Eliminate distractions with Zen Focus"
             >
-              Distracted → Zen Mode
+              <Eye size={12} className="text-amber-500 shrink-0" aria-hidden="true" />
+              <span>Distracted → Zen Mode</span>
             </button>
             <button
               type="button"
               onClick={() => onSkipTask?.()}
-              className="px-2 py-1 rounded-md text-[11px] font-medium bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-subtle)] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full text-xs font-semibold bg-[var(--bg-surface)] hover:bg-[var(--accent-bg)] text-[var(--text-primary)] hover:text-[var(--accent-ink)] border border-[var(--border-strong)] hover:border-[var(--accent-border)] shadow-2xs active:scale-[0.98] transition-all cursor-pointer"
               title="Rotate to the next highest-leverage task"
             >
-              Wrong Timing → Next
+              <span>Wrong Timing → Next</span>
+              <ChevronRight size={12} className="text-[var(--text-secondary)] shrink-0" aria-hidden="true" />
             </button>
           </div>
 
@@ -674,30 +681,34 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
           DISTRACTION PARKING LOT ("Park It & Stay in Flow")
           Section 2: Save unrelated thoughts without leaving current focus.
           ========================================================================= */}
-      <div className="p-3 rounded-2xl border bg-[var(--bg-surface)] border-[var(--border-default)] shadow-xs">
-        <form onSubmit={handleParkDistraction} className="flex items-center gap-2">
-          <div className="flex items-center gap-1.5 text-[var(--text-tertiary)] pl-1 shrink-0">
-            <Sparkles size={15} />
+      <div className="p-3.5 rounded-2xl border bg-[var(--bg-surface)] border-[var(--border-default)] shadow-xs">
+        <form onSubmit={handleParkDistraction} className="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
+          <label
+            htmlFor="distraction-parking-input"
+            className="flex items-center gap-1.5 text-[var(--text-secondary)] pl-1 shrink-0 cursor-pointer"
+          >
+            <Sparkles size={15} className="text-[var(--accent-ink)]" aria-hidden="true" />
             <span className="text-xs font-mono font-bold uppercase tracking-wider hidden sm:inline">
-              Distraction Parking:
+              Distraction Parking
             </span>
-          </div>
+          </label>
 
           <input
+            id="distraction-parking-input"
             type="text"
             value={parkingLotText}
             onChange={(e) => setParkingLotText(e.target.value)}
-            placeholder="Urge to Google, watch YouTube, or random idea? Park it & stay in flow..."
-            className="flex-1 bg-transparent border-0 text-xs text-[var(--text-primary)] placeholder-[var(--text-tertiary)] focus:outline-none focus:ring-0 px-1 py-1"
+            placeholder="Urge to Google, watch YouTube, or random idea? Type to park & stay in flow..."
+            className="flex-1 min-w-[200px] min-h-[40px] rounded-xl px-3.5 py-2 text-xs sm:text-sm bg-[var(--bg-base)] border border-[var(--border-strong)] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/75 shadow-inner focus:outline-none focus:border-[var(--border-focus)] focus:ring-2 focus:ring-[var(--accent-primary)]/25 transition-all"
           />
 
           <button
             type="submit"
             disabled={!parkingLotText.trim()}
-            className="px-3 py-1 rounded-lg text-xs font-bold text-[var(--accent-ink)] bg-[var(--accent-bg)] border border-[var(--accent-border)] hover:opacity-90 disabled:opacity-40 transition-all cursor-pointer flex items-center gap-1 shrink-0"
+            className="min-h-[40px] px-4 rounded-xl text-xs font-bold text-[var(--accent-ink)] bg-[var(--accent-bg)] border border-[var(--accent-border)] hover:brightness-110 disabled:opacity-45 disabled:cursor-not-allowed transition-all cursor-pointer flex items-center gap-1.5 shrink-0"
           >
             <span>Park</span>
-            <CornerDownLeft size={11} />
+            <CornerDownLeft size={12} aria-hidden="true" />
           </button>
         </form>
 

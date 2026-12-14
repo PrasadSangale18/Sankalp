@@ -123,7 +123,7 @@ export const TopBar: React.FC<TopBarProps> = ({
         <button
           type="button"
           onClick={onLogoClick}
-          className="text-base sm:text-xl md:text-2xl font-black tracking-[0.22em] sm:tracking-[0.25em] text-[var(--text-primary)] uppercase font-mono select-none hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors drop-shadow-sm whitespace-nowrap cursor-pointer bg-transparent border-0 p-0"
+          className="text-sm min-[420px]:text-base sm:text-xl md:text-2xl font-black tracking-[0.14em] min-[420px]:tracking-[0.22em] sm:tracking-[0.25em] text-[var(--text-primary)] uppercase font-mono select-none hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors drop-shadow-sm whitespace-nowrap cursor-pointer bg-transparent border-0 p-0"
           title="Sankalp — Return to Life Dashboard"
         >
           SANKALP
@@ -131,7 +131,7 @@ export const TopBar: React.FC<TopBarProps> = ({
       </div>
 
       {/* Right Controls: Search, Theme Toggle, Focus Timer, Sound */}
-      <div className="flex items-center gap-0.5 sm:gap-1.5 shrink-0 justify-end z-20 pl-0.5 sm:pl-2">
+      <div className="flex items-center gap-2 shrink-0 justify-end z-20 pl-1 sm:pl-2">
         {onSearchClick && (
           <button
             type="button"
@@ -140,7 +140,7 @@ export const TopBar: React.FC<TopBarProps> = ({
               e.stopPropagation();
               onSearchClick();
             }}
-            className="w-8 h-8 min-[380px]:w-9 min-[380px]:h-9 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent hover:border-[var(--border-default)] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0"
+            className="w-10 h-10 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-surface)]/45 hover:bg-[var(--bg-surface-hover)] border border-[var(--border-subtle)]/70 hover:border-[var(--border-default)] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0"
             title="Search tasks, notes, commands (⌘K)"
             aria-label="Search or jump to (⌘K)"
           >
@@ -170,13 +170,13 @@ export const TopBar: React.FC<TopBarProps> = ({
               ? "Current theme: Full Dark Charcoal — click to switch to Full Light"
               : "Current theme: Full Light — click to switch to Green Dark"
           }
-          className="w-8 h-8 min-[380px]:w-9 min-[380px]:h-9 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent hover:border-[var(--border-default)] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0 select-none"
+          className="w-10 h-10 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-surface)]/45 hover:bg-[var(--bg-surface-hover)] border border-[var(--border-subtle)]/70 hover:border-[var(--border-default)] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0 select-none"
           title={
             (themeMode || (isDarkMode ? 'green-dark' : 'light')) === 'green-dark'
               ? "Theme: Green Dark (Click for Full Dark Charcoal)"
               : (themeMode || (isDarkMode ? 'green-dark' : 'light')) === 'full-dark'
               ? "Theme: Full Dark Charcoal (Click for Full Light)"
-              : "Theme: Full Light (Click for Green Dark)"
+              : "Theme: Full Light (Click to Green Dark)"
           }
         >
           {(themeMode || (isDarkMode ? 'green-dark' : 'light')) === 'green-dark' ? (
@@ -198,10 +198,10 @@ export const TopBar: React.FC<TopBarProps> = ({
               soundEngine.playClick();
               focusTimer.toggleFloater();
             }}
-            className={`hidden sm:flex relative h-9 px-2 rounded-xl border transition-all active:scale-95 items-center justify-center gap-1.5 cursor-pointer shrink-0 select-none ${
+            className={`hidden sm:flex relative min-w-[40px] h-10 px-2.5 rounded-xl border transition-all active:scale-95 items-center justify-center gap-1.5 cursor-pointer shrink-0 select-none ${
               focusTimer.isFloaterOpen || focusTimer.isRunning
                 ? 'bg-[var(--accent-bg)] text-[var(--accent-ink)] border-[var(--accent-border)]'
-                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border-transparent hover:border-[var(--border-default)]'
+                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-surface)]/45 hover:bg-[var(--bg-surface-hover)] border-[var(--border-subtle)]/70 hover:border-[var(--border-default)]'
             }`}
             title={focusTimer.isFloaterOpen ? 'Hide floating focus timer' : 'Open floating focus timer'}
             aria-label="Floating focus timer"
@@ -230,7 +230,7 @@ export const TopBar: React.FC<TopBarProps> = ({
               soundEngine.playTestSound();
             }
           }}
-          className="flex w-8 h-8 min-[380px]:w-9 min-[380px]:h-9 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent hover:border-[var(--border-default)] transition-all active:scale-95 items-center justify-center cursor-pointer shrink-0 select-none"
+          className="flex w-10 h-10 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--bg-surface)]/45 hover:bg-[var(--bg-surface-hover)] border border-[var(--border-subtle)]/70 hover:border-[var(--border-default)] transition-all active:scale-95 items-center justify-center cursor-pointer shrink-0 select-none"
           title={`Tactile Click Sound Effects: ${soundEnabled ? 'ACTIVE (Click to Mute)' : 'MUTED (Click to Enable)'}`}
           aria-label={`Toggle sound effects, currently ${soundEnabled ? 'enabled' : 'muted'}`}
         >
