@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
@@ -8,10 +8,28 @@ const isVercel = process.env.VERCEL === '1' || process.env.VERCEL === 'true' || 
 const repoName = process.env.GITHUB_REPOSITORY ? `/${process.env.GITHUB_REPOSITORY.split('/')[1]}/` : '/Sankalp/';
 const base = process.env.VITE_BASE_PATH ?? (isVercel ? '/' : repoName);
 
+/**
+ * Replaces Tailwind v4's non-standard `margin-trim: inline` @supports check
+ * with standard CSS Color 5 relative color syntax (identical Safari <16.4 fallback).
+ */
+function sanitizeCssSupportsFallback(): Plugin {
+  return {
+    name: 'sanitize-css-supports-fallback',
+    generateBundle(_options, bundle) {
+      for (const asset of Object.values(bundle)) {
+        if (asset.type === 'asset' && asset.fileName.endsWith('.css') && typeof asset.source === 'string') {
+          asset.source = asset.source.replace(/not\s*\(margin-trim:\s*inline\)/g, 'not (color:rgb(from red r g b))');
+        }
+      }
+    },
+  };
+}
+
 export default defineConfig({
   plugins: [
     tailwindcss(),
     react(),
+    sanitizeCssSupportsFallback(),
     VitePWA({
       registerType: 'autoUpdate',
       devOptions: { enabled: false },

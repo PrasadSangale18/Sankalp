@@ -15,10 +15,44 @@
       ]
     }
   ],
+  "trailingSlash": false,
   "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/"
-    }
+    { "source": "/dashboard", "destination": "/index.html" },
+    { "source": "/today", "destination": "/index.html" },
+    { "source": "/tasks", "destination": "/index.html" },
+    { "source": "/matrix", "destination": "/index.html" },
+    { "source": "/todo", "destination": "/index.html" },
+    { "source": "/list", "destination": "/index.html" },
+    { "source": "/sheet", "destination": "/index.html" },
+    { "source": "/focus", "destination": "/index.html" },
+    { "source": "/habits", "destination": "/index.html" },
+    { "source": "/calendar", "destination": "/index.html" },
+    { "source": "/study", "destination": "/index.html" },
+    { "source": "/fitness", "destination": "/index.html" },
+    { "source": "/challenges", "destination": "/index.html" },
+    { "source": "/notes", "destination": "/index.html" },
+    { "source": "/projects", "destination": "/index.html" },
+    { "source": "/goals", "destination": "/index.html" },
+    { "source": "/organizer", "destination": "/index.html" },
+    { "source": "/canvas", "destination": "/index.html" },
+    { "source": "/mindmap", "destination": "/index.html" },
+    { "source": "/journal", "destination": "/index.html" },
+    { "source": "/analytics", "destination": "/index.html" },
+    { "source": "/productivity-analytics", "destination": "/index.html" },
+    { "source": "/scoreboard", "destination": "/index.html" },
+    { "source": "/import", "destination": "/index.html" },
+    { "source": "/review", "destination": "/index.html" },
+    { "source": "/settings", "destination": "/index.html" },
+    { "source": "/trash", "destination": "/index.html" },
+    { "source": "/utils", "destination": "/index.html" },
+    { "source": "/productivity", "destination": "/index.html" },
+    { "source": "/architecture", "destination": "/index.html" },
+    { "source": "/system-architecture", "destination": "/index.html" },
+    { "source": "/design-system", "destination": "/index.html" },
+    { "source": "/affordances", "destination": "/index.html" },
+    { "source": "/home", "destination": "/index.html" },
+    { "source": "/connect", "destination": "/index.html" },
+    { "source": "/linkedin", "destination": "/index.html" },
+    { "source": "/fitconnect", "destination": "/index.html" }
   ]
 }

@@ -3,6 +3,7 @@ import React from 'react';
 interface SankalpLoadingFallbackProps {
   message?: string;
   minHeight?: string | number;
+  headingLevel?: 'h1' | 'h2';
 }
 
 /**
@@ -13,7 +14,9 @@ interface SankalpLoadingFallbackProps {
 export const SankalpLoadingFallback: React.FC<SankalpLoadingFallbackProps> = ({
   message = 'Loading workspace...',
   minHeight = '320px',
+  headingLevel = 'h2',
 }) => {
+  const HeadingTag = headingLevel;
   return (
     <div 
       className="relative w-full overflow-hidden flex flex-col justify-between p-4 sm:p-6 animate-in fade-in duration-200 select-none"
@@ -23,6 +26,7 @@ export const SankalpLoadingFallback: React.FC<SankalpLoadingFallbackProps> = ({
       role="status"
       aria-label={message}
     >
+      <HeadingTag className="sr-only">{message}</HeadingTag>
       {/* Top Hairline High-Velocity Streaming Indicator */}
       <div className="fixed top-0 inset-x-0 h-[2px] z-50 overflow-hidden pointer-events-none">
         <div className="w-full h-full bg-gradient-to-r from-transparent via-[var(--accent-primary)] to-transparent animate-[shimmer_1.4s_infinite]" />

@@ -313,7 +313,7 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
       <div className="login-grid-overlay" />
 
       {/* Main Two-Column Container */}
-      <div className="login-container">
+      <main className="login-container">
         
         {/* Left Column: Brand & Animated 5-Pillar Constellation */}
         <div className="login-hero-col">
@@ -759,7 +759,7 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
           </div>
         </div>
 
-      </div>
+      </main>
     </div>
   );
 };

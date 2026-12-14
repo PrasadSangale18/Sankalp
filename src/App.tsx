@@ -460,16 +460,17 @@ export default function App() {
 
   if (!isLoaded) {
     return (
-      <div style={{ background: "var(--bg-base)", height: "100vh", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--text-secondary)", gap: 10, fontFamily: "var(--font-sans)", fontSize: 13, letterSpacing: "0.02em" }}>
+      <main style={{ background: "var(--bg-base)", height: "100vh", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--text-secondary)", gap: 10, fontFamily: "var(--font-sans)", fontSize: 13, letterSpacing: "0.02em" }}>
+        <h1 className="sr-only">Sankalp — Autonomous Life Operating System</h1>
         <Sparkles size={16} color="var(--accent-primary)" style={{ animation: "spin 2s linear infinite" }} />
         <span>Initializing Sankalp...</span>
-      </div>
+      </main>
     );
   }
 
   if (!user) {
     return (
-      <Suspense fallback={<SankalpLoadingFallback message="Initializing secure workspace..." />}>
+      <Suspense fallback={<SankalpLoadingFallback message="Initializing secure workspace..." headingLevel="h1" />}>
         <LoginScreen onSuccess={setUser} />
       </Suspense>
     );
