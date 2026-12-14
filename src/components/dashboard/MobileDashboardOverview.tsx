@@ -93,9 +93,9 @@ export const MobileDashboardOverview: React.FC<MobileDashboardOverviewProps> = (
       
       {/* 1. Mobile Hero: Date, Greeting & Real-Time XP Badge */}
       <div className="flex flex-col gap-1.5 pt-0.5">
-        <div className="flex items-center justify-between text-xs text-[var(--text-tertiary)] font-mono">
+        <div className="flex items-center justify-between text-xs text-[var(--text-secondary)] font-sans">
           <div className="flex items-center gap-1.5 font-medium">
-            <Calendar size={12} className="text-[var(--accent-primary)]" />
+            <Calendar size={12} className="text-[var(--accent-ink)]" />
             <span>{formattedDate}</span>
           </div>
           <div className="flex items-center gap-1 text-[var(--accent-ink)] font-bold">
@@ -141,7 +141,7 @@ export const MobileDashboardOverview: React.FC<MobileDashboardOverviewProps> = (
               Daily Mission Progress
             </span>
           </div>
-          <span className="text-xs font-mono font-bold text-[var(--accent-primary)]">
+          <span className="text-xs font-mono tabular-nums font-bold text-[var(--accent-ink)]">
             {dailyProgress.completedToday} / {dailyProgress.totalTodayPool} ({dailyProgress.rate}%)
           </span>
         </div>
@@ -293,8 +293,8 @@ export const MobileDashboardOverview: React.FC<MobileDashboardOverviewProps> = (
           onClick={() => onAddTaskClick('do')}
           className="p-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] hover:border-[var(--accent-primary)]/40 flex flex-col items-center gap-1 text-center cursor-pointer active:scale-95 transition-all min-h-[50px] justify-center"
         >
-          <Plus size={15} className="text-[var(--accent-primary)]" strokeWidth={2.5} />
-          <span className="text-[10px] font-bold text-[var(--text-primary)] leading-tight">Quick Task</span>
+          <Plus size={15} className="text-[var(--accent-ink)]" strokeWidth={2.5} />
+          <span className="text-[10.5px] font-bold text-[var(--text-primary)] leading-tight">Quick Task</span>
         </button>
 
         <button
@@ -333,7 +333,7 @@ export const MobileDashboardOverview: React.FC<MobileDashboardOverviewProps> = (
       {todayHabits.length > 0 && (
         <div className="flex flex-col gap-1.5 pt-1">
           <div className="flex items-center justify-between px-0.5">
-            <span className="text-xs font-bold text-[var(--text-primary)] uppercase tracking-wider font-mono">
+            <span className="text-xs font-bold text-[var(--text-primary)] uppercase tracking-wider font-sans">
               Today's Habit Loop
             </span>
             <button
@@ -341,7 +341,7 @@ export const MobileDashboardOverview: React.FC<MobileDashboardOverviewProps> = (
               onClick={() => {
                 if (onNavigateSection) onNavigateSection('habits');
               }}
-              className="text-[10px] text-[var(--accent-primary)] font-semibold flex items-center gap-0.5 hover:underline cursor-pointer"
+              className="text-xs text-[var(--accent-ink)] font-semibold flex items-center gap-0.5 hover:underline cursor-pointer min-h-[32px] px-1"
             >
               <span>View All</span>
               <ArrowRight size={10} />

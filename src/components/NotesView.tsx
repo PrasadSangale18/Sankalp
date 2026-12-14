@@ -12,7 +12,6 @@ import {
   Layers,
   BookOpen,
   ExternalLink,
-  Compass,
   GitBranch,
   Wrench
 } from 'lucide-react';
@@ -398,33 +397,7 @@ export const NotesView = ({ onEditTask: _onEditTask, onNewNote, onNavigateToMind
               <Layers size={14} className="shrink-0" />
               <span>List</span>
             </button>
-            <button 
-              type="button"
-              role="tab"
-              aria-selected={viewMode === 'tools'}
-              onClick={() => {
-                setActiveToolId(null);
-                setViewMode('tools');
-              }}
-              className={`segmented-nav-btn ${viewMode === 'tools' ? 'active' : ''}`}
-              title="Browse & Add from Productivity Tools Catalog (19)"
-            >
-              <Wrench size={14} className="shrink-0" />
-              <span>Tools (19)</span>
-            </button>
           </div>
-
-          {onNavigateToMindMap && (
-            <button
-              type="button"
-              onClick={() => openNoteMindMap()}
-              className="hidden sm:inline-flex items-center gap-1.5 h-[38px] px-3 rounded-xl text-xs font-semibold border border-[var(--border-default)] bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
-              title="Open Standalone Mind Map Workspace"
-            >
-              <Compass size={14} className="shrink-0 text-[var(--accent-ink)]" />
-              <span>Mind Maps</span>
-            </button>
-          )}
         </div>
 
         {/* Search & Actions */}

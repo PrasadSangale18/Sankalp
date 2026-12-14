@@ -18,6 +18,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
 } from './ui/dropdown-menu';
+import { getSectionHref } from '../utils/navigationState';
 
 export interface PrimaryNavProps {
   currentSection: string;
@@ -60,7 +61,7 @@ export const PrimaryNav: React.FC<PrimaryNavProps> = ({ currentSection, onNaviga
   const isMoreActive = MORE_ITEMS.some((i) => i.id === currentSection);
 
   const getBtnClass = (isActive: boolean) =>
-    `flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-1 ${
+    `flex items-center gap-1.5 px-2.5 py-1.5 min-h-[36px] rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer select-none ${
       isActive
         ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] font-semibold shadow-2xs'
         : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]'
@@ -75,7 +76,7 @@ export const PrimaryNav: React.FC<PrimaryNavProps> = ({ currentSection, onNaviga
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-label="Toggle navigation menu"
-          className="p-2 rounded-xl text-[var(--text-secondary)] hover:bg-[var(--bg-surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] cursor-pointer"
+          className="p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl text-[var(--text-secondary)] hover:bg-[var(--bg-surface-hover)] cursor-pointer"
         >
           {mobileOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
@@ -90,17 +91,22 @@ export const PrimaryNav: React.FC<PrimaryNavProps> = ({ currentSection, onNaviga
               const Icon = item.icon;
               const isActive = currentSection === item.id;
               return (
-                <button
+                <a
                   key={item.id}
-                  type="button"
-                  onClick={() => onNavigate(item.id)}
+                  href={getSectionHref(item.id)}
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    e.preventDefault();
+                    onNavigate(item.id);
+                  }}
                   aria-current={isActive ? 'page' : undefined}
+                  aria-label={item.label}
                   className={getBtnClass(isActive)}
                   title={item.label}
                 >
-                  <Icon size={14} className={isActive ? 'text-current' : 'text-[var(--text-tertiary)]'} />
+                  <Icon size={14} className={isActive ? 'text-current' : 'text-[var(--text-secondary)]'} aria-hidden="true" />
                   <span className="hidden 2xl:inline">{item.label}</span>
-                </button>
+                </a>
               );
             })}
           </React.Fragment>
@@ -152,23 +158,25 @@ export const PrimaryNav: React.FC<PrimaryNavProps> = ({ currentSection, onNaviga
             const Icon = item.icon;
             const isActive = currentSection === item.id;
             return (
-              <button
+              <a
                 key={item.id}
-                type="button"
-                onClick={() => {
+                href={getSectionHref(item.id)}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                  e.preventDefault();
                   onNavigate(item.id);
                   setMobileOpen(false);
                 }}
                 aria-current={isActive ? 'page' : undefined}
-                className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-left transition-colors cursor-pointer ${
+                className={`w-full flex items-center gap-2 px-3 py-2.5 min-h-[44px] rounded-lg text-xs font-medium text-left transition-colors cursor-pointer ${
                   isActive
                     ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] font-bold'
                     : 'text-[var(--text-secondary)] hover:bg-[var(--bg-surface-hover)] hover:text-[var(--text-primary)]'
                 }`}
               >
-                <Icon size={14} />
+                <Icon size={14} aria-hidden="true" />
                 <span>{item.label}</span>
-              </button>
+              </a>
             );
           })}
         </div>

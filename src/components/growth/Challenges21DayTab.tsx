@@ -146,10 +146,10 @@ export const Challenges21DayTab: React.FC = () => {
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[var(--accent-bg)] text-[var(--accent-primary)] font-bold">
+                    <span className="text-[11px] font-sans uppercase px-2 py-0.5 rounded bg-[var(--accent-bg)] text-[var(--accent-ink)] border border-[var(--accent-border)] font-bold">
                       {c.pillar}
                     </span>
-                    <span className="text-xs font-mono text-amber-400 inline-flex items-center gap-1">
+                    <span className="text-xs font-mono tabular-nums text-amber-700 dark:text-amber-300 inline-flex items-center gap-1">
                       <Flame className="w-3.5 h-3.5" /> {doneCount}/21 Days
                     </span>
                   </div>

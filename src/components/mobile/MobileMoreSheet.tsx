@@ -292,7 +292,7 @@ export const MobileMoreSheet: React.FC<MobileMoreSheetProps> = ({
                               {mod.title}
                             </span>
                             {isActive && (
-                              <CheckCircle2 size={12} className="text-[var(--accent-primary)] shrink-0 mt-0.5" />
+                              <CheckCircle2 size={12} className="text-[var(--accent-ink)] shrink-0 mt-0.5" />
                             )}
                           </div>
                           <p className="text-[10px] text-[var(--text-secondary)] truncate leading-tight mt-0.5">

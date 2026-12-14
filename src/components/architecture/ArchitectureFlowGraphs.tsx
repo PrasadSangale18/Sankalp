@@ -232,7 +232,7 @@ export const ArchitectureFlowGraphs: React.FC = () => {
                 </div>
 
                 <div>
-                  <h4 className="text-xs font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
+                  <h4 className="text-xs font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-ink)] transition-colors">
                     {node.label}
                   </h4>
                   <p className="text-[11px] text-[var(--text-secondary)] mt-0.5 line-clamp-2">
@@ -242,7 +242,7 @@ export const ArchitectureFlowGraphs: React.FC = () => {
 
                 <div className="pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between text-[10px] font-mono text-[var(--text-tertiary)]">
                   <span>Click to inspect</span>
-                  <ArrowRight size={11} className={isSelected ? 'text-[var(--accent-primary)]' : ''} />
+                  <ArrowRight size={11} className={isSelected ? 'text-[var(--accent-ink)]' : ''} />
                 </div>
               </div>
             );

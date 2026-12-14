@@ -36,6 +36,7 @@ import { ArchitectureFlowGraphs } from './architecture/ArchitectureFlowGraphs';
 const ProcrastinationLabModal = lazy(() => import('./canvas/ProcrastinationLabModal').then(m => ({ default: m.ProcrastinationLabModal })));
 const AIReasoningLabModal = lazy(() => import('./canvas/AIReasoningLabModal').then(m => ({ default: m.AIReasoningLabModal })));
 const SystemsThinkingLabModal = lazy(() => import('./canvas/SystemsThinkingLabModal').then(m => ({ default: m.SystemsThinkingLabModal })));
+const ResistanceBusterModal = lazy(() => import('./productivity/ResistanceBusterModal').then(m => ({ default: m.ResistanceBusterModal })));
 
 import { ProductivityUtilsView, UTILITIES_REGISTRY } from './productivity/ProductivityUtilsView';
 import type { UtilityId } from './productivity/productivityMethodsData';
@@ -75,6 +76,7 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
   const [showSystemsThinkingLab, setShowSystemsThinkingLab] = useState(false);
   const [showProcrastinationLab, setShowProcrastinationLab] = useState(false);
   const [showReasoningLab, setShowReasoningLab] = useState(false);
+  const [showResistanceBuster, setShowResistanceBuster] = useState(false);
   const [showTechnicalDeepDive, setShowTechnicalDeepDive] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -474,6 +476,14 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
 
         {/* Compact Interactive Lab Launchers */}
         <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => setShowResistanceBuster(true)}
+            className="h-8 px-3 rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-[var(--text-primary)] font-semibold text-xs inline-flex items-center gap-1.5 transition-all cursor-pointer shadow-[var(--shadow-sm)]"
+          >
+            <Flame size={13} fill="currentColor" className="text-sky-500" />
+            <span>Resistance Engine</span>
+          </button>
           <button
             type="button"
             onClick={() => setShowProcrastinationLab(true)}
@@ -3771,6 +3781,24 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
       )}
 
       {/* Procrastination Lab Modal */}
+      {showResistanceBuster && (
+        <Suspense fallback={null}>
+          <ResistanceBusterModal
+            task={items.find((i) => i.type === 'task' && i.status !== 'done') ?? null}
+            isOpen={showResistanceBuster}
+            onClose={() => setShowResistanceBuster(false)}
+            onStartFocus={() => {
+              setShowResistanceBuster(false);
+              onNavigateSection?.('focus');
+            }}
+            onOpenScienceLab={() => {
+              setShowResistanceBuster(false);
+              setShowProcrastinationLab(true);
+            }}
+          />
+        </Suspense>
+      )}
+
       {showProcrastinationLab && (
         <Suspense fallback={null}>
           <ProcrastinationLabModal

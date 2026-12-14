@@ -9,7 +9,6 @@ import {
   Clock, 
   Calendar, 
   Radio,
-  Flame,
   Sparkles,
   ChevronDown,
   ChevronRight,
@@ -299,17 +298,6 @@ const SortableTaskItem = ({
             aria-label={`Start focus timer for ${task.title}`}
           >
             <Radio size={13} strokeWidth={2} />
-          </button>
-        )}
-        {onBustResistance && !isDone && (
-          <button
-            type="button"
-            onClick={() => onBustResistance(task)}
-            className="w-7 h-7 rounded-lg flex items-center justify-center text-sky-500 hover:bg-sky-500/15 transition-colors cursor-pointer"
-            title="Bust Procrastination / 2-Min Action"
-            aria-label={`Break resistance for ${task.title}`}
-          >
-            <Flame size={13} fill="currentColor" strokeWidth={1.5} />
           </button>
         )}
         {!isDone && (

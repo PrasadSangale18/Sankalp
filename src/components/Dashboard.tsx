@@ -983,7 +983,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)] group-hover:text-red-700 dark:group-hover:text-red-300 transition-colors">
                 CRITICAL DO FIRST (Q1)
               </span>
-              <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase flex items-center gap-1 ${
+              <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-sans font-bold uppercase flex items-center gap-1 ${
                 stats.q1DoTasks > 0 ? 'bg-red-500/15 text-red-700 dark:text-red-300 border border-red-500/30' : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30'
               }`}>
                 <ShieldAlert size={10} />
@@ -991,7 +991,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               </span>
             </div>
             <div className="my-1.5 flex items-baseline gap-2">
-              <span className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)] font-mono">
+              <span className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)] font-mono tabular-nums">
                 {stats.q1DoTasks}
               </span>
               <span className="text-xs text-[var(--text-secondary)]">
@@ -1016,13 +1016,13 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)] group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition-colors">
                 STRATEGIC FOCUS (Q2)
               </span>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-sans font-bold uppercase bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
                 <Target size={10} />
                 <span>High Leverage</span>
               </span>
             </div>
             <div className="my-1.5 flex items-baseline gap-2">
-              <span className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)] font-mono">
+              <span className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)] font-mono tabular-nums">
                 {items.filter(i => i.quadrant === 'decide' && !i.deletedAt && !i.isArchived).length}
               </span>
               <span className="text-xs text-[var(--text-secondary)]">
@@ -1052,13 +1052,13 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)] group-hover:text-blue-700 dark:group-hover:text-blue-300 transition-colors">
                 ACTIVE QUEUE & VELOCITY
               </span>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/30 flex items-center gap-1">
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-sans font-bold uppercase bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/30 flex items-center gap-1 tabular-nums">
                 <TrendingUp size={10} />
                 <span>+{stats.doneThisWeek} this wk</span>
               </span>
             </div>
             <div className="my-1.5 flex items-baseline gap-2">
-              <span className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)] font-mono">
+              <span className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)] font-mono tabular-nums">
                 {stats.totalActive}
               </span>
               <span className="text-xs text-[var(--text-secondary)]">

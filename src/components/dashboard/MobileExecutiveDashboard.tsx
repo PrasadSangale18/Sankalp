@@ -477,10 +477,14 @@ export const MobileExecutiveDashboard: React.FC<MobileExecutiveDashboardProps> =
                       <Circle size={15} />
                     </button>
 
-                    <div className="min-w-0 flex-1 cursor-pointer" onClick={() => onEditTask(task)}>
+                    <button
+                      type="button"
+                      onClick={() => onEditTask(task)}
+                      className="min-w-0 flex-1 text-left cursor-pointer rounded-lg bg-transparent border-0 p-0"
+                    >
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <span 
-                          className={`text-[11px] font-mono px-2 py-0.5 rounded-full uppercase font-bold border ${
+                          className={`text-[11px] font-sans px-2 py-0.5 rounded-full uppercase font-bold border ${
                             task.quadrant === 'do'
                               ? 'bg-red-500/15 text-red-700 dark:text-red-300 border-red-500/30'
                               : 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-500/30'
@@ -489,7 +493,7 @@ export const MobileExecutiveDashboard: React.FC<MobileExecutiveDashboardProps> =
                           {task.quadrant === 'do' ? 'Q1 Urgent' : 'Q2 Strategic'}
                         </span>
                         {task.pillar && (
-                          <span className="text-[10px] font-medium text-[var(--text-tertiary)] capitalize">
+                          <span className="text-[10.5px] font-medium text-[var(--text-secondary)] capitalize">
                             · {task.pillar}
                           </span>
                         )}
@@ -497,7 +501,7 @@ export const MobileExecutiveDashboard: React.FC<MobileExecutiveDashboardProps> =
                       <h3 className="text-sm font-semibold text-[var(--text-primary)] truncate mt-0.5">
                         {task.title}
                       </h3>
-                    </div>
+                    </button>
                   </div>
 
                   {/* Right: Flow Cockpit Button */}
@@ -775,7 +779,7 @@ export const MobileExecutiveDashboard: React.FC<MobileExecutiveDashboardProps> =
           {todayHabits.length > 0 && (
             <div className="flex flex-col gap-2">
               <div className="flex items-center justify-between px-1">
-                <span className="text-[11.5px] font-mono uppercase tracking-wider text-[var(--accent-ink)] font-bold flex items-center gap-1.5">
+                <span className="text-[11.5px] font-sans uppercase tracking-wider text-[var(--accent-ink)] font-bold flex items-center gap-1.5">
                   <Flame size={13} className="text-amber-500 fill-current" />
                   <span>Today's Habit Loop</span>
                 </span>
@@ -783,7 +787,7 @@ export const MobileExecutiveDashboard: React.FC<MobileExecutiveDashboardProps> =
                   <button
                     type="button"
                     onClick={() => onNavigateSection('habits')}
-                    className="text-[11px] font-mono text-[var(--accent-primary)] hover:underline cursor-pointer"
+                    className="text-xs font-sans font-semibold text-[var(--accent-ink)] hover:underline cursor-pointer min-h-[32px] px-1"
                   >
                     View All →
                   </button>

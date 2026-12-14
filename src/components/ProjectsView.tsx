@@ -1326,7 +1326,7 @@ export const ProjectsView = ({
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[var(--accent-bg)] text-[var(--accent-primary)] font-bold">
+                      <span className="text-[11px] font-sans uppercase px-2 py-0.5 rounded bg-[var(--accent-bg)] text-[var(--accent-ink)] border border-[var(--accent-border)] font-bold">
                         {p.pillar === 'physical' ? 'Body' : p.pillar === 'mental' ? 'Mind' : p.pillar === 'relational' ? 'Social' : p.pillar === 'spiritual' ? 'Spirit' : p.pillar === 'financial' ? 'Money' : p.pillar}
                       </span>
                       <h4 className="text-sm font-bold text-[var(--text-primary)] mt-1.5">{p.title}</h4>

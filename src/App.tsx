@@ -20,6 +20,7 @@ import {
   SECTION_TO_PATH,
   resolveSectionAndTaskView,
   getMobileBottomNavActiveTab,
+  getSectionHref,
   type TaskViewMode,
 } from './utils/navigationState';
 import {
@@ -93,7 +94,6 @@ import {
   Clock,
   Wrench,
   Grid3X3,
-  Flame,
   LayoutDashboard
 } from 'lucide-react';
 import './App.css';
@@ -1048,51 +1048,55 @@ export default function App() {
         </div>
         </div>
         
-        {/* Mobile Fixed Bottom Navigation Bar - Integrated Quick Action (+) so no floating button overlaps content */}
+        {/* Mobile Fixed Bottom Navigation Bar - 5 Spacious 48px+ Thumb Targets + Clear Semantic Links */}
         {isMobile && (() => {
           const activeMobileTab = getMobileBottomNavActiveTab(activeSection, taskViewMode, showMobileMoreSheet);
           return (
           <nav 
             aria-label="Mobile navigation"
-            className="md:hidden fixed bottom-0 left-0 right-0 min-h-[64px] ui-topbar backdrop-blur-xl border-t flex items-center justify-around z-35 px-1 pt-1 pb-[max(4px,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.35)]"
+            className="md:hidden fixed bottom-0 left-0 right-0 min-h-[70px] ui-topbar backdrop-blur-xl border-t flex items-center justify-around gap-1.5 z-35 px-2.5 pt-1.5 pb-[max(6px,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.35)]"
           >
             {/* 1. Home / Executive Dashboard */}
-            <button
-              type="button"
+            <a
+              href={getSectionHref('tasks')}
               aria-current={activeMobileTab === 'home' ? 'page' : undefined}
-              onClick={() => {
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
                 setShowMobileMoreSheet(false);
                 navigateTo('tasks', 'dashboard');
               }}
-              className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 bg-transparent border-0 cursor-pointer py-1 min-h-[48px] transition-all active:scale-95 ${
+              className={`flex-1 min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl py-1 px-1 transition-all active:scale-95 ${
                 activeMobileTab === 'home'
-                  ? "text-[var(--accent-primary)] font-bold" 
+                  ? "text-[var(--accent-ink)] bg-[var(--accent-bg)] font-bold" 
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-medium"
               }`}
             >
-              <LayoutDashboard size={18} strokeWidth={activeMobileTab === 'home' ? 2.5 : 1.8} />
-              <span className="text-[10px] tracking-tight truncate">Home</span>
-            </button>
+              <LayoutDashboard size={19} strokeWidth={activeMobileTab === 'home' ? 2.4 : 1.9} aria-hidden="true" />
+              <span className="text-[11px] font-sans tracking-tight truncate">Home</span>
+            </a>
 
             {/* 2. Tasks / Matrix Workspace */}
-            <button
-              type="button"
+            <a
+              href={getSectionHref('matrix')}
               aria-current={activeMobileTab === 'tasks' ? 'page' : undefined}
-              onClick={() => {
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
                 setShowMobileMoreSheet(false);
                 navigateTo('matrix', 'matrix');
               }}
-              className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 bg-transparent border-0 cursor-pointer py-1 min-h-[48px] transition-all active:scale-95 ${
+              className={`flex-1 min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl py-1 px-1 transition-all active:scale-95 ${
                 activeMobileTab === 'tasks'
-                  ? "text-[var(--accent-primary)] font-bold" 
+                  ? "text-[var(--accent-ink)] bg-[var(--accent-bg)] font-bold" 
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-medium"
               }`}
             >
-              <CheckSquare size={18} strokeWidth={activeMobileTab === 'tasks' ? 2.5 : 1.8} />
-              <span className="text-[10px] tracking-tight truncate">Tasks</span>
-            </button>
+              <CheckSquare size={19} strokeWidth={activeMobileTab === 'tasks' ? 2.4 : 1.9} aria-hidden="true" />
+              <span className="text-[11px] font-sans tracking-tight truncate">Tasks</span>
+            </a>
 
-            {/* 3. Integrated Center Quick Action (+) — zero overlap with list items */}
+            {/* 3. Center Quick Action (+) — 48x48px target with generous clearance */}
             <button
               type="button"
               onClick={() => {
@@ -1101,62 +1105,47 @@ export default function App() {
                 }
                 setShowMobileActionSheet(true);
               }}
-              aria-label="Quick Actions"
+              aria-label="Quick Capture & Actions"
               title="Quick Capture & Real-Life Wins"
-              className="mx-0.5 w-11 h-11 shrink-0 rounded-2xl bg-[var(--accent-primary)] text-[var(--accent-text)] flex items-center justify-center shadow-md active:scale-92 transition-all cursor-pointer"
+              className="mx-1.5 w-12 h-12 shrink-0 rounded-2xl bg-[var(--accent-primary)] text-[var(--accent-text)] border border-[var(--accent-border)] flex items-center justify-center shadow-md active:scale-92 transition-all cursor-pointer"
             >
-              <Plus size={22} strokeWidth={2.6} />
+              <Plus size={22} strokeWidth={2.6} aria-hidden="true" />
             </button>
 
-            {/* 4. Focus Cockpit */}
-            <button
-              type="button"
-              aria-current={activeMobileTab === 'focus' ? 'page' : undefined}
-              onClick={() => {
-                setShowMobileMoreSheet(false);
-                navigateTo('focus');
-              }}
-              className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 bg-transparent border-0 cursor-pointer py-1 min-h-[48px] transition-all active:scale-95 ${
-                activeMobileTab === 'focus'
-                  ? "text-[var(--accent-primary)] font-bold" 
-                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-medium"
-              }`}
-            >
-              <Flame size={18} strokeWidth={activeMobileTab === 'focus' ? 2.5 : 1.8} />
-              <span className="text-[10px] tracking-tight truncate">Focus</span>
-            </button>
-
-            {/* 5. Second Brain / Notes */}
-            <button
-              type="button"
+            {/* 4. Second Brain / Notes */}
+            <a
+              href={getSectionHref('notes')}
               aria-current={activeMobileTab === 'notes' ? 'page' : undefined}
-              onClick={() => {
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
                 setShowMobileMoreSheet(false);
                 navigateTo('notes');
               }}
-              className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 bg-transparent border-0 cursor-pointer py-1 min-h-[48px] transition-all active:scale-95 ${
+              className={`flex-1 min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl py-1 px-1 transition-all active:scale-95 ${
                 activeMobileTab === 'notes'
-                  ? "text-[var(--accent-primary)] font-bold" 
+                  ? "text-[var(--accent-ink)] bg-[var(--accent-bg)] font-bold" 
                   : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-medium"
               }`}
             >
-              <BookOpen size={18} strokeWidth={activeMobileTab === 'notes' ? 2.5 : 1.8} />
-              <span className="text-[10px] tracking-tight truncate">Brain</span>
-            </button>
+              <BookOpen size={19} strokeWidth={activeMobileTab === 'notes' ? 2.4 : 1.9} aria-hidden="true" />
+              <span className="text-[11px] font-sans tracking-tight truncate">Notes</span>
+            </a>
 
-            {/* 6. More Workspaces Drawer */}
+            {/* 5. More Workspaces Drawer (Focus, Habits, Cash-Flow, Calendar, Settings) */}
             <button
               type="button"
-              aria-current={activeMobileTab === 'more' ? 'page' : undefined}
+              aria-expanded={showMobileMoreSheet}
+              aria-current={activeMobileTab === 'more' || activeMobileTab === 'focus' ? 'page' : undefined}
               onClick={() => setShowMobileMoreSheet(true)}
-              className={`flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 bg-transparent border-0 cursor-pointer py-1 min-h-[48px] transition-all active:scale-95 ${
-                activeMobileTab === 'more'
-                  ? "text-[var(--accent-primary)] font-bold" 
-                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-medium"
+              className={`flex-1 min-w-[48px] min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl border-0 py-1 px-1 transition-all active:scale-95 cursor-pointer ${
+                activeMobileTab === 'more' || activeMobileTab === 'focus'
+                  ? "text-[var(--accent-ink)] bg-[var(--accent-bg)] font-bold" 
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-transparent font-medium"
               }`}
             >
-              <Grid3X3 size={18} strokeWidth={activeMobileTab === 'more' ? 2.5 : 1.8} />
-              <span className="text-[10px] tracking-tight truncate">More</span>
+              <Grid3X3 size={19} strokeWidth={activeMobileTab === 'more' || activeMobileTab === 'focus' ? 2.4 : 1.9} aria-hidden="true" />
+              <span className="text-[11px] font-sans tracking-tight truncate">More</span>
             </button>
           </nav>
           );

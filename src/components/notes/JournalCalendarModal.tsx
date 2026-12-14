@@ -85,7 +85,7 @@ export const JournalCalendarModal: React.FC<JournalCalendarModalProps> = ({
         <div className="p-5 flex-1 border-b md:border-b-0 md:border-r border-[var(--border-subtle)]">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-[var(--accent-primary)]" />
+              <Calendar className="w-4 h-4 text-[var(--accent-ink)]" />
               <h3 className="text-sm font-bold text-[var(--text-primary)]">Journal Calendar</h3>
             </div>
             <div className="flex items-center gap-1">
@@ -136,7 +136,7 @@ export const JournalCalendarModal: React.FC<JournalCalendarModalProps> = ({
                     isSelected
                       ? 'bg-[var(--accent-primary)] text-white font-bold shadow-sm'
                       : isToday
-                      ? 'bg-[var(--accent-bg)] text-[var(--accent-primary)] border border-[var(--accent-border)] font-semibold'
+                      ? 'bg-[var(--accent-bg)] text-[var(--accent-ink)] border border-[var(--accent-border)] font-semibold'
                       : 'text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]'
                   }`}
                 >

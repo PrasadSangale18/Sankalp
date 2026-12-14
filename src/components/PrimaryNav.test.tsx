@@ -1,5 +1,6 @@
 import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { PrimaryNav, PRIMARY_GROUPS, MORE_ITEMS } from './PrimaryNav';
 
 describe('PrimaryNav Component (Hick\'s Law Responsive Navigation)', () => {
@@ -43,5 +44,15 @@ describe('PrimaryNav Component (Hick\'s Law Responsive Navigation)', () => {
 
     expect(PRIMARY_GROUPS[1].name).toBe('Knowledge');
     expect(PRIMARY_GROUPS[1].items.map(i => i.id)).toEqual(['notes', 'mindmap']);
+  });
+
+  it('renders primary navigation items as semantic links with href attributes', () => {
+    const html = renderToStaticMarkup(
+      <PrimaryNav currentSection="tasks" onNavigate={vi.fn()} />
+    );
+    expect(html).toContain('<a href="/focus"');
+    expect(html).toContain('<a href="/notes"');
+    expect(html).toContain('<a href="/canvas"');
+    expect(html).toContain('aria-current="page"');
   });
 });

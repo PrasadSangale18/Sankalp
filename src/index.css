@@ -70,7 +70,7 @@
 .theme-light {
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-serif: 'DM Serif Display', Georgia, serif;
-  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Surfaces */
   --bg-base: #F6F8FB;
@@ -93,9 +93,9 @@
   /* Typography */
   --text-primary: #0F172A;
   --text-secondary: #3E4C5E;
-  --text-tertiary: #526174;
-  --text-muted: #64748B;
-  --text-disabled: #94A3B8;
+  --text-tertiary: #4C5B6E;
+  --text-muted: #56657A;
+  --text-disabled: #64748B;
 
   /* Data Visualization & Chart Palette */
   --chart-1: #1F6E4A;
@@ -201,7 +201,7 @@
 .dark:not(.theme-full-dark) {
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-serif: 'DM Serif Display', Georgia, serif;
-  --font-mono: 'IBM Plex Mono', 'JetBrains Mono', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* 5-Layer Forest Green Surfaces (Canvas -> Sidebar -> Well -> Card -> Elevated) */
   --bg-base: #0D120F;
@@ -330,7 +330,7 @@
 .theme-full-dark {
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-serif: 'DM Serif Display', Georgia, serif;
-  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* 5-Layer Google Keep / Notion Neutral Charcoal Surfaces (Zero Blue Tint) */
   --bg-base: #191919;
@@ -372,7 +372,7 @@
   --accent-bg: rgba(78, 170, 120, 0.14);
   --accent-bg-strong: rgba(78, 170, 120, 0.24);
   --accent-border: rgba(88, 181, 132, 0.28);
-  --accent-ink: #64C991;
+  --accent-ink: #72D69E;
   --accent-glow: rgba(78, 170, 120, 0.22);
 
   /* Brand Monogram Stops */

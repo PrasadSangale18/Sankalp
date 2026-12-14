@@ -19,6 +19,7 @@ import {
 import { SidebarToggleButton } from './SidebarToggleButton';
 import { getUserInitials } from '../utils/domainHelpers';
 import { SankalpLogo } from './LifeOSLogo';
+import { getSectionHref } from '../utils/navigationState';
 
 interface SidebarProps {
   currentTab: string;
@@ -148,13 +149,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div className="flex flex-col flex-1 overflow-y-auto custom-scrollbar">
           {/* Brand Header (h-16 matches TopBar height perfectly) */}
           <div className="h-16 flex items-center justify-between gap-2 px-4 border-b border-[var(--border-default)] bg-transparent shrink-0">
-            <button 
-              type="button"
-              onClick={() => {
+            <a
+              href={getSectionHref('tasks')}
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
                 onTabChange('tasks');
                 if (onClose) onClose();
               }}
-              className="flex items-center min-w-0 flex-1 group text-left cursor-pointer focus:outline-none"
+              className="flex items-center min-w-0 flex-1 group text-left cursor-pointer rounded-xl"
               aria-label="Sankalp — Return to Life Dashboard"
             >
               <SankalpLogo 
@@ -162,7 +165,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 showTagline={true}
                 size={30} 
               />
-            </button>
+            </a>
 
             <div className="flex items-center gap-1">
               {onDesktopToggle && (
@@ -194,10 +197,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     const Icon = item.icon;
                     const isActive = currentTab === item.id;
                     return (
-                      <button
+                      <a
                         key={item.id}
-                        type="button"
-                        onClick={() => {
+                        href={getSectionHref(item.id)}
+                        onClick={(e) => {
+                          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                          e.preventDefault();
                           onTabChange(item.id);
                           if (typeof window !== 'undefined' && window.innerWidth < 1024 && onClose) {
                             onClose();
@@ -205,7 +210,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         }}
                         title={item.name}
                         aria-current={isActive ? 'page' : undefined}
-                        aria-label={item.name}
                         className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[12.5px] transition-all group cursor-pointer ${
                           isActive
                             ? 'sankalp-nav-item-active font-semibold'
@@ -216,7 +220,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                           isActive ? 'text-current' : 'sankalp-nav-icon group-hover:scale-105'
                         }`} aria-hidden="true" />
                         <span className="truncate leading-tight">{item.name}</span>
-                      </button>
+                      </a>
                     );
                   })}
                 </div>
@@ -242,7 +246,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   <div className="text-[10px] text-[var(--text-secondary)] truncate">
                     {user?.email || 'local@sankalp.internal'}
                   </div>
-                  <span className="inline-flex items-center gap-1 px-1.5 py-0.2 mt-0.5 rounded text-[8.5px] font-mono font-bold uppercase ui-badge-accent">
+                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 mt-0.5 rounded text-[10px] font-sans font-bold uppercase ui-badge-accent">
                     <span className="w-1 h-1 rounded-full bg-current" />
                     Local Workspace
                   </span>
@@ -296,9 +300,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   </button>
                 )}
 
-                <button
-                  type="button"
-                  onClick={() => {
+                <a
+                  href={getSectionHref('settings')}
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    e.preventDefault();
                     onTabChange('settings');
                     setShowUserMenu(false);
                     if (isMobile && onClose) onClose();
@@ -307,7 +313,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 >
                   <SettingsIcon className="w-3.5 h-3.5 text-[var(--text-tertiary)] group-hover:text-[var(--accent-ink)] transition-colors" />
                   <span>System Settings</span>
-                </button>
+                </a>
 
                 <div className="h-px bg-[var(--border-default)] my-1" />
 

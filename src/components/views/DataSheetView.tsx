@@ -258,8 +258,8 @@ export const DataSheetView: React.FC<DataSheetViewProps> = ({
       return <ArrowUpDown size={11} className="text-[var(--text-tertiary)] opacity-40 group-hover:opacity-100 transition-opacity" />;
     }
     return sortOrder === 'asc' 
-      ? <ArrowUp size={11} className="text-[var(--accent-primary)] font-bold" />
-      : <ArrowDown size={11} className="text-[var(--accent-primary)] font-bold" />;
+      ? <ArrowUp size={11} className="text-[var(--accent-ink)] font-bold" />
+      : <ArrowDown size={11} className="text-[var(--accent-ink)] font-bold" />;
   };
 
   return (
@@ -589,9 +589,10 @@ export const DataSheetView: React.FC<DataSheetViewProps> = ({
 
                       {/* Title & Notes snippet */}
                       <td className="py-2.5 px-4">
-                        <div 
+                        <button
+                          type="button"
                           onClick={() => onEditTask && onEditTask(item)}
-                          className="cursor-pointer group-hover:text-[var(--accent-primary)] transition-colors font-medium text-[var(--text-primary)]"
+                          className="w-full text-left cursor-pointer group-hover:text-[var(--accent-ink)] transition-colors font-medium text-[var(--text-primary)] bg-transparent border-0 p-0 rounded-md"
                         >
                           <span className={isDone ? 'line-through text-[var(--text-tertiary)]' : ''}>
                             {item.title}
@@ -601,7 +602,7 @@ export const DataSheetView: React.FC<DataSheetViewProps> = ({
                               {item.body.replace(/\r?\n/g, ' ')}
                             </p>
                           )}
-                        </div>
+                        </button>
                       </td>
 
                       {/* Type Badge */}

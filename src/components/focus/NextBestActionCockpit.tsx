@@ -265,7 +265,7 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
         {/* Top Status Bar: Priority Badge + Life Pillar + Focus Mode Toggle */}
         <div className="px-5 pt-4 pb-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)]">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold tracking-wide uppercase bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 shadow-2xs">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-sans font-bold tracking-wide uppercase bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 shadow-2xs">
               <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
               <span>#1 Next Best Action</span>
             </span>
@@ -276,7 +276,7 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
             </span>
 
             {task.quadrant && (
-              <span className="text-[11px] font-mono font-bold uppercase text-[var(--text-secondary)]">
+              <span className="text-[11px] font-sans font-bold uppercase text-[var(--text-secondary)]">
                 {task.quadrant === 'do' ? 'Q1 · Do Immediately' : task.quadrant === 'decide' ? 'Q2 · Strategic Leverage' : 'Action Queue'}
               </span>
             )}
@@ -477,7 +477,7 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
 
           {/* Quick Execution Unblocker ("Why am I stuck?") */}
           <div className="flex flex-wrap items-center gap-2 pt-2.5 border-t border-[var(--border-subtle)]/70">
-            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--text-secondary)] mr-1">
+            <span className="text-[11px] font-sans font-bold uppercase tracking-wider text-[var(--text-secondary)] mr-1">
               Stuck? Try:
             </span>
             <button
@@ -618,7 +618,7 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
                 }`}
               >
                 <div className="flex items-center justify-between w-full mb-1.5">
-                  <span className={`text-[11px] font-mono font-bold uppercase tracking-wider ${
+                  <span className={`text-[11px] font-sans font-bold uppercase tracking-wider ${
                     isActive ? 'text-amber-800 dark:text-amber-300' : 'text-[var(--text-secondary)]'
                   }`}>
                     Priority #0{index + 1} {isActive && '· Active Target'}
@@ -690,7 +690,7 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
             className="flex items-center gap-1.5 text-[var(--text-secondary)] pl-1 shrink-0 cursor-pointer"
           >
             <Sparkles size={15} className="text-[var(--accent-ink)]" aria-hidden="true" />
-            <span className="text-xs font-mono font-bold uppercase tracking-wider hidden sm:inline">
+            <span className="text-xs font-sans font-bold uppercase tracking-wider hidden sm:inline">
               Distraction Parking
             </span>
           </label>

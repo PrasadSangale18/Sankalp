@@ -110,3 +110,12 @@ export function getMobileBottomNavActiveTab(
   }
   return 'more';
 }
+
+export function getSectionHref(section: string): string {
+  const relPath = SECTION_TO_PATH[section] || '/';
+  const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+  if (base && base !== '/') {
+    return relPath === '/' ? `${base}/` : `${base}${relPath}`;
+  }
+  return relPath;
+}
