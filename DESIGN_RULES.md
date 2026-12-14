@@ -13,3 +13,7 @@ Permanent reference so every change preserves Sankalp's visual identity.
    - Centered `max-w-7xl` main workspace, unboxed `PageHeader` titles, clean underline tabs, and no stacked border-on-border clutter.
 4. **Logo & Branding**:
    - Never alter logo colors when switching to Light UI.
+   - Center the `SANKALP` wordmark in `TopBar` on mobile (`Dashboard`) as well as desktop.
+5. **Mobile TopBar**:
+   - Hide the Focus Timer / clock button on mobile (`hidden sm:flex`); keep it desktop-only.
+

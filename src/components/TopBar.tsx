@@ -112,28 +112,18 @@ export const TopBar: React.FC<TopBarProps> = ({
         )}
 
         <div className="flex items-center gap-1.5 sm:gap-2 whitespace-nowrap overflow-hidden min-w-0">
-          {pageTitle === 'Dashboard' && (
-            <button
-              type="button"
-              onClick={onLogoClick}
-              className="sm:hidden text-[13px] min-[380px]:text-sm font-black tracking-[0.14em] min-[380px]:tracking-[0.18em] text-[var(--text-primary)] uppercase font-mono select-none hover:text-emerald-500 transition-colors whitespace-nowrap cursor-pointer bg-transparent border-0 p-0"
-              title="Sankalp — Return to Life Dashboard"
-            >
-              SANKALP
-            </button>
-          )}
           <h1 className={`${pageTitle === 'Dashboard' ? 'hidden sm:block' : 'block'} text-xs min-[380px]:text-sm sm:text-base font-bold text-[var(--text-primary)] tracking-tight truncate max-w-[118px] min-[380px]:max-w-[145px] sm:max-w-none`}>
             {pageTitle}
           </h1>
         </div>
       </div>
 
-      {/* Center: Big Capital SANKALP Brand Title (Centered on sm+ so mobile never overlaps right controls) */}
-      <div className="hidden sm:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center justify-center pointer-events-auto z-20">
+      {/* Center: Big Capital SANKALP Brand Title (Centered on all viewports) */}
+      <div className={`${pageTitle === 'Dashboard' ? 'flex' : 'hidden sm:flex'} absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center justify-center pointer-events-auto z-20`}>
         <button
           type="button"
           onClick={onLogoClick}
-          className="text-xl md:text-2xl font-black tracking-[0.25em] text-[var(--text-primary)] uppercase font-mono select-none hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors drop-shadow-sm whitespace-nowrap cursor-pointer bg-transparent border-0 p-0"
+          className="text-base sm:text-xl md:text-2xl font-black tracking-[0.22em] sm:tracking-[0.25em] text-[var(--text-primary)] uppercase font-mono select-none hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors drop-shadow-sm whitespace-nowrap cursor-pointer bg-transparent border-0 p-0"
           title="Sankalp — Return to Life Dashboard"
         >
           SANKALP
@@ -198,7 +188,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           )}
         </button>
 
-        {/* Floating Focus Timer Toggle */}
+        {/* Floating Focus Timer Toggle (Desktop/PC only) */}
         {focusTimer && (
           <button
             type="button"
@@ -208,7 +198,7 @@ export const TopBar: React.FC<TopBarProps> = ({
               soundEngine.playClick();
               focusTimer.toggleFloater();
             }}
-            className={`relative h-8 min-[380px]:h-9 px-1.5 min-[380px]:px-2 rounded-xl border transition-all active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer shrink-0 select-none ${
+            className={`hidden sm:flex relative h-9 px-2 rounded-xl border transition-all active:scale-95 items-center justify-center gap-1.5 cursor-pointer shrink-0 select-none ${
               focusTimer.isFloaterOpen || focusTimer.isRunning
                 ? 'bg-[var(--accent-bg)] text-[var(--accent-ink)] border-[var(--accent-border)]'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border-transparent hover:border-[var(--border-default)]'
