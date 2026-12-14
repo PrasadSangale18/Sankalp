@@ -348,6 +348,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
     const doneTasks = activeTasks.filter(i => i.status === 'done').length;
     const totalTasks = activeTasks.length;
     const overdueCount = activeTasks.filter(i => i.status !== 'done' && i.status !== 'dropped' && Boolean(i.deadline) && (i.deadline as number) < currentTimestamp).length;
+    const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
+    const approachingCount = activeTasks.filter(i => i.status !== 'done' && i.status !== 'dropped' && Boolean(i.deadline) && (i.deadline as number) >= currentTimestamp && (i.deadline as number) <= currentTimestamp + sevenDaysMs).length;
 
     return {
       totalActive,
@@ -361,7 +363,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
       velocityRate,
       doneTasks,
       totalTasks,
-      overdueCount
+      overdueCount,
+      approachingCount
     };
   }, [items, activePillar, currentTimestamp]);
 
@@ -765,6 +768,17 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 <AlertTriangle size={12} />
                 <span>{stats.overdueCount} Overdue</span>
               </span>
+            )}
+            {stats.approachingCount > 0 && (
+              <button
+                type="button"
+                onClick={() => onNavigateSection?.('calendar')}
+                className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-amber-500/12 text-amber-600 dark:text-amber-400 font-semibold border border-amber-500/25 hover:opacity-90 cursor-pointer"
+                title="View upcoming 7-day deadlines in Calendar"
+              >
+                <Clock size={12} />
+                <span>{stats.approachingCount} Due 7d</span>
+              </button>
             )}
             <span className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] font-medium">
               <Zap size={12} className="text-[var(--accent-ink)]" />

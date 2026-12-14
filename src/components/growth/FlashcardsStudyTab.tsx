@@ -13,15 +13,14 @@ import {
 } from 'lucide-react';
 import { useStore } from '../../store';
 import { SkillsPracticeArena } from './SkillsPracticeArena';
+import {
+  isCardDue,
+  previewNextIntervalDays,
+  scheduleFlashcardReview,
+  type SpacedFlashcard,
+} from '../../utils/spacedRepetition';
 
-export interface Flashcard {
-  id: string;
-  deck: string;
-  front: string;
-  back: string;
-  reviews: number;
-  mastery: 'new' | 'learning' | 'mastered';
-}
+export type Flashcard = SpacedFlashcard;
 
 const STORAGE_KEY = 'sankalp_flashcards_v1';
 
@@ -66,6 +65,7 @@ export const FlashcardsStudyTab: React.FC = () => {
   });
 
   const [selectedDeck, setSelectedDeck] = useState<string>('All');
+  const [dueOnly, setDueOnly] = useState<boolean>(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
 
@@ -113,23 +113,20 @@ export const FlashcardsStudyTab: React.FC = () => {
     return () => clearInterval(id);
   }, [isRunning, studyMinutes, studyTopic, addItem]);
 
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
   const decks = ['All', ...Array.from(new Set(cards.map((c) => c.deck)))];
-  const visibleCards = selectedDeck === 'All' ? cards : cards.filter((c) => c.deck === selectedDeck);
+  const dueCount = cards.filter((c) => isCardDue(c, nowMs)).length;
+  const deckCards = selectedDeck === 'All' ? cards : cards.filter((c) => c.deck === selectedDeck);
+  const visibleCards = dueOnly ? deckCards.filter((c) => isCardDue(c, nowMs)) : deckCards;
   const safeIndex = visibleCards.length > 0 ? currentIndex % visibleCards.length : 0;
   const activeCard = visibleCards[safeIndex] || null;
 
   const handleRateCard = (rating: 'again' | 'good' | 'easy') => {
     if (!activeCard) return;
+    const reviewNow = Date.now();
+    setNowMs(reviewNow);
     setCards((prev) =>
-      prev.map((c) =>
-        c.id === activeCard.id
-          ? {
-              ...c,
-              reviews: c.reviews + 1,
-              mastery: rating === 'easy' ? 'mastered' : rating === 'good' ? 'learning' : 'new',
-            }
-          : c
-      )
+      prev.map((c) => (c.id === activeCard.id ? scheduleFlashcardReview(c, rating, reviewNow) : c))
     );
     setIsFlipped(false);
     setCurrentIndex((i) => (visibleCards.length > 1 ? (i + 1) % visibleCards.length : 0));
@@ -203,21 +200,40 @@ export const FlashcardsStudyTab: React.FC = () => {
                 <Brain className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-[var(--text-primary)]">Active Recall Flashcards</h3>
+                <h3 className="text-sm font-bold text-[var(--text-primary)]">Active Recall &amp; Spaced Repetition</h3>
                 <p className="text-xs text-[var(--text-tertiary)]">
-                  {cards.filter((c) => c.mastery === 'mastered').length}/{cards.length} mastered
+                  {cards.filter((c) => c.mastery === 'mastered').length}/{cards.length} mastered ·{' '}
+                  <span className="text-[var(--accent-ink)] font-semibold">{dueCount} due now</span>
                 </p>
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setShowAdd((v) => !v)}
-              className="px-3 py-1.5 rounded-xl bg-[var(--accent-primary)] hover:bg-[var(--accent-hover)] text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              <span>Add Card</span>
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setDueOnly((v) => !v);
+                  setCurrentIndex(0);
+                  setIsFlipped(false);
+                }}
+                className={`px-3 py-1.5 rounded-xl text-xs font-semibold border cursor-pointer transition-colors ${
+                  dueOnly
+                    ? 'bg-[var(--accent-bg)] text-[var(--accent-ink)] border-[var(--accent-border)]'
+                    : 'bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] border-[var(--border-default)] hover:text-[var(--text-primary)]'
+                }`}
+                title="Filter to cards due for spaced repetition review"
+              >
+                Due Now ({dueCount})
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowAdd((v) => !v)}
+                className="px-3 py-1.5 rounded-xl bg-[var(--accent-primary)] hover:bg-[var(--accent-hover)] text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>Add Card</span>
+              </button>
+            </div>
           </div>
 
           {/* Deck Filter */}
@@ -310,7 +326,8 @@ export const FlashcardsStudyTab: React.FC = () => {
 
                 <div className="flex items-center justify-between text-[11px] text-[var(--text-tertiary)]">
                   <span className="inline-flex items-center gap-1">
-                    <RotateCw className="w-3 h-3" /> Click card to flip
+                    <RotateCw className="w-3 h-3" /> Click card to flip · {activeCard.reviews} reviews
+                    {activeCard.intervalDays ? ` · Next in ${activeCard.intervalDays}d` : ''}
                   </span>
                   <button
                     type="button"
@@ -332,21 +349,21 @@ export const FlashcardsStudyTab: React.FC = () => {
                   onClick={() => handleRateCard('again')}
                   className="px-3 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 text-xs font-semibold cursor-pointer whitespace-nowrap"
                 >
-                  Again (Reset)
+                  Again (10m)
                 </button>
                 <button
                   type="button"
                   onClick={() => handleRateCard('good')}
                   className="px-3 py-2.5 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 text-sky-400 border border-sky-500/20 text-xs font-semibold cursor-pointer whitespace-nowrap"
                 >
-                  Good (Learning)
+                  Good (+{previewNextIntervalDays(activeCard, 'good')}d)
                 </button>
                 <button
                   type="button"
                   onClick={() => handleRateCard('easy')}
                   className="px-3 py-2.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/20 text-xs font-semibold cursor-pointer whitespace-nowrap"
                 >
-                  Easy (Mastered)
+                  Easy (+{previewNextIntervalDays(activeCard, 'easy')}d)
                 </button>
               </div>
             </div>

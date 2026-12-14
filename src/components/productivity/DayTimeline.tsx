@@ -7,6 +7,8 @@ import {
   CheckCircle2,
   X,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Calendar
 } from 'lucide-react';
 import type { Item } from '../../types';
@@ -53,6 +55,15 @@ export const DayTimeline: React.FC<DayTimelineProps> = ({
   });
 
   const [selectedHourForSlotting, setSelectedHourForSlotting] = useState<number | null>(null);
+  const [calendarMode, setCalendarMode] = useState<'day' | 'week' | 'month'>('day');
+  const [monthCursor, setMonthCursor] = useState<Date>(() => {
+    const d = new Date();
+    return new Date(d.getFullYear(), d.getMonth(), 1);
+  });
+  const [selectedMonthDayKey, setSelectedMonthDayKey] = useState<string>(() => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  });
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -155,6 +166,69 @@ export const DayTimeline: React.FC<DayTimelineProps> = ({
     await updateItem(taskId, { scheduledStart: undefined });
   };
 
+  const toDateKey = (ts: number): string => {
+    const d = new Date(ts);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  };
+
+  const activeTasks = useMemo(
+    () => tasks.filter((t) => t.status !== 'done' && t.status !== 'dropped'),
+    [tasks]
+  );
+
+  const tasksByDateKey = useMemo(() => {
+    const map = new Map<string, Item[]>();
+    for (const t of tasks) {
+      if (!t.deadline) continue;
+      const key = toDateKey(t.deadline);
+      const existing = map.get(key) || [];
+      existing.push(t);
+      map.set(key, existing);
+    }
+    return map;
+  }, [tasks]);
+
+  const weekDays = useMemo(() => {
+    const base = new Date();
+    base.setHours(0, 0, 0, 0);
+    return Array.from({ length: 7 }, (_, idx) => {
+      const d = new Date(base);
+      d.setDate(base.getDate() + idx);
+      const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      return {
+        key,
+        label: idx === 0 ? 'Today' : idx === 1 ? 'Tomorrow' : d.toLocaleDateString('en-US', { weekday: 'short' }),
+        dateLabel: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+        isToday: idx === 0,
+      };
+    });
+  }, []);
+
+  const overdueDeadlineTasks = useMemo(() => {
+    const startOfToday = new Date();
+    startOfToday.setHours(0, 0, 0, 0);
+    const todayStartMs = startOfToday.getTime();
+    return activeTasks.filter((t) => t.deadline && t.deadline < todayStartMs);
+  }, [activeTasks]);
+
+  const monthCells = useMemo(() => {
+    const year = monthCursor.getFullYear();
+    const month = monthCursor.getMonth();
+    const firstDayOfMonth = new Date(year, month, 1);
+    const startOffset = (firstDayOfMonth.getDay() + 6) % 7; // Mon=0..Sun=6
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const todayKey = toDateKey(Date.now());
+    const cells: Array<{ dayNum: number | null; key: string; isToday: boolean }> = [];
+    for (let i = 0; i < startOffset; i++) {
+      cells.push({ dayNum: null, key: `pad-start-${i}`, isToday: false });
+    }
+    for (let day = 1; day <= daysInMonth; day++) {
+      const key = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      cells.push({ dayNum: day, key, isToday: key === todayKey });
+    }
+    return cells;
+  }, [monthCursor]);
+
   return (
     <div 
       className="glass-panel"
@@ -194,8 +268,27 @@ export const DayTimeline: React.FC<DayTimelineProps> = ({
           </div>
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          {scheduledTasks.length > 0 && (
+        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+          <div className="segmented-nav" role="tablist" aria-label="Calendar view mode">
+            {([
+              { id: 'day', label: 'Day (24h)' },
+              { id: 'week', label: 'Week' },
+              { id: 'month', label: 'Month' },
+            ] as const).map((mode) => (
+              <button
+                key={mode.id}
+                type="button"
+                role="tab"
+                aria-selected={calendarMode === mode.id}
+                onClick={() => setCalendarMode(mode.id)}
+                className={`segmented-nav-btn ${calendarMode === mode.id ? 'active' : ''}`}
+              >
+                {mode.label}
+              </button>
+            ))}
+          </div>
+
+          {calendarMode === 'day' && scheduledTasks.length > 0 && (
             <button
               type="button"
               onClick={handleClearSchedule}
@@ -220,35 +313,265 @@ export const DayTimeline: React.FC<DayTimelineProps> = ({
             </button>
           )}
 
-          <button
-            type="button"
-            onClick={handleAutoSchedule}
-            disabled={unscheduledTasks.length === 0}
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 6,
-              padding: "7px 14px",
-              borderRadius: 8,
-              background: "rgba(56, 189, 248, 0.14)",
-              color: "#38bdf8",
-              border: "1px solid rgba(56, 189, 248, 0.35)",
-              fontSize: 12.5,
-              fontWeight: 650,
-              cursor: unscheduledTasks.length === 0 ? "not-allowed" : "pointer",
-              opacity: unscheduledTasks.length === 0 ? 0.45 : 1,
-              transition: "all 0.15s ease"
-            }}
-            title="Auto-slot unscheduled tasks into natural circadian peaks"
-          >
-            <Sparkles size={13} fill="currentColor" />
-            <span>Auto-Schedule Day</span>
-          </button>
+          {calendarMode === 'day' && (
+            <button
+              type="button"
+              onClick={handleAutoSchedule}
+              disabled={unscheduledTasks.length === 0}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 6,
+                padding: "7px 14px",
+                borderRadius: 8,
+                background: "rgba(56, 189, 248, 0.14)",
+                color: "#38bdf8",
+                border: "1px solid rgba(56, 189, 248, 0.35)",
+                fontSize: 12.5,
+                fontWeight: 650,
+                cursor: unscheduledTasks.length === 0 ? "not-allowed" : "pointer",
+                opacity: unscheduledTasks.length === 0 ? 0.45 : 1,
+                transition: "all 0.15s ease"
+              }}
+              title="Auto-slot unscheduled tasks into natural circadian peaks"
+            >
+              <Sparkles size={13} fill="currentColor" />
+              <span>Auto-Schedule Day</span>
+            </button>
+          )}
         </div>
       </div>
 
-      {/* Unscheduled Tasks Notice & Fast-Path Triage */}
-      {unscheduledTasks.length > 0 && (
+      {/* WEEKLY AGENDA VIEW (7-Day Deadlines + Scheduled Today) */}
+      {calendarMode === 'week' && (
+        <div className="space-y-4">
+          {overdueDeadlineTasks.length > 0 && (
+            <div className="p-3.5 rounded-xl border border-rose-500/30 bg-rose-500/8 space-y-2">
+              <div className="text-xs font-bold text-rose-400 font-mono uppercase tracking-wider">
+                Overdue Deadlines ({overdueDeadlineTasks.length})
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {overdueDeadlineTasks.map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => onEditTask(t)}
+                    className="px-2.5 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-rose-500/30 text-xs font-medium text-[var(--text-primary)] hover:border-rose-400 cursor-pointer flex items-center gap-2"
+                  >
+                    <span className="truncate max-w-[220px]">{t.title}</span>
+                    <span className="text-[10px] font-mono text-rose-400">
+                      {t.deadline ? new Date(t.deadline).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : ''}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-7 gap-2.5">
+            {weekDays.map((day) => {
+              const dueItems = tasksByDateKey.get(day.key) || [];
+              const combined = day.isToday
+                ? [
+                    ...dueItems,
+                    ...scheduledTasks.filter((st) => !dueItems.some((dt) => dt.id === st.id)),
+                  ]
+                : dueItems;
+
+              return (
+                <div
+                  key={day.key}
+                  className={`p-3 rounded-xl border flex flex-col gap-2 min-h-[150px] ${
+                    day.isToday
+                      ? 'bg-[var(--accent-bg)] border-[var(--accent-border)]'
+                      : 'bg-[var(--bg-surface-elevated)]/65 border-[var(--border-default)]'
+                  }`}
+                >
+                  <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-1.5">
+                    <span className={`text-xs font-bold ${day.isToday ? 'text-[var(--accent-ink)]' : 'text-[var(--text-primary)]'}`}>
+                      {day.label}
+                    </span>
+                    <span className="text-[10px] font-mono text-[var(--text-tertiary)]">
+                      {day.dateLabel}
+                    </span>
+                  </div>
+
+                  {combined.length === 0 ? (
+                    <span className="text-[11px] text-[var(--text-muted)] italic my-auto text-center">
+                      Open day
+                    </span>
+                  ) : (
+                    <div className="space-y-1.5">
+                      {combined.map((t) => {
+                        const isDone = t.status === 'done';
+                        return (
+                          <div
+                            key={t.id}
+                            onClick={() => onEditTask(t)}
+                            className={`p-2 rounded-lg border text-xs cursor-pointer transition-colors ${
+                              isDone
+                                ? 'opacity-60 bg-[var(--bg-surface)] border-[var(--border-subtle)]'
+                                : 'bg-[var(--bg-surface)] border-[var(--border-default)] hover:border-[var(--border-strong)]'
+                            }`}
+                          >
+                            <div className="flex items-start justify-between gap-1">
+                              <span className={`font-semibold leading-snug line-clamp-2 ${isDone ? 'line-through text-[var(--text-muted)]' : 'text-[var(--text-primary)]'}`}>
+                                {t.title}
+                              </span>
+                              {!isDone && (
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    onStartFocus(t);
+                                  }}
+                                  className="p-0.5 rounded text-[var(--accent-ink)] hover:bg-[var(--accent-bg)] shrink-0 cursor-pointer"
+                                  title="Start focus session"
+                                >
+                                  <Play size={11} />
+                                </button>
+                              )}
+                            </div>
+                            {(t.scheduledStart || t.estMinutes) && (
+                              <div className="text-[10px] font-mono text-[var(--text-tertiary)] mt-1">
+                                {t.scheduledStart ? `${t.scheduledStart} · ` : ''}{t.estMinutes || 25}m
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* MONTHLY CALENDAR VIEW */}
+      {calendarMode === 'month' && (
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h4 className="text-sm font-bold text-[var(--text-primary)]">
+              {monthCursor.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+            </h4>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setMonthCursor((d) => new Date(d.getFullYear(), d.getMonth() - 1, 1))}
+                className="w-8 h-8 rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                aria-label="Previous month"
+              >
+                <ChevronLeft size={14} />
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const now = new Date();
+                  setMonthCursor(new Date(now.getFullYear(), now.getMonth(), 1));
+                  setSelectedMonthDayKey(toDateKey(Date.now()));
+                }}
+                className="h-8 px-2.5 rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+              >
+                Today
+              </button>
+              <button
+                type="button"
+                onClick={() => setMonthCursor((d) => new Date(d.getFullYear(), d.getMonth() + 1, 1))}
+                className="w-8 h-8 rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                aria-label="Next month"
+              >
+                <ChevronRight size={14} />
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-7 gap-1.5 text-center text-[10px] font-mono uppercase tracking-wider text-[var(--text-tertiary)]">
+            {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((wd) => (
+              <div key={wd} className="py-1">{wd}</div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-7 gap-1.5">
+            {monthCells.map((cell) => {
+              if (!cell.dayNum) {
+                return <div key={cell.key} className="min-h-[64px] rounded-xl bg-transparent" />;
+              }
+              const dayTasks = tasksByDateKey.get(cell.key) || [];
+              const pendingCount = dayTasks.filter((t) => t.status !== 'done').length;
+              const doneCount = dayTasks.filter((t) => t.status === 'done').length;
+              const isSelected = selectedMonthDayKey === cell.key;
+
+              return (
+                <button
+                  key={cell.key}
+                  type="button"
+                  onClick={() => setSelectedMonthDayKey(cell.key)}
+                  className={`min-h-[68px] p-2 rounded-xl border text-left flex flex-col justify-between cursor-pointer transition-all ${
+                    isSelected
+                      ? 'bg-[var(--accent-bg)] border-[var(--accent-border)] ring-1 ring-[var(--accent-primary)]'
+                      : cell.isToday
+                      ? 'bg-[var(--bg-surface-elevated)] border-[var(--accent-border)]'
+                      : 'bg-[var(--bg-surface-elevated)]/55 border-[var(--border-subtle)] hover:border-[var(--border-strong)]'
+                  }`}
+                >
+                  <span className={`text-xs font-bold tabular-nums ${cell.isToday || isSelected ? 'text-[var(--accent-ink)]' : 'text-[var(--text-primary)]'}`}>
+                    {cell.dayNum}
+                  </span>
+                  {dayTasks.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-1 mt-1">
+                      {pendingCount > 0 && (
+                        <span className="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-400">
+                          {pendingCount} due
+                        </span>
+                      )}
+                      {doneCount > 0 && (
+                        <span className="text-[10px] font-mono font-bold px-1.5 py-0.2 rounded bg-emerald-500/15 text-emerald-400">
+                          {doneCount}✓
+                        </span>
+                      )}
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Selected Month Day Tasks Detail */}
+          <div className="p-3.5 rounded-xl bg-[var(--bg-surface-elevated)]/70 border border-[var(--border-default)] space-y-2">
+            <div className="text-xs font-bold text-[var(--text-primary)]">
+              Scheduled / Due on {selectedMonthDayKey}
+            </div>
+            {(tasksByDateKey.get(selectedMonthDayKey) || []).length === 0 ? (
+              <p className="text-xs text-[var(--text-tertiary)]">
+                No tasks with a deadline on this date.
+              </p>
+            ) : (
+              <div className="flex flex-wrap gap-2">
+                {(tasksByDateKey.get(selectedMonthDayKey) || []).map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => onEditTask(t)}
+                    className="px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-default)] hover:border-[var(--border-strong)] text-xs font-medium text-[var(--text-primary)] cursor-pointer flex items-center gap-2"
+                  >
+                    <span className={t.status === 'done' ? 'line-through text-[var(--text-muted)]' : ''}>
+                      {t.title}
+                    </span>
+                    <span className="text-[10px] font-mono text-[var(--text-tertiary)]">
+                      {t.estMinutes || 25}m
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Unscheduled Tasks Notice & Fast-Path Triage (Day Mode) */}
+      {calendarMode === 'day' && unscheduledTasks.length > 0 && (
         <div style={{ 
           display: "flex", 
           alignItems: "center", 
@@ -276,18 +599,19 @@ export const DayTimeline: React.FC<DayTimelineProps> = ({
       )}
 
       {/* =========================================================================
-          VERTICAL CIRCADIAN TIMELINE
+          VERTICAL CIRCADIAN TIMELINE (Day Mode)
           Hours flow vertically from 07:00 top to 22:00 bottom
          ========================================================================= */}
-      <div 
-        style={{ 
-          display: "flex", 
-          flexDirection: "column", 
-          gap: 0, 
-          position: "relative",
-          marginTop: 6 
-        }}
-      >
+      {calendarMode === 'day' && (
+        <div 
+          style={{ 
+            display: "flex", 
+            flexDirection: "column", 
+            gap: 0, 
+            position: "relative",
+            marginTop: 6 
+          }}
+        >
         {hours.map((h, idx) => {
           const hourTasks = tasksByHour.get(h.hour) || [];
           const isCurrent = isCurrentHour(h.hour);
@@ -700,7 +1024,8 @@ export const DayTimeline: React.FC<DayTimelineProps> = ({
             </div>
           );
         })}
-      </div>
+        </div>
+      )}
     </div>
   );
 };

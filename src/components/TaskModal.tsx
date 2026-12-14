@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
-import { X, Sparkles, Star, Brain, Download, Check, AlertCircle } from 'lucide-react';
+import { X, Sparkles, Star, Brain, Download, Check, AlertCircle, Plus, GitBranch } from 'lucide-react';
 import { QUADRANTS, PILLARS } from '../theme/tokens';
 import { useStore } from '../store';
 import type { Item, QuadrantId, PillarId, Difficulty, ItemType, TaskStatus, PriorityLevel } from '../types';
@@ -77,12 +77,22 @@ export const TaskModal = ({
   );
   const [projectId] = useState(initialTask?.projectId || initialProjectId || '');
   const [goalId] = useState(initialTask?.goalId || initialGoalId || '');
+  const [parentId, setParentId] = useState(initialTask?.parentId || '');
+  const [subtasksList, setSubtasksList] = useState<Array<{ id: string; title: string; done: boolean; estMinutes?: number }>>(
+    initialTask?.subtasksList || []
+  );
+  const [newStepText, setNewStepText] = useState('');
 
   const [body, setBody] = useState(initialTask?.body || '');
   const [tags] = useState<string[]>(initialTask?.tags || []);
   const [isPrivate] = useState(initialTask?.isPrivate || false);
   const [showBreakdownModal, setShowBreakdownModal] = useState(false);
   const [showTaskPromptModal, setShowTaskPromptModal] = useState(false);
+
+  const items = useStore(state => state.items);
+  const availableParentTasks = items.filter(
+    i => i.type === 'task' && !i.deletedAt && !i.isArchived && i.id !== initialTask?.id
+  );
 
   const titleInputRef = useRef<HTMLInputElement>(null);
 
@@ -106,9 +116,9 @@ export const TaskModal = ({
     setDeadline(getLocalOffsetDate(days));
   };
 
-  const stateRef = useRef({ title, type, quadrant, pillar, status, priority, isPriority, difficulty, estMinutes, deadline, projectId, goalId, body, tags, isPrivate });
+  const stateRef = useRef({ title, type, quadrant, pillar, status, priority, isPriority, difficulty, estMinutes, deadline, projectId, goalId, parentId, subtasksList, body, tags, isPrivate });
   useEffect(() => {
-    stateRef.current = { title, type, quadrant, pillar, status, priority, isPriority, difficulty, estMinutes, deadline, projectId, goalId, body, tags, isPrivate };
+    stateRef.current = { title, type, quadrant, pillar, status, priority, isPriority, difficulty, estMinutes, deadline, projectId, goalId, parentId, subtasksList, body, tags, isPrivate };
   });
 
   const handleSave = useCallback(() => {
@@ -133,6 +143,8 @@ export const TaskModal = ({
       deadline: s.deadline && !isNaN(new Date(`${s.deadline}T12:00:00`).getTime()) ? new Date(`${s.deadline}T12:00:00`).getTime() : undefined,
       projectId: s.projectId.trim() || undefined,
       goalId: s.goalId.trim() || undefined,
+      parentId: s.parentId.trim() || undefined,
+      subtasksList: s.subtasksList.length > 0 ? s.subtasksList : undefined,
       body: s.body.trim() || undefined,
       tags: s.tags,
       isPrivate: s.isPrivate
@@ -523,6 +535,120 @@ export const TaskModal = ({
               )}
             </div>
           </div>
+
+          {/* Hierarchy & Nested Subtasks Section (Tasks only) */}
+          {type === 'task' && (
+            <div className="p-4 rounded-2xl bg-[var(--bg-base)]/50 border border-[var(--border-subtle)] space-y-3">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <span className="text-xs font-semibold tracking-wide text-[var(--text-secondary)] inline-flex items-center gap-1.5">
+                  <GitBranch size={13} className="text-[var(--accent-ink)]" />
+                  <span>Task Hierarchy &amp; Nested Steps</span>
+                </span>
+                {subtasksList.length > 0 && (
+                  <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                    {subtasksList.filter(s => s.done).length}/{subtasksList.length} done
+                  </span>
+                )}
+              </div>
+
+              {availableParentTasks.length > 0 && (
+                <div className="space-y-1">
+                  <label htmlFor="task-parent-select" className="text-[11px] font-medium text-[var(--text-tertiary)] block">
+                    Parent Task (optional — nests under parent in Task Matrix)
+                  </label>
+                  <select
+                    id="task-parent-select"
+                    value={parentId}
+                    onChange={e => setParentId(e.target.value)}
+                    className="w-full h-9 px-3 bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-xl text-xs text-[var(--text-primary)] outline-none focus:border-[var(--border-focus)]"
+                  >
+                    <option value="">None (Top-Level Task)</option>
+                    {availableParentTasks.slice(0, 60).map(pt => (
+                      <option key={pt.id} value={pt.id}>{pt.title}</option>
+                    ))}
+                  </select>
+                </div>
+              )}
+
+              {subtasksList.length > 0 && (
+                <div className="space-y-1.5">
+                  {subtasksList.map(step => (
+                    <div
+                      key={step.id}
+                      className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs"
+                    >
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSubtasksList(prev =>
+                            prev.map(s => (s.id === step.id ? { ...s, done: !s.done } : s))
+                          )
+                        }
+                        className="flex items-center gap-2 min-w-0 flex-1 text-left cursor-pointer"
+                      >
+                        <span
+                          className={`w-4 h-4 rounded flex items-center justify-center shrink-0 border ${
+                            step.done
+                              ? 'bg-[var(--accent-primary)] border-transparent text-white'
+                              : 'border-[var(--border-strong)] bg-[var(--bg-surface-elevated)]'
+                          }`}
+                        >
+                          {step.done && <Check size={10} strokeWidth={3} />}
+                        </span>
+                        <span className={`truncate ${step.done ? 'line-through text-[var(--text-muted)]' : 'text-[var(--text-primary)] font-medium'}`}>
+                          {step.title}
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setSubtasksList(prev => prev.filter(s => s.id !== step.id))}
+                        className="text-[var(--text-muted)] hover:text-rose-500 p-0.5 cursor-pointer"
+                        aria-label={`Remove step ${step.title}`}
+                      >
+                        <X size={12} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <div className="flex items-center gap-2">
+                <input
+                  type="text"
+                  value={newStepText}
+                  onChange={e => setNewStepText(e.target.value)}
+                  onKeyDown={e => {
+                    if (e.key === 'Enter' && newStepText.trim()) {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setSubtasksList(prev => [
+                        ...prev,
+                        { id: `step-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, title: newStepText.trim(), done: false },
+                      ]);
+                      setNewStepText('');
+                    }
+                  }}
+                  placeholder="Add a nested step (press + or Enter)..."
+                  className="flex-1 h-9 px-3 bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-xl text-xs text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] outline-none focus:border-[var(--border-focus)]"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!newStepText.trim()) return;
+                    setSubtasksList(prev => [
+                      ...prev,
+                      { id: `step-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, title: newStepText.trim(), done: false },
+                    ]);
+                    setNewStepText('');
+                  }}
+                  className="h-9 px-3 rounded-xl bg-[var(--bg-surface-elevated)] hover:bg-[var(--accent-bg)] text-[var(--accent-ink)] border border-[var(--border-default)] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <Plus size={13} />
+                  <span>Step</span>
+                </button>
+              </div>
+            </div>
+          )}
 
           {/* Markdown Details / Body */}
           <div className="space-y-1.5">

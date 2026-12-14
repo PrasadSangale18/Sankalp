@@ -339,6 +339,7 @@ export default function App() {
   
   const [showFlowModal, setShowFlowModal] = useState(false);
   const [flowFocusTask, setFlowFocusTask] = useState<Item | null>(null);
+  const [customFocusMinutes, setCustomFocusMinutes] = useState<number>(25);
   const focusTimer = useFocusTimerOptional();
   const [showJournalModal, setShowJournalModal] = useState(false);
   
@@ -861,37 +862,67 @@ export default function App() {
             <div className="w-full py-4 space-y-6">
               {/* Top: Deep Work Flow Cockpit Card (Full hero on Focus; compact launcher on Schedule) */}
               {activeSection === "focus" ? (
-                <div className="rounded-3xl p-8 bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[0_4px_24px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.3)] text-center space-y-5">
-                  <div className="w-14 h-14 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 flex items-center justify-center mx-auto shadow-inner">
+                <div className="rounded-3xl p-8 bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-md)] text-center space-y-5">
+                  <div className="w-14 h-14 rounded-2xl bg-[var(--accent-bg)] text-[var(--accent-ink)] border border-[var(--accent-border)] flex items-center justify-center mx-auto shadow-inner">
                     <Clock size={28} />
                   </div>
                   <div>
                     <h2 className="text-2xl font-black text-[var(--text-primary)]">Deep Work Flow Cockpit</h2>
                     <p className="text-xs md:text-sm text-[var(--text-secondary)] max-w-md mx-auto mt-1 font-medium">
-                      Binaural audio synthesis (40Hz gamma / 10Hz alpha), 25-minute Pomodoro focus blocks, and distraction parking.
+                      Binaural audio synthesis (40Hz gamma / 10Hz alpha), customizable focus sprints, and distraction parking.
                     </p>
+                  </div>
+
+                  {/* Custom Focus Duration Presets */}
+                  <div className="flex flex-wrap items-center justify-center gap-2">
+                    {[15, 25, 45, 60, 90].map((mins) => (
+                      <button
+                        key={mins}
+                        type="button"
+                        onClick={() => {
+                          setCustomFocusMinutes(mins);
+                          focusTimer?.setPreset(mins);
+                        }}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold border transition-all cursor-pointer ${
+                          customFocusMinutes === mins
+                            ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] border-[var(--accent-primary)] shadow-xs'
+                            : 'bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] border-[var(--border-default)] hover:text-[var(--text-primary)]'
+                        }`}
+                      >
+                        {mins}m
+                      </button>
+                    ))}
                   </div>
 
                   <div className="p-4 rounded-2xl bg-[var(--bg-base)] border border-[var(--border-default)] max-w-md mx-auto text-left space-y-2 text-xs">
                     <div className="flex flex-wrap items-center justify-between text-[var(--text-primary)] font-bold gap-x-3 gap-y-1">
                       <span className="shrink-0">Active Focus Candidate:</span>
-                      <span className="font-mono text-indigo-600 dark:text-indigo-400 truncate">{pt.find(t => t.quadrant === 'do' && t.status !== 'done')?.title || pt.find(t => t.status !== 'done')?.title || 'Pick a task from the matrix'}</span>
+                      <span className="font-mono text-[var(--accent-ink)] truncate">{pt.find(t => t.quadrant === 'do' && t.status !== 'done')?.title || pt.find(t => t.status !== 'done')?.title || 'Pick a task from the matrix'}</span>
                     </div>
                     <div className="flex items-center justify-between text-[var(--text-secondary)] font-medium">
-                      <span>Estimated Duration:</span>
-                      <span className="font-mono">{pt.find(t => t.quadrant === 'do' && t.status !== 'done')?.estMinutes || pt.find(t => t.status !== 'done')?.estMinutes || 25} minutes</span>
+                      <span>Selected Sprint Duration:</span>
+                      <span className="font-mono">{customFocusMinutes} minutes</span>
+                    </div>
+                    <div className="flex items-center justify-between text-[var(--text-secondary)] font-medium pt-1 border-t border-[var(--border-subtle)]">
+                      <span>Recorded Deep Work:</span>
+                      <span className="font-mono text-[var(--text-primary)]">
+                        {items.filter(i => !i.deletedAt && (i.actualMinutes || 0) > 0).length} sessions ·{' '}
+                        {items.filter(i => !i.deletedAt).reduce((sum, i) => sum + (i.actualMinutes || 0), 0)}m logged
+                      </span>
                     </div>
                   </div>
 
                   <button
                     type="button"
                     onClick={() => {
-                      setFlowFocusTask(pt.find(t => t.quadrant === 'do' && t.status !== 'done') || pt.find(t => t.status !== 'done') || null);
+                      const candidate = pt.find(t => t.quadrant === 'do' && t.status !== 'done') || pt.find(t => t.status !== 'done') || null;
+                      focusTimer?.setPreset(customFocusMinutes);
+                      setFlowFocusTask(candidate ? { ...candidate, estMinutes: customFocusMinutes } : null);
                       setShowFlowModal(true);
                     }}
-                    className="px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm shadow-[0_4px_20px_rgba(79,70,229,0.35)] cursor-pointer active:scale-95 transition-all"
+                    className="sankalp-btn-primary px-8 py-3.5 rounded-2xl font-black text-sm cursor-pointer active:scale-95 transition-all"
                   >
-                    Launch Flow Session Now
+                    Launch {customFocusMinutes}m Flow Session
                   </button>
                 </div>
               ) : (

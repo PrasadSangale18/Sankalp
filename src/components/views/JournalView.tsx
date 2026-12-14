@@ -38,18 +38,24 @@ interface JournalViewProps {
 }
 
 export const JournalView: React.FC<JournalViewProps> = ({
-  onEditTask,
+  onEditTask: _onEditTask,
   onOpenEveningChronicle,
 }) => {
   const items = useStore(state => state.items);
   const addItem = useStore(state => state.addItem);
+  const updateItem = useStore(state => state.updateItem);
   const trashItem = useStore(state => state.trashItem);
   const { addToast } = useToast();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [filterPillar, setFilterPillar] = useState<string>('all');
+  const [dateFilter, setDateFilter] = useState<'all' | 'today' | 'week' | 'month'>('all');
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [expandedEntries, setExpandedEntries] = useState<Record<string, boolean>>({});
+  const [editingEntryId, setEditingEntryId] = useState<string | null>(null);
+  const [editTitle, setEditTitle] = useState('');
+  const [editBody, setEditBody] = useState('');
+  const [editPillar, setEditPillar] = useState<PillarId>('mental');
   const [isQuickReflectOpen, setIsQuickReflectOpen] = useState(false);
   const [quickTitle, setQuickTitle] = useState('');
   const [quickBody, setQuickBody] = useState('');
@@ -62,9 +68,21 @@ export const JournalView: React.FC<JournalViewProps> = ({
       .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
   }, [items]);
 
+  const [referenceTime] = useState(() => Date.now());
+
   const filteredEntries = useMemo(() => {
+    const startOfToday = new Date(referenceTime);
+    startOfToday.setHours(0, 0, 0, 0);
+    const todayMs = startOfToday.getTime();
+    const weekAgoMs = todayMs - 6 * 24 * 60 * 60 * 1000;
+    const monthStartMs = new Date(startOfToday.getFullYear(), startOfToday.getMonth(), 1).getTime();
+
     return journalEntries.filter(entry => {
       if (filterPillar !== 'all' && entry.pillar !== filterPillar) return false;
+      const entryTs = entry.createdAt || entry.updatedAt || 0;
+      if (dateFilter === 'today' && entryTs < todayMs) return false;
+      if (dateFilter === 'week' && entryTs < weekAgoMs) return false;
+      if (dateFilter === 'month' && entryTs < monthStartMs) return false;
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
         const inTitle = entry.title?.toLowerCase().includes(q);
@@ -74,7 +92,28 @@ export const JournalView: React.FC<JournalViewProps> = ({
       }
       return true;
     });
-  }, [journalEntries, filterPillar, searchQuery]);
+  }, [journalEntries, filterPillar, dateFilter, searchQuery, referenceTime]);
+
+  const startEditingEntry = (entry: Item) => {
+    setEditingEntryId(entry.id);
+    setEditTitle(entry.title || '');
+    setEditBody(entry.body || '');
+    setEditPillar(entry.pillar || 'mental');
+    setExpandedEntries(prev => ({ ...prev, [entry.id]: true }));
+  };
+
+  const handleSaveEntryEdit = async (entryId: string) => {
+    if (!editTitle.trim() && !editBody.trim()) return;
+    await updateItem(entryId, {
+      title: editTitle.trim() || 'Daily Reflection',
+      body: editBody.trim(),
+      pillar: editPillar,
+      updatedAt: Date.now(),
+    });
+    setEditingEntryId(null);
+    soundEngine.playClick('sharp');
+    hapticSuccess();
+  };
 
   const toggleExpand = (id: string) => {
     setExpandedEntries(prev => ({ ...prev, [id]: !prev[id] }));
@@ -305,6 +344,28 @@ export const JournalView: React.FC<JournalViewProps> = ({
         </div>
 
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 [scrollbar-width:none]">
+          {(
+            [
+              { id: 'all', label: 'All Dates' },
+              { id: 'today', label: 'Today' },
+              { id: 'week', label: '7d' },
+              { id: 'month', label: 'Month' },
+            ] as const
+          ).map(d => (
+            <button
+              key={d.id}
+              type="button"
+              onClick={() => setDateFilter(d.id)}
+              className={`px-2 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap cursor-pointer border transition-colors ${
+                dateFilter === d.id
+                  ? 'bg-[var(--accent-bg)] text-[var(--accent-ink)] border-[var(--accent-border)]'
+                  : 'bg-transparent text-[var(--text-tertiary)] border-transparent hover:text-[var(--text-primary)]'
+              }`}
+            >
+              {d.label}
+            </button>
+          ))}
+          <span className="w-px h-4 bg-[var(--border-subtle)] mx-0.5 shrink-0" />
           <button
             type="button"
             onClick={() => setFilterPillar('all')}
@@ -402,9 +463,17 @@ export const JournalView: React.FC<JournalViewProps> = ({
                   </button>
                   <button
                     type="button"
-                    onClick={() => onEditTask(entry)}
-                    className="p-1.5 rounded-lg text-[var(--text-tertiary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] transition-colors cursor-pointer"
-                    title="Edit Entry"
+                    onClick={() =>
+                      editingEntryId === entry.id
+                        ? setEditingEntryId(null)
+                        : startEditingEntry(entry)
+                    }
+                    className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
+                      editingEntryId === entry.id
+                        ? 'bg-[var(--accent-bg)] text-[var(--accent-ink)]'
+                        : 'text-[var(--text-tertiary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)]'
+                    }`}
+                    title={editingEntryId === entry.id ? 'Cancel editing' : 'Edit reflection inline'}
                   >
                     <Edit3 size={14} />
                   </button>
@@ -427,11 +496,57 @@ export const JournalView: React.FC<JournalViewProps> = ({
                 </div>
               </div>
 
-              {/* Reflection Body */}
-              {isExpanded && entry.body && (
-                <div className="pt-2 border-t border-[var(--border-subtle)] text-xs text-[var(--text-secondary)] whitespace-pre-wrap leading-relaxed font-sans">
-                  {entry.body}
+              {/* Inline Reflection Editor or Read Body */}
+              {editingEntryId === entry.id ? (
+                <div className="pt-2 border-t border-[var(--border-subtle)] space-y-2.5">
+                  <input
+                    type="text"
+                    value={editTitle}
+                    onChange={e => setEditTitle(e.target.value)}
+                    placeholder="Reflection title..."
+                    className="ui-input w-full h-9 text-sm font-semibold"
+                  />
+                  <textarea
+                    rows={4}
+                    value={editBody}
+                    onChange={e => setEditBody(e.target.value)}
+                    placeholder="Write your reflection..."
+                    className="ui-input w-full py-2.5 text-xs leading-relaxed resize-y"
+                  />
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <select
+                      value={editPillar}
+                      onChange={e => setEditPillar(e.target.value as PillarId)}
+                      className="px-2.5 py-1 rounded-lg bg-[var(--bg-surface-elevated)] border border-[var(--border-default)] text-xs text-[var(--text-primary)] outline-none"
+                    >
+                      {PILLARS.map(p => (
+                        <option key={p.id} value={p.id}>{p.name}</option>
+                      ))}
+                    </select>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setEditingEntryId(null)}
+                        className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void handleSaveEntryEdit(entry.id)}
+                        className="sankalp-btn-primary px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer"
+                      >
+                        Save Reflection
+                      </button>
+                    </div>
+                  </div>
                 </div>
+              ) : (
+                isExpanded && entry.body && (
+                  <div className="pt-2 border-t border-[var(--border-subtle)] text-xs text-[var(--text-secondary)] whitespace-pre-wrap leading-relaxed font-sans">
+                    {entry.body}
+                  </div>
+                )
               )}
             </div>
           );
