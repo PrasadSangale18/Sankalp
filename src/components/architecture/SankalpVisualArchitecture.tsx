@@ -12,7 +12,6 @@ import {
   Check, 
   RotateCcw, 
   Trophy, 
-  ChevronRight,
   Target,
   Compass,
   Database,
@@ -159,71 +158,61 @@ export const SankalpVisualArchitecture: React.FC<SankalpVisualArchitectureProps>
   };
 
   return (
-    <div className="space-y-8">
-      {/* 1. VISUAL MISSION BANNER */}
-      <div className="relative overflow-hidden p-6 sm:p-8 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-sm">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[var(--accent-bg)] opacity-30 rounded-full blur-3xl pointer-events-none" />
-        
-        <div className="relative z-10 max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-[var(--accent-bg)] text-[var(--accent-ink)] border border-[var(--accent-border)]">
-            <Sparkles size={13} />
-            <span>HOW SANKALP WORKS • SYSTEM ARCHITECTURE</span>
+    <div className="space-y-6">
+      {/* 1. CLEAN PRAHARI OVERVIEW BLOCK (Single Elevated Dimensional Card) */}
+      <div className="relative overflow-hidden p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-sm)]">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--surface-specular)] to-transparent" />
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="max-w-3xl space-y-2">
+            <h2 className="text-lg font-bold text-[var(--text-primary)] flex items-center gap-2">
+              <Sparkles size={17} className="text-[var(--accent-ink)]" />
+              <span>User Success &gt; App Clutter. Built to Serve You.</span>
+            </h2>
+            <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+              Sankalp unifies Cognitive Psychology and Frictionless Execution into a single local-first workspace. Click any stage below to inspect how raw thoughts convert into focused daily momentum.
+            </p>
           </div>
-
-          <h2 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)] tracking-tight">
-            User Success &gt; App Clutter. Built to Serve You.
-          </h2>
-
-          <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
-            Sankalp is not a chaotic todo dump or note hoarding app. It is an intelligent, local-first operating system designed around 
-            <strong> Cognitive Psychology</strong> and <strong>Frictionless Execution</strong>. Here is the visual blueprint of how your inputs transform into daily momentum.
-          </p>
-
-          <div className="pt-2 flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={handleRunSimulator}
               disabled={simRunning}
-              className="px-4 py-2 rounded-xl text-xs font-bold sankalp-btn-primary flex items-center gap-2 cursor-pointer shadow-sm active:scale-95 transition-all"
+              className="px-4 py-2 rounded-xl text-xs font-bold sankalp-btn-primary inline-flex items-center gap-2 cursor-pointer active:scale-95 transition-all"
             >
               <Activity size={14} className={simRunning ? "animate-spin" : ""} />
-              <span>{simRunning ? "Simulating Task Journey..." : "Run Interactive Task Simulation"}</span>
+              <span>{simRunning ? "Simulating..." : "Run Task Simulation"}</span>
             </button>
-
             {onOpenQuickCapture && (
               <button
                 type="button"
                 onClick={onOpenQuickCapture}
-                className="px-4 py-2 rounded-xl text-xs font-bold sankalp-btn-soft flex items-center gap-2 cursor-pointer transition-all"
+                className="px-3.5 py-2 rounded-xl text-xs font-bold sankalp-btn-soft inline-flex items-center gap-1.5 cursor-pointer transition-all"
               >
-                <Zap size={14} />
-                <span>Test Quick Capture (Q)</span>
+                <Zap size={13} />
+                <span>Quick Capture</span>
               </button>
             )}
           </div>
         </div>
       </div>
 
-      {/* 2. THE 6-STAGE VISUAL PROCESS PIPELINE */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-sm space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[var(--border-default)]">
+      {/* 2. PRAHARI IOGP-STYLE 3D 6-STAGE LIFECYCLE GRID */}
+      <div className="space-y-4">
+        <div className="flex items-center justify-between gap-2">
           <div>
             <h3 className="text-sm font-bold text-[var(--text-primary)] uppercase tracking-wider font-mono flex items-center gap-2">
-              <Layers size={16} className="ui-icon-accent" />
+              <Layers size={15} className="ui-icon-accent" />
               <span>The 6-Stage Information Lifecycle</span>
             </h3>
-            <p className="text-xs text-[var(--text-secondary)] mt-0.5">
-              Click any stage in the flow to inspect what happens under the hood.
-            </p>
           </div>
-          <span className="text-[11px] font-mono font-bold text-[var(--accent-ink)] px-2.5 py-1 rounded-lg bg-[var(--accent-bg)] border border-[var(--accent-border)] self-start sm:self-center">
-            Stage {activeStepData.number} Selected
+          <span className="text-[11px] font-mono font-bold text-[var(--accent-ink)] px-2.5 py-1 rounded-lg bg-[var(--accent-bg)] border border-[var(--accent-border)]">
+            Stage {activeStepData.number} Active
           </span>
         </div>
 
-        {/* Process Flow Ribbon */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2">
-          {PIPELINE_STEPS.map((step, idx) => {
+        {/* 3x2 Dimensional Prahari Cards with Faint Watermark Numbers */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {PIPELINE_STEPS.map((step) => {
             const Icon = step.icon;
             const isSelected = selectedStep === step.id;
             return (
@@ -231,35 +220,41 @@ export const SankalpVisualArchitecture: React.FC<SankalpVisualArchitectureProps>
                 key={step.id}
                 type="button"
                 onClick={() => setSelectedStep(step.id)}
-                className={`p-3 rounded-2xl text-left transition-all cursor-pointer border flex flex-col justify-between relative group ${
+                className={`relative overflow-hidden text-left rounded-xl p-5 flex flex-col justify-between transition-all duration-200 cursor-pointer group ${
                   isSelected
-                    ? 'bg-[var(--accent-bg)] border-[var(--accent-border)] shadow-xs scale-[1.02]'
-                    : 'bg-[var(--bg-base)] border-[var(--border-default)] hover:border-[var(--border-hover)]'
+                    ? 'bg-[var(--bg-surface)] border border-[var(--accent-primary)] shadow-[var(--shadow-md)] -translate-y-0.5 ring-1 ring-[var(--accent-border)]'
+                    : 'bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-sm)] hover:shadow-[var(--shadow-md)] hover:border-[var(--border-strong)] hover:-translate-y-0.5'
                 }`}
               >
-                <div className="flex items-center justify-between mb-2">
-                  <span className={`text-[10px] font-mono font-bold ${isSelected ? 'text-[var(--accent-ink)]' : 'text-[var(--text-muted)]'}`}>
-                    {step.number}
-                  </span>
-                  <div className={`w-6 h-6 rounded-lg flex items-center justify-center ${isSelected ? 'bg-[var(--accent-primary)] text-[var(--accent-text)]' : 'bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)]'}`}>
-                    <Icon size={12} />
-                  </div>
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--surface-specular)] to-transparent" />
+                <div className="absolute top-0 right-0 p-3 opacity-[0.05] pointer-events-none transform translate-x-2 -translate-y-2 group-hover:scale-110 transition-transform">
+                  <span className="text-7xl font-black font-mono text-[var(--text-primary)]">{step.number}</span>
                 </div>
 
-                <div>
-                  <h4 className={`text-xs font-bold leading-tight ${isSelected ? 'text-[var(--accent-ink)]' : 'text-[var(--text-primary)]'}`}>
-                    {step.title}
-                  </h4>
-                  <p className="text-[10px] text-[var(--text-secondary)] line-clamp-2 mt-1 leading-snug">
+                <div className="relative z-10 space-y-2.5 mb-4">
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-xs font-bold font-mono text-[var(--accent-ink)]">{step.number}</span>
+                    <h4 className="text-sm font-bold text-[var(--text-primary)] leading-tight">
+                      {step.title}
+                    </h4>
+                  </div>
+                  <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                     {step.shortDesc}
                   </p>
                 </div>
 
-                {idx < PIPELINE_STEPS.length - 1 && (
-                  <div className="hidden lg:block absolute -right-2 top-1/2 -translate-y-1/2 z-20 text-[var(--border-default)] pointer-events-none">
-                    <ChevronRight size={14} />
+                <div className="relative z-10 flex items-center justify-between pt-3 border-t border-[var(--border-subtle)] w-full">
+                  <span className={`px-2 py-0.5 rounded text-[10px] font-bold tracking-wider uppercase font-mono border ${
+                    isSelected
+                      ? 'bg-[var(--accent-bg)] text-[var(--accent-ink)] border-[var(--accent-border)]'
+                      : 'bg-[var(--bg-surface-elevated)] text-[var(--text-tertiary)] border-[var(--border-subtle)]'
+                  }`}>
+                    {isSelected ? 'Selected Stage' : 'Inspect Stage'}
+                  </span>
+                  <div className={`w-6 h-6 rounded-lg flex items-center justify-center ${isSelected ? 'bg-[var(--accent-primary)] text-[var(--accent-text)]' : 'bg-[var(--bg-surface-elevated)] text-[var(--text-tertiary)] group-hover:text-[var(--text-primary)]'}`}>
+                    <Icon size={13} />
                   </div>
-                )}
+                </div>
               </button>
             );
           })}
@@ -273,7 +268,7 @@ export const SankalpVisualArchitecture: React.FC<SankalpVisualArchitectureProps>
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.15 }}
-            className="p-5 sm:p-6 rounded-2xl bg-[var(--bg-base)] border border-[var(--border-default)] space-y-4"
+            className="p-5 sm:p-6 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-sm)] space-y-4"
           >
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-[var(--accent-primary)] text-[var(--accent-text)] flex items-center justify-center shadow-xs shrink-0">

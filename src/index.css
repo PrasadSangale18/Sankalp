@@ -73,20 +73,21 @@
   --font-mono: 'JetBrains Mono', 'IBM Plex Mono', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Surfaces */
-  --bg-base: #F5F7FA;
-  --bg-canvas: #F5F7FA;
-  --bg-sidebar: #FFFFFF;
-  --bg-topbar: rgba(255, 255, 255, 0.94);
+  --bg-base: #F6F8FB;
+  --bg-canvas: #F6F8FB;
+  --bg-sidebar: rgba(255, 255, 255, 0.92);
+  --bg-topbar: rgba(255, 255, 255, 0.84);
+  --bg-well: #EEF2F7;
   --bg-surface: #FFFFFF;
-  --bg-surface-elevated: #EFF3F8;
-  --bg-surface-hover: #E4EAF2;
+  --bg-surface-elevated: #F1F5F9;
+  --bg-surface-hover: #E6ECF4;
   --bg-surface-active: #CBD5E1;
   --bg-overlay: rgba(15, 23, 42, 0.55);
 
   /* Borders */
-  --border-subtle: #E6EBF1;
-  --border-default: #D8E0EA;
-  --border-strong: #C2CDDB;
+  --border-subtle: #E8EDF4;
+  --border-default: #DCE3EC;
+  --border-strong: #C5D0DF;
   --border-focus: #1F6E4A;
 
   /* Typography */
@@ -159,10 +160,10 @@
   --hl-coral-text: #be123c;
 
   /* Elevation Shadows (Prahari-Inspired 3D Bevel + Soft Directional Depth) */
-  --surface-specular: rgba(255, 255, 255, 0.92);
-  --shadow-sm: inset 0 1px 0 var(--surface-specular), 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
-  --shadow-md: inset 0 1px 0 var(--surface-specular), 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
-  --shadow-lg: inset 0 1px 0 var(--surface-specular), 0 16px 36px -6px rgba(15, 23, 42, 0.11), 0 4px 12px rgba(15, 23, 42, 0.05);
+  --surface-specular: rgba(255, 255, 255, 0.96);
+  --shadow-sm: inset 0 1px 0 var(--surface-specular), 0 1px 2px rgba(15, 23, 42, 0.05), 0 6px 18px -4px rgba(15, 23, 42, 0.06);
+  --shadow-md: inset 0 1px 0 var(--surface-specular), 0 10px 26px -6px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --shadow-lg: inset 0 1px 0 var(--surface-specular), 0 18px 40px -8px rgba(15, 23, 42, 0.13), 0 4px 12px rgba(15, 23, 42, 0.06);
   --shadow-modal: 0 24px 60px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(226, 232, 240, 0.95);
 
   /* Grid Line */
@@ -202,17 +203,18 @@
   --font-serif: 'DM Serif Display', Georgia, serif;
   --font-mono: 'IBM Plex Mono', 'JetBrains Mono', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* 5-Layer Forest Green Surfaces (Canvas -> Sidebar -> Card -> Elevated -> Interactive) */
-  --bg-base: #101510;
-  --bg-canvas: #101510;
-  --bg-sidebar: #151C16;
-  --bg-topbar: rgba(21, 28, 22, 0.92);
-  --bg-surface: #1B231C;
-  --bg-surface-elevated: #222D23;
-  --bg-surface-hover: #2A382C;
+  /* 5-Layer Forest Green Surfaces (Canvas -> Sidebar -> Well -> Card -> Elevated) */
+  --bg-base: #0D120F;
+  --bg-canvas: #0D120F;
+  --bg-sidebar: rgba(16, 23, 18, 0.92);
+  --bg-topbar: rgba(16, 23, 18, 0.82);
+  --bg-well: #121A14;
+  --bg-surface: #18221B;
+  --bg-surface-elevated: #202C23;
+  --bg-surface-hover: #28362B;
   --bg-surface-active: #324435;
   --bg-overlay: rgba(8, 12, 8, 0.86);
-  --surface-specular: rgba(255, 255, 255, 0.05);
+  --surface-specular: rgba(255, 255, 255, 0.065);
 
   /* Borders */
   --border-subtle: rgba(163, 184, 155, 0.10);
@@ -330,22 +332,23 @@
   --font-serif: 'DM Serif Display', Georgia, serif;
   --font-mono: 'JetBrains Mono', 'IBM Plex Mono', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* 5-Layer Warm Charcoal Surfaces (#191919 -> #202020 -> #262729 -> #2F3033 -> #36383C) */
-  --bg-base: #191919;
-  --bg-canvas: #191919;
-  --bg-sidebar: #202020;
-  --bg-topbar: rgba(32, 32, 32, 0.94);
-  --bg-surface: #262729;
-  --bg-surface-elevated: #2F3033;
-  --bg-surface-hover: #36383C;
-  --bg-surface-active: #3F4146;
-  --bg-overlay: rgba(18, 18, 18, 0.82);
-  --surface-specular: rgba(255, 255, 255, 0.055);
+  /* 5-Layer Refined Charcoal-Obsidian Surfaces (Prahari Depth — Canvas -> Sidebar -> Well -> Card -> Elevated) */
+  --bg-base: #0D1015;
+  --bg-canvas: #0D1015;
+  --bg-sidebar: rgba(16, 20, 27, 0.92);
+  --bg-topbar: rgba(16, 20, 27, 0.82);
+  --bg-well: #12161E;
+  --bg-surface: #181D26;
+  --bg-surface-elevated: #212732;
+  --bg-surface-hover: #29303D;
+  --bg-surface-active: #323B4B;
+  --bg-overlay: rgba(10, 12, 16, 0.84);
+  --surface-specular: rgba(255, 255, 255, 0.075);
 
   /* Borders */
   --border-subtle: rgba(255, 255, 255, 0.07);
   --border-default: rgba(255, 255, 255, 0.11);
-  --border-strong: #45464A;
+  --border-strong: rgba(255, 255, 255, 0.19);
   --border-focus: #4EAA78;
 
   /* Typography */
@@ -840,29 +843,32 @@ button, a {
    3.5 SEMANTIC SHELL & NAVIGATION ADAPTATION
    ========================================================================= */
 .sankalp-nav-item-active {
-  background-color: var(--accent-primary);
-  color: var(--primary-foreground, #FFFFFF);
+  background-color: var(--accent-bg);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent-border);
   transition: all 0.15s ease-in-out;
 }
 
 .theme-green-dark .sankalp-nav-item-active {
-  background-color: #2E7D5B !important;
-  color: #FFFFFF !important;
-  box-shadow: 0 2px 10px rgba(46, 125, 91, 0.4) !important;
+  background-color: rgba(46, 125, 91, 0.18) !important;
+  color: #86EFAC !important;
+  border: 1px solid rgba(114, 198, 139, 0.34) !important;
+  box-shadow: 0 2px 14px rgba(46, 125, 91, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
 }
 
 .theme-full-dark .sankalp-nav-item-active {
-  background-color: #35363A !important;
-  color: #E8EAED !important;
-  border: 1px solid #45464A !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+  background-color: rgba(78, 170, 120, 0.15) !important;
+  color: #6EE7B7 !important;
+  border: 1px solid rgba(78, 170, 120, 0.30) !important;
+  box-shadow: 0 2px 14px rgba(78, 170, 120, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
 }
 
 .theme-light .sankalp-nav-item-active,
 .light .sankalp-nav-item-active {
-  background-color: #0F172A !important;
-  color: #FFFFFF !important;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15) !important;
+  background-color: rgba(31, 110, 74, 0.11) !important;
+  color: #166534 !important;
+  border: 1px solid rgba(31, 110, 74, 0.28) !important;
+  box-shadow: 0 2px 12px rgba(31, 110, 74, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.75) !important;
 }
 
 .sankalp-nav-icon {
@@ -1352,41 +1358,42 @@ button, a {
 }
 
 /* =========================================================================
-   5. ARCHITECTURAL CURVES & ALCOVES
+   5. ARCHITECTURAL CURVES, RECESS WELLS & 3D ALCOVES
    ========================================================================= */
 .arch-curve {
-  border-radius: 20px;
+  border-radius: 16px;
 }
 
 @media (min-width: 640px) {
   .arch-curve {
-    border-radius: 24px;
+    border-radius: 18px;
   }
 }
 
 .arch-curve-lg {
-  border-radius: 24px;
+  border-radius: 18px;
 }
 
 @media (min-width: 640px) {
   .arch-curve-lg {
-    border-radius: 28px;
+    border-radius: 20px;
   }
 }
 
 .arch-alcove {
-  border-radius: 22px;
+  border-radius: 16px;
   position: relative;
   overflow: hidden;
-  box-shadow: 
-    0 4px 20px -2px rgba(15, 23, 42, 0.05),
-    0 1px 3px 0 rgba(15, 23, 42, 0.03);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow:
+    inset 0 1px 0 var(--surface-specular, rgba(255, 255, 255, 0.8)),
+    0 4px 20px -4px rgba(15, 23, 42, 0.06),
+    0 1px 3px 0 rgba(15, 23, 42, 0.04);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (min-width: 640px) {
   .arch-alcove {
-    border-radius: 26px;
+    border-radius: 18px;
   }
 }
 
@@ -1396,9 +1403,22 @@ button, a {
 [data-theme="full-dark"] .arch-alcove,
 .theme-green-dark .arch-alcove,
 .theme-full-dark .arch-alcove {
-  box-shadow: 
-    0 12px 32px -6px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 var(--surface-specular, rgba(255, 255, 255, 0.05));
+  box-shadow:
+    0 10px 28px -6px rgba(0, 0, 0, 0.45),
+    0 2px 6px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 var(--surface-specular, rgba(255, 255, 255, 0.07));
+}
+
+.ui-well {
+  background-color: var(--bg-well, var(--bg-surface-elevated));
+  border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.dark .ui-well,
+.theme-green-dark .ui-well,
+.theme-full-dark .ui-well {
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.26);
 }
 
 .bullnose-pill {

@@ -141,13 +141,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
       <aside
         onMouseEnter={onMouseEnter}
         onMouseLeave={onMouseLeave}
-        className={`fixed top-0 bottom-0 left-0 z-50 w-[228px] lg:w-[228px] ui-sidebar backdrop-blur-xl border-r flex flex-col justify-between transition-transform duration-250 ease-out ${
+        className={`fixed top-0 bottom-0 left-0 z-50 w-[252px] lg:w-[252px] ui-sidebar backdrop-blur-xl border-r flex flex-col justify-between transition-transform duration-250 ease-out ${
           isOpen ? 'translate-x-0 pointer-events-auto' : '-translate-x-full pointer-events-none'
         } ${isDesktopOpen ? 'lg:translate-x-0 shadow-2xl lg:pointer-events-auto' : 'lg:-translate-x-full lg:pointer-events-none'}`}
       >
         <div className="flex flex-col flex-1 overflow-y-auto custom-scrollbar">
           {/* Brand Header (h-16 matches TopBar height perfectly) */}
-          <div className="h-16 flex items-center justify-between gap-2 px-3 border-b border-[var(--border-default)] bg-transparent shrink-0">
+          <div className="h-16 flex items-center justify-between gap-2 px-4 border-b border-[var(--border-default)] bg-transparent shrink-0">
             <button 
               type="button"
               onClick={() => {
@@ -179,17 +179,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
           </div>
 
-          {/* Navigation Items - Cleanly grouped with subtle dividers */}
-          <nav className="px-2 py-2.5 space-y-2 flex-1" aria-label="Main navigation">
+          {/* Navigation Items - Cleanly grouped with breathable Prahari vertical rhythm */}
+          <nav className="px-3 py-3.5 space-y-4 flex-1" aria-label="Main navigation">
             {navGroups.map((group, idx) => (
               <div
                 key={group.category || idx}
-                className={`space-y-0.5 ${idx > 0 ? 'pt-2 border-t border-[var(--border-subtle)]' : ''}`}
+                className="space-y-1"
               >
-                <div className="px-3 pb-1 text-[9.5px] font-bold tracking-[0.08em] uppercase text-[var(--text-muted)]">
+                <div className="px-3 pb-1 text-[10px] font-bold tracking-[0.09em] uppercase text-[var(--text-muted)]">
                   {group.category}
                 </div>
-                <div className="space-y-0.5">
+                <div className="space-y-1">
                   {group.items.map((item) => {
                     const Icon = item.icon;
                     const isActive = currentTab === item.id;
@@ -206,7 +206,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         title={item.name}
                         aria-current={isActive ? 'page' : undefined}
                         aria-label={item.name}
-                        className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-[13px] transition-all group cursor-pointer ${
+                        className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[12.5px] transition-all group cursor-pointer ${
                           isActive
                             ? 'sankalp-nav-item-active font-semibold'
                             : 'font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent'

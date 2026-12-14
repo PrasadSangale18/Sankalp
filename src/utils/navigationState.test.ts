@@ -57,6 +57,10 @@ describe('navigationState', () => {
     const standaloneProjects = resolveSectionAndTaskView(PATH_TO_SECTION['/projects'], 'dashboard');
     expect(standaloneProjects).toEqual({ activeSection: 'projects', taskViewMode: 'dashboard' });
     expect(getMobileBottomNavActiveTab(standaloneProjects.activeSection, standaloneProjects.taskViewMode)).toBe('more');
+
+    const directList = resolveSectionAndTaskView(PATH_TO_SECTION['/list'], 'dashboard');
+    expect(directList).toEqual({ activeSection: 'tasks', taskViewMode: 'list' });
+    expect(getMobileBottomNavActiveTab(directList.activeSection, directList.taskViewMode)).toBe('tasks');
   });
 
   it('maps secondary workspaces and open More sheet cleanly to the More tab', () => {

@@ -7,6 +7,11 @@ import {
   type SkillDrill,
 } from '../utils/skillsPractice';
 import {
+  FLASHCARDS_STORAGE_KEY,
+  DEFAULT_FLASHCARDS,
+  type SpacedFlashcard,
+} from '../utils/spacedRepetition';
+import {
   listAllNoteMindMapSummaries,
   setActiveMindMapNoteId,
 } from '../utils/noteMindMapStore';
@@ -42,7 +47,7 @@ interface CommandPaletteProps {
   onOpenProcrastinationLab?: () => void;
 }
 
-type SearchTypeFilter = 'all' | 'task' | 'note' | 'goal' | 'project' | 'journal' | 'skill';
+type SearchTypeFilter = 'all' | 'task' | 'note' | 'goal' | 'project' | 'journal' | 'skill' | 'study' | 'career';
 
 const SEARCH_FILTERS: Array<{ id: SearchTypeFilter; label: string }> = [
   { id: 'all', label: 'All' },
@@ -52,6 +57,8 @@ const SEARCH_FILTERS: Array<{ id: SearchTypeFilter; label: string }> = [
   { id: 'project', label: 'Projects' },
   { id: 'journal', label: 'Journal' },
   { id: 'skill', label: 'Skills' },
+  { id: 'study', label: 'Study' },
+  { id: 'career', label: 'Career' },
 ];
 
 export const CommandPalette = ({
@@ -158,7 +165,7 @@ export const CommandPalette = ({
   }, [commands, query, typeFilter]);
 
   const searchedItems = useMemo(() => {
-    if (typeFilter === 'skill') return [];
+    if (typeFilter === 'skill' || typeFilter === 'study' || typeFilter === 'career') return [];
     const trimmed = query.trim();
     if (!trimmed && typeFilter === 'all') return [];
     const q = trimmed.toLowerCase();
@@ -218,6 +225,49 @@ export const CommandPalette = ({
       .slice(0, 6);
   }, [query, typeFilter, isOpen]);
 
+  const searchedFlashcards = useMemo<Array<{ id: string; deck: string; front: string; mastery: string }>>(() => {
+    if (!isOpen) return [];
+    const trimmed = query.trim();
+    if (typeFilter !== 'all' && typeFilter !== 'study') return [];
+    if (!trimmed && typeFilter !== 'study') return [];
+    let cards: SpacedFlashcard[] = DEFAULT_FLASHCARDS;
+    if (typeof localStorage !== 'undefined') {
+      try {
+        const raw = localStorage.getItem(FLASHCARDS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw) as SpacedFlashcard[];
+          if (Array.isArray(parsed) && parsed.length > 0) cards = parsed;
+        }
+      } catch {
+        cards = DEFAULT_FLASHCARDS;
+      }
+    }
+    const q = trimmed.toLowerCase();
+    return cards
+      .filter(c => !q || c.front.toLowerCase().includes(q) || c.deck.toLowerCase().includes(q) || (c.back && c.back.toLowerCase().includes(q)))
+      .slice(0, 5);
+  }, [query, typeFilter, isOpen]);
+
+  const searchedCareerApps = useMemo<Array<{ id: string; company: string; role: string; stage: string; nextStep?: string }>>(() => {
+    if (!isOpen) return [];
+    const trimmed = query.trim();
+    if (typeFilter !== 'all' && typeFilter !== 'career') return [];
+    if (!trimmed && typeFilter !== 'career') return [];
+    if (typeof localStorage === 'undefined') return [];
+    try {
+      const raw = localStorage.getItem('sankalp_career_applications_v1');
+      if (!raw) return [];
+      const apps = JSON.parse(raw) as Array<{ id: string; company: string; role: string; stage: string; nextStep?: string }>;
+      if (!Array.isArray(apps)) return [];
+      const q = trimmed.toLowerCase();
+      return apps
+        .filter(a => !q || a.company.toLowerCase().includes(q) || a.role.toLowerCase().includes(q) || a.stage.toLowerCase().includes(q) || (a.nextStep && a.nextStep.toLowerCase().includes(q)))
+        .slice(0, 5);
+    } catch {
+      return [];
+    }
+  }, [query, typeFilter, isOpen]);
+
   // Conversational Personal RAG synthesis
   const aiSynthesis = useMemo(() => {
     if (!query.trim() || query.length < 3) return null;
@@ -252,7 +302,12 @@ export const CommandPalette = ({
     };
   }, [items, query]);
 
-  const totalResults = filteredCommands.length + searchedItems.length + searchedSkills.length;
+  const totalResults =
+    filteredCommands.length +
+    searchedItems.length +
+    searchedSkills.length +
+    searchedFlashcards.length +
+    searchedCareerApps.length;
 
 
   useEffect(() => {
@@ -279,19 +334,28 @@ export const CommandPalette = ({
             onEditItem(searchedItems[itemIdx]);
             onClose();
           }
-        } else {
+        } else if (selectedIndex < filteredCommands.length + searchedItems.length + searchedSkills.length) {
           const skillIdx = selectedIndex - filteredCommands.length - searchedItems.length;
           if (searchedSkills[skillIdx]) {
             onNavigate('skills');
             onClose();
           }
+        } else if (
+          selectedIndex <
+          filteredCommands.length + searchedItems.length + searchedSkills.length + searchedFlashcards.length
+        ) {
+          onNavigate('study');
+          onClose();
+        } else {
+          onNavigate('habits');
+          onClose();
         }
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, selectedIndex, totalResults, filteredCommands, searchedItems, searchedSkills, onClose, onEditItem, onNavigate]);
+  }, [isOpen, selectedIndex, totalResults, filteredCommands, searchedItems, searchedSkills, searchedFlashcards, searchedCareerApps, onClose, onEditItem, onNavigate]);
 
   if (!isOpen) return null;
 
@@ -660,6 +724,100 @@ export const CommandPalette = ({
                       </span>
                       <ArrowRight size={12} color="var(--text-tertiary)" />
                     </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {/* Study OS Flashcards */}
+          {searchedFlashcards.length > 0 && (
+            <div style={{ marginTop: 6 }}>
+              <div className="text-label" style={{ fontSize: 10, padding: "6px 12px", color: "var(--text-tertiary)" }}>
+                Study Flashcards ({searchedFlashcards.length})
+              </div>
+              {searchedFlashcards.map((card, idx) => {
+                const actualIndex = filteredCommands.length + searchedItems.length + searchedSkills.length + idx;
+                const isSelected = selectedIndex === actualIndex;
+                return (
+                  <div
+                    key={card.id}
+                    onClick={() => {
+                      onNavigate('study');
+                      onClose();
+                    }}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      gap: 8,
+                      padding: "9px 12px",
+                      borderRadius: 8,
+                      background: isSelected ? "var(--bg-surface-elevated)" : "transparent",
+                      color: isSelected ? "var(--text-primary)" : "var(--text-secondary)",
+                      cursor: "pointer",
+                    }}
+                    onMouseEnter={() => setSelectedIndex(actualIndex)}
+                  >
+                    <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0, flex: 1 }}>
+                      <BookOpen size={14} color="#8b5cf6" />
+                      <div style={{ minWidth: 0, flex: 1 }}>
+                        <div style={{ fontSize: 13, fontWeight: isSelected ? 600 : 450, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                          {card.front}
+                        </div>
+                        <div style={{ fontSize: 10.5, color: "var(--text-tertiary)" }}>
+                          Deck: {card.deck} · Mastery: {card.mastery}
+                        </div>
+                      </div>
+                    </div>
+                    <ArrowRight size={12} color="var(--text-tertiary)" />
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {/* Career Pipeline Roles */}
+          {searchedCareerApps.length > 0 && (
+            <div style={{ marginTop: 6 }}>
+              <div className="text-label" style={{ fontSize: 10, padding: "6px 12px", color: "var(--text-tertiary)" }}>
+                Career Pipeline ({searchedCareerApps.length})
+              </div>
+              {searchedCareerApps.map((app, idx) => {
+                const actualIndex = filteredCommands.length + searchedItems.length + searchedSkills.length + searchedFlashcards.length + idx;
+                const isSelected = selectedIndex === actualIndex;
+                return (
+                  <div
+                    key={app.id}
+                    onClick={() => {
+                      onNavigate('habits');
+                      onClose();
+                    }}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      gap: 8,
+                      padding: "9px 12px",
+                      borderRadius: 8,
+                      background: isSelected ? "var(--bg-surface-elevated)" : "transparent",
+                      color: isSelected ? "var(--text-primary)" : "var(--text-secondary)",
+                      cursor: "pointer",
+                    }}
+                    onMouseEnter={() => setSelectedIndex(actualIndex)}
+                  >
+                    <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0, flex: 1 }}>
+                      <Trophy size={14} color="#f59e0b" />
+                      <div style={{ minWidth: 0, flex: 1 }}>
+                        <div style={{ fontSize: 13, fontWeight: isSelected ? 600 : 450, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                          {app.company} — {app.role}
+                        </div>
+                        <div style={{ fontSize: 10.5, color: "var(--text-tertiary)" }}>
+                          Stage: {app.stage}{app.nextStep ? ` · Next: ${app.nextStep}` : ''}
+                        </div>
+                      </div>
+                    </div>
+                    <ArrowRight size={12} color="var(--text-tertiary)" />
                   </div>
                 );
               })}

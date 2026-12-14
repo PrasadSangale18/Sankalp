@@ -16,6 +16,35 @@ export interface SpacedFlashcard {
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
+export const FLASHCARDS_STORAGE_KEY = 'sankalp_flashcards_v1';
+
+export const DEFAULT_FLASHCARDS: SpacedFlashcard[] = [
+  {
+    id: 'fc-1',
+    deck: 'Focus & Execution',
+    front: 'What is the fastest way to kill brain fog and bridge action & goal?',
+    back: 'Pick 1 next physical action, shrink the start to 2 minutes, and run a single 25-minute distraction-free block.',
+    reviews: 0,
+    mastery: 'new',
+  },
+  {
+    id: 'fc-2',
+    deck: 'Deep Study',
+    front: 'Active Recall vs Passive Re-reading: which builds stronger neural pathways?',
+    back: 'Active Recall — forcing retrieval from memory without looking at notes doubles long-term retention.',
+    reviews: 0,
+    mastery: 'new',
+  },
+  {
+    id: 'fc-3',
+    deck: 'Finance & Leverage',
+    front: 'What are the 3 levers of compounding personal value?',
+    back: 'High-income skill acquisition, consistent daily output, and protecting attention from low-value noise.',
+    reviews: 0,
+    mastery: 'new',
+  },
+];
+
 export function isCardDue(card: SpacedFlashcard, now: number = Date.now()): boolean {
   if (!card.nextReviewAt) return true;
   return card.nextReviewAt <= now;

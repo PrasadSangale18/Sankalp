@@ -89,6 +89,38 @@ export function generateMindMapData(items: Item[], showPrivate: boolean) {
     }
   });
 
+  // Semantic cross-module connections via explicit item.links & [[Wiki Links]]
+  const byTitleLower = new Map<string, Item>();
+  for (const item of validItems) {
+    const key = (item.title || '').trim().toLowerCase();
+    if (key && !byTitleLower.has(key)) byTitleLower.set(key, item);
+  }
+  const seenSemanticPairs = new Set<string>();
+
+  for (const item of validItems) {
+    if (Array.isArray(item.links)) {
+      for (const targetId of item.links) {
+        if (!targetId || targetId === item.id || !validById.has(targetId)) continue;
+        const pairKey = [item.id, targetId].sort().join('::');
+        if (seenSemanticPairs.has(pairKey)) continue;
+        seenSemanticPairs.add(pairKey);
+        links.push({ source: item.id, target: targetId, type: 'semantic', label: 'Connected' });
+      }
+    }
+
+    if (item.body && item.body.includes('[[')) {
+      const matches = item.body.matchAll(/\[\[([^\]]+)\]\]/g);
+      for (const m of matches) {
+        const target = byTitleLower.get(m[1].trim().toLowerCase());
+        if (!target || target.id === item.id) continue;
+        const pairKey = [item.id, target.id].sort().join('::');
+        if (seenSemanticPairs.has(pairKey)) continue;
+        seenSemanticPairs.add(pairKey);
+        links.push({ source: item.id, target: target.id, type: 'semantic', label: `[[${target.title}]]` });
+      }
+    }
+  }
+
   // Strict link safety: Guarantee both source and target exist in nodes to prevent D3 crashes
   const nodeIds = new Set(nodes.map(n => n.id));
   const safeLinks = links.filter(l => nodeIds.has(l.source) && nodeIds.has(l.target));

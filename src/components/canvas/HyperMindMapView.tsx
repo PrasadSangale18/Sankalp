@@ -32,8 +32,7 @@ import {
   Flame,
   Workflow,
   CheckSquare,
-  Briefcase,
-  FlaskConical
+  Briefcase
 } from 'lucide-react';
 import { useStore } from '../../store';
 import { PILLARS, type PillarId } from '../../theme/tokens';
@@ -42,9 +41,8 @@ import { NotionSidePeekPanel } from './NotionSidePeekPanel';
 import { NotionImporterModal } from './NotionImporterModal';
 import { NotionShareModal } from './NotionShareModal';
 import { NotionDatabaseTableView } from './NotionDatabaseTableView';
-import { AIReasoningLabModal, AI_REASONING_MINDMAP_DATA } from './AIReasoningLabModal';
-const ProcrastinationLabModal = lazy(() => import('./ProcrastinationLabModal').then(m => ({ default: m.ProcrastinationLabModal })));
-import { SystemsThinkingLabModal, SYSTEMS_THINKING_MINDMAP_DATA } from './SystemsThinkingLabModal';
+import { AI_REASONING_MINDMAP_DATA } from './AIReasoningLabModal';
+import { SYSTEMS_THINKING_MINDMAP_DATA } from './SystemsThinkingLabModal';
 import {
   type MindMapNodeData,
   getNoteMindMap,
@@ -2166,9 +2164,6 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
 
   // AI Generator Modal State
   const [showAiModal, setShowAiModal] = useState(false);
-  const [showReasoningLab, setShowReasoningLab] = useState(false);
-  const [showProcrastinationLab, setShowProcrastinationLab] = useState(false);
-  const [showSystemsThinkingLab, setShowSystemsThinkingLab] = useState(false);
   const [aiTopic, setAiTopic] = useState('');
   const [aiRawDoc, setAiRawDoc] = useState('');
   const [aiDepth, setAiDepth] = useState<'standard' | 'deep'>('deep');
@@ -3041,16 +3036,10 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
   const [showExportDropdown, setShowExportDropdown] = useState(false);
   const exportDropdownRef = useRef<HTMLDivElement>(null);
 
-  const [showLabsDropdown, setShowLabsDropdown] = useState(false);
-  const labsDropdownRef = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (exportDropdownRef.current && !exportDropdownRef.current.contains(e.target as Node)) {
         setShowExportDropdown(false);
-      }
-      if (labsDropdownRef.current && !labsDropdownRef.current.contains(e.target as Node)) {
-        setShowLabsDropdown(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -3303,86 +3292,7 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
             <span className="hidden 2xl:inline">AI Generate</span>
           </button>
 
-          {/* AI Cognitive Labs Dropdown (Anti-Procrastination, Reasoning, Systems Thinking) */}
-          <div className="relative shrink-0" ref={labsDropdownRef}>
-            <button
-              type="button"
-              onClick={() => setShowLabsDropdown(prev => !prev)}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold text-[var(--accent-ink)] hover:bg-[var(--bg-surface-elevated)] transition-all cursor-pointer"
-              title="Cognitive & AI Labs: Anti-Procrastination, Reasoning, Systems Thinking"
-            >
-              <FlaskConical size={13} className="text-[var(--accent-ink)]" />
-              <span className="hidden 2xl:inline">AI Labs</span>
-              <ChevronDown size={11} className={`transition-transform ${showLabsDropdown ? 'rotate-180' : ''}`} />
-            </button>
-
-            {showLabsDropdown && (
-              <div 
-                onClick={(e) => e.stopPropagation()}
-                className="absolute top-full mt-1.5 left-0 w-64 rounded-2xl bg-[var(--popover)] border border-[var(--border-default)] shadow-2xl p-1.5 z-50 animate-in fade-in zoom-in-95 duration-150"
-              >
-                <div className="px-2 py-1.5 border-b border-[var(--border-default)] mb-1 flex items-center justify-between">
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--text-muted)]">
-                    Cognitive Science Labs
-                  </span>
-                  <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[var(--bg-surface-elevated)] text-[var(--accent-ink)] font-bold">
-                    3 Labs
-                  </span>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowLabsDropdown(false);
-                    setShowProcrastinationLab(true);
-                  }}
-                  className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-left text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] transition-colors cursor-pointer group"
-                >
-                  <div className="w-6 h-6 rounded-lg bg-rose-500/10 text-rose-500 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                    <Flame size={13} />
-                  </div>
-                  <div>
-                    <div className="text-[12px] font-bold text-[var(--text-primary)]">Anti-Procrastination</div>
-                    <div className="text-[10px] text-[var(--text-secondary)]">Diagnose friction & 2-min micro-starters</div>
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowLabsDropdown(false);
-                    setShowReasoningLab(true);
-                  }}
-                  className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-left text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] transition-colors cursor-pointer group"
-                >
-                  <div className="w-6 h-6 rounded-lg bg-purple-500/10 text-purple-500 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                    <Brain size={13} />
-                  </div>
-                  <div>
-                    <div className="text-[12px] font-bold text-[var(--text-primary)]">AI Reasoning Lab</div>
-                    <div className="text-[10px] text-[var(--text-secondary)]">Forward & backward chaining deduction</div>
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowLabsDropdown(false);
-                    setShowSystemsThinkingLab(true);
-                  }}
-                  className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-left text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-surface-elevated)] transition-colors cursor-pointer group"
-                >
-                  <div className="w-6 h-6 rounded-lg bg-cyan-500/10 text-cyan-500 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                    <Workflow size={13} />
-                  </div>
-                  <div>
-                    <div className="text-[12px] font-bold text-[var(--text-primary)]">Systems Thinking</div>
-                    <div className="text-[10px] text-[var(--text-secondary)]">Causal loops & iceberg architecture</div>
-                  </div>
-                </button>
-              </div>
-            )}
-          </div>
+          {/* AI Cognitive Labs removed from Mind Map; hosted in System Architecture */}
 
           {/* Import Markdown / Document */}
           <button
@@ -4557,20 +4467,6 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
         />
       )}
 
-      {/* AI COGNITIVE REASONING LAB MODAL */}
-      {showReasoningLab && (
-        <AIReasoningLabModal
-          isOpen={showReasoningLab}
-          onClose={() => setShowReasoningLab(false)}
-          onLoadAsMindMap={(data) => {
-            setRootData(data);
-            setSelectedNodeId(data.id);
-            showToast('Loaded AI Hierarchical Learning & Chaining Mind Map!');
-          }}
-          onSaveToNotes={onSaveAsNote}
-        />
-      )}
-
       {/* AI MIND MAP GENERATOR MODAL */}
       {showAiModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
@@ -4748,82 +4644,6 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
             </div>
           </div>
         </div>
-      )}
-
-      {/* AI Cognitive Reasoning Lab Modal (Unit 2 / Forward & Backward Chaining) */}
-      {showReasoningLab && (
-        <AIReasoningLabModal
-          isOpen={showReasoningLab}
-          onClose={() => setShowReasoningLab(false)}
-          onLoadAsMindMap={(data) => {
-            setRootData(data);
-            setShowReasoningLab(false);
-            showToast('Loaded AI Reasoning & Chaining Architecture into Mind Map! 🧠');
-          }}
-          onSaveToNotes={async (title, content) => {
-            await addItem({
-              title,
-              body: content,
-              type: 'note',
-              pillar: 'mental',
-              tags: ['ai-reasoning', 'hierarchical-learning', 'chaining', 'unit-2']
-            });
-            showToast(`Saved "${title}" into your Sankalp Notes! 📝`);
-          }}
-        />
-      )}
-
-      {/* Procrastination to Productivity Science Lab Modal */}
-      {showProcrastinationLab && (
-        <Suspense fallback={null}>
-          <ProcrastinationLabModal
-            isOpen={showProcrastinationLab}
-            onClose={() => setShowProcrastinationLab(false)}
-            onLoadAsMindMap={(data) => {
-              setRootData(data);
-              setShowProcrastinationLab(false);
-              showToast('Loaded Psychology of Procrastination into Mind Map! ⚡');
-            }}
-            onSaveToNotes={async (title, content) => {
-              await addItem({
-                title,
-                body: content,
-                type: 'note',
-                pillar: 'mental',
-                tags: ['procrastination', 'psychology', 'productivity', 'emotion-regulation', 'neuroscience']
-              });
-              showToast(`Saved "${title}" to your Notes & Knowledge! 📝`);
-            }}
-            onStartFocus={(taskTitle) => {
-              setShowProcrastinationLab(false);
-              showToast(`Focus initiated on "${taskTitle}"! 🚀`);
-            }}
-          />
-        </Suspense>
-      )}
-
-      {/* Systems Thinking Lab Modal (See the Whole. Solve the Real.) */}
-      {showSystemsThinkingLab && (
-        <SystemsThinkingLabModal
-          isOpen={showSystemsThinkingLab}
-          onClose={() => setShowSystemsThinkingLab(false)}
-          onLoadAsMindMap={(data) => {
-            setRootData(data);
-            setSelectedNodeId(data.id);
-            setShowSystemsThinkingLab(false);
-            showToast('Loaded Systems Thinking Architecture into Mind Map! 🌐');
-          }}
-          onSaveToNotes={async (title, content) => {
-            await addItem({
-              title,
-              body: content,
-              type: 'note',
-              pillar: 'mental',
-              tags: ['systems-thinking', 'mental-models', 'iceberg-model', 'flow-management']
-            });
-            showToast(`Saved "${title}" into your Sankalp Notes! 📝`);
-          }}
-        />
       )}
     </div>
   );

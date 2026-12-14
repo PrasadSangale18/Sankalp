@@ -4,6 +4,8 @@ import { PILLARS, QUADRANTS } from '../theme/tokens';
 import type { QuadrantId } from '../theme/tokens';
 import { calculateGamificationProfile } from '../utils/gamification';
 import { normalizePillarId } from '../utils/domainHelpers';
+import { SKILLS_STORAGE_KEY, DEFAULT_SKILL_DRILLS, computeSkillStats, type SkillDrill } from '../utils/skillsPractice';
+import { isCardDue, FLASHCARDS_STORAGE_KEY, DEFAULT_FLASHCARDS, type SpacedFlashcard } from '../utils/spacedRepetition';
 import { 
   Trophy,
   Brain,
@@ -43,7 +45,7 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
   const archiveItem = useStore(state => state.archiveItem);
   const toggleTaskStatus = useStore(state => state.toggleTaskStatus);
 
-  const [timeWindow, setTimeWindow] = useState<'7d' | '30d' | 'all'>('7d');
+  const [timeWindow, setTimeWindow] = useState<'7d' | '30d' | '365d' | 'all'>('7d');
   const [selectedDayTasks, setSelectedDayTasks] = useState<{ label: string; dateStr: string; tasks: Item[] } | null>(null);
   const [activeBottleneckModal, setActiveBottleneckModal] = useState<'overdue' | 'stalled' | 'q1' | null>(null);
   const [selectedQuadrant, setSelectedQuadrant] = useState<QuadrantId | null>(null);
@@ -97,7 +99,7 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
   const xpProgressPercent = gamification.progressPercent;
 
   // Velocity in selected window
-  const windowDays = timeWindow === '7d' ? 7 : timeWindow === '30d' ? 30 : 90;
+  const windowDays = timeWindow === '7d' ? 7 : timeWindow === '30d' ? 30 : timeWindow === '365d' ? 365 : 90;
   const windowStart = now - windowDays * ONE_DAY;
 
   const windowCompletedTasks = useMemo(() => {
@@ -167,6 +169,25 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
         });
       }
       return intervals;
+    } else if (timeWindow === '365d') {
+      // Yearly view: 6 bi-monthly cohorts across 365 days
+      const intervals: Array<{ label: string; dateStr: string; count: number; tasks: Item[] }> = [];
+      for (let m = 5; m >= 0; m--) {
+        const end = now - m * 60 * ONE_DAY;
+        const start = end - 60 * ONE_DAY;
+        const bucketTasks = completedTasks.filter(t => {
+          const time = t.completedAt || t.updatedAt;
+          return time >= start && time <= end;
+        });
+        const labelDate = new Date(end).toLocaleDateString('en-US', { month: 'short' });
+        intervals.push({
+          label: labelDate,
+          dateStr: `yr-${m}`,
+          count: bucketTasks.length,
+          tasks: bucketTasks,
+        });
+      }
+      return intervals;
     } else {
       // All time: grouped by 4 major periods
       const intervals: Array<{ label: string; dateStr: string; count: number; tasks: Item[] }> = [];
@@ -229,6 +250,75 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
       evening: { count: evening, pct: Math.round((evening / total) * 100) }
     };
   }, [windowCompletedTasks]);
+
+  const ecosystemSignals = useMemo(() => {
+    let skills = computeSkillStats(DEFAULT_SKILL_DRILLS, now);
+    let cardsTotal = 0;
+    let cardsMastered = 0;
+    let cardsDue = 0;
+    let careerActive = 0;
+    let careerInterviewing = 0;
+    let cashInflow = 0;
+    let cashBurn = 0;
+
+    if (typeof localStorage !== 'undefined') {
+      try {
+        const rawDrills = localStorage.getItem(SKILLS_STORAGE_KEY);
+        if (rawDrills) {
+          const parsed = JSON.parse(rawDrills) as SkillDrill[];
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            skills = computeSkillStats(parsed, now);
+          }
+        }
+      } catch {
+        // ignore invalid storage
+      }
+      try {
+        const rawCards = localStorage.getItem(FLASHCARDS_STORAGE_KEY);
+        const cardsToRead: SpacedFlashcard[] = rawCards
+          ? (JSON.parse(rawCards) as SpacedFlashcard[])
+          : DEFAULT_FLASHCARDS;
+        if (Array.isArray(cardsToRead)) {
+          cardsTotal = cardsToRead.length;
+          cardsMastered = cardsToRead.filter(c => c.mastery === 'mastered').length;
+          cardsDue = cardsToRead.filter(c => isCardDue(c, now)).length;
+        }
+      } catch {
+        cardsTotal = DEFAULT_FLASHCARDS.length;
+        cardsDue = DEFAULT_FLASHCARDS.filter(c => isCardDue(c, now)).length;
+      }
+      try {
+        const rawApps = localStorage.getItem('sankalp_career_applications_v1');
+        if (rawApps) {
+          const parsed = JSON.parse(rawApps) as Array<{ stage?: string }>;
+          if (Array.isArray(parsed)) {
+            careerActive = parsed.filter(a => a.stage !== 'Closed').length;
+            careerInterviewing = parsed.filter(a => a.stage === 'Interviewing' || a.stage === 'Offer').length;
+          }
+        }
+      } catch {
+        // ignore invalid storage
+      }
+      try {
+        const rawLedger = localStorage.getItem('sankalp_cashflow_ledger_v1');
+        if (rawLedger) {
+          const parsed = JSON.parse(rawLedger) as Array<{ kind?: string; amount?: number }>;
+          if (Array.isArray(parsed)) {
+            for (const tx of parsed) {
+              const amt = Number(tx.amount) || 0;
+              if (tx.kind === 'inflow') cashInflow += amt;
+              else if (tx.kind === 'fixed' || tx.kind === 'variable') cashBurn += amt;
+            }
+          }
+        }
+      } catch {
+        // ignore invalid storage
+      }
+    }
+
+    const savingsRate = cashInflow > 0 ? Math.round(((cashInflow - cashBurn) / cashInflow) * 100) : null;
+    return { skills, cardsTotal, cardsMastered, cardsDue, careerActive, careerInterviewing, cashInflow, cashBurn, savingsRate };
+  }, [now]);
 
   // Eisenhower Quadrants Breakdown
   const quadrantStats = useMemo(() => {
@@ -390,7 +480,7 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
             borderColor: 'var(--border-default)',
           }}
         >
-          {(['7d', '30d', 'all'] as const).map(w => (
+          {(['7d', '30d', '365d', 'all'] as const).map(w => (
             <button
               key={w}
               type="button"
@@ -404,7 +494,7 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
                 color: timeWindow === w ? '#FFFFFF' : 'var(--text-secondary)',
               }}
             >
-              {w === '7d' ? 'Last 7 Days' : w === '30d' ? 'Last 30 Days' : 'All Time'}
+              {w === '7d' ? 'Last 7 Days' : w === '30d' ? 'Last 30 Days' : w === '365d' ? '1 Year' : 'All Time'}
             </button>
           ))}
         </div>
@@ -1183,6 +1273,72 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
 
           <div className="pt-4 mt-2 border-t border-[var(--border-subtle)] text-xs text-[var(--text-tertiary)] flex items-center justify-between font-mono">
             <span>High performers spend &gt; 60% of focus in Q2 (Decide).</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Connected Ecosystem Intelligence: Learning, Career & Financial Cash-Flow Signals */}
+      <div className="p-5 sm:p-6 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-sm)] space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="text-sm font-bold text-[var(--text-primary)] flex items-center gap-2">
+              <TrendingUp size={16} className="text-[var(--accent-ink)]" />
+              <span>Connected Ecosystem Intelligence</span>
+            </h3>
+            <p className="text-xs text-[var(--text-secondary)] mt-0.5">
+              Grounded metrics aggregated across Skills OS, Study Recall, Career Pipeline &amp; Cash-Flow Ledger
+            </p>
+          </div>
+          {onNavigate && (
+            <button
+              type="button"
+              onClick={() => onNavigate('habits')}
+              className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-[var(--text-primary)] cursor-pointer transition-colors"
+            >
+              Open Growth Engine →
+            </button>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="p-3.5 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] space-y-1">
+            <div className="text-[11px] font-mono uppercase text-[var(--text-muted)]">Skills Practice</div>
+            <div className="text-lg font-bold font-mono text-[var(--text-primary)]">
+              {ecosystemSignals.skills.solved}/{ecosystemSignals.skills.total}
+            </div>
+            <div className="text-[11px] text-[var(--accent-ink)]">
+              {ecosystemSignals.skills.completionRate}% drills solved · {ecosystemSignals.skills.solvedToday} today
+            </div>
+          </div>
+
+          <div className="p-3.5 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] space-y-1">
+            <div className="text-[11px] font-mono uppercase text-[var(--text-muted)]">Study Spaced Recall</div>
+            <div className="text-lg font-bold font-mono text-[var(--text-primary)]">
+              {ecosystemSignals.cardsTotal > 0 ? `${ecosystemSignals.cardsMastered}/${ecosystemSignals.cardsTotal}` : 'No custom cards'}
+            </div>
+            <div className="text-[11px] text-[var(--text-secondary)]">
+              {ecosystemSignals.cardsTotal > 0 ? `${ecosystemSignals.cardsDue} due for review` : 'Open Study tab to start'}
+            </div>
+          </div>
+
+          <div className="p-3.5 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] space-y-1">
+            <div className="text-[11px] font-mono uppercase text-[var(--text-muted)]">Career Pipeline</div>
+            <div className="text-lg font-bold font-mono text-[var(--text-primary)]">
+              {ecosystemSignals.careerActive} Active
+            </div>
+            <div className="text-[11px] text-amber-400">
+              {ecosystemSignals.careerInterviewing} interviewing / offer stage
+            </div>
+          </div>
+
+          <div className="p-3.5 rounded-2xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] space-y-1">
+            <div className="text-[11px] font-mono uppercase text-[var(--text-muted)]">Cash-Flow Savings Rate</div>
+            <div className="text-lg font-bold font-mono text-[var(--text-primary)]">
+              {ecosystemSignals.savingsRate !== null ? `${ecosystemSignals.savingsRate}%` : 'No ledger entries'}
+            </div>
+            <div className="text-[11px] text-[var(--text-secondary)]">
+              {ecosystemSignals.cashInflow > 0 ? `Burn: ${ecosystemSignals.cashBurn.toLocaleString()} / In: ${ecosystemSignals.cashInflow.toLocaleString()}` : 'Add inflow & burn in Cash-Flow'}
+            </div>
           </div>
         </div>
       </div>

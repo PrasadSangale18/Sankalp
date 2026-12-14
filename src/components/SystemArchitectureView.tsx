@@ -16,7 +16,6 @@ import {
   Target,
   ChevronRight,
   Fingerprint,
-  HardDrive,
   BookOpen,
   Search,
   Quote,
@@ -412,207 +411,124 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
     <div className="w-full space-y-6 pb-20 select-none animate-in fade-in duration-200">
       
       {/* =========================================================================
-          1. HERO HEADER: PRAHARI MISSION-GRADE ARCHITECTURE BANNER
+          1. PRAHARI-STYLE UNBOXED PAGE HEADER (Clean Typography Directly on Canvas)
          ========================================================================= */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-sm relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[var(--accent-soft)] rounded-full blur-3xl pointer-events-none" />
-        
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-3 max-w-3xl">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[var(--accent-soft)] text-[var(--accent-ink)] border border-[var(--accent-border)] flex items-center gap-1.5">
-                <ShieldCheck size={13} className="text-[var(--accent-ink)]" />
-                Sankalp Kernel Specification • v2.4
-              </span>
-              <span className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center gap-1.5">
-                <Activity size={12} className="animate-pulse" />
-                100% OPERATIONAL
-              </span>
-              
-              {/* Interactive Three-Theme Switcher Segmented Control */}
-              {onSetThemeMode && (
-                <div className="flex items-center gap-1 p-0.5 rounded-full bg-slate-100 dark:bg-white/[0.06] border border-slate-200 dark:border-white/[0.08] text-[10px] font-mono font-bold shadow-2xs">
-                  <button
-                    type="button"
-                    onClick={() => onSetThemeMode('green-dark')}
-                    className={`px-2.5 py-0.5 rounded-full transition-all cursor-pointer flex items-center gap-1 ${
-                      themeMode === 'green-dark'
-                        ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] shadow-xs'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                    }`}
-                    title="Green Dark: Signature nature forest slate mode"
-                  >
-                    <span>🌲</span>
-                    <span>Green Dark</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onSetThemeMode('full-dark')}
-                    className={`px-2.5 py-0.5 rounded-full transition-all cursor-pointer flex items-center gap-1 ${
-                      themeMode === 'full-dark'
-                        ? 'bg-white text-black font-extrabold shadow-xs'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                    }`}
-                    title="Full Dark: Pure 0-IRE OLED pitch-black mode"
-                  >
-                    <span>🖤</span>
-                    <span>Full Dark</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onSetThemeMode('light')}
-                    className={`px-2.5 py-0.5 rounded-full transition-all cursor-pointer flex items-center gap-1 ${
-                      themeMode === 'light'
-                        ? 'bg-slate-900 text-white shadow-xs'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                    }`}
-                    title="Full Light: Crisp daylight porcelain mode"
-                  >
-                    <span>☀️</span>
-                    <span>Full Light</span>
-                  </button>
-                </div>
-              )}
-            </div>
-
-            <h1 className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
-              Sankalp System Architecture
-            </h1>
-
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
-              The engineering blueprint, problem manifesto, and operational design of <strong>Sankalp</strong>. Built to eradicate cognitive fragmentation, urgency bias, and starting resistance through an autonomous, local-first operating system.
-            </p>
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-1">
+        <div className="space-y-2 max-w-3xl">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[var(--accent-bg)] text-[var(--accent-ink)] border border-[var(--accent-border)] inline-flex items-center gap-1.5">
+              <ShieldCheck size={12} />
+              Sankalp Kernel v2.4
+            </span>
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 inline-flex items-center gap-1.5">
+              <Activity size={11} className="animate-pulse" />
+              100% Operational • {isOnline ? 'Local + Sync' : 'Offline Mode'}
+            </span>
+            {onSetThemeMode && (
+              <div className="inline-flex items-center gap-0.5 p-0.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-default)] text-[10px] font-mono font-bold shadow-[var(--shadow-sm)]">
+                <button
+                  type="button"
+                  onClick={() => onSetThemeMode('green-dark')}
+                  className={`px-2 py-0.5 rounded-full transition-all cursor-pointer ${
+                    themeMode === 'green-dark'
+                      ? 'bg-[var(--accent-primary)] text-[var(--accent-text)]'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  Green Dark
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onSetThemeMode('full-dark')}
+                  className={`px-2 py-0.5 rounded-full transition-all cursor-pointer ${
+                    themeMode === 'full-dark'
+                      ? 'bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] border border-[var(--border-strong)]'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  Full Dark
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onSetThemeMode('light')}
+                  className={`px-2 py-0.5 rounded-full transition-all cursor-pointer ${
+                    themeMode === 'light'
+                      ? 'bg-emerald-600/12 text-emerald-800 border border-emerald-600/25'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  Light
+                </button>
+              </div>
+            )}
           </div>
 
-          <div className="flex flex-col sm:flex-row md:flex-col gap-2 shrink-0">
-            
-            {/* Anti-Procrastination Science Lab Action */}
-            <button
-              type="button"
-              onClick={() => setShowProcrastinationLab(true)}
-              className="px-3.5 py-2.5 rounded-xl sankalp-btn-soft font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-xs"
-              title="Launch Anti-Procrastination Science Lab"
-            >
-              <Flame size={14} className="text-emerald-500 fill-emerald-500/30" />
-              <span>Anti-Procrastination Lab</span>
-            </button>
+          <h1 className="text-2xl sm:text-3xl font-black text-[var(--text-primary)] tracking-tight">
+            Sankalp System Architecture
+          </h1>
 
-            {/* AI Cognitive Reasoning Lab Action */}
-            <button
-              type="button"
-              onClick={() => setShowReasoningLab(true)}
-              className="px-3.5 py-2.5 rounded-xl bg-purple-500/10 hover:bg-purple-500/20 text-purple-700 dark:text-purple-300 font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer border border-purple-500/25 shadow-xs"
-              title="Launch AI Cognitive Reasoning Lab"
-            >
-              <Brain size={14} className="text-purple-500" />
-              <span>AI Reasoning Lab</span>
-            </button>
-
-            {/* Systems Thinking Architecture Lab Action */}
-            <button
-              type="button"
-              onClick={() => setShowSystemsThinkingLab(true)}
-              className="px-3.5 py-2.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer border border-cyan-500/25 shadow-xs"
-              title="Launch Systems Thinking Architecture Lab (10 Principles)"
-            >
-              <Workflow size={14} className="text-cyan-500" />
-              <span>Systems Thinking Lab</span>
-            </button>
-
-            {/* Integrated Productivity Hub Action */}
-            <button
-              type="button"
-              onClick={() => {
-                setHubTargetUtilId(null);
-                setActiveTab('productivity-hub');
-                showToast(`Opening Integrated Productivity Hub (${UTILITIES_REGISTRY.length} Tools)`);
-              }}
-              className="px-3.5 py-2.5 rounded-xl sankalp-btn-soft font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-xs"
-              title={`Launch Integrated Productivity Hub (${UTILITIES_REGISTRY.length} Tools)`}
-            >
-              <Layers size={14} className="text-[var(--accent-ink)]" />
-              <span>Productivity Hub ({UTILITIES_REGISTRY.length} Tools)</span>
-            </button>
-          </div>
+          <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+            Local-first cognitive architecture unifying prioritization, second-brain knowledge, deep work execution, and personal telemetry.
+          </p>
         </div>
 
-        {/* Tactical Telemetry Strip (Interactive & Clickable) */}
-        <div className="mt-6 pt-5 border-t border-slate-100 dark:border-white/[0.06] grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono">
-          <div 
-            onClick={() => {
-              setActiveTab('layers');
-              showToast("Data Residency: Client-Side Sandboxed IndexedDB");
-            }}
-            className="p-2 -m-2 rounded-xl hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-all cursor-pointer group"
-            title="Inspect Data Residency Architecture"
+        {/* Compact Interactive Lab Launchers */}
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => setShowProcrastinationLab(true)}
+            className="h-8 px-3 rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-[var(--text-primary)] font-semibold text-xs inline-flex items-center gap-1.5 transition-all cursor-pointer shadow-[var(--shadow-sm)]"
           >
-            <span className="text-slate-400 block text-[10px] uppercase">Data Residency</span>
-            <span className="text-slate-900 dark:text-white font-bold flex items-center gap-1.5 mt-0.5 group-hover:text-emerald-500 transition-colors">
-              <Lock size={12} className="text-emerald-400" />
-              Browser Sandboxed (Client-Only)
-            </span>
-          </div>
-          <div 
-            onClick={() => {
-              setActiveTab('telemetry');
-              showToast("Storage Engine: Local Dexie.js IndexedDB");
-            }}
-            className="p-2 -m-2 rounded-xl hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-all cursor-pointer group"
-            title="Inspect Dexie.js Storage Metrics"
+            <Flame size={13} className="text-emerald-500" />
+            <span>Anti-Procrastination Lab</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowReasoningLab(true)}
+            className="h-8 px-3 rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-[var(--text-primary)] font-semibold text-xs inline-flex items-center gap-1.5 transition-all cursor-pointer shadow-[var(--shadow-sm)]"
           >
-            <span className="text-slate-400 block text-[10px] uppercase">Storage Engine</span>
-            <span className="text-slate-900 dark:text-white font-bold flex items-center gap-1.5 mt-0.5 group-hover:text-[var(--accent-ink)] transition-colors">
-              <Database size={12} className="text-[var(--accent-ink)]" />
-              Dexie.js IndexedDB
-            </span>
-          </div>
-          <div 
-            onClick={() => {
-              setActiveTab('telemetry');
-              showToast(isOnline ? "Network: PWA Online (Offline Ready)" : "Network: Offline Execution Active");
-            }}
-            className="p-2 -m-2 rounded-xl hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-all cursor-pointer group"
-            title="Inspect Network Resilience & PWA Caching"
+            <Brain size={13} className="text-purple-400" />
+            <span>AI Reasoning Lab</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowSystemsThinkingLab(true)}
+            className="h-8 px-3 rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] border border-[var(--border-default)] text-[var(--text-primary)] font-semibold text-xs inline-flex items-center gap-1.5 transition-all cursor-pointer shadow-[var(--shadow-sm)]"
           >
-            <span className="text-slate-400 block text-[10px] uppercase">Network Resilience</span>
-            <span className={`font-bold flex items-center gap-1.5 mt-0.5 group-hover:text-cyan-400 transition-colors ${isOnline ? 'text-emerald-400' : 'text-cyan-400'}`}>
-              <HardDrive size={12} />
-              {isOnline ? 'PWA Online (Offline Ready)' : 'Offline Execution Mode'}
-            </span>
-          </div>
-          <div 
+            <Workflow size={13} className="text-sky-400" />
+            <span>Systems Lab</span>
+          </button>
+          <button
+            type="button"
             onClick={() => {
-              setActiveTab('telemetry');
-              showToast("Build Latency: Sub-second Vite 8.3 Bundle Compilation");
+              setHubTargetUtilId(null);
+              setActiveTab('productivity-hub');
+              showToast(`Opening Integrated Productivity Hub (${UTILITIES_REGISTRY.length} Tools)`);
             }}
-            className="p-2 -m-2 rounded-xl hover:bg-slate-50 dark:hover:bg-white/[0.04] transition-all cursor-pointer group"
-            title="Inspect Build & Runtime Performance"
+            className="h-8 px-3 rounded-lg sankalp-btn-soft font-bold text-xs inline-flex items-center gap-1.5 transition-all cursor-pointer"
           >
-            <span className="text-slate-400 block text-[10px] uppercase">Build Latency</span>
-            <span className="text-slate-900 dark:text-white font-bold flex items-center gap-1.5 mt-0.5 group-hover:text-emerald-400 transition-colors">
-              <Zap size={12} className="text-emerald-400" />
-              &lt; 1.0s Vite 8.3 Bundle
-            </span>
-          </div>
+            <Layers size={13} />
+            <span>Hub ({UTILITIES_REGISTRY.length})</span>
+          </button>
         </div>
       </div>
 
       {/* =========================================================================
-          2. NAVIGATION PILLS: ARCHITECTURE SECTIONS
+          2. PRAHARI-STYLE CLEAN UNDERLINE NAVIGATION TABS
          ========================================================================= */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2.5 custom-scrollbar scroll-smooth" role="tablist" aria-label="System Architecture Sections">
+      <div className="flex items-center gap-1 overflow-x-auto border-b border-[var(--border-default)] pb-px no-scrollbar scroll-smooth" role="tablist" aria-label="System Architecture Sections">
         {[
           { id: 'overview', label: 'Overview & Mission', icon: Fingerprint },
-          { id: 'task-roadmap', label: 'Task Organization Roadmap', icon: Target },
-          { id: 'productivity-hub', label: `Productivity Hub (${UTILITIES_REGISTRY.length} Tools)`, icon: Layers },
-          { id: 'systems-thinking', label: 'Systems Thinking (10 Laws)', icon: Workflow },
-          { id: 'procrastination-lab', label: 'Anti-Procrastination Engine', icon: Flame },
-          { id: 'reasoning-lab', label: 'AI Cognitive Reasoning', icon: Brain },
-          { id: 'problems', label: 'Problems Solved (5)', icon: AlertTriangle },
-          { id: 'articles', label: `A–Z Research Articles (${RESEARCH_ARTICLES.length})`, icon: BookOpen },
-          { id: 'layers', label: '5-Layer Tech Stack', icon: Layers },
-          { id: 'data-flow', label: 'Data Flow Pipeline', icon: Workflow },
-          { id: 'telemetry', label: 'Live Telemetry & Diagnostics', icon: Activity }
+          { id: 'task-roadmap', label: 'Task Roadmap', icon: Target },
+          { id: 'productivity-hub', label: `Hub (${UTILITIES_REGISTRY.length} Tools)`, icon: Layers },
+          { id: 'systems-thinking', label: 'Systems Thinking', icon: Workflow },
+          { id: 'procrastination-lab', label: 'Anti-Procrastination', icon: Flame },
+          { id: 'reasoning-lab', label: 'AI Reasoning', icon: Brain },
+          { id: 'problems', label: 'Problems Solved', icon: AlertTriangle },
+          { id: 'articles', label: `Articles (${RESEARCH_ARTICLES.length})`, icon: BookOpen },
+          { id: 'layers', label: '5-Layer Stack', icon: Layers },
+          { id: 'data-flow', label: 'Data Flow', icon: Workflow },
+          { id: 'telemetry', label: 'Telemetry', icon: Activity }
         ].map(tab => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -620,17 +536,19 @@ export const SystemArchitectureView: React.FC<SystemArchitectureViewProps> = ({
             <button
               key={tab.id}
               type="button"
+              role="tab"
+              aria-selected={isActive}
               onClick={() => {
                 setActiveTab(tab.id as any);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
+              className={`px-3.5 py-2.5 text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5 border-b-2 transition-all cursor-pointer whitespace-nowrap ${
                 isActive
-                  ? 'sankalp-nav-item-active shadow-sm font-bold'
-                  : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-default)]'
+                  ? 'border-[var(--accent-primary)] text-[var(--accent-ink)] bg-[var(--accent-bg)]'
+                  : 'border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]/40'
               }`}
             >
-              <Icon size={14} />
+              <Icon size={13} />
               <span>{tab.label}</span>
             </button>
           );

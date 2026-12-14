@@ -61,6 +61,8 @@ export const ProjectsView = ({
 
   const [viewTab, setViewTab] = useState<'projects' | 'goals' | 'principles'>('projects');
   const [goalFocusFilter, setGoalFocusFilter] = useState<'all' | 'top5' | 'avoid'>('all');
+  const [goalHorizonFilter, setGoalHorizonFilter] = useState<'all' | 'short' | 'medium' | 'long'>('all');
+  const [goalRefTime] = useState(() => Date.now());
   const [newPrincipleTitle, setNewPrincipleTitle] = useState('');
   const [newPrincipleBody, setNewPrincipleBody] = useState('');
   const [newPrinciplePillar, setNewPrinciplePillar] = useState<'physical' | 'mental' | 'relational' | 'spiritual' | 'financial'>('mental');
@@ -296,6 +298,15 @@ export const ProjectsView = ({
     }
   };
 
+  const classifyGoalHorizon = (goal: Item): 'short' | 'medium' | 'long' => {
+    const targetTs = goal.targetDate || goal.deadline;
+    if (!targetTs) return 'long';
+    const diffDays = Math.ceil((targetTs - goalRefTime) / 86400000);
+    if (diffDays <= 90) return 'short';
+    if (diffDays <= 365) return 'medium';
+    return 'long';
+  };
+
   const filteredGoals = useMemo(() => {
     return goals
       .filter(g => {
@@ -305,10 +316,21 @@ export const ProjectsView = ({
         if (filterStatus === 'completed' && !isCompleted) return false;
         if (goalFocusFilter === 'top5' && (!g.isPriority || isCompleted)) return false;
         if (goalFocusFilter === 'avoid' && (g.isPriority || isCompleted)) return false;
+        if (goalHorizonFilter !== 'all') {
+          const targetTs = g.targetDate || g.deadline;
+          const horizon = !targetTs
+            ? 'long'
+            : (targetTs - goalRefTime) / 86400000 <= 90
+            ? 'short'
+            : (targetTs - goalRefTime) / 86400000 <= 365
+            ? 'medium'
+            : 'long';
+          if (horizon !== goalHorizonFilter) return false;
+        }
         return true;
       })
       .sort((a, b) => Number(Boolean(b.isPriority)) - Number(Boolean(a.isPriority)));
-  }, [goals, filterPillar, filterStatus, goalFocusFilter]);
+  }, [goals, filterPillar, filterStatus, goalFocusFilter, goalHorizonFilter, goalRefTime]);
 
   return (
     <div className="w-full px-1 sm:px-2" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
@@ -928,7 +950,38 @@ export const ProjectsView = ({
             </div>
           </div>
 
+          {/* Horizon Execution Tier Filter (Short <=90d / Medium 3-12m / Long 1yr+) */}
+          <div className="flex items-center justify-between flex-wrap gap-2 px-1">
+            <span className="text-[11px] font-mono text-[var(--text-muted)]">
+              Hierarchy: Vision Goal → Milestones → Projects → Tasks → Results
+            </span>
+            <div className="flex items-center gap-1.5 flex-wrap" role="tablist" aria-label="Goal time horizon filter">
+              {([
+                { id: 'all', label: 'All Horizons' },
+                { id: 'short', label: 'Short (≤90d)' },
+                { id: 'medium', label: 'Medium (3–12m)' },
+                { id: 'long', label: 'Long / Vision' },
+              ] as const).map(h => (
+                <button
+                  key={h.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={goalHorizonFilter === h.id}
+                  onClick={() => setGoalHorizonFilter(h.id)}
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer border transition-colors ${
+                    goalHorizonFilter === h.id
+                      ? 'bg-[var(--accent-bg)] text-[var(--accent-ink)] border-[var(--accent-border)]'
+                      : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  {h.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
           {filteredGoals.map(goal => {
+            const goalHorizon = classifyGoalHorizon(goal);
             const childProjects = projects.filter(p => p.goalId === goal.id || p.goalId === goal.title);
             const childTasks = childProjects.flatMap(p => tasksByProject.get(p.id) || []);
             const milestones = goal.subtasksList || [];
@@ -991,6 +1044,9 @@ export const ProjectsView = ({
                         <span className="text-[11px] font-mono text-[var(--text-tertiary)] flex items-center gap-1">
                           <Calendar size={11} />
                           <span>Target: {targetDateStr}</span>
+                        </span>
+                        <span className="text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
+                          {goalHorizon === 'short' ? 'Short-Term' : goalHorizon === 'medium' ? 'Medium-Term' : 'Long-Term'}
                         </span>
                         {isCompleted && (
                           <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-full flex items-center gap-1">

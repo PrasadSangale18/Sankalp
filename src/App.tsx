@@ -93,7 +93,6 @@ import {
   Clock,
   Wrench,
   Grid3X3,
-  ListTodo,
   Flame,
   LayoutDashboard
 } from 'lucide-react';
@@ -284,9 +283,11 @@ export default function App() {
     };
   }, [isMobile]);
 
-  const [activeSection, setActiveSectionState] = useState<string>(getInitialSection);
-  const [taskViewMode, setTaskViewMode] = useState<TaskViewMode>(() =>
-    getInitialSection() === 'matrix' ? 'matrix' : 'dashboard'
+  const [activeSection, setActiveSectionState] = useState<string>(
+    () => resolveSectionAndTaskView(getInitialSection(), 'dashboard').activeSection
+  );
+  const [taskViewMode, setTaskViewMode] = useState<TaskViewMode>(
+    () => resolveSectionAndTaskView(getInitialSection(), 'dashboard').taskViewMode
   );
 
   const navigateTo = useCallback((sec: string, explicitMode?: TaskViewMode) => {
@@ -294,7 +295,12 @@ export default function App() {
     setActiveSectionState(resolved.activeSection);
     setTaskViewMode(resolved.taskViewMode);
     if (typeof window !== 'undefined') {
-      const targetPath = getTargetPath(resolved.activeSection);
+      const targetKey =
+        resolved.activeSection === 'tasks' &&
+        (resolved.taskViewMode === 'list' || resolved.taskViewMode === 'sheet')
+          ? resolved.taskViewMode
+          : resolved.activeSection;
+      const targetPath = getTargetPath(targetKey);
       if (window.location.pathname !== targetPath) {
         window.history.pushState({ section: resolved.activeSection, taskViewMode: resolved.taskViewMode }, '', targetPath);
       }
@@ -546,7 +552,7 @@ export default function App() {
         id="main-content"
         tabIndex={-1}
         className={`flex-1 flex flex-col h-screen supports-[height:100dvh]:h-[100dvh] min-w-0 w-full max-w-full relative overflow-hidden transition-all duration-300 ease-in-out focus:outline-none ${
-          isDesktopVisible ? 'lg:pl-[228px]' : 'lg:pl-0'
+          isDesktopVisible ? 'lg:pl-[252px]' : 'lg:pl-0'
         }`}
       >
         {/* Scrollable Viewport with Sticky Liquid Glass TopBar */}
@@ -652,51 +658,10 @@ export default function App() {
               />
             </Suspense>
           ) : (
-            <div className="w-full max-w-[1840px] mx-auto px-2 sm:px-5 lg:px-8 2xl:px-10 flex flex-col flex-1 min-w-0">
+            <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex flex-col flex-1 min-w-0">
           {/* 1. DASHBOARD & TASK WORKSPACES */}
           {(activeSection === "tasks" || activeSection === "dashboard" || activeSection === "today" || activeSection === "matrix") && (
             <>
-              {/* Minimal Matrix / List switcher shown only inside Tasks & Matrix (Dashboard stays sub-bar-free) */}
-              {(taskViewMode === 'matrix' || taskViewMode === 'list') && (
-              <div className="flex items-center gap-2 mb-3 relative z-10 w-full max-w-full">
-                <div
-                  role="tablist"
-                  aria-label="Tasks & Matrix views"
-                  className="inline-flex items-center gap-1 p-1 rounded-xl border select-none"
-                  style={{
-                    background: 'var(--bg-surface)',
-                    borderColor: 'var(--border-subtle)',
-                  }}
-                >
-                  {[
-                    { id: 'matrix', label: 'Matrix', icon: Grid3X3 },
-                    { id: 'list', label: 'List', icon: ListTodo },
-                  ].map((v) => {
-                    const VIcon = v.icon;
-                    const isActive = taskViewMode === v.id;
-                    return (
-                      <button
-                        key={v.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={isActive}
-                        data-testid={`workspace-tab-${v.id}`}
-                        onClick={() => navigateTo(v.id === 'matrix' ? 'matrix' : 'tasks', v.id as TaskViewMode)}
-                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap"
-                        style={{
-                          background: isActive ? 'var(--accent-bg)' : 'transparent',
-                          color: isActive ? 'var(--accent-ink)' : 'var(--text-secondary)',
-                        }}
-                      >
-                        <VIcon size={13} className="shrink-0" />
-                        <span>{v.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-              )}
-
               <AnimatePresence mode="popLayout" initial={false}>
               {(taskViewMode === 'dashboard' || taskViewMode === 'matrix') && (
                 <motion.div 

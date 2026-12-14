@@ -130,10 +130,10 @@ const SortableTaskItem = ({
       className="flex flex-col"
     >
     <div
-      className={`group/task relative flex items-start gap-2.5 p-3.5 rounded-2xl transition-all duration-200 cursor-pointer ${
+      className={`group/task relative flex items-start gap-2.5 p-3.5 rounded-xl transition-all duration-200 cursor-pointer ${
         isDone 
-          ? 'bg-[var(--bg-surface-elevated)]/55 border border-[var(--border-subtle)]' 
-          : 'bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-sm)] hover:bg-[var(--bg-surface-elevated)] hover:border-[var(--border-strong)] hover:-translate-y-[1px]'
+          ? 'bg-[var(--bg-surface)]/55 border border-[var(--border-subtle)]' 
+          : 'bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-sm)] hover:shadow-[var(--shadow-md)] hover:border-[var(--border-strong)] hover:-translate-y-0.5'
       }`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -561,7 +561,7 @@ export const QuadrantCard = ({
   return (
     <div 
       ref={setNodeRef} 
-      className={`group/quadrant relative flex flex-col arch-alcove rounded-[24px] bg-[var(--bg-surface)] border transition-all duration-300 overflow-hidden ${
+      className={`group/quadrant relative flex flex-col ui-well rounded-2xl border transition-all duration-300 overflow-hidden ${
         isOver 
           ? 'border-[var(--accent-primary)] ring-2 ring-[var(--accent-border)] shadow-[var(--shadow-lg)]' 
           : 'border-[var(--border-default)] shadow-[var(--shadow-sm)] hover:border-[var(--border-strong)]'
@@ -572,10 +572,10 @@ export const QuadrantCard = ({
       }}
     >
       {/* Top Specular Micro-Highlight Line */}
-      <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[var(--border-strong)]/40 to-transparent pointer-events-none" />
+      <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[var(--surface-specular)] to-transparent pointer-events-none" />
 
       {/* Header */}
-      <div className="relative z-10 flex items-center justify-between px-5 py-4 border-b border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/65">
+      <div className="relative z-10 flex items-center justify-between px-5 py-4 border-b border-[var(--border-default)] bg-[var(--bg-surface)]">
         <div className="flex items-center gap-2.5">
           {/* Crisp dot indicator */}
           <div 
@@ -600,12 +600,12 @@ export const QuadrantCard = ({
         </div>
 
         {/* Counter Badge & Add Button */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={onAddTaskClick}
             title="Click to add task to this quadrant"
-            className="font-mono text-xs px-2.5 py-0.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] tabular-nums transition-all font-semibold shadow-2xs cursor-pointer hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+            className="font-mono text-xs px-2.5 py-0.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] tabular-nums transition-all font-semibold shadow-2xs cursor-pointer hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] whitespace-nowrap shrink-0"
           >
             {qTasks.length === 0 ? 'Empty' : `${qDone} done · ${qTasks.length}`}
           </button>

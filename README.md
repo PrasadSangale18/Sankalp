@@ -17,7 +17,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-191919?style=for-the-badge&logo=typescript&logoColor=4EAA78)](https://www.typescriptlang.org/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Supabase%20Cloud%20Sync-191919?style=for-the-badge&logo=postgresql&logoColor=4EAA78)](https://supabase.com/)
 [![Offline First](https://img.shields.io/badge/Storage-100%25%20Local%20Dexie-2E7D5B?style=for-the-badge&logo=databricks&logoColor=white)](https://dexie.org/)
-[![Tests](https://img.shields.io/badge/Vitest-320%20Passed%20(62%20Suites)-4EAA78?style=for-the-badge&logo=vitest&logoColor=111613)](./src)
+[![Tests](https://img.shields.io/badge/Vitest-321%20Passed%20(62%20Suites)-4EAA78?style=for-the-badge&logo=vitest&logoColor=111613)](./src)
 [![Contributing](https://img.shields.io/badge/Contributing-Guide-191919?style=for-the-badge&logo=github&logoColor=4EAA78)](CONTRIBUTING.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4EAA78?style=for-the-badge)](LICENSE)
 
@@ -126,7 +126,7 @@ flowchart TD
 | **Local Database** | [Dexie.js](https://dexie.org/) (IndexedDB) | `^4.4.6` | Browser-native offline transactional DB (native PWA counterpart to SQLite `42%`) |
 | **Cloud Database** | [PostgreSQL via Supabase](https://supabase.com/) | *(Optional)* | **#1 Database** (`58%` all / `55%` 16+ yrs) — RLS isolation, PKCE auth, and `002_item_parity.sql` parity |
 | **Graph & Motion** | [D3.js](https://d3js.org/) / [Framer Motion](https://www.framer.com/motion/) | `7.9` / `14.1` | Interactive force-directed Mind Maps and restrained UI transitions |
-| **Testing** | [Vitest](https://vitest.dev/) | `^5.0.3` | **320 automated unit & integration tests across 62 test suites** |
+| **Testing** | [Vitest](https://vitest.dev/) | `^5.0.3` | **321 automated unit & integration tests across 62 test suites** |
 | **AI / LLM Providers** | **Anthropic · OpenAI · Google AI** | BYOK | Top 3 in SO 2026 (`75%` / `61%` admired Anthropic · `74%` / `42%` OpenAI · `55%` / `45%` Google AI) |
 | **Linter** | [oxlint](https://oxc.rs/) (Rust) | `^1.81.0` | Ultra-fast Rust-powered static linting (`271 files`, `0 errors` · Rust `67%` admired) |
 
@@ -185,7 +185,7 @@ npm run dev
 ```bash
 npm run check:safe   # Verify repo credential & secret safety guards
 npm run lint         # Run oxlint static analysis (271 files, 0 errors)
-npm test             # Run all 62 Vitest suites (320 unit & integration tests)
+npm test             # Run all 62 Vitest suites (321 unit & integration tests)
 npm run build        # Type-check with tsc -b and build production bundle
 ```
 

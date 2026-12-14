@@ -9,6 +9,8 @@ export const PATH_TO_SECTION: Record<string, string> = {
   '/tasks': 'matrix',
   '/matrix': 'matrix',
   '/todo': 'matrix',
+  '/list': 'list',
+  '/sheet': 'sheet',
   '/focus': 'focus',
   '/habits': 'habits',
   '/calendar': 'calendar',
@@ -87,6 +89,9 @@ export function resolveSectionAndTaskView(
   }
   if (targetSection === 'matrix') {
     return { activeSection: 'matrix', taskViewMode: 'matrix' };
+  }
+  if (targetSection === 'list' || targetSection === 'sheet') {
+    return { activeSection: 'tasks', taskViewMode: targetSection };
   }
   return { activeSection: targetSection, taskViewMode: currentTaskViewMode };
 }

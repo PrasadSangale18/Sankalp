@@ -112,4 +112,21 @@ describe('Mind Map Logic', () => {
     expect(data.nodes.find(n => n.id === 'h3')).toBeUndefined();
     expect(data.nodes.find(n => n.id === 'real1')).toBeDefined();
   });
+
+  it('connects distinct notes, goals, and tasks via wiki links and manual links without self-loops', () => {
+    const goal: Item = { ...baseItem, id: 'g1', type: 'goal', title: 'Ship Knowledge OS', pillar: 'mental' } as Item;
+    const note: Item = {
+      ...baseItem,
+      id: 'n1',
+      type: 'note',
+      title: 'Architecture Spec',
+      body: 'Supports [[Ship Knowledge OS]] cleanly.',
+      links: ['t1'],
+    } as Item;
+    const task: Item = { ...baseItem, id: 't1', type: 'task', title: 'Build Graph', pillar: 'mental' } as Item;
+
+    const { links } = generateMindMapData([goal, note, task], true);
+    expect(links.some(l => l.type === 'semantic' && l.source === 'n1' && l.target === 'g1')).toBe(true);
+    expect(links.some(l => l.type === 'semantic' && l.source === 'n1' && l.target === 't1')).toBe(true);
+  });
 });

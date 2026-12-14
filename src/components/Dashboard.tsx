@@ -56,7 +56,8 @@ import {
   Star,
   ShieldAlert,
   Eye,
-  EyeOff
+  EyeOff,
+  ListTodo
 } from 'lucide-react';
 import { PRODUCTIVITY_METHODS, type UtilityId } from './productivity/productivityMethodsData';
 import {
@@ -653,17 +654,47 @@ export const Dashboard: React.FC<DashboardProps> = ({
       <div className="w-full min-w-0 py-1 sm:py-3 flex flex-col gap-4 sm:gap-5">
         {/* Prahari Executive Hero Banner */}
         {standaloneMatrix ? (
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 pb-2 border-b border-[var(--border-subtle)]">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pt-1 pb-2">
             <div>
-              <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[var(--text-primary)] flex items-center gap-2">
-                <Grid3X3 size={20} className="text-[var(--accent-ink)]" />
+              <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[var(--text-primary)] flex items-center gap-2.5">
+                <Grid3X3 size={22} className="text-[var(--accent-ink)]" />
                 <span>Eisenhower Action Matrix</span>
               </h1>
-              <p className="text-xs text-[var(--text-secondary)] mt-0.5">
+              <p className="text-sm text-[var(--text-secondary)] mt-1 max-w-2xl">
                 Drag tasks across Q1 Do, Q2 Decide, Q3 Delegate, and Q4 Delete to prioritize execution.
               </p>
             </div>
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              {onViewChange && (
+                <div
+                  role="tablist"
+                  aria-label="Tasks & Matrix views"
+                  className="inline-flex items-center gap-1 p-1 rounded-xl border bg-[var(--bg-surface)] border-[var(--border-default)] shadow-[var(--shadow-sm)] select-none"
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={true}
+                    data-testid="workspace-tab-matrix"
+                    onClick={() => onViewChange('matrix')}
+                    className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap bg-[var(--accent-bg)] text-[var(--accent-ink)] border border-[var(--accent-border)]"
+                  >
+                    <Grid3X3 size={13} className="shrink-0" />
+                    <span>Matrix</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={false}
+                    data-testid="workspace-tab-list"
+                    onClick={() => onViewChange('list')}
+                    className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  >
+                    <ListTodo size={13} className="shrink-0" />
+                    <span>List</span>
+                  </button>
+                </div>
+              )}
               <button
                 type="button"
                 onClick={() => onAddTaskClick('do')}
@@ -676,7 +707,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigateSection('tasks')}
-                  className="h-9 px-3.5 rounded-xl text-xs font-semibold bg-[var(--bg-surface)] border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all cursor-pointer whitespace-nowrap"
+                  className="h-9 px-3.5 rounded-xl text-xs font-semibold bg-[var(--bg-surface)] border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] shadow-[var(--shadow-sm)] transition-all cursor-pointer whitespace-nowrap"
                 >
                   Back to Dashboard
                 </button>
@@ -1024,26 +1055,26 @@ export const Dashboard: React.FC<DashboardProps> = ({
           <div className="flex items-center gap-2">
             <Button
               type="button"
-              variant="subtle"
+              variant="ghost"
               size="pill"
               onClick={() => setShowPlaybook(true)}
-              className="text-xs font-bold flex items-center gap-1.5 shadow-2xs"
+              className="text-xs font-semibold flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-default)] bg-[var(--bg-surface)]/80"
               title={DECISION_FRAMEWORKS_LABEL}
             >
-              <BookOpen size={13} className="ui-icon-accent" />
+              <BookOpen size={13} className="text-[var(--text-tertiary)]" />
               <span>Methods ({DECISION_FRAMEWORKS_COUNT})</span>
             </Button>
 
             {onNavigateToUtils && (
               <Button
                 type="button"
-                variant="subtle"
+                variant="ghost"
                 size="pill"
                 onClick={() => onNavigateToUtils()}
-                className="text-xs font-bold flex items-center gap-1.5 shadow-2xs"
+                className="text-xs font-semibold flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-default)] bg-[var(--bg-surface)]/80"
                 title={`Open ${REGISTERED_UTILITIES_LABEL}`}
               >
-                <Sparkles size={13} className="ui-icon-accent" />
+                <Sparkles size={13} className="text-[var(--text-tertiary)]" />
                 <span>Hub ({REGISTERED_UTILITIES_COUNT} tools)</span>
               </Button>
             )}
