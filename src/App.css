@@ -199,19 +199,21 @@
   color: var(--text-primary);
 }
 
-/* Visible Keyboard Focus States */
+/* High-Contrast Keyboard Focus States (WCAG 2.4.7 / 2.4.13) */
 :focus-visible {
-  outline: 2px solid var(--accent-primary) !important;
+  outline: 2px solid var(--border-focus) !important;
   outline-offset: 2px !important;
 }
 
 button:focus-visible,
+[role="button"]:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 a:focus-visible {
-  outline: 2px solid var(--accent-primary) !important;
+  outline: 2px solid var(--border-focus) !important;
   outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px var(--accent-bg-strong) !important;
 }
 
 /* Mobile Touch Target & Input Standards (44x44px minimum + 16px prevents mobile auto-zoom) */

@@ -66,7 +66,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
 
   const colors = COLOR_CLASSES[colorScheme] || COLOR_CLASSES.green;
   const Component = onClick ? 'button' : 'div';
-  const interactiveProps = onClick ? { role: 'button' as const, tabIndex: 0 } : {};
+  const interactiveProps = onClick ? { type: 'button' as const } : {};
 
   const badgeStyle = isUp 
     ? 'status-badge-success'

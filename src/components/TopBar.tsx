@@ -112,9 +112,9 @@ export const TopBar: React.FC<TopBarProps> = ({
         )}
 
         <div className="flex items-center gap-1.5 sm:gap-2 whitespace-nowrap overflow-hidden min-w-0">
-          <h1 className={`${pageTitle === 'Dashboard' ? 'hidden sm:block' : 'block'} text-xs min-[380px]:text-sm sm:text-base font-bold text-[var(--text-primary)] tracking-tight truncate max-w-[118px] min-[380px]:max-w-[145px] sm:max-w-none`}>
+          <span className={`${pageTitle === 'Dashboard' ? 'hidden sm:block' : 'block'} text-xs min-[380px]:text-sm sm:text-base font-bold text-[var(--text-primary)] tracking-tight truncate max-w-[118px] min-[380px]:max-w-[145px] sm:max-w-none`}>
             {pageTitle}
-          </h1>
+          </span>
         </div>
       </div>
 

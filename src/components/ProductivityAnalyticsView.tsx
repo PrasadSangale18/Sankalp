@@ -35,11 +35,12 @@ import type { Item } from '../types';
 
 interface ProductivityAnalyticsViewProps {
   onNavigate?: (section: string) => void;
+  headingLevel?: 'h1' | 'h2';
 }
 
 const ONE_DAY = 24 * 60 * 60 * 1000;
 
-export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps> = ({ onNavigate }) => {
+export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps> = ({ onNavigate, headingLevel = 'h1' }) => {
   const items = useStore(state => state.items);
   const updateItem = useStore(state => state.updateItem);
   const archiveItem = useStore(state => state.archiveItem);
@@ -463,10 +464,17 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
               Lv. {playerLevel} {playerTitle}
             </span>
           </div>
-          <h1 className="page-title mt-2 flex items-center gap-2">
-            <Trophy className="w-6 h-6" style={{ color: 'var(--accent-ink)' }} />
-            Dashboard of Life: Action Scoreboard
-          </h1>
+          {headingLevel === 'h2' ? (
+            <h2 className="page-title mt-2 flex items-center gap-2">
+              <Trophy className="w-6 h-6" style={{ color: 'var(--accent-ink)' }} />
+              Dashboard of Life: Action Scoreboard
+            </h2>
+          ) : (
+            <h1 className="page-title mt-2 flex items-center gap-2">
+              <Trophy className="w-6 h-6" style={{ color: 'var(--accent-ink)' }} />
+              Dashboard of Life: Action Scoreboard
+            </h1>
+          )}
           <p className="text-secondary mt-1">
             First Principles of Action: Minimizing latency from intention to execution across 2nd Brain, Fitness &amp; Business.
           </p>

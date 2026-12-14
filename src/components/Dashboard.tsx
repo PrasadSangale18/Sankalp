@@ -866,7 +866,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
         {!standaloneMatrix && (
         <div className="grid gap-4 sm:gap-5 grid-cols-1 md:grid-cols-3">
           {/* Card 1: Q1 CRITICAL (Matching Prahari SIF Potential) */}
-          <div 
+          <button
+            type="button"
             onClick={() => {
               if (morningFrog) {
                 setFlowTask(morningFrog);
@@ -875,9 +876,9 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 onAddTaskClick('do');
               }
             }}
-            className="p-5 rounded-2xl border bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] border-[var(--border-default)] hover:border-red-500/50 transition-all cursor-pointer shadow-xs group select-none flex flex-col justify-between min-h-[124px]"
+            className="text-left p-5 rounded-2xl border bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] border-[var(--border-default)] hover:border-red-500/50 transition-all cursor-pointer shadow-xs group select-none flex flex-col justify-between min-h-[124px]"
           >
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between w-full">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-tertiary)] group-hover:text-red-500 transition-colors">
                 CRITICAL DO FIRST (Q1)
               </span>
@@ -902,14 +903,15 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 style={{ width: `${Math.min(100, (stats.q1DoTasks / 7) * 100)}%` }} 
               />
             </div>
-          </div>
+          </button>
 
           {/* Card 2: Q2 STRATEGIC FOCUS (Matching Prahari Non-SIF) */}
-          <div 
+          <button
+            type="button"
             onClick={() => onAddTaskClick('decide')}
-            className="p-5 rounded-2xl border bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] border-[var(--border-default)] hover:border-emerald-500/50 transition-all cursor-pointer shadow-xs group select-none flex flex-col justify-between min-h-[124px]"
+            className="text-left p-5 rounded-2xl border bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] border-[var(--border-default)] hover:border-emerald-500/50 transition-all cursor-pointer shadow-xs group select-none flex flex-col justify-between min-h-[124px]"
           >
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between w-full">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-tertiary)] group-hover:text-emerald-500 transition-colors">
                 STRATEGIC FOCUS (Q2)
               </span>
@@ -932,14 +934,15 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 style={{ width: `78%` }} 
               />
             </div>
-          </div>
+          </button>
 
           {/* Card 3: COMPLETED VELOCITY (Matching Prahari Total Reports) */}
-          <div 
+          <button
+            type="button"
             onClick={() => document.getElementById('action-scoreboard')?.scrollIntoView({ behavior: 'smooth' })}
-            className="p-5 rounded-2xl border bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] border-[var(--border-default)] hover:border-blue-500/50 transition-all cursor-pointer shadow-xs group select-none flex flex-col justify-between min-h-[124px]"
+            className="text-left p-5 rounded-2xl border bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-elevated)] border-[var(--border-default)] hover:border-blue-500/50 transition-all cursor-pointer shadow-xs group select-none flex flex-col justify-between min-h-[124px]"
           >
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between w-full">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-tertiary)] group-hover:text-blue-500 transition-colors">
                 ACTIVE QUEUE & VELOCITY
               </span>
@@ -962,7 +965,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 style={{ width: `${Math.min(100, stats.completionRate)}%` }} 
               />
             </div>
-          </div>
+          </button>
         </div>
         )}
 
@@ -980,7 +983,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
         {!standaloneMatrix && (
         <div id="action-scoreboard" className="pt-2">
           <React.Suspense fallback={<div className="p-6 text-center text-xs text-[var(--text-tertiary)]">Loading Action Scoreboard...</div>}>
-            <ProductivityAnalyticsView onNavigate={onNavigateSection} />
+            <ProductivityAnalyticsView onNavigate={onNavigateSection} headingLevel="h2" />
           </React.Suspense>
         </div>
         )}

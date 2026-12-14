@@ -21,3 +21,21 @@ Permanent reference so every change preserves Sankalp's visual identity.
    - Keep primary actions in thumb reach (bottom sheets & Center FAB bottom navigation).
 
 
+6. **Shadows, Spacing & Iconography**:
+   - **Soft Shadows**: Use wide blur (`20px–32px`) with low opacity (`16%–25%` alpha) rather than harsh dark shadows.
+   - **8pt Spacing Grid**: Standardize mobile padding (`16px–24px`), card gaps (`12px–16px`), and list rows (`>= 48px` height).
+   - **Consistent Icons**: Use uniform-stroke outline icons and crisp micro-loading states.
+7. **Forms, Lists & Optical Balance**:
+   - **Minimize Typing**: Prefer steppers (`- / +`), quick-select chips/pills, and segmented controls over manual text fields.
+   - **Grouped Lists**: Group settings/profile rows into distinct titled cards with leading icons instead of one flat list.
+   - **Optical Button Padding**: Slightly reduce right padding on `Label →` buttons so icon-trailing buttons look visually balanced.
+   - **AI Quick Chips**: Provide tap-ready pill options in assistant/copilot flows.
+8. **Color Balance & Active Tab States**:
+   - **60-30-10 Rule**: Keep 60% neutral canvas/surface, 30% secondary elevated surfaces, and 10% accent color.
+   - **Modern Iconography**: Use clean modern icons (e.g., sliders for filter, bookmark for save, paper-plane for send).
+   - **Tab Opacity Contrast**: Active tab at `100%` opacity with clear pill/background highlight; inactive tabs at `40%–60%` opacity.
+9. **Accessibility & WCAG AA Audit Rules (Talos Fixes)**:
+   - **Single `<h1>` Rule**: Only the active page header uses `<h1>` (`TopBar` chrome uses `<span>`; embedded `ProductivityAnalyticsView` in `Dashboard` uses `headingLevel="h2"`), followed logically by `<h2>` and `<h3>`.
+   - **High-Contrast Focus Rings**: Always use `outline: 2px solid var(--border-focus)` + subtle outer halo on `:focus-visible` across buttons, links, inputs, and interactive cards.
+   - **WCAG AA Text Contrast (`>= 4.5:1`)**: Keep `--text-tertiary`, `--text-muted`, and status chip inks bright enough in `Green Dark` (`#AEC0AC` / `#9BAF99` / `#8CE0A4`) and `Full Dark` (`#A6A6A6` / `#989898`).
+   - **Clean Button/Link Semantics**: Use native `<button type="button">` for interactive UI actions & clickable metric cards (never redundant `role="button"` on `<button>`), and `<a>` with `href` for external navigation.
