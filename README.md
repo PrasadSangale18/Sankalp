@@ -2,208 +2,247 @@
 
 <br />
 
-<img src="./public/favicon.svg" alt="Sankalp — Sovereign Life OS Logo" width="88" height="88" />
+<img src="./public/favicon.svg" alt="Sankalp Logo" width="84" height="84" />
 
 # SANKALP
 
-### **The Offline-First Sovereign Life OS — Strategy, Execution, Knowledge, Cash-Flow & Physical Vitality in One Unified Cockpit**
+### **An Offline-First Personal Operating System for Execution, Knowledge, Time, Habits & Cash-Flow**
 
-<p>
-  <strong>Plan Backward from Legacy Goals.</strong> · <strong>Lock One Task at a Time.</strong> · <strong>Measure What Matters.</strong>
-</p>
+*Unifying Life OS, Human OS, Second Brain, and Productivity OS principles in a local-first Progressive Web App.*
 
-[![React](https://img.shields.io/badge/React-19.2-191919?style=for-the-badge&logo=react&logoColor=4EAA78)](https://react.dev/)
-[![Node.js](https://img.shields.io/badge/Node.js-Runtime%20%26%20Tooling-191919?style=for-the-badge&logo=nodedotjs&logoColor=4EAA78)](https://nodejs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-6.0-191919?style=for-the-badge&logo=typescript&logoColor=4EAA78)](https://www.typescriptlang.org/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Supabase%20Cloud%20Sync-191919?style=for-the-badge&logo=postgresql&logoColor=4EAA78)](https://supabase.com/)
-[![Offline First](https://img.shields.io/badge/Storage-100%25%20Local%20Dexie-2E7D5B?style=for-the-badge&logo=databricks&logoColor=white)](https://dexie.org/)
-[![Tests](https://img.shields.io/badge/Vitest-321%20Passed%20(62%20Suites)-4EAA78?style=for-the-badge&logo=vitest&logoColor=111613)](./src)
-[![Contributing](https://img.shields.io/badge/Contributing-Guide-191919?style=for-the-badge&logo=github&logoColor=4EAA78)](CONTRIBUTING.md)
+[![Live App](https://img.shields.io/badge/Live_App-aisankalp.vercel.app-2E7D5B?style=for-the-badge&logo=vercel&logoColor=white)](https://aisankalp.vercel.app/)
+[![React](https://img.shields.io/badge/React-19.2-191919?style=for-the-badge&logo=react&logoColor=72C68B)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6.0-191919?style=for-the-badge&logo=typescript&logoColor=72C68B)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-8.3-191919?style=for-the-badge&logo=vite&logoColor=72C68B)](https://vitejs.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3-191919?style=for-the-badge&logo=tailwindcss&logoColor=72C68B)](https://tailwindcss.com/)
+[![IndexedDB](https://img.shields.io/badge/Local_DB-Dexie_4.4-191919?style=for-the-badge&logo=databricks&logoColor=72C68B)](https://dexie.org/)
+[![Tests](https://img.shields.io/badge/Vitest-324_Passed_(62_Suites)-2E7D5B?style=for-the-badge&logo=vitest&logoColor=white)](./src)
 [![License: MIT](https://img.shields.io/badge/License-MIT-4EAA78?style=for-the-badge)](LICENSE)
 
 <br />
 
-[Quick Start](#quick-start) · [Core Workflow](#the-5-step-core-workflow) · [Cash-Flow Engine](#personal-cash-flow-engine) · [Sankalp Connect & FitConnect](#sankalp-connect--fitconnect) · [Architecture](#architecture--technology-stack)
+[Live Prototype](https://aisankalp.vercel.app/) · [Capabilities](#core-capabilities) · [Architecture](#architecture) · [Quick Start](#quick-start) · [Developer Guide](docs/DEVELOPER_GUIDE.md) · [Contributing](CONTRIBUTING.md)
+
+<br />
+
+<img src="./public/og-preview.png" alt="Sankalp Execution Command Center Preview" width="820" />
 
 </div>
 
 ---
 
-> **Why Sankalp?** Most productivity tools scatter your tasks, finances, fitness telemetry, notes, and calendar across five paid subscriptions that mine your behavior in the cloud. **Sankalp** unifies high-leverage execution, a bi-directional second brain, personal cash-flow discipline, circadian deep work, and peer accountability in a **zero-latency, offline-first PWA** that you own outright.
->
-> **If Sankalp sharpens your daily execution, please consider giving it a ⭐ on GitHub — it directly fuels further open-source development.**
+## Why Sankalp Exists
+
+Most knowledge workers scatter daily responsibilities across separate task lists, note apps, habit trackers, countdown timers, spreadsheets, and personal finance logs. Constant context switching increases decision fatigue and disconnects daily work from long-term goals.
+
+**Sankalp** consolidates planning, focused execution, and personal reflection into a single browser-native workspace that prioritizes **clarity, speed, and data ownership**:
+
+- **Zero Mandatory Account or Cloud Lock-In:** Runs immediately in browser IndexedDB (`Dexie.js`) with full offline PWA support.
+- **Calm, Distraction-Free Interface:** No advertising scripts, third-party analytics trackers, or noisy notification spam.
+- **Built Around Action:** Converts unstructured thoughts directly into hierarchical tasks, time blocks, and focus sprints across five balanced pillars (**Body, Mind, Social, Spirit, Money**).
 
 ---
 
-## What Makes Sankalp Different
+## Core Capabilities
 
-* **Zero Cloud Lock-In, Instant Speed:** IndexedDB (`Dexie 4.4`) + `Zustand 5.0` keeps every keystroke, drag-and-drop card move, mind-map edit, and ledger update instantaneous offline — with optional Supabase sync only when you want it.
-* **Three Adaptive Executive Themes with Locked Brand Identity:** Switch cleanly between **Green Dark** (`#101510`), **Full Dark OLED** (`#191919`), and **High-Contrast Light** (`#F8FAFC`) while preserving Sankalp's fixed `#191919 / #4EAA78 / #ECECEC` chevron-diamond crest.
-* **Action-First Design:** From a **1-Task Focus Lock** with live urge parking to a **Quick Capture Modal** (`Q` / `C`) and **1-Click Money Action Queueing**, every screen converts reflection into concrete scheduled execution.
-* **Built-In Sovereign Proof-of-Work (`Connect` & `FitConnect`):** Track and benchmark your real execution XP and physical metrics — and measure peer states side-by-side without algorithmic social clutter.
+Sankalp separates **what is implemented today**, **optional BYOK/cloud integrations**, and **future roadmap items** clearly:
 
----
+### Implemented Modules
 
-## The 5-Step Core Workflow
+| Module | Routes | What It Does |
+| :--- | :--- | :--- |
+| **Executive Command Center** | `/` · `/dashboard` · `/today` | Surfaces the deterministic `#1 Next Best Action`, inline 2-minute micro-starter timer, distraction parking lot, 10-second completion **Undo**, progressive-disclosure Action Scoreboard, and CSV/XLSX Data Sheet. |
+| **Tasks & Eisenhower Matrix** | `/matrix` · `/tasks` · `/list` · `/sheet` | Drag-and-drop prioritization (**Do, Decide, Delegate, Delete**) with parent → child → nested subtask hierarchy, quick-capture (`Q` / `C`), deadlines, and pillar filters. |
+| **Notes, Mind Maps & Journal** | `/notes` · `/canvas` · `/journal` | Independent long-form Markdown notes with `[[Wiki Links]]` (free from mandatory categorization), dedicated per-note interactive D3 force/tree Mind Maps, date-indexed Journal Calendar, and 19 embeddable productivity tools. |
+| **Deep Work & Circadian Calendar** | `/focus` · `/calendar` | Single-task Focus Cockpit with Pomodoro timers, distraction-shield guardrails, urge parking, Web Audio acoustic feedback, and Day / Week / Month time blocking. |
+| **Growth Hub & Cash-Flow Engine** | `/habits` · `/study` · `/fitness` | Atomic habit streaks, LeetCode-style Skills Practice Arena, SM-2 Spaced Repetition flashcards, body vitality metrics, career tracker, and a local 50/30/20 **Personal Cash-Flow Engine** with 1-click Matrix queueing. |
+| **Connect & FitConnect** | `/connect` · `/fitconnect` | Proof-of-work and biometric summary cards alongside peer output state comparisons with delta benchmarks. |
+| **Theme & Accessibility System** | Global | Switch cleanly between **Green Dark** (`#0D120F`), **Full Dark Charcoal** (`#191919`–`#2D2D2D`), and **Full Light** (`#F6F8FB`) with WCAG AA verified contrast (`>= 4.5:1`), high-contrast dual focus rings, semantic link/button landmarks, and a 5-slot mobile navigation bar. |
 
-Sankalp organizes daily life into a clean, progressive **5-step core cadence**:
+### Optional Integrations (BYOK / Self-Configured)
 
-| Step | Workspace | What It Solves |
-| :---: | :--- | :--- |
-| **1** | **Executive Dashboard** (`/`) | Clean command center combining **1-Task Focus Lock**, **Dashboard of Life: Action Scoreboard**, and embedded **Data Sheet (XLS / CSV)**. |
-| **2** | **Tasks, Subtasks & Matrix** (`/matrix`) | Drag-and-drop **Do / Decide / Delegate / Delete** prioritization, parent -> child -> nested subtask trees, and **Matrix \| List** filters (incl. 2-Min & Eat That Frog). |
-| **3** | **Standalone Notes, Mind Maps & Tools** (`/notes`, `/mindmap`, `/journal`) | Independent long-form Keep/Markdown notes + `[[Wiki Links]]`, separate **Note-Linked Mind Maps** with 4-tier visual depth, dedicated **Daily Journal**, and **Productivity Tools (19)**. |
-| **4** | **Human, Skills, Study & Career OS** (`/habits`) | Atomic streaks, **Skills Practice Arena** (LeetCode-style drills), **SM-2 Spaced Repetition Study**, **Body Vitality**, **Career Pipeline**, and **Personal Cash-Flow Engine**. |
-| **5** | **Calendar & Deep Work Cockpit** (`/calendar`) | **Day (24h) / Week / Month** circadian scheduling, Pomodoro flow sprints, distraction urge parking, and tactile audio feedback. |
+- **Supabase PostgreSQL Cloud Sync:** Optional PKCE authentication and multi-device synchronization via an outbox queue (`supabase/schema.sql`) protected by Row-Level Security (`RLS`).
+- **Bring-Your-Own-Key (BYOK) AI Assistance:** Optional task/goal decomposition helper stored strictly in active-tab `sessionStorage` (`src/utils/aiKeyStorage.ts`) and cleared automatically on sign-out.
 
-```text
-+--------------------+      +---------------------------------------------+
-| CORE WORKFLOW      |      | EISENHOWER EXECUTION ENGINE                 |
-| 1. Dashboard       |      +----------------------+----------------------+
-| 2. Tasks & Matrix  | ---> | Q1: DO FIRST         | Q2: DECIDE           |
-| 3. Notes & MindMap |      | Urgent & Important   | Deep Strategic Work  |
-| 4. Skills & Habits |      +----------------------+----------------------+
-| 5. Calendar & Flow |      | Q3: DELEGATE         | Q4: DELETE           |
-|                    |      | Ops & Coordination   | Noise & Distractions |
-+--------------------+      +----------------------+----------------------+
-```
+### Roadmap
+
+- Interactive multi-device conflict resolution UI for offline edits across concurrent sessions.
+- Automated Playwright end-to-end regression coverage in CI across desktop (`1280px`) and mobile (`375px`) viewports.
+- Dedicated Python/FastAPI microservice for background scheduling and heavy AI workflows (opt-in companion).
 
 ---
 
-## Personal Cash-Flow Engine
-
-Embedded natively inside **Skills & Habits -> Cash-Flow Engine** (and linked from Career & Execution):
-
-* **Live Telemetry Strip:** Computes **Monthly Inflow**, **Fixed + Variable Living Burn**, **Wealth Retained & Savings Rate %**, **Idle Unallocated Cash**, and **Emergency Runway (Months)** in real time.
-* **50 / 30 / 20 Cash Discipline Bars:** Automatically benchmarks Fixed Needs (`<= 50%`), Variable Wants (`<= 30%`), and Wealth Retained / Deployed (`>= 20%`).
-* **Multi-Currency Ledger (`₹ INR`, `$ USD`, `€ EUR`):** Add, filter (`All`, `Inflow`, `Fixed`, `Variable`, `Invest`), and audit transactions locally (`localStorage` persisted, zero bank credential scraping).
-* **Turn Metrics Into Tasks:** 1-click **"Queue Surplus Sweep"** or **"Queue Burn Audit"** pushes concrete Money-pillar tasks directly into your Eisenhower Matrix.
-
----
-
-## Sankalp Connect & FitConnect
-
-Accessible in the sidebar (`/connect` and `/fitconnect`) with a **Public Profile Preview** toggle and sharable summary cards:
-
-### Career Connect (`/connect`)
-* **Verified Execution Strip:** Surfaces real completed tasks, Deep Work hours, Second-Brain note count, and gamified Execution XP directly from your Sankalp store.
-* **Network State Directory ("Measure People Output"):** Add, search, edit, and compare peers' measured output states (`Role`, `Tasks Shipped`, `Deep Work hrs/wk`, `Execution XP`, `Availability`) with instant **+/- Delta Benchmarks** against your own stats.
-
-### FitConnect (`/fitconnect`)
-* **Biometric & Strength Telemetry:** Log weight, body fat %, daily protein (g), sleep duration, steps, resting heart rate, Bench/Squat/Deadlift PRs, and 5K run pace with historical delta badges.
-* **FitConnect Peer Roster:** Record and compare other athletes' measured states (`Weight`, `BF%`, `Protein`, `RHR`, `SBD Total`, `5K time`) alongside live head-to-head delta bars.
-
----
-
-## Architecture & Technology Stack
+## Architecture
 
 ```mermaid
 flowchart TD
-    UI["React 19.2 + Tailwind CSS v4.3 UI"]
-    Store["Zustand 5.0 Global State Store"]
-    Dexie["Dexie 4.4 Offline IndexedDB"]
-    Engines["Cash-Flow, Gamification & Peer State Engines"]
-    Sync["Outbox Queue + Optional Supabase Sync"]
-    D3["D3.js 7.9 Mind Map Graph"]
-    DnD["dnd-kit Matrix Engine"]
+    UI["React 19 + Tailwind CSS v4 UI"]
+    Store["Zustand 5 State Store (src/store/)"]
+    Dexie["Dexie 4.4 IndexedDB (src/db/index.ts)"]
+    Outbox["Transactional Outbox Queue"]
+    Sync["Cursor-Paginated Sync Engine (src/utils/syncEngine.ts)"]
+    Supabase["Optional Supabase PostgreSQL + RLS (supabase/)"]
+    Visuals["D3.js Mind Maps & dnd-kit Drag-and-Drop"]
 
-    UI --> Store
-    Store --> Dexie
-    Dexie --> Sync
-    UI --> Engines
-    UI --> D3
-    UI --> DnD
+    UI <--> Store
+    UI --> Visuals
+    Store <--> Dexie
+    Dexie --> Outbox
+    Outbox --> Sync
+    Sync -.->|"Optional TLS / PKCE"| Supabase
 ```
 
-| Layer | Technology | Version | Role |
-| :--- | :--- | :--- | :--- |
-| **Web Runtime** | [Node.js](https://nodejs.org/) | `v18+` | **#1 Web Technology** (`46%` all / `44%` 16+ yrs) — build, scripts, and dev toolchain |
-| **UI Framework** | [React](https://react.dev/) | `^19.2.8` | **#2 Web Framework** (`42%` all / `36%` 16+ yrs) — concurrent UI, Radix primitives, mobile `100dvh` shell |
-| **Languages** | [TypeScript](https://www.typescriptlang.org/) / JS / HTML / CSS / SQL / Bash | `~6.0.2` | Top-ranked consensus languages (`62%` JS, `58%` SQL, `58%` HTML/CSS, `51%` Shell, `44%` TS) |
-| **Bundler & PWA** | [Vite](https://vitejs.dev/) | `^8.3.0` | Fast HMR, chunk splitting, and offline PWA precaching (`vite-plugin-pwa`) |
-| **Styling** | [Tailwind CSS](https://tailwindcss.com/) | `^4.3.3` | Semantic tokens across Green Dark, Full Dark OLED, and Light themes |
-| **State Engine** | [Zustand](https://zustand.docs.pmnd.rs/) | `^5.0.15` | Instant reactive state updates across workspace modules |
-| **Local Database** | [Dexie.js](https://dexie.org/) (IndexedDB) | `^4.4.6` | Browser-native offline transactional DB (native PWA counterpart to SQLite `42%`) |
-| **Cloud Database** | [PostgreSQL via Supabase](https://supabase.com/) | *(Optional)* | **#1 Database** (`58%` all / `55%` 16+ yrs) — RLS isolation, PKCE auth, and `002_item_parity.sql` parity |
-| **Graph & Motion** | [D3.js](https://d3js.org/) / [Framer Motion](https://www.framer.com/motion/) | `7.9` / `14.1` | Interactive force-directed Mind Maps and restrained UI transitions |
-| **Testing** | [Vitest](https://vitest.dev/) | `^5.0.3` | **321 automated unit & integration tests across 62 test suites** |
-| **AI / LLM Providers** | **Anthropic · OpenAI · Google AI** | BYOK | Top 3 in SO 2026 (`75%` / `61%` admired Anthropic · `74%` / `42%` OpenAI · `55%` / `45%` Google AI) |
-| **Linter** | [oxlint](https://oxc.rs/) (Rust) | `^1.81.0` | Ultra-fast Rust-powered static linting (`271 files`, `0 errors` · Rust `67%` admired) |
-
-> **Stack Discipline (Stack Overflow 2026 Locked Blueprint):** Sankalp locks its core to **TypeScript / JS / HTML / CSS / SQL / Bash**, **Node.js + React 19**, **PostgreSQL (Supabase) + IndexedDB (Dexie)**, and **Rust-powered tooling (`oxlint`, Vite/Rolldown)**. AI features prioritize **Anthropic → OpenAI → Google AI**. **Python / FastAPI** (`39%` #1 AI language, `61%` admired framework) is reserved strictly for any future server-side AI microservice.
+For deeper technical internals (Dexie tables, chunk loading resilience, Workbox PWA precaching, and route resolution), see the **[Developer & Architecture Guide](docs/DEVELOPER_GUIDE.md)**.
 
 ---
 
-## Keyboard Shortcuts
+## Technology Stack
 
-<details open>
-<summary><strong>Universal Command & Execution Shortcuts</strong></summary>
-
-| Shortcut | Action | Scope |
+| Layer | Choice | Package / Source |
 | :--- | :--- | :--- |
-| `Ctrl + K` / `Cmd + K` | Command Palette & Universal Jump | Global |
-| `Q` / `C` | Open Redesigned Quick Capture Modal | Global |
-| `Ctrl + Shift + S` | Toggle / Pin Navigation Sidebar | Global |
-| `Escape` | Close active modal, drawer, or peek preview | Global |
-| `1` – `5` | Filter active matrix by Life Pillar | Tasks & Matrix |
-| `[[` | Autocomplete & link any Second-Brain note | Notes Editor |
-| `Tab` / `Enter` | Add child / sibling branch node | Mind Map |
-
-</details>
+| **Frontend Framework** | React `19.2` + TypeScript `6.0` | `react`, `react-dom`, `typescript` |
+| **Build & PWA** | Vite `8.3` + `vite-plugin-pwa` | `vite`, Workbox SW generation |
+| **Styling & Design System** | Tailwind CSS `4.3` + CSS Custom Tokens | `tailwindcss`, `@radix-ui/*` primitives |
+| **State Management** | Zustand `5.0` | `zustand` (`src/store/index.ts`) |
+| **Offline Persistence** | Dexie `4.4` (IndexedDB) | `dexie` (`src/db/index.ts`) |
+| **Optional Cloud DB & Auth** | Supabase PostgreSQL (RLS + PKCE) | `@supabase/supabase-js`, `supabase/` |
+| **Visualization & Drag-Drop** | D3.js `7.9`, dnd-kit, Framer Motion | `d3`, `@dnd-kit/core`, `framer-motion` |
+| **Testing & Static Analysis** | Vitest `5.0` + Oxlint `1.81` + `tsc -b` | `vitest`, `oxlint` |
 
 ---
 
-## Data Sovereignty & Privacy Guard
+## Project Structure
 
-* **100% Offline First:** Works on flights, subways, and air-gapped machines without creating an account.
-* **No Behavioral Tracking:** Zero third-party analytics SDKs, ad pixels, or opaque telemetry calls.
-* **Built-In Safety & Backup:** Pre-import workspace validation prevents corrupt snapshots; export a complete JSON backup anytime via **Settings -> Backup & Restore**.
+```text
+Sankalp/
+├── .github/
+│   ├── ISSUE_TEMPLATE/          # Bug report, feature request, and security contact config
+│   ├── pull_request_template.md # Standardized PR verification checklist
+│   └── workflows/               # CI quality gate (ci.yml) & GitHub Pages deploy (deploy.yml)
+├── docs/
+│   ├── DEVELOPER_GUIDE.md       # Technical architecture, IndexedDB schema & sync lifecycle
+│   ├── SYSTEM_ARCHITECTURE.md   # Layered system diagram and engineering notes
+│   └── DESIGN_SYSTEM.md         # Component styling & token documentation
+├── public/                      # PWA icons, favicon.svg, og-preview.png, 404.html, robots.txt
+├── scripts/
+│   └── check-safe.cjs           # Automated repository secret & hygiene guard
+├── src/
+│   ├── components/              # Feature UI (dashboard, focus, matrix, notes, growth, connect, ui)
+│   ├── contexts/                # Floating focus timer context provider
+│   ├── data/                    # Productivity frameworks registry & domain catalogs
+│   ├── db/                      # Dexie IndexedDB schema, migrations & demo seed data
+│   ├── store/                   # Zustand store, backup import/export & outbox mutations
+│   ├── theme/                   # Theme persistence & semantic palette tokens
+│   ├── types/                   # Shared TypeScript interfaces (Item, User, ThemeMode)
+│   └── utils/                   # Sync engine, prioritization, SM-2 study, wiki-links, security audit
+├── supabase/
+│   ├── schema.sql               # Core RLS-isolated PostgreSQL schema
+│   ├── migrations/              # Parity schema migrations (002_item_parity.sql)
+│   └── rls-test.sql             # Row-Level Security verification queries
+├── .env.example                 # Optional Supabase & base-path environment template
+├── CHANGELOG.md                 # Chronological release and engineering log
+├── CODE_OF_CONDUCT.md           # Contributor Covenant v2.1
+├── CONTRIBUTING.md              # Local workflow, guidelines, and PR verification rules
+├── DESIGN_RULES.md              # Protected theme, contrast, focus & layout rules
+├── LICENSE                      # MIT License
+├── SECURITY.md                  # Security architecture & private vulnerability reporting
+├── package.json                 # Dependencies and workspace scripts
+├── vercel.json                  # Security headers (CSP, HSTS, XFO) & explicit SPA rewrites
+└── vite.config.ts               # Build splitting, PWA config & CSS fallback sanitization
+```
 
 ---
 
 ## Quick Start
 
 ### Prerequisites
-* **Node.js** `v18+` and **npm**
+- **Node.js** `v18+` (Node `22` used in CI)
+- **npm** `v9+`
 
-### Local Setup
+### 1. Clone and Install
 
 ```bash
-# 1. Clone Sankalp
 git clone https://github.com/PrasadSangale18/Sankalp.git
 cd Sankalp
-
-# 2. Install dependencies
 npm install
+```
 
-# 3. Launch local development server (http://localhost:5173)
+### 2. Run Locally
+
+```bash
 npm run dev
 ```
 
-### Verification Commands
+Open `http://localhost:5173`. Sankalp boots immediately into **Local-First Mode** with no `.env` file or login account needed.
+
+### 3. Optional Environment Variables
+
+Copy `.env.example` to `.env` **only** if enabling multi-device Supabase authentication and PostgreSQL sync:
 
 ```bash
-npm run check:safe   # Verify repo credential & secret safety guards
-npm run lint         # Run oxlint static analysis (271 files, 0 errors)
-npm test             # Run all 62 Vitest suites (321 unit & integration tests)
-npm run build        # Type-check with tsc -b and build production bundle
+cp .env.example .env
+```
+
+| Variable | Required? | Purpose |
+| :--- | :---: | :--- |
+| `VITE_SUPABASE_URL` | No | Supabase project URL for optional cloud sync & PKCE auth |
+| `VITE_SUPABASE_ANON_KEY` | No | Supabase public anon key (protected by Row-Level Security) |
+| `VITE_BASE_PATH` | No | Override base path (`/` on Vercel, `/Sankalp/` on GitHub Pages) |
+
+Never commit `.env` files or personal API keys. Run `npm run check:safe` before pushing to verify clean repository hygiene.
+
+---
+
+## Available Scripts
+
+```bash
+npm run dev          # Start Vite development server (--host)
+npm run check:safe   # Run secret, JWT, service-role, and tracked-file safety checks
+npm run lint         # Run Oxlint static analysis across src/
+npm test             # Run all 62 Vitest suites (324 unit & integration tests)
+npm run build        # Run strict TypeScript check (tsc -b) and build production bundle
+npm run preview      # Preview production dist/ bundle locally on port 4173
 ```
 
 ---
 
-## Contributing, Security & License
+## Data Sovereignty, Authentication & Security
 
-Issues, UI/UX refinements, and pull requests are welcome!
+- **Local-First Persistence:** Tasks, notes, mind maps, focus sessions, and cash-flow records live inside IndexedDB (`LifeOSDatabase`) on your device. Full JSON workspace snapshots can be exported or restored via **Settings → Backup & Restore**.
+- **Authentication:** Unconfigured deployments use instant device-local workspace entry with zero external calls. When Supabase env vars are provided, sign-in uses OAuth/email **PKCE** (`supabaseClient.ts`).
+- **Hardened Response Headers:** Deployed builds enforce `Content-Security-Policy`, `Strict-Transport-Security`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, and `Permissions-Policy` via `vercel.json`.
+- **Vulnerability Disclosure:** Please report security concerns privately following [`SECURITY.md`](SECURITY.md).
 
-* **Contributing:** Read our [Contributing Guide](CONTRIBUTING.md) for setup, workflow, and PR verification checks.
-* **Code of Conduct:** Please follow our [Code of Conduct](CODE_OF_CONDUCT.md).
-* **Security:** See our [Security Policy](SECURITY.md) for responsible disclosure and privacy guarantees.
-* **License:** Released under the [MIT License](LICENSE).
+---
 
-<div align="center">
+## Deployment
 
-Built with discipline by **[Prasad Sangale](https://github.com/PrasadSangale18)** · Released under the **[MIT License](LICENSE)**
+### Vercel (Primary)
+1. Import the repository into Vercel with the default **Vite** preset (`npm run build`, output directory `dist`).
+2. `vite.config.ts` detects `VERCEL=1` automatically and sets `base: '/'`.
+3. `vercel.json` serves static assets, rewrites valid SPA routes to `/index.html`, and returns HTTP `404` (`public/404.html`) for unknown URLs.
 
-**Found Sankalp useful? Tap ⭐ Star at the top right to bookmark and support the project!**
+### GitHub Pages
+- `.github/workflows/deploy.yml` builds and publishes `./dist` using repository base path `/Sankalp/` when triggered on `main` pushes or `workflow_dispatch`. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as GitHub repository secrets only if you want cloud sync enabled on Pages.
 
-</div>
+---
+
+## Keyboard Shortcuts
+
+| Shortcut | Action | Scope |
+| :--- | :--- | :--- |
+| `Ctrl + K` / `Cmd + K` | Command Palette & Universal Jump | Global |
+| `Q` / `C` | Open Quick Capture Modal | Global |
+| `Ctrl + Shift + S` | Toggle / Pin Sidebar | Global |
+| `Escape` | Close active dialog, drawer, or popover | Global |
+| `1` – `5` | Filter matrix by Life Pillar | Tasks & Matrix |
+| `[[` | Insert wiki link between notes | Notes Editor |
+| `Tab` / `Enter` | Add child / sibling branch node | Mind Map |
+
+---
+
+## Contributing & License
+
+Contributions focused on code clarity, offline reliability, accessibility, and clean UX are welcome. Read **[CONTRIBUTING.md](CONTRIBUTING.md)** and our **[Code of Conduct](CODE_OF_CONDUCT.md)** before opening a pull request.
+
+Released under the **[MIT License](LICENSE)** · Maintained by **[Prasad Sangale](https://github.com/PrasadSangale18)**.

@@ -1,0 +1,32 @@
+name: Feature Request
+description: Propose a workflow enhancement or UX improvement aligned with Sankalp's Life OS mission
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Friction
+      description: What workflow gap or friction does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe how it should fit cleanly into existing modules without adding bloat.
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: Primary Module
+      options:
+        - Executive Dashboard
+        - Tasks & Eisenhower Matrix
+        - Notes & Mind Maps
+        - Deep Work & Calendar
+        - Skills, Habits & Cash-Flow
+        - Connect & FitConnect
+        - Accessibility / UI System
+        - Sync & Storage

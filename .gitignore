@@ -26,8 +26,9 @@ dist-ssr
 # Project specific
 /import-data/
 .env
+.env.*
+!.env.example
 /legacy/
-.vercel
 .vercel
 edge_temp_profile/
 fresh_profile*/

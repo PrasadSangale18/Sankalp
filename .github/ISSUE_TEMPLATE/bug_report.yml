@@ -1,0 +1,50 @@
+name: Bug Report
+description: Report an unexpected behavior, UI defect, or accessibility issue in Sankalp
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Please share concise details so we can reproduce and fix it quickly.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug.
+      placeholder: When clicking...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      value: |
+        1. Open Sankalp at ...
+        2. Navigate to ...
+        3. Click ...
+    validations:
+      required: true
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Theme Mode
+      options:
+        - Green Dark
+        - Full Dark (Charcoal)
+        - Full Light
+        - All / Unknown
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser & Viewport
+      placeholder: e.g., Chrome 131 on Windows 11 (Desktop 1280px) or Safari iOS (375px)
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmation
+      options:
+        - label: I confirmed this does not include personal API keys or private account tokens.
+          required: true
