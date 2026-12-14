@@ -90,7 +90,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 dark:via-white/15 to-transparent" />
 
       {/* Ambient Radial Color Glow (Prahari Subtle Lighting) */}
-      <div className={`absolute -top-12 -right-12 w-32 h-32 rounded-full pointer-events-none blur-2xl opacity-40 dark:opacity-20 transition-opacity ${colors.glow}`} />
+      <div className={`absolute -top-12 -right-12 w-36 h-36 rounded-full pointer-events-none blur-2xl opacity-45 dark:opacity-35 transition-opacity ${colors.glow}`} />
 
       {/* Top Row: Title in Monospace Small Caps on Left, Soft Colored Icon on Right (Prahari Layout) */}
       <div className="relative z-10 flex items-center justify-between gap-2 mb-2">

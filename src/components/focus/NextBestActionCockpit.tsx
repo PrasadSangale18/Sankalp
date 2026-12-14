@@ -257,9 +257,9 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
           Answers: What to do, Why it matters, 2-Min Next Action, Time, Avoid.
           ========================================================================= */}
       <div 
-        className="w-full rounded-2xl border bg-[var(--bg-surface)] border-[var(--border-default)] hover:border-[var(--accent-primary)]/40 shadow-xs transition-all overflow-hidden relative"
+        className="w-full rounded-2xl border bg-[var(--bg-surface)] border-[var(--border-default)] hover:border-[var(--accent-primary)]/40 shadow-[var(--shadow-md)] transition-all overflow-hidden relative"
         style={{
-          backgroundImage: 'radial-gradient(ellipse at top right, rgba(245, 158, 11, 0.05), transparent 70%)',
+          backgroundImage: 'radial-gradient(ellipse at top right, rgba(245, 158, 11, 0.06), transparent 70%)',
         }}
       >
         {/* Top Status Bar: Priority Badge + Life Pillar + Focus Mode Toggle */}
@@ -334,8 +334,9 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
               ========================================================================= */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-1">
             {/* 1. Why it matters (Goal / Purpose) */}
-            <div className="p-3.5 sm:p-4 rounded-xl bg-[var(--bg-surface-elevated)]/70 border border-[var(--border-subtle)] flex flex-col justify-between">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--text-tertiary)] flex items-center gap-1.5">
+            <div className="relative overflow-hidden p-3.5 sm:p-4 rounded-xl bg-[var(--bg-surface-elevated)]/85 border border-amber-500/20 shadow-[var(--shadow-sm)] flex flex-col justify-between">
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-amber-500/50 via-amber-400/20 to-transparent" />
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
                 <Target size={12} className="text-amber-500" />
                 <span>1. Why It Matters</span>
               </span>
@@ -345,8 +346,9 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
             </div>
 
             {/* 2. Smallest Next Action (2-Min Micro-Starter) */}
-            <div className="p-3.5 sm:p-4 rounded-xl bg-[var(--bg-surface-elevated)]/70 border border-[var(--border-subtle)] flex flex-col justify-between">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--text-tertiary)] flex items-center gap-1.5">
+            <div className="relative overflow-hidden p-3.5 sm:p-4 rounded-xl bg-[var(--bg-surface-elevated)]/85 border border-emerald-500/20 shadow-[var(--shadow-sm)] flex flex-col justify-between">
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-emerald-500/50 via-emerald-400/20 to-transparent" />
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
                 <Zap size={12} className="text-emerald-500" />
                 <span>2. 2-Min Micro-Start</span>
               </span>
@@ -356,8 +358,9 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
             </div>
 
             {/* 3. Estimated Block & Energy */}
-            <div className="p-3.5 sm:p-4 rounded-xl bg-[var(--bg-surface-elevated)]/70 border border-[var(--border-subtle)] flex flex-col justify-between">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--text-tertiary)] flex items-center gap-1.5">
+            <div className="relative overflow-hidden p-3.5 sm:p-4 rounded-xl bg-[var(--bg-surface-elevated)]/85 border border-blue-500/20 shadow-[var(--shadow-sm)] flex flex-col justify-between">
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-blue-500/50 via-blue-400/20 to-transparent" />
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 flex items-center gap-1.5">
                 <Clock size={12} className="text-blue-500" />
                 <span>3. Time Block</span>
               </span>
@@ -367,8 +370,9 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
             </div>
 
             {/* 4. Distraction Shield Rule */}
-            <div className="p-3.5 sm:p-4 rounded-xl bg-[var(--bg-surface-elevated)]/70 border border-[var(--border-subtle)] flex flex-col justify-between">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--text-tertiary)] flex items-center gap-1.5">
+            <div className="relative overflow-hidden p-3.5 sm:p-4 rounded-xl bg-[var(--bg-surface-elevated)]/85 border border-rose-500/20 shadow-[var(--shadow-sm)] flex flex-col justify-between">
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-rose-500/50 via-rose-400/20 to-transparent" />
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 flex items-center gap-1.5">
                 <ShieldAlert size={12} className="text-rose-500" />
                 <span>4. Distraction Shield</span>
               </span>

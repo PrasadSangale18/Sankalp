@@ -1,4 +1,4 @@
-import React, { useState, useRef, useMemo, useEffect, useCallback, lazy, Suspense } from 'react';
+import React, { useState, useRef, useMemo, useEffect, useCallback } from 'react';
 import { 
   Plus, 
   Trash2, 
@@ -29,7 +29,6 @@ import {
   ArrowLeft,
   ArrowRight,
   Brain,
-  Flame,
   Workflow,
   CheckSquare,
   Briefcase
