@@ -214,16 +214,16 @@ a:focus-visible {
   outline-offset: 2px !important;
 }
 
-/* Mobile Touch Target Standards (40-44px) */
+/* Mobile Touch Target & Input Standards (44x44px minimum + 16px prevents mobile auto-zoom) */
 @media (max-width: 768px) {
   .btn-base, .btn-primary, .btn-secondary, .btn-danger {
-    min-height: 42px;
+    min-height: 44px;
     padding: 10px 16px;
     font-size: 14px;
   }
-  .ui-input, .ui-select {
-    min-height: 42px;
-    font-size: 14px;
+  .ui-input, .ui-select, input:not([type="checkbox"]):not([type="radio"]), textarea, select {
+    min-height: 44px;
+    font-size: 16px;
   }
   .segmented-nav {
     display: flex;

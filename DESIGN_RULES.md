@@ -14,6 +14,10 @@ Permanent reference so every change preserves Sankalp's visual identity.
 4. **Logo & Branding**:
    - Never alter logo colors when switching to Light UI.
    - Center the `SANKALP` wordmark in `TopBar` on mobile (`Dashboard`) as well as desktop.
-5. **Mobile TopBar**:
+5. **Mobile TopBar & Mobile UX**:
    - Hide the Focus Timer / clock button on mobile (`hidden sm:flex`); keep it desktop-only.
+   - Minimum `44x44px` touch targets for mobile buttons/controls.
+   - Use `16px` font-size on mobile inputs/selects/textareas (`@media (max-width: 768px)`) to prevent browser auto-zoom.
+   - Keep primary actions in thumb reach (bottom sheets & Center FAB bottom navigation).
+
 
