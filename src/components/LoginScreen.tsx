@@ -23,7 +23,15 @@ import {
   ShieldCheck,
   Compass,
   ArrowLeft,
-  Zap
+  Zap,
+  Check,
+  Database,
+  Layers,
+  Clock,
+  FileText,
+  HelpCircle,
+  ExternalLink,
+  Code2
 } from 'lucide-react';
 
 interface LoginScreenProps {
@@ -312,8 +320,54 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
       </div>
       <div className="login-grid-overlay" />
 
+      {/* Top Navigation Bar (Semantic Landmark) */}
+      <header className="login-topbar">
+        <div className="login-topbar-inner">
+          <a href="#top" style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none' }} aria-label="Sankalp Home">
+            <SankalpLogo variant="full" size={30} />
+          </a>
+
+          <nav className="login-nav" aria-label="Primary navigation">
+            <a href="#capabilities" className="login-nav-link">Capabilities</a>
+            <a href="#pricing" className="login-nav-link">Free Access</a>
+            <a href="#privacy" className="login-nav-link">Privacy &amp; Terms</a>
+            <a href="#faq" className="login-nav-link">FAQ</a>
+            <a href="#contact" className="login-nav-link">Contact</a>
+            <a
+              href="https://github.com/PrasadSangale18/Sankalp"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="login-nav-link"
+              style={{ gap: 5 }}
+            >
+              <span>GitHub</span>
+              <ExternalLink size={12} aria-hidden="true" />
+            </a>
+          </nav>
+
+          {!hasSupabase ? (
+            <button
+              type="button"
+              onClick={handleGuestEntry}
+              disabled={isLoading}
+              className="login-nav-cta"
+            >
+              <span>Launch Workspace</span>
+              <ArrowRight size={14} aria-hidden="true" />
+            </button>
+          ) : (
+            <a href="#auth-panel" className="login-nav-cta">
+              <span>Sign In</span>
+              <ArrowRight size={14} aria-hidden="true" />
+            </a>
+          )}
+        </div>
+      </header>
+
+      {/* Main Content Landmark */}
+      <main id="top" className="login-main">
       {/* Main Two-Column Container */}
-      <main className="login-container">
+      <div className="login-container">
         
         {/* Left Column: Brand & Animated 5-Pillar Constellation */}
         <div className="login-hero-col">
@@ -363,26 +417,31 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
         </div>
 
         {/* Right Column: Authentication Card */}
-        <div className="login-panel-col reveal-2">
+        <div id="auth-panel" className="login-panel-col reveal-2">
           <div className="auth-card">
             
             {/* Dynamic Auth Header */}
             <div className="auth-header">
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', marginBottom: 6 }}>
                 <h2 className="auth-title">
                   {!hasSupabase 
                     ? 'Welcome to Sankalp.' 
                     : mode === 'signin' ? 'Welcome back.' : mode === 'signup' ? 'Create workspace.' : mode === 'magic' ? 'Passwordless Link.' : 'Reset Password.'}
                 </h2>
-                {hasSupabase ? (
-                  <span className="ui-pill whitespace-nowrap shrink-0" style={{ color: '#10B981', borderColor: 'rgba(16,185,129,0.25)', fontSize: 10 }}>
-                    Cloud Sync Active
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                  <span className="ui-pill whitespace-nowrap shrink-0" style={{ color: '#10B981', borderColor: 'rgba(16,185,129,0.28)', fontSize: 10 }}>
+                    Free · MIT
                   </span>
-                ) : (
-                  <span className="ui-pill whitespace-nowrap shrink-0" style={{ color: 'var(--login-accent)', borderColor: 'var(--login-accent-border)', fontSize: 10 }}>
-                    Local-First Engine
-                  </span>
-                )}
+                  {hasSupabase ? (
+                    <span className="ui-pill whitespace-nowrap shrink-0" style={{ color: '#10B981', borderColor: 'rgba(16,185,129,0.25)', fontSize: 10 }}>
+                      Cloud Sync Active
+                    </span>
+                  ) : (
+                    <span className="ui-pill whitespace-nowrap shrink-0" style={{ color: 'var(--login-accent)', borderColor: 'var(--login-accent-border)', fontSize: 10 }}>
+                      Local-First Engine
+                    </span>
+                  )}
+                </div>
               </div>
               
               <p className="auth-subtitle">
@@ -741,25 +800,248 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
             {/* Honest Security Posture Footer */}
             <div className="auth-telemetry-strip">
               <div className="auth-telemetry-item">
-                <Zap size={11} color="var(--login-accent)" />
+                <Zap size={11} color="var(--login-accent)" aria-hidden="true" />
                 <span>{hasSupabase ? 'PKCE Cloud Auth' : 'Local-First Mode'}</span>
               </div>
-              <span>•</span>
+              <span aria-hidden="true">•</span>
               <div className="auth-telemetry-item">
-                <ShieldCheck size={11} color="#10B981" />
+                <ShieldCheck size={11} color="#10B981" aria-hidden="true" />
                 <span>{hasSupabase ? 'Postgres RLS Isolated' : 'Device IndexedDB'}</span>
               </div>
-              <span>•</span>
+              <span aria-hidden="true">•</span>
               <div className="auth-telemetry-item">
-                <Compass size={11} color="#3B82F6" />
+                <Compass size={11} color="#3B82F6" aria-hidden="true" />
                 <span>4 Life Pillars</span>
               </div>
+            </div>
+
+            {/* Quiet Local Storage & Privacy Notice */}
+            <div className="login-privacy-banner" role="note" aria-label="Privacy and local storage notice">
+              <strong>Privacy &amp; Cookie Notice:</strong> Sankalp uses zero third-party ad or analytics cookies. Notes, tasks, and metrics persist locally in browser IndexedDB (plus optional encrypted sync).{' '}
+              <a href="#privacy">Read Privacy Policy &amp; Terms</a>.
             </div>
 
           </div>
         </div>
 
+      </div>
+
+      {/* Capabilities Section */}
+      <section id="capabilities" className="login-section" aria-labelledby="capabilities-heading">
+        <div className="login-section-header">
+          <span className="login-section-eyebrow">Connected Ecosystem</span>
+          <h2 id="capabilities-heading" className="login-section-title">Everything aligned from goals to daily execution</h2>
+          <p className="login-section-subtitle">
+            Instead of scattering priorities across disconnected apps, Sankalp combines task hierarchy, long-form second-brain notes, deep focus blocks, habits, and cash-flow clarity inside one offline-capable workspace.
+          </p>
+        </div>
+
+        <div className="login-cards-grid">
+          <article className="login-info-card">
+            <h3><Layers size={16} color="var(--login-accent)" aria-hidden="true" /> Eisenhower Task Hierarchy</h3>
+            <p>
+              Organize parent goals, subtasks, dependencies, and deadlines across Do, Decide, Delegate, and Delete quadrants with live priority filtering and quick-capture shortcuts.
+            </p>
+          </article>
+
+          <article className="login-info-card">
+            <h3><FileText size={16} color="#3B82F6" aria-hidden="true" /> Independent Notes &amp; Mind Maps</h3>
+            <p>
+              Write unrestricted long-form Markdown notes without forced categories, and attach dedicated per-note visual mind maps whenever you need structured knowledge graphs.
+            </p>
+          </article>
+
+          <article className="login-info-card">
+            <h3><Clock size={16} color="#F59E0B" aria-hidden="true" /> Deep Work &amp; Circadian Blocking</h3>
+            <p>
+              Lock onto a single priority task with customizable Pomodoro and deep-work timers, park distracting urges cleanly, and review daily time-blocked routines.
+            </p>
+          </article>
+
+          <article className="login-info-card">
+            <h3><Compass size={16} color="#10B981" aria-hidden="true" /> Skills, Fitness &amp; Cash-Flow Engine</h3>
+            <p>
+              Measure progress across Body, Mind, Social, Spirit, and Money — tracking personal cash-flow discipline, structured skills practice, and peer accountability metrics.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      {/* Transparent Pricing & Open-Source Trust */}
+      <section id="pricing" className="login-section" aria-labelledby="pricing-heading">
+        <div className="login-section-header">
+          <span className="login-section-eyebrow">Pricing &amp; Verification</span>
+          <h2 id="pricing-heading" className="login-section-title">100% Free Forever. Open Source under MIT.</h2>
+          <p className="login-section-subtitle">
+            No subscriptions, no paywalled productivity modules, and no data monetization. Use Sankalp free in your browser or self-host the repository.
+          </p>
+        </div>
+
+        <div className="login-two-col">
+          <div className="login-info-card">
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+              <h3>Sovereign Local Workspace</h3>
+              <span style={{ fontSize: 18, fontWeight: 800, color: '#10B981' }}>$0 / Free</span>
+            </div>
+            <p>Runs immediately on your device via browser IndexedDB with full offline PWA support.</p>
+            <ul className="login-feature-list">
+              <li><Check size={15} color="#10B981" style={{ flexShrink: 0, marginTop: 2 }} aria-hidden="true" /><span>All 14+ modules included: Matrix, Notes, Mind Maps, Focus, Habits &amp; Cash-Flow</span></li>
+              <li><Check size={15} color="#10B981" style={{ flexShrink: 0, marginTop: 2 }} aria-hidden="true" /><span>Three adaptive themes: Green Dark, Neutral Charcoal Dark &amp; Light</span></li>
+              <li><Check size={15} color="#10B981" style={{ flexShrink: 0, marginTop: 2 }} aria-hidden="true" /><span>Instant JSON &amp; Markdown export so you never lose data ownership</span></li>
+            </ul>
+          </div>
+
+          <div className="login-info-card">
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+              <h3>Optional Cloud Sync &amp; BYOK AI</h3>
+              <span style={{ fontSize: 18, fontWeight: 800, color: 'var(--login-accent)' }}>Free · MIT</span>
+            </div>
+            <p>Connect your own Supabase PostgreSQL project or AI key whenever multi-device sync is needed.</p>
+            <ul className="login-feature-list">
+              <li><Check size={15} color="var(--login-accent)" style={{ flexShrink: 0, marginTop: 2 }} aria-hidden="true" /><span>Row-Level Security (RLS) isolated per-user Postgres sync</span></li>
+              <li><Check size={15} color="var(--login-accent)" style={{ flexShrink: 0, marginTop: 2 }} aria-hidden="true" /><span>Session-only Bring-Your-Own-Key support for Gemini or OpenAI helpers</span></li>
+              <li><Check size={15} color="var(--login-accent)" style={{ flexShrink: 0, marginTop: 2 }} aria-hidden="true" /><span>Auditable source code available for inspection on GitHub</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="login-trust-strip" aria-label="Security and quality verification badges">
+          <div className="login-trust-badge">
+            <ShieldCheck size={17} color="#10B981" aria-hidden="true" />
+            <span>Zero Ad-Tracking Cookies</span>
+          </div>
+          <div className="login-trust-badge">
+            <Code2 size={17} color="var(--login-accent)" aria-hidden="true" />
+            <span>MIT Open-Source Codebase</span>
+          </div>
+          <div className="login-trust-badge">
+            <Database size={17} color="#3B82F6" aria-hidden="true" />
+            <span>Offline-First IndexedDB Vault</span>
+          </div>
+          <div className="login-trust-badge">
+            <CheckCircle2 size={17} color="#10B981" aria-hidden="true" />
+            <span>321 Automated Tests Verified</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Privacy Policy, Cookie Notice & Terms */}
+      <section id="privacy" className="login-section" aria-labelledby="privacy-heading">
+        <div className="login-section-header">
+          <span className="login-section-eyebrow">Privacy, Storage &amp; Terms</span>
+          <h2 id="privacy-heading" className="login-section-title">Clear data sovereignty with zero hidden tracking</h2>
+          <p className="login-section-subtitle">
+            Transparency is built into the architecture. Here is exactly what is stored and how your workspace operates.
+          </p>
+        </div>
+
+        <div className="login-two-col">
+          <article className="login-info-card">
+            <h3><ShieldCheck size={16} color="#10B981" aria-hidden="true" /> Privacy &amp; Cookie Disclosure</h3>
+            <p>
+              Sankalp operates without advertising pixels, behavioral profiling, or cross-site tracking cookies. Your tasks, notes, journal logs, and financial records are stored locally in your browser&apos;s IndexedDB (`Dexie`), while `localStorage` remembers only essential workspace preferences such as your chosen theme.
+            </p>
+          </article>
+
+          <article className="login-info-card">
+            <h3><FileText size={16} color="var(--login-accent)" aria-hidden="true" /> Terms &amp; Open-Source License</h3>
+            <p>
+              Sankalp is released as free open-source software under the MIT License. You retain complete ownership of every note, task, mind map, and ledger entry you create, with built-in export tools and open access to the source code on GitHub.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section id="faq" className="login-section" aria-labelledby="faq-heading">
+        <div className="login-section-header">
+          <span className="login-section-eyebrow">FAQ</span>
+          <h2 id="faq-heading" className="login-section-title">Frequently Asked Questions</h2>
+        </div>
+
+        <div className="login-two-col">
+          <article className="login-info-card">
+            <h3><HelpCircle size={15} color="var(--login-accent)" aria-hidden="true" /> Where is my personal data stored?</h3>
+            <p>
+              By default, 100% of your workspace stays privately inside your device&apos;s browser IndexedDB storage. If you connect optional Supabase credentials, synced records remain protected by per-user database security rules.
+            </p>
+          </article>
+
+          <article className="login-info-card">
+            <h3><HelpCircle size={15} color="var(--login-accent)" aria-hidden="true" /> Does Sankalp cost anything or require signup?</h3>
+            <p>
+              No. Click &ldquo;Enter Local Workspace&rdquo; above to start immediately with zero account creation or credit card required. All features are free and open source under the MIT License.
+            </p>
+          </article>
+
+          <article className="login-info-card">
+            <h3><HelpCircle size={15} color="var(--login-accent)" aria-hidden="true" /> Can I install it and work offline?</h3>
+            <p>
+              Yes. Sankalp ships as an installable Progressive Web App (PWA) with service-worker caching so you can capture tasks, write notes, and run deep-work timers without an internet connection.
+            </p>
+          </article>
+
+          <article className="login-info-card">
+            <h3><HelpCircle size={15} color="var(--login-accent)" aria-hidden="true" /> How do I contact support or report a bug?</h3>
+            <p>
+              You can open an issue, feature request, or security report directly on the official GitHub repository linked in the footer below.
+            </p>
+          </article>
+        </div>
+      </section>
       </main>
+
+      {/* Semantic Footer & Contact Landmark */}
+      <footer id="contact" className="login-footer" role="contentinfo">
+        <div className="login-footer-inner">
+          <div>
+            <SankalpLogo variant="full" size={28} />
+            <p style={{ margin: '12px 0 10px', fontSize: 13.5, lineHeight: 1.6, color: 'var(--login-text-secondary)', maxWidth: 400 }}>
+              Sankalp is a free, open-source Human Operating System built for intentional planning, second-brain clarity, and daily execution.
+            </p>
+            <p style={{ margin: 0, fontSize: 12, color: 'var(--login-text-tertiary)' }}>
+              Free &amp; Open Source · MIT License · Local-First Architecture
+            </p>
+          </div>
+
+          <div>
+            <h3>Explore</h3>
+            <ul className="login-footer-links">
+              <li><a href="#top" className="login-footer-link">Workspace Entry</a></li>
+              <li><a href="#capabilities" className="login-footer-link">Capabilities</a></li>
+              <li><a href="#pricing" className="login-footer-link">Pricing &amp; License</a></li>
+              <li><a href="#privacy" className="login-footer-link">Privacy Policy &amp; Terms</a></li>
+              <li><a href="#faq" className="login-footer-link">FAQ</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>Contact &amp; Open Source</h3>
+            <ul className="login-footer-links">
+              <li>
+                <a href="https://github.com/PrasadSangale18/Sankalp" target="_blank" rel="noopener noreferrer" className="login-footer-link">
+                  GitHub Repository
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/PrasadSangale18/Sankalp/issues/new" target="_blank" rel="noopener noreferrer" className="login-footer-link">
+                  Support &amp; Bug Reports
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/PrasadSangale18/Sankalp/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer" className="login-footer-link">
+                  Contributing Guide
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/PrasadSangale18/Sankalp/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" className="login-footer-link">
+                  MIT License
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 };
