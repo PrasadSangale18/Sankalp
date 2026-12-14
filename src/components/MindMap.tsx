@@ -12,6 +12,8 @@ export interface MindMapProps {
   initialBoardId?: string;
   initialView?: 'mindmap' | 'canvas' | 'tree' | 'graph';
   onNavigateToNotes?: () => void;
+  activeNoteId?: string | null;
+  onSelectNoteMap?: (noteId: string | null) => void;
 }
 
 /**
@@ -24,7 +26,9 @@ export const MindMap: React.FC<MindMapProps> = ({
   onNewItem,
   initialBoardId,
   initialView = 'mindmap',
-  onNavigateToNotes
+  onNavigateToNotes,
+  activeNoteId = null,
+  onSelectNoteMap,
 }) => {
   const [activeEngine, setActiveEngine] = useState<'mindmap' | 'graph' | 'tree'>(
     initialView === 'canvas' ? 'mindmap' : initialView
@@ -89,6 +93,9 @@ export const MindMap: React.FC<MindMapProps> = ({
           {activeEngine === 'mindmap' && (
           <HyperMindMapView 
             onEditTask={onEditTask}
+            activeNoteId={activeNoteId}
+            onSelectNoteMap={onSelectNoteMap}
+            onNavigateToNotes={onNavigateToNotes}
           />
         )}
 

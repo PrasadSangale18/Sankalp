@@ -158,11 +158,12 @@
   --hl-coral: #ffe4e6;
   --hl-coral-text: #be123c;
 
-  /* Elevation Shadows */
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
-  --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06), 0 1px 4px rgba(15, 23, 42, 0.03);
-  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.08), 0 4px 10px rgba(15, 23, 42, 0.04);
-  --shadow-modal: 0 24px 60px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(226, 232, 240, 0.9);
+  /* Elevation Shadows (Prahari-Inspired 3D Bevel + Soft Directional Depth) */
+  --surface-specular: rgba(255, 255, 255, 0.92);
+  --shadow-sm: inset 0 1px 0 var(--surface-specular), 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+  --shadow-md: inset 0 1px 0 var(--surface-specular), 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-lg: inset 0 1px 0 var(--surface-specular), 0 16px 36px -6px rgba(15, 23, 42, 0.11), 0 4px 12px rgba(15, 23, 42, 0.05);
+  --shadow-modal: 0 24px 60px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(226, 232, 240, 0.95);
 
   /* Grid Line */
   --grid-line: rgba(148, 163, 184, 0.12);
@@ -201,21 +202,22 @@
   --font-serif: 'DM Serif Display', Georgia, serif;
   --font-mono: 'IBM Plex Mono', 'JetBrains Mono', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Surfaces */
+  /* 5-Layer Forest Green Surfaces (Canvas -> Sidebar -> Card -> Elevated -> Interactive) */
   --bg-base: #101510;
   --bg-canvas: #101510;
-  --bg-sidebar: #101510;
-  --bg-topbar: rgba(16, 21, 16, 0.92);
-  --bg-surface: #171E18;
-  --bg-surface-elevated: #1F2920;
-  --bg-surface-hover: #253427;
-  --bg-surface-active: #2D4030;
+  --bg-sidebar: #151C16;
+  --bg-topbar: rgba(21, 28, 22, 0.92);
+  --bg-surface: #1B231C;
+  --bg-surface-elevated: #222D23;
+  --bg-surface-hover: #2A382C;
+  --bg-surface-active: #324435;
   --bg-overlay: rgba(8, 12, 8, 0.86);
+  --surface-specular: rgba(255, 255, 255, 0.05);
 
   /* Borders */
-  --border-subtle: #222E23;
-  --border-default: #2F3E30;
-  --border-strong: #425543;
+  --border-subtle: rgba(163, 184, 155, 0.10);
+  --border-default: rgba(163, 184, 155, 0.18);
+  --border-strong: rgba(114, 198, 139, 0.30);
   --border-focus: #72C68B;
 
   /* Typography */
@@ -286,11 +288,11 @@
   --hl-coral: rgba(244, 63, 94, 0.15);
   --hl-coral-text: #fda4af;
 
-  /* Elevation Shadows */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.7);
-  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  /* Elevation Shadows (Prahari-Inspired 3D Bevel + Ambient Depth) */
+  --shadow-sm: inset 0 1px 0 var(--surface-specular), 0 2px 6px rgba(0, 0, 0, 0.35), 0 6px 18px -4px rgba(0, 0, 0, 0.32);
+  --shadow-md: inset 0 1px 0 var(--surface-specular), 0 8px 24px -4px rgba(0, 0, 0, 0.52), 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-lg: inset 0 1px 0 var(--surface-specular), 0 16px 38px -6px rgba(0, 0, 0, 0.68), 0 4px 12px rgba(0, 0, 0, 0.38);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(114, 198, 139, 0.14);
 
   /* Grid Line */
   --grid-line: rgba(255, 255, 255, 0.03);
@@ -328,21 +330,22 @@
   --font-serif: 'DM Serif Display', Georgia, serif;
   --font-mono: 'JetBrains Mono', 'IBM Plex Mono', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Surfaces (Warm Charcoal Step Layering: #191919 -> #202020 -> #252525 -> #2E2E2E) */
+  /* 5-Layer Warm Charcoal Surfaces (#191919 -> #202020 -> #262729 -> #2F3033 -> #36383C) */
   --bg-base: #191919;
   --bg-canvas: #191919;
   --bg-sidebar: #202020;
   --bg-topbar: rgba(32, 32, 32, 0.94);
-  --bg-surface: #252525;
-  --bg-surface-elevated: #2E2E2E;
-  --bg-surface-hover: #2E2E2E;
-  --bg-surface-active: #363636;
+  --bg-surface: #262729;
+  --bg-surface-elevated: #2F3033;
+  --bg-surface-hover: #36383C;
+  --bg-surface-active: #3F4146;
   --bg-overlay: rgba(18, 18, 18, 0.82);
+  --surface-specular: rgba(255, 255, 255, 0.055);
 
   /* Borders */
-  --border-subtle: rgba(255, 255, 255, 0.06);
-  --border-default: rgba(255, 255, 255, 0.08);
-  --border-strong: #333333;
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-default: rgba(255, 255, 255, 0.11);
+  --border-strong: #45464A;
   --border-focus: #4EAA78;
 
   /* Typography */
@@ -413,11 +416,11 @@
   --hl-coral: rgba(244, 63, 94, 0.16);
   --hl-coral-text: #FECDD3;
 
-  /* Elevation Shadows (Restrained depth, relying primarily on surface steps) */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
-  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.30);
-  --shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.38);
-  --shadow-modal: 0 18px 48px rgba(0, 0, 0, 0.50), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  /* Elevation Shadows (Prahari-Inspired Charcoal Depth + Specular Top Catch) */
+  --shadow-sm: inset 0 1px 0 var(--surface-specular), 0 2px 6px rgba(0, 0, 0, 0.28), 0 6px 16px -4px rgba(0, 0, 0, 0.25);
+  --shadow-md: inset 0 1px 0 var(--surface-specular), 0 8px 22px -4px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.22);
+  --shadow-lg: inset 0 1px 0 var(--surface-specular), 0 14px 34px -6px rgba(0, 0, 0, 0.48), 0 4px 10px rgba(0, 0, 0, 0.28);
+  --shadow-modal: 0 18px 48px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.1);
 
   /* Grid Line */
   --grid-line: rgba(255, 255, 255, 0.03);
@@ -1393,7 +1396,9 @@ button, a {
 [data-theme="full-dark"] .arch-alcove,
 .theme-green-dark .arch-alcove,
 .theme-full-dark .arch-alcove {
-  box-shadow: 0 12px 36px -6px rgba(0, 0, 0, 0.55);
+  box-shadow: 
+    0 12px 32px -6px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 var(--surface-specular, rgba(255, 255, 255, 0.05));
 }
 
 .bullnose-pill {
@@ -1451,11 +1456,20 @@ button, a {
   color: var(--text-primary);
 }
 
-.ui-card {
+.ui-card,
+.glass-panel {
   background-color: var(--card);
   border: 1px solid var(--border);
   color: var(--card-foreground);
   box-shadow: var(--shadow-sm);
+}
+
+#main-content {
+  background-image: radial-gradient(
+    ellipse 75% 38% at 50% -4%,
+    color-mix(in srgb, var(--accent-primary) 9%, transparent),
+    transparent 70%
+  );
 }
 
 .ui-border {

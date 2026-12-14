@@ -86,6 +86,9 @@ export const MetricCard: React.FC<MetricCardProps> = ({
       className={`group relative flex flex-col justify-between p-5 rounded-2xl text-left transition-all duration-200 outline-none overflow-hidden bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-sm)] hover:shadow-[var(--shadow-md)] hover:border-[var(--border-strong)] hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--border-focus)] focus-visible:ring-offset-2 cursor-pointer ${className}`}
       style={style}
     >
+      {/* Top Specular Bevel Hairline (Prahari Dimensional Catch) */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 dark:via-white/15 to-transparent" />
+
       {/* Ambient Radial Color Glow (Prahari Subtle Lighting) */}
       <div className={`absolute -top-12 -right-12 w-32 h-32 rounded-full pointer-events-none blur-2xl opacity-40 dark:opacity-20 transition-opacity ${colors.glow}`} />
 

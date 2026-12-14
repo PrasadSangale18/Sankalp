@@ -12,6 +12,7 @@ import {
   BookOpen,
 } from 'lucide-react';
 import { useStore } from '../../store';
+import { SkillsPracticeArena } from './SkillsPracticeArena';
 
 export interface Flashcard {
   id: string;
@@ -53,6 +54,7 @@ const DEFAULT_CARDS: Flashcard[] = [
 
 export const FlashcardsStudyTab: React.FC = () => {
   const addItem = useStore((s) => s.addItem);
+  const [studyMode, setStudyMode] = useState<'arena' | 'flashcards'>('arena');
 
   const [cards, setCards] = useState<Flashcard[]>(() => {
     try {
@@ -162,7 +164,36 @@ export const FlashcardsStudyTab: React.FC = () => {
   const ss = String(secondsLeft % 60).padStart(2, '0');
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+    <div className="space-y-4">
+      <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-sm)]">
+        <button
+          type="button"
+          onClick={() => setStudyMode('arena')}
+          className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+            studyMode === 'arena'
+              ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] shadow-xs'
+              : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+          }`}
+        >
+          Skills Practice Arena (LeetCode Drills)
+        </button>
+        <button
+          type="button"
+          onClick={() => setStudyMode('flashcards')}
+          className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+            studyMode === 'flashcards'
+              ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] shadow-xs'
+              : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+          }`}
+        >
+          Active Recall &amp; Study Timer
+        </button>
+      </div>
+
+      {studyMode === 'arena' ? (
+        <SkillsPracticeArena />
+      ) : (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
       {/* Left: Active Recall Flashcards */}
       <div className="lg:col-span-7 space-y-4">
         <div className="p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] space-y-4">
@@ -429,6 +460,8 @@ export const FlashcardsStudyTab: React.FC = () => {
           </div>
         </div>
       </div>
+    </div>
+      )}
     </div>
   );
 };

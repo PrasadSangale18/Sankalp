@@ -413,7 +413,21 @@ export const NotesWorkspace: React.FC<NotesWorkspaceProps> = ({ onOpenGlobalCapt
     { id: 'bullet', label: 'Bulleted list', icon: List, desc: 'Simple bullet point', insert: '\n- ' },
     { id: 'quote', label: 'Quote block', icon: Quote, desc: 'Callout quotation', insert: '\n> ' },
     { id: 'code', label: 'Code snippet', icon: Code, desc: 'Monospace code block', insert: '\n```\n\n```' },
-    { id: 'divider', label: 'Divider line', icon: Minus, desc: 'Horizontal line', insert: '\n---\n' }
+    { id: 'divider', label: 'Divider line', icon: Minus, desc: 'Horizontal line', insert: '\n---\n' },
+    {
+      id: 'micro',
+      label: 'Micro-Topic Outline',
+      icon: List,
+      desc: 'Topic → Sub-Topic → Micro-Topic hierarchy',
+      insert: '\n# Main Topic\n\n## 1. Sub-Topic\n- **Micro-Topic 1.1:** Key detail or formula\n- **Micro-Topic 1.2:** Example or application\n\n## 2. Sub-Topic\n- **Micro-Topic 2.1:** \n'
+    },
+    {
+      id: 'closing',
+      label: 'Closing The Day',
+      icon: CheckSquare,
+      desc: 'End-of-day wrap-up & tomorrow #1',
+      insert: '\n## Closing The Day\n- **Completed Today:** \n- **Carried Over:** \n- **Tomorrow’s #1 Priority:** \n'
+    }
   ].filter(cmd => cmd.label.toLowerCase().includes(slashQuery) || cmd.id.includes(slashQuery)), [slashQuery]);
 
   const applySlashCommand = (cmd: typeof slashCommands[0]) => {

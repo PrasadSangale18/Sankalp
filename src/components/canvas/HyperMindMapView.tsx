@@ -45,21 +45,35 @@ import { NotionDatabaseTableView } from './NotionDatabaseTableView';
 import { AIReasoningLabModal, AI_REASONING_MINDMAP_DATA } from './AIReasoningLabModal';
 const ProcrastinationLabModal = lazy(() => import('./ProcrastinationLabModal').then(m => ({ default: m.ProcrastinationLabModal })));
 import { SystemsThinkingLabModal, SYSTEMS_THINKING_MINDMAP_DATA } from './SystemsThinkingLabModal';
+import {
+  type MindMapNodeData,
+  getNoteMindMap,
+  saveNoteMindMap,
+  createMindMapForNote,
+  listAllNoteMindMapSummaries,
+} from '../../utils/noteMindMapStore';
 
-export interface MindMapNodeData {
-  id: string;
-  text: string;
-  isCollapsed?: boolean;
-  color?: string;
-  notes?: string;
-  children?: MindMapNodeData[];
-  icon?: string;
-  noteId?: string;
-  tags?: string[];
-  arrowLabel?: string;
-  pillar?: string;
-  status?: 'todo' | 'in-progress' | 'done';
-  parentId?: string;
+export type { MindMapNodeData };
+
+function hexToRgba(hex: string, alpha: number): string {
+  const clean = (hex || '').replace('#', '').trim();
+  if (clean.length === 3) {
+    const r = parseInt(clean[0] + clean[0], 16);
+    const g = parseInt(clean[1] + clean[1], 16);
+    const b = parseInt(clean[2] + clean[2], 16);
+    if (!Number.isNaN(r) && !Number.isNaN(g) && !Number.isNaN(b)) {
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+  }
+  if (clean.length === 6) {
+    const r = parseInt(clean.slice(0, 2), 16);
+    const g = parseInt(clean.slice(2, 4), 16);
+    const b = parseInt(clean.slice(4, 6), 16);
+    if (!Number.isNaN(r) && !Number.isNaN(g) && !Number.isNaN(b)) {
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+  }
+  return `rgba(46, 125, 91, ${alpha})`;
 }
 
 // Preset color themes for branch styling
@@ -2034,13 +2048,19 @@ export interface HyperMindMapViewProps {
   onSaveAsNote?: (title: string, content: string) => void;
   initialTemplate?: string;
   className?: string;
+  activeNoteId?: string | null;
+  onSelectNoteMap?: (noteId: string | null) => void;
+  onNavigateToNotes?: () => void;
 }
 
 export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
   onEditTask: _onEditTask,
   onSaveAsNote,
   initialTemplate = 'project-planning',
-  className = ''
+  className = '',
+  activeNoteId = null,
+  onSelectNoteMap,
+  onNavigateToNotes,
 }) => {
   const items = useStore(state => state.items);
   const addItem = useStore(state => state.addItem);
@@ -2048,6 +2068,18 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
 
   // Storage key
   const STORAGE_KEY = 'sankalp_mindmap_tree_v2';
+
+  const loadWorkspaceFallbackMap = (): MindMapNodeData => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        return JSON.parse(saved);
+      }
+    } catch {
+      // fallback
+    }
+    return TEMPLATES[initialTemplate]?.data || TEMPLATES['instagram-album-life']?.data || TEMPLATES['project-planning']?.data || INSTAGRAM_ALBUM_7_PILLARS_MINDMAP_DATA;
+  };
 
   // Notion Side-Peek Drawer State (Mindmap.so Image 2)
   const [showSidePeek, setShowSidePeek] = useState<boolean>(false);
@@ -2061,18 +2093,35 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
   // Outline Mode Style: 'notion-toggles' (Method 1) | 'standard'
   const [outlineStyle, setOutlineStyle] = useState<'notion-toggles' | 'standard'>('notion-toggles');
 
-  // State: Root Mind Map Data
+  // State: Root Mind Map Data (keyed by activeNoteId if associated with a Note, else Workspace map)
   const [rootData, setRootData] = useState<MindMapNodeData>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        return JSON.parse(saved);
-      }
-    } catch {
-      // fallback
+    if (activeNoteId) {
+      const existingNoteMap = getNoteMindMap(activeNoteId);
+      if (existingNoteMap) return existingNoteMap;
     }
-    return TEMPLATES[initialTemplate]?.data || TEMPLATES['instagram-album-life']?.data || TEMPLATES['project-planning']?.data || INSTAGRAM_ALBUM_7_PILLARS_MINDMAP_DATA;
+    return loadWorkspaceFallbackMap();
   });
+
+  // Render-time sync when activeNoteId prop changes (avoids setState-in-effect warnings and stale map leaks)
+  const [prevActiveNoteId, setPrevActiveNoteId] = useState<string | null>(activeNoteId);
+  if (activeNoteId !== prevActiveNoteId) {
+    setPrevActiveNoteId(activeNoteId);
+    if (activeNoteId) {
+      const existing = getNoteMindMap(activeNoteId);
+      if (existing) {
+        setRootData(existing);
+      } else {
+        const linkedNote = items.find((i) => i.id === activeNoteId);
+        if (linkedNote) {
+          setRootData(createMindMapForNote(linkedNote));
+        } else {
+          setRootData(loadWorkspaceFallbackMap());
+        }
+      }
+    } else {
+      setRootData(loadWorkspaceFallbackMap());
+    }
+  }
 
   // Active view mode: 'mindmap' (visual diagram) | 'outline' (bulleted hierarchical editor)
   const [viewMode, setViewMode] = useState<'mindmap' | 'outline'>('mindmap');
@@ -2128,14 +2177,36 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
   // Success Feedback Toast
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  // Save to localStorage on change
+  // Persist to Note-specific map registry or standalone Workspace map without altering Note prose
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(rootData));
+      if (activeNoteId) {
+        saveNoteMindMap(activeNoteId, rootData);
+      } else {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(rootData));
+      }
     } catch {
       // ignore
     }
-  }, [rootData]);
+  }, [rootData, activeNoteId]);
+
+  const linkedNote = useMemo(
+    () => (activeNoteId ? items.find((i) => i.id === activeNoteId && !i.deletedAt) || null : null),
+    [items, activeNoteId]
+  );
+
+  const noteMindMapOptions = useMemo(() => {
+    void rootData;
+    const notesMap = new Map(
+      items
+        .filter((i) => (i.type === 'note' || i.type === 'idea' || i.type === 'knowledge' || i.type === 'reference') && !i.deletedAt)
+        .map((n) => [n.id, n])
+    );
+    return listAllNoteMindMapSummaries().map((s) => ({
+      ...s,
+      noteTitle: notesMap.get(s.noteId)?.title || s.rootText,
+    }));
+  }, [items, rootData]);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -3466,6 +3537,65 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
         </div>
       </div>
 
+      {/* MIND MAP CONTEXT BAR: Workspace Map vs Note-Specific Mind Maps */}
+      <div className="min-h-[36px] border-b border-[var(--border-subtle)] bg-[var(--bg-surface-elevated)]/85 px-3 sm:px-4 py-1 flex items-center justify-between gap-2 flex-wrap z-20 shrink-0">
+        <div className="flex items-center gap-2 min-w-0 flex-wrap">
+          <span className="text-[10.5px] font-mono uppercase tracking-wider text-[var(--text-muted)] font-semibold shrink-0">
+            Map Scope:
+          </span>
+          <button
+            type="button"
+            onClick={() => onSelectNoteMap?.(null)}
+            className={`px-2.5 py-0.5 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
+              !activeNoteId
+                ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] shadow-2xs'
+                : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-subtle)]'
+            }`}
+          >
+            Workspace Mind Map
+          </button>
+
+          {noteMindMapOptions.length > 0 && (
+            <div className="flex items-center gap-1 flex-wrap">
+              <span className="text-[10.5px] text-[var(--text-muted)] px-1">Note Maps:</span>
+              {noteMindMapOptions.slice(0, 6).map((opt) => (
+                <button
+                  key={opt.noteId}
+                  type="button"
+                  onClick={() => onSelectNoteMap?.(opt.noteId)}
+                  className={`px-2.5 py-0.5 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer max-w-[190px] truncate ${
+                    activeNoteId === opt.noteId
+                      ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] shadow-2xs'
+                      : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-subtle)]'
+                  }`}
+                  title={`${opt.noteTitle} (${opt.branchCount} branches, ${opt.nodeCount} nodes)`}
+                >
+                  {opt.noteTitle}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="flex items-center gap-2 shrink-0">
+          {linkedNote && (
+            <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--text-secondary)]">
+              <FileText size={12} className="text-[var(--accent-ink)]" />
+              <span className="truncate max-w-[200px]">Linked to: {linkedNote.title}</span>
+            </span>
+          )}
+          {onNavigateToNotes && (
+            <button
+              type="button"
+              onClick={onNavigateToNotes}
+              className="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-[var(--bg-surface)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-default)] cursor-pointer transition-colors"
+            >
+              Notes Workspace →
+            </button>
+          )}
+        </div>
+      </div>
+
       {/* MAIN WORKSPACE AREA (SPLIT SCREEN FOR NOTION SIDE-PEEK & DATABASE TABLE) */}
       <div className="flex-1 relative overflow-hidden flex">
         
@@ -3585,10 +3715,10 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                           d={fullPath}
                           fill="none"
                           stroke={child.branchColor}
-                          strokeWidth={child.depth === 1 ? 3 : 2.2}
+                          strokeWidth={child.depth === 1 ? 3 : child.depth === 2 ? 2.1 : 1.4}
                           strokeLinecap="round"
                           strokeLinejoin="round"
-                          opacity={0.92}
+                          opacity={child.depth === 1 ? 0.92 : child.depth === 2 ? 0.76 : 0.56}
                           className="transition-all duration-300"
                         />
                       </g>
@@ -3655,28 +3785,60 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                       setEditingText(node.text);
                     }}
                   >
-                    {/* NODE CONTENT CONTAINER */}
+                    {/* NODE CONTENT CONTAINER — Explicit Depth Visual & Color Hierarchy */}
                     <div
                       className={`w-full h-full flex items-center justify-between transition-all cursor-pointer ${
                         isRoot
-                          ? 'px-5 py-2.5 rounded-full shadow-xl border-2 font-black text-sm sm:text-base tracking-wide flex items-center gap-2'
-                          : `px-3 py-1.5 rounded-xl border font-bold text-xs shadow-2xs backdrop-blur-md ${
+                          ? 'px-5 py-2.5 rounded-full border-2 font-black text-sm sm:text-base tracking-wide flex items-center gap-2'
+                          : node.depth === 1
+                          ? `px-3.5 py-2 rounded-xl border-[1.5px] font-bold text-[13px] ${
+                              isSelected
+                                ? 'ring-2 ring-offset-2 ring-offset-[var(--bg-canvas)] shadow-lg scale-[1.02]'
+                                : 'hover:scale-[1.02]'
+                            }`
+                          : node.depth === 2
+                          ? `px-3 py-1.5 rounded-xl border font-semibold text-xs ${
                               isSelected
                                 ? 'ring-2 ring-offset-2 ring-offset-[var(--bg-canvas)] shadow-md scale-[1.02]'
                                 : 'hover:scale-[1.02]'
                             }`
+                          : `px-2.5 py-1 rounded-lg border font-medium text-[11.5px] ${
+                              isSelected
+                                ? 'ring-2 ring-offset-2 ring-offset-[var(--bg-canvas)] shadow-sm scale-[1.02]'
+                                : 'hover:scale-[1.01]'
+                            }`
                       } ${isDragOver ? 'ring-4 ring-[var(--accent-primary)] ring-offset-2 border-dashed border-[var(--accent-primary)] scale-105 shadow-xl bg-[var(--bg-surface-elevated)]' : ''}`}
                       style={{
-                        backgroundColor: isRoot 
-                          ? (node.branchColor || '#F59E0B')
+                        backgroundColor: isRoot
+                          ? (node.branchColor || '#2E7D5B')
+                          : node.depth === 1
+                          ? hexToRgba(node.branchColor, 0.16)
+                          : node.depth === 2
+                          ? hexToRgba(node.branchColor, 0.08)
                           : 'var(--bg-surface)',
-                        color: isRoot 
-                          ? '#FFFFFF' 
+                        color: isRoot
+                          ? '#FFFFFF'
+                          : node.depth >= 3
+                          ? 'var(--text-secondary)'
                           : 'var(--text-primary)',
-                        borderColor: isRoot 
-                          ? (node.branchColor || '#F59E0B')
-                          : isSelected ? node.branchColor : 'var(--border-default)',
-                        boxShadow: isRoot ? '0 0 24px rgba(245, 158, 11, 0.45), 0 4px 12px rgba(0,0,0,0.3)' : undefined,
+                        borderColor: isRoot
+                          ? (node.branchColor || '#2E7D5B')
+                          : isSelected
+                          ? node.branchColor
+                          : node.depth === 1
+                          ? hexToRgba(node.branchColor, 0.58)
+                          : node.depth === 2
+                          ? hexToRgba(node.branchColor, 0.30)
+                          : 'var(--border-default)',
+                        borderLeftWidth: !isRoot ? (node.depth === 1 ? '4px' : node.depth === 2 ? '3px' : '2px') : undefined,
+                        borderLeftColor: !isRoot ? node.branchColor : undefined,
+                        boxShadow: isRoot
+                          ? `0 0 24px ${hexToRgba(node.branchColor || '#2E7D5B', 0.35)}, 0 8px 20px rgba(0,0,0,0.32), inset 0 1px 0 rgba(255,255,255,0.28)`
+                          : node.depth === 1
+                          ? '0 4px 12px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.06)'
+                          : node.depth === 2
+                          ? 'var(--shadow-sm)'
+                          : 'none',
                         outline: isSelected ? `2px solid ${node.branchColor}` : undefined
                       }}
                     >
@@ -3694,10 +3856,24 @@ export const HyperMindMapView: React.FC<HyperMindMapViewProps> = ({
                       ) : (
                         <div className="flex items-center gap-2 min-w-0 flex-1 tracking-tight">
                           <span 
-                            className="w-2 h-2 rounded-full shrink-0 transition-transform group-hover/node:scale-125" 
+                            className={`rounded-full shrink-0 transition-transform group-hover/node:scale-125 ${
+                              isRoot ? 'w-2.5 h-2.5' : node.depth === 1 ? 'w-2.5 h-2.5' : node.depth === 2 ? 'w-2 h-2' : 'w-1.5 h-1.5 opacity-80'
+                            }`}
                             style={{ backgroundColor: isRoot ? '#FFFFFF' : node.branchColor }} 
                           />
-                          <span className="whitespace-nowrap font-bold text-xs select-none">{node.text}</span>
+                          <span
+                            className={`whitespace-nowrap select-none ${
+                              isRoot
+                                ? 'font-extrabold text-sm sm:text-[15px]'
+                                : node.depth === 1
+                                ? 'font-bold text-[13px]'
+                                : node.depth === 2
+                                ? 'font-semibold text-xs'
+                                : 'font-medium text-[11.5px]'
+                            }`}
+                          >
+                            {node.text}
+                          </span>
                           {node.notes && (
                             <button
                               type="button"

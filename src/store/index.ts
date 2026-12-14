@@ -116,26 +116,7 @@ export const useStore = create<LifeOSState>((set) => ({
         }
       }
 
-      // Ensure legacy notes have a valid pillar assigned without modifying active user items destructively
-      if (!isTest && items.length > 0) {
-        try {
-          let modified = false;
-          for (const item of items) {
-            if (item.type === 'note' && !item.pillar) {
-              const updatedItem = { ...item, pillar: 'mental' as const, updatedAt: Date.now() };
-              await db.items.put(updatedItem);
-              await pushToOutbox('put', updatedItem);
-              modified = true;
-            }
-          }
-
-          if (modified) {
-            items = await db.items.toArray();
-          }
-        } catch (normalizeErr) {
-          console.warn('Database pillar normalization notice:', normalizeErr);
-        }
-      }
+      // Keep pure notes independent without forcing pillar assignment (Body/Mind/Social/Money).
 
       const defaultUser = isTest 
         ? null 

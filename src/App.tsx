@@ -22,6 +22,10 @@ import {
   getMobileBottomNavActiveTab,
   type TaskViewMode,
 } from './utils/navigationState';
+import {
+  getActiveMindMapNoteId,
+  setActiveMindMapNoteId as persistActiveMindMapNoteId,
+} from './utils/noteMindMapStore';
 
 // Safe lazy loading wrapper that auto-reloads once if a production deployment updated chunk hashes
 function safeLazy<T extends React.ComponentType<any>>(
@@ -326,6 +330,11 @@ export default function App() {
     }
   }, [activeSection]);
   const [activePillar, setActivePillar] = useState<PillarId | 'all'>("all");
+  const [activeMindMapNoteId, setActiveMindMapNoteId] = useState<string | null>(() => getActiveMindMapNoteId());
+  const handleSelectMindMapNote = useCallback((noteId: string | null) => {
+    setActiveMindMapNoteId(noteId);
+    persistActiveMindMapNoteId(noteId);
+  }, []);
   const [showUtilitiesModal, setShowUtilitiesModal] = useState(false);
   
   const [showFlowModal, setShowFlowModal] = useState(false);
@@ -637,6 +646,8 @@ export default function App() {
                   setCaptureTarget('quadrant');
                   setShowTaskModal(true); }}
                 onNavigateToNotes={() => setActiveSection('notes')}
+                activeNoteId={activeMindMapNoteId}
+                onSelectNoteMap={handleSelectMindMapNote}
               />
             </Suspense>
           ) : (
@@ -805,7 +816,10 @@ export default function App() {
             <Suspense fallback={<SankalpLoadingFallback message="Loading Second Brain..." />}>
               <NotesView 
                 onEditTask={(task) => { setEditingTask(task); setShowTaskModal(true); }} 
-                onNavigateToMindMap={() => setActiveSection("mindmap")}
+                onNavigateToMindMap={(noteId) => {
+                  handleSelectMindMapNote(noteId ?? null);
+                  setActiveSection("mindmap");
+                }}
               />
             </Suspense>
           )}

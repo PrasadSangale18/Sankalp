@@ -471,6 +471,54 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
             </div>
           )}
 
+          {/* Quick Execution Unblocker ("Why am I stuck?") */}
+          <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-[var(--border-subtle)]/70">
+            <span className="text-[11px] font-mono font-semibold text-[var(--text-tertiary)] mr-1">
+              Stuck?
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.playClick('subtle');
+                setShowSubtasks(true);
+              }}
+              className="px-2 py-1 rounded-md text-[11px] font-medium bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-subtle)] transition-colors cursor-pointer"
+              title="Break big task into 3 concrete micro-steps"
+            >
+              Too Big → Micro-Steps
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                if (!isMicroTimerRunning) {
+                  soundEngine.playClick('sharp');
+                  hapticTap();
+                  setIsMicroTimerRunning(true);
+                }
+              }}
+              className="px-2 py-1 rounded-md text-[11px] font-medium bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-subtle)] transition-colors cursor-pointer"
+              title="Overcome low motivation with a 2-minute start"
+            >
+              Low Energy → 2-Min Start
+            </button>
+            <button
+              type="button"
+              onClick={() => onToggleFocusMode?.()}
+              className="px-2 py-1 rounded-md text-[11px] font-medium bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-subtle)] transition-colors cursor-pointer"
+              title="Eliminate distractions with Zen Focus"
+            >
+              Distracted → Zen Mode
+            </button>
+            <button
+              type="button"
+              onClick={() => onSkipTask?.()}
+              className="px-2 py-1 rounded-md text-[11px] font-medium bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-subtle)] transition-colors cursor-pointer"
+              title="Rotate to the next highest-leverage task"
+            >
+              Wrong Timing → Next
+            </button>
+          </div>
+
           {/* Expandable 3 Smart Micro-Steps */}
           <AnimatePresence>
             {showSubtasks && (

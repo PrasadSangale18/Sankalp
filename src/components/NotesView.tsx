@@ -18,24 +18,25 @@ import {
 } from 'lucide-react';
 import { findItemByTitle } from '../utils/wikiLinks';
 import { selectNotes } from '../utils/selectors';
-import { PILLARS, NOTE_COLORS } from '../theme/tokens';
+import { NOTE_COLORS } from '../theme/tokens';
 import { WikiLinkPeekPopover } from './notes/WikiLinkPeekPopover';
+import { StandaloneNoteModal } from './notes/StandaloneNoteModal';
+import { getNoteMindMapSummary, setActiveMindMapNoteId } from '../utils/noteMindMapStore';
 import type { UtilityId } from './productivity/ProductivityUtilsView';
 
-const MindMap = lazy(() => import('./MindMap').then(m => ({ default: m.MindMap })));
 const ProductivityUtilsView = lazy(() => import('./productivity/ProductivityUtilsView').then(m => ({ default: m.ProductivityUtilsView })));
 
 interface NotesViewProps {
-  onEditTask: (item: Item) => void;
+  onEditTask?: (item: Item) => void;
   onNewNote?: () => void;
-  onNavigateToMindMap?: () => void;
+  onNavigateToMindMap?: (noteId?: string) => void;
 }
 
 const validTypes = ['note', 'idea', 'knowledge', 'reference', 'principle', 'journal'];
 
-type NoteViewMode = 'board' | 'quick' | 'mindmap' | 'tools';
+type NoteViewMode = 'board' | 'quick' | 'tools';
 
-export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavigateToMindMap }: NotesViewProps) => {
+export const NotesView = ({ onEditTask: _onEditTask, onNewNote, onNavigateToMindMap }: NotesViewProps) => {
   const items = useStore(state => state.items);
   const trashItem = useStore(state => state.trashItem);
   const updateItem = useStore(state => state.updateItem);
@@ -44,6 +45,19 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
   const [viewMode, setViewMode] = useState<NoteViewMode>('board');
   const [activeToolId, setActiveToolId] = useState<UtilityId | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [activeEditorNoteId, setActiveEditorNoteId] = useState<string | null>(null);
+
+  const activeEditorNote = useMemo(
+    () => (activeEditorNoteId ? items.find((i) => i.id === activeEditorNoteId && !i.deletedAt) || null : null),
+    [items, activeEditorNoteId]
+  );
+
+  const openNoteMindMap = (noteId?: string) => {
+    if (noteId) {
+      setActiveMindMapNoteId(noteId);
+    }
+    onNavigateToMindMap?.(noteId);
+  };
 
   const handleAddToolToNotes = async (tool: {
     id: UtilityId;
@@ -59,16 +73,16 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
       tool.useCase ? `\n**When to use:** ${tool.useCase}` : '',
     ].filter(Boolean);
 
-    await addItem({
+    const newId = await addItem({
       type: 'note',
       title: tool.name,
       body: bodyLines.join('\n'),
-      pillar: 'mental',
       color: 'default',
       tags: ['tool', `tool:${tool.id}`],
     });
     setActiveToolId(null);
     setViewMode('board');
+    setActiveEditorNoteId(newId);
   };
 
   const handleAddNote = async (title?: string, body?: string) => {
@@ -76,11 +90,9 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
       type: 'note',
       title: title || 'Untitled Note',
       body: body || '',
-      pillar: 'mental',
       color: 'default'
     });
-    const created = useStore.getState().items.find(i => i.id === newId);
-    if (created) onEditTask(created);
+    setActiveEditorNoteId(newId);
   };
 
   const notes = useMemo(() => {
@@ -125,11 +137,12 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
   const renderKeepCard = (note: Item) => {
     const isPinned = !!note.pinned;
     const colorStyles = getColorStyles(note.color);
+    const mindMapSummary = getNoteMindMapSummary(note.id);
 
     return (
       <div 
         key={note.id}
-        onClick={() => onEditTask(note)}
+        onClick={() => setActiveEditorNoteId(note.id)}
         className="glass-panel"
         style={{ 
           ...colorStyles,
@@ -167,9 +180,32 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
 
         {/* Content snippet */}
         {note.body && (
-          <div style={{ fontSize: 12.5, lineHeight: 1.55, color: "var(--text-secondary)", maxHeight: 130, overflowY: "auto" }}>
+          <div style={{ fontSize: 13, lineHeight: 1.58, color: "var(--text-secondary)", maxHeight: 165, overflowY: "auto" }}>
             {renderWikiLinksMarkdown(note.body)}
           </div>
+        )}
+
+        {/* Identifiable Note-Specific Mind Map Block */}
+        {mindMapSummary.exists && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              openNoteMindMap(note.id);
+            }}
+            className="w-full text-left px-3 py-2 rounded-xl border border-[var(--accent-border)] bg-[var(--accent-bg)] hover:bg-[var(--accent-bg-strong)] transition-colors flex items-center justify-between gap-2 cursor-pointer"
+            title={`Open Mind Map linked to "${note.title}"`}
+          >
+            <div className="flex items-center gap-2 min-w-0">
+              <GitBranch size={13} className="text-[var(--accent-ink)] shrink-0" />
+              <span className="text-[11.5px] font-semibold text-[var(--text-primary)] truncate">
+                {mindMapSummary.rootText}
+              </span>
+            </div>
+            <span className="text-[10.5px] font-mono font-semibold text-[var(--accent-ink)] shrink-0">
+              {mindMapSummary.branchCount}b · {mindMapSummary.nodeCount}n
+            </span>
+          </button>
         )}
 
         {/* Linked Productivity Tool Launcher if added from Tools Catalog */}
@@ -298,7 +334,12 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
                   linkTitle={targetTitle}
                   resolvedItem={targetItem}
                   onOpen={() => {
-                    if (targetItem) onEditTask(targetItem);
+                    if (!targetItem) return;
+                    if (validTypes.includes(targetItem.type)) {
+                      setActiveEditorNoteId(targetItem.id);
+                    } else {
+                      _onEditTask?.(targetItem);
+                    }
                   }}
                 >
                   {children}
@@ -360,17 +401,6 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
             <button 
               type="button"
               role="tab"
-              aria-selected={viewMode === 'mindmap'}
-              onClick={() => setViewMode('mindmap')}
-              className={`segmented-nav-btn ${viewMode === 'mindmap' ? 'active' : ''}`}
-              title="Visual Mind Map"
-            >
-              <GitBranch size={14} className="shrink-0" />
-              <span>Mind Map</span>
-            </button>
-            <button 
-              type="button"
-              role="tab"
               aria-selected={viewMode === 'tools'}
               onClick={() => {
                 setActiveToolId(null);
@@ -384,15 +414,15 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
             </button>
           </div>
 
-          {_onNavigateToMindMap && (
+          {onNavigateToMindMap && (
             <button
               type="button"
-              onClick={_onNavigateToMindMap}
+              onClick={() => openNoteMindMap()}
               className="hidden sm:inline-flex items-center gap-1.5 h-[38px] px-3 rounded-xl text-xs font-semibold border border-[var(--border-default)] bg-[var(--bg-surface-elevated)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
-              title="Open Knowledge Graph"
+              title="Open Standalone Mind Map Workspace"
             >
               <Compass size={14} className="shrink-0 text-[var(--accent-ink)]" />
-              <span>Graph</span>
+              <span>Mind Maps</span>
             </button>
           )}
         </div>
@@ -429,13 +459,13 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
       {viewMode === 'quick' && (
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           {filteredNotes.map(note => {
-            const pObj = PILLARS.find(p => p.id === note.pillar);
             const isPinned = !!note.pinned;
+            const mindMapSummary = getNoteMindMapSummary(note.id);
 
             return (
               <div 
                 key={note.id}
-                onClick={() => onEditTask(note)}
+                onClick={() => setActiveEditorNoteId(note.id)}
                 className="glass-panel"
                 style={{ 
                   padding: "14px 18px", 
@@ -444,7 +474,7 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
                   justifyContent: "space-between", 
                   gap: 14, 
                   cursor: "pointer",
-                  borderLeft: pObj ? `3px solid ${pObj.color}` : "3px solid var(--border-strong)",
+                  borderLeft: "3px solid var(--border-strong)",
                   background: isPinned ? "rgba(245,158,11,0.06)" : "var(--bg-surface)",
                   transition: "all 0.15s ease"
                 }}
@@ -456,21 +486,28 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
                   </div>
 
                   {note.body && (
-                    <div style={{ fontSize: 13, color: "var(--text-secondary)", lineHeight: 1.45, overflow: "hidden", textOverflow: "ellipsis", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" }}>
-                      {note.body.slice(0, 140)}
+                    <div style={{ fontSize: 13, color: "var(--text-secondary)", lineHeight: 1.5, overflow: "hidden", textOverflow: "ellipsis", display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical" }}>
+                      {note.body.slice(0, 260)}
                     </div>
                   )}
 
                   <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 4, flexWrap: "wrap" }}>
-                    {pObj && (
-                      <span className="ui-pill" style={{ color: pObj.color, borderColor: pObj.border, background: pObj.bg, fontSize: 10 }}>
-                        {pObj.name}
-                      </span>
-                    )}
                     <span className="text-meta" style={{ fontSize: 11 }}>
                       {new Date(note.updatedAt).toLocaleDateString()}
                     </span>
-                    
+                    {mindMapSummary.exists && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          openNoteMindMap(note.id);
+                        }}
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-semibold bg-[var(--accent-bg)] text-[var(--accent-ink)] border border-[var(--accent-border)] cursor-pointer hover:bg-[var(--accent-bg-strong)]"
+                      >
+                        <GitBranch size={11} />
+                        <span>Mind Map ({mindMapSummary.branchCount}b · {mindMapSummary.nodeCount}n)</span>
+                      </button>
+                    )}
                   </div>
                 </div>
 
@@ -484,7 +521,7 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
                     <Pin size={13} fill={isPinned ? "#6366f1" : "none"} />
                   </button>
                   <button 
-                    onClick={() => onEditTask(note)} 
+                    onClick={() => setActiveEditorNoteId(note.id)} 
                     className="btn-ghost" 
                     style={{ padding: 6, color: "var(--text-secondary)" }}
                     title="Edit Note"
@@ -529,24 +566,10 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
               <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
                 <button
                   type="button"
-                  onClick={() => handleAddNote('New Project Plan', '## Executive Summary\n\nOutline the primary milestones and deliverables...')}
-                  className="px-3 py-1.5 rounded-xl bg-[var(--accent-primary)] text-[var(--accent-text)] hover:opacity-90 text-xs font-semibold transition-all cursor-pointer shadow-sm"
+                  onClick={() => handleAddNote('Untitled Note', '')}
+                  className="px-3.5 py-2 rounded-xl bg-[var(--accent-primary)] text-[var(--accent-text)] hover:opacity-90 text-xs font-semibold transition-all cursor-pointer shadow-sm"
                 >
                   + Create First Note
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleAddNote('Brainstorm: Core Convictions', '### Convictions\n- Keep systems simple\n- Focus on compounding habits')}
-                  className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/[0.08] hover:bg-slate-200 dark:hover:bg-white/[0.12] text-slate-700 dark:text-slate-200 text-xs font-semibold transition-all cursor-pointer"
-                >
-                  💡 Brainstorm Template
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setViewMode('mindmap')}
-                  className="px-3 py-1.5 rounded-xl border border-purple-500/30 bg-purple-500/10 hover:bg-purple-500/20 text-purple-400 text-xs font-semibold transition-all cursor-pointer"
-                >
-                  Open Mind Map
                 </button>
               </div>
             </div>
@@ -615,22 +638,6 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
         </div>
       )}
 
-      {/* MODE 5: Integrated Visual Mind Map */}
-      {viewMode === 'mindmap' && (
-        <div className="w-full min-h-[640px] rounded-2xl border border-[var(--border-default)] overflow-hidden bg-[var(--bg-surface)]">
-          <Suspense fallback={<div className="p-8 text-center text-xs text-[var(--text-secondary)]">Loading Mind Map...</div>}>
-            <MindMap
-              onEditTask={onEditTask}
-              onNewItem={() => {
-                if (onNewNote) onNewNote();
-                else handleAddNote();
-              }}
-              onNavigateToNotes={() => setViewMode('board')}
-            />
-          </Suspense>
-        </div>
-      )}
-
       {/* MODE 6: Embedded Productivity Tools Catalog (19) with Add-to-Notes */}
       {viewMode === 'tools' && (
         <Suspense fallback={<div className="p-8 text-center text-xs text-[var(--text-secondary)]">Loading Tools Catalog...</div>}>
@@ -640,6 +647,20 @@ export const NotesView = ({ onEditTask, onNewNote, onNavigateToMindMap: _onNavig
             onAddToolToNotes={handleAddToolToNotes}
           />
         </Suspense>
+      )}
+
+      {/* Standalone Long-Form Note Editor Modal */}
+      {activeEditorNote && (
+        <StandaloneNoteModal
+          note={activeEditorNote}
+          onUpdateNote={updateItem}
+          onTrashNote={trashItem}
+          onClose={() => setActiveEditorNoteId(null)}
+          onOpenNoteMindMap={(noteId) => {
+            setActiveEditorNoteId(null);
+            openNoteMindMap(noteId);
+          }}
+        />
       )}
     </div>
   );

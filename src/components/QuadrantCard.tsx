@@ -10,7 +10,10 @@ import {
   Calendar, 
   Radio,
   Flame,
-  Sparkles
+  Sparkles,
+  ChevronDown,
+  ChevronRight,
+  GitBranch
 } from 'lucide-react';
 import { useStore } from '../store';
 import { soundEngine } from '../utils/soundEngine';
@@ -19,6 +22,7 @@ import { QUADRANTS, PILLARS } from '../theme/tokens';
 import type { QuadrantId, PillarId } from '../theme/tokens';
 import type { Item } from '../types';
 import { normalizePillarId } from '../utils/domainHelpers';
+import { buildQuadrantTaskTree, getHierarchyProgress, type MatrixTaskNode } from '../utils/matrixHierarchy';
 import { useSortable } from '@dnd-kit/sortable';
 import { useDroppable } from '@dnd-kit/core';
 import { CSS } from '@dnd-kit/utilities';
@@ -36,6 +40,14 @@ interface QuadrantCardProps {
 
 interface SortableTaskItemProps {
   task: Item;
+  childTasks: Item[];
+  isExpanded: boolean;
+  onToggleExpand: () => void;
+  onToggleChildTask: (childId: string) => void;
+  onEditChildTask: (childTask: Item) => void;
+  onTrashChildTask: (childId: string) => void;
+  onToggleSubtask: (subId: string) => void;
+  onAddSubtask: (title: string) => void;
   qColor: string;
   now: number;
   onToggle: () => void;
@@ -66,6 +78,14 @@ const QUADRANT_STYLES: Record<QuadrantId, {
 
 const SortableTaskItem = ({ 
   task, 
+  childTasks,
+  isExpanded,
+  onToggleExpand,
+  onToggleChildTask,
+  onEditChildTask,
+  onTrashChildTask,
+  onToggleSubtask,
+  onAddSubtask,
   qColor, 
   now, 
   onToggle, 
@@ -83,24 +103,33 @@ const SortableTaskItem = ({
   
   const [hovered, setHovered] = useState(false);
   const [showXpFloat, setShowXpFloat] = useState(false);
+  const [addingSubtask, setAddingSubtask] = useState(false);
+  const [newSubtaskTitle, setNewSubtaskTitle] = useState('');
   const isDone = task.status === 'done';
+
+  const subtasks = task.subtasksList || [];
+  const hasChildren = childTasks.length > 0 || subtasks.length > 0;
+  const hierarchyProgress = getHierarchyProgress({ task, children: childTasks });
 
   const style = { 
     transform: CSS.Transform.toString(transform), 
     transition, 
-    opacity: isDragging ? 0.35 : (isDone ? 0.45 : 1) 
+    opacity: isDragging ? 0.35 : (isDone ? 0.55 : 1) 
   };
 
   const isOverdue = task.deadline && task.deadline < now && !isDone;
 
   return (
-    <motion.div 
-      ref={setNodeRef} 
+    <motion.div
+      ref={setNodeRef}
       initial={{ opacity: 0, y: 8, scale: 0.98 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, scale: 0.95 }}
       transition={{ type: "spring", stiffness: 400, damping: 25 }}
       style={{ ...style }}
+      className="flex flex-col"
+    >
+    <div
       className={`group/task relative flex items-start gap-2.5 p-3.5 rounded-2xl transition-all duration-200 cursor-pointer ${
         isDone 
           ? 'bg-[var(--bg-surface-elevated)]/55 border border-[var(--border-subtle)]' 
@@ -179,9 +208,25 @@ const SortableTaskItem = ({
           {task.title}
         </span>
         
-        {/* Meta Chips */}
-        {(task.difficulty || task.estMinutes || task.deadline || (showPillarBadge && task.pillar)) && (
+        {/* Meta Chips & Parent Hierarchy Indicator */}
+        {(hasChildren || task.difficulty || task.estMinutes || task.deadline || (showPillarBadge && task.pillar)) && (
           <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
+            {hasChildren && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onToggleExpand();
+                }}
+                aria-expanded={isExpanded}
+                title={isExpanded ? 'Collapse nested child tasks' : 'Expand nested child tasks'}
+                className="inline-flex items-center gap-1 text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-md bg-[var(--accent-bg)] text-[var(--accent-ink)] border border-[var(--accent-border)] cursor-pointer hover:bg-[var(--accent-bg-strong)] transition-colors"
+              >
+                {isExpanded ? <ChevronDown size={11} /> : <ChevronRight size={11} />}
+                <GitBranch size={10} />
+                <span>{hierarchyProgress.done}/{hierarchyProgress.total}</span>
+              </button>
+            )}
 
             {showPillarBadge && task.pillar && (
               <span 
@@ -267,6 +312,17 @@ const SortableTaskItem = ({
             <Flame size={13} fill="currentColor" strokeWidth={1.5} />
           </button>
         )}
+        {!isDone && (
+          <button
+            type="button"
+            onClick={() => setAddingSubtask((prev) => !prev)}
+            className="w-7 h-7 rounded-lg flex items-center justify-center text-[var(--text-tertiary)] hover:text-[var(--accent-ink)] hover:bg-[var(--accent-bg)] transition-colors cursor-pointer"
+            title="Add child step"
+            aria-label={`Add child step to ${task.title}`}
+          >
+            <Plus size={13} strokeWidth={2} />
+          </button>
+        )}
         <button
           type="button"
           onClick={onEdit}
@@ -286,6 +342,159 @@ const SortableTaskItem = ({
           <Trash2 size={13} strokeWidth={1.75} />
         </button>
       </div>
+    </div>
+
+    {/* Hierarchical Child Tasks & Subtasks Tree Branch */}
+    {((hasChildren && isExpanded) || addingSubtask) && (
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="ml-5 pl-3 mt-1.5 mb-1 border-l-2 border-[var(--border-strong)] space-y-1.5"
+      >
+        {childTasks.map((child) => {
+          const childDone = child.status === 'done';
+          const childOverdue = child.deadline && child.deadline < now && !childDone;
+          return (
+            <div
+              key={child.id}
+              onClick={() => onEditChildTask(child)}
+              className={`relative flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl border text-xs cursor-pointer transition-colors ${
+                childDone
+                  ? 'bg-[var(--bg-surface-elevated)]/40 border-[var(--border-subtle)] opacity-60'
+                  : 'bg-[var(--bg-surface-elevated)]/85 border-[var(--border-default)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-hover)]'
+              }`}
+            >
+              {/* Horizontal tree connector tick */}
+              <span
+                aria-hidden="true"
+                className="absolute -left-[13px] top-1/2 -translate-y-1/2 w-3 h-[2px] bg-[var(--border-strong)]"
+              />
+              <div className="flex items-center gap-2 min-w-0 flex-1">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onToggleChildTask(child.id);
+                  }}
+                  aria-label={childDone ? `Mark child ${child.title} incomplete` : `Mark child ${child.title} complete`}
+                  className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 cursor-pointer transition-colors ${
+                    childDone
+                      ? 'border-transparent'
+                      : 'border-2 border-[var(--border-strong)] hover:border-[var(--accent-primary)] bg-[var(--bg-surface)]'
+                  }`}
+                  style={{ backgroundColor: childDone ? qColor : undefined }}
+                >
+                  {childDone && <Check size={9} color="#fff" strokeWidth={3} />}
+                </button>
+                <span className={`truncate ${childDone ? 'line-through text-[var(--text-muted)]' : 'text-[var(--text-primary)] font-medium'}`}>
+                  {child.title}
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5 shrink-0">
+                {child.deadline && (
+                  <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded ${childOverdue ? 'text-rose-400 bg-rose-500/10' : 'text-[var(--text-muted)]'}`}>
+                    {new Date(child.deadline).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onTrashChildTask(child.id);
+                  }}
+                  className="p-1 rounded text-[var(--text-muted)] hover:text-[var(--status-danger)] cursor-pointer"
+                  aria-label={`Trash child ${child.title}`}
+                >
+                  <Trash2 size={11} />
+                </button>
+              </div>
+            </div>
+          );
+        })}
+
+        {subtasks.map((sub) => (
+          <div
+            key={sub.id}
+            className={`relative flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl border text-xs transition-colors ${
+              sub.done
+                ? 'bg-[var(--bg-surface-elevated)]/35 border-[var(--border-subtle)] opacity-60'
+                : 'bg-[var(--bg-surface-elevated)]/70 border-[var(--border-subtle)] hover:border-[var(--border-default)]'
+            }`}
+          >
+            <span
+              aria-hidden="true"
+              className="absolute -left-[13px] top-1/2 -translate-y-1/2 w-3 h-[2px] bg-[var(--border-strong)]"
+            />
+            <button
+              type="button"
+              onClick={() => onToggleSubtask(sub.id)}
+              className="flex items-center gap-2 min-w-0 flex-1 text-left cursor-pointer"
+            >
+              <span
+                className={`w-3.5 h-3.5 rounded flex items-center justify-center shrink-0 transition-colors ${
+                  sub.done
+                    ? 'border-transparent'
+                    : 'border border-[var(--border-strong)] bg-[var(--bg-surface)]'
+                }`}
+                style={{ backgroundColor: sub.done ? qColor : undefined }}
+              >
+                {sub.done && <Check size={9} color="#fff" strokeWidth={3} />}
+              </span>
+              <span className={`truncate ${sub.done ? 'line-through text-[var(--text-muted)]' : 'text-[var(--text-secondary)] font-medium'}`}>
+                {sub.title}
+              </span>
+            </button>
+            {sub.estMinutes && (
+              <span className="text-[10px] font-mono text-[var(--text-muted)] shrink-0">
+                {sub.estMinutes}m
+              </span>
+            )}
+          </div>
+        ))}
+
+        {addingSubtask && (
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (newSubtaskTitle.trim()) {
+                onAddSubtask(newSubtaskTitle.trim());
+                setNewSubtaskTitle('');
+                setAddingSubtask(false);
+              }
+            }}
+            className="relative flex items-center gap-1.5 pt-0.5"
+          >
+            <span
+              aria-hidden="true"
+              className="absolute -left-[13px] top-1/2 -translate-y-1/2 w-3 h-[2px] bg-[var(--border-strong)]"
+            />
+            <input
+              type="text"
+              value={newSubtaskTitle}
+              onChange={(e) => setNewSubtaskTitle(e.target.value)}
+              placeholder="Add nested child step..."
+              autoFocus
+              className="flex-1 px-2.5 py-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-strong)] text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--accent-primary)]"
+            />
+            <button
+              type="submit"
+              className="px-2.5 py-1 rounded-lg bg-[var(--accent-primary)] text-[var(--accent-text)] text-[11px] font-semibold cursor-pointer"
+            >
+              Add
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setAddingSubtask(false);
+                setNewSubtaskTitle('');
+              }}
+              className="px-2 py-1 rounded-lg bg-[var(--bg-surface)] text-[var(--text-muted)] text-[11px] border border-[var(--border-subtle)] cursor-pointer"
+            >
+              Cancel
+            </button>
+          </form>
+        )}
+      </div>
+    )}
     </motion.div>
   );
 };
@@ -303,8 +512,10 @@ export const QuadrantCard = ({
   const q = QUADRANTS.find(x => x.id === quadrantId)!;
   const items = useStore(state => state.items);
   const toggleTaskStatus = useStore(state => state.toggleTaskStatus);
+  const updateItem = useStore(state => state.updateItem);
   const trashItem = useStore(state => state.trashItem);
   const [now] = useState(() => Date.now());
+  const [collapsedParents, setCollapsedParents] = useState<Record<string, boolean>>({});
 
   const { setNodeRef, isOver } = useDroppable({ id: quadrantId, data: { type: 'Quadrant', quadrantId } });
   const themeStyle = QUADRANT_STYLES[quadrantId] || QUADRANT_STYLES.do;
@@ -316,26 +527,33 @@ export const QuadrantCard = ({
     (activePillar === 'all' || (t.pillar && normalizePillarId(t.pillar) === normalizePillarId(activePillar))) && 
     t.quadrant === quadrantId
   );
-  
-  qTasks.sort((a, b) => {
-    if (a.status === 'done' && b.status !== 'done') return 1;
-    if (a.status !== 'done' && b.status === 'done') return -1;
 
-    const diffMap: Record<string, number> = { 'Easy': 1, 'Medium': 2, 'Hard': 3 };
-    const aDiff = diffMap[a.difficulty || 'Medium'] || 2;
-    const bDiff = diffMap[b.difficulty || 'Medium'] || 2;
-    if (aDiff !== bDiff) return aDiff - bDiff;
+  const taskTree: MatrixTaskNode[] = buildQuadrantTaskTree(qTasks);
 
-    const aMin = a.estMinutes || 30;
-    const bMin = b.estMinutes || 30;
-    if (aMin !== bMin) return aMin - bMin;
+  const handleToggleExpand = (parentId: string) => {
+    setCollapsedParents((prev) => ({
+      ...prev,
+      [parentId]: !prev[parentId],
+    }));
+  };
 
-    if (a.deadline && b.deadline) return a.deadline - b.deadline;
-    if (a.deadline) return -1;
-    if (b.deadline) return 1;
+  const handleToggleSubtask = (parentTask: Item, subId: string) => {
+    const nextSubs = (parentTask.subtasksList || []).map((s) =>
+      s.id === subId ? { ...s, done: !s.done } : s
+    );
+    void updateItem(parentTask.id, { subtasksList: nextSubs, updatedAt: Date.now() });
+  };
 
-    return 0;
-  });
+  const handleAddSubtask = (parentTask: Item, title: string) => {
+    const nextSub = {
+      id: `sub-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      title,
+      done: false,
+    };
+    const nextSubs = [...(parentTask.subtasksList || []), nextSub];
+    setCollapsedParents((prev) => ({ ...prev, [parentTask.id]: false }));
+    void updateItem(parentTask.id, { subtasksList: nextSubs, updatedAt: Date.now() });
+  };
 
   const qDone = qTasks.filter(t => t.status === 'done').length;
   const percent = qTasks.length > 0 ? Math.round((qDone / qTasks.length) * 100) : 0;
@@ -443,10 +661,18 @@ export const QuadrantCard = ({
           </button>
         ) : (
           <AnimatePresence>
-            {qTasks.map((task: Item) => (
+            {taskTree.map(({ task, children }) => (
               <SortableTaskItem 
                 key={task.id} 
                 task={task} 
+                childTasks={children}
+                isExpanded={!collapsedParents[task.id]}
+                onToggleExpand={() => handleToggleExpand(task.id)}
+                onToggleChildTask={(childId) => toggleTaskStatus(childId)}
+                onEditChildTask={(childTask) => onEditTask(childTask)}
+                onTrashChildTask={(childId) => trashItem(childId)}
+                onToggleSubtask={(subId) => handleToggleSubtask(task, subId)}
+                onAddSubtask={(title) => handleAddSubtask(task, title)}
                 qColor={themeStyle.accent}
                 now={now}
                 onToggle={() => toggleTaskStatus(task.id)}
