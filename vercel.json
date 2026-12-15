@@ -33,7 +33,6 @@
     { "source": "/notes", "destination": "/index.html" },
     { "source": "/projects", "destination": "/index.html" },
     { "source": "/goals", "destination": "/index.html" },
-    { "source": "/organizer", "destination": "/index.html" },
     { "source": "/canvas", "destination": "/index.html" },
     { "source": "/mindmap", "destination": "/index.html" },
     { "source": "/journal", "destination": "/index.html" },

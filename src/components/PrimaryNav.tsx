@@ -9,7 +9,6 @@ import {
   Menu, 
   X,
   Layers,
-  Cpu,
   BookMarked
 } from 'lucide-react';
 import {
@@ -52,7 +51,6 @@ export const PRIMARY_GROUPS: { name: string; items: NavItem[] }[] = [
 
 export const MORE_ITEMS: NavItem[] = [
   { id: 'journal', label: 'Daily Journal', icon: BookMarked },
-  { id: 'organizer', label: 'Smart Organizer', icon: Cpu },
   { id: 'architecture', label: 'Architecture', icon: Layers },
 ];
 

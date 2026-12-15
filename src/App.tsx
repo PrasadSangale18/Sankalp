@@ -51,7 +51,6 @@ const MindMap = safeLazy(() => import('./components/MindMap').then(m => ({ defau
 const ImportView = safeLazy(() => import('./components/ImportView').then(m => ({ default: m.ImportView })));
 const SettingsView = safeLazy(() => import('./components/SettingsView').then(m => ({ default: m.SettingsView })));
 const ProjectsView = safeLazy(() => import('./components/ProjectsView').then(m => ({ default: m.ProjectsView })));
-const SmartOrganizer = safeLazy(() => import('./components/SmartOrganizer').then(m => ({ default: m.SmartOrganizer })));
 const WeeklyReview = safeLazy(() => import('./components/WeeklyReview').then(m => ({ default: m.WeeklyReview })));
 const LoginScreen = safeLazy(() => import('./components/LoginScreen').then(m => ({ default: m.LoginScreen })));
 const DayTimeline = safeLazy(() => import('./components/productivity/DayTimeline').then(m => ({ default: m.DayTimeline })));
@@ -113,7 +112,6 @@ const SECTION_TITLES: Record<string, string> = {
   notes: 'Notes & Journal',
   projects: 'Projects',
   goals: 'Goals',
-  organizer: 'Smart Organizer',
   mindmap: 'Mind Map',
   journal: 'Daily Journal',
   import: 'CSV Bulk Import',
@@ -602,7 +600,6 @@ export default function App() {
               activeSection === "fitness" ? "Fitness & Looksmax" :
               activeSection === "challenges" ? "21-Day Discipline" :
               activeSection === "notes" ? "Notes" :
-              activeSection === "organizer" ? "Smart Organizer" :
               activeSection === "mindmap" ? "Mind Map" :
               activeSection === "journal" ? "Daily Journal" :
               activeSection === "import" ? "CSV Bulk Import" :
@@ -788,13 +785,6 @@ export default function App() {
                   setActiveSection("mindmap");
                 }}
               />
-            </Suspense>
-          )}
-
-          {/* 4. SMART ORGANIZER WORKSPACE */}
-          {activeSection === "organizer" && (
-            <Suspense fallback={<SankalpLoadingFallback message="Loading Smart Organizer..." />}>
-              <SmartOrganizer />
             </Suspense>
           )}
 

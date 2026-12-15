@@ -2,8 +2,7 @@ import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { 
   X, 
-  CheckSquare, 
-  Cpu, 
+  CheckSquare,  
   Compass, 
   BookOpen, 
   Clock, 
@@ -69,24 +68,6 @@ export const SectionDirectoryModal: React.FC<SectionDirectoryModalProps> = ({
       ],
       bestUsedFor: 'Starting your morning, triaging new requests, and executing your 3-5 MITs without overwhelm.',
       statusBadge: `${totalActive} Active (${q1Count} Q1 Urgent)`
-    },
-    {
-      id: 'organizer',
-      name: 'Smart Organizer',
-      category: 'Ingestion',
-      tagline: 'Transforms raw text dumps, transcripts, and notes into structured tasks.',
-      icon: Cpu,
-      accentColor: 'text-sky-500',
-      accentBg: 'bg-sky-500/10',
-      accentBorder: 'border-sky-500/30',
-      description: 'Automated cognitive intake engine that digests meeting notes, unformatted brain dumps, voice transcripts, and email forwards into calibrated action items.',
-      keyFeatures: [
-        'Heuristic NLP parser extracting action items, difficulty, and duration',
-        'Automatic Pillar attribution and quadrant classification',
-        'Single-click bulk intake queue with inline editing before commit',
-        'Lossless deduplication and historical ingest snapshot tracking'
-      ],
-      bestUsedFor: 'Brain dumping after long meetings, clearing messy inboxes, and rapid project kickoff.'
     },
     {
       id: 'mindmap',

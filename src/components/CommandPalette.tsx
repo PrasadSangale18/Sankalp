@@ -112,7 +112,6 @@ export const CommandPalette = ({
     { id: 'nav-projects', label: 'Projects & Goals (Life Hierarchy & Milestones)', category: 'Core Workspaces', icon: Target, action: () => onNavigate('projects') },
     { id: 'nav-mindmap', label: 'Mind Map (Visual Second Brain)', category: 'Core Workspaces', icon: GitBranch, action: () => onNavigate('mindmap') },
     { id: 'nav-cogniguide', label: 'AI Mind Map, Flashcards & Quiz Maker (CogniGuide)', category: 'Core Workspaces', icon: Sparkles, action: () => onNavigate('mindmap') },
-    { id: 'nav-organizer', label: 'Smart Organizer (Bulk Intake)', category: 'Core Workspaces', icon: Wand2, action: () => onNavigate('organizer') },
     { id: 'nav-analytics', label: 'Dashboard of Life: Action Scoreboard', category: 'Core Workspaces', icon: Trophy, action: () => onNavigate('tasks') },
     { id: 'nav-connect', label: 'Sankalp Connect (Career LinkedIn Profile & Feed)', category: 'Core Workspaces', icon: Sparkles, action: () => onNavigate('connect') },
     { id: 'nav-fitconnect', label: 'FitConnect (Fitness LinkedIn & Measurable Stats)', category: 'Core Workspaces', icon: Flame, action: () => onNavigate('fitconnect') },

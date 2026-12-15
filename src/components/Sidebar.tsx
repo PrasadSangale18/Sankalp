@@ -116,8 +116,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       category: 'GROWTH & BRAIN',
       items: [
         { id: 'projects', name: 'Goals & Principles', icon: Target },
-        { id: 'connect', name: 'Connect & Fit', icon: Users },
-        { id: 'organizer', name: 'Organizer', icon: Sparkles }
+        { id: 'connect', name: 'Connect & Fit', icon: Users }
       ]
     },
     {
