@@ -18,6 +18,7 @@ import {
   Trash2, 
   Check 
 } from 'lucide-react';
+import { useToast } from '../../common/toastContext';
 
 export interface JournalEntry {
   id: string;
@@ -79,6 +80,7 @@ export const evaluatePosecDistribution = (
 };
 
 export const DailyJournalUtil: React.FC = () => {
+  const { addToast } = useToast();
   // Persistence with backward compatibility
   const [entries, setEntries] = useState<JournalEntry[]>(() => {
     try {
@@ -305,7 +307,7 @@ export const DailyJournalUtil: React.FC = () => {
           }
         }
       } catch {
-        alert('Invalid JSON file format. Please check the file and try again.');
+        addToast('Import Error', 'Invalid JSON file format. Please check the file and try again.', 'error');
       }
     };
     reader.readAsText(file);

@@ -3,6 +3,7 @@ import { v4 as uuidv4 } from 'uuid';
 import type { Item, User } from '../types';
 import { db } from '../db';
 import { pushToOutbox, syncState } from '../utils/syncEngine';
+import { collectSankalpLocalStorage, SANKALP_KEY_PREFIX } from '../utils/backup';
 
 interface LifeOSState {
   user: User | null;
@@ -318,6 +319,10 @@ export const useStore = create<LifeOSState>((set) => ({
   exportData: async () => {
     const items = await db.items.toArray();
     const snapshots = await db.snapshots.toArray();
+    const moduleState =
+      typeof window !== 'undefined' && window.localStorage
+        ? collectSankalpLocalStorage(window.localStorage)
+        : {};
     return JSON.stringify(
       {
         schema_version: 1,
@@ -325,6 +330,7 @@ export const useStore = create<LifeOSState>((set) => ({
         app: 'Sankalp Life OS',
         items,
         snapshots,
+        moduleState,
       },
       null,
       2
@@ -408,6 +414,24 @@ export const useStore = create<LifeOSState>((set) => ({
 
     const finalItems = await db.items.toArray();
     set({ items: finalItems });
+
+    if (
+      typeof window !== 'undefined' &&
+      window.localStorage &&
+      data.moduleState &&
+      typeof data.moduleState === 'object' &&
+      !Array.isArray(data.moduleState)
+    ) {
+      for (const [key, val] of Object.entries(data.moduleState as Record<string, unknown>)) {
+        if (key.startsWith(SANKALP_KEY_PREFIX) && typeof val === 'string') {
+          if (mode === 'replace' || window.localStorage.getItem(key) === null) {
+            try {
+              window.localStorage.setItem(key, val);
+            } catch {}
+          }
+        }
+      }
+    }
   },
 
   archiveItem: async (id) => {

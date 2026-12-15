@@ -21,6 +21,7 @@ import {
   PlusCircle,
   Sparkles
 } from 'lucide-react';
+import { useToast } from '../../common/toastContext';
 
 export type NoteMethod = 'cornell' | 'outline' | 'mindmap' | 'charting' | 'feynman';
 
@@ -145,6 +146,7 @@ const DEFAULT_CLASS_DATA: ClassNotesData = {
 };
 
 export const NoteTakingTemplateUtil: React.FC = () => {
+  const { addToast } = useToast();
   const [copiedPromptIndex, setCopiedPromptIndex] = useState<number | null>(null);
   // Classes list
   const [classes, setClasses] = useState<string[]>(() => {
@@ -268,7 +270,7 @@ export const NoteTakingTemplateUtil: React.FC = () => {
   // Delete current class
   const handleDeleteClass = () => {
     if (classes.length <= 1) {
-      alert('You must have at least one class.');
+      addToast('Cannot Delete', 'You must have at least one class.', 'info');
       return;
     }
     if (window.confirm(`Delete class "${activeClass}" and all its notes?`)) {

@@ -28,6 +28,7 @@ import {
   ChevronRight,
   Sparkles
 } from 'lucide-react';
+import { useToast } from '../common/toastContext';
 import { useStore } from '../../store';
 import { PILLARS } from '../../theme/tokens';
 import type { Item } from '../../types';
@@ -364,6 +365,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
 }) => {
   const items = useStore(state => state.items);
   const addItemToStore = useStore(state => state.addItem);
+  const { addToast } = useToast();
 
   // Load from localStorage or initialize from items
   const [canvases, setCanvases] = useState<CanvasBoard[]>(() => {
@@ -1107,7 +1109,7 @@ export const CanvasWorkspace: React.FC<CanvasWorkspaceProps> = ({
       tags: ['mindmap-export', 'outline', 'review']
     });
 
-    alert(`Saved "${activeCanvas.title}" outline into your Sankalp Notes!`);
+    addToast('Outline Saved', `Saved "${activeCanvas.title}" outline into your Sankalp Notes.`, 'success');
   };
 
   // Create New Canvas Board

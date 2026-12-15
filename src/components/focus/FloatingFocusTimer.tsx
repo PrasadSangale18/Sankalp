@@ -18,6 +18,7 @@ export const FloatingFocusTimer: React.FC<FloatingFocusTimerProps> = ({ onExpand
     totalSeconds,
     remainingSeconds,
     taskTitle,
+    sessionHistory,
     toggleTimer,
     resetTimer,
     setPreset,
@@ -223,6 +224,16 @@ export const FloatingFocusTimer: React.FC<FloatingFocusTimerProps> = ({ onExpand
             );
           })}
         </div>
+
+        {/* Persisted Session History Summary */}
+        {sessionHistory.length > 0 && (
+          <div className="pt-1 border-t border-[var(--border-subtle)] flex items-center justify-between text-[10px] font-mono text-[var(--text-tertiary)]">
+            <span>Sessions: {sessionHistory.length}</span>
+            <span>
+              {sessionHistory.reduce((acc, s) => acc + s.minutes, 0)}m total
+            </span>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -301,14 +301,25 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
         // ignore invalid storage
       }
       try {
-        const rawLedger = localStorage.getItem('sankalp_cashflow_ledger_v1');
-        if (rawLedger) {
-          const parsed = JSON.parse(rawLedger) as Array<{ kind?: string; amount?: number }>;
-          if (Array.isArray(parsed)) {
-            for (const tx of parsed) {
-              const amt = Number(tx.amount) || 0;
-              if (tx.kind === 'inflow') cashInflow += amt;
-              else if (tx.kind === 'fixed' || tx.kind === 'variable') cashBurn += amt;
+        const rawCashFlow = localStorage.getItem('sankalp_cashflow_v1');
+        if (rawCashFlow) {
+          const parsed = JSON.parse(rawCashFlow) as { entries?: Array<{ kind?: string; amount?: number }> };
+          const entries = Array.isArray(parsed?.entries) ? parsed.entries : [];
+          for (const tx of entries) {
+            const amt = Number(tx.amount) || 0;
+            if (tx.kind === 'income') cashInflow += amt;
+            else if (tx.kind === 'fixed_expense' || tx.kind === 'variable_expense') cashBurn += amt;
+          }
+        } else {
+          const rawLedger = localStorage.getItem('sankalp_cashflow_ledger_v1');
+          if (rawLedger) {
+            const parsed = JSON.parse(rawLedger) as Array<{ kind?: string; amount?: number }>;
+            if (Array.isArray(parsed)) {
+              for (const tx of parsed) {
+                const amt = Number(tx.amount) || 0;
+                if (tx.kind === 'inflow') cashInflow += amt;
+                else if (tx.kind === 'fixed' || tx.kind === 'variable') cashBurn += amt;
+              }
             }
           }
         }

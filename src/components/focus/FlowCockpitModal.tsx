@@ -125,6 +125,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
             setIsRunning(false);
             setIsCompleted(true);
             stopAmbientAudio();
+            focusTimer?.recordSession(Math.max(1, Math.round(totalSeconds / 60)), task?.title, task?.id ?? null);
             return 0;
           }
           return prev - 1;
@@ -334,6 +335,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
         actualMinutes: elapsedMinutes,
         estimationMultiplier: multiplier
       });
+      focusTimer?.recordSession(elapsedMinutes, task.title, task.id);
       if (onCompleteTask) onCompleteTask(task.id);
       
       soundEngine.playLevelUp();
