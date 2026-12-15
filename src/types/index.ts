@@ -5,6 +5,7 @@ export type ItemType = 'task' | 'note' | 'project' | 'goal' | 'habit' | 'idea' |
 export type TaskStatus = 'todo' | 'doing' | 'done' | 'waiting' | 'dropped' | 'archived';
 export type Difficulty = 'Easy' | 'Medium' | 'Hard';
 export type PriorityLevel = 'critical' | 'high' | 'normal' | 'low';
+export type AbcdeGrade = 'A' | 'B' | 'C' | 'D' | 'E';
 
 export interface Item {
   id: string;
@@ -36,6 +37,7 @@ export interface Item {
   estMinutes?: number;
   deadline?: number;
   status?: TaskStatus;
+  abcdeGrade?: AbcdeGrade;
   completedAt?: number;
   delegatedTo?: string;
   goalId?: string;

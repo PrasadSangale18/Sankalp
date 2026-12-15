@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react'
 import { X, Sparkles, Star, Brain, Download, Check, AlertCircle, Plus, GitBranch } from 'lucide-react';
 import { QUADRANTS, PILLARS } from '../theme/tokens';
 import { useStore } from '../store';
-import type { Item, QuadrantId, PillarId, Difficulty, ItemType, TaskStatus, PriorityLevel } from '../types';
+import type { AbcdeGrade, Item, QuadrantId, PillarId, Difficulty, ItemType, TaskStatus, PriorityLevel } from '../types';
 import { triggerFileDownload } from '../utils/exportPrompt';
 
 const TaskBreakdownModal = lazy(() => import('./TaskBreakdownModal').then(m => ({ default: m.TaskBreakdownModal })));
@@ -72,6 +72,7 @@ export const TaskModal = ({
   const [isPriority, setIsPriority] = useState<boolean>(initialTask?.isPriority || false);
   const [difficulty, setDifficulty] = useState<Difficulty>(initialTask?.difficulty || 'Medium');
   const [estMinutes, setEstMinutes] = useState<string>(initialTask?.estMinutes?.toString() || '');
+  const [abcdeGrade, setAbcdeGrade] = useState<AbcdeGrade | undefined>(initialTask?.abcdeGrade);
   const [deadline, setDeadline] = useState<string>(
     initialTask?.deadline ? toLocalDateInputValue(new Date(initialTask.deadline)) : ''
   );
@@ -116,9 +117,9 @@ export const TaskModal = ({
     setDeadline(getLocalOffsetDate(days));
   };
 
-  const stateRef = useRef({ title, type, quadrant, pillar, status, priority, isPriority, difficulty, estMinutes, deadline, projectId, goalId, parentId, subtasksList, body, tags, isPrivate });
+  const stateRef = useRef({ title, type, quadrant, pillar, status, priority, isPriority, difficulty, estMinutes, abcdeGrade, deadline, projectId, goalId, parentId, subtasksList, body, tags, isPrivate });
   useEffect(() => {
-    stateRef.current = { title, type, quadrant, pillar, status, priority, isPriority, difficulty, estMinutes, deadline, projectId, goalId, parentId, subtasksList, body, tags, isPrivate };
+    stateRef.current = { title, type, quadrant, pillar, status, priority, isPriority, difficulty, estMinutes, abcdeGrade, deadline, projectId, goalId, parentId, subtasksList, body, tags, isPrivate };
   });
 
   const handleSave = useCallback(() => {
@@ -140,6 +141,7 @@ export const TaskModal = ({
       isPriority: computedIsPriority,
       difficulty: s.type === 'task' ? s.difficulty : undefined,
       estMinutes: s.estMinutes && !isNaN(parseInt(s.estMinutes, 10)) ? parseInt(s.estMinutes, 10) : undefined,
+      abcdeGrade: s.type === 'task' ? s.abcdeGrade : undefined,
       deadline: s.deadline && !isNaN(new Date(`${s.deadline}T12:00:00`).getTime()) ? new Date(`${s.deadline}T12:00:00`).getTime() : undefined,
       projectId: s.projectId.trim() || undefined,
       goalId: s.goalId.trim() || undefined,
@@ -472,7 +474,7 @@ export const TaskModal = ({
 
               <div className="space-y-1.5">
                 <label htmlFor="task-est-minutes" className="text-xs font-semibold text-[var(--text-secondary)] block">
-                  Est. Minutes
+                  Time Takes (min)
                 </label>
                 <input
                   id="task-est-minutes"
@@ -483,6 +485,30 @@ export const TaskModal = ({
                   onChange={e => setEstMinutes(e.target.value)}
                   className="w-full h-10 px-3 bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-xl text-xs font-semibold text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--border-focus)]/25 focus:border-[var(--border-focus)]"
                 />
+                <div className="flex flex-wrap gap-1 pt-0.5">
+                  {[
+                    { label: '2min', value: '2' },
+                    { label: '20min', value: '20' },
+                    { label: '2hr', value: '120' },
+                    { label: '2day', value: '2880' },
+                  ].map(preset => {
+                    const isActive = estMinutes === preset.value;
+                    return (
+                      <button
+                        key={preset.label}
+                        type="button"
+                        onClick={() => setEstMinutes(isActive ? '' : preset.value)}
+                        className={`px-2 py-1 rounded-md text-[11px] font-semibold transition-all border ${
+                          isActive
+                            ? 'bg-[var(--accent-primary)]/15 text-[var(--accent-primary)] border-[var(--accent-primary)]/40'
+                            : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-default)] hover:text-[var(--text-primary)]'
+                        }`}
+                      >
+                        {preset.label}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               <div className="space-y-1.5">
@@ -532,6 +558,64 @@ export const TaskModal = ({
                 >
                   Clear
                 </button>
+              )}
+            </div>
+
+            {/* ABCDE Method */}
+            <div className="pt-2 border-t border-[var(--border-subtle)] space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-[var(--text-secondary)]">
+                  ABCDE Priority Method
+                </span>
+                {abcdeGrade && (
+                  <button
+                    type="button"
+                    onClick={() => setAbcdeGrade(undefined)}
+                    className="text-[11px] font-medium text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
+                  >
+                    Clear
+                  </button>
+                )}
+              </div>
+              <div className="grid grid-cols-5 gap-1.5">
+                {[
+                  { grade: 'A' as AbcdeGrade, tag: 'Must do', desc: 'Essential tasks with severe consequences if not completed.' },
+                  { grade: 'B' as AbcdeGrade, tag: 'Should do', desc: 'Important tasks with less severe consequences if not done.' },
+                  { grade: 'C' as AbcdeGrade, tag: 'Nice to do', desc: 'Nice-to-do tasks with no real impact if left incomplete.' },
+                  { grade: 'D' as AbcdeGrade, tag: 'Delegate', desc: 'Tasks that should be delegated to someone else.' },
+                  { grade: 'E' as AbcdeGrade, tag: 'Eliminate', desc: 'Tasks that can be eliminated from your to-do list.' },
+                ].map(opt => {
+                  const selected = abcdeGrade === opt.grade;
+                  return (
+                    <button
+                      key={opt.grade}
+                      type="button"
+                      title={`${opt.grade} Tasks: ${opt.desc}`}
+                      onClick={() => setAbcdeGrade(selected ? undefined : opt.grade)}
+                      className={`flex flex-col items-center justify-center py-2 px-1.5 rounded-xl border text-center transition-all ${
+                        selected
+                          ? 'bg-[var(--accent-bg)] text-[var(--accent-ink)] border-[var(--accent-border)] shadow-sm'
+                          : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:border-[var(--border-default)] hover:text-[var(--text-primary)]'
+                      }`}
+                    >
+                      <span className="text-sm font-bold leading-none">{opt.grade}</span>
+                      <span className="text-[10px] font-medium mt-1 leading-tight opacity-85">{opt.tag}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              {abcdeGrade && (
+                <p className="text-[11px] text-[var(--text-secondary)] leading-snug">
+                  {
+                    {
+                      A: 'A Tasks: Essential tasks with severe consequences if not completed. (Must do)',
+                      B: 'B Tasks: Important tasks with less severe consequences if not done. (Should do)',
+                      C: 'C Tasks: Nice-to-do tasks with no real impact if left incomplete. (Nice to do)',
+                      D: 'D Tasks: Tasks that should be delegated to someone else. (Delegate)',
+                      E: 'E Tasks: Tasks that can be eliminated from your to-do list. (Eliminate)',
+                    }[abcdeGrade]
+                  }
+                </p>
               )}
             </div>
           </div>
@@ -714,6 +798,7 @@ export const TaskModal = ({
                   isPriority: isPriority || priority === 'critical' || priority === 'high',
                   difficulty,
                   estMinutes: estMinutes ? parseInt(estMinutes, 10) : undefined,
+                  abcdeGrade,
                   deadline: deadline ? new Date(`${deadline}T12:00:00`).getTime() : undefined,
                   projectId: projectId.trim() || undefined,
                   goalId: goalId.trim() || undefined,
