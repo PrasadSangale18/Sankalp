@@ -146,11 +146,10 @@ export const TopBar: React.FC<TopBarProps> = ({
         <motion.button
           type="button"
           onClick={onLogoClick}
-          whileHover={shouldReduceMotion ? undefined : { scale: 1.03 }}
+          whileHover={shouldReduceMotion ? undefined : { scale: 1.06 }}
           whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
           transition={springTransition}
-          className="text-sm min-[420px]:text-base sm:text-xl md:text-2xl font-black tracking-[0.14em] min-[420px]:tracking-[0.22em] sm:tracking-[0.25em] text-[var(--text-primary)] uppercase font-mono select-none hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors drop-shadow-sm whitespace-nowrap cursor-pointer bg-transparent border-0 p-0"
-          title="Sankalp — Return to Life Dashboard"
+          className="text-sm min-[420px]:text-base sm:text-xl md:text-2xl font-black tracking-[0.14em] min-[420px]:tracking-[0.22em] sm:tracking-[0.25em] text-[var(--text-primary)] uppercase font-mono select-none hover:text-[#16A34A] dark:hover:text-[#4ADE80] hover:drop-shadow-[0_0_12px_rgba(34,197,94,0.55)] transition-all duration-200 whitespace-nowrap cursor-pointer bg-transparent border-0 p-0"
         >
           SANKALP
         </motion.button>
@@ -169,17 +168,10 @@ export const TopBar: React.FC<TopBarProps> = ({
               e.stopPropagation();
               onSearchClick();
             }}
-            className="group relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]/80 transition-colors flex items-center justify-center cursor-pointer shrink-0"
-            title="Search tasks, notes, commands (⌘K)"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]/80 transition-colors flex items-center justify-center cursor-pointer shrink-0"
             aria-label="Search or jump to (⌘K)"
           >
             <Search className="w-4 h-4 text-[var(--text-secondary)]" strokeWidth={2} />
-            <span
-              role="tooltip"
-              className="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150 absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] border border-[var(--border-strong)] shadow-md z-50"
-            >
-              Search (⌘K)
-            </span>
           </motion.button>
         )}
 
@@ -221,12 +213,6 @@ export const TopBar: React.FC<TopBarProps> = ({
           ) : (
             <Sun className="w-4 h-4 text-amber-500 hover:text-amber-600 transition-colors" strokeWidth={2.2} />
           )}
-          <span
-            role="tooltip"
-            className="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150 absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] border border-[var(--border-strong)] shadow-md z-50"
-          >
-            Theme: {(themeMode || (isDarkMode ? 'green-dark' : 'light')) === 'green-dark' ? 'Green Dark' : (themeMode || (isDarkMode ? 'green-dark' : 'light')) === 'full-dark' ? 'Charcoal' : 'Light'}
-          </span>
         </button>
 
         {/* Floating Focus Timer Toggle (Desktop/PC only) */}
@@ -244,7 +230,6 @@ export const TopBar: React.FC<TopBarProps> = ({
                 ? 'bg-[var(--accent-bg)] text-[var(--accent-ink)] border border-[var(--accent-border)]'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]'
             }`}
-            title={focusTimer.isFloaterOpen ? 'Hide floating focus timer' : 'Open floating focus timer'}
             aria-label="Floating focus timer"
           >
             <Timer className="w-4 h-4 shrink-0" strokeWidth={2.1} />
