@@ -975,11 +975,9 @@ button, a {
 }
 
 .ui-glass-pill {
-  background-color: color-mix(in srgb, var(--bg-surface-elevated) 55%, transparent);
-  border: 1px solid var(--border-subtle);
-  box-shadow: inset 0 1px 0 var(--surface-specular);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  backdrop-filter: blur(16px) saturate(160%);
+  background-color: color-mix(in srgb, var(--bg-canvas) 62%, transparent);
+  -webkit-backdrop-filter: blur(40px) saturate(160%);
+  backdrop-filter: blur(40px) saturate(160%);
 }
 
 .ui-sidebar {

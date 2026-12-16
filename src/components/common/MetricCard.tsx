@@ -105,10 +105,10 @@ export const MetricCard: React.FC<MetricCardProps> = ({
         </div>
       </div>
 
-      {/* Middle Row: Giant Stat Value with Trend Pill (Exact Prahari SIF Metric Alignment) */}
-      <div className="relative z-10 my-1.5 flex items-baseline justify-between gap-2 flex-wrap">
+      {/* Middle Row: Giant Stat Value with Trend Pill or Bento Progress Ring */}
+      <div className="relative z-10 my-1.5 flex items-center justify-between gap-2 flex-wrap">
         <div className="flex items-baseline gap-1.5">
-          <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)] font-sans">
+          <span className="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums text-[var(--text-primary)] font-sans">
             {loading ? '...' : value}
           </span>
           {unit && (
@@ -118,20 +118,52 @@ export const MetricCard: React.FC<MetricCardProps> = ({
           )}
         </div>
 
-        {trend && (
-          <div 
-            className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full tabular-nums shrink-0 transition-colors ${badgeStyle}`}
-          >
-            {isUp && <TrendingUp size={11} strokeWidth={2.5} />}
-            {isDown && <TrendingDown size={11} strokeWidth={2.5} />}
-            <span className="truncate">{trend}</span>
-            {trendLabel && (
-              <span className="opacity-75 text-[10px] font-normal font-sans ml-0.5 hidden sm:inline">
-                {trendLabel}
-              </span>
-            )}
-          </div>
-        )}
+        <div className="flex items-center gap-2 shrink-0">
+          {trend && (
+            <div 
+              className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full tabular-nums shrink-0 transition-colors ${badgeStyle}`}
+            >
+              {isUp && <TrendingUp size={11} strokeWidth={2.5} />}
+              {isDown && <TrendingDown size={11} strokeWidth={2.5} />}
+              <span className="truncate">{trend}</span>
+              {trendLabel && (
+                <span className="opacity-75 text-[10px] font-normal font-sans ml-0.5 hidden sm:inline">
+                  {trendLabel}
+                </span>
+              )}
+            </div>
+          )}
+
+          {typeof progressPercent === 'number' && (() => {
+            const clamped = Math.max(0, Math.min(100, progressPercent));
+            const r = 14;
+            const c = 2 * Math.PI * r;
+            const offset = c - (clamped / 100) * c;
+            const strokeColor =
+              colorScheme === 'red' ? 'var(--status-danger)' :
+              colorScheme === 'amber' ? 'var(--status-warning)' :
+              colorScheme === 'blue' ? 'var(--status-info)' :
+              colorScheme === 'purple' ? 'var(--hl-lilac-text)' :
+              'var(--status-success)';
+            return (
+              <svg width="36" height="36" viewBox="0 0 36 36" className="shrink-0 -rotate-90" aria-hidden="true">
+                <circle cx="18" cy="18" r={r} fill="none" stroke="var(--bg-surface-elevated)" strokeWidth="3.5" />
+                <circle
+                  cx="18"
+                  cy="18"
+                  r={r}
+                  fill="none"
+                  stroke={strokeColor}
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                  strokeDasharray={c}
+                  strokeDashoffset={offset}
+                  className="transition-all duration-500"
+                />
+              </svg>
+            );
+          })()}
+        </div>
       </div>
 
       {/* Bottom Row: Contextual Subtitle & Micro Progress Track */}

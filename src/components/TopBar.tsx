@@ -104,7 +104,7 @@ export const TopBar: React.FC<TopBarProps> = ({
       initial={shouldReduceMotion ? false : { opacity: 0, y: -6 }}
       animate={{ opacity: 1, y: 0 }}
       transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-      className={`relative sticky top-0 z-30 h-14 sm:h-16 ui-topbar ${isScrolled ? 'is-scrolled' : ''} border-b px-2 min-[380px]:px-3 sm:px-4 md:px-6 flex items-center justify-between gap-1.5 sm:gap-2 select-none w-full max-w-full`}
+      className={`sticky top-0 z-30 h-14 sm:h-16 ui-glass-pill backdrop-blur-[40px] ${isScrolled ? 'is-scrolled' : ''} border-b border-[var(--border-default)] px-2 min-[380px]:px-3 sm:px-4 md:px-6 flex items-center justify-between gap-1.5 sm:gap-2 !shadow-none select-none w-full max-w-full`}
     >
       {/* Specular top highlight line */}
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/25 dark:via-white/20 to-transparent pointer-events-none" />
@@ -155,8 +155,8 @@ export const TopBar: React.FC<TopBarProps> = ({
         </motion.button>
       </div>
 
-      {/* Right Controls: Liquid Glass Utility Capsule (Search, Theme Toggle, Focus Timer, Sound) */}
-      <div className="flex items-center gap-1 sm:gap-1.5 shrink-0 justify-end z-20 p-1 rounded-2xl ui-glass-pill">
+      {/* Right Controls: Search, Theme Toggle, Focus Timer, Sound */}
+      <div className="flex items-center gap-1 sm:gap-1.5 shrink-0 justify-end z-20 p-1 rounded-2xl">
         {onSearchClick && (
           <motion.button
             type="button"
@@ -242,12 +242,6 @@ export const TopBar: React.FC<TopBarProps> = ({
             {focusTimer.isRunning && (
               <span className="sm:hidden absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
             )}
-            <span
-              role="tooltip"
-              className="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150 absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] border border-[var(--border-strong)] shadow-md z-50"
-            >
-              Focus Timer
-            </span>
           </button>
         )}
 
@@ -262,8 +256,7 @@ export const TopBar: React.FC<TopBarProps> = ({
               soundEngine.playTestSound();
             }
           }}
-          className="group relative flex w-10 h-10 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] transition-all active:scale-95 items-center justify-center cursor-pointer shrink-0 select-none"
-          title={`Tactile Click Sound Effects: ${soundEnabled ? 'ACTIVE (Click to Mute)' : 'MUTED (Click to Enable)'}`}
+          className="flex w-10 h-10 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] transition-all active:scale-95 items-center justify-center cursor-pointer shrink-0 select-none"
           aria-label={`Toggle sound effects, currently ${soundEnabled ? 'enabled' : 'muted'}`}
         >
           {soundEnabled ? (
@@ -271,12 +264,6 @@ export const TopBar: React.FC<TopBarProps> = ({
           ) : (
             <VolumeX className="w-4 h-4 text-[var(--text-tertiary)] transition-colors" strokeWidth={2.2} />
           )}
-          <span
-            role="tooltip"
-            className="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150 absolute top-full right-0 mt-2 px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] border border-[var(--border-strong)] shadow-md z-50"
-          >
-            Sound: {soundEnabled ? 'On' : 'Muted'}
-          </span>
         </button>
 
         {/* Optional Right Action Slot */}

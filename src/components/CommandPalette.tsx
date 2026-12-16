@@ -401,6 +401,7 @@ export const CommandPalette = ({
             value={query}
             onChange={e => setQuery(e.target.value)}
             placeholder="Type a command or search your workspace..."
+            className="!outline-none focus-visible:!outline-none focus-visible:!shadow-none"
             style={{ 
               flex: 1, 
               background: "transparent", 

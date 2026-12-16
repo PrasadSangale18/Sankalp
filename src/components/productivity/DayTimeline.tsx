@@ -335,7 +335,74 @@ export const DayTimeline: React.FC<DayTimelineProps> = ({
             </button>
           )}
 
-          {calendarMode === 'day' && (
+          {calendarMode === 'day' && (() => {
+        const totalScheduledMins = scheduledTasks.reduce((acc, t) => acc + (t.estMinutes || 30), 0);
+        const energyRemaining = Math.max(15, Math.min(100, Math.round(100 - (totalScheduledMins / 480) * 65)));
+        const ringR = 16;
+        const ringC = 2 * Math.PI * ringR;
+        const ringOffset = ringC - (energyRemaining / 100) * ringC;
+        return (
+          <div className="mt-2 mb-3 p-2.5 sm:px-4 rounded-2xl bg-[var(--bg-surface)]/80 backdrop-blur-md border border-[var(--border-default)] shadow-[var(--shadow-sm)] flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              {weekDays.map((wd) => {
+                const dayLetter = wd.label === 'Today'
+                  ? new Date().toLocaleDateString('en-US', { weekday: 'narrow' })
+                  : wd.label === 'Tomorrow'
+                  ? new Date(Date.now() + 86400000).toLocaleDateString('en-US', { weekday: 'narrow' })
+                  : wd.label.slice(0, 1);
+                const dayNum = wd.key.split('-')[2];
+                return (
+                  <button
+                    key={wd.key}
+                    type="button"
+                    onClick={() => {
+                      if (!wd.isToday) setCalendarMode('week');
+                    }}
+                    className={`flex flex-col items-center justify-center min-w-[38px] sm:min-w-[44px] py-1.5 px-2 rounded-xl transition-all cursor-pointer ${
+                      wd.isToday
+                        ? 'bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] border border-[var(--border-strong)] shadow-xs'
+                        : 'text-[var(--text-tertiary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]/60 border border-transparent'
+                    }`}
+                    title={`${wd.label} (${wd.dateLabel})`}
+                  >
+                    <span className="text-[10px] font-mono uppercase opacity-75">{dayLetter}</span>
+                    <span className="text-xs font-bold tabular-nums mt-0.5">{Number(dayNum)}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center gap-2.5 pl-3 border-l border-[var(--border-subtle)] shrink-0" title={`Cognitive Energy Capacity: ${energyRemaining}%`}>
+              <div className="hidden sm:flex flex-col items-end">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-tertiary)]">Energy</span>
+                <span className="text-xs font-bold text-emerald-500 tabular-nums">{energyRemaining}%</span>
+              </div>
+              <div className="relative w-10 h-10 flex items-center justify-center">
+                <svg width="40" height="40" viewBox="0 0 40 40" className="-rotate-90" aria-hidden="true">
+                  <circle cx="20" cy="20" r={ringR} fill="none" stroke="var(--bg-surface-elevated)" strokeWidth="3.5" />
+                  <circle
+                    cx="20"
+                    cy="20"
+                    r={ringR}
+                    fill="none"
+                    stroke="#10b981"
+                    strokeWidth="3.5"
+                    strokeLinecap="round"
+                    strokeDasharray={ringC}
+                    strokeDashoffset={ringOffset}
+                    className="transition-all duration-500"
+                  />
+                </svg>
+                <span className="absolute text-[11px] font-bold font-mono tabular-nums text-[var(--text-primary)]">
+                  {energyRemaining}
+                </span>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+
+      {calendarMode === 'day' && (
             <button
               type="button"
               onClick={handleAutoSchedule}
@@ -705,6 +772,73 @@ export const DayTimeline: React.FC<DayTimelineProps> = ({
           VERTICAL CIRCADIAN TIMELINE (Day Mode)
           Hours flow vertically from 07:00 top to 22:00 bottom
          ========================================================================= */}
+      {calendarMode === 'day' && (() => {
+        const totalScheduledMins = scheduledTasks.reduce((acc, t) => acc + (t.estMinutes || 30), 0);
+        const energyRemaining = Math.max(15, Math.min(100, Math.round(100 - (totalScheduledMins / 480) * 65)));
+        const ringR = 16;
+        const ringC = 2 * Math.PI * ringR;
+        const ringOffset = ringC - (energyRemaining / 100) * ringC;
+        return (
+          <div className="mt-2 mb-3 p-2.5 sm:px-4 rounded-2xl bg-[var(--bg-surface)]/80 backdrop-blur-md border border-[var(--border-default)] shadow-[var(--shadow-sm)] flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              {weekDays.map((wd) => {
+                const dayLetter = wd.label === 'Today'
+                  ? new Date().toLocaleDateString('en-US', { weekday: 'narrow' })
+                  : wd.label === 'Tomorrow'
+                  ? new Date(Date.now() + 86400000).toLocaleDateString('en-US', { weekday: 'narrow' })
+                  : wd.label.slice(0, 1);
+                const dayNum = wd.key.split('-')[2];
+                return (
+                  <button
+                    key={wd.key}
+                    type="button"
+                    onClick={() => {
+                      if (!wd.isToday) setCalendarMode('week');
+                    }}
+                    className={`flex flex-col items-center justify-center min-w-[38px] sm:min-w-[44px] py-1.5 px-2 rounded-xl transition-all cursor-pointer ${
+                      wd.isToday
+                        ? 'bg-[var(--bg-surface-elevated)] text-[var(--text-primary)] border border-[var(--border-strong)] shadow-xs'
+                        : 'text-[var(--text-tertiary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]/60 border border-transparent'
+                    }`}
+                    title={`${wd.label} (${wd.dateLabel})`}
+                  >
+                    <span className="text-[10px] font-mono uppercase opacity-75">{dayLetter}</span>
+                    <span className="text-xs font-bold tabular-nums mt-0.5">{Number(dayNum)}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center gap-2.5 pl-3 border-l border-[var(--border-subtle)] shrink-0" title={`Cognitive Energy Capacity: ${energyRemaining}%`}>
+              <div className="hidden sm:flex flex-col items-end">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-tertiary)]">Energy</span>
+                <span className="text-xs font-bold text-emerald-500 tabular-nums">{energyRemaining}%</span>
+              </div>
+              <div className="relative w-10 h-10 flex items-center justify-center">
+                <svg width="40" height="40" viewBox="0 0 40 40" className="-rotate-90" aria-hidden="true">
+                  <circle cx="20" cy="20" r={ringR} fill="none" stroke="var(--bg-surface-elevated)" strokeWidth="3.5" />
+                  <circle
+                    cx="20"
+                    cy="20"
+                    r={ringR}
+                    fill="none"
+                    stroke="#10b981"
+                    strokeWidth="3.5"
+                    strokeLinecap="round"
+                    strokeDasharray={ringC}
+                    strokeDashoffset={ringOffset}
+                    className="transition-all duration-500"
+                  />
+                </svg>
+                <span className="absolute text-[11px] font-bold font-mono tabular-nums text-[var(--text-primary)]">
+                  {energyRemaining}
+                </span>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+
       {calendarMode === 'day' && (
         <div 
           style={{ 
@@ -715,6 +849,40 @@ export const DayTimeline: React.FC<DayTimelineProps> = ({
             marginTop: 6 
           }}
         >
+        {/* Flowing Circadian Energy Wave along the 28px Spine */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 28 1000"
+          preserveAspectRatio="none"
+          style={{
+            position: 'absolute',
+            left: 84,
+            top: 0,
+            width: 28,
+            height: '100%',
+            pointerEvents: 'none',
+            zIndex: 1,
+            opacity: 0.75,
+          }}
+        >
+          <defs>
+            <linearGradient id="sankalp-circadian-wave" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#10b981" />
+              <stop offset="22%" stopColor="#22c55e" />
+              <stop offset="42%" stopColor="#f59e0b" />
+              <stop offset="65%" stopColor="#10b981" />
+              <stop offset="85%" stopColor="#8b5cf6" />
+              <stop offset="100%" stopColor="#64748b" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M 14 0 C 23 110, 25 180, 14 270 C 4 350, 4 420, 14 500 C 24 580, 24 670, 14 760 C 5 850, 6 920, 14 1000"
+            fill="none"
+            stroke="url(#sankalp-circadian-wave)"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+          />
+        </svg>
         {hours.map((h, idx) => {
           const hourTasks = tasksByHour.get(h.hour) || [];
           const isCurrent = isCurrentHour(h.hour);

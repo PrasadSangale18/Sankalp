@@ -99,63 +99,13 @@
   </head>
   <body style="margin: 0; padding: 0;">
     <div id="root">
-      <div id="app-pre-paint" aria-busy="true" aria-label="Loading Sankalp" style="position: fixed; inset: 0; display: flex; flex-direction: column; background-color: var(--sankalp-prepaint-background, #101510); color: var(--sankalp-prepaint-foreground, #F1F5EF); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; z-index: 99999; user-select: none; overflow: hidden;">
-        <!-- Top Bar Skeleton -->
-        <header style="height: 64px; border-bottom: 1px solid var(--sankalp-prepaint-border, #2F3E30); background-color: var(--sankalp-prepaint-surface, #171E18); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; flex-shrink: 0;">
-          <div style="display: flex; align-items: center; gap: 10px;">
-            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M 16 3 L 27 11.5 L 21.5 15.5 L 16 11.2 L 10.5 15.5 L 5 11.5 Z" fill="var(--sankalp-prepaint-accent, #39845A)" opacity="0.92" />
-              <path d="M 10.5 15.5 L 16 11.2 L 21.5 15.5 L 21.5 19.5 L 16 15.2 L 10.5 19.5 Z" fill="var(--sankalp-prepaint-accent, #2E7D5B)" />
-              <path d="M 16 29 L 5 20.5 L 10.5 16.5 L 16 20.8 L 21.5 16.5 L 27 20.5 Z" fill="var(--sankalp-prepaint-foreground, #F1F5EF)" opacity="0.72" />
-            </svg>
-            <div style="width: 84px; height: 14px; border-radius: 6px; background: var(--sankalp-prepaint-shimmer, #222E23); animation: prePaintPulse 1.6s ease-in-out infinite;"></div>
-          </div>
-          <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 16px; font-weight: 900; letter-spacing: 0.22em; text-transform: uppercase; color: var(--sankalp-prepaint-foreground, #F1F5EF);">SANKALP</div>
-          <nav aria-label="Primary navigation" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">
-            <a href="#capabilities">Capabilities</a>
-            <a href="#pricing">Free &amp; Open Source</a>
-            <a href="#privacy">Privacy Policy</a>
-            <a href="#faq">FAQ</a>
-            <a href="#contact">Contact</a>
-          </nav>
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <div style="width: 32px; height: 32px; border-radius: 10px; background: var(--sankalp-prepaint-shimmer, #222E23); animation: prePaintPulse 1.6s ease-in-out infinite;"></div>
-            <div style="width: 32px; height: 32px; border-radius: 10px; background: var(--sankalp-prepaint-shimmer, #222E23); animation: prePaintPulse 1.6s ease-in-out infinite;"></div>
-          </div>
-        </header>
-
-        <!-- Main Skeleton Workspace -->
-        <main style="flex: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 28px 20px; box-sizing: border-box;">
-          <div style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">Sankalp — Autonomous Life Operating System</div>
-          <div style="width: 240px; height: 28px; border-radius: 8px; background: var(--sankalp-prepaint-shimmer, #222E23); margin-bottom: 10px; animation: prePaintPulse 1.6s ease-in-out infinite;"></div>
-          <div style="width: 340px; max-width: 85%; height: 14px; border-radius: 6px; background: var(--sankalp-prepaint-shimmer, #222E23); opacity: 0.7; margin-bottom: 24px; animation: prePaintPulse 1.6s ease-in-out infinite;"></div>
-
-          <!-- 3 Card Placeholders -->
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
-            <div style="height: 124px; border-radius: 16px; border: 1px solid var(--sankalp-prepaint-border, #2F3E30); background: var(--sankalp-prepaint-surface, #171E18); padding: 18px; box-sizing: border-box;">
-              <div style="width: 90px; height: 10px; border-radius: 5px; background: var(--sankalp-prepaint-shimmer, #222E23); margin-bottom: 16px;"></div>
-              <div style="width: 64px; height: 28px; border-radius: 6px; background: var(--sankalp-prepaint-shimmer, #222E23); margin-bottom: 14px;"></div>
-              <div style="width: 75%; height: 10px; border-radius: 5px; background: var(--sankalp-prepaint-shimmer, #222E23); opacity: 0.6;"></div>
-            </div>
-            <div style="height: 124px; border-radius: 16px; border: 1px solid var(--sankalp-prepaint-border, #2F3E30); background: var(--sankalp-prepaint-surface, #171E18); padding: 18px; box-sizing: border-box;">
-              <div style="width: 110px; height: 10px; border-radius: 5px; background: var(--sankalp-prepaint-shimmer, #222E23); margin-bottom: 16px;"></div>
-              <div style="width: 56px; height: 28px; border-radius: 6px; background: var(--sankalp-prepaint-shimmer, #222E23); margin-bottom: 14px;"></div>
-              <div style="width: 68%; height: 10px; border-radius: 5px; background: var(--sankalp-prepaint-shimmer, #222E23); opacity: 0.6;"></div>
-            </div>
-            <div style="height: 124px; border-radius: 16px; border: 1px solid var(--sankalp-prepaint-border, #2F3E30); background: var(--sankalp-prepaint-surface, #171E18); padding: 18px; box-sizing: border-box;">
-              <div style="width: 100px; height: 10px; border-radius: 5px; background: var(--sankalp-prepaint-shimmer, #222E23); margin-bottom: 16px;"></div>
-              <div style="width: 72px; height: 28px; border-radius: 6px; background: var(--sankalp-prepaint-shimmer, #222E23); margin-bottom: 14px;"></div>
-              <div style="width: 80%; height: 10px; border-radius: 5px; background: var(--sankalp-prepaint-shimmer, #222E23); opacity: 0.6;"></div>
-            </div>
-          </div>
-        </main>
+      <div id="app-pre-paint" aria-busy="true" aria-label="Loading Sankalp" style="position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background-color: var(--sankalp-prepaint-background, #101510); z-index: 99999; user-select: none; overflow: hidden;">
+        <svg width="56" height="56" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M 16 3 L 27 11.5 L 21.5 15.5 L 16 11.2 L 10.5 15.5 L 5 11.5 Z" fill="var(--sankalp-prepaint-accent, #39845A)" opacity="0.92" />
+          <path d="M 10.5 15.5 L 16 11.2 L 21.5 15.5 L 21.5 19.5 L 16 15.2 L 10.5 19.5 Z" fill="var(--sankalp-prepaint-accent, #2E7D5B)" />
+          <path d="M 16 29 L 5 20.5 L 10.5 16.5 L 16 20.8 L 21.5 16.5 L 27 20.5 Z" fill="var(--sankalp-prepaint-foreground, #F1F5EF)" opacity="0.72" />
+        </svg>
       </div>
-      <style>
-        @keyframes prePaintPulse {
-          0%, 100% { opacity: 0.45; }
-          50% { opacity: 0.85; }
-        }
-      </style>
     </div>
     <noscript>
       <div style="padding: 32px 20px; max-width: 680px; margin: 40px auto; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; border-radius: 16px; border: 1px solid #2F3E30; background: #171E18; color: #F1F5EF;">

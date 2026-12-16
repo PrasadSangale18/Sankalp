@@ -471,24 +471,8 @@ export default function App() {
 
   if (!isLoaded) {
     return (
-      <div className="min-h-screen w-full flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)] select-none">
-        <header className="sticky top-0 z-30 h-14 sm:h-16 ui-topbar backdrop-blur-xl border-b px-4 md:px-6 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M 16 3 L 27 11.5 L 21.5 15.5 L 16 11.2 L 10.5 15.5 L 5 11.5 Z" fill="var(--accent-primary)" opacity="0.92" />
-              <path d="M 10.5 15.5 L 16 11.2 L 21.5 15.5 L 21.5 19.5 L 16 15.2 L 10.5 19.5 Z" fill="var(--accent-primary)" />
-              <path d="M 16 29 L 5 20.5 L 10.5 16.5 L 16 20.8 L 21.5 16.5 L 27 20.5 Z" fill="var(--text-primary)" opacity="0.72" />
-            </svg>
-            <span className="text-sm font-bold text-[var(--text-primary)] tracking-tight">Dashboard</span>
-          </div>
-          <div className="text-base sm:text-xl md:text-2xl font-black tracking-[0.22em] sm:tracking-[0.25em] text-[var(--text-primary)] uppercase font-mono">
-            SANKALP
-          </div>
-          <div className="w-20" />
-        </header>
-        <main className="flex-1 w-full max-w-[1120px] mx-auto px-4 sm:px-6 py-6">
-          <SankalpLoadingFallback message="Loading Sankalp workspace..." headingLevel="h1" />
-        </main>
+      <div className="min-h-screen w-full flex items-center justify-center bg-[var(--bg-canvas)]">
+        <SankalpLoadingFallback minHeight="100vh" headingLevel="h1" />
       </div>
     );
   }
@@ -656,7 +640,7 @@ export default function App() {
           <StorageSafetyBanners onOpenBackup={() => setShowExportModal(true)} />
 
           {/* Content Body */}
-          <div style={{ 
+          <div className="pt-16 sm:pt-20" style={{ 
             flex: 1, 
             width: '100%',
             maxWidth: '100%',
@@ -1072,7 +1056,7 @@ export default function App() {
           return (
           <nav 
             aria-label="Mobile navigation"
-            className="md:hidden fixed bottom-0 left-0 right-0 min-h-[70px] ui-topbar backdrop-blur-xl border-t flex items-center justify-around gap-1.5 z-35 px-2.5 pt-1.5 pb-[max(6px,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.35)]"
+            className="md:hidden fixed bottom-3 left-3 right-3 min-h-[66px] rounded-3xl ui-glass-pill backdrop-blur-2xl border border-[var(--border-default)] flex items-center justify-around gap-1.5 z-35 px-2.5 py-1.5 shadow-[0_12px_40px_-10px_rgba(0,0,0,0.22),inset_0_1px_0_rgba(255,255,255,0.14)] dark:shadow-[0_14px_44px_-10px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.10)]"
           >
             {/* 1. Home / Executive Dashboard */}
             <a
