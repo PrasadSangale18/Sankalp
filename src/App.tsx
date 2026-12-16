@@ -1109,7 +1109,7 @@ export default function App() {
               }}
               aria-label="Quick Capture & Actions"
               title="Quick Capture & Real-Life Wins"
-              className="mx-1.5 w-12 h-12 shrink-0 rounded-2xl bg-[var(--accent-primary)] text-[var(--accent-text)] border border-[var(--accent-border)] flex items-center justify-center shadow-md active:scale-92 transition-all cursor-pointer"
+              className="mx-1.5 w-12 h-12 shrink-0 rounded-2xl bg-[var(--accent-primary)]/45 backdrop-blur-xl text-white border border-emerald-400/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.28)] flex items-center justify-center active:scale-92 transition-all cursor-pointer"
             >
               <Plus size={22} strokeWidth={2.6} aria-hidden="true" />
             </button>
