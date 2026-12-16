@@ -975,10 +975,10 @@ button, a {
 }
 
 .ui-topbar-prahari {
-  background-color: color-mix(in srgb, var(--bg-canvas) 42%, transparent);
+  background-color: color-mix(in srgb, var(--bg-canvas) 28%, transparent);
   border-bottom: 1px solid var(--border-subtle);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
-  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(260%) brightness(1.25);
+  backdrop-filter: blur(22px) saturate(260%) brightness(1.25);
 }
 
 .light .ui-topbar-prahari,
