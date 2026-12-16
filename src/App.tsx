@@ -471,11 +471,25 @@ export default function App() {
 
   if (!isLoaded) {
     return (
-      <main style={{ background: "var(--bg-base)", height: "100vh", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--text-secondary)", gap: 10, fontFamily: "var(--font-sans)", fontSize: 13, letterSpacing: "0.02em" }}>
-        <h1 className="sr-only">Sankalp — Autonomous Life Operating System</h1>
-        <Sparkles size={16} color="var(--accent-primary)" style={{ animation: "spin 2s linear infinite" }} />
-        <span>Initializing Sankalp...</span>
-      </main>
+      <div className="min-h-screen w-full flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)] select-none">
+        <header className="sticky top-0 z-30 h-14 sm:h-16 ui-topbar backdrop-blur-xl border-b px-4 md:px-6 flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M 16 3 L 27 11.5 L 21.5 15.5 L 16 11.2 L 10.5 15.5 L 5 11.5 Z" fill="var(--accent-primary)" opacity="0.92" />
+              <path d="M 10.5 15.5 L 16 11.2 L 21.5 15.5 L 21.5 19.5 L 16 15.2 L 10.5 19.5 Z" fill="var(--accent-primary)" />
+              <path d="M 16 29 L 5 20.5 L 10.5 16.5 L 16 20.8 L 21.5 16.5 L 27 20.5 Z" fill="var(--text-primary)" opacity="0.72" />
+            </svg>
+            <span className="text-sm font-bold text-[var(--text-primary)] tracking-tight">Dashboard</span>
+          </div>
+          <div className="text-base sm:text-xl md:text-2xl font-black tracking-[0.22em] sm:tracking-[0.25em] text-[var(--text-primary)] uppercase font-mono">
+            SANKALP
+          </div>
+          <div className="w-20" />
+        </header>
+        <main className="flex-1 w-full max-w-[1120px] mx-auto px-4 sm:px-6 py-6">
+          <SankalpLoadingFallback message="Loading Sankalp workspace..." headingLevel="h1" />
+        </main>
+      </div>
     );
   }
 
