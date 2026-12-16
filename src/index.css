@@ -975,7 +975,7 @@ button, a {
 }
 
 .ui-topbar-prahari {
-  background-color: color-mix(in srgb, var(--bg-canvas) 8%, transparent);
+  background-color: color-mix(in srgb, var(--bg-canvas) 4%, transparent);
   background-image: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.06) 0%,
@@ -983,20 +983,20 @@ button, a {
   );
   border-bottom: 1px solid color-mix(in srgb, var(--border-subtle) 65%, transparent);
   box-shadow: inset 0 1px 0 var(--surface-specular);
-  -webkit-backdrop-filter: blur(20px) saturate(380%) brightness(1.42);
-  backdrop-filter: blur(20px) saturate(380%) brightness(1.42);
+  -webkit-backdrop-filter: blur(18px) saturate(450%) brightness(1.65);
+  backdrop-filter: blur(18px) saturate(450%) brightness(1.65);
 }
 
 .light .ui-topbar-prahari,
 .theme-light .ui-topbar-prahari {
-  background-color: color-mix(in srgb, var(--bg-canvas) 20%, transparent);
+  background-color: color-mix(in srgb, var(--bg-canvas) 14%, transparent);
   background-image: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.35) 0%,
     rgba(255, 255, 255, 0.08) 100%
   );
-  -webkit-backdrop-filter: blur(20px) saturate(300%) brightness(1.12);
-  backdrop-filter: blur(20px) saturate(300%) brightness(1.12);
+  -webkit-backdrop-filter: blur(18px) saturate(350%) brightness(1.18);
+  backdrop-filter: blur(18px) saturate(350%) brightness(1.18);
 }
 
 .ui-glass-pill {
