@@ -1000,9 +1000,9 @@ button, a {
 }
 
 .ui-glass-pill {
-  background-color: color-mix(in srgb, var(--bg-canvas) 18%, transparent);
-  -webkit-backdrop-filter: blur(28px) saturate(320%) brightness(1.22);
-  backdrop-filter: blur(28px) saturate(320%) brightness(1.22);
+  background-color: color-mix(in srgb, var(--bg-canvas) 42%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
 }
 
 .light .ui-glass-pill,
