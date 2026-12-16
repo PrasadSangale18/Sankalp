@@ -104,13 +104,10 @@ export const TopBar: React.FC<TopBarProps> = ({
       initial={shouldReduceMotion ? false : { opacity: 0, y: -6 }}
       animate={{ opacity: 1, y: 0 }}
       transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-      className={`sticky top-0 z-30 h-14 sm:h-16 ui-glass-pill backdrop-blur-[40px] ${isScrolled ? 'is-scrolled' : ''} px-2 min-[380px]:px-3 sm:px-4 md:px-6 flex items-center justify-between gap-1.5 sm:gap-2 !shadow-none !border-0 select-none w-full max-w-full`}
+      className={`sticky top-0 z-30 h-16 ui-topbar-prahari backdrop-blur-xl ${isScrolled ? 'is-scrolled' : ''} border-b border-[var(--border-default)] px-4 lg:px-8 flex items-center justify-between gap-4 select-none w-full max-w-full`}
     >
-      {/* Specular top highlight line */}
-      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/25 dark:via-white/20 to-transparent pointer-events-none" />
-
-      {/* Left: Sidebar Toggle + Desktop Section Title */}
-      <div className="flex items-center gap-1 min-[380px]:gap-2 sm:gap-3 shrink-0 min-w-0">
+      {/* Left: Sidebar Toggle + Desktop Section Title (Prahari pattern) */}
+      <div className="flex items-center gap-2 sm:gap-3 shrink-0 min-w-0">
         {(onMenuToggle || onToggleSidebar) && (
           <div className="lg:hidden shrink-0">
             <SidebarToggleButton 
@@ -134,22 +131,22 @@ export const TopBar: React.FC<TopBarProps> = ({
           </div>
         )}
 
-        <div className="flex items-center gap-1.5 sm:gap-2 whitespace-nowrap overflow-hidden min-w-0">
-          <span className={`${pageTitle === 'Dashboard' ? 'hidden sm:block' : 'block'} text-xs min-[380px]:text-sm sm:text-base font-bold text-[var(--text-primary)] tracking-tight truncate max-w-[118px] min-[380px]:max-w-[145px] sm:max-w-none`}>
+        <div className="hidden md:flex items-center gap-2 whitespace-nowrap overflow-hidden min-w-0">
+          <span className="text-base font-bold text-[var(--text-primary)] tracking-tight truncate">
             {pageTitle}
           </span>
         </div>
       </div>
 
-      {/* Center: Big Capital SANKALP Brand Title (Centered on all viewports) */}
-      <div className="flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center justify-center pointer-events-auto z-20">
+      {/* Center: SANKALP Brand Title (Always centered across mobile & desktop like PRAHARI) */}
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center pointer-events-auto z-20">
         <motion.button
           type="button"
           onClick={onLogoClick}
           whileHover={shouldReduceMotion ? undefined : { scale: 1.06 }}
           whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
           transition={springTransition}
-          className="text-sm min-[420px]:text-base sm:text-xl md:text-2xl font-black tracking-[0.14em] min-[420px]:tracking-[0.22em] sm:tracking-[0.25em] text-[var(--text-primary)] uppercase font-mono select-none hover:text-[#16A34A] dark:hover:text-[#4ADE80] hover:drop-shadow-[0_0_12px_rgba(34,197,94,0.55)] transition-all duration-200 whitespace-nowrap cursor-pointer bg-transparent border-0 p-0"
+          className="text-base sm:text-xl md:text-2xl font-black tracking-[0.18em] sm:tracking-[0.25em] text-[var(--text-primary)] uppercase font-mono select-none hover:text-[#16A34A] dark:hover:text-[#4ADE80] hover:drop-shadow-[0_0_12px_rgba(34,197,94,0.55)] transition-all duration-200 whitespace-nowrap cursor-pointer bg-transparent border-0 p-0"
         >
           SANKALP
         </motion.button>

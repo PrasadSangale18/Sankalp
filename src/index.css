@@ -974,10 +974,16 @@ button, a {
     0 10px 32px -6px rgba(0, 0, 0, 0.24);
 }
 
+.ui-topbar-prahari {
+  background-color: color-mix(in srgb, var(--bg-canvas) 70%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+
 .ui-glass-pill {
-  background-color: color-mix(in srgb, var(--bg-canvas) 62%, transparent);
-  -webkit-backdrop-filter: blur(40px) saturate(160%);
-  backdrop-filter: blur(40px) saturate(160%);
+  background-color: color-mix(in srgb, var(--bg-canvas) 70%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
 }
 
 .ui-sidebar {

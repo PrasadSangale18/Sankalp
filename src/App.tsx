@@ -640,17 +640,17 @@ export default function App() {
           <StorageSafetyBanners onOpenBackup={() => setShowExportModal(true)} />
 
           {/* Content Body */}
-          <div className="pt-16 sm:pt-20" style={{ 
-            flex: 1, 
+          <div style={{ 
+            flex: activeSection === 'mindmap' ? 1 : '1 0 auto', 
             width: '100%',
             maxWidth: '100%',
             minWidth: 0,
-            overflowX: 'hidden',
+            overflow: activeSection === 'mindmap' ? 'hidden' : 'visible',
             padding: isMobile ? 12 : (activeSection === 'mindmap' ? 0 : 20), 
             paddingBottom: isMobile ? (activeSection === 'mindmap' ? 50 : 'calc(140px + env(safe-area-inset-bottom, 0px))') : (activeSection === 'mindmap' ? 0 : 80),
             display: 'flex',
             flexDirection: 'column',
-            minHeight: 0
+            minHeight: activeSection === 'mindmap' ? 0 : undefined
           }}>
           <ErrorBoundary resetKey={activeSection}>
           {activeSection === "mindmap" ? (
