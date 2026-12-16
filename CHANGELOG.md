@@ -5,7 +5,7 @@ All notable engineering, UX, and architectural changes to **Sankalp** are docume
 ## [Unreleased]
 
 ### Added
-- **Accessibility & UX System (`DESIGN_RULES.md`, `index.css`, `App.css`):**
+- **Accessibility & UX System (`docs/UI_UX.md`, `index.css`, `App.css`):**
   - Enforced WCAG AA (`>= 4.5:1` / `>= 5.5:1` verified) contrast tokens across Light, Green Dark, and Full Dark (Neutral Charcoal) themes.
   - Added unclipped high-contrast dual focus rings (`#86EFAC` dark / `#15803D` light) and accessible hover/keyboard tooltips on TopBar controls.
   - Upgraded route links in `Sidebar`, `PrimaryNav`, and `MobileBottomNav` to semantic `<a href>` navigation links.
@@ -19,7 +19,9 @@ All notable engineering, UX, and architectural changes to **Sankalp** are docume
   - Replaced catch-all Vercel rewrite with explicit SPA route mappings (`vercel.json`) and proper `public/404.html` responses.
   - Added `sanitizeCssSupportsFallback()` in `vite.config.ts` to replace non-standard CSS `margin-trim:inline` feature checks cleanly.
 - **Core Product Modules:**
-  - Restored full 5-Pillar alignment (**Body, Mind, Social, Spirit, Money**).
+  - Restored full 5-Pillar alignment (**Body, Mind, Social, Money, Spiritual**).
+  - Consolidated project documentation into 4 authoritative docs (`docs/PRODUCT.md`, `docs/UI_UX.md`, `docs/ARCHITECTURE.md`, `docs/ENGINEERING.md`) plus root `SECURITY.md`.
+  - Added PromptWise `Improve Website` log tab and 3-in-1 Notes + Journal Calendar modal.
   - Decoupled standalone **Notes** (`NotesWorkspace`) from per-note **D3 Mind Maps** (`HyperMindMapView`, `noteMindMapStore`).
   - Added **Personal Cash-Flow Engine**, **Skills Practice Arena**, **SM-2 Spaced Repetition Study**, **Connect**, and **FitConnect** peer output tracking.
 

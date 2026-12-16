@@ -154,7 +154,7 @@ export const TodayView = ({
     };
   }, [dueTodayTasks]);
 
-  // Pillar Execution Density across the 4 Life Pillars
+  // Pillar Execution Density across the 5 Life Pillars
   const pillarStats = useMemo(() => {
     const pCounts: Record<string, { pending: number; done: number }> = {
       physical: { pending: 0, done: 0 },
@@ -380,7 +380,7 @@ export const TodayView = ({
             Today&apos;s Execution Focus
           </h1>
           <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed max-w-4xl">
-            Calibrate your 4 Life Pillars, Eisenhower priority execution, and personal knowledge workspace.
+            Calibrate your 5 Life Pillars, Eisenhower priority execution, and personal knowledge workspace.
           </p>
         </div>
 
@@ -475,7 +475,7 @@ export const TodayView = ({
           </div>
 
           <p className="text-xs text-[var(--text-secondary)] mt-2">
-            Synchronized across 4 Life Pillars
+            Synchronized across 5 Life Pillars
           </p>
         </div>
       </div>

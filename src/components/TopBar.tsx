@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { 
   Sun, 
   Moon, 
@@ -80,11 +81,33 @@ export const TopBar: React.FC<TopBarProps> = ({
 }) => {
   const { soundEnabled, toggleSound } = useSound();
   const focusTimer = useFocusTimerOptional();
+  const shouldReduceMotion = useReducedMotion();
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onScroll = () => {
+      const next = window.scrollY > 12;
+      setIsScrolled((prev) => (prev !== next ? next : prev));
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const springTransition = shouldReduceMotion
+    ? { duration: 0 }
+    : { type: 'spring' as const, stiffness: 460, damping: 30 };
 
   return (
-    <header className="relative sticky top-0 z-30 h-14 sm:h-16 ui-topbar backdrop-blur-xl border-b px-2 min-[380px]:px-3 sm:px-4 md:px-6 flex items-center justify-between gap-1.5 sm:gap-2 transition-colors shadow-2xs select-none w-full max-w-full">
+    <motion.header
+      initial={shouldReduceMotion ? false : { opacity: 0, y: -6 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+      className={`relative sticky top-0 z-30 h-14 sm:h-16 ui-topbar ${isScrolled ? 'is-scrolled' : ''} border-b px-2 min-[380px]:px-3 sm:px-4 md:px-6 flex items-center justify-between gap-1.5 sm:gap-2 select-none w-full max-w-full`}
+    >
       {/* Specular top highlight line */}
-      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[var(--border-strong)]/40 to-transparent pointer-events-none" />
+      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/25 dark:via-white/20 to-transparent pointer-events-none" />
 
       {/* Left: Sidebar Toggle + Desktop Section Title */}
       <div className="flex items-center gap-1 min-[380px]:gap-2 sm:gap-3 shrink-0 min-w-0">
@@ -120,27 +143,33 @@ export const TopBar: React.FC<TopBarProps> = ({
 
       {/* Center: Big Capital SANKALP Brand Title (Centered on all viewports) */}
       <div className={`${pageTitle === 'Dashboard' ? 'flex' : 'hidden sm:flex'} absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center justify-center pointer-events-auto z-20`}>
-        <button
+        <motion.button
           type="button"
           onClick={onLogoClick}
+          whileHover={shouldReduceMotion ? undefined : { scale: 1.03 }}
+          whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
+          transition={springTransition}
           className="text-sm min-[420px]:text-base sm:text-xl md:text-2xl font-black tracking-[0.14em] min-[420px]:tracking-[0.22em] sm:tracking-[0.25em] text-[var(--text-primary)] uppercase font-mono select-none hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors drop-shadow-sm whitespace-nowrap cursor-pointer bg-transparent border-0 p-0"
           title="Sankalp — Return to Life Dashboard"
         >
           SANKALP
-        </button>
+        </motion.button>
       </div>
 
-      {/* Right Controls: Search, Theme Toggle, Focus Timer, Sound */}
-      <div className="flex items-center gap-2 shrink-0 justify-end z-20 pl-1 sm:pl-2">
+      {/* Right Controls: Liquid Glass Utility Capsule (Search, Theme Toggle, Focus Timer, Sound) */}
+      <div className="flex items-center gap-1 sm:gap-1.5 shrink-0 justify-end z-20 p-1 rounded-2xl ui-glass-pill">
         {onSearchClick && (
-          <button
+          <motion.button
             type="button"
+            whileHover={shouldReduceMotion ? undefined : { scale: 1.06 }}
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
+            transition={springTransition}
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
               onSearchClick();
             }}
-            className="group relative w-10 h-10 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] transition-all active:scale-95 flex items-center justify-center cursor-pointer shrink-0"
+            className="group relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]/80 transition-colors flex items-center justify-center cursor-pointer shrink-0"
             title="Search tasks, notes, commands (⌘K)"
             aria-label="Search or jump to (⌘K)"
           >
@@ -151,7 +180,7 @@ export const TopBar: React.FC<TopBarProps> = ({
             >
               Search (⌘K)
             </span>
-          </button>
+          </motion.button>
         )}
 
         {/* Theme Toggle Button - 3-State Cycle (Green Dark ➔ Full Dark ➔ Full Light) */}
@@ -272,6 +301,6 @@ export const TopBar: React.FC<TopBarProps> = ({
           </div>
         )}
       </div>
-    </header>
+    </motion.header>
   );
 };

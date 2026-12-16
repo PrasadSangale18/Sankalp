@@ -75,7 +75,7 @@ const HORIZON_META: Record<
     prompts: [
       'Major milestones & projects completed this year',
       'Valuable skills acquired & demonstrated',
-      'Biggest lessons learned across Body, Mind, Social & Money',
+      'Biggest lessons learned across Body, Mind, Social, Money & Spiritual',
       'Core North Star direction for the year ahead',
     ],
   },
@@ -619,7 +619,7 @@ export const WeeklyReview: React.FC<WeeklyReviewProps> = ({ onFinish, onNavigate
           <div>
             <div className="card-title" style={{ fontSize: 15 }}>3. Pillar Balance & Complete Work Archive</div>
             <div className="text-secondary" style={{ fontSize: 13, marginTop: 2 }}>
-              Inspect distribution across all 4 life pillars and archive completed tasks ({finishedItems.length} items) for clean weekly momentum.
+              Inspect distribution across all 5 life pillars and archive completed tasks ({finishedItems.length} items) for clean weekly momentum.
             </div>
           </div>
 

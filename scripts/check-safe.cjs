@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-const { execSync } = require('child_process');
+const { execSync, execFileSync } = require('child_process');
 
 let failed = false;
 
-// 1. Hardcoded JWT check in src, supabase, .github
+// 1. Hardcoded JWT check in src, supabase, .github, and tracked non-lockfiles (including docs)
 try {
   const res = execSync('git grep --no-index -E "eyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}" -- src/ supabase/ .github/', { encoding: 'utf8' });
   if (res.trim()) {
@@ -13,7 +13,20 @@ try {
   }
 } catch {}
 
-// 2. Secret role string check anywhere in src, supabase, .github or tracked files
+try {
+  const resJwtTracked = execFileSync(
+    'git',
+    ['grep', '-E', 'eyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}', '--', '.', ':!package-lock.json'],
+    { encoding: 'utf8' }
+  );
+  if (resJwtTracked.trim()) {
+    console.error('FAIL: Found hardcoded JWT in tracked files:');
+    console.error(resJwtTracked);
+    failed = true;
+  }
+} catch {}
+
+// 2. Secret role string check in src, supabase, .github, and tracked code/config files (excluding prose Markdown docs)
 const srTarget = 'service_' + 'role';
 try {
   const res = execSync(`git grep --no-index -i "${srTarget}" -- src/ supabase/ .github/`, { encoding: 'utf8' });
@@ -25,7 +38,11 @@ try {
 } catch {}
 
 try {
-  const resTracked = execSync(`git grep -i "${srTarget}"`, { encoding: 'utf8' });
+  const resTracked = execFileSync(
+    'git',
+    ['grep', '-i', srTarget, '--', '.', ':!*.md'],
+    { encoding: 'utf8' }
+  );
   if (resTracked.trim()) {
     console.error(`FAIL: Found "${srTarget}" in tracked files.`);
     console.error(resTracked);

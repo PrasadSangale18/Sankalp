@@ -75,7 +75,7 @@ export const MindMap: React.FC<MindMapProps> = ({
                 ? 'bg-[var(--accent-primary)] text-[var(--accent-text)] shadow-xs'
                 : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]'
             }`}
-            title="4 Life Pillars Hierarchy Tree"
+            title="5 Life Pillars Hierarchy Tree"
           >
             <Layers size={13} />
             <span>Hierarchy</span>

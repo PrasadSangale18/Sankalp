@@ -471,7 +471,7 @@ export async function requestBulkAutoSort(
   try {
     const today = new Date().toISOString().split('T')[0];
     const prompt = `You are Sankalp Life OS auto-organizer.
-Split and organize these raw pasted notes into structured items for Body (physical), Mind (mental), Social (relational), or Money (financial).
+Split and organize these raw pasted notes into structured items for Body (physical), Mind (mental), Social (relational), Money (financial), or Spiritual (spiritual).
 Prepend "[${today}] " to any urgent/dated task or improvement prompt if helpful.
 
 Raw text:

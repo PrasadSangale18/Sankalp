@@ -447,7 +447,7 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
               <p className="auth-subtitle">
                 {!hasSupabase 
                   ? 'Your sovereign personal command center. Stored 100% locally on your hardware.'
-                  : mode === 'signin' ? 'Sign in to access your personal command center.' : mode === 'signup' ? 'Begin organizing your life across four core pillars: Body, Mind, Social & Money.' : mode === 'magic' ? 'Receive a one-click authentication link in your email.' : 'Enter your email to receive recovery instructions.'}
+                  : mode === 'signin' ? 'Sign in to access your personal command center.' : mode === 'signup' ? 'Begin organizing your life across five core pillars: Body, Mind, Social, Money & Spiritual.' : mode === 'magic' ? 'Receive a one-click authentication link in your email.' : 'Enter your email to receive recovery instructions.'}
               </p>
             </div>
 
@@ -811,7 +811,7 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
               <span aria-hidden="true">•</span>
               <div className="auth-telemetry-item">
                 <Compass size={11} color="#3B82F6" aria-hidden="true" />
-                <span>4 Life Pillars</span>
+                <span>5 Life Pillars</span>
               </div>
             </div>
 

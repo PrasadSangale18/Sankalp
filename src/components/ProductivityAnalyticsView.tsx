@@ -735,7 +735,7 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
           </div>
         </div>
 
-        {/* Card 3: 4-Pillar Balance */}
+        {/* Card 3: 5-Pillar Balance */}
         <div className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-sm)] flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono font-bold text-[var(--text-tertiary)] uppercase">
@@ -750,7 +750,7 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
               {balanceScore}%
             </div>
             <div className="text-[11px] text-[var(--text-secondary)] mt-1">
-              Harmonized across 4 Life Pillars
+              Harmonized across 5 Life Pillars
             </div>
           </div>
         </div>
@@ -1107,15 +1107,15 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
         </div>
       </div>
 
-      {/* Bottom Grid: 4 Life Pillars Balance Radar & Eisenhower Matrix Breakdown */}
+      {/* Bottom Grid: 5 Life Pillars Balance Radar & Eisenhower Matrix Breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* 4 Life Pillars Allocation & Completion Progress */}
+        {/* 5 Life Pillars Allocation & Completion Progress */}
         <div className="p-5 rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-[var(--shadow-sm)] flex flex-col justify-between">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm font-bold text-[var(--text-primary)] flex items-center gap-2">
                 <Target size={16} className="ui-icon-accent shrink-0" />
-                <span>4 Life Pillars Balance Radar</span>
+                <span>5 Life Pillars Balance Radar</span>
               </h3>
               <span className="text-xs font-mono font-bold text-[var(--text-secondary)] whitespace-nowrap">
                 {allTasks.length} total tasks

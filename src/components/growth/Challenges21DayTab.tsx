@@ -4,7 +4,7 @@ import { Flame, Plus, Sunrise, Trophy, Trash2 } from 'lucide-react';
 interface Challenge21 {
   id: string;
   title: string;
-  pillar: 'Body' | 'Mind' | 'Social' | 'Money';
+  pillar: 'Body' | 'Mind' | 'Social' | 'Money' | 'Spiritual';
   subtitle: string;
   days: boolean[]; // 21 days
 }
@@ -124,6 +124,7 @@ export const Challenges21DayTab: React.FC = () => {
             <option value="Mind">Mind</option>
             <option value="Social">Social</option>
             <option value="Money">Money</option>
+            <option value="Spiritual">Spiritual</option>
           </select>
           <button
             type="submit"

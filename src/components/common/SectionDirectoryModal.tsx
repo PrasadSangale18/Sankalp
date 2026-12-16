@@ -64,7 +64,7 @@ export const SectionDirectoryModal: React.FC<SectionDirectoryModalProps> = ({
         'Eisenhower Action Matrix with drag-and-drop quadrant reordering',
         'Daily Morning Frog auto-selection based on highest cognitive impact',
         'Circadian biological prime time alignment and velocity telemetry',
-        '4-Pillar workload filtering (Body, Mind, Social, Money)'
+        '5-Pillar workload filtering (Body, Mind, Social, Money, Spiritual)'
       ],
       bestUsedFor: 'Starting your morning, triaging new requests, and executing your 3-5 MITs without overwhelm.',
       statusBadge: `${totalActive} Active (${q1Count} Q1 Urgent)`

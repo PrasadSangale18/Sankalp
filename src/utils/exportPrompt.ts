@@ -703,7 +703,7 @@ export function exportToWordDoc(items: Item[]): string {
   const rowsHtml = items
     .map((i) => {
       const pillarLabel =
-        i.pillar === 'physical' ? 'Body' : i.pillar === 'mental' ? 'Mind' : i.pillar === 'relational' ? 'Social' : i.pillar === 'financial' ? 'Money' : 'General';
+        i.pillar === 'physical' ? 'Body' : i.pillar === 'mental' ? 'Mind' : i.pillar === 'relational' ? 'Social' : i.pillar === 'financial' ? 'Money' : i.pillar === 'spiritual' ? 'Spiritual' : 'General';
       return `<tr>
         <td style="padding:6px 8px;border:1px solid #d1d5db;">${esc(i.title)}</td>
         <td style="padding:6px 8px;border:1px solid #d1d5db;">${esc(i.type || 'task')}</td>

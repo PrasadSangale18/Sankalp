@@ -10,9 +10,11 @@ interface LifeOSState {
   items: Item[];
   isLoaded: boolean;
   showPrivate: boolean;
+  storageError: string | null;
 
   // Actions
   setShowPrivate: (val: boolean) => void;
+  clearStorageError: () => void;
   init: () => Promise<void>;
   reloadFromDb: () => Promise<void>;
   setUser: (user: User | null) => Promise<void>;
@@ -55,13 +57,26 @@ interface LifeOSState {
   resetToCleanState: () => Promise<void>;
 }
 
+let storagePersistenceRequested = false;
+function requestStoragePersistenceOnce() {
+  if (storagePersistenceRequested) return;
+  storagePersistenceRequested = true;
+  if (typeof navigator !== 'undefined' && navigator.storage?.persist) {
+    navigator.storage.persist().catch(() => {
+      // Best-effort durability request; browsers may deny without error
+    });
+  }
+}
+
 export const useStore = create<LifeOSState>((set) => ({
   user: null,
   items: [],
   isLoaded: false,
   showPrivate: true,
+  storageError: null,
 
   setShowPrivate: (val) => set({ showPrivate: val }),
+  clearStorageError: () => set({ storageError: null }),
 
   init: async () => {
     try {
@@ -117,7 +132,7 @@ export const useStore = create<LifeOSState>((set) => ({
         }
       }
 
-      // Keep pure notes independent without forcing pillar assignment (Body/Mind/Social/Money).
+      // Keep pure notes independent without forcing pillar assignment (Body/Mind/Social/Money/Spiritual).
 
       const defaultUser = isTest 
         ? null 
@@ -133,6 +148,9 @@ export const useStore = create<LifeOSState>((set) => ({
       const isTest = typeof import.meta !== 'undefined' && import.meta.env?.MODE === 'test';
       set({
         isLoaded: true,
+        storageError: isTest
+          ? null
+          : 'Local database (IndexedDB) could not be opened. Changes in this session may not be saved.',
         user: isTest ? null : { name: 'Workspace Owner', email: 'local@sankalp.internal' }
       });
     }
@@ -207,29 +225,43 @@ export const useStore = create<LifeOSState>((set) => ({
       createdAt: Date.now(),
       updatedAt: Date.now(),
     };
-    await db.items.add(newItem);
-    await pushToOutbox('put', newItem);
-    set(state => ({ items: [...state.items, newItem] }));
-    return newItem.id;
+    try {
+      await db.items.add(newItem);
+      await pushToOutbox('put', newItem);
+      requestStoragePersistenceOnce();
+      set(state => ({ items: [...state.items, newItem] }));
+      return newItem.id;
+    } catch (err) {
+      console.error('Failed to add item to IndexedDB:', err);
+      set({ storageError: 'Unable to save changes to local storage. Your browser storage may be full or restricted.' });
+      throw err;
+    }
   },
 
   updateItem: async (id, updates) => {
-    const item = await db.items.get(id);
-    if (item) {
-      // If toggling to private, and global syncPrivate is OFF, ask to delete cloud copy
-      if (updates.isPrivate === true && !item.isPrivate && !syncState.syncPrivate) {
-        if (typeof window !== 'undefined' && window.confirm('Delete the cloud copy of this newly private item?')) {
-          await pushToOutbox('delete', { id });
+    try {
+      const item = await db.items.get(id);
+      if (item) {
+        // If toggling to private, and global syncPrivate is OFF, ask to delete cloud copy
+        if (updates.isPrivate === true && !item.isPrivate && !syncState.syncPrivate) {
+          if (typeof window !== 'undefined' && window.confirm('Delete the cloud copy of this newly private item?')) {
+            await pushToOutbox('delete', { id });
+          }
         }
+
+        const updated = { ...item, ...updates, updatedAt: Date.now() };
+        await db.items.put(updated);
+        await pushToOutbox('put', updated);
+        requestStoragePersistenceOnce();
+
+        set(state => ({
+          items: state.items.map(i => i.id === id ? updated : i)
+        }));
       }
-
-      const updated = { ...item, ...updates, updatedAt: Date.now() };
-      await db.items.put(updated);
-      await pushToOutbox('put', updated);
-
-      set(state => ({
-        items: state.items.map(i => i.id === id ? updated : i)
-      }));
+    } catch (err) {
+      console.error('Failed to update item in IndexedDB:', err);
+      set({ storageError: 'Unable to save changes to local storage. Your browser storage may be full or restricted.' });
+      throw err;
     }
   },
 

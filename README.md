@@ -21,7 +21,7 @@
 
 <br />
 
-[Live Prototype](https://aisankalp.vercel.app/) · [Capabilities](#core-capabilities) · [Architecture](#architecture) · [Quick Start](#quick-start) · [Developer Guide](docs/DEVELOPER_GUIDE.md) · [Contributing](CONTRIBUTING.md)
+[Live Prototype](https://aisankalp.vercel.app/) · [Capabilities](#core-capabilities) · [Architecture](#architecture) · [Quick Start](#quick-start) · [Engineering Guide](docs/ENGINEERING.md) · [Contributing](CONTRIBUTING.md)
 
 <br />
 
@@ -39,7 +39,7 @@ Most knowledge workers scatter daily responsibilities across separate task lists
 
 - **Zero Mandatory Account or Cloud Lock-In:** Runs immediately in browser IndexedDB (`Dexie.js`) with full offline PWA support.
 - **Calm, Distraction-Free Interface:** No advertising scripts, third-party analytics trackers, or noisy notification spam.
-- **Built Around Action:** Converts unstructured thoughts directly into hierarchical tasks, time blocks, and focus sprints across five balanced pillars (**Body, Mind, Social, Spirit, Money**).
+- **Built Around Action:** Converts unstructured thoughts directly into hierarchical tasks, time blocks, and focus sprints across five balanced pillars (**Body, Mind, Social, Money, Spiritual**).
 
 ---
 
@@ -92,7 +92,7 @@ flowchart TD
     Sync -.->|"Optional TLS / PKCE"| Supabase
 ```
 
-For deeper technical internals (Dexie tables, chunk loading resilience, Workbox PWA precaching, and route resolution), see the **[Developer & Architecture Guide](docs/DEVELOPER_GUIDE.md)**.
+For deeper technical internals (Dexie tables, chunk loading resilience, Workbox PWA precaching, and route resolution), see **[Architecture](docs/ARCHITECTURE.md)** and the **[Engineering Guide](docs/ENGINEERING.md)**.
 
 ---
 
@@ -120,9 +120,10 @@ Sankalp/
 │   ├── pull_request_template.md # Standardized PR verification checklist
 │   └── workflows/               # CI quality gate (ci.yml) & GitHub Pages deploy (deploy.yml)
 ├── docs/
-│   ├── DEVELOPER_GUIDE.md       # Technical architecture, IndexedDB schema & sync lifecycle
-│   ├── SYSTEM_ARCHITECTURE.md   # Layered system diagram and engineering notes
-│   └── DESIGN_SYSTEM.md         # Component styling & token documentation
+│   ├── PRODUCT.md               # Product vision, 5 life pillars, capabilities & roadmap
+│   ├── UI_UX.md                 # Theme tokens, WCAG AA contrast, focus & layout standards
+│   ├── ARCHITECTURE.md          # 5-layer local-first system, Dexie schema & sync lifecycle
+│   └── ENGINEERING.md           # Tech stack, developer workflow, tests & code standards
 ├── public/                      # PWA icons, favicon.svg, og-preview.png, 404.html, robots.txt
 ├── scripts/
 │   └── check-safe.cjs           # Automated repository secret & hygiene guard
@@ -143,9 +144,8 @@ Sankalp/
 ├── CHANGELOG.md                 # Chronological release and engineering log
 ├── CODE_OF_CONDUCT.md           # Contributor Covenant v2.1
 ├── CONTRIBUTING.md              # Local workflow, guidelines, and PR verification rules
-├── DESIGN_RULES.md              # Protected theme, contrast, focus & layout rules
 ├── LICENSE                      # MIT License
-├── SECURITY.md                  # Security architecture & private vulnerability reporting
+├── SECURITY.md                  # Security architecture, controls & vulnerability reporting
 ├── package.json                 # Dependencies and workspace scripts
 ├── vercel.json                  # Security headers (CSP, HSTS, XFO) & explicit SPA rewrites
 └── vite.config.ts               # Build splitting, PWA config & CSS fallback sanitization

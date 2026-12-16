@@ -4,6 +4,8 @@ import { useStore } from './store';
 import { lazy, Suspense } from 'react';
 import { SankalpLoadingFallback } from './components/common/SankalpLoadingFallback';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
+import { StorageSafetyBanners } from './components/common/StorageSafetyBanners';
+import { useDocumentMeta } from './hooks/useDocumentMeta';
 
 // Primary eagerly-loaded modules (critical dashboard path)
 import { Dashboard } from './components/Dashboard';
@@ -118,6 +120,10 @@ const SECTION_TITLES: Record<string, string> = {
   review: 'Weekly Operating Review',
   settings: 'Settings',
   trash: 'Trash & Archive',
+  analytics: 'Analytics',
+  'productivity-analytics': 'Analytics',
+  scoreboard: 'Scoreboard',
+  utils: 'Productivity Hub',
   architecture: 'System Architecture',
   'design-system': 'Design System',
   connect: 'Sankalp Connect',
@@ -325,14 +331,17 @@ export default function App() {
     };
   }, []);
 
-  useEffect(() => {
-    if (activeSection === 'tasks' || activeSection === 'dashboard') {
-      document.title = 'Sankalp';
-    } else {
-      const pageTitle = SECTION_TITLES[activeSection] || 'Dashboard';
-      document.title = `${pageTitle} · Sankalp`;
-    }
-  }, [activeSection]);
+  const routeTitle =
+    activeSection === 'tasks' || activeSection === 'dashboard'
+      ? 'Sankalp'
+      : `${SECTION_TITLES[activeSection] || 'Dashboard'} · Sankalp`;
+
+  useDocumentMeta({
+    title: routeTitle,
+    description:
+      'Sankalp — offline-first personal operating system unifying Eisenhower execution, notes, mind maps, deep work, and the 5 life pillars (Body, Mind, Social, Money, Spiritual).',
+    noindex: activeSection !== 'tasks' && activeSection !== 'dashboard',
+  });
   const [activePillar, setActivePillar] = useState<PillarId | 'all'>("all");
   const [activeMindMapNoteId, setActiveMindMapNoteId] = useState<string | null>(() => getActiveMindMapNoteId());
   const handleSelectMindMapNote = useCallback((noteId: string | null) => {
@@ -378,10 +387,14 @@ export default function App() {
     
     // Safety fallback: ensure isLoaded never hangs indefinitely
     const safetyTimer = setTimeout(() => {
-      if (!useStore.getState().isLoaded) {
-        useStore.setState({ isLoaded: true });
+      const state = useStore.getState();
+      if (!state.isLoaded) {
+        useStore.setState({
+          isLoaded: true,
+          user: state.user ?? { name: 'Workspace Owner', email: 'local@sankalp.internal' },
+        });
       }
-    }, 1500);
+    }, 800);
 
     const handleSyncPull = () => {
       reloadFromDb();
@@ -626,6 +639,7 @@ export default function App() {
             onOpenExport={() => setShowExportModal(true)}
             onOpenPrompt={() => setShowPromptModal(true)}
           />
+          <StorageSafetyBanners onOpenBackup={() => setShowExportModal(true)} />
 
           {/* Content Body */}
           <div style={{ 
