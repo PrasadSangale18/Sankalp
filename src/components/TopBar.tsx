@@ -104,7 +104,7 @@ export const TopBar: React.FC<TopBarProps> = ({
       initial={shouldReduceMotion ? false : { opacity: 0, y: -6 }}
       animate={{ opacity: 1, y: 0 }}
       transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-      className={`sticky top-0 z-30 h-16 ui-topbar-prahari backdrop-blur-xl ${isScrolled ? 'is-scrolled' : ''} border-b border-[var(--border-default)] px-4 lg:px-8 flex items-center justify-between gap-4 select-none w-full max-w-full`}
+      className={`sticky top-0 z-30 h-16 ui-topbar-prahari ${isScrolled ? 'is-scrolled' : ''} px-4 lg:px-8 flex items-center justify-between gap-4 select-none w-full max-w-full`}
     >
       {/* Left: Sidebar Toggle + Desktop Section Title (Prahari pattern) */}
       <div className="flex items-center gap-2 sm:gap-3 shrink-0 min-w-0">
