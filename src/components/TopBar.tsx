@@ -104,7 +104,7 @@ export const TopBar: React.FC<TopBarProps> = ({
       initial={shouldReduceMotion ? false : { opacity: 0, y: -6 }}
       animate={{ opacity: 1, y: 0 }}
       transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-      className={`sticky top-0 z-30 h-14 sm:h-16 ui-glass-pill backdrop-blur-[40px] ${isScrolled ? 'is-scrolled' : ''} border-b border-[var(--border-default)] px-2 min-[380px]:px-3 sm:px-4 md:px-6 flex items-center justify-between gap-1.5 sm:gap-2 !shadow-none select-none w-full max-w-full`}
+      className={`sticky top-0 z-30 h-14 sm:h-16 ui-glass-pill backdrop-blur-[40px] ${isScrolled ? 'is-scrolled' : ''} px-2 min-[380px]:px-3 sm:px-4 md:px-6 flex items-center justify-between gap-1.5 sm:gap-2 !shadow-none !border-0 select-none w-full max-w-full`}
     >
       {/* Specular top highlight line */}
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/25 dark:via-white/20 to-transparent pointer-events-none" />
@@ -142,7 +142,7 @@ export const TopBar: React.FC<TopBarProps> = ({
       </div>
 
       {/* Center: Big Capital SANKALP Brand Title (Centered on all viewports) */}
-      <div className={`${pageTitle === 'Dashboard' ? 'flex' : 'hidden sm:flex'} absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center justify-center pointer-events-auto z-20`}>
+      <div className="flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center justify-center pointer-events-auto z-20">
         <motion.button
           type="button"
           onClick={onLogoClick}
