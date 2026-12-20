@@ -145,8 +145,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
           isOpen ? 'translate-x-0 pointer-events-auto' : '-translate-x-full pointer-events-none'
         } lg:translate-x-0 lg:pointer-events-auto ${
           isDesktopOpen
-            ? 'lg:w-[252px] ui-sidebar backdrop-blur-xl border-r border-[var(--border-default)] shadow-2xl'
-            : 'lg:w-[72px] bg-[var(--bg-canvas)]/90 backdrop-blur-md border-r border-transparent lg:border-[var(--border-subtle)]/35 shadow-none'
+            ? 'lg:w-[252px] bg-transparent border-r border-[var(--border-subtle)]/25 shadow-none'
+            : 'lg:w-[72px] bg-transparent border-r border-transparent shadow-none'
         }`}
       >
         <div className="flex flex-col flex-1 overflow-y-auto overflow-x-hidden custom-scrollbar">
@@ -155,11 +155,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
             isDesktopOpen ? 'justify-between px-4 border-b border-[var(--border-default)]' : 'justify-between px-4 lg:justify-center lg:px-0 border-b border-transparent'
           }`}>
             <a
-              href={getSectionHref('tasks')}
+              href={getSectionHref('dashboard')}
               onClick={(e) => {
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                 e.preventDefault();
-                onTabChange('tasks');
+                onTabChange('dashboard');
                 if (onClose) onClose();
               }}
               className={`flex items-center min-w-0 group text-left cursor-pointer rounded-xl ${
@@ -200,18 +200,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
           </div>
 
-          {/* Navigation Items - Cleanly grouped when expanded, pure icon rail when collapsed */}
-          <nav className={`py-3.5 flex-1 ${isDesktopOpen ? 'px-3 space-y-4' : 'px-3 lg:px-2 space-y-4 lg:space-y-1.5'}`} aria-label="Main navigation">
+          {/* Navigation Items - Evenly spaced Instagram-style rail */}
+          <nav className="py-3.5 flex-1 px-3 space-y-1" aria-label="Main navigation">
             {navGroups.map((group, idx) => (
               <div
                 key={group.category || idx}
                 className="space-y-1"
               >
-                <div className={`px-3 pb-1 text-[10px] font-bold tracking-[0.09em] uppercase text-[var(--text-muted)] ${
-                  isDesktopOpen ? '' : 'lg:hidden'
-                }`}>
-                  {group.category}
-                </div>
                 <div className="space-y-1">
                   {group.items.map((item) => {
                     const Icon = item.icon;
@@ -230,9 +225,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         }}
                         title={item.name}
                         aria-current={isActive ? 'page' : undefined}
-                        className={`w-full flex items-center rounded-xl text-[12.5px] transition-all group cursor-pointer ${
-                          isDesktopOpen ? 'gap-3 px-3 py-2.5' : 'gap-3 px-3 py-2.5 lg:justify-center lg:px-0 lg:py-2.5'
-                        } ${
+                        className={`w-full h-10 flex items-center gap-3 px-3 rounded-xl text-[12.5px] transition-all group cursor-pointer ${
                           isActive
                             ? isDesktopOpen
                               ? 'sankalp-nav-item-active font-semibold'
@@ -241,7 +234,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         }`}
                       >
                         <Icon
-                          fill={isActive && !isDesktopOpen ? 'currentColor' : 'none'}
                           strokeWidth={isActive && !isDesktopOpen ? 2.2 : 1.9}
                           className={`transition-transform duration-200 shrink-0 ${
                             isDesktopOpen ? 'w-4 h-4' : 'w-4 h-4 lg:w-[21px] lg:h-[21px]'
