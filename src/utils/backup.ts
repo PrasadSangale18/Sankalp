@@ -1,6 +1,29 @@
 export const SANKALP_BACKUP_VERSION = 1;
 export const SANKALP_KEY_PREFIX = 'sankalp_';
 
+const EXPLICIT_BACKUP_KEYS = new Set<string>([
+  'lifeos_canvas_boards_v3',
+  'promptwise_favorites',
+  'promptwise_custom_prompts',
+  'lifeos_sync_private',
+]);
+
+const EXCLUDED_BACKUP_KEYS = new Set<string>([
+  'sankalp_last_backup_at',
+  'sankalp_backup_reminder_dismissed_at',
+  'sankalp_first_seen_at',
+  'sankalp_last_backup',
+  'lifeos_last_backup',
+  'lifeos_user_ai_key',
+  'lifeos_active_user',
+]);
+
+function isBackupEligibleKey(key: string): boolean {
+  if (EXCLUDED_BACKUP_KEYS.has(key)) return false;
+  if (key.startsWith('sankalp_active_mindmap_note_')) return false;
+  return key.startsWith(SANKALP_KEY_PREFIX) || EXPLICIT_BACKUP_KEYS.has(key);
+}
+
 export interface SankalpLocalBackup {
   version: number;
   exportedAt: string;
@@ -18,7 +41,7 @@ export function collectSankalpLocalStorage(
   const keys: string[] = [];
   for (let i = 0; i < storage.length; i++) {
     const key = storage.key(i);
-    if (key && key.startsWith(SANKALP_KEY_PREFIX)) {
+    if (key && isBackupEligibleKey(key)) {
       keys.push(key);
     }
   }

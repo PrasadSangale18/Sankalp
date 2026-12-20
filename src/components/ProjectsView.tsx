@@ -110,7 +110,7 @@ export const ProjectsView = ({
     if (nextStatus === 'done') {
       soundEngine.playLevelUp();
       hapticSuccess();
-      addToast('Goal Conquered! 🏆 +200 XP', `Achieved major life goal: "${goal.title}"!`, 'success');
+      addToast('Goal Conquered!', `Achieved major life goal: "${goal.title}"!`, 'success');
     } else {
       soundEngine.playClick();
       addToast('Goal Reactivated', `Goal "${goal.title}" returned to active missions.`, 'info');
@@ -1026,7 +1026,7 @@ export const ProjectsView = ({
                           ? 'bg-emerald-500 border-emerald-500 text-white shadow-xs' 
                           : 'border-[var(--border-default)] hover:border-emerald-500 text-[var(--text-tertiary)] hover:text-emerald-500'
                       }`}
-                      title={isCompleted ? "Mark Goal Incomplete" : "Mark Goal Accomplished (+200 XP)"}
+                      title={isCompleted ? "Mark Goal Incomplete" : "Mark Goal Accomplished"}
                     >
                       {isCompleted ? <Check size={16} strokeWidth={3} /> : <Circle size={16} />}
                     </button>
@@ -1051,7 +1051,7 @@ export const ProjectsView = ({
                         {isCompleted && (
                           <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-full flex items-center gap-1">
                             <Trophy size={11} />
-                            <span>Accomplished (+200 XP)</span>
+                            <span>Accomplished</span>
                           </span>
                         )}
                         {!isCompleted && goal.isPriority && (

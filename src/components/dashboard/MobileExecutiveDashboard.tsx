@@ -10,7 +10,6 @@ import {
   Calendar, 
   ChevronRight, 
   Zap, 
-  Award, 
   Grid3X3, 
   Activity, 
   BookOpen,
@@ -245,7 +244,7 @@ export const MobileExecutiveDashboard: React.FC<MobileExecutiveDashboardProps> =
     if (!isDone) {
       soundEngine.playTaskDone();
       hapticSuccess();
-      addToast('Habit Checked! +20 XP', `Completed: "${habit.title}". Streak: ${newStreak}d!`, 'success');
+      addToast('Habit Checked!', `Completed: "${habit.title}". Streak: ${newStreak}d!`, 'success');
     }
   };
 
@@ -254,7 +253,7 @@ export const MobileExecutiveDashboard: React.FC<MobileExecutiveDashboardProps> =
     soundEngine.playTaskDone();
     hapticSuccess();
     await toggleTaskStatus(task.id);
-    addToast('Mission Accomplished! +100 XP', `Completed: "${task.title}". Velocity climbing!`, 'success');
+    addToast('Task Completed', `Completed: "${task.title}". Velocity climbing!`, 'success');
   };
 
   // SVGs for the circular progress ring
@@ -281,8 +280,8 @@ export const MobileExecutiveDashboard: React.FC<MobileExecutiveDashboardProps> =
               borderColor: 'var(--accent-border)',
             }}
           >
-            <Award size={12} className="shrink-0" />
-            <span>Lvl {lifeProgression.lifeLevel} · {lifeProgression.totalXP.toLocaleString()} XP</span>
+            <Flame size={12} className="shrink-0" />
+            <span>{lifeProgression.maxHabitStreak}d streak · {stats.doneThisWeek} done</span>
           </div>
         </div>
 
@@ -471,7 +470,7 @@ export const MobileExecutiveDashboard: React.FC<MobileExecutiveDashboardProps> =
                       type="button"
                       onClick={() => handleToggleTask(task)}
                       className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 border border-[var(--border-default)] hover:border-[var(--accent-primary)] hover:bg-[var(--accent-bg)] text-[var(--text-tertiary)] hover:text-[var(--accent-ink)] transition-colors cursor-pointer"
-                      title="Mark task done (+100 XP)"
+                      title="Mark task done"
                       aria-label={`Mark task ${task.title} complete`}
                     >
                       <Circle size={15} />

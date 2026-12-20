@@ -5,6 +5,7 @@ import { useStore } from '../../store';
 const FOURTEEN_DAYS_MS = 14 * 24 * 60 * 60 * 1000;
 const LAST_BACKUP_KEY = 'sankalp_last_backup_at';
 const DISMISSED_AT_KEY = 'sankalp_backup_reminder_dismissed_at';
+const FIRST_SEEN_AT_KEY = 'sankalp_first_seen_at';
 
 export function markBackupCompleted(): void {
   try {
@@ -30,14 +31,15 @@ export const StorageSafetyBanners: React.FC<StorageSafetyBannersProps> = ({ onOp
       const now = Date.now();
       const lastBackup = Number(localStorage.getItem(LAST_BACKUP_KEY) || 0);
       const dismissedAt = Number(localStorage.getItem(DISMISSED_AT_KEY) || 0);
+      const firstSeenAt = Number(localStorage.getItem(FIRST_SEEN_AT_KEY) || 0);
 
-      // Initialize baseline timestamp on first check so brand-new sessions aren't nagged immediately
-      if (!lastBackup && !dismissedAt) {
-        localStorage.setItem(LAST_BACKUP_KEY, String(now));
+      // Initialize first-seen baseline without falsely recording a completed backup
+      if (!lastBackup && !dismissedAt && !firstSeenAt) {
+        localStorage.setItem(FIRST_SEEN_AT_KEY, String(now));
         return;
       }
 
-      const latestAck = Math.max(lastBackup, dismissedAt);
+      const latestAck = Math.max(lastBackup, dismissedAt, firstSeenAt);
       if (now - latestAck >= FOURTEEN_DAYS_MS) {
         setShowBackupReminder(true);
       }

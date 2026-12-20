@@ -158,7 +158,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
     setIsQuickReflectOpen(false);
     soundEngine.playLevelUp();
     hapticSuccess();
-    addToast('Reflection Saved! 🌟 +75 XP', 'Entry recorded in your sovereign Life Journal.', 'success');
+    addToast('Reflection Saved!', 'Entry recorded in your sovereign Life Journal.', 'success');
   };
 
   return (
@@ -264,7 +264,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
               type="submit"
               className="px-4 py-1.5 rounded-xl bg-[var(--accent-primary)] text-[var(--accent-text)] text-xs font-bold shadow-xs active:scale-95 transition-all cursor-pointer"
             >
-              Save Reflection (+75 XP)
+              Save Reflection
             </button>
           </div>
         </form>
@@ -315,12 +315,12 @@ export const JournalView: React.FC<JournalViewProps> = ({
 
         <div className="p-3.5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-xs">
           <span className="text-[10px] font-mono uppercase text-[var(--text-tertiary)] font-bold block">
-            Total Reflection XP
+            Total Reflections
           </span>
           <span className="text-xl font-black font-mono mt-0.5 block text-emerald-600 dark:text-emerald-400">
             +{(journalEntries.length * 75).toLocaleString()}
           </span>
-          <span className="text-[11px] text-[var(--text-secondary)]">Wisdom XP earned</span>
+          <span className="text-[11px] text-[var(--text-secondary)]">Reflections logged</span>
         </div>
       </div>
 

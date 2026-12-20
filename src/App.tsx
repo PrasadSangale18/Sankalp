@@ -15,6 +15,7 @@ import { TopBar } from './components/TopBar';
 import { Sidebar } from './components/Sidebar';
 import { soundEngine } from './utils/soundEngine';
 import { hasSupabase, signOutSession } from './utils/supabaseClient';
+import { migrateLegacyDatabase, switchActiveDatabase } from './db';
 import { clearSessionAiKey } from './utils/aiKeyStorage';
 import { logSecurityEvent } from './utils/securityAudit';
 import {
@@ -225,7 +226,7 @@ export default function App() {
       // Proximity detection zone:
       // 1. Within 48px of the left edge of the screen
       // 2. Approaching top-left slide button (x <= 150px and y <= 85px)
-      const isNear = e.clientX <= 48 || (e.clientX <= 150 && e.clientY <= 85);
+      const isNear = e.clientX <= 72 || (e.clientX <= 150 && e.clientY <= 85);
 
       if (isNear) {
         if (!wasNear) {
@@ -423,6 +424,23 @@ export default function App() {
   }, [init, reloadFromDb]);
 
   useEffect(() => {
+    let cancelled = false;
+    if (user && !user.id) {
+      console.warn('Authenticated user missing immutable user.id; skipping guest DB fallback.');
+      return;
+    }
+    const targetUserId = user?.id ?? null;
+    migrateLegacyDatabase(targetUserId).then(() => {
+      if (cancelled) return;
+      switchActiveDatabase(targetUserId);
+      reloadFromDb();
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [user, reloadFromDb]);
+
+  useEffect(() => {
     const handleGlobalKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 's') {
         e.preventDefault();
@@ -492,6 +510,8 @@ export default function App() {
       // Ignore network sign-out errors and clear local session anyway
     }
     clearSessionAiKey();
+    switchActiveDatabase(null);
+    useStore.setState({ items: [] });
     logSecurityEvent('logout', hasSupabase ? 'cloud_pkce' : 'local_first', user?.email);
     setUser(null);
   };
@@ -562,7 +582,7 @@ export default function App() {
         id="main-content"
         tabIndex={-1}
         className={`flex-1 flex flex-col h-screen supports-[height:100dvh]:h-[100dvh] min-w-0 w-full max-w-full relative overflow-hidden transition-all duration-300 ease-in-out focus:outline-none ${
-          isDesktopVisible ? 'lg:pl-[252px]' : 'lg:pl-0'
+          isPinned ? 'lg:pl-[252px]' : 'lg:pl-[72px]'
         }`}
       >
         {/* Scrollable Viewport with Sticky Liquid Glass TopBar */}
@@ -668,7 +688,7 @@ export default function App() {
               />
             </Suspense>
           ) : (
-            <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex flex-col flex-1 min-w-0">
+            <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 lg:pt-4 flex flex-col flex-1 min-w-0">
           {/* 1. DASHBOARD & TASK WORKSPACES */}
           {(activeSection === "tasks" || activeSection === "dashboard" || activeSection === "today" || activeSection === "matrix") && (
             <>

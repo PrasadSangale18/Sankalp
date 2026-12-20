@@ -317,7 +317,7 @@ export const HabitsView: React.FC = () => {
     if (!currentlyDone) {
       soundEngine.playStreak();
       hapticSuccess();
-      addToast('Habit Anchor Locked! 🔥', `+20 XP • "${habit.title}" streak: ${streak} days!`, 'success');
+      addToast('Habit Anchor Locked!', `"${habit.title}" streak: ${streak} days!`, 'success');
     }
   };
 
@@ -346,7 +346,7 @@ export const HabitsView: React.FC = () => {
     if (!currentlyDone || !elasticMap[date]) {
       soundEngine.playStreak();
       hapticSuccess();
-      addToast('Elastic Minimum Preserved! ⚡', `+10 XP • Never zero for "${habit.title}"!`, 'success');
+      addToast('Elastic Minimum Preserved!', `Never zero for "${habit.title}"!`, 'success');
     }
   };
 

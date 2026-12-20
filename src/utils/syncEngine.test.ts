@@ -96,6 +96,12 @@ vi.mock('./supabaseClient', () => {
               }
               return Promise.resolve({ error: null });
             }),
+            update: vi.fn().mockImplementation((patch: any) => ({
+              in: vi.fn().mockImplementation((_col: string, ids: string[]) => {
+                fakeRemoteItems = fakeRemoteItems.map(x => ids.includes(x.id) ? { ...x, ...patch } : x);
+                return Promise.resolve({ error: null });
+              })
+            })),
             delete: vi.fn().mockImplementation(() => ({
               in: vi.fn().mockImplementation((_col, ids) => {
                 fakeRemoteItems = fakeRemoteItems.filter(x => !ids.includes(x.id));
@@ -475,9 +481,9 @@ describe('Phase 6: Sync Engine', () => {
     // Assert user was asked to delete cloud copy
     expect(confirmSpy).toHaveBeenCalledWith('Delete the cloud copy of this newly private item?');
 
-    // Assert the cloud copy was deleted from Supabase
+    // Assert the cloud copy was tombstone-deleted on Supabase
     const remote = _getFakeRemoteItems();
-    expect(remote.some((r: any) => r.id === itemId)).toBe(false);
+    expect(remote.find((r: any) => r.id === itemId)?.deleted_at).toBeTruthy();
 
     confirmSpy.mockRestore();
   });
@@ -730,3 +736,61 @@ describe('Phase 6: Sync Engine', () => {
     expect(remote.find((r: any) => r.id === 'dup-op-1')?.title).toBe('Draft 2 (Final)');
   });
 });
+
+describe('Guest-to-account merge & 5-pillar consistency', () => {
+  it('re-keys colliding UUIDs during guest-to-account merge without overwriting existing records', async () => {
+    const { mergeGuestItemsSafely } = await import('./syncEngine');
+    const { db } = await import('../db');
+    await db.items.clear();
+    await db.outbox.clear();
+
+    const existingItem = {
+      id: 'shared-uuid-1',
+      type: 'task',
+      title: 'Cloud Task',
+      pillar: 'spiritual',
+      status: 'todo',
+      createdAt: 1000,
+      updatedAt: 1000,
+    } as any;
+    await db.items.put(existingItem);
+
+    const guestItems = [
+      { ...existingItem, title: 'Guest Task' },
+      { ...existingItem, id: 'unique-guest-2', title: 'Unique Guest Task' },
+    ];
+
+    const res = await mergeGuestItemsSafely(guestItems, 'user-123');
+    expect(res.mergedCount).toBe(2);
+    expect(res.rekeyedCount).toBe(1);
+
+    const all = await db.items.toArray();
+    expect(all.length).toBe(3);
+    expect(all.find((i) => i.id === 'shared-uuid-1')?.title).toBe('Cloud Task');
+    expect(all.some((i) => i.title === 'Guest Task (Guest Copy)')).toBe(true);
+  });
+
+  it('preserves exact 5 canonical pillars in order: Body, Mind, Social, Money, Spiritual', async () => {
+    const { PILLARS } = await import('../theme/tokens');
+    expect(PILLARS.map((p) => p.id)).toEqual(['physical', 'mental', 'relational', 'financial', 'spiritual']);
+    expect(PILLARS.map((p) => p.name)).toEqual(['Body', 'Mind', 'Social', 'Money', 'Spiritual']);
+  });
+});
+
+  it('rolls back mergeGuestItemsSafely cleanly on transaction failure without partial writes', async () => {
+    const { mergeGuestItemsSafely } = await import('./syncEngine');
+    const { db } = await import('../db');
+    await db.items.clear();
+    await db.outbox.clear();
+
+    const spy = vi.spyOn(db.outbox, 'add').mockRejectedValueOnce(new Error('Simulated outbox failure'));
+    await expect(
+      mergeGuestItemsSafely(
+        [{ id: 'g-1', type: 'task', title: 'Rollback Test', pillar: 'spiritual', status: 'todo', createdAt: 1, updatedAt: 1 } as any],
+        'user-rollback'
+      )
+    ).rejects.toThrow('Simulated outbox failure');
+
+    expect(await db.items.count()).toBe(0);
+    spy.mockRestore();
+  });

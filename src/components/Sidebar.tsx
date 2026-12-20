@@ -137,17 +137,23 @@ export const Sidebar: React.FC<SidebarProps> = ({
         />
       )}
 
-      {/* Sliding Navigation Container */}
+      {/* Sliding Navigation Container (Instagram / YouTube 72px Icon Rail -> 252px Hover/Pinned) */}
       <aside
         onMouseEnter={onMouseEnter}
         onMouseLeave={onMouseLeave}
-        className={`fixed top-0 bottom-0 left-0 z-50 w-[252px] lg:w-[252px] ui-sidebar backdrop-blur-xl border-r flex flex-col justify-between transition-transform duration-250 ease-out ${
+        className={`fixed top-0 bottom-0 left-0 z-50 w-[252px] flex flex-col justify-between transition-[transform,width] duration-250 ease-out ${
           isOpen ? 'translate-x-0 pointer-events-auto' : '-translate-x-full pointer-events-none'
-        } ${isDesktopOpen ? 'lg:translate-x-0 shadow-2xl lg:pointer-events-auto' : 'lg:-translate-x-full lg:pointer-events-none'}`}
+        } lg:translate-x-0 lg:pointer-events-auto ${
+          isDesktopOpen
+            ? 'lg:w-[252px] ui-sidebar backdrop-blur-xl border-r border-[var(--border-default)] shadow-2xl'
+            : 'lg:w-[72px] bg-[var(--bg-canvas)]/90 backdrop-blur-md border-r border-transparent lg:border-[var(--border-subtle)]/35 shadow-none'
+        }`}
       >
-        <div className="flex flex-col flex-1 overflow-y-auto custom-scrollbar">
+        <div className="flex flex-col flex-1 overflow-y-auto overflow-x-hidden custom-scrollbar">
           {/* Brand Header (h-16 matches TopBar height perfectly) */}
-          <div className="h-16 flex items-center justify-between gap-2 px-4 border-b border-[var(--border-default)] bg-transparent shrink-0">
+          <div className={`h-16 flex items-center gap-2 shrink-0 ${
+            isDesktopOpen ? 'justify-between px-4 border-b border-[var(--border-default)]' : 'justify-between px-4 lg:justify-center lg:px-0 border-b border-transparent'
+          }`}>
             <a
               href={getSectionHref('tasks')}
               onClick={(e) => {
@@ -156,17 +162,30 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 onTabChange('tasks');
                 if (onClose) onClose();
               }}
-              className="flex items-center min-w-0 flex-1 group text-left cursor-pointer rounded-xl"
+              className={`flex items-center min-w-0 group text-left cursor-pointer rounded-xl ${
+                isDesktopOpen ? 'flex-1' : 'flex-1 lg:flex-initial lg:justify-center'
+              }`}
               aria-label="Sankalp — Return to Life Dashboard"
             >
-              <SankalpLogo 
-                variant="full" 
-                showTagline={true}
-                size={30} 
-              />
+              <span className={isDesktopOpen ? 'block' : 'block lg:hidden'}>
+                <SankalpLogo 
+                  variant="full" 
+                  showTagline={true}
+                  size={30} 
+                />
+              </span>
+              {!isDesktopOpen && (
+                <span className="hidden lg:inline-flex items-center justify-center w-11 h-11 rounded-xl hover:bg-[var(--bg-surface-hover)] transition-colors">
+                  <SankalpLogo 
+                    variant="icon" 
+                    showTagline={false}
+                    size={32} 
+                  />
+                </span>
+              )}
             </a>
 
-            <div className="flex items-center gap-1">
+            <div className={`flex items-center gap-1 ${isDesktopOpen ? '' : 'hidden'}`}>
               {onDesktopToggle && (
                 <div className="hidden lg:flex">
                   <SidebarToggleButton 
@@ -181,14 +200,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
           </div>
 
-          {/* Navigation Items - Cleanly grouped with breathable Prahari vertical rhythm */}
-          <nav className="px-3 py-3.5 space-y-4 flex-1" aria-label="Main navigation">
+          {/* Navigation Items - Cleanly grouped when expanded, pure icon rail when collapsed */}
+          <nav className={`py-3.5 flex-1 ${isDesktopOpen ? 'px-3 space-y-4' : 'px-3 lg:px-2 space-y-4 lg:space-y-1.5'}`} aria-label="Main navigation">
             {navGroups.map((group, idx) => (
               <div
                 key={group.category || idx}
                 className="space-y-1"
               >
-                <div className="px-3 pb-1 text-[10px] font-bold tracking-[0.09em] uppercase text-[var(--text-muted)]">
+                <div className={`px-3 pb-1 text-[10px] font-bold tracking-[0.09em] uppercase text-[var(--text-muted)] ${
+                  isDesktopOpen ? '' : 'lg:hidden'
+                }`}>
                   {group.category}
                 </div>
                 <div className="space-y-1">
@@ -209,16 +230,27 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         }}
                         title={item.name}
                         aria-current={isActive ? 'page' : undefined}
-                        className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-[12.5px] transition-all group cursor-pointer ${
+                        className={`w-full flex items-center rounded-xl text-[12.5px] transition-all group cursor-pointer ${
+                          isDesktopOpen ? 'gap-3 px-3 py-2.5' : 'gap-3 px-3 py-2.5 lg:justify-center lg:px-0 lg:py-2.5'
+                        } ${
                           isActive
-                            ? 'sankalp-nav-item-active font-semibold'
+                            ? isDesktopOpen
+                              ? 'sankalp-nav-item-active font-semibold'
+                              : 'sankalp-nav-item-active lg:!bg-transparent lg:!border-transparent lg:text-[var(--text-primary)] font-semibold'
                             : 'font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)] border border-transparent'
                         }`}
                       >
-                        <Icon className={`w-4 h-4 transition-transform duration-200 shrink-0 ${
-                          isActive ? 'text-current' : 'sankalp-nav-icon group-hover:scale-105'
-                        }`} aria-hidden="true" />
-                        <span className="truncate leading-tight">{item.name}</span>
+                        <Icon
+                          fill={isActive && !isDesktopOpen ? 'currentColor' : 'none'}
+                          strokeWidth={isActive && !isDesktopOpen ? 2.2 : 1.9}
+                          className={`transition-transform duration-200 shrink-0 ${
+                            isDesktopOpen ? 'w-4 h-4' : 'w-4 h-4 lg:w-[21px] lg:h-[21px]'
+                          } ${
+                            isActive ? 'text-current scale-105' : 'sankalp-nav-icon group-hover:scale-105'
+                          }`}
+                          aria-hidden="true"
+                        />
+                        <span className={`truncate leading-tight ${isDesktopOpen ? '' : 'lg:hidden'}`}>{item.name}</span>
                       </a>
                     );
                   })}
@@ -229,10 +261,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         {/* User Profile Footer (Executive Founder Standard) */}
-        <div className="p-2 border-t border-[var(--border-default)] bg-[var(--bg-surface-elevated)]/40 relative shrink-0" ref={userMenuRef}>
+        <div className={`p-2 relative shrink-0 ${
+          isDesktopOpen ? 'border-t border-[var(--border-default)] bg-[var(--bg-surface-elevated)]/40' : 'border-t border-[var(--border-default)] lg:border-transparent bg-[var(--bg-surface-elevated)]/40 lg:bg-transparent'
+        }`} ref={userMenuRef}>
           {/* Popover Menu (Upward) */}
           {showUserMenu && (
-            <div className="absolute bottom-full left-2 right-2 mb-2 rounded-2xl bg-[var(--popover)] border border-[var(--border-default)] shadow-[var(--shadow-modal)] p-2 z-50 animate-in fade-in slide-in-from-bottom-2 duration-150">
+            <div className="absolute bottom-full left-2 mb-2 w-[236px] rounded-2xl bg-[var(--popover)] border border-[var(--border-default)] shadow-[var(--shadow-modal)] p-2 z-50 animate-in fade-in slide-in-from-bottom-2 duration-150">
               {/* Profile Card Header */}
               <div className="p-2.5 rounded-xl bg-[var(--bg-surface-elevated)] border border-[var(--border-subtle)] flex items-center gap-2.5 mb-2">
                 <div className="ui-avatar w-9 h-9 rounded-xl font-bold text-xs flex items-center justify-center shadow-xs shrink-0">
@@ -336,7 +370,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <button
             type="button"
             onClick={() => setShowUserMenu(!showUserMenu)}
-            className={`w-full flex items-center gap-2.5 px-2 py-2 rounded-xl text-left transition-colors group cursor-pointer border-0 ${
+            className={`w-full flex items-center rounded-xl text-left transition-colors group cursor-pointer border-0 ${
+              isDesktopOpen ? 'gap-2.5 px-2 py-2' : 'gap-2.5 px-2 py-2 lg:justify-center lg:px-0'
+            } ${
               showUserMenu 
                 ? 'bg-[var(--bg-surface-hover)]' 
                 : 'bg-transparent hover:bg-[var(--bg-surface-hover)]'
@@ -345,7 +381,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <div className="ui-avatar w-8 h-8 rounded-lg font-bold text-xs flex items-center justify-center shrink-0">
               {getInitials(user?.name)}
             </div>
-            <div className="flex-1 min-w-0">
+            <div className={`flex-1 min-w-0 ${isDesktopOpen ? '' : 'lg:hidden'}`}>
               <span className="text-[12px] font-bold text-[var(--text-primary)] block leading-tight truncate">
                 {user?.name || 'Local Workspace'}
               </span>
@@ -355,7 +391,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 </span>
               )}
             </div>
-            <ChevronDown className={`w-3.5 h-3.5 text-[var(--text-tertiary)] group-hover:text-[var(--text-primary)] shrink-0 transition-transform duration-200 ${showUserMenu ? 'rotate-180' : ''}`} />
+            <ChevronDown className={`w-3.5 h-3.5 text-[var(--text-tertiary)] group-hover:text-[var(--text-primary)] shrink-0 transition-transform duration-200 ${showUserMenu ? 'rotate-180' : ''} ${isDesktopOpen ? '' : 'lg:hidden'}`} />
           </button>
         </div>
       </aside>

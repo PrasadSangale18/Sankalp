@@ -159,7 +159,7 @@ export const DataSheetView: React.FC<DataSheetViewProps> = ({
     toggleTaskStatus(task.id);
     if (task.status !== 'done') {
       soundEngine.playTaskDone();
-      addToast('Completed! +60 XP', `Shipped: "${task.title}"`, 'success');
+      addToast('Completed!', `Shipped: "${task.title}"`, 'success');
     }
   };
 
@@ -576,7 +576,7 @@ export const DataSheetView: React.FC<DataSheetViewProps> = ({
                             type="button"
                             onClick={() => handleToggleTask(item)}
                             className="cursor-pointer transition-transform active:scale-90"
-                            title={isDone ? 'Mark as pending' : `Mark as complete (+${item.quadrant === 'do' ? 100 : 60} XP)`}
+                            title={isDone ? 'Mark as pending' : 'Mark as complete'}
                           >
                             {isDone ? (
                               <CheckCircle2 size={16} className="text-emerald-500" />

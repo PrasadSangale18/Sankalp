@@ -340,7 +340,7 @@ export const FlowCockpitModal: React.FC<FlowCockpitModalProps> = ({
       
       soundEngine.playLevelUp();
       hapticSuccess();
-      addToast('Focus Session Crushed! +150 XP', `Completed "${task.title}" with ${elapsedMinutes}m of deep focus!`, 'success');
+      addToast('Focus Session Complete!', `Completed "${task.title}" with ${elapsedMinutes}m of deep focus!`, 'success');
     }
     stopAmbientAudio();
     onClose();

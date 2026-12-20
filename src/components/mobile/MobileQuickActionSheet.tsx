@@ -52,7 +52,7 @@ export const MobileQuickActionSheet: React.FC<MobileQuickActionSheetProps> = ({
       estMinutes: 10
     });
 
-    addToast('Financial Discipline Logged! +15 XP', `Recorded "${action}". Wealth & Security level increased!`, 'success');
+    addToast('Financial Discipline Logged!', `Recorded "${action}". Wealth & Security updated!`, 'success');
     setActiveModal('none');
     onClose();
   };
@@ -69,7 +69,7 @@ export const MobileQuickActionSheet: React.FC<MobileQuickActionSheetProps> = ({
       estMinutes: workoutMinutes
     });
 
-    addToast('Workout Logged! +15 XP', `Recorded ${workoutMinutes}m ${workoutType}. Physical Vitality level increased!`, 'success');
+    addToast('Workout Logged!', `Recorded ${workoutMinutes}m ${workoutType}. Physical Vitality updated!`, 'success');
     setActiveModal('none');
     onClose();
   };
@@ -102,7 +102,7 @@ export const MobileQuickActionSheet: React.FC<MobileQuickActionSheetProps> = ({
           if (prev <= 1) {
             clearInterval(interval);
             setIsBreathingActive(false);
-            addToast('Mindful Reset Complete! +10 XP', 'Cortisol lowered & cognitive bandwidth restored.', 'success');
+            addToast('Mindful Reset Complete!', 'Cortisol lowered & cognitive bandwidth restored.', 'success');
             return 120;
           }
           return prev - 4;
@@ -176,7 +176,7 @@ export const MobileQuickActionSheet: React.FC<MobileQuickActionSheetProps> = ({
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-[var(--text-primary)]">Capture New Task</span>
-                    <span className="text-[10px] font-mono font-bold text-[var(--accent-ink)]">+10 XP</span>
+                    <span className="text-[10px] font-mono font-bold text-[var(--accent-ink)]">Task</span>
                   </div>
                   <p className="text-[11px] text-[var(--text-secondary)] mt-0.5 truncate">
                     Auto-triage into 4 Eisenhower quadrants & 5 life pillars
@@ -196,7 +196,7 @@ export const MobileQuickActionSheet: React.FC<MobileQuickActionSheetProps> = ({
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-[var(--text-primary)]">Start Focus Sprint</span>
-                    <span className="text-[10px] font-mono font-bold text-rose-500">+15 XP</span>
+                    <span className="text-[10px] font-mono font-bold text-rose-500">Body</span>
                   </div>
                   <p className="text-[11px] text-[var(--text-secondary)] mt-0.5 truncate">
                     Bust starting friction with 2-min micro-start or 25m Pomodoro
@@ -216,7 +216,7 @@ export const MobileQuickActionSheet: React.FC<MobileQuickActionSheetProps> = ({
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-[var(--text-primary)]">Log Workout / Exercise</span>
-                    <span className="text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400">+15 XP</span>
+                    <span className="text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400">2m</span>
                   </div>
                   <p className="text-[11px] text-[var(--text-secondary)] mt-0.5 truncate">
                     Cardio, gym, walking, yoga & physical vitality tracking
@@ -236,7 +236,7 @@ export const MobileQuickActionSheet: React.FC<MobileQuickActionSheetProps> = ({
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-[var(--text-primary)]">Second Brain Note</span>
-                    <span className="text-[10px] font-mono font-bold text-sky-500">+10 XP</span>
+                    <span className="text-[10px] font-mono font-bold text-sky-500">Note</span>
                   </div>
                   <p className="text-[11px] text-[var(--text-secondary)] mt-0.5 truncate">
                     Markdown thoughts, learning revision, Wiki-links
@@ -256,7 +256,7 @@ export const MobileQuickActionSheet: React.FC<MobileQuickActionSheetProps> = ({
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-cyan-700 dark:text-cyan-300">Mindful Reset (Calm Pause)</span>
-                    <span className="text-[10px] font-mono font-bold text-cyan-600 dark:text-cyan-400">+10 XP</span>
+                    <span className="text-[10px] font-mono font-bold text-cyan-600 dark:text-cyan-400">Idea</span>
                   </div>
                   <p className="text-[11px] text-[var(--text-secondary)] mt-0.5 truncate">
                     Feeling overwhelmed? 2-min box breathing to restore focus
@@ -276,7 +276,7 @@ export const MobileQuickActionSheet: React.FC<MobileQuickActionSheetProps> = ({
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-violet-700 dark:text-violet-300">Financial Win &amp; Budget</span>
-                    <span className="text-[10px] font-mono font-bold text-violet-600 dark:text-violet-400">+15 XP</span>
+                    <span className="text-[10px] font-mono font-bold text-violet-600 dark:text-violet-400">Money</span>
                   </div>
                   <p className="text-[11px] text-[var(--text-secondary)] mt-0.5 truncate">
                     Zero impulse spending, savings milestone, budget check
@@ -340,7 +340,7 @@ export const MobileQuickActionSheet: React.FC<MobileQuickActionSheetProps> = ({
                 className="w-full py-3 rounded-xl sankalp-btn-primary text-xs font-bold flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-95 transition-all"
               >
                 <CheckCircle2 size={16} />
-                <span>Save Workout & Collect +15 XP</span>
+                <span>Save Workout</span>
               </button>
             </div>
           )}

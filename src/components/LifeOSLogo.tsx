@@ -46,23 +46,20 @@ export const SankalpLogo: React.FC<SankalpLogoProps> = ({
             aria-label="Sankalp Logo"
           >
             <title>Sankalp</title>
-            {/* Fixed Brand Badge so logo colors stay identical across Light & Dark themes */}
-            <rect width="32" height="32" rx="8" fill="#191919" />
-            <rect x="0.5" y="0.5" width="31" height="31" rx="7.5" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
             {/* Outer Top Green Chevron (Resolve) */}
             <path
-              d="M16 5L25.5 14.5H21L16 9.5L11 14.5H6.5L16 5Z"
-              fill={showAccent ? '#4EAA78' : '#ECECEC'}
+              d="M16 4L26.5 14.5H21.5L16 9L10.5 14.5H5.5L16 4Z"
+              fill={showAccent ? '#4EAA78' : 'currentColor'}
             />
             {/* Inner Top Green Chevron */}
             <path
-              d="M16 10.8L20.6 15.4L18.7 17.3L16 14.6L13.3 17.3L11.4 15.4L16 10.8Z"
-              fill={showAccent ? '#4EAA78' : '#ECECEC'}
+              d="M16 10.5L21 15.5L19 17.5L16 14.5L13 17.5L11 15.5L16 10.5Z"
+              fill={showAccent ? '#4EAA78' : 'currentColor'}
             />
             {/* Bottom Interlocking Chevron (Foundation / Execution) */}
             <path
-              d="M6.5 17.5H11L16 22.5L21 17.5H25.5L16 27L6.5 17.5Z"
-              fill="#ECECEC"
+              d="M5.5 17.5H10.5L16 23L21.5 17.5H26.5L16 28L5.5 17.5Z"
+              fill="currentColor"
             />
           </svg>
         </div>

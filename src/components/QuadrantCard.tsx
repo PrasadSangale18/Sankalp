@@ -177,7 +177,7 @@ const SortableTaskItem = ({
           {isDone && <Check size={10} color="#fff" strokeWidth={3} />}
         </button>
 
-        {/* Floating Dopamine XP Particle */}
+        {/* Floating Completion Celebration */}
         <AnimatePresence>
           {showXpFloat && (
             <motion.span
@@ -188,7 +188,7 @@ const SortableTaskItem = ({
               className="absolute -top-3 left-0 z-30 px-2 py-0.5 rounded-full text-[10px] font-mono font-black bg-[var(--accent-primary)] text-[var(--accent-text)] shadow-md pointer-events-none flex items-center gap-1 whitespace-nowrap"
             >
               <Sparkles size={9} />
-              <span>+60 XP</span>
+              <span>Done</span>
             </motion.span>
           )}
         </AnimatePresence>

@@ -105,3 +105,27 @@ describe('sankalp_* localStorage JSON backup & restore', () => {
     ).toBe(false);
   });
 });
+
+describe('Backup allowlist and credential exclusion (I-14)', () => {
+  it('includes lifeos_canvas_boards_v3 and promptwise_* while excluding credentials and reminder keys', async () => {
+    const { collectSankalpLocalStorage } = await import('./backup');
+    const mockStorage = {
+      length: 5,
+      key: (i: number) => [
+        'sankalp_cashflow_v1',
+        'lifeos_canvas_boards_v3',
+        'promptwise_favorites',
+        'lifeos_user_ai_key',
+        'sankalp_last_backup_at',
+      ][i] ?? null,
+      getItem: (k: string) => `val_${k}`,
+    } as unknown as Storage;
+
+    const collected = collectSankalpLocalStorage(mockStorage);
+    expect(Object.keys(collected)).toEqual([
+      'lifeos_canvas_boards_v3',
+      'promptwise_favorites',
+      'sankalp_cashflow_v1',
+    ]);
+  });
+});

@@ -156,7 +156,7 @@ export const RiceScorerUtil: React.FC = () => {
       setBridgedIds(prev => ({ ...prev, [item.id]: true }));
       addToast(
         'Bridged to Matrix',
-        `Added "${item.title}" to ${quadrant === 'do' ? 'Q1 Do First' : 'Q2 Strategic Schedule'} (+100 XP)`,
+        `Added "${item.title}" to ${quadrant === 'do' ? 'Q1 Do First' : 'Q2 Strategic Schedule'}`,
         'success'
       );
     } catch (err) {

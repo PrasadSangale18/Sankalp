@@ -180,7 +180,7 @@ export const EveningChronicleModal: React.FC<EveningChronicleModalProps> = ({
     });
     setSavedToJournal(true);
     soundEngine.playLevelUp();
-    addToast('Daily Chronicle Saved! 🌟', '+75 XP • Reflection added to your Life Journal', 'success');
+    addToast('Daily Chronicle Saved!', 'Reflection added to your Life Journal', 'success');
     setTimeout(() => {
       setSavedToJournal(false);
       onClose();
@@ -299,7 +299,7 @@ export const EveningChronicleModal: React.FC<EveningChronicleModalProps> = ({
               className="px-5 py-2 rounded-xl bg-[var(--accent-primary)] text-[var(--accent-text)] hover:opacity-95 font-semibold text-xs shadow-md transition-all flex items-center gap-2 cursor-pointer active:scale-95"
             >
               {savedToJournal ? <Check className="w-3.5 h-3.5" /> : <Send className="w-3.5 h-3.5" />}
-              <span>{savedToJournal ? 'Saved! +75 XP' : 'Commit to Life Journal (+75 XP)'}</span>
+              <span>{savedToJournal ? 'Saved!' : 'Commit to Life Journal'}</span>
             </button>
           </div>
         </div>

@@ -345,32 +345,77 @@ export async function triggerSync() {
           notify('synced'); // UI needs to redraw to show the modal
           syncInProgress = false;
           return;
+        } else {
+          // Empty cloud account on first sign-in: enqueue all local items for initial upload
+          const localItems = await db.items.toArray();
+          const now = Date.now();
+          for (const item of localItems) {
+            await db.outbox.add({
+              action: 'put',
+              item,
+              createdAt: now,
+              ownerId: session.user.id,
+            } as any);
+          }
         }
       }
     }
 
-    // 1. Push Outbox (coalesced per item id to avoid duplicate PK conflict inside a batch)
-    const outboxItems = await db.outbox.orderBy('createdAt').toArray();
+    // 1. Push Outbox (coalesced per item id, guarded by ownerId)
+    const allOutboxItems = await db.outbox.orderBy('createdAt').toArray();
+    const outboxItems = allOutboxItems.filter((e: any) => !e.ownerId || e.ownerId === session.user.id);
     if (outboxItems.length > 0) {
       const { puts, deletes, processedIds } = coalesceOutbox(outboxItems);
 
       if (puts.length > 0) {
-        const { error } = await supabase.from('items').upsert(
-          puts.map(p => serializeItemForRemote(p, session.user.id))
-        );
-        if (error) {
-          if (isSchemaParityError(error)) {
-            syncState.schemaMismatch = true;
-            throw new Error(
-              'Cloud database schema needs migration 002_item_parity.sql before extended task/habit/goal fields can sync. Local data remains safely queued.'
-            );
+        const sb = supabase as any;
+        if (typeof sb.rpc === 'function') {
+          for (const p of puts) {
+            const payload = serializeItemForRemote(p, session.user.id);
+            const mutationId = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+              ? crypto.randomUUID()
+              : `${p.id}-${Date.now()}`;
+            const { data: rpcRes, error: rpcErr } = await sb.rpc('upsert_item_versioned', {
+              p_id: p.id,
+              p_payload: payload,
+              p_base_version: (p as any).version ?? 1,
+              p_client_mutation_id: mutationId,
+            });
+            if (rpcErr) throw rpcErr;
+            if (rpcRes?.status === 'conflict') {
+              const conflictCopy: Item = {
+                ...p,
+                id: typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+                  ? crypto.randomUUID()
+                  : `${p.id}-conflict-${Date.now()}`,
+                title: p.title ? `${p.title} (Conflict Copy)` : 'Conflict Copy',
+                updatedAt: Date.now(),
+              };
+              await db.items.put(conflictCopy);
+            }
           }
-          throw error;
+        } else {
+          const { error } = await supabase.from('items').upsert(
+            puts.map(p => serializeItemForRemote(p, session.user.id))
+          );
+          if (error) {
+            if (isSchemaParityError(error)) {
+              syncState.schemaMismatch = true;
+              throw new Error(
+                'Cloud database schema needs migration 002_item_parity.sql before extended task/habit/goal fields can sync. Local data remains safely queued.'
+              );
+            }
+            throw error;
+          }
         }
       }
 
       if (deletes.length > 0) {
-        const { error: delError } = await supabase.from('items').delete().in('id', deletes);
+        const nowIso = new Date().toISOString();
+        const { error: delError } = await supabase
+          .from('items')
+          .update({ deleted_at: nowIso, updated_at: nowIso })
+          .in('id', deletes);
         if (delError) throw delError;
       }
 
@@ -493,4 +538,50 @@ export function stopAutoSync(): void {
 // Automatically sync on online in non-test browser environments
 if (typeof window !== 'undefined' && import.meta.env?.MODE !== 'test') {
   startAutoSync();
+}
+
+export async function mergeGuestItemsSafely(
+  guestItems: Item[],
+  targetUserId: string
+): Promise<{ mergedCount: number; rekeyedCount: number }> {
+  if (guestItems.length === 0) return { mergedCount: 0, rekeyedCount: 0 };
+
+  let rekeyedCount = 0;
+  const now = Date.now();
+
+  await db.transaction('rw', db.items, db.outbox, async () => {
+    const existingKeys = new Set(await db.items.toCollection().primaryKeys());
+    const toInsert: Item[] = [];
+
+    for (const item of guestItems) {
+      if (existingKeys.has(item.id)) {
+        rekeyedCount++;
+        const newId = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+          ? crypto.randomUUID()
+          : `${item.id}-guest-${now}-${rekeyedCount}`;
+        toInsert.push({
+          ...item,
+          id: newId,
+          title: item.title ? `${item.title} (Guest Copy)` : item.title,
+          updatedAt: now,
+        });
+      } else {
+        toInsert.push(item);
+      }
+    }
+
+    if (toInsert.length > 0) {
+      await db.items.bulkPut(toInsert);
+      for (const item of toInsert) {
+        await db.outbox.add({
+          action: 'put',
+          item,
+          createdAt: now,
+          ownerId: targetUserId,
+        } as any);
+      }
+    }
+  });
+
+  return { mergedCount: guestItems.length, rekeyedCount };
 }

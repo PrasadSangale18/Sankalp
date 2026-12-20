@@ -47,3 +47,15 @@ describe('Dexie Upgrade Safety', () => {
     await db3.close();
   });
 });
+
+describe('User-scoped DB isolation', () => {
+  it('isolates Account A, Account B, and guest databases', async () => {
+    const { switchActiveDatabase, getActiveDbName } = await import('./index');
+    switchActiveDatabase('user-a');
+    expect(getActiveDbName()).toBe('SankalpDB_user-a');
+    switchActiveDatabase(null);
+    expect(getActiveDbName()).toBe('SankalpDB_guest');
+    switchActiveDatabase('user-b');
+    expect(getActiveDbName()).toBe('SankalpDB_user-b');
+  });
+});

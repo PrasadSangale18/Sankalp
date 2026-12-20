@@ -445,10 +445,10 @@ export const NextBestActionCockpit: React.FC<NextBestActionCockpitProps> = ({
                 onCompleteTask(task.id);
               }}
               className="px-4 py-3 rounded-xl text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/25 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer select-none"
-              title="Mark this action completed (+25 XP) and auto-promote next priority"
+              title="Mark this action completed and auto-promote next priority"
             >
               <CheckCircle2 size={15} />
-              <span>Mark Done (+{task.quadrant === 'do' ? 100 : 60} XP)</span>
+              <span>Mark Done</span>
             </button>
 
             {/* Toggle 3 Micro-Steps Checklist */}

@@ -17,9 +17,9 @@ export const BLUE_HOVER = DEEP_FOREST_GREEN;
 export const PILLARS = [
   { id: "physical",   name: "Body",   subtitle: "Fitness, Looksmax & Vitality",   icon: "Flame",      color: "#00d97e", glow: "rgba(0,217,126,0.22)",  bg: "rgba(0,217,126,0.07)",  border: "rgba(0,217,126,0.22)"  },
   { id: "mental",     name: "Mind",   subtitle: "Deep Work, Study & Flashcards",  icon: "Brain",      color: "#4d9eff", glow: "rgba(77,158,255,0.22)",  bg: "rgba(77,158,255,0.07)", border: "rgba(77,158,255,0.22)" },
-  { id: "relational", name: "Social", subtitle: "Connection, Charisma & Network", icon: "Heart",      color: "#ff4d7e", glow: "rgba(255,77,126,0.22)",  bg: "rgba(255,77,126,0.07)", border: "rgba(255,77,126,0.22)" },
-  { id: "spiritual",  name: "Spirit", subtitle: "Purpose, Stillness & Principles", icon: "Star",      color: "#b57bff", glow: "rgba(181,123,255,0.22)", bg: "rgba(181,123,255,0.07)", border: "rgba(181,123,255,0.22)" },
-  { id: "financial",  name: "Money",  subtitle: "Skills, Leverage & Wealth",      icon: "TrendingUp", color: "#06b6d4", glow: "rgba(6,182,212,0.22)",   bg: "rgba(6,182,212,0.07)",  border: "rgba(6,182,212,0.22)"  },
+  { id: "relational", name: "Social",    subtitle: "Connection, Charisma & Network", icon: "Heart",      color: "#ff4d7e", glow: "rgba(255,77,126,0.22)",  bg: "rgba(255,77,126,0.07)", border: "rgba(255,77,126,0.22)" },
+  { id: "financial",  name: "Money",     subtitle: "Skills, Leverage & Wealth",      icon: "TrendingUp", color: "#06b6d4", glow: "rgba(6,182,212,0.22)",   bg: "rgba(6,182,212,0.07)",  border: "rgba(6,182,212,0.22)"  },
+  { id: "spiritual",  name: "Spiritual", subtitle: "Purpose, Stillness & Principles", icon: "Star",      color: "#b57bff", glow: "rgba(181,123,255,0.22)", bg: "rgba(181,123,255,0.07)", border: "rgba(181,123,255,0.22)" },
 ] as const;
 
 export const QUADRANTS = [

@@ -313,20 +313,32 @@ export const useStore = create<LifeOSState>((set) => ({
   undoImport: async (batchId) => {
     const snap = await db.snapshots.get(batchId);
     if (!snap) return;
-    
-    const dbItems = await db.items.where('importBatchId').equals(batchId).toArray();
+
     const now = Date.now();
-    for (const item of dbItems) {
-      item.deletedAt = now;
-      item.updatedAt = now;
-      await db.items.put(item);
-      await pushToOutbox('put', item);
-    }
-    await db.snapshots.delete(batchId);
-    
-    set(state => ({ 
-      items: state.items.map(i => i.importBatchId === batchId ? { ...i, deletedAt: now } : i)
-    }));
+    const restoredItems = Array.isArray(snap.items) ? snap.items : [];
+    const restoredIds = new Set(restoredItems.map((i) => i.id));
+
+    await db.transaction('rw', db.items, db.outbox, db.snapshots, async () => {
+      const dbItems = await db.items.where('importBatchId').equals(batchId).toArray();
+      for (const item of dbItems) {
+        if (!restoredIds.has(item.id)) {
+          item.deletedAt = now;
+          item.updatedAt = now;
+          await db.items.put(item);
+          await pushToOutbox('put', item);
+        }
+      }
+      if (restoredItems.length > 0) {
+        await db.items.bulkPut(restoredItems);
+        for (const item of restoredItems) {
+          await pushToOutbox('put', item);
+        }
+      }
+      await db.snapshots.delete(batchId);
+    });
+
+    const allItems = await db.items.toArray();
+    set({ items: allItems });
   },
 
   toggleTaskStatus: async (id) => {

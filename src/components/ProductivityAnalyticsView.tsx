@@ -94,9 +94,6 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
   const gamification = useMemo(() => calculateGamificationProfile(items), [items]);
   const playerLevel = gamification.level;
   const playerTitle = gamification.levelTitle;
-  const playerXP = gamification.totalXP;
-  const xpCurrentLevel = gamification.xpInCurrentLevel;
-  const xpRequiredForNext = 250;
   const xpProgressPercent = gamification.progressPercent;
 
   // Velocity in selected window
@@ -542,13 +539,13 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
                 {playerTitle}
               </h2>
               <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 font-mono font-bold border border-amber-500/25 whitespace-nowrap">
-                {playerXP} Total XP
+                Level {playerLevel}
               </span>
             </div>
             <p className="text-xs text-[var(--text-secondary)] mt-0.5">
-              Every micro-step, focus sprint, and completed high-leverage task levels up your real-world capability.
+              Every micro-step, focus sprint, and completed high-leverage task builds your real-world capability.
             </p>
-            {/* XP Progress Bar */}
+            {/* Progress Bar */}
             <div className="mt-2.5 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
               <div className="w-full sm:w-64 h-2.5 rounded-full bg-[var(--bg-surface-elevated)] overflow-hidden">
                 <div 
@@ -557,32 +554,27 @@ export const ProductivityAnalyticsView: React.FC<ProductivityAnalyticsViewProps>
                 />
               </div>
               <span className="text-[11px] font-mono text-[var(--text-secondary)] font-semibold whitespace-nowrap">
-                {xpCurrentLevel} / {xpRequiredForNext} XP to Level {playerLevel + 1}
+                {xpProgressPercent}% toward Level {playerLevel + 1}
               </span>
             </div>
 
-            {/* XP Breakdown Chips */}
+            {/* Activity Breakdown Chips */}
             <div className="mt-2.5 flex items-center gap-1.5 flex-wrap">
               <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
-                Tasks: +{gamification.breakdown.tasksXP} XP
+                Tasks: {completedTasks.length}
               </span>
               <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
-                Notes: +{gamification.breakdown.notesXP} XP
+                Notes: {activeItems.filter(i => i.type === 'note' || i.type === 'knowledge').length}
               </span>
               <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
-                Habits: +{gamification.breakdown.habitsXP} XP
+                Habits: {activeItems.filter(i => i.type === 'habit').length}
               </span>
               <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
-                Focus: +{gamification.breakdown.focusXP} XP
+                Focus: {activeItems.reduce((acc, i) => acc + (i.actualMinutes || 0), 0)}m
               </span>
               <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-[var(--bg-surface-elevated)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
-                Reflections: +{gamification.breakdown.journalXP} XP
+                Reflections: {activeItems.filter(i => i.type === 'journal').length}
               </span>
-              {gamification.breakdown.goalsXP > 0 && (
-                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
-                  Goals: +{gamification.breakdown.goalsXP} XP
-                </span>
-              )}
             </div>
           </div>
         </div>
