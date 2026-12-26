@@ -138,6 +138,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
   standaloneMatrix = false,
 }) => {
   const items = useStore(state => state.items);
+  const showPrivate = useStore(state => state.showPrivate);
   const PILLAR_CYCLE: (PillarId | 'all')[] = ['all', 'physical', 'mental', 'relational', 'spiritual', 'financial'];
   const handleCyclePillar = () => {
     if (!onSelectPillar) return;
@@ -240,7 +241,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
   );
 
   const [currentTimestamp] = useState(() => Date.now());
-  const qTasks = selectDashboardTasks(items, activePillar, true);
+  const qTasks = selectDashboardTasks(items, activePillar, showPrivate);
   const activeTask = useMemo(() => items.find(i => i.id === activeId), [activeId, items]);
 
   const rankedActiveTasks = useMemo(() => {

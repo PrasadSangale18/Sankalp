@@ -63,7 +63,7 @@ describe('LifeOS Store Persistence & Logic', () => {
     expect(reloadedStore.items[0].deletedAt).toBeUndefined();
   });
 
-  it('purges trash items older than 30 days on init', async () => {
+  it('preserves trash items older than 30 days on init (no silent auto-purge)', async () => {
     const store = useStore.getState();
     const id = await store.addItem({ title: 'Old trash', type: 'task', pillar: 'physical', quadrant: 'do' });
     
@@ -77,10 +77,10 @@ describe('LifeOS Store Persistence & Logic', () => {
     useStore.setState({ items: [], isLoaded: false });
     await useStore.getState().init();
     
-    // Item should be gone from both Zustand and Dexie
-    expect(useStore.getState().items.length).toBe(0);
+    // Item must be preserved in both Zustand and Dexie until user empties Trash
+    expect(useStore.getState().items.length).toBe(1);
     const dbItem = await db.items.get(id);
-    expect(dbItem).toBeUndefined();
+    expect(dbItem?.deletedAt).toBeDefined();
   });
 
   it('keeps trash items newer than 30 days on init', async () => {

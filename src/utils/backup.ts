@@ -5,7 +5,6 @@ const EXPLICIT_BACKUP_KEYS = new Set<string>([
   'lifeos_canvas_boards_v3',
   'promptwise_favorites',
   'promptwise_custom_prompts',
-  'lifeos_sync_private',
 ]);
 
 const EXCLUDED_BACKUP_KEYS = new Set<string>([
@@ -16,9 +15,14 @@ const EXCLUDED_BACKUP_KEYS = new Set<string>([
   'lifeos_last_backup',
   'lifeos_user_ai_key',
   'lifeos_active_user',
+  'lifeos_sync_private',
+  'sankalp_db_migrated_v1',
+  'sankalp_security_audit_v1',
+  'sankalp_active_focus_timer_v1',
+  'sankalp_util_running_timer',
 ]);
 
-function isBackupEligibleKey(key: string): boolean {
+export function isBackupEligibleKey(key: string): boolean {
   if (EXCLUDED_BACKUP_KEYS.has(key)) return false;
   if (key.startsWith('sankalp_active_mindmap_note_')) return false;
   return key.startsWith(SANKALP_KEY_PREFIX) || EXPLICIT_BACKUP_KEYS.has(key);
@@ -122,10 +126,10 @@ export function parseSankalpBackup(rawJson: string): BackupParseResult {
 
   const cleanData: Record<string, string> = {};
   for (const [key, value] of Object.entries(record.data as Record<string, unknown>)) {
-    if (!key.startsWith(SANKALP_KEY_PREFIX)) {
+    if (!isBackupEligibleKey(key)) {
       return {
         ok: false,
-        error: `Invalid key "${key}": only ${SANKALP_KEY_PREFIX}* keys are allowed in backup.`,
+        error: `Invalid key "${key}": key is not an eligible Sankalp backup key.`,
       };
     }
     if (typeof value !== 'string') {
@@ -158,7 +162,7 @@ export function restoreSankalpBackup(
     const existingKeys: string[] = [];
     for (let i = 0; i < storage.length; i++) {
       const key = storage.key(i);
-      if (key && key.startsWith(SANKALP_KEY_PREFIX)) {
+      if (key && isBackupEligibleKey(key)) {
         existingKeys.push(key);
       }
     }
@@ -169,7 +173,7 @@ export function restoreSankalpBackup(
 
   const entries = Object.entries(backup.data);
   for (const [key, value] of entries) {
-    if (key.startsWith(SANKALP_KEY_PREFIX)) {
+    if (isBackupEligibleKey(key)) {
       storage.setItem(key, value);
     }
   }

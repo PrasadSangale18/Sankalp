@@ -174,19 +174,27 @@ export const HabitsView: React.FC = () => {
   const [formPillar, setFormPillar] = useState<PillarId>('physical');
   const [formRoutine, setFormRoutine] = useState<RoutinePhase>('morning');
 
+  // Local YYYY-MM-DD helper (avoids UTC midnight rollover bug)
+  const toLocalDateStr = (d: Date) => {
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  };
+
   // Dates helpers
-  const todayStr = useMemo(() => new Date().toISOString().split('T')[0], []);
+  const todayStr = useMemo(() => toLocalDateStr(new Date()), []);
 
   const yesterdayStr = useMemo(() => {
     const d = new Date();
     d.setDate(d.getDate() - 1);
-    return d.toISOString().split('T')[0];
+    return toLocalDateStr(d);
   }, []);
 
   const dayBeforeStr = useMemo(() => {
     const d = new Date();
     d.setDate(d.getDate() - 2);
-    return d.toISOString().split('T')[0];
+    return toLocalDateStr(d);
   }, []);
 
   // Last 7 days for the interactive week strip
@@ -197,7 +205,7 @@ export const HabitsView: React.FC = () => {
     for (let i = 6; i >= 0; i--) {
       const d = new Date();
       d.setDate(today.getDate() - i);
-      const dateStr = d.toISOString().split('T')[0];
+      const dateStr = toLocalDateStr(d);
       days.push({
         dateStr,
         dayName: i === 0 ? 'Today' : dayNames[d.getDay()],
@@ -215,7 +223,7 @@ export const HabitsView: React.FC = () => {
     for (let i = 59; i >= 0; i--) {
       const d = new Date();
       d.setDate(today.getDate() - i);
-      dates.push(d.toISOString().split('T')[0]);
+      dates.push(toLocalDateStr(d));
     }
     return dates;
   }, []);
@@ -237,7 +245,7 @@ export const HabitsView: React.FC = () => {
       i.type === 'habit' && 
       !i.deletedAt && 
       !i.isArchived &&
-      (filterPillar === 'all' || i.pillar === filterPillar || (filterPillar === 'mental' && i.pillar === 'spiritual'))
+      (filterPillar === 'all' || i.pillar === filterPillar)
     );
   }, [items, filterPillar]);
 
@@ -246,7 +254,7 @@ export const HabitsView: React.FC = () => {
     return items.filter(i => i.type === 'habit' && !i.deletedAt && !i.isArchived).length;
   }, [items]);
 
-  // Count habits per pillar (fold legacy 'spiritual' habits into 'mental' Mind pillar)
+  // Count habits per pillar (canonical 5 pillars kept distinct)
   const habitCountsByPillar = useMemo(() => {
     const counts: Record<string, number> = { all: allHabitsCount };
     PILLARS.forEach(p => {
@@ -255,7 +263,7 @@ export const HabitsView: React.FC = () => {
           i.type === 'habit' &&
           !i.deletedAt &&
           !i.isArchived &&
-          (i.pillar === p.id || (p.id === 'mental' && i.pillar === 'spiritual'))
+          i.pillar === p.id
       ).length;
     });
     return counts;

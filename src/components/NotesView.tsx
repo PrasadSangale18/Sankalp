@@ -37,6 +37,7 @@ type NoteViewMode = 'board' | 'quick' | 'tools';
 
 export const NotesView = ({ onEditTask: _onEditTask, onNewNote, onNavigateToMindMap }: NotesViewProps) => {
   const items = useStore(state => state.items);
+  const showPrivate = useStore(state => state.showPrivate);
   const trashItem = useStore(state => state.trashItem);
   const updateItem = useStore(state => state.updateItem);
   const addItem = useStore(state => state.addItem);
@@ -95,8 +96,8 @@ export const NotesView = ({ onEditTask: _onEditTask, onNewNote, onNavigateToMind
   };
 
   const notes = useMemo(() => {
-    return selectNotes(items, validTypes, true);
-  }, [items]);
+    return selectNotes(items, validTypes, showPrivate);
+  }, [items, showPrivate]);
 
     const activeVisibleItems = useMemo(() => {
     return items.filter(i => !i.deletedAt && !i.isArchived);
@@ -326,7 +327,13 @@ export const NotesView = ({ onEditTask: _onEditTask, onNewNote, onNavigateToMind
         components={{
           a: ({ href, children }) => {
             if (href && href.startsWith('#wiki:')) {
-              const targetTitle = decodeURIComponent(href.replace('#wiki:', ''));
+              const rawTitle = href.replace('#wiki:', '');
+              let targetTitle = rawTitle;
+              try {
+                targetTitle = decodeURIComponent(rawTitle);
+              } catch {
+                targetTitle = rawTitle;
+              }
               const targetItem = findItemByTitle(activeVisibleItems, targetTitle);
               return (
                 <WikiLinkPeekPopover
@@ -353,7 +360,7 @@ export const NotesView = ({ onEditTask: _onEditTask, onNewNote, onNavigateToMind
           }
         }}
       >
-        {content.replace(/\[\[(.*?)\]\]/g, '[$1](#wiki:$1)')}
+        {content.replace(/\[\[(.*?)\]\]/g, (_, title) => `[${title}](#wiki:${encodeURIComponent(title)})`)}
       </ReactMarkdown>
     );
   };

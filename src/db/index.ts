@@ -49,6 +49,11 @@ export function getActiveDbName(): string {
 export function switchActiveDatabase(userId: string | null): LifeOSDatabase {
   const nextName = userId ? `SankalpDB_${userId}` : 'SankalpDB_guest';
   if (nextName !== activeDbName) {
+    try {
+      activeDbInstance.close();
+    } catch {
+      // ignore close errors on uninitialized instances
+    }
     activeDbName = nextName;
     activeDbInstance = new LifeOSDatabase(nextName);
   }

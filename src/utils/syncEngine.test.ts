@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import 'fake-indexeddb/auto';
 import { pushToOutbox, triggerSync, syncState, setSyncPrivate, resolveConflict } from './syncEngine';
-import { db } from '../db';
+import { db, switchActiveDatabase } from '../db';
 
 vi.mock('./supabaseClient', () => {
   let fakeRemoteItems: any[] = [];
@@ -141,6 +141,7 @@ async function waitForSync() {
 
 describe('Phase 6: Sync Engine', () => {
   beforeEach(async () => {
+    switchActiveDatabase('test-user-id');
     await db.items.clear();
     await db.outbox.clear();
     await db.syncMeta.clear();
@@ -708,8 +709,8 @@ describe('Phase 6: Sync Engine', () => {
   });
 
   it('COALESCE & SCHEMA MISMATCH: deduplicates duplicate outbox puts and keeps outbox intact on PGRST204', async () => {
-    await db.outbox.add({ action: 'put', payload: { id: 'dup-op-1', title: 'Draft 1', isPrivate: false, createdAt: 1000, updatedAt: 1000 }, createdAt: 100 });
-    await db.outbox.add({ action: 'put', payload: { id: 'dup-op-1', title: 'Draft 2 (Final)', isPrivate: false, createdAt: 1000, updatedAt: 1050 }, createdAt: 200 });
+    await db.outbox.add({ action: 'put', payload: { id: 'dup-op-1', title: 'Draft 1', isPrivate: false, createdAt: 1000, updatedAt: 1000 }, createdAt: 100, ownerId: 'test-user-id' } as any);
+    await db.outbox.add({ action: 'put', payload: { id: 'dup-op-1', title: 'Draft 2 (Final)', isPrivate: false, createdAt: 1000, updatedAt: 1050 }, createdAt: 200, ownerId: 'test-user-id' } as any);
 
     // Simulate v1 Supabase rejecting unknown v2 column
     supabase.from.mockImplementationOnce(() => ({

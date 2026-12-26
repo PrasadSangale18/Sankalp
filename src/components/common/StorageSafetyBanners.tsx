@@ -96,7 +96,6 @@ export const StorageSafetyBanners: React.FC<StorageSafetyBannersProps> = ({ onOp
             <button
               type="button"
               onClick={() => {
-                markBackupCompleted();
                 setShowBackupReminder(false);
                 onOpenBackup();
               }}

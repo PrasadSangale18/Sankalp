@@ -235,9 +235,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       >
                         <Icon
                           strokeWidth={isActive && !isDesktopOpen ? 2.2 : 1.9}
-                          className={`transition-transform duration-200 shrink-0 ${
-                            isDesktopOpen ? 'w-4 h-4' : 'w-4 h-4 lg:w-[21px] lg:h-[21px]'
-                          } ${
+                          className={`transition-transform duration-200 shrink-0 w-4 h-4 lg:w-[21px] lg:h-[21px] ${
                             isActive ? 'text-current scale-105' : 'sankalp-nav-icon group-hover:scale-105'
                           }`}
                           aria-hidden="true"

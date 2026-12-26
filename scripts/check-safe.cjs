@@ -95,6 +95,32 @@ try {
   }
 } catch {}
 
+// 6. Untracked private notes/dumps or API keys in tracked/untracked files (never echo values)
+try {
+  const untracked = execSync('git ls-files --others --exclude-standard', { encoding: 'utf8' })
+    .split(/\r?\n/)
+    .filter(Boolean);
+  const riskyUntracked = untracked.filter((f) =>
+    /^(PRASAD|SUMMARY).*|\.(txt|env|pem|key)$/i.test(f) || /^sankalp-(backup|pre-restore)-.*\.json$/i.test(f)
+  );
+  if (riskyUntracked.length > 0) {
+    console.error('FAIL: Sensitive/untracked files present in repo:', riskyUntracked.join(', '));
+    failed = true;
+  }
+} catch {}
+
+try {
+  const resKeys = execFileSync(
+    'git',
+    ['grep', '-l', '-E', '(AIza[0-9A-Za-z_-]{30,}|sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|sbp_[A-Za-z0-9]{20,})', '--', 'src/', 'supabase/', '.github/'],
+    { encoding: 'utf8' }
+  );
+  if (resKeys.trim()) {
+    console.error('FAIL: Found API key/token pattern in files:', resKeys.trim());
+    failed = true;
+  }
+} catch {}
+
 if (failed) {
   process.exit(1);
 } else {

@@ -318,7 +318,7 @@ export const JournalView: React.FC<JournalViewProps> = ({
             Total Reflections
           </span>
           <span className="text-xl font-black font-mono mt-0.5 block text-emerald-600 dark:text-emerald-400">
-            +{(journalEntries.length * 75).toLocaleString()}
+            {journalEntries.length.toLocaleString()}
           </span>
           <span className="text-[11px] text-[var(--text-secondary)]">Reflections logged</span>
         </div>

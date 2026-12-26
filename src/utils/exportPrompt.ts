@@ -32,23 +32,24 @@ export function generateExternalAIPrompt(
   let targetItems: Item[] = [];
 
   if (scope === 'single' && task) {
-    targetItems = [task];
+    targetItems = task.isPrivate ? [] : [task];
   } else if (scope === 'today') {
     const todayStart = new Date().setHours(0, 0, 0, 0);
     const todayEnd = new Date().setHours(23, 59, 59, 999);
     targetItems = items.filter(i => 
       i.type === 'task' && 
       !i.deletedAt && 
+      !i.isPrivate &&
       i.status !== 'done' && 
       (i.isPriority || i.priority === 'critical' || i.priority === 'high' || (i.deadline && i.deadline >= todayStart && i.deadline <= todayEnd) || i.quadrant === 'do')
     );
     if (targetItems.length === 0) {
-      targetItems = items.filter(i => i.type === 'task' && !i.deletedAt && i.status !== 'done').slice(0, 5);
+      targetItems = items.filter(i => i.type === 'task' && !i.deletedAt && !i.isPrivate && i.status !== 'done').slice(0, 5);
     }
   } else if (scope === 'open') {
-    targetItems = items.filter(i => i.type === 'task' && !i.deletedAt && i.status !== 'done');
+    targetItems = items.filter(i => i.type === 'task' && !i.deletedAt && !i.isPrivate && i.status !== 'done');
   } else {
-    targetItems = items.filter(i => !i.deletedAt);
+    targetItems = items.filter(i => !i.deletedAt && !i.isPrivate);
   }
 
   const itemsFormatted = targetItems.map((item, idx) => {
@@ -589,7 +590,7 @@ export function printExecutivePDFReport(items: Item[]) {
     </div>
     <div style="text-align: right;">
       <div style="font-size: 12px; font-weight: 700;">Local-First Client Sandbox</div>
-      <div class="sub">100% Client-Side Encrypted Export</div>
+      <div class="sub">Local-First Client Export</div>
     </div>
   </div>
 

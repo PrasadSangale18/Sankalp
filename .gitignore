@@ -25,6 +25,11 @@ dist-ssr
 
 # Project specific
 /import-data/
+/private-imports/
+PRASAD*NOTES*.txt
+SUMMARY*AI*CHATS*.md
+sankalp-backup-*.json
+sankalp-pre-restore-*.json
 .env
 .env.*
 !.env.example

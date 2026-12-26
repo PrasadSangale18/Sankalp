@@ -65,7 +65,7 @@ export function detectPillar(text: string, fallback: PillarId = 'physical'): Pil
   if (/\b(mom|dad|family|friend|partner|call|meet|dinner|date|team|colleague|chat|network|coffee with|birthday|gift)\b/.test(lower)) {
     return 'relational';
   }
-  if (/\b(meditat|journal|reflect|mindful|peace|prayer|gratitude|stoic|breathe|silence|values|purpose|soul)\b/.test(lower)) {
+  if (/\b(meditat\w*|journal\w*|reflect\w*|mindful\w*|peace|prayer|gratitude|stoic\w*|breathe?|silence|values|purpose|soul|spiritual\w*)\b/.test(lower)) {
     return 'spiritual';
   }
   if (/\b(money|budget|pay|tax|invoice|salary|invest|bank|bill|crypto|stock|expense|save|fund|wealth|price|cost)\b/.test(lower)) {
@@ -275,7 +275,7 @@ export function processLocalIntake(rawText: string, existingItems: Item[] = []):
 
     // 1. Sensitive data check
     if (checkSensitiveData(line)) {
-      blockedSnippets.push(line.slice(0, 30) + '...');
+      blockedSnippets.push('[REDACTED sensitive line]');
       continue;
     }
 
@@ -344,10 +344,13 @@ async function callAIJsonPrompt(prompt: string, userApiKey: string): Promise<any
   const key = userApiKey.trim();
   if (key.startsWith('AIza')) {
     const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`,
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent',
       {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': key,
+        },
         body: JSON.stringify({
           contents: [{ parts: [{ text: prompt }] }],
           generationConfig: { temperature: 0.2 }
@@ -386,11 +389,17 @@ async function callAIJsonPrompt(prompt: string, userApiKey: string): Promise<any
  * Optional AI caller (with user confirmation & stored API key)
  */
 export async function requestAIBreakdown(
-  task: { title: string; body?: string; pillar?: PillarId; quadrant?: QuadrantId; estMinutes?: number },
+  task: { title: string; body?: string; pillar?: PillarId; quadrant?: QuadrantId; estMinutes?: number; isPrivate?: boolean },
   userApiKey?: string
 ): Promise<TaskBreakdownResult> {
-  // If no user API key is provided, or user is offline, safely fall back to the local first-principles engine
-  if (!userApiKey || typeof window === 'undefined' || !navigator.onLine) {
+  // Never send private or sensitive-flagged content to external AI providers
+  if (
+    task.isPrivate ||
+    checkSensitiveData(`${task.title}\n${task.body || ''}`) ||
+    !userApiKey ||
+    typeof window === 'undefined' ||
+    !navigator.onLine
+  ) {
     return generateLocalTaskBreakdown(task);
   }
 
@@ -468,15 +477,20 @@ export async function requestBulkAutoSort(
   if (!userApiKey?.trim() || typeof window === 'undefined' || !navigator.onLine) {
     return null;
   }
+  const safeText = rawText
+    .split(/\r?\n/)
+    .filter((line) => !checkSensitiveData(line))
+    .join('\n')
+    .trim();
+  if (!safeText) return null;
   try {
-    const today = new Date().toISOString().split('T')[0];
     const prompt = `You are Sankalp Life OS auto-organizer.
 Split and organize these raw pasted notes into structured items for Body (physical), Mind (mental), Social (relational), Money (financial), or Spiritual (spiritual).
-Prepend "[${today}] " to any urgent/dated task or improvement prompt if helpful.
+Preserve original dates/context in titles rather than adding today's date.
 
 Raw text:
 """
-${rawText.slice(0, 6000)}
+${safeText.slice(0, 6000)}
 """
 
 Respond ONLY with valid JSON array:
@@ -485,7 +499,7 @@ Respond ONLY with valid JSON array:
     "title": "concise actionable title",
     "body": "optional extra context",
     "type": "task | note | goal | principle | journal",
-    "pillar": "physical | mental | relational | financial",
+    "pillar": "physical | mental | relational | financial | spiritual",
     "quadrant": "do | decide | delegate | delete",
     "priority": "critical | high | normal | low"
   }
@@ -496,7 +510,7 @@ Respond ONLY with valid JSON array:
       title: String(x.title || '').trim(),
       body: x.body ? String(x.body).trim() : undefined,
       type: (['task', 'note', 'goal', 'principle', 'journal'].includes(x.type) ? x.type : 'task') as AIBulkSortedEntry['type'],
-      pillar: (['physical', 'mental', 'relational', 'financial'].includes(x.pillar) ? x.pillar : 'mental') as PillarId,
+      pillar: (['physical', 'mental', 'relational', 'financial', 'spiritual'].includes(x.pillar) ? x.pillar : 'mental') as PillarId,
       quadrant: (['do', 'decide', 'delegate', 'delete'].includes(x.quadrant) ? x.quadrant : 'decide') as QuadrantId,
       priority: (['critical', 'high', 'normal', 'low'].includes(x.priority) ? x.priority : 'normal') as PriorityLevel,
     })).filter((x) => x.title.length > 0);

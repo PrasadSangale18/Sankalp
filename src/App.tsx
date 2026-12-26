@@ -15,6 +15,7 @@ import { TopBar } from './components/TopBar';
 import { Sidebar } from './components/Sidebar';
 import { soundEngine } from './utils/soundEngine';
 import { hasSupabase, signOutSession } from './utils/supabaseClient';
+import { stopAutoSync, syncState } from './utils/syncEngine';
 import { migrateLegacyDatabase, switchActiveDatabase } from './db';
 import { clearSessionAiKey } from './utils/aiKeyStorage';
 import { logSecurityEvent } from './utils/securityAudit';
@@ -504,6 +505,7 @@ export default function App() {
   }
 
   const handleSignOut = async () => {
+    stopAutoSync();
     try {
       await signOutSession('local');
     } catch {
@@ -512,8 +514,12 @@ export default function App() {
     clearSessionAiKey();
     switchActiveDatabase(null);
     useStore.setState({ items: [] });
+    syncState.lastSyncTime = 0;
+    syncState.lastSyncId = '';
+    syncState.pendingConflictResolution = false;
+    syncState.schemaMismatch = false;
     logSecurityEvent('logout', hasSupabase ? 'cloud_pkce' : 'local_first', user?.email);
-    setUser(null);
+    await setUser(null);
   };
 
   const handleSaveTask = (data: Partial<Item>) => {
@@ -1555,9 +1561,9 @@ export default function App() {
                 type: 'task',
                 quadrant: 'do',
                 pillar: 'mental',
-                createdAt: new Date().toISOString(),
-                updatedAt: new Date().toISOString()
-              } as any);
+                createdAt: Date.now(),
+                updatedAt: Date.now()
+              });
               setShowFlowModal(true);
             }}
           />

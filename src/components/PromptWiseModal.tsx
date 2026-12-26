@@ -132,16 +132,17 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
       targetItems = items.filter(i => 
         i.type === 'task' && 
         !i.deletedAt && 
+        !i.isPrivate &&
         i.status !== 'done' && 
         (i.isPriority || i.priority === 'critical' || i.priority === 'high' || (i.deadline && i.deadline >= todayStart && i.deadline <= todayEnd) || i.quadrant === 'do')
       );
       if (targetItems.length === 0) {
-        targetItems = items.filter(i => i.type === 'task' && !i.deletedAt && i.status !== 'done').slice(0, 5);
+        targetItems = items.filter(i => i.type === 'task' && !i.deletedAt && !i.isPrivate && i.status !== 'done').slice(0, 5);
       }
     } else if (scope === 'open') {
-      targetItems = items.filter(i => i.type === 'task' && !i.deletedAt && i.status !== 'done');
+      targetItems = items.filter(i => i.type === 'task' && !i.deletedAt && !i.isPrivate && i.status !== 'done');
     } else {
-      targetItems = items.filter(i => !i.deletedAt);
+      targetItems = items.filter(i => !i.deletedAt && !i.isPrivate);
     }
 
     if (targetItems.length === 0) return 'No active tasks found in Sankalp.';
@@ -340,16 +341,17 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
       targetItems = items.filter(i => 
         i.type === 'task' && 
         !i.deletedAt && 
+        !i.isPrivate &&
         i.status !== 'done' && 
         (i.isPriority || i.priority === 'critical' || i.priority === 'high' || (i.deadline && i.deadline >= todayStart && i.deadline <= todayEnd) || i.quadrant === 'do')
       );
       if (targetItems.length === 0) {
-        targetItems = items.filter(i => i.type === 'task' && !i.deletedAt && i.status !== 'done').slice(0, 5);
+        targetItems = items.filter(i => i.type === 'task' && !i.deletedAt && !i.isPrivate && i.status !== 'done').slice(0, 5);
       }
     } else if (scope === 'open') {
-      targetItems = items.filter(i => i.type === 'task' && !i.deletedAt && i.status !== 'done');
+      targetItems = items.filter(i => i.type === 'task' && !i.deletedAt && !i.isPrivate && i.status !== 'done');
     } else {
-      targetItems = items.filter(i => !i.deletedAt);
+      targetItems = items.filter(i => !i.deletedAt && !i.isPrivate);
     }
 
     return generateExternalAIPrompt(targetItems, {
@@ -386,12 +388,17 @@ export const PromptWiseModal = ({ isOpen, onClose, initialTask }: PromptWiseModa
     }
   };
 
-  const handleRunInChatGPT = (promptItem: ProductivityPromptItem, injectTasks: boolean) => {
+  const handleRunInChatGPT = async (promptItem: ProductivityPromptItem, injectTasks: boolean) => {
     const textToRun = injectTasks 
       ? injectSankalpItemsIntoPrompt(promptItem.prompt, formattedWorkloadText)
       : promptItem.prompt;
-    const url = `https://chatgpt.com/?q=${encodeURIComponent(textToRun)}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
+    try {
+      await navigator.clipboard.writeText(textToRun);
+      addToast('Prompt copied — paste into ChatGPT (no URL data sent).', 'success');
+    } catch {
+      addToast('Opened ChatGPT (copy prompt manually).', 'info');
+    }
+    window.open('https://chatgpt.com/', '_blank', 'noopener,noreferrer');
   };
 
   const handleDownload = () => {

@@ -70,6 +70,7 @@ export const CommandPalette = ({
   onOpenProcrastinationLab
 }: CommandPaletteProps) => {
   const items = useStore(state => state.items);
+  const showPrivate = useStore(state => state.showPrivate);
   const toggleTaskStatus = useStore(state => state.toggleTaskStatus);
 
   const [query, setQuery] = useState('');
@@ -169,7 +170,7 @@ export const CommandPalette = ({
     if (!trimmed && typeFilter === 'all') return [];
     const q = trimmed.toLowerCase();
     return items
-      .filter(i => !i.deletedAt && !i.isArchived)
+      .filter(i => !i.deletedAt && !i.isArchived && (showPrivate || !i.isPrivate))
       .filter(i => typeFilter === 'all' || i.type === typeFilter)
       .filter(i => {
         if (!q) return true;

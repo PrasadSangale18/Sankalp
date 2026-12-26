@@ -99,28 +99,6 @@ describe('Store Outbox Coverage (Table-Driven)', () => {
       assertPayload: (p, id) => p.id === id
     },
     {
-      name: 'trash purge in init',
-      setup: async () => {
-        // Add an item trashed 35 days ago
-        const oldDeletedAt = Date.now() - (35 * 24 * 60 * 60 * 1000);
-        const oldItem: Item = {
-          id: 'old-purged-item',
-          type: 'task',
-          title: 'Old Trashed',
-          createdAt: oldDeletedAt,
-          updatedAt: oldDeletedAt,
-          deletedAt: oldDeletedAt
-        };
-        await db.items.add(oldItem);
-        return oldItem.id;
-      },
-      action: async () => {
-        await useStore.getState().init();
-      },
-      expectedAction: 'delete',
-      assertPayload: (p) => p.id === 'old-purged-item'
-    },
-    {
       name: 'archive',
       setup: async () => {
         return await useStore.getState().addItem({ title: 'To Archive', type: 'task' });

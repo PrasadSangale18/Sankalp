@@ -83,6 +83,7 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
         if (data?.session?.user) {
           const u = data.session.user;
           onSuccess({
+            id: u.id,
             name: u.user_metadata?.full_name || u.email?.split('@')[0] || 'User',
             email: u.email || 'user@sankalp.local'
           });
@@ -187,6 +188,7 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
             setFailedAttempts(0);
             logSecurityEvent('login_success', 'cloud_pkce', data.user.email || email);
             await handleLoginSuccess({
+              id: data.user.id,
               name: data.user.user_metadata?.full_name || data.user.email?.split('@')[0] || 'User',
               email: data.user.email || email.trim()
             });
@@ -238,6 +240,7 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
           if (data?.session?.user) {
             logSecurityEvent('login_success', 'cloud_pkce', data.session.user.email || email);
             await handleLoginSuccess({
+              id: data.session.user.id,
               name: fullName.trim() || data.session.user.email?.split('@')[0] || 'User',
               email: data.session.user.email || email.trim()
             });
@@ -817,7 +820,7 @@ export const LoginScreen = ({ onSuccess }: LoginScreenProps) => {
 
             {/* Quiet Local Storage & Privacy Notice */}
             <div className="login-privacy-banner" role="note" aria-label="Privacy and local storage notice">
-              <strong>Privacy &amp; Cookie Notice:</strong> Sankalp uses zero third-party ad or analytics cookies. Notes, tasks, and metrics persist locally in browser IndexedDB (plus optional encrypted sync).{' '}
+              <strong>Privacy &amp; Cookie Notice:</strong> Sankalp uses zero third-party ad or analytics cookies. Notes, tasks, and metrics persist locally in browser IndexedDB (plus optional cloud sync).{' '}
               <a href="#privacy">Read Privacy Policy &amp; Terms</a>.
             </div>
 

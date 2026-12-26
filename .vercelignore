@@ -4,4 +4,10 @@ edge_temp_profile
 fresh_profile*
 legacy
 scripts
+import-data
+private-imports
+.env
+.env.*
+PRASAD*NOTES*.txt
+SUMMARY*AI*CHATS*.md
 *.log

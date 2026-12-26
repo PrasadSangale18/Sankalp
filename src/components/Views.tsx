@@ -9,6 +9,7 @@ import { buildQuadrantTaskTree, getHierarchyProgress } from '../utils/matrixHier
 
 export const ListView = ({ onEditTask, onBackToMatrix }: { onEditTask: (item: Item) => void; onBackToMatrix?: () => void }) => {
   const items = useStore(state => state.items);
+  const showPrivate = useStore(state => state.showPrivate);
   const toggleTaskStatus = useStore(state => state.toggleTaskStatus);
   const updateItem = useStore(state => state.updateItem);
   const trashItem = useStore(state => state.trashItem);
@@ -28,7 +29,7 @@ export const ListView = ({ onEditTask, onBackToMatrix }: { onEditTask: (item: It
   const displayTasks = useMemo(() => {
     const filtered = filterAndSortTasks(
       tasks, 
-      { search, pillar: filterPillar, status: filterStatus, difficulty: filterDifficulty, deadline: filterDeadline, showPrivate: true },
+      { search, pillar: filterPillar, status: filterStatus, difficulty: filterDifficulty, deadline: filterDeadline, showPrivate },
       sortOption
     );
     if (frameworkFilter === 'two-min') {

@@ -3,7 +3,7 @@ import { v4 as uuidv4 } from 'uuid';
 import type { Item, User } from '../types';
 import { db } from '../db';
 import { pushToOutbox, syncState } from '../utils/syncEngine';
-import { collectSankalpLocalStorage, SANKALP_KEY_PREFIX } from '../utils/backup';
+import { collectSankalpLocalStorage, isBackupEligibleKey } from '../utils/backup';
 
 interface LifeOSState {
   user: User | null;
@@ -80,19 +80,7 @@ export const useStore = create<LifeOSState>((set) => ({
 
   init: async () => {
     try {
-      // 30-day purge logic
-      const THIRTY_DAYS = 30 * 24 * 60 * 60 * 1000;
-      const now = Date.now();
-      const allItems = await db.items.toArray();
-      
-      const toDelete = allItems.filter(i => i.deletedAt && (now - i.deletedAt > THIRTY_DAYS));
-      if (toDelete.length > 0) {
-        for (const i of toDelete) {
-          await db.items.delete(i.id);
-          await pushToOutbox('delete', { id: i.id });
-        }
-      }
-      
+      // Preserve trashed items until explicitly emptied by the user (no silent 30-day auto-purge)
       let items = await db.items.toArray();
       let userRecord: any = null;
       try {
@@ -466,14 +454,40 @@ export const useStore = create<LifeOSState>((set) => ({
       typeof data.moduleState === 'object' &&
       !Array.isArray(data.moduleState)
     ) {
-      for (const [key, val] of Object.entries(data.moduleState as Record<string, unknown>)) {
-        if (key.startsWith(SANKALP_KEY_PREFIX) && typeof val === 'string') {
-          if (mode === 'replace' || window.localStorage.getItem(key) === null) {
-            try {
+      const localBackupSnapshot: Array<[string, string | null]> = [];
+      if (mode === 'replace') {
+        const existingKeys: string[] = [];
+        for (let i = 0; i < window.localStorage.length; i++) {
+          const k = window.localStorage.key(i);
+          if (k && isBackupEligibleKey(k)) {
+            existingKeys.push(k);
+          }
+        }
+        for (const k of existingKeys) {
+          localBackupSnapshot.push([k, window.localStorage.getItem(k)]);
+          try {
+            window.localStorage.removeItem(k);
+          } catch {}
+        }
+      }
+      try {
+        for (const [key, val] of Object.entries(data.moduleState as Record<string, unknown>)) {
+          if (isBackupEligibleKey(key) && typeof val === 'string') {
+            if (mode === 'replace' || window.localStorage.getItem(key) === null) {
               window.localStorage.setItem(key, val);
+            }
+          }
+        }
+      } catch (err) {
+        if (mode === 'replace') {
+          for (const [k, prevVal] of localBackupSnapshot) {
+            try {
+              if (prevVal === null) window.localStorage.removeItem(k);
+              else window.localStorage.setItem(k, prevVal);
             } catch {}
           }
         }
+        throw err;
       }
     }
   },
@@ -488,6 +502,15 @@ export const useStore = create<LifeOSState>((set) => ({
 
   mergeItems: async (winnerId, loserId, mergedData) => {
     const store = useStore.getState();
+    const pair = await Promise.all([db.items.get(winnerId), db.items.get(loserId)]);
+    const validPair = pair.filter((x): x is Item => Boolean(x));
+    if (validPair.length > 0) {
+      await db.snapshots.put({
+        id: `pre-merge-${Date.now()}`,
+        timestamp: Date.now(),
+        items: validPair,
+      });
+    }
     await store.updateItem(winnerId, mergedData);
     await store.trashItem(loserId);
   },

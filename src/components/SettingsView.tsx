@@ -1,8 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
 import { useStore } from '../store';
-import { db } from '../db';
+import { db, switchActiveDatabase } from '../db';
 import { supabase, hasSupabase, signOutSession } from '../utils/supabaseClient';
-import { syncState, subscribeSync, triggerSync, type SyncStatus, resolveConflict } from '../utils/syncEngine';
+import { syncState, subscribeSync, triggerSync, stopAutoSync, type SyncStatus, resolveConflict } from '../utils/syncEngine';
 import { Settings, Cloud, Database, History, AlertTriangle, Download, Upload, RotateCw, Wifi, WifiOff, Sparkles, ShieldCheck, Lock, CheckCircle2, ExternalLink, Check, Palette } from 'lucide-react';
 import { SocialGridWidget } from './common/SocialGridWidget';
 import { ProfileForm } from './ProfileForm';
@@ -10,6 +10,7 @@ import { SettingsPanel } from './SettingsPanel';
 import { THEME_MODES, type ThemeMode } from '../types/theme';
 import { getStoredTheme } from '../theme/themePersistence';
 import { useToast } from './common/toastContext';
+import { markBackupCompleted } from './common/StorageSafetyBanners';
 import {
   downloadSankalpBackup,
   parseSankalpBackup,
@@ -42,7 +43,10 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
 
   const [snapshots, setSnapshots] = useState<any[]>([]);
   const [backupDate, setBackupDate] = useState<string>(() => {
-    const lastBackup = localStorage.getItem('sankalp_last_backup') || localStorage.getItem('lifeos_last_backup');
+    const lastBackup =
+      localStorage.getItem('sankalp_last_backup_at') ||
+      localStorage.getItem('sankalp_last_backup') ||
+      localStorage.getItem('lifeos_last_backup');
     return lastBackup ? new Date(parseInt(lastBackup)).toLocaleString() : 'Never';
   });
   
@@ -84,7 +88,15 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
       supabase.auth.getSession().then(({ data }: any) => setSession(data.session));
       const { data: authListener } = supabase.auth.onAuthStateChange((event: any, s: any) => {
         setSession(s);
-        if (s && event === 'SIGNED_IN') triggerSync();
+        if (s?.user?.id && event === 'SIGNED_IN') {
+          switchActiveDatabase(s.user.id);
+          setUser({
+            id: s.user.id,
+            name: s.user.user_metadata?.full_name || s.user.email?.split('@')[0] || 'User',
+            email: s.user.email || 'user@sankalp.local'
+          });
+          triggerSync();
+        }
       });
       return () => {
         window.removeEventListener('online', onOnline);
@@ -120,6 +132,7 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     
     const now = Date.now();
+    markBackupCompleted();
     localStorage.setItem('sankalp_last_backup', now.toString());
     localStorage.setItem('lifeos_last_backup', now.toString());
     setBackupDate(new Date(now).toLocaleString());
@@ -261,19 +274,56 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
       });
       if (error) throw error;
       setAuthStatus('Check your email for the magic sign-in link.');
-    } catch (err: any) {
-      setAuthStatus(`Error: ${err.message}`);
+    } catch {
+      setAuthStatus('Unable to send sign-in link. Please verify your email and try again.');
     }
+  };
+
+  const handleSignOutOnly = async () => {
+    stopAutoSync();
+    clearSessionAiKey();
+    try {
+      await signOutSession('local');
+    } catch {
+      // Ignore network errors on sign-out
+    }
+    switchActiveDatabase(null);
+    useStore.setState({ items: [] });
+    syncState.lastSyncTime = 0;
+    syncState.lastSyncId = '';
+    syncState.pendingConflictResolution = false;
+    syncState.schemaMismatch = false;
+    await setUser(null);
   };
 
   const handleSignOutAndClear = async () => {
     if (window.confirm('Sign out and DELETE ALL LOCAL DATA on this device? Ensure your cloud sync is current.')) {
+      stopAutoSync();
       await db.items.clear();
       await db.outbox.clear();
       await db.snapshots.clear();
       await db.syncMeta.clear();
       await db.store.clear();
       clearSessionAiKey();
+      if (typeof window !== 'undefined' && window.localStorage) {
+        const keysToRemove: string[] = [];
+        for (let i = 0; i < window.localStorage.length; i++) {
+          const k = window.localStorage.key(i);
+          if (k && (k.startsWith('sankalp_') || k.startsWith('lifeos_') || k.startsWith('promptwise_'))) {
+            keysToRemove.push(k);
+          }
+        }
+        keysToRemove.forEach((k) => {
+          try { window.localStorage.removeItem(k); } catch {}
+        });
+      }
+      syncState.lastSyncTime = 0;
+      syncState.lastSyncId = '';
+      syncState.pendingConflictResolution = false;
+      syncState.schemaMismatch = false;
+      switchActiveDatabase(null);
+      useStore.setState({ items: [] });
+      await setUser(null);
       try {
         await signOutSession('local');
       } catch {
@@ -314,6 +364,7 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
         }}
         onSaveSection={async (_section, updates) => {
           await setUser({
+            ...(user?.id ? { id: user.id } : {}),
             name: updates.name ?? user?.name ?? 'Workspace Owner',
             email: updates.email ?? user?.email ?? 'local@sankalp.internal',
             role: updates.role ?? user?.role ?? 'Sovereign Life OS'
@@ -507,7 +558,7 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
                     <RotateCw size={13} />
                     <span>Sync Now</span>
                   </button>
-                  <button onClick={() => { clearSessionAiKey(); supabase.auth.signOut(); }} className="btn-ghost" style={{ fontSize: 12 }}>
+                  <button onClick={handleSignOutOnly} className="btn-ghost" style={{ fontSize: 12 }}>
                     Sign Out
                   </button>
                   <button onClick={handleSignOutAndClear} className="btn-danger" style={{ fontSize: 12 }}>
@@ -652,6 +703,7 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
             type="button"
             onClick={() => {
               const exported = downloadSankalpBackup();
+              markBackupCompleted();
               const count = Object.keys(exported.data).length;
               addToast('Backup Exported', `Downloaded ${count} sankalp_* keys.`, 'success');
             }}
@@ -761,7 +813,7 @@ export const SettingsView = ({ themeMode, onSetThemeMode }: SettingsViewProps = 
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 6, color: "var(--text-tertiary)", fontSize: 11, fontFamily: "var(--font-mono)" }}>
             <Lock size={12} color="#10b981" />
-            <span>ENCRYPTED IN TRANSIT & LOCAL AT REST</span>
+            <span>HTTPS IN TRANSIT • LOCAL BROWSER STORAGE</span>
           </div>
         </div>
 

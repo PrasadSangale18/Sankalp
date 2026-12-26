@@ -11,7 +11,7 @@ const getInitialSyncPrivate = () => {
     const val = localStorage.getItem('lifeos_sync_private');
     if (val !== null) return val === 'true';
   }
-  return true;
+  return false;
 };
 
 export const syncState = {
@@ -62,10 +62,14 @@ export async function pushToOutbox(action: 'put' | 'delete', payload: any) {
   // If private sync is off, don't outbox private items
   if (!syncState.syncPrivate && payload.isPrivate) return;
 
+  const { getActiveDbName } = await import('../db');
+  const ownerId = getActiveDbName().replace(/^SankalpDB_/, '') || 'guest';
+
   await db.outbox.add({
     action,
     payload,
-    createdAt: Date.now()
+    createdAt: Date.now(),
+    ownerId,
   });
 
   // Attempt sync asynchronously
@@ -85,9 +89,12 @@ export async function resolveConflict(decision: 'merge' | 'upload' | 'use_cloud'
       timestamp: Date.now(),
       items: currentItems
     });
-    // Clear local db completely
+    // Clear local db completely and reset sync cursor for clean full pull
     await db.items.clear();
     await db.outbox.clear();
+    await db.syncMeta.bulkDelete(['lastSyncTime', 'lastSyncId']);
+    syncState.lastSyncTime = 0;
+    syncState.lastSyncId = '';
   } else if (decision === 'upload') {
     // Push everything to outbox
     const all = await db.items.toArray();
@@ -106,8 +113,7 @@ export async function resolveConflict(decision: 'merge' | 'upload' | 'use_cloud'
     }
   }
 
-  notify('synced');
-  triggerSync();
+  await triggerSync();
 }
 
 function hasOwn(obj: Record<string, any>, key: string): boolean {
@@ -346,13 +352,14 @@ export async function triggerSync() {
           syncInProgress = false;
           return;
         } else {
-          // Empty cloud account on first sign-in: enqueue all local items for initial upload
+          // Empty cloud account on first sign-in: enqueue all eligible local items for initial upload
           const localItems = await db.items.toArray();
           const now = Date.now();
           for (const item of localItems) {
+            if (item.isPrivate && !syncState.syncPrivate) continue;
             await db.outbox.add({
               action: 'put',
-              item,
+              payload: item,
               createdAt: now,
               ownerId: session.user.id,
             } as any);
@@ -361,9 +368,9 @@ export async function triggerSync() {
       }
     }
 
-    // 1. Push Outbox (coalesced per item id, guarded by ownerId)
+    // 1. Push Outbox (coalesced per item id, strictly scoped to active user)
     const allOutboxItems = await db.outbox.orderBy('createdAt').toArray();
-    const outboxItems = allOutboxItems.filter((e: any) => !e.ownerId || e.ownerId === session.user.id);
+    const outboxItems = allOutboxItems.filter((e: any) => e.ownerId === session.user.id);
     if (outboxItems.length > 0) {
       const { puts, deletes, processedIds } = coalesceOutbox(outboxItems);
 
@@ -392,6 +399,17 @@ export async function triggerSync() {
                 updatedAt: Date.now(),
               };
               await db.items.put(conflictCopy);
+              if (!conflictCopy.isPrivate || syncState.syncPrivate) {
+                await db.outbox.add({
+                  action: 'put',
+                  payload: conflictCopy,
+                  createdAt: Date.now(),
+                  ownerId: session.user.id,
+                } as any);
+              }
+              if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
+                window.dispatchEvent(new CustomEvent('lifeos-sync-pull'));
+              }
             }
           }
         } else {
@@ -411,10 +429,10 @@ export async function triggerSync() {
       }
 
       if (deletes.length > 0) {
-        const nowIso = new Date().toISOString();
+        const nowMs = Date.now();
         const { error: delError } = await supabase
           .from('items')
-          .update({ deleted_at: nowIso, updated_at: nowIso })
+          .update({ deleted_at: nowMs, updated_at: nowMs })
           .in('id', deletes);
         if (delError) throw delError;
       }
@@ -573,9 +591,10 @@ export async function mergeGuestItemsSafely(
     if (toInsert.length > 0) {
       await db.items.bulkPut(toInsert);
       for (const item of toInsert) {
+        if (item.isPrivate && !syncState.syncPrivate) continue;
         await db.outbox.add({
           action: 'put',
-          item,
+          payload: item,
           createdAt: now,
           ownerId: targetUserId,
         } as any);
